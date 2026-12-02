@@ -25,7 +25,7 @@
 //  - Pista nova começa VAZIA (28/11); blocos novos vêm com o giro padrão (30°).
 // As pistas ficam no PROGRAMA (pistas_personalizadas.json, com modo "cima").
 
-import { BLOCOS, GIRO_PADRAO, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, caixaDaPonta, chaoParaChoques, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
+import { BLOCOS, GIRO_PADRAO, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, caixaDaPonta, chaoParaChoques, chaveDaMontagem, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
          geometriaDoBloco, gradeEspacial, ligarPontas, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
 import { desenharBandeira, desenharCanhaoDeCima, desenharFunilSimples, desenharPistaPequena, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { TEMAS } from "./temas.js";
@@ -83,6 +83,7 @@ let rascunho = null;            // {id, nome, tema, blocos} (+ comunidade, autor
 let travada = false;
 let salvoComo = "";
 let analise = null;             // montarPista(rascunho)
+let montagemCompleta = null;    // {chave, analise}, sem os avisos de choque do editor
 let marcados = new Set();       // ids dos blocos escolhidos
 let copiados = null;
 let proximoId = 1;
@@ -175,6 +176,7 @@ function fecharEditor() {
   aberto = false;
   $("editor").hidden = true;
   rascunho = null;
+  montagemCompleta = null;
   if (aoSair) aoSair();
 }
 
@@ -258,11 +260,11 @@ function paraMontagemLivre() {
   for (const b of rascunho.blocos) b.params = { ...parametrosDoBloco(b.tipo, b.params), giro: normalizarGiro(Number(b.params && b.params.giro) || 0) };
 }
 // (editor externo) abrir uma pista vinda de um código (decodificar em codigo.js)
-function abrirDefinicao(def) {
+function abrirDefinicao(def, montada) {
   rascunho = { id: null, nome: def.nome, tema: TEMAS[def.tema] ? def.tema : TEMA_DE_CIMA, blocos: JSON.parse(JSON.stringify(def.blocos)), autor: def.autor || "" };
   paraMontagemLivre();
   salvoComo = foto();
-  abrirConstrucao();
+  abrirConstrucao(montada);
 }
 function novaPista() {
   // VAZIA (pedido do usuário, 28/11): o COMEÇO e o FINAL vêm da barra de baixo
@@ -274,7 +276,8 @@ $("ed-nova").addEventListener("click", () => { if (podeMexer()) novaPista(); });
 $("ed-voltar-selecao").addEventListener("click", fecharEditor);
 
 // ---------- Construção ----------
-function abrirConstrucao() {
+function abrirConstrucao(montada = null) {
+  montagemCompleta = montada;
   $("ed-lista").hidden = true;
   $("ed-construcao").hidden = false;
   proximoId = Math.max(0, ...rascunho.blocos.map((b) => b.id)) + 1;
@@ -480,7 +483,7 @@ function testar() {
     ajustarTela();
     requestAnimationFrame(quadro);
     recado("Voltou do teste.", "ok");
-  });
+  }, montagemCompleta);
   if (erro) { $("editor").hidden = false; recado(`Para testar: ${erro}`, "erro"); requestAnimationFrame(quadro); }
 }
 async function salvar() {
@@ -617,7 +620,11 @@ function refazer() {
 // Confere e monta a pista de novo (depois de qualquer mudança)
 function reanalisar() {
   anotarMudanca();
-  analise = montarPista(rascunho, { quantas: 1000 });
+  const chave = chaveDaMontagem(rascunho);
+  if (chave === null || montagemCompleta?.chave !== chave) montagemCompleta = { chave, analise: montarPista(rascunho, { quantas: 1000 }) };
+  const montada = montagemCompleta.analise;
+  // (a lista na pista lida e no Testar é a original, sem os avisos do editor)
+  analise = { ...montada, avisos: [...montada.avisos] };
   avisarChoquesNoAr(analise);
   prepararSetas();
   mostrarSituacao();

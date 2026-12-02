@@ -657,6 +657,21 @@ export function chaoParaChoques(blocos) {
   return { pisos, canhoes };
 }
 
+// 02/12: só reaproveita a montagem COMPLETA para o mesmo nome, tema e
+// blocos, incluindo a ordem. Checkpoints são do Testar, não da montagem.
+export function chaveDaMontagem({ nome, tema, blocos }) {
+  let exata = true;
+  const chave = JSON.stringify([nome, tema, blocos], (_, v) => {
+    if (typeof v === "number" && (!Number.isFinite(v) || Object.is(v, -0))) exata = false;
+    if (typeof v === "undefined" || typeof v === "function" || typeof v === "symbol" || typeof v === "bigint") {
+      exata = false;
+      return null;
+    }
+    return v;
+  });
+  return exata ? chave : null;
+}
+
 // ---------- Montar uma pista (a corrida, o editor e as oficiais) ----------
 // definicao: {nome, tema, blocos}; quantas: o tamanho da caixa da largada (o
 // limite de bolinhas do programa). Devolve {ok, pista, erros, avisos, ligacoes}
