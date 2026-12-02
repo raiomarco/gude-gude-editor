@@ -104,6 +104,39 @@ Para testar a detecção de regressão, a condição `FUNIL_3D.pinoTiraGiro > 0`
 
 60 s de corrida (3600 passos) depois da largada. Orçamento: 16,7 ms por quadro para física + desenho; o laço do editor faz até 4 passos por quadro quando atrasa, e acima disso a corrida fica em câmera lenta.
 
+## F15 canhões (02/12/2026)
+
+A grade dos choques reaproveita buffers por simulação e conserva a ordem das
+bolinhas, das células vizinhas e dos pares dentro de cada célula. A altura e a
+velocidade são lidas uma vez por bolinha candidata a cada passo. O clarão
+expira depois de 0,35 s. A conferência extra guarda o histórico completo
+dos eventos para comparar os mesmos resumos das referências.
+
+As pistas já montadas estão em `pistas-estresse/canhoes-*`. O A/B usa apenas
+`pistas-teste/canhoes-cruzados.json`. A grade dos gatilhos ficou como ideia.
+Se for retomada, a busca deve cobrir o trecho entre as duas posições e manter
+a ordem dos canhões da pista até o primeiro disparo válido.
+
+No surge, com Node 26.13.1, CPU 23 e semente 123456789, foram cinco pares
+A/B intercalados por caso, 30 s de simulação por processo. A é a bancada em
+`4b701c3` e B inclui as duas mudanças. Tempos em ms/passo, mediana [mín–máx].
+
+| Bolinhas | Média A → B | p99 A → B | Pico A → B |
+|---:|---|---|---|
+| 200 | 1,715 [1,627–1,761] → 1,641 [1,543–1,821] | 11,013 [9,548–16,930] → 10,566 [9,535–11,241] | 42,410 [39,160–119,190] → 45,090 [39,290–54,470] |
+| 1.000 | 7,032 [5,892–7,855] → 6,855 [6,105–7,630] | 32,968 [28,761–35,746] → 30,171 [27,996–33,806] | 81,480 [69,420–101,300] → 85,590 [84,950–99,840] |
+
+A média caiu na mediana, com sobreposição das faixas. Com 1.000 bolinhas,
+o p99 melhorou nos cinco pares. As duas referências deram
+`OK: tudo idêntico ao original`. Na conferência adicional de 1.000 bolinhas,
+os 406 choques e os resumos a cada seis passos também bateram. No caso de
+200 bolinhas por 60 s, a lista visual reteve até 10 dos 68 choques e terminou
+vazia, com o total preservado.
+
+```sh
+taskset -c 23 node bancada/ab.mjs /caminho/4b701c3 . 23 canhoes-cruzados 200,1000 30 5
+```
+
 ## Perfil (cima4, 1000 bolinhas, 20 s)
 
 - 42% em JS do jogo (`fisica.js`): `distanciaAoSegmento` 14%, `dentroDoPoligono` 8%, `varrerPasRapidas` 5%, `passo` 4%

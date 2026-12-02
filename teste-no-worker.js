@@ -2,7 +2,7 @@
 // O buffer vai e volta sem cópia. Cada bolinha continua sendo o mesmo
 // objeto aqui, inclusive a que já cruzou a linha de chegada.
 function aplicarRetrato(sim, m) {
-  for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos"]) sim[k] = m[k];
+  for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos", "totalDeChoques"]) sim[k] = m[k];
   const { numeros, extras, eventos } = m;
   if (m.acao === "pronto") {
     sim.gradeDosPisos = m.gradeDosPisos;
@@ -34,7 +34,8 @@ function aplicarRetrato(sim, m) {
     b.chegada = chegada; b.tempo = tempo; sim.chegaram.push(b);
   }
   for (const id of eventos.sairam || []) sim.sairam.push(sim.bolinhas[id]);
-  for (const k of ["quedas", "mortes", "choques"]) {
+  if (m.choques) sim.choques = m.choques;
+  for (const k of ["quedas", "mortes"]) {
     if (eventos[k]) sim[k].push(...eventos[k]);
   }
 }

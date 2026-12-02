@@ -3,7 +3,7 @@
 import { assinatura, criarSimulacao, DURACAO_DO_QUIQUE, largar, liberar, passo } from "./fisica.js";
 
 let sim, pista, rapierPronto, pedido;
-const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, choques: 0 };
+const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0 };
 
 function retrato(dados, primeiro = false) {
   const tamanho = 7 * sim.bolinhas.length + 2 * sim.rotores.length + sim.caixas.length + sim.bumpers.length;
@@ -47,10 +47,11 @@ function retrato(dados, primeiro = false) {
       pedacos.push({ corpo: corpo ? true : null, forma, x, y, ax, ay, g, inicio, cai, caiu, sumiu });
     }
   }
-  const { passos, tempo, tempoDaLargada, largou } = sim;
+  // Os clarões vencem na física, então manda a lista atual inteira.
+  const { passos, tempo, tempoDaLargada, largou, choques, totalDeChoques } = sim;
   postMessage({
     acao: primeiro ? "pronto" : "retrato", rodada: pedido.rodada, passos, tempo, tempoDaLargada, largou, porteira: !!sim.porteira,
-    numeros, extras, eventos, pedacos, ...(primeiro && pedido.enviarGrade !== false && { gradeDosPisos: sim.gradeDosPisos }),
+    numeros, extras, eventos, pedacos, choques, totalDeChoques, ...(primeiro && pedido.enviarGrade !== false && { gradeDosPisos: sim.gradeDosPisos }),
   }, [numeros.buffer]);
 }
 
