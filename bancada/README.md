@@ -457,9 +457,118 @@ Dois casos do 3D foram repetidos com a versão otimizada primeiro, 120 amostras 
 
 As medições reproduzem o desenho do editor no Chromium e nos estados de corrida congelados acima. O tempo real do jogo ainda depende dos passos da física no mesmo quadro e da cadência do monitor.
 
+## F12 preparação (02/12/2026)
+
+A grade fina conserva o tamanho de 15 px e a caixa de consulta da F3. Cada
+quadrado de 120 px com candidatos de zona ou piso na grade grossa reserva um
+bloco de 8 × 8 células. A consulta usa um `Map` para chegar ao bloco, com o
+índice da zona e o bit de confirmação do piso no mesmo `Uint32Array`. As
+células de borda continuam usando o cálculo geométrico original.
+
+O `WeakMap` guarda a preparação por objeto de pista montada. O Testar do
+editor reutiliza a última pista montada quando nome, tema e blocos são
+iguais. Mudar o checkpoint ou a quantidade de bolinhas reutiliza a
+geometria. Alterar a faixa da rampa refaz a grade grossa das paredes na
+próxima criação. Cada simulação monta seus próprios corpos e colisores, na
+ordem original, e tem seu próprio estado de corrida.
+
+### Medição no surge
+
+Intel Core i9-13980HX, Node v26.13.1, CPU 0, semente 123456789. Cinco
+repetições por pista e versão, com ordem rotativa entre original
+(`395c6fc`, física de `c0bf620`), F3 (`517b382`) e F12. Cada execução usa
+um processo novo que inicializa o Rapier e monta a pista antes do
+cronômetro. Libera o primeiro mundo, coleta o lixo e cria o segundo sobre
+o mesmo objeto de pista. Os passos são os primeiros 1.800 após largar no
+segundo mundo. [Medições brutas](preparacao-surge-2026-12-02.jsonl).
+
+```sh
+taskset -c 0 node --expose-gc bancada/preparacao.mjs . cima4 1000 30
+```
+
+Para montar sem cronometrar passos, use `0` no último argumento. Os
+cenários `diagonal-200` e `diagonal-602` encadeiam retas de 900 px no giro
+padrão de 30°, com Começo e Final. São 198 e 600 retas, respectivamente.
+O limite do editor é 200 blocos ao todo. A pista menor também passou no
+codificador. A maior é um caso de estresse da bancada.
+
+Tempos em ms. Cada valor é a mediana de cinco medições e a faixa mín–máx.
+Os bytes contam os buffers da grade fina. Na F12 somam também o `Map`
+e a tabela interna medidos em um snapshot do heap do V8, fora do
+cronômetro.
+
+| Pista | Versão | Mundo 1ª | Mundo 2ª | Grade 1ª | Grade 2ª | Grade (bytes) |
+|---|---|---:|---:|---:|---:|---:|
+| cima1 | Original | 161,7 [144,1–171,3] | 96,0 [85,3–98,3] | 147,8 [127,0–157,0] | 86,4 [77,1–88,6] | 428.970 |
+| cima1 | F3 | 117,8 [94,3–168,6] | 40,9 [39,5–51,2] | 101,0 [79,0–148,5] | 30,4 [16,7–40,8] | 428.970 |
+| cima1 | F12 | 111,0 [85,1–134,1] | 4,8 [3,8–5,5] | 95,1 [58,5–111,5] | 0,0 [0,0–0,0] | 179.272 |
+| cima2 | Original | 190,8 [181,6–223,6] | 109,3 [98,8–117,8] | 165,8 [159,5–197,3] | 97,2 [86,8–103,1] | 534.910 |
+| cima2 | F3 | 133,6 [106,1–159,2] | 46,8 [44,4–56,0] | 109,0 [82,6–129,6] | 33,1 [31,6–41,3] | 534.910 |
+| cima2 | F12 | 97,8 [77,6–122,1] | 9,9 [8,5–27,3] | 57,7 [49,5–83,1] | 0,0 [0,0–0,0] | 191.560 |
+| cima3 | Original | 268,0 [267,3–303,8] | 173,9 [169,8–182,6] | 237,5 [234,3–268,0] | 157,9 [154,0–166,0] | 1.204.535 |
+| cima3 | F3 | 173,7 [162,6–207,2] | 64,3 [55,7–80,4] | 140,1 [123,2–167,9] | 46,4 [41,3–53,8] | 1.204.535 |
+| cima3 | F12 | 156,5 [140,2–192,6] | 9,4 [8,3–16,7] | 109,4 [106,5–160,1] | 0,0 [0,0–0,0] | 277.064 |
+| cima4 | Original | 5.169,3 [5.036,8–6.365,1] | 5.319,4 [4.971,3–5.787,4] | 4.971,5 [4.832,2–6.100,1] | 5.132,4 [4.794,6–5.581,7] | 43.225.875 |
+| cima4 | F3 | 855,0 [776,6–1.024,0] | 718,3 [633,8–800,5] | 652,7 [583,7–786,8] | 515,4 [457,7–592,0] | 43.225.875 |
+| cima4 | F12 | 632,3 [554,6–884,7] | 52,9 [48,5–63,3] | 433,6 [383,3–637,2] | 0,0 [0,0–0,0] | 7.778.376 |
+| diagonal-200 | Original | 1.860,8 [1.800,3–1.994,7] | 1.689,3 [1.657,9–1.831,4] | 1.794,0 [1.735,5–1.924,4] | 1.661,5 [1.627,6–1.796,8] | 316.343.475 |
+| diagonal-200 | F3 | 1.592,3 [1.552,1–1.763,3] | 1.500,7 [1.450,8–1.647,3] | 1.530,5 [1.489,9–1.693,2] | 1.471,1 [1.420,2–1.613,2] | 316.343.475 |
+| diagonal-200 | F12 | 249,7 [227,5–285,0] | 4,6 [3,3–5,4] | 189,6 [173,2–220,7] | 0,0 [0,0–0,0] | 2.938.184 |
+| diagonal-602 | Original | 14.572,0 [12.735,7–19.706,4] | 15.245,8 [13.040,8–18.690,6] | 14.441,5 [12.613,7–19.519,1] | 15.137,5 [12.936,5–18.553,8] | 2.838.439.350 |
+| diagonal-602 | F3 | 14.304,9 [13.176,0–16.838,1] | 13.419,8 [11.818,4–16.940,4] | 14.128,2 [13.049,8–16.665,7] | 13.297,7 [11.698,4–16.811,7] | 2.838.439.350 |
+| diagonal-602 | F12 | 394,0 [365,3–571,8] | 6,2 [4,8–22,5] | 305,7 [282,7–431,8] | 0,0 [0,0–0,0] | 8.312.648 |
+
+| Pista / bolinhas | Versão | Passo p50 (ms) | Passo p99 (ms) |
+|---|---|---:|---:|
+| cima1 / 200 | Original | 1,055 [0,978–1,126] | 9,378 [6,435–9,883] |
+| cima1 / 200 | F3 | 1,022 [0,989–1,036] | 9,184 [7,534–10,955] |
+| cima1 / 200 | F12 | 1,071 [0,983–1,103] | 9,281 [7,393–10,524] |
+| cima4 / 1000 | Original | 11,773 [11,390–12,934] | 34,622 [30,773–39,192] |
+| cima4 / 1000 | F3 | 7,020 [6,272–7,661] | 25,780 [24,369–31,711] |
+| cima4 / 1000 | F12 | 7,104 [6,541–8,181] | 27,970 [26,612–49,210] |
+
+No segundo início da `cima4`, mundo e bolinhas somaram 5.332,7 ms
+[4.995,9–5.806,7] no original, 733,7 ms [648,0–817,5] na F3 e
+70,1 ms [66,4–81,1] na F12.
+
+A CPU irmã 1 ficou sem carga reservada para esta bancada. A ocupação
+durante os processos teve mediana de 0,39% e faixa de 0 a 14,53%, pelos
+deltas de `/proc/stat`.
+
+Na diagonal de 602 blocos, a grade fina passou de 2,84 GB para 8,31 MB e
+a primeira criação do mundo ficou 97% mais rápida que a F3. Na `cima4`,
+o p50 do passo subiu de 7,020 para 7,104 ms e o p99 subiu de 25,780 para
+27,970 ms em relação à F3. As faixas se sobrepõem nos dois percentis.
+
+### Conferência
+
+```sh
+taskset -c 24-31 node bancada/conferir.mjs comparar . bancada/referencia-c0bf620.json
+taskset -c 24-31 node bancada/conferir.mjs comparar . bancada/referencia-c0bf620-extra.json
+```
+
+As duas rodadas deram «OK: tudo idêntico ao original» (8 casos oficiais e
+6 extras). Uma comparação com a F3 percorreu 72.482.127 células, cobrindo
+as quatro oficiais, as três pistas extras, a diagonal de 200 blocos e
+uma pista sem pisos marcados. Conferiu também a ausência da grade numa
+pista sem zonas. Os snapshots de cada mundo Rapier recém-criado bateram
+byte a byte com a F3.
+
+No teste de reinício, a primeira corrida quebrou uma caixa e acionou um
+bumper. A segunda usou outra semente, população, faixa da rampa e
+coeficientes de colisão. A grade fina foi reutilizada e o snapshot
+inicial bateu com o da F3 sob as novas opções. Uma checagem do fluxo
+`aoTestar` no Node confirmou o reuso com outra cópia da mesma definição,
+o recálculo após editar um bloco e a validação de uma pista inválida.
+
+O reaproveitamento depende de tratar a pista montada como somente
+leitura. O editor gera uma nova montagem quando os blocos mudam e
+mantém em memória a última montagem usada no Testar. O tempo de clique
+em tela inclui reanálise, câmera e desenho além do trecho cronometrado.
+
 ## Integração otimizado
 
-**02/12/2026, surge.** A branch `otimizado` parte de `395c6fc`. Integra a grade e a varredura das pás da F3 (`517b382`), os getters da F1 (`f86f4c3`), o Worker opcional da F4 (`432f8c6`) e os caminhos em `Path2D` e o recorte fino dos topos dos postes da F2 (`f9305b8`). As seções anteriores registram os ensaios das frentes antes da integração.
+**02/12/2026, surge.** A branch `otimizado` parte de `395c6fc`. Integra a grade e a varredura das pás da F3 (`517b382`), os getters da F1 (`f86f4c3`), o Worker opcional da F4 (`432f8c6`) e os caminhos em `Path2D` e o recorte fino dos topos dos postes da F2 (`f9305b8`), além da grade esparsa e do cache de preparação da F12 (`334bca3`). As seções anteriores registram os ensaios das frentes antes da integração.
 
 Na varredura das pás, a primeira roleta que precisa de posições preenche o `Float64Array` com os números devolvidos por `posicaoEm`. Se uma pá desloca uma bolinha, a posição dela é invalidada para a próxima roleta reler o valor já arredondado pelo Rapier. `velocidadeEm` e `posicaoEm` usam o mesmo objeto temporário. Em todo o passo, cada posição ou velocidade é consumida antes da próxima leitura nesse objeto. Os auxiliares que ainda chamam os getters públicos recebem vetores independentes.
 
