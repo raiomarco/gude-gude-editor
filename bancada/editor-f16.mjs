@@ -8,8 +8,9 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const [modo, ...pastas] = process.argv.slice(2);
-assert(["igualdade", "navegador"].includes(modo) && pastas.length >= 2,
-  "Use editor-f16.mjs <igualdade|navegador> <base> <versão> [<versão>...]");
+const medirIntegracao = modo === "medir-integracao";
+assert(medirIntegracao ? pastas.length === 2 : ["igualdade", "navegador"].includes(modo) && pastas.length >= 2,
+  "Use editor-f16.mjs <igualdade|navegador|medir-integracao> <base> <versão> [<versão>...]");
 const raizes = pastas.map((p) => path.resolve(p));
 const log = (dados) => console.log(JSON.stringify(dados));
 const hash = (dados) => createHash("sha256").update(dados).digest("hex");
@@ -162,7 +163,7 @@ async function provarNavegador() {
       }
       return;
     }
-    if (!process.env.F16_SO_MEDIR) {
+    if (!medirIntegracao && !process.env.F16_SO_MEDIR) {
       const imgs = [];
       for (const i of raizes.keys()) {
         const page = await abrir(i);
@@ -174,12 +175,14 @@ async function provarNavegador() {
     }
     if (process.env.F16_SO_FOTOS) return;
     const selecao = process.env.F16_CASOS?.split(",");
-    const medidas = [
+    const medidas = (medirIntegracao ? [
+      ["arrasto", 0, 1, [200]], ["codigo", 0, 1, [200]], ["montar", 0, 1, [200]],
+    ] : [
       ["arrasto", 0, 1, [50, 200]], ["ima", 0, 1, [50, 200]],
       ["codigo", 1, 2, [50, 200]], ["montar", 2, 3, [50, 200, 500]], ["rapida", 2, 3, [50, 200, 500]],
       ["testar", 3, 4, [50, 200]], ["gerar", 3, 4, [50, 200]], ["ler", 3, 4, [50, 200]],
       ["quadro", 4, 5, [50, 200]], ["arrasto-total", 0, 5, [50, 200]],
-    ].filter(([nome, , b]) => b < raizes.length && (!selecao || selecao.includes(nome)));
+    ]).filter(([nome, , b]) => b < raizes.length && (!selecao || selecao.includes(nome)));
     for (const rate of [1, 4]) {
       const pags = [];
       for (const [, a, b] of medidas) for (const i of [a, b]) if (!pags[i]) pags[i] = await abrir(i);

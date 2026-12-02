@@ -2,6 +2,7 @@
 // Dois diretórios no mesmo servidor estático: o original e esta versão.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 
 const [original, atual, modo = "tudo", segundos = "15", repeticoes = "1"] = process.argv.slice(2);
 if (!original || !atual || !["tudo", "prova", "quadros"].includes(modo) || !(Number(segundos) > 0) ||
@@ -133,14 +134,19 @@ async function provar() {
   const pagina = await navegador.newPage();
   try {
     await pagina.goto(atual);
-    for (const pista of pistas) for (const quantas of quantidades) {
-      const resultado = await pagina.evaluate(async ({ original, pista, quantas, semente }) => {
+    const canhoes = JSON.parse(readFileSync(new URL("./pistas-teste/canhoes-cruzados.json", import.meta.url), "utf8"));
+    const casos = [
+      ...pistas.flatMap(pista => quantidades.map(quantas => ({ pista, quantas, passos: 600 }))),
+      { pista: "canhoes-cruzados", definicao: canhoes, quantas: 1000, passos: 1800 },
+    ];
+    for (const caso of casos) {
+      const resultado = await pagina.evaluate(async ({ original, pista, definicao, quantas, passos, semente }) => {
         const { PISTAS_OFICIAIS, montarPista } = await import("./blocos.js");
         const F = await import("./fisica.js"), O = await import(new URL("fisica.js", original));
         const RAPIER = (await import("./rapier2d-compat-0.14.0.es.js")).default;
         const RAPIEROriginal = (await import(new URL("rapier2d-compat-0.14.0.es.js", original))).default;
         await Promise.all([RAPIER.init(), RAPIEROriginal.init()]);
-        const geometria = montarPista(PISTAS_OFICIAIS[pista], { quantas: 1000 }).pista, opcoes = { quantas, semente };
+        const geometria = montarPista(definicao ?? PISTAS_OFICIAIS[pista], { quantas: 1000 }).pista, opcoes = { quantas, semente };
         const base = O.criarSimulacao(RAPIEROriginal, geometria, opcoes);
         const worker = new Worker(new URL("./teste-worker.js", location.href), { type: "module" });
         const pedir = (m, transferidos = []) => new Promise((resolver, rejeitar) => {
@@ -157,10 +163,17 @@ async function provar() {
             });
             if (rodada === 2 && "gradeDosPisos" in retrato) throw new Error("O Worker reenviou a grade no reinício.");
             F.largar(local);
-            for (let k = 0; k < 600; k += 4) {
+            let listaEncolheu = false;
+            for (let k = 0; k < passos; k += 4) {
+              const antes = retrato.choques?.length ?? 0;
               const { numeros } = retrato;
               retrato = await pedir({ acao: "avancar", rodada, passos: 4, largarDepois: k === 0 ? 0 : null, numeros }, [numeros.buffer]);
               for (let i = 0; i < 4; i++) F.passo(local);
+              if (retrato.totalDeChoques !== local.totalDeChoques ||
+                  JSON.stringify(retrato.choques) !== JSON.stringify(local.choques)) {
+                throw new Error('Clarões divergentes no passo ' + retrato.passos);
+              }
+              listaEncolheu ||= (retrato.choques?.length ?? 0) < antes;
               // O desenho interpola a posição do passo anterior com a do atual.
               const campos = ["x", "y", "g", "ax", "ay", "ag"];
               for (const b of local.bolinhas) for (let i = 0; i < campos.length; i++) {
@@ -168,7 +181,7 @@ async function provar() {
               }
             }
             const resposta = await pedir({ acao: "assinatura", rodada });
-            return { ...resposta, principal: F.assinatura(local) };
+            return { ...resposta, principal: F.assinatura(local), totalDeChoques: local.totalDeChoques, listaEncolheu };
           } finally {
             F.liberar(local);
           }
@@ -179,20 +192,25 @@ async function provar() {
           if (pista === "cima4" && quantas === 1000) {
             worker.postMessage({ acao: "liberar", rodada: 1 });
             const outra = await compararRetrato(2);
-            if (outra.passos !== 600 || outra.assinatura !== resposta.assinatura || outra.assinatura !== outra.principal) {
+            if (outra.passos !== passos || outra.assinatura !== resposta.assinatura || outra.assinatura !== outra.principal) {
               throw new Error("Assinatura divergente após reaproveitar a preparação no Worker.");
             }
             reinicio = outra.assinatura;
           }
           O.largar(base);
           for (let i = 0; i < resposta.passos; i++) O.passo(base);
-          return { pista, quantas, passos: resposta.passos, original: O.assinatura(base), principal: resposta.principal, worker: resposta.assinatura, reinicio };
+          return { pista, quantas, passos: resposta.passos, original: O.assinatura(base), principal: resposta.principal, worker: resposta.assinatura, reinicio,
+            choques: resposta.totalDeChoques, listaEncolheu: resposta.listaEncolheu };
         } finally {
           worker.terminate();
           O.liberar(base);
         }
-      }, { original, pista, quantas, semente });
-      assert.equal(resultado.passos, 600);
+      }, { original, ...caso, semente });
+      assert.equal(resultado.passos, caso.passos);
+      if (caso.definicao) {
+        assert.ok(resultado.choques > 0);
+        assert.ok(resultado.listaEncolheu);
+      }
       assert.equal(resultado.worker, resultado.original);
       assert.equal(resultado.worker, resultado.principal);
       console.log(JSON.stringify(resultado));

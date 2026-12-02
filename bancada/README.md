@@ -868,3 +868,41 @@ taskset -c 30,31 node bancada/conferir.mjs comparar . bancada/referencia-c0bf620
 ```
 
 O caminho local do Playwright pode ser configurado com `PLAYWRIGHT_CORE` e o navegador com `CHROMIUM`. Use `F16_SO_FOTOS=1` para rodar só a comparação visual e `F16_FOTOS=/caminho/das/fotos` para guardar os PNGs. O modo `navegador` imprime as cinco amostras de cada lado. O modo `igualdade` imprime os hashes dos resultados comparados.
+
+## Integração otimizado — I3
+
+02/12/2026, surge. A partir da I2 (`cf0f375`), entraram a F16 (`1868c92`) e a F15 (`8678d1d`). O Testar reaproveita a análise completa do editor pela chave da pista e conserva o diagnóstico e o cache da I2. A leitura da velocidade nos choques usa o auxiliar da F1. O Worker manda a lista atual de clarões e o contador acumulado. O conferidor guarda o histórico dos choques na prova extra e mantém a leitura das referências do jogo original.
+
+### Equivalência com o original
+
+- **Física** — 8 casos oficiais e 6 extras iguais a `c0bf620`. Em `canhoes-cruzados`, a prova adicional de 1.000 bolinhas por 30 s conferiu 406 choques, resumos a cada 6 passos e a assinatura `ed25e4a6`. Os 10 casos de `exp/pistas-estresse` também bateram, com a referência e as cinco pistas extraídas em diretório temporário.
+- **Editor** — a F16 comparou 20 definições em três configurações de montagem. Bateram o JSON canônico, os códigos byte a byte quando geráveis e o resultado da leitura. Três PNGs de arrasto bateram byte a byte. Os fluxos de abrir código, gerar e Testar mantiveram o mesmo estado. As montagens do Testar sem alteração foram de 2 para 0.
+- **Pixels** — F2 no passo 180, em simples e 3D, com GPU e por software. Zero divergências em 384 comparações a DPR 1 e 192 a DPR 2.
+- **Worker** — original, principal e Worker bateram em quatro casos oficiais no passo 600, inclusive no reinício da Maratona com 1.000 bolinhas (`dda8fb80`). Em `canhoes-cruzados`, bateram no passo 1.800 (`ed25e4a6`). A cada lote de quatro passos, o retrato coincidiu com as posições atuais e anteriores, os clarões ativos e o contador. A lista encolheu durante a corrida e o total chegou a 406.
+
+- **Diagnóstico F13** — no checkout integrado e na cópia da comparação, com e sem Worker, a falta de WebAssembly, o bloqueio por CSP, o erro HTTP 503 do Rapier e a falta do Canvas 2D principal devolveram a edição com recado. Sem canvas temporário, o teste avisou e prosseguiu em 2D. WebKit com perfil iPhone 13 e sem filtro de canvas seguiu em 3D. As falhas induzidas do Worker na abertura e na largada acionaram a recuperação na thread principal.
+
+### Medição sobre a I2
+
+Cinco pares por caso no surge, Node 26.13.1 na CPU 2 e Chromium 157 nas CPUs 4–11. Os tempos são medianas das amostras de cada lado.
+
+No editor, as pistas sintéticas tinham 200 peças. O arrasto incluiu quatro eventos no mesmo quadro. A opção CPU 4× é a desaceleração do Chromium via CDP. Tempos em ms, mediana [mín–máx], I2 → I3.
+
+| Operação | Pista | Desktop | CPU 4× |
+|---|---|---:|---:|
+| Arrasto | solta | 101,8 [94,8–112,6] → 6,9 [4,7–12,5] | 360,7 [349,1–396,0] → 21,0 [17,5–32,7] |
+| Codificar | conectada | 4,2 [2,6–5,4] → 1,2 [1,0–1,5] | 12,4 [7,7–13,0] → 4,5 [3,8–5,4] |
+| Codificar | solta | 101,3 [98,1–107,0] → 1,8 [1,6–2,0] | 388,3 [357,6–416,4] → 6,9 [6,1–7,6] |
+| Codificar | mista | 58,0 [49,4–77,0] → 1,4 [1,3–1,7] | 208,8 [207,6–228,8] → 5,9 [5,7–7,7] |
+| Montar | conectada | 7,3 [6,8–7,9] → 2,6 [2,2–4,7] | 41,0 [31,3–55,9] → 11,0 [8,7–19,7] |
+| Montar | solta | 9,0 [8,5–14,8] → 2,1 [2,1–3,8] | 36,6 [33,8–41,2] → 8,6 [7,2–11,1] |
+| Montar | mista | 8,1 [7,9–9,3] → 1,9 [1,9–2,9] | 32,0 [30,6–42,1] → 6,5 [6,3–7,1] |
+
+Em `canhoes-cruzados` com 1.000 bolinhas, cada processo simulou 30 s. A média por passo caiu de 3,614 para 3,466 ms (ganho mediano de 4,5% nos pares, faixa de −10,6% a 5,7%). O p99 foi de 16,932 para 16,576 ms. As faixas se sobrepuseram. A assinatura `ed25e4a6` bateu nos cinco pares.
+
+Para repetir o A/B a partir de `otimizado`, extraia `cf0f375` com `git archive` para o diretório de referência. Aponte `CHROMIUM` para um executável que lance o navegador com afinidade nas CPUs 4–11.
+
+```sh
+taskset -c 2 node bancada/editor-f16.mjs medir-integracao /caminho/I2 .
+taskset -c 2 node bancada/ab.mjs /caminho/I2 . 2 canhoes-cruzados 1000 30 5
+```
