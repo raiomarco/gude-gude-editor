@@ -18,6 +18,7 @@ if (!repoA || !repoB || !inteiro(cpu, 0) || !inteiro(repeticoes, 1) || !inteiro(
 const bancada = fileURLToPath(new URL("bench.mjs", import.meta.url));
 const medidas = [
   ["ms_passo_med", "Média (ms)"],
+  ["p50", "p50 (ms)"],
   ["p95", "p95 (ms)"],
   ["p99", "p99 (ms)"],
   ["max", "Máximo (ms)"],

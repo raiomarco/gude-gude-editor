@@ -243,7 +243,7 @@ O 2D e o 3D recebem essa cópia com a mesma forma que já leem. O buffer para 1.
 
 ### Medição no Chromium
 
-`bancada/worker.mjs` compara o editor original de `c482f3f` com esta versão. Sirva os dois diretórios no mesmo servidor estático local, com uma cópia de `git archive c482f3f` para o original. Use as URLs com barra no fim.
+`bancada/worker.mjs` foi usado para comparar `c482f3f` com a F4 nos resultados históricos abaixo. A versão da integração também mede o otimizado na thread principal. Sirva os dois diretórios no mesmo servidor estático local, com uma cópia de `git archive c482f3f` para o original. Use as URLs com barra no fim.
 
 ```sh
 CHROMIUM_GPU=vulkan PLAYWRIGHT_MODULE=/caminho/do/node_modules/playwright \
@@ -456,3 +456,80 @@ Ensaios descartados na Maratona com GPU e 1000 bolinhas. A camada opaca, o agrup
 Dois casos do 3D foram repetidos com a versão otimizada primeiro, 120 amostras e as mesmas câmeras fixas. Na ordem original → otimizada, a Maratona inteira com GPU e 1000 bolinhas deu 14,50 → 14,49 ms de desenho e 16,94 → 17,22 ms de rAF. A diferença no tempo de desenho foi menor que 0,01 ms nesta repetição. Em `cima3` inteira com software e 200 bolinhas, o desenho deu 3,81 → 3,90 ms e o rAF ficou em 16,67 ms nos dois lados. O pico de 10,58 ms de desenho da primeira rodada não se repetiu.
 
 As medições reproduzem o desenho do editor no Chromium e nos estados de corrida congelados acima. O tempo real do jogo ainda depende dos passos da física no mesmo quadro e da cadência do monitor.
+
+## Integração otimizado
+
+**02/12/2026, surge.** A branch `otimizado` parte de `395c6fc`. Integra a grade e a varredura das pás da F3 (`517b382`), os getters da F1 (`f86f4c3`), o Worker opcional da F4 (`432f8c6`) e os caminhos em `Path2D` e o recorte fino dos topos dos postes da F2 (`f9305b8`). As seções anteriores registram os ensaios das frentes antes da integração.
+
+Na varredura das pás, a primeira roleta que precisa de posições preenche o `Float64Array` com os números devolvidos por `posicaoEm`. Se uma pá desloca uma bolinha, a posição dela é invalidada para a próxima roleta reler o valor já arredondado pelo Rapier. `velocidadeEm` e `posicaoEm` usam o mesmo objeto temporário. Em todo o passo, cada posição ou velocidade é consumida antes da próxima leitura nesse objeto. Os auxiliares que ainda chamam os getters públicos recebem vetores independentes.
+
+### Prova e reprodução
+
+```sh
+taskset -c 2 node bancada/conferir.mjs comparar . bancada/referencia-c0bf620.json
+taskset -c 2 node bancada/conferir.mjs comparar . bancada/referencia-c0bf620-extra.json
+taskset -c 2 node bancada/ab.mjs /caminho/original . 2 cima1,cima2,cima3,cima4 200,1000 20 5
+
+taskset -c 4-11 node bancada/desenho.mjs --acao pixels --base c0bf620
+taskset -c 4-11 node bancada/desenho.mjs --acao pixels --base c0bf620 --dpr 2 --pistas cima3,cima4 --cameras perto,cano
+
+CHROMIUM_GPU=vulkan PLAYWRIGHT_MODULE=/caminho/node_modules/playwright \
+  taskset -c 4-11 node bancada/worker.mjs http://127.0.0.1:PORTA/original/ http://127.0.0.1:PORTA/otimizado/ tudo 8 2
+```
+
+Para os comandos que recebem o original, use `git archive c0bf620` extraído em seu próprio diretório. Para o Chromium, sirva essa cópia e o checkout de `otimizado` no mesmo servidor estático. As URLs dos dois diretórios terminam com barra. Para o ensaio de desenho, `PLAYWRIGHT` pode apontar para o mesmo pacote local. As medições do Testar usam as versões sem a instrumentação da página de comparação.
+
+O conferidor deu **OK: tudo idêntico ao original** nos oito casos oficiais e nos seis extras. O verificador de desenho encontrou **zero pixels diferentes** em 384 comparações a DPR 1 e 192 a DPR 2, com Canvas acelerado e por software. Foram comparados os bytes RGBA do canvas nos modos simples e 3D, em passos congelados, com variação de câmera, interpolação e cache.
+
+### Física no Node
+
+Node v26.13.1 na CPU 2. Cinco pares por combinação, cada execução em um processo novo. Foram 20 s de simulação após a largada, 1.200 passos, com semente `123456789`. As setas indicam original → otimizado. Tempos e contagens são medianas dos cinco pares. A coluna de ganho traz a mediana e a faixa dos ganhos calculados par a par. As assinaturas bateram nos 40 pares.
+
+| Pista / bolinhas | Passo médio (ms) | p50 (ms) | p95 (ms) | p99 (ms) | Passos > 16,7 ms | Ganho p50 por par | Assinatura |
+|---|---:|---:|---:|---:|---:|---:|---|
+| cima1/200 | 1,492 → 1,188 | 1,003 → 0,689 | 4,099 → 3,738 | 7,532 → 7,296 | 2,0 → 1,0 | 33,4% [26,5%–34,9%] | `bbe33a21` |
+| cima1/1000 | 6,848 → 5,443 | 5,928 → 4,538 | 13,782 → 11,780 | 22,298 → 19,497 | 34,0 → 19,0 | 23,4% [16,2%–36,9%] | `d702bd76` |
+| cima2/200 | 1,406 → 1,240 | 0,963 → 0,715 | 3,567 → 4,016 | 6,786 → 7,251 | 1,0 → 1,0 | 25,6% [23,7%–30,8%] | `4ce1a030` |
+| cima2/1000 | 6,414 → 4,810 | 5,827 → 4,185 | 11,227 → 9,592 | 20,096 → 16,118 | 23,0 → 11,0 | 27,9% [23,7%–32,3%] | `839d54af` |
+| cima3/200 | 1,453 → 1,154 | 1,076 → 0,773 | 3,820 → 3,038 | 7,391 → 7,344 | 1,0 → 2,0 | 25,8% [21,2%–36,8%] | `442f2b16` |
+| cima3/1000 | 6,962 → 4,971 | 6,396 → 4,340 | 11,889 → 10,205 | 21,293 → 17,238 | 35,0 → 14,0 | 32,1% [19,7%–39,2%] | `c781293c` |
+| cima4/200 | 2,853 → 1,435 | 2,439 → 1,027 | 5,171 → 3,154 | 9,750 → 7,857 | 3,0 → 1,0 | 55,2% [51,2%–61,1%] | `5ff73d4c` |
+| cima4/1000 | 14,673 → 7,156 | 13,775 → 6,223 | 19,946 → 14,860 | 37,097 → 24,759 | 100,0 → 45,0 | 54,2% [52,2%–57,3%] | `e5fbc72c` |
+
+### Pincel cego em 3D
+
+Ensaio isolado entre `775333f` (Proxy) e a versão com o mesmo código e apenas o estado manual do pincel de `f9305b8`. Chromium com GPU, CPUs 4–11, Maratona no passo 180, 30 quadros de aquecimento e 120 medidos por lado. Três pares por caso, com a ordem invertida no segundo. Os tempos são medianas por versão, e o ganho de cada par usa o tempo de desenho.
+
+| Bolinhas | Câmera | Desenho médio (ms) | Ganho por par | rAF médio (ms) |
+|---:|---|---:|---:|---:|
+| 200 | perto | 9,64 → 7,17 | 26,5% / 25,6% / 28,6% | 16,67 → 16,67 |
+| 200 | toda | 6,06 → 6,13 | 3,5% / -1,1% / 0,9% | 16,67 → 16,67 |
+| 200 | cano | 13,11 → 11,45 | 22,3% / 12,7% / 17,9% | 19,72 → 18,06 |
+| 1000 | perto | 12,79 → 9,61 | 27,8% / 23,2% / 29,5% | 26,80 → 23,05 |
+| 1000 | toda | 19,70 → 18,99 | 11,7% / 6,9% / 3,6% | 22,50 → 21,53 |
+| 1000 | cano | 13,68 → 14,10 | -12,7% / -3,1% / 23,5% | 20,55 → 21,11 |
+
+O estado manual entrou em `d638792`. De perto com 1.000 bolinhas, os três pares reduziram o tempo de desenho em 23,2% a 29,5%, e a mediana do intervalo de quadros foi de 26,80 para 23,05 ms. O caso junto ao canhão com 1.000 bolinhas oscilou mais. Se o desenho de uma roleta ou de um canhão mudar, as atribuições manuais em `desenho.js` podem divergir em silêncio. A revisão deve conferir o estado que sobra no pincel e repetir o teste de pixels nas câmeras de perto e junto ao canhão.
+
+Para repetir o ensaio, use o mesmo script do desenho. Inverta `--base` e `--alvo` no segundo par.
+
+```sh
+taskset -c 4-11 node bancada/desenho.mjs --base 775333f --alvo d638792 \
+  --raster gpu --pistas cima4 --cameras perto,toda,cano --modos 3d --quadros 120 --aquecer 30
+```
+
+### Página estática de comparação
+
+Na branch `pages`, o `index.html` abre duas cópias do Testar com a mesma pista, quantidade, modo e semente `123456789`. A configuração inicial usa Maratona, 1.000 bolinhas e modo simples. O seletor de pista oferece as quatro oficiais, e o Worker pode ser habilitado no lado otimizado. O botão de largada espera os dois lados pintarem o primeiro quadro e usa o mesmo relógio para iniciar os dois no passo 0.
+
+Os contadores usam uma janela móvel de dois segundos. O FPS vem da cadência do `requestAnimationFrame`. A média e o p95 em ms/quadro medem o trabalho síncrono de cada Testar na thread principal. O percentual de tempo real é `100 × passos / (60 × segundos)`. A assinatura da física é coletada no passo 0 e a cada 60 passos. A página compara as duas no último passo em comum. Os iframes dividem recursos, por isso as medidas do navegador acima são feitas com um lado por vez.
+
+No diretório `original/`, só o `externo.js` difere de `c0bf620`. O gancho para `?demo=…` abre o Testar com a pista e a semente escolhidas, espera a largada da página de comparação e envia tempo dos quadros, passos e assinaturas. Os módulos de física e desenho e os demais arquivos são os blobs originais. No diretório `otimizado/`, há o mesmo gancho e o transporte opcional das assinaturas no retrato do Worker, calculadas dentro dele no passo exato. A demo usa caminhos relativos e funciona sob o prefixo do repositório com os cabeçalhos padrão de um servidor estático.
+
+```sh
+python3 -m http.server 42817 --bind 127.0.0.1
+PLAYWRIGHT_MODULE=/caminho/node_modules/playwright \
+  taskset -c 4-11 node bancada/pages.mjs http://127.0.0.1:42817/
+```
+
+O teste local serviu o site no subcaminho `/gude-gude-editor/` em `127.0.0.1`. Confirmou o primeiro quadro dos dois lados, a mesma hora de largada no passo 0, os oito contadores em movimento e assinaturas iguais no passo 60. Passou na Maratona com 1.000 bolinhas em modo simples e no Circuito Espacial com 200 em 3D e Worker no otimizado. Os dois casos rodaram sem isolamento de origem, erros de página ou pedidos externos. Conferência de arquivos contra `git archive` confirmou que o único blob mudado na cópia original é `externo.js`.

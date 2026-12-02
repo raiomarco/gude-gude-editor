@@ -3,9 +3,10 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
-const [original, atual, modo = "tudo", segundos = "15"] = process.argv.slice(2);
-if (!original || !atual || !["tudo", "prova", "quadros"].includes(modo) || !(Number(segundos) > 0)) {
-  console.error("Uso: node bancada/worker.mjs <URL-original/> <URL-atual/> [tudo|prova|quadros] [segundos]");
+const [original, atual, modo = "tudo", segundos = "15", repeticoes = "1"] = process.argv.slice(2);
+if (!original || !atual || !["tudo", "prova", "quadros"].includes(modo) || !(Number(segundos) > 0) ||
+    !/^\d+$/.test(repeticoes) || Number(repeticoes) < 1) {
+  console.error("Uso: node bancada/worker.mjs <URL-original/> <URL-atual/> [tudo|prova|quadros] [segundos] [repetições]");
   process.exit(2);
 }
 const require = createRequire(import.meta.url);
@@ -16,7 +17,7 @@ const args = process.env.CHROMIUM_GPU === "vulkan" ? [
 const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", args });
 const semente = 123456789, pistas = ["cima1", "cima4"], quantidades = [200, 1000];
 
-async function medir(pista, quantas, visual, worker) {
+async function medir(pista, quantas, visual, versao, worker, rodada) {
   const pagina = await navegador.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   try {
     await pagina.addInitScript((s) => {
@@ -50,23 +51,36 @@ async function medir(pista, quantas, visual, worker) {
       const resposta = await rota.fetch();
       await rota.fulfill({ response: resposta, body: (await resposta.text()) + "\nwindow.abrirTesteF4 = aoTestar;\n" });
     });
-    await pagina.goto(worker ? new URL("?worker=1", atual).href : original);
+    const url = new URL(versao === "original" ? original : atual);
+    if (worker) url.searchParams.set("worker", "1");
+    await pagina.goto(url.href);
     const erroDePista = await pagina.evaluate(async ({ pista, quantas }) => {
       const { PISTAS_OFICIAIS } = await import("./blocos.js");
-      window.testeDoEditor.pausado = true;
+      const teste = window.testeDoEditor;
+      teste.pausado = true;
+      let sim = null;
+      // (02/12) Conta do Testar até o motor estar pronto, sem esperar a
+      // próxima pintura nem incluir o tempo de abrir a página do editor.
+      Object.defineProperty(teste, "sim", {
+        get: () => sim,
+        set: (valor) => { sim = valor; if (valor) window.msParaTestar = performance.now() - inicio; },
+      });
       document.getElementById("teste-quantas").value = quantas;
+      const inicio = performance.now();
       return window.abrirTesteF4(PISTAS_OFICIAIS[pista], () => {});
     }, { pista, quantas });
     assert.equal(erroDePista, null);
     await pagina.waitForFunction(() => window.testeDoEditor.sim);
     assert.equal(await pagina.evaluate(() => !!window.testeDoEditor.motor), worker);
     assert.equal(await pagina.evaluate(() => window.testeDoEditor.sim.bolinhas.length), quantas);
+    const criarMs = await pagina.evaluate(() => window.msParaTestar);
+    assert.ok(criarMs > 0);
     if (visual === "3d") await pagina.locator('[data-modo="3d"]').click();
     await pagina.evaluate(() => {
       document.getElementById("teste-largar").click();
       window.testeDoEditor.pausado = false;
     });
-    await pagina.waitForTimeout(3000);
+    await pagina.waitForTimeout(2000);
     const quadros = await pagina.evaluate(async (ms) => {
       window.f4Quadros = [];
       await new Promise((ok) => setTimeout(ok, ms));
@@ -76,13 +90,15 @@ async function medir(pista, quantas, visual, worker) {
     assert.ok(quadros.length > 1);
     const [primeiro, ...medidos] = quadros, ultimo = medidos.at(-1);
     const duracao = (ultimo.agora - primeiro.agora) / 1000;
-    const tempos = medidos.map((q) => q.ms).sort((a, b) => a - b);
-    const percentil = (p) => tempos[Math.ceil(tempos.length * p) - 1];
-    const perdidos = medidos.filter((q, i) => q.agora - quadros[i].agora >= 25).length;
+    const resumir = (amostras) => {
+      const a = [...amostras].sort((x, y) => x - y);
+      const percentil = (p) => a[Math.ceil(a.length * p) - 1];
+      return { p50: percentil(.50), p95: percentil(.95), p99: percentil(.99), acimaDe167: a.filter(ms => ms > 16.7).length };
+    };
+    const intervalos = medidos.map((q, i) => Math.round((q.agora - quadros[i].agora) * 1000) / 1000);
     const passos = ultimo.passos - primeiro.passos;
-    return { pista, quantas, visual, worker, duracao, quadros: tempos.length, fps: tempos.length / duracao,
-      p50: percentil(0.50), p95: percentil(0.95), p99: percentil(0.99),
-      acimaDe167: tempos.filter((ms) => ms > 16.7).length, intervalosDe25: perdidos, passos,
+    return { pista, quantas, visual, versao, worker, rodada, criarMs, duracao, quadros: medidos.length, fps: medidos.length / duracao,
+      intervalo: resumir(intervalos), trabalho: resumir(medidos.map(q => q.ms)), intervalosDe25: intervalos.filter(ms => ms >= 25).length, passos,
       tempoReal: passos / (60 * duracao) * 100 };
   } finally {
     await pagina.close();
@@ -95,12 +111,14 @@ async function provar() {
     await pagina.goto(atual);
     for (const pista of pistas) for (const quantas of quantidades) {
       const resultado = await pagina.evaluate(async ({ original, pista, quantas, semente }) => {
-        const { PISTAS_OFICIAIS, montarPista } = await import(new URL("blocos.js", original));
-        const F = await import(new URL("fisica.js", original));
-        const RAPIER = (await import(new URL("rapier2d-compat-0.14.0.es.js", original))).default;
-        await RAPIER.init();
+        const { PISTAS_OFICIAIS, montarPista } = await import("./blocos.js");
+        const F = await import("./fisica.js"), O = await import(new URL("fisica.js", original));
+        const RAPIER = (await import("./rapier2d-compat-0.14.0.es.js")).default;
+        const RAPIEROriginal = (await import(new URL("rapier2d-compat-0.14.0.es.js", original))).default;
+        await Promise.all([RAPIER.init(), RAPIEROriginal.init()]);
         const geometria = montarPista(PISTAS_OFICIAIS[pista], { quantas: 1000 }).pista, opcoes = { quantas, semente };
         const local = F.criarSimulacao(RAPIER, geometria, opcoes);
+        const base = O.criarSimulacao(RAPIEROriginal, geometria, opcoes);
         const worker = new Worker(new URL("./teste-worker.js", location.href), { type: "module" });
         const pedir = (m, transferidos = []) => new Promise((resolver, rejeitar) => {
           worker.onmessage = ({ data }) => data.acao === "falhou" ? rejeitar(new Error(data.mensagem)) : resolver(data);
@@ -122,14 +140,18 @@ async function provar() {
             }
           }
           const resposta = await pedir({ acao: "assinatura" });
-          return { pista, quantas, passos: resposta.passos, original: F.assinatura(local), worker: resposta.assinatura };
+          O.largar(base);
+          for (let i = 0; i < resposta.passos; i++) O.passo(base);
+          return { pista, quantas, passos: resposta.passos, original: O.assinatura(base), principal: F.assinatura(local), worker: resposta.assinatura };
         } finally {
           worker.terminate();
           F.liberar(local);
+          O.liberar(base);
         }
       }, { original, pista, quantas, semente });
       assert.equal(resultado.passos, 600);
       assert.equal(resultado.worker, resultado.original);
+      assert.equal(resultado.worker, resultado.principal);
       console.log(JSON.stringify(resultado));
     }
   } finally {
@@ -140,11 +162,19 @@ async function provar() {
 try {
   const cdp = await navegador.newBrowserCDPSession();
   const { gpu } = await cdp.send("SystemInfo.getInfo");
-  console.log(JSON.stringify({ canvas: gpu.featureStatus["2d_canvas"], raster: gpu.featureStatus.rasterization, renderer: gpu.auxAttributes.glRenderer }));
+  const canvas = gpu.featureStatus["2d_canvas"], renderer = gpu.auxAttributes.glRenderer;
+  console.log(JSON.stringify({ chromium: navegador.version(), canvas, raster: gpu.featureStatus.rasterization, renderer }));
+  if (process.env.CHROMIUM_GPU === "vulkan") {
+    assert.equal(canvas, "enabled", "O Canvas 2D precisa estar acelerado para esta rodada");
+    assert.match(renderer, /vulkan/i);
+    assert.doesNotMatch(renderer, /swiftshader|llvmpipe/i);
+  }
   if (modo !== "quadros") await provar();
   if (modo !== "prova") for (const pista of pistas) for (const quantas of quantidades) {
-    for (const visual of ["simples", "3d"]) for (const worker of [false, true]) {
-      console.log(JSON.stringify(await medir(pista, quantas, visual, worker)));
+    for (const visual of ["simples", "3d"]) for (let rodada = 1; rodada <= Number(repeticoes); rodada++) {
+      const ordem = [["original", false], ["otimizado", false], ["otimizado", true]];
+      if (rodada % 2 === 0) ordem.reverse();
+      for (const [versao, worker] of ordem) console.log(JSON.stringify(await medir(pista, quantas, visual, versao, worker, rodada)));
     }
   }
 } finally {
