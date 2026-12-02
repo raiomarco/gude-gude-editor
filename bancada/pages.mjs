@@ -27,6 +27,10 @@ try {
       await pagina.locator("#worker").check();
     }
     await pagina.waitForFunction(() => !document.querySelector("#largar").disabled, null, { timeout: 35000 });
+    const fotosDasPistas = () => pagina.evaluate(() => [...document.querySelectorAll("iframe")].map(
+      ({ contentWindow: w }) => JSON.stringify(w.testeDoEditor.pista)));
+    const pistasNaLargada = await fotosDasPistas();
+    assert.equal(pistasNaLargada[0], pistasNaLargada[1]);
     const lados = await pagina.evaluate(() => [...document.querySelectorAll("iframe")].map(({ contentWindow: w }) => {
       const { sim, modo, motor } = w.testeDoEditor;
       return { bolinhas: sim.bolinhas.length, passos: sim.passos, modo, worker: !!motor, isolado: w.crossOriginIsolated };
@@ -55,6 +59,7 @@ try {
     const mostrados = await pagina.locator("[data-medida]").allTextContents();
     assert.equal(mostrados.length, 8);
     assert.ok(mostrados.every(texto => Number.parseFloat(texto.replace(",", ".")) > 0));
+    assert.deepEqual(await fotosDasPistas(), pistasNaLargada);
     assert.deepEqual(erros, []);
     assert.deepEqual(externas, []);
     console.log(JSON.stringify({ worker, mostrados, comparacao: await pagina.locator("#comparacao").innerText() }));

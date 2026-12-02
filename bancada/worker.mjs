@@ -59,6 +59,8 @@ async function medir(pista, quantas, visual, versao, worker, rodada) {
       const teste = window.testeDoEditor;
       teste.pausado = true;
       let sim = null;
+      let inicio;
+      window.cronometrarCriacaoF4 = () => { inicio = performance.now(); window.msParaTestar = null; };
       // (02/12) Conta do Testar até o motor estar pronto, sem esperar a
       // próxima pintura nem incluir o tempo de abrir a página do editor.
       Object.defineProperty(teste, "sim", {
@@ -66,7 +68,7 @@ async function medir(pista, quantas, visual, versao, worker, rodada) {
         set: (valor) => { sim = valor; if (valor) window.msParaTestar = performance.now() - inicio; },
       });
       document.getElementById("teste-quantas").value = quantas;
-      const inicio = performance.now();
+      window.cronometrarCriacaoF4();
       return window.abrirTesteF4(PISTAS_OFICIAIS[pista], () => {});
     }, { pista, quantas });
     assert.equal(erroDePista, null);
@@ -97,7 +99,29 @@ async function medir(pista, quantas, visual, versao, worker, rodada) {
     };
     const intervalos = medidos.map((q, i) => Math.round((q.agora - quadros[i].agora) * 1000) / 1000);
     const passos = ultimo.passos - primeiro.passos;
-    return { pista, quantas, visual, versao, worker, rodada, criarMs, duracao, quadros: medidos.length, fps: medidos.length / duracao,
+    let recriarMs = null;
+    if (pista === "cima4") {
+      await pagina.evaluate(() => {
+        window.f4Quadros = null;
+        const teste = window.testeDoEditor;
+        window.pistaAntesDeRecomecar = teste.pista;
+        window.simAntesDeRecomecar = teste.sim;
+        window.motorAntesDeRecomecar = teste.motor;
+        teste.pausado = true;
+        window.cronometrarCriacaoF4();
+        document.getElementById("teste-recomecar").click();
+      });
+      await pagina.waitForFunction(() => window.msParaTestar !== null);
+      recriarMs = await pagina.evaluate(() => window.msParaTestar);
+      assert.ok(recriarMs > 0);
+      assert.equal(await pagina.evaluate(() => !!window.testeDoEditor.motor), worker);
+      assert.ok(await pagina.evaluate(() =>
+        window.testeDoEditor.pista === window.pistaAntesDeRecomecar &&
+        window.testeDoEditor.sim !== window.simAntesDeRecomecar &&
+        (!window.testeDoEditor.motor || window.testeDoEditor.motor !== window.motorAntesDeRecomecar)));
+      assert.deepEqual(erros, []);
+    }
+    return { pista, quantas, visual, versao, worker, rodada, criarMs, recriarMs, duracao, quadros: medidos.length, fps: medidos.length / duracao,
       intervalo: resumir(intervalos), trabalho: resumir(medidos.map(q => q.ms)), intervalosDe25: intervalos.filter(ms => ms >= 25).length, passos,
       tempoReal: passos / (60 * duracao) * 100 };
   } finally {

@@ -572,7 +572,13 @@ em tela inclui reanálise, câmera e desenho além do trecho cronometrado.
 
 Na varredura das pás, a primeira roleta que precisa de posições preenche o `Float64Array` com os números devolvidos por `posicaoEm`. Se uma pá desloca uma bolinha, a posição dela é invalidada para a próxima roleta reler o valor já arredondado pelo Rapier. `velocidadeEm` e `posicaoEm` usam o mesmo objeto temporário. Em todo o passo, cada posição ou velocidade é consumida antes da próxima leitura nesse objeto. Os auxiliares que ainda chamam os getters públicos recebem vetores independentes.
 
+Na F12, a grade esparsa mantém os blocos de 8 × 8 e o `WeakMap` usa a pista montada como chave. A integração mantém a pista e seus arrays como somente leitura. No editor, a ordem dos checkpoints é calculada em uma cópia, a câmera lê os pisos e o placar e o desenho atualizam o estado do Testar. No Worker, as peças móveis do retrato são atualizadas na simulação ou na cópia usada para desenhar. Os arrays da pista são usados como geometria e para resolver referências a canhões e funis. A fumaça da demo conferiu também a igualdade da geometria serializada antes e depois de largar nas duas versões, com e sem Worker.
+
+Na thread principal, Recomeçar usa a mesma pista montada e o mesmo cache de preparação, com um mundo Rapier novo. Com `?worker=1`, Recomeçar termina o Worker antigo e cria outro. A thread principal mantém a pista montada, mas cada Worker recebe uma cópia por mensagem e monta seu próprio cache, do zero. Alterações futuras que passem a escrever na pista montada precisam produzir uma nova pista ou invalidar o cache.
+
 ### Prova e reprodução
+
+Rode os comandos desta seção no checkout de `otimizado`.
 
 ```sh
 taskset -c 2 node bancada/conferir.mjs comparar . bancada/referencia-c0bf620.json
@@ -596,14 +602,16 @@ Node v26.13.1 na CPU 2. Cinco pares por combinação, cada execução em um proc
 
 | Pista / bolinhas | Passo médio (ms) | p50 (ms) | p95 (ms) | p99 (ms) | Passos > 16,7 ms | Ganho p50 por par | Assinatura |
 |---|---:|---:|---:|---:|---:|---:|---|
-| cima1/200 | 1,492 → 1,188 | 1,003 → 0,689 | 4,099 → 3,738 | 7,532 → 7,296 | 2,0 → 1,0 | 33,4% [26,5%–34,9%] | `bbe33a21` |
-| cima1/1000 | 6,848 → 5,443 | 5,928 → 4,538 | 13,782 → 11,780 | 22,298 → 19,497 | 34,0 → 19,0 | 23,4% [16,2%–36,9%] | `d702bd76` |
-| cima2/200 | 1,406 → 1,240 | 0,963 → 0,715 | 3,567 → 4,016 | 6,786 → 7,251 | 1,0 → 1,0 | 25,6% [23,7%–30,8%] | `4ce1a030` |
-| cima2/1000 | 6,414 → 4,810 | 5,827 → 4,185 | 11,227 → 9,592 | 20,096 → 16,118 | 23,0 → 11,0 | 27,9% [23,7%–32,3%] | `839d54af` |
-| cima3/200 | 1,453 → 1,154 | 1,076 → 0,773 | 3,820 → 3,038 | 7,391 → 7,344 | 1,0 → 2,0 | 25,8% [21,2%–36,8%] | `442f2b16` |
-| cima3/1000 | 6,962 → 4,971 | 6,396 → 4,340 | 11,889 → 10,205 | 21,293 → 17,238 | 35,0 → 14,0 | 32,1% [19,7%–39,2%] | `c781293c` |
-| cima4/200 | 2,853 → 1,435 | 2,439 → 1,027 | 5,171 → 3,154 | 9,750 → 7,857 | 3,0 → 1,0 | 55,2% [51,2%–61,1%] | `5ff73d4c` |
-| cima4/1000 | 14,673 → 7,156 | 13,775 → 6,223 | 19,946 → 14,860 | 37,097 → 24,759 | 100,0 → 45,0 | 54,2% [52,2%–57,3%] | `e5fbc72c` |
+| cima1/200 | 1,346 → 1,083 | 0,947 → 0,630 | 3,416 → 3,058 | 6,654 → 7,140 | 2,0 → 1,0 | 33,5% [24,7%–44,9%] | `bbe33a21` |
+| cima1/1000 | 6,556 → 5,062 | 5,393 → 4,154 | 13,834 → 11,275 | 22,689 → 18,282 | 37,0 → 16,0 | 24,0% [19,6%–30,0%] | `d702bd76` |
+| cima2/200 | 1,462 → 1,288 | 0,979 → 0,748 | 3,710 → 4,003 | 6,554 → 7,241 | 1,0 → 2,0 | 22,6% [4,8%–34,4%] | `4ce1a030` |
+| cima2/1000 | 6,689 → 5,074 | 6,039 → 4,558 | 11,739 → 9,956 | 18,691 → 17,320 | 22,0 → 12,0 | 24,2% [15,4%–39,9%] | `839d54af` |
+| cima3/200 | 1,448 → 1,157 | 1,049 → 0,779 | 3,671 → 3,258 | 7,620 → 7,147 | 1,0 → 1,0 | 28,4% [20,7%–30,0%] | `442f2b16` |
+| cima3/1000 | 7,140 → 5,265 | 6,588 → 4,532 | 12,339 → 11,139 | 22,486 → 18,074 | 31,0 → 15,0 | 31,6% [24,3%–35,5%] | `c781293c` |
+| cima4/200 | 2,588 → 1,427 | 2,183 → 1,010 | 4,599 → 3,088 | 10,027 → 8,714 | 2,0 → 3,0 | 53,7% [51,7%–57,4%] | `5ff73d4c` |
+| cima4/1000 | 14,078 → 6,647 | 13,388 → 5,907 | 18,241 → 13,186 | 34,406 → 21,388 | 75,0 → 27,0 | 55,2% [54,6%–58,1%] | `e5fbc72c` |
+
+O p50 caiu nos oito casos. Com 1.000 bolinhas na Maratona, passou de 13,388 para 5,907 ms. As caudas pioraram em alguns casos leves, entre eles o p95 de `cima2/200`, de 3,710 para 4,003 ms.
 
 ### Pincel cego em 3D
 
@@ -626,6 +634,59 @@ Para repetir o ensaio, use o mesmo script do desenho. Inverta `--base` e `--alvo
 taskset -c 4-11 node bancada/desenho.mjs --base 775333f --alvo d638792 \
   --raster gpu --pistas cima4 --cameras perto,toda,cano --modos 3d --quadros 120 --aquecer 30
 ```
+
+### Chromium com GPU
+
+Chromium 157.0.8103.38 headless no surge, CPUs 4–11, viewport de 1.280 × 720, DPR 1 e câmera mostrando a pista toda. O Canvas 2D e a rasterização estavam acelerados pela RTX 4090 Laptop via ANGLE/Vulkan, com `--enable-gpu --use-gl=angle --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface`.
+
+Cada configuração rodou em página própria após largar com semente `123456789`. Foram duas janelas de 8 s após 2 s de aquecimento, com ordem invertida na segunda. A coluna `rAF` mede o intervalo entre quadros. A coluna `Trabalho` mede a duração do callback na thread principal e, no Worker, soma nela o processamento dos retratos. O percentual de tempo real usa os passos efetivamente recebidos no intervalo. A contagem de intervalos acima de 16,7 ms também inclui pequenas variações em torno dos 60 Hz. O host e a GPU eram compartilhados.
+
+O Testar é chamado com a pista oficial inteira, inclusive na Maratona, que passa do limite de 200 blocos do código público. A medição de criação começa na entrada normal do Testar ou no clique de Recomeçar e termina com a nova simulação pronta, antes da próxima pintura. O teste também confere que Recomeçar mantém a pista e cria outra simulação, com outro Worker quando ativado.
+
+**Worker e thread principal no Chromium, passo 600**
+
+- `cima1/200` · `506235b6`
+- `cima1/1000` · `e7a0932e`
+- `cima4/200` · `2c7cd350`
+- `cima4/1000` · `dda8fb80`
+
+| Pista | Bolinhas | Modo | Versão | FPS | rAF p50 / p95 / p99 (ms) | rAF > 16,7 ms | Trabalho p50 / p95 / p99 (ms) | Trabalho > 16,7 ms | Tempo real |
+|---|---:|---|---|---:|---:|---:|---:|---:|---:|
+| cima1 | 200 | simples | Original | 60,0 | 16,7 / 16,7 / 16,8 | 19,0 | 1,5 / 2,2 / 2,6 | 0,0 | 100,0% |
+| cima1 | 200 | simples | Otimizado | 59,9 | 16,7 / 16,8 / 16,8 | 27,5 | 1,8 / 3,1 / 4,8 | 0,0 | 100,0% |
+| cima1 | 200 | simples | Worker | 60,0 | 16,7 / 16,7 / 16,8 | 18,5 | 0,4 / 0,6 / 0,7 | 0,0 | 100,0% |
+| cima1 | 200 | 3d | Original | 60,0 | 16,7 / 16,7 / 16,8 | 19,5 | 1,9 / 2,4 / 3,0 | 0,0 | 100,0% |
+| cima1 | 200 | 3d | Otimizado | 60,0 | 16,7 / 16,7 / 16,8 | 20,0 | 1,8 / 2,4 / 3,0 | 0,0 | 99,8% |
+| cima1 | 200 | 3d | Worker | 60,0 | 16,7 / 16,7 / 16,8 | 20,5 | 1,1 / 1,6 / 3,0 | 0,0 | 100,0% |
+| cima1 | 1000 | simples | Original | 59,9 | 16,7 / 16,8 / 16,8 | 25,5 | 7,6 / 9,6 / 11,8 | 0,5 | 100,0% |
+| cima1 | 1000 | simples | Otimizado | 60,0 | 16,7 / 16,7 / 16,8 | 22,5 | 6,3 / 8,1 / 11,1 | 0,0 | 100,0% |
+| cima1 | 1000 | simples | Worker | 60,0 | 16,7 / 16,7 / 16,8 | 19,0 | 0,6 / 0,9 / 1,1 | 0,0 | 100,0% |
+| cima1 | 1000 | 3d | Original | 44,2 | 16,8 / 33,4 / 41,7 | 133,0 | 10,4 / 22,0 / 27,2 | 75,0 | 100,0% |
+| cima1 | 1000 | 3d | Otimizado | 47,1 | 16,7 / 33,4 / 33,4 | 116,0 | 9,5 / 17,7 / 20,4 | 32,5 | 99,9% |
+| cima1 | 1000 | 3d | Worker | 57,4 | 16,7 / 25,0 / 33,3 | 45,5 | 3,9 / 5,7 / 6,7 | 0,0 | 99,7% |
+| cima4 | 200 | simples | Original | 16,2 | 58,4 / 75,1 / 108,4 | 129,5 | 22,2 / 28,5 / 35,9 | 127,5 | 90,6% |
+| cima4 | 200 | simples | Otimizado | 24,2 | 41,6 / 50,1 / 50,1 | 194,0 | 4,2 / 6,4 / 8,6 | 0,0 | 99,9% |
+| cima4 | 200 | simples | Worker | 25,9 | 33,4 / 50,0 / 50,1 | 207,5 | 1,1 / 1,8 / 1,9 | 0,0 | 99,7% |
+| cima4 | 200 | 3d | Original | 47,5 | 16,7 / 33,4 / 33,4 | 109,5 | 9,7 / 13,8 / 18,8 | 8,0 | 99,9% |
+| cima4 | 200 | 3d | Otimizado | 51,6 | 16,7 / 33,3 / 33,4 | 76,5 | 8,5 / 11,4 / 15,2 | 3,0 | 100,0% |
+| cima4 | 200 | 3d | Worker | 53,8 | 16,7 / 33,3 / 33,4 | 69,0 | 7,1 / 9,3 / 11,3 | 0,0 | 100,1% |
+| cima4 | 1000 | simples | Original | 9,2 | 108,3 / 133,4 / 150,0 | 73,5 | 65,1 / 80,2 / 96,9 | 73,5 | 61,1% |
+| cima4 | 1000 | simples | Otimizado | 13,2 | 75,0 / 91,7 / 100,1 | 105,0 | 33,3 / 43,6 / 48,6 | 102,5 | 84,1% |
+| cima4 | 1000 | simples | Worker | 22,4 | 50,0 / 50,1 / 58,4 | 179,0 | 1,4 / 2,4 / 2,9 | 0,0 | 99,7% |
+| cima4 | 1000 | 3d | Original | 15,6 | 66,7 / 83,4 / 100,0 | 125,5 | 60,5 / 80,4 / 88,6 | 125,5 | 91,0% |
+| cima4 | 1000 | 3d | Otimizado | 19,9 | 50,0 / 75,1 / 100,0 | 159,5 | 44,6 / 73,0 / 90,9 | 159,5 | 95,2% |
+| cima4 | 1000 | 3d | Worker | 37,4 | 25,0 / 33,4 / 50,0 | 180,0 | 21,9 / 30,9 / 37,8 | 300,0 | 99,5% |
+
+#### Criação da simulação na Maratona
+
+Mediana e faixa [mín–máx] de quatro medições por configuração.
+
+| Bolinhas | Ação | Original (s) | Otimizado (s) | Worker (s) |
+|---:|---|---:|---:|---:|
+| 200 | Testar | 5,05 [4,64–5,39] | 0,61 [0,54–0,75] | 0,64 [0,63–0,65] |
+| 200 | Recomeçar | 5,21 [4,50–5,56] | 0,02 [0,02–0,02] | 0,52 [0,47–0,58] |
+| 1000 | Testar | 5,39 [5,15–5,49] | 0,69 [0,66–0,73] | 0,78 [0,72–0,81] |
+| 1000 | Recomeçar | 5,22 [4,88–5,35] | 0,03 [0,03–0,04] | 0,59 [0,53–0,65] |
 
 ### Página estática de comparação
 
