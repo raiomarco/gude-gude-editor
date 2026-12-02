@@ -2518,7 +2518,7 @@ function prepararSetas() {
 // algo que aparece mudou (câmera, pista, escolha, mouse, arrasto, tamanho,
 // tema, setas) ou quando há peça animada à vista (setas do turbo, pás da
 // roleta, tiro do canhão); por garantia, pelo menos 4 vezes por segundo.
-let ultimoDesenho = { chave: "", quando: 0, analise: null };
+let ultimoDesenho = { chave: "", quando: 0, analise: null, checkpoints: null };
 function animacaoNaTela(p) {
   if (!p) return false;
   const r = tela.getBoundingClientRect(), [x1, y1] = paraMundo(0, 0), [x2, y2] = paraMundo(r.width, r.height);
@@ -2530,9 +2530,13 @@ function animacaoNaTela(p) {
 }
 function precisaDesenhar(agora) {
   const a = arraste ? `${arraste.tipo}|${arraste.fim || ""}` : "";
-  const chave = `${cam.x}|${cam.y}|${cam.zoom}|${tela.width}|${tela.height}|${[...marcados].join(",")}|${pairando}|${a}|${mouseNaTela}|${rascunho.tema}|${$("ed-setas").checked}|${travada}|${JSON.stringify(rascunho.checkpoints || null)}|${bandeiraEscolhida}|${arrasteDaBandeira ? arrasteDaBandeira.sx + "," + arrasteDaBandeira.sy : ""}`;
-  const mudou = chave !== ultimoDesenho.chave || analise !== ultimoDesenho.analise || agora - ultimoDesenho.quando > 250 || animacaoNaTela(analise && analise.pista);
-  if (mudou) ultimoDesenho = { chave, quando: agora, analise };
+  const chave = `${cam.x}|${cam.y}|${cam.zoom}|${tela.width}|${tela.height}|${[...marcados].join(",")}|${pairando}|${a}|${mouseNaTela}|${rascunho.tema}|${$("ed-setas").checked}|${travada}|${bandeiraEscolhida}|${arrasteDaBandeira ? arrasteDaBandeira.sx + "," + arrasteDaBandeira.sy : ""}`;
+  // 02/12: pôr, mover ou tirar bandeira troca a lista inteira. A peça se
+  // mexeu? A análise muda e já manda desenhar a bandeira no lugar novo.
+  const checkpoints = rascunho.checkpoints;
+  const mudou = chave !== ultimoDesenho.chave || analise !== ultimoDesenho.analise || checkpoints !== ultimoDesenho.checkpoints ||
+    agora - ultimoDesenho.quando > 250 || animacaoNaTela(analise && analise.pista);
+  if (mudou) ultimoDesenho = { chave, quando: agora, analise, checkpoints };
   return mudou;
 }
 function quadro(agora = performance.now()) {
