@@ -407,21 +407,34 @@ function bandeiraNoTeste(cx, cy) {
   for (const b of bandeirasDoTeste(teste.sim)) { const [sx, sy] = naTelaDoTeste(...b.p); if (cx >= sx - 12 && cx <= sx + 70 && cy >= sy - 70 && cy <= sy + 10) return b.qual; }
   return null;
 }
+// (02/12) Guarda os caminhos no mundo: a câmera pode andar à vontade sem
+// remontar ponto por ponto a pista. O chão e o recorte do turbo usam o mesmo caminho.
+const caminhosSimples = new WeakMap();
+function caminhosDaPistaSimples(p) {
+  let c = caminhosSimples.get(p);
+  if (c) return c;
+  const pisos = new Path2D(), paredes = new Path2D(), postes = new Path2D();
+  for (const q of p.pisos) { pisos.moveTo(...q[0]); for (let i = 1; i < q.length; i++) pisos.lineTo(...q[i]); pisos.closePath(); }
+  for (const [x1, y1, x2, y2] of p.paredes) { paredes.moveTo(x1, y1); paredes.lineTo(x2, y2); }
+  for (const [x, y, r] of p.postes) { postes.moveTo(x + r, y); postes.arc(x, y, r, 0, Math.PI * 2); }
+  c = { pisos, paredes, postes };
+  caminhosSimples.set(p, c);
+  return c;
+}
 // SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
 function desenharSimples(sim, fracao, dpr, agora) {
   const p = teste.pista, paleta = paletaDoTema(p.tema), cam = teste.cam, z = cam.zoom * dpr, w = tela.width, h = tela.height;
+  const caminhos = caminhosDaPistaSimples(p);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
   ctx.fillStyle = css(paleta.terreno); ctx.fillRect(0, 0, w, h);
   ctx.setTransform(z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z);
   ctx.lineJoin = "round"; ctx.lineCap = "round";
   ctx.fillStyle = css(paleta.chao); ctx.strokeStyle = css(paleta.chao); ctx.lineWidth = 24;
-  ctx.beginPath();
-  for (const q of p.pisos) { ctx.moveTo(...q[0]); for (let i = 1; i < q.length; i++) ctx.lineTo(...q[i]); ctx.closePath(); }
-  ctx.fill(); ctx.stroke();
+  ctx.fill(caminhos.pisos); ctx.stroke(caminhos.pisos);
   const segundos = agora / 1000;
   // (o turbo só aparece onde tem pista: recortado pelo chão — pedido do usuário, 30/11)
-  if (p.turbos.length) { ctx.save(); ctx.beginPath(); for (const q of p.pisos) { ctx.moveTo(...q[0]); for (let i = 1; i < q.length; i++) ctx.lineTo(...q[i]); ctx.closePath(); } ctx.clip(); }
+  if (p.turbos.length) { ctx.save(); ctx.clip(caminhos.pisos); }
   for (const t of p.turbos) {
     ctx.fillStyle = "rgba(245, 158, 11, 0.40)";
     ctx.beginPath(); t.poligono.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill();
@@ -435,13 +448,9 @@ function desenharSimples(sim, fracao, dpr, agora) {
   ctx.fillStyle = css(paleta.paredeTopo);
   for (const o of p.obstaculos) { ctx.beginPath(); o.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill(); }
   ctx.strokeStyle = css(paleta.paredeTopo); ctx.lineWidth = Math.max(10, 1.5 / cam.zoom);
-  ctx.beginPath();
-  for (const [x1, y1, x2, y2] of p.paredes) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
-  ctx.stroke();
+  ctx.stroke(caminhos.paredes);
   ctx.fillStyle = css(paleta.posteTopo);
-  ctx.beginPath();
-  for (const [x, y, r] of p.postes) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
-  ctx.fill();
+  ctx.fill(caminhos.postes);
   // BUMPER e CAIXA: a caixa só até quebrar; depois, os pedaços (como a física)
   const inteiras = (p.caixas || []).filter((_, i) => !sim.caixas || !sim.caixas[i] || sim.caixas[i].quebrou === null);
   desenharSoltosSimples(ctx, { bumpers: p.bumpers, caixas: inteiras }, paleta, cam.zoom, false);

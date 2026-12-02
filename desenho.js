@@ -875,10 +875,13 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   if (!pula.has("bolinhas") && sim.mortes && sim.mortes.length) desenharMortes(ctx, sim, bx, by, v.giro === "motor", vis, fracao);
   // (o topo das paredes e das pedras não é mais desenhado aqui: vai nos
   // ladrilhos, ver desenharTopoDasParedes; o topo dos pinos continua aqui)
-  const [qx, qy] = alto(v.poste);
+  const [qx, qy] = alto(v.poste), folgaDoPoste = 2 / z;
   for (const [x, y, r] of rec.postes) {
-    const t = topoDoPoste(d, r);
-    ctx.drawImage(t, x + qx - r - 1, y + qy - r - 1, (r + 1) * 2, (r + 1) * 2);
+    const t = topoDoPoste(d, r), cx = x + qx, cy = y + qy, f = r + 1 + folgaDoPoste;
+    // (02/12) O recorte grande evita procurar pinos a cada mexida da
+    // câmera. O recorte fino evita mandar para a placa os que nem aparecem.
+    if (cx + f < vis.x1 || cx - f > vis.x2 || cy + f < vis.y1 || cy - f > vis.y2) continue;
+    ctx.drawImage(t, cx - r - 1, cy - r - 1, (r + 1) * 2, (r + 1) * 2);
   }
   rotores.forEach((r, i) => desenharRotor(ctxDoRotor[i], r, d, fracao, alto, "topo"));
   desenharBumpers(ctx, pista, sim, d, alto, agoraNaFisica, vis, "topo");
