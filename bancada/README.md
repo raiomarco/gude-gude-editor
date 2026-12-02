@@ -265,6 +265,113 @@ As referências original e extra de `c0bf620` terminaram com **`OK: tudo idênti
 - [Amostras por segundo](mapa-caindo/) e [resumo de p50, p95, p99, picos de corte e orçamento](mapa-caindo/resumo-chromium.jsonl)
 - [Física no Node em 60 s](mapa-caindo/node-minuto.jsonl) e [controle com reconstrução integral](mapa-caindo/node-integral.jsonl)
 
+## F18 ladrilhos (02/12/2026)
+
+Sem parede da morte e sem mapa caindo, a câmera da Maratona já passa do orçamento. Na F10 (`0b22fd2`), com zoom 0,55, a câmera parada na largada custa 7,48 ms com a pista vazia e 7,95 ms com 1.000 bolinhas. Fazendo a mesma viagem da frente a 6.160 px/s, sobe para 45,59 e 47,19 ms. Ligando a queda otimizada, o mesmo trajeto custa 25,99 e 25,13 ms. Nesse último par muda também o renderizador, de ladrilhos para blocos.
+
+Mantendo o cache por bloco da F10 nos dois lados, o controle congela os cortes sem alterar o trajeto da câmera. A diferença entre as medianas mede o custo de andar e o saldo dos cortes, na mesma configuração de render.
+
+| Bolinhas | Parada, cortes congelados | Segue, cortes congelados | Segue, cortes ativos | Efeito da câmera | Saldo dos cortes |
+|---|---:|---:|---:|---:|---:|
+| 0 | 1,76 ms | 19,08 ms | 17,93 ms | +17,32 ms | −1,15 ms |
+| 1.000 | 2,06 ms | 21,08 ms | 18,66 ms | +19,02 ms | −2,42 ms |
+
+O custo dominante dos 25,8 ms históricos da F10 vem da viagem da câmera. O controle atribui cerca de 19 ms ao movimento com 1.000 bolinhas. Os cortes têm trabalho próprio, mensurado no perfil abaixo, e deixam menos mapa para desenhar. O saldo no quadro foi uma redução de 2,42 ms. A captura histórica desenhava mais vistas por amostra, então seus 25,8 ms ficam como referência histórica.
+
+### Perfil da Maratona vazia
+
+Mediana de três capturas do CDP `Profiler` e marcas de tempo no desenho da F10. Cada linha usa as 120 amostras depois do disparo. A coluna de cópias mede `drawImage` na tela. As rampas incluem as cópias entre suas próprias telas auxiliares. O tempo medido na chamada pode incluir espera pelo raster de comandos anteriores.
+
+| Média por quadro | Queda desligada | Queda otimizada |
+|---|---:|---:|
+| Imagens novas | 3,88 ladrilhos | 1,93 blocos, com sombra e plataforma |
+| Geração dessas imagens | 26,87 ms, 6,93 ms por ladrilho | 10,23 ms, 5,29 ms por bloco |
+| ↳ Seleção de peças | 2,06 ms | 0,005 ms |
+| ↳ Rampas | 22,11 ms | 8,94 ms |
+| ↳ Padrão do piso | 0,075 ms | 0,029 ms |
+| ↳ Sombras com `filter: blur` | Fora da geração. Os ladrilhos copiam a sombra pronta | 0,15 ms no cenário e 0,12 ms no piso |
+| Cópias na tela | 13,05 ms, 40,31 chamadas | 8,31 ms, 28,13 chamadas |
+| Atualização da vista após os cortes | — | 1,03 ms |
+| Recorte, turbos, pouso e demais operações | 2,8 ms | 1,7 ms |
+
+A amostragem do CDP atribui 66,8% do tempo dentro de `desenharQuadro` a `ladrilho` com a queda desligada e 47,9% a `pintarImagemDoBloco` com a queda ligada. A rampa aparece em 42,4% e 41,9%, respectivamente, já inclusa nessas funções. O limite de dois ladrilhos novos é do nível pedido e da antecipação de vizinhos. O fallback de 4× menos detalhe da F10 também gera ladrilhos quando falta cobertura, o que explica a média acima de dois.
+
+### Antes × depois em 3D
+
+Cada célula mostra **média / p95 / pico**, em ms, e **quadros acima de 16,7 ms** de 120. São medianas de três repetições pareadas. A terceira repetição da Maratona com 1.000 bolinhas foi refeita depois de detectar outro Chromium nas CPUs de medição.
+
+| Pista | Bolinhas | Câmera | Queda | F10 | F18 |
+|---|---:|---|---|---|---|
+| cima4 | 0 | segue | desligada | 39,40 / 59,40 / 70,50 / 118 | 37,17 / 56,60 / 67,70 / 118 |
+| cima4 | 0 | segue | otimizada | 22,61 / 48,10 / 65,50 / 87 | 21,55 / 41,00 / 72,60 / 82 |
+| cima4 | 0 | toda | desligada | 5,11 / 6,50 / 22,30 / 1 | 5,01 / 6,00 / 9,00 / 0 |
+| cima4 | 0 | toda | otimizada | 4,23 / 8,90 / 27,00 / 1 | 3,49 / 6,00 / 22,00 / 1 |
+| cima4 | 0 | parada | desligada | 7,31 / 10,20 / 19,40 / 1 | 7,27 / 9,40 / 22,50 / 1 |
+| cima4 | 1.000 | segue | desligada | 40,13 / 61,80 / 95,30 / 119 | 38,18 / 56,90 / 84,70 / 118 |
+| cima4 | 1.000 | segue | otimizada | 19,87 / 40,30 / 69,50 / 75 | 19,29 / 41,30 / 60,20 / 71 |
+| cima4 | 1.000 | toda | desligada | 17,07 / 26,20 / 28,60 / 40 | 17,29 / 26,00 / 36,80 / 38 |
+| cima4 | 1.000 | toda | otimizada | 7,24 / 21,20 / 34,20 / 10 | 7,15 / 19,90 / 26,10 / 9 |
+| cima4 | 1.000 | parada | desligada | 7,44 / 10,60 / 25,50 / 1 | 7,38 / 10,90 / 25,10 / 1 |
+| cima1 | 0 | segue | desligada | 8,45 / 17,40 / 28,00 / 8 | 8,40 / 17,70 / 25,60 / 8 |
+| cima1 | 0 | segue | otimizada | 0,86 / 4,00 / 14,00 / 0 | 0,85 / 3,80 / 15,30 / 0 |
+| cima1 | 0 | toda | desligada | 3,24 / 3,80 / 4,70 / 0 | 3,21 / 3,90 / 4,50 / 0 |
+| cima1 | 0 | toda | otimizada | 0,20 / 0,30 / 0,60 / 0 | 0,21 / 0,30 / 0,50 / 0 |
+| cima1 | 1.000 | segue | desligada | 9,05 / 18,80 / 25,80 / 10 | 8,93 / 18,90 / 25,20 / 10 |
+| cima1 | 1.000 | segue | otimizada | 1,07 / 4,50 / 15,30 / 0 | 1,06 / 4,60 / 15,00 / 0 |
+| cima1 | 1.000 | toda | desligada | 4,30 / 6,10 / 8,80 / 0 | 4,31 / 6,00 / 8,50 / 0 |
+| cima1 | 1.000 | toda | otimizada | 1,38 / 3,50 / 4,80 / 0 | 1,38 / 3,70 / 4,90 / 0 |
+
+Na Maratona vazia com a câmera rápida, a F18 tirou 2,23 ms da média sem as duas mecânicas e 1,06 ms com a queda ligada. Com 1.000 bolinhas, tirou 1,95 e 0,58 ms. O orçamento ainda estoura em 118 de 120 quadros sem as duas mecânicas e em 71 com a queda ligada, no caso de 1.000. Neste último caso, o pico caiu de 69,50 para 60,20 ms e o p95 subiu de 40,30 para 41,30 ms. Na pista toda sem queda, a média com 1.000 passou de 17,07 para 17,29 ms.
+
+### Paridade visual e física
+
+Zero pixels diferentes nos 2.600 quadros comparados. Com a queda desligada, a referência é `c0bf620` (1.040 quadros). Com a queda otimizada, a referência é a mesma versão na F10 (1.040). Na queda ingênua, a referência é a F10 ingênua (520 quadros sem bolinhas). Foram comparados `cima1`, `cima4`, câmera seguindo e pista toda.
+
+Os dois desenhos ligados da própria F10 já divergiam. Na Maratona vazia, a comparação direta entre F10 ingênua e otimizada deu diferenças nos 26 de 26 quadros, inclusive antes do primeiro corte, chegando a 404.524 pixels diferentes num quadro de 921.600. A versão por bloco limita a escala a 0,25 e compõe as emendas por bloco. A F18 conservou o visual de cada versão correspondente.
+
+Os conferidores padrão e extra terminaram com **`OK: tudo idêntico ao original`** nos 14 cenários. O teste do mapa caindo também passou, com assinatura `8d4fd63d` nas três versões e o último corte no passo 3.600.
+
+[Resultados por repetição, perfil e comparações de pixels](ladrilhos/resultados.jsonl)
+
+### Experimentos com a câmera seguindo a frente
+
+Maratona vazia, uma vista por vez. Cada célula é a mediana das três médias por corrida, em ms. O controle da segunda rodada deu 44,64 ms com a queda desligada e 21,48 ms com a queda ligada. Os experimentos com a rampa partem do pacote com índice, telas por tamanho e turbo sob demanda. A antecipação e o worker partem da F10. O ensaio de pixels de cada protótipo lê 26 quadros no percurso.
+
+| Candidato | Desligada | Otimizada | Pixels e decisão |
+|---|---:|---:|---|
+| Índice por ladrilho | 40,24 | — | 0/26 diferentes. As consultas conservam a ordem e as margens de antes. Entrou na F18 |
+| Antecipação por direção | 43,07 | 19,92 | 0/26 diferentes em cada modo. A ordem dos vizinhos mudou nos ladrilhos. No cache por bloco, o deslocamento previa a próxima janela e a fila aceitava até dois blocos quando sobravam 8 ms de prazo ocioso. Mediana de 117 pedidos e zero aproveitados |
+| `OffscreenCanvas` em worker | — | 24,26 | Mediana de 36 blocos aproveitados. O caminho com transferência por `ImageBitmap` alterou 10/26 quadros, com até 7.333 pixels diferentes |
+| Índice, telas da rampa por tamanho e fases de turbo sob demanda | 41,99 | 20,53 | 0 diferenças no recorte inicial. As fases usam o mesmo piso e as mesmas paredes do primeiro quadro do turbo |
+| As três telas pequenas da rampa na CPU | 41,29 | 20,15 | 0/26 diferentes em cada modo. Entrou na F18 junto com as demais melhorias |
+| `Path2D` nas linhas sem pontas soltas | 41,67 | 20,36 | 0/26 diferentes em cada modo. Ganho pequeno frente ao custo de manter outro caminho de desenho |
+| Recortar as telas da rampa aos limites do piso | 39,35 | 19,21 | 0/26 diferentes desligada. A queda ligada alterou 4/26 quadros. Recortar só direita e fundo, sem mudar a origem, ainda alterou 3/26 |
+| Sombras e imagens estáticas também na CPU | 42,75 | 19,58 | 0/26 diferentes em cada modo. A F18 aplicou o modo de leitura às telas pequenas da rampa |
+| `ImageBitmap` nas cópias da rampa, na thread principal | 51,12 | 21,43 | 26/26 quadros diferentes em cada modo |
+
+### Como repetir
+
+Chromium 157.0.8103.38 nas CPUs 12–13 do surge. O CDP `SystemInfo.getInfo` confirmou Canvas2D, composição e rasterização acelerados em ANGLE/Vulkan na RTX 4090 Laptop GPU. Node e servidor estático na CPU 19. Cada corrida usa 1.280 × 720, DPR 1, cinco segundos de aquecimento, semente `123456789` e 120 quadros medidos a cada 30 passos. O cronômetro envolve `desenharQuadro`. A física corre nos 60 passos de cada segundo simulado. Essa cadência reproduz o salto de câmera entre as amostras da F10.
+
+No modo `pares`, antes e depois compartilham a mesma física. Cada vista guarda seus caches, tem seu próprio canvas e desenha numa chamada separada de `requestAnimationFrame`. A ordem A/B inverte no segundo dos três ensaios. A comparação de pixels `pixels-pares` lê os quatro canais a cada quadro amostrado, incluindo os dez de aquecimento, com passo, fração 0,5, relógio e câmera iguais.
+
+Monte um diretório estático local com `base/` (arquivo de `git archive 0b22fd2` extraído), `original/` (`c0bf620`) e `f18/` (link para esta worktree). Rode `taskset -c 19 python3 -m http.server 48327 --bind 127.0.0.1 --directory DIRETORIO` e encerre o servidor após os ensaios. A variável `CHROMIUM` aponta para um executável que chama `exec taskset -c 12-13 /usr/bin/chromium "$@"`. `PLAYWRIGHT` pode apontar para `playwright/index.mjs`.
+
+```sh
+casos='^cima[14]/(0|1000)/(segue|toda)'
+taskset -c 19 node bancada/ladrilhos-chromium.mjs http://127.0.0.1:48327 pares "$casos/(desligada|otimizada)$" base,f18
+taskset -c 19 node bancada/ladrilhos-chromium.mjs http://127.0.0.1:48327 pares '^cima4/(0|1000)/(segue|parada)/(otimizada|sem-cortes)$' base
+PIXELS_EXATOS=1 taskset -c 19 node bancada/ladrilhos-chromium.mjs http://127.0.0.1:48327 pixels-pares "$casos/desligada$" original,f18
+PIXELS_EXATOS=1 taskset -c 19 node bancada/ladrilhos-chromium.mjs http://127.0.0.1:48327 pixels-pares "$casos/otimizada$" base,f18
+PIXELS_EXATOS=1 taskset -c 19 node bancada/ladrilhos-chromium.mjs http://127.0.0.1:48327 pixels-pares '^cima[14]/0/(segue|toda)/ingenua$' base,f18
+taskset -c 19 node bancada/ladrilhos-chromium.mjs http://127.0.0.1:48327 pixels '^cima4/0/segue/otimizada$' base:ingenua,base:otimizada
+taskset -c 19 node bancada/conferir.mjs comparar "$PWD" bancada/referencia-c0bf620.json
+taskset -c 19 node bancada/conferir.mjs comparar "$PWD" bancada/referencia-c0bf620-extra.json
+taskset -c 19 node bancada/mapa-caindo-verificar.mjs
+```
+
+Para o perfil, copie `base/` para `perfil/` e rode `python3 -I bancada/ladrilhos-perfil.py DIRETORIO/perfil/desenho.js`. Em seguida, use `taskset -c 19 node bancada/ladrilhos-chromium.mjs http://127.0.0.1:48327 perfil '^cima4/0/segue/(desligada|otimizada)$' perfil`. Com `PERFIL`, o comando salva os arquivos `.cpuprofile` no prefixo indicado.
+
 ## Perfil (cima4, 1000 bolinhas, 20 s)
 
 - 42% em JS do jogo (`fisica.js`): `distanciaAoSegmento` 14%, `dentroDoPoligono` 8%, `varrerPasRapidas` 5%, `passo` 4%
