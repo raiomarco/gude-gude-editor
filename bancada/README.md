@@ -318,3 +318,160 @@ consulta. Início e fim usam o primeiro e o último quartos do percurso.
 Buscar a frente desde a origem produz a curva crescente, com p99 de
 0,041 ms em `cima4`. A varredura isolada da frente custa menos que
 projetar mil bolinhas ou recortar todos os pisos.
+
+## F20 T0 sem soluço
+
+Em 02/12/2026, no surge, a F20 comparou a parede otimizada da F8
+(`5dd7d6a`, versão c) com os baldes preparados antes da ativação. A F8
+tinha registrado 46,50 ms como mediana do pior passo de física no
+primeiro segundo da Maratona com 1.000 bolinhas.
+
+### O que pesava no começo
+
+No Chromium, o perfil inicial da versão c encontrou 278 células de progresso
+novas no primeiro passo da Maratona com 1.000 bolinhas. Os baldes
+custaram 25,1–26,8 ms nesse passo, dos quais 23,7–25,0 ms vieram de
+projetar o centro das células contra o caminho inteiro. Os segmentos e
+os comprimentos acumulados já existiam antes da largada. O primeiro
+quadro ainda montava o recorte do mapa do rastro (8,4–9,1 ms na pista
+toda) ou a grade de ladrilhos (3,9 ms na amostra de perto).
+
+Agora a simulação monta na criação as caixas dos trechos e os baldes
+da largada. As bolinhas trocam de balde conforme andam, inclusive
+enquanto esperam a primeira chegada. Em célula nova, as caixas podam
+trechos distantes e a seleção usa a mesma conta e ordem de antes.
+O Testar adianta a grade e o recorte do rastro ao montar a corrida.
+O primeiro ganhador ainda inicia o minuto e a frente completa o
+trajeto em 3.600 passos.
+
+No perfil A/B do Chromium na Maratona com 1.000 bolinhas, o trabalho da
+parede no T0 foi de 22,7–22,9 ms para 0,4 ms. Só uma célula era nova
+nesse passo. A rotina da parede ficou em até 0,5 ms nos 300 passos de
+aquecimento dos dois perfis. A montagem do rastro levou 10,7–12,7 ms
+ao preparar a corrida. No Node, o p95 do trabalho da parede antes do
+T0 ficou entre 0,13 e 0,17 ms por passo nos perfis adicionais. Numa
+sondagem separada, o maior intervalo de relógio foi de 13,22 ms, com
+1,29 ms de CPU da thread e zero eventos de GC sobrepostos.
+
+No mapa caindo otimizado (`0b22fd2`), os comprimentos, a ordem dos
+cortes e as grades inversas já são montados quando a simulação abre.
+Na Maratona com 1.000 bolinhas, o início do relógio ficou abaixo de
+0,1 ms na parte do mapa. O primeiro corte veio no passo 24 do relógio
+e custou 2,6–3,3 ms nessa parte. O mapa ficou na base `0b22fd2`.
+
+### Física no primeiro segundo e no minuto
+
+Node 26.13.1 na CPU 18. Tempos em ms por passo. T0 é o primeiro passo
+medido com a frente ligada. O pior passo é o maior tempo dentre os 60
+primeiros passos de cada rodada. As tabelas mostram a mediana das cinco
+rodadas para cada medida. A média do minuto usa 3.600 passos por rodada.
+
+#### Parede otimizada, antes → depois
+
+| Pista | Bolinhas | T0 | Pior passo no 1º s | Média do minuto |
+|---|---:|---:|---:|---:|
+| cima4 | 0 | 0,85 → 0,80 | 0,89 → 0,81 | 0,06 → 0,06 |
+| cima4 | 200 | 16,08 → 4,66 | 16,08 → 4,66 | 1,03 → 1,03 |
+| cima4 | 1000 | 43,56 → 16,16 | 43,56 → 18,78 | 5,65 → 5,65 |
+| cima1 | 0 | 0,03 → 0,02 | 0,03 → 0,02 | 0,00 → 0,00 |
+| cima1 | 200 | 1,41 → 1,06 | 2,37 → 1,46 | 0,72 → 0,71 |
+| cima1 | 1000 | 5,99 → 4,93 | 5,99 → 5,48 | 2,48 → 2,46 |
+
+Na Maratona com 1.000 bolinhas, houve um passo de 193,74 ms na versão
+nova, na rodada 3, passo 55 após ativar a parede. A causa ficou
+indeterminada e a rodada foi mantida na amostra.
+
+#### Mapa caindo otimizado, base
+
+| Pista | Bolinhas | T0 | Pior passo no 1º s | Média do minuto |
+|---|---:|---:|---:|---:|
+| cima4 | 0 | 0,74 | 3,44 | 0,06 |
+| cima4 | 200 | 3,85 | 3,85 | 0,77 |
+| cima4 | 1000 | 15,19 | 16,36 | 4,41 |
+| cima1 | 0 | 0,02 | 0,02 | 0,01 |
+| cima1 | 200 | 0,99 | 1,22 | 0,61 |
+| cima1 | 1000 | 4,83 | 5,39 | 2,36 |
+
+
+### Desenho no T0 e no primeiro segundo
+
+Chromium 157.0.8103.38 nas CPUs 16–17, com ANGLE/Vulkan na GeForce RTX
+4090 Laptop. Tempos em ms por quadro. Cada célula é a mediana das cinco
+rodadas. A coluna de T0 usa o primeiro quadro com a frente ligada. A do
+pior quadro usa o maior tempo entre os 60 quadros da rodada.
+
+#### Parede otimizada, antes → depois
+
+| Pista | Bolinhas | 3D no T0 | Pior 3D no 1º s | Simples no T0 | Pior simples no 1º s |
+|---|---:|---:|---:|---:|---:|
+| cima4 | 0 | 24,90 → 15,30 | 24,90 → 16,70 | 33,80 → 23,30 | 33,80 → 25,20 |
+| cima4 | 200 | 27,00 → 17,40 | 27,00 → 20,70 | 31,40 → 22,60 | 31,40 → 24,50 |
+| cima4 | 1000 | 41,00 → 33,50 | 41,00 → 45,60 | 30,10 → 23,80 | 30,10 → 23,80 |
+| cima1 | 0 | 7,20 → 6,50 | 7,20 → 6,70 | 2,50 → 2,20 | 2,50 → 2,20 |
+| cima1 | 200 | 8,00 → 7,70 | 8,00 → 9,60 | 2,60 → 2,00 | 2,60 → 2,00 |
+| cima1 | 1000 | 11,30 → 11,60 | 11,30 → 11,60 | 2,90 → 2,60 | 2,90 → 2,60 |
+
+Na Maratona com 1.000 bolinhas, o primeiro quadro 3D ficou 7,50 ms
+mais curto. O pior quadro 3D no primeiro segundo subiu 4,60 ms.
+
+#### Mapa caindo otimizado, base
+
+| Pista | Bolinhas | 3D no T0 | Pior 3D no 1º s | Simples no T0 | Pior simples no 1º s |
+|---|---:|---:|---:|---:|---:|
+| cima4 | 0 | 6,50 | 13,40 | 2,20 | 10,30 |
+| cima4 | 200 | 7,60 | 14,00 | 2,30 | 10,10 |
+| cima4 | 1000 | 21,80 | 30,10 | 2,60 | 11,10 |
+| cima1 | 0 | 0,30 | 0,50 | 0,20 | 0,30 |
+| cima1 | 200 | 1,30 | 1,70 | 0,40 | 0,40 |
+| cima1 | 1000 | 6,30 | 6,30 | 0,80 | 0,80 |
+
+### Assinaturas e relógio
+
+- Com a parede desligada, as oito corridas oficiais e os seis casos
+  extras deram `IGUAL` contra a referência de `c0bf620`.
+- Com a parede ligada, os seis cenários A/B repetiram a mesma assinatura
+  em cada passo. A conferência inclui a posição da frente, chegadas,
+  quedas e mortes. O minuto completo também bateu quando o relógio
+  partiu da primeira chegada e com a chave de início na largada.
+- A lista de segmentos candidatos e sua ordem bateram em 147.565
+  células nas pistas oficiais, na pista longa e num trecho com empates.
+- No Chromium, o botão Testar passou pelo modo padrão, pela parede com
+  relógio de chegada, pela chave `timer=agora` e pelo botão Recomeçar.
+- No mapa caindo, as referências com o efeito desligado deram `IGUAL`.
+  A bancada F10 confirmou o relógio do primeiro ganhador, o último
+  corte aos 60 s e a opção imediata.
+
+### Reprodução
+
+A bancada usa os mesmos checkpoints adiantados da F8/F10 e a semente
+`123456789`. O relógio de laboratório entra após 300 passos de aquecimento
+para medir o começo sem rajada de mortes. A corrida fica ligada durante o
+aquecimento. O Node roda o minuto inteiro. O Chromium abre um processo
+por amostra e desenha os 60 primeiros passos, um por quadro, com a câmera
+em pista toda, tela de 1280×720 e DPR 1. A medição de desenho cronometra a
+chamada de Canvas. Vulkan, rasterização, composição e Canvas 2D por GPU
+foram conferidos pelo Chromium. Cada célula das tabelas usa cinco amostras.
+A parede alterna A/B, B/A, A/B, B/A e A/B. O mapa tem uma única versão.
+
+Com `BASE_PAREDE` e `BASE_MAPA` apontando para exportações locais de
+`5dd7d6a` e `0b22fd2`, rode de dentro do branch F20. Para o Chromium,
+`CHROMIUM` aponta para um executável que chama
+`taskset -c 16-17 /usr/bin/chromium "$@"` e `PLAYWRIGHT` pode apontar
+para o `index.mjs` do Playwright instalado.
+
+```sh
+taskset -c 18 node bancada/f20/medir.mjs parede "$BASE_PAREDE" . parede-node.jsonl 5 node
+taskset -c 18 node bancada/f20/medir.mjs parede "$BASE_PAREDE" . parede-chromium.jsonl 5 chromium '/toda/'
+taskset -c 18 node bancada/f20/medir.mjs mapa "$BASE_MAPA" - mapa-node.jsonl 5 node
+taskset -c 18 node bancada/f20/medir.mjs mapa "$BASE_MAPA" - mapa-chromium.jsonl 5 chromium '/toda/'
+taskset -c 24-27 node bancada/f20/medir.mjs parede "$BASE_PAREDE" . assinaturas.jsonl 2 verificar
+taskset -c 24-27 node bancada/f20/conferir-indice.mjs
+taskset -c 24-27 node "$BASE_MAPA/bancada/conferir.mjs" comparar . "$BASE_MAPA/bancada/referencia-c0bf620.json"
+taskset -c 24-27 node "$BASE_MAPA/bancada/conferir.mjs" comparar . "$BASE_MAPA/bancada/referencia-c0bf620-extra.json"
+```
+
+Para perfilar, rode `python3 bancada/f20/instrumentar.py parede <cópia>`
+sobre cópias da base e da versão atual e troque a camada de `chromium` para
+`perfil-chromium`. Para o mapa, use `mapa` com uma cópia de `0b22fd2`.
+Os JSONL guardam os 60 tempos de passo em `primeiros`, os quadros em
+`desenho` e, com instrumentação, as fases em `partes`.
