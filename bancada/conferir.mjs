@@ -1,31 +1,45 @@
 // Conferidor de determinismo do GUDE GUDE (mais forte que a assinatura() final).
-// A cada K passos, resume TODO o estado que a corrida e o desenho leem: posição,
-// ângulo, velocidade linear e angular de cada bolinha, viva/chegou/caiu, voo,
-// cano, tempo, e as listas de eventos (quedas, chegadas, saltos, choques, pinos,
-// mortes, caixas quebradas, rotores). Uma otimização só passa se TODOS os
-// resumos baterem com os do original, nas mesmas pistas e bolinhas.
+// A referência original resume posições, velocidades, rotações e eventos a cada
+// K passos. A extra também resume o estado de voo, cano, bumper e pedaços.
 //
 // uso:
 //   node bancada/conferir.mjs gravar   <repo> <saida.json>  [pistas] [bolinhas] [segundos] [K]
+//   node bancada/conferir.mjs gravar-extra <repo> <saida.json> pista/bolinhas/segundos[/K][@final] [...]
 //   node bancada/conferir.mjs comparar <repo> <ref.json>
 // padrão: cima1,cima2,cima3,cima4  200,1000  60 s  K=60 (um resumo por segundo de corrida)
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
+import { montarPistaDaBancada, PISTAS_PADRAO, SEMENTE } from "./pista.mjs";
 
-const [modo, repoArg, arq, pistasArg, nsArg, segArg, kArg] = process.argv.slice(2);
-if (!["gravar", "comparar"].includes(modo) || !repoArg || !arq) {
-  console.error("uso: node conferir.mjs gravar|comparar <repo> <arquivo.json> [pistas] [bolinhas] [segundos] [K]");
+const [modo, repoArg, arq, ...args] = process.argv.slice(2);
+if (!["gravar", "gravar-extra", "comparar"].includes(modo) || !repoArg || !arq ||
+    (modo === "comparar" && args.length) || (modo === "gravar-extra" && !args.length) ||
+    (modo === "gravar" && args.length > 4)) {
+  console.error("Uso: node conferir.mjs <gravar|gravar-extra|comparar> <repo> <arquivo.json> [casos]");
   process.exit(2);
 }
 const repo = path.resolve(repoArg);
 const imp = (f) => import(pathToFileURL(path.join(repo, f)).href);
 const ref = modo === "comparar" ? JSON.parse(fs.readFileSync(arq, "utf8")) : null;
-const pistas = ref ? ref.pistas : (pistasArg || "cima1,cima2,cima3,cima4").split(",");
-const ns = ref ? ref.bolinhas : (nsArg || "200,1000").split(",").map(Number);
-const segundos = ref ? ref.segundos : Number(segArg || 60);
-const K = ref ? ref.K : Number(kArg || 60);
-const SEMENTE = 123456789;
+if (ref?.versao !== undefined && ref.versao !== 2) throw new Error(`Versão de referência desconhecida: ${ref.versao}`);
+const extra = modo === "gravar-extra" || ref?.versao === 2;
+const [pistasArg = PISTAS_PADRAO, nsArg = "200,1000", segArg = "60", kArg = "60"] = args;
+const config = extra ? { versao: 2 } : {
+  pistas: ref?.pistas ?? pistasArg.split(","),
+  bolinhas: ref?.bolinhas ?? nsArg.split(",").map(Number),
+  segundos: ref?.segundos ?? Number(segArg),
+  K: ref?.K ?? Number(kArg),
+};
+const casos = extra
+  ? ref?.casos ?? args.map((spec) => {
+    const m = /^([a-z0-9-]+)\/(\d+)\/(\d+)(?:\/(\d+))?(?:@(final))?$/.exec(spec);
+    if (!m) throw new Error(`Caso inválido: ${spec} (use pista/bolinhas/segundos[/K][@final])`);
+    const [, pista, n, s, K = "60", checkpoint] = m;
+    return { pista, n: Number(n), segundos: Number(s), K: Number(K), checkpoint };
+  })
+  : config.pistas.flatMap((pista) => config.bolinhas.map((n) => ({ pista, n, segundos: config.segundos, K: config.K })));
+if (!casos.length || (ref && ref.semente !== SEMENTE)) throw new Error("Referência sem casos ou com semente incompatível.");
 
 const RAPIER = (await imp("rapier2d-compat-0.14.0.es.js")).default; await RAPIER.init();
 const blocos = await imp("blocos.js"), F = await imp("fisica.js");
@@ -39,15 +53,23 @@ function hasher() {
   };
 }
 const tam = (a) => (a ? a.length : 0);
-function resumo(sim) {
+function resumirCorpo(H, corpo) {
+  const v = corpo.linvel(); H.n(v.x); H.n(v.y); H.n(corpo.angvel());
+  const t = corpo.translation(); H.n(t.x); H.n(t.y); H.n(corpo.rotation());
+}
+
+function resumo(sim, extra, atividade) {
   const H = hasher();
   for (const b of sim.bolinhas) {
     H.n(b.id); H.n(b.viva ? 1 : 0); H.n(b.chegou ? 1 : 0); H.n(b.caiu ? 1 : 0); H.n(b.tempo);
     H.n(b.x); H.n(b.y); H.n(b.g); H.n(b.ax); H.n(b.ay); H.n(b.ag);
     H.n(b.voo ? b.voo.fim ?? 1 : 0); H.n(b.tubo ? b.tubo.fim ?? 1 : 0); H.n(b.lenta); H.n(b.parada);
-    if (b.viva && b.corpo) {
-      const v = b.corpo.linvel(); H.n(v.x); H.n(v.y); H.n(b.corpo.angvel());
-      const t = b.corpo.translation(); H.n(t.x); H.n(t.y); H.n(b.corpo.rotation());
+    if (b.viva && b.corpo) resumirCorpo(H, b.corpo);
+    if (extra) {
+      H.n(b.bumper); H.n(b.passoDoBumper);
+      H.n(b.semGiro?.ate); H.n(b.semGiro?.pino?.[0]); H.n(b.semGiro?.pino?.[1]);
+      H.n(b.tubo?.esperando === true); H.n(b.saiuDoCano);
+      H.n(b.voo?.livre?.h); H.n(b.voo?.livre?.vz); H.n(b.voo?.livre?.g);
     }
   }
   H.n(sim.passos); H.n(sim.tempo);
@@ -55,31 +77,85 @@ function resumo(sim) {
   for (const q of sim.quedas || []) { H.n(q.id); H.n(q.passo); H.n(q.x); H.n(q.y); }
   for (const c of sim.caixas || []) H.n(c.quebrou);
   for (const r of sim.rotores || []) H.n(r.angulo);
+  if (extra) {
+    H.n(atividade.canhoesDisparados.size); H.n(atividade.esperaramNaBoca.size);
+    for (const u of sim.bumpers) H.n(u.batida);
+    for (const c of sim.caixas) H.n(c.quem);
+    for (const p of sim.pedacos) {
+      H.n(p.caixa); H.n(p.x); H.n(p.y); H.n(p.g); H.n(p.ax); H.n(p.ay); H.n(p.ag);
+      H.n(p.inicio); H.n(p.cai); H.n(p.fim); H.n(p.caiu); H.n(p.sumiu);
+      for (const [x, y] of p.forma) { H.n(x); H.n(y); }
+      if (p.corpo) resumirCorpo(H, p.corpo);
+    }
+    for (const c of sim.choques ?? []) {
+      H.n(c.passo); H.n(c.x); H.n(c.y); H.n(c.h); H.n(c.ids[0]); H.n(c.ids[1]);
+    }
+    for (const p of sim.toquesNoPino ?? []) { H.n(p.id); H.n(p.passo); }
+  }
   return H.get();
 }
 
-const saida = { pistas, bolinhas: ns, segundos, K, semente: SEMENTE, casos: {} };
+function lugaresPertoDoFinal(pista, n) {
+  const { entrada } = pista.blocos.find((b) => blocos.BLOCOS[b.tipo].final);
+  const [x, y] = entrada.p;
+  // O Testar do editor também usa lugaresNoCheckpoint para posicionar a fila.
+  return F.lugaresNoCheckpoint(pista, [x - 100 * Math.cos(entrada.t), y - 100 * Math.sin(entrada.t)], n);
+}
+
+const saida = { ...config, semente: SEMENTE, casos: extra ? [] : {} };
 let falhas = 0;
-for (const id of pistas) for (const n of ns) {
-  const analise = blocos.montarPista(blocos.PISTAS_OFICIAIS[id], { quantas: 1000 });
-  const p = analise.pista;
-  const sim = F.criarSimulacao(RAPIER, p, { quantas: n, semente: SEMENTE });
+for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
+  const caso = `${id}/${n}/${segundos}s${checkpoint ? ` @${checkpoint}` : ""}`;
+  const total = Math.round(segundos / F.PASSO);
+  if (!Number.isInteger(n) || n < 1 || n > 1000 || !Number.isSafeInteger(total) || total < 1 ||
+      !Number.isInteger(K) || K < 1 || (checkpoint && checkpoint !== "final")) {
+    throw new Error(`Configuração inválida: ${caso}, K=${K}`);
+  }
+  const p = montarPistaDaBancada(blocos, id);
+  const lugares = checkpoint ? lugaresPertoDoFinal(p, n) : null;
+  const sim = F.criarSimulacao(RAPIER, p, { quantas: n, semente: SEMENTE, lugares });
+  if (sim.faltaram) throw new Error(`${caso}: faltaram ${sim.faltaram} lugares para as bolinhas`);
   F.largar(sim);
-  const total = Math.round(segundos / F.PASSO), hs = [];
-  for (let k = 1; k <= total; k++) { F.passo(sim); if (k % K === 0) hs.push(resumo(sim)); }
-  const caso = `${id}/${n}`;
+  const resumos = [];
+  const atividade = { canhoesDisparados: new Set(), esperaramNaBoca: new Set() };
+  for (let k = 1; k <= total; k++) {
+    F.passo(sim);
+    if (extra && (p.canhoes.length || p.funis.length)) for (const b of sim.bolinhas) {
+      if (b.voo?.canhao) atividade.canhoesDisparados.add(b.voo.canhao.bloco);
+      if (b.tubo?.esperando) atividade.esperaramNaBoca.add(b.id);
+    }
+    if (k % K === 0 || (extra && k === total)) resumos.push(resumo(sim, extra, atividade));
+  }
   const uso = { canhoes: tam(p.canhoes), funis: tam(p.funis), rotores: tam(p.rotores), bumpers: tam(p.bumpers), caixas: tam(p.caixas), turbos: tam(p.turbos),
     saltos: tam(sim.saltos), choques: tam(sim.choques), toquesNoPino: tam(sim.toquesNoPino), quedas: tam(sim.quedas), chegaram: tam(sim.chegaram) };
-  saida.casos[caso] = { assinatura: F.assinatura(sim), resumos: hs, uso };
-  if (ref) {
-    const r = ref.casos[caso];
-    const primeira = r.resumos.findIndex((h, i) => h !== hs[i]);
-    const ok = primeira < 0 && r.assinatura === saida.casos[caso].assinatura;
-    if (!ok) falhas++;
-    console.log(`${ok ? "IGUAL    " : "DIFERENTE"} ${caso.padEnd(10)} assinatura ${saida.casos[caso].assinatura} (ref ${r.assinatura})` +
-      (primeira >= 0 ? ` — diverge no passo ${(primeira + 1) * K}` : ""));
-  } else console.log(caso, saida.casos[caso].assinatura, JSON.stringify(uso));
+  if (extra) Object.assign(uso, {
+    foraDosLimites: sim.sairam.length - uso.quedas,
+    canhoesDisparados: atividade.canhoesDisparados.size,
+    bumpersTocados: sim.bumpers.filter((u) => u.batida > 0).length,
+    caixasQuebradas: sim.caixas.filter((c) => c.quebrou !== null).length,
+    pedacos: sim.pedacos.length,
+    pedacosCaidos: sim.pedacos.filter((p) => p.caiu !== null).length,
+    pedacosExpirados: sim.pedacos.filter((p) => p.sumiu !== null).length,
+    sairamDoCano: sim.bolinhas.filter((b) => b.saiuDoCano !== undefined).length,
+    esperaramNaBoca: atividade.esperaramNaBoca.size,
+  });
+  const assinatura = F.assinatura(sim);
+  const resultado = { assinatura, resumos, uso };
+  if (extra) saida.casos.push({ pista: id, n, segundos, K, checkpoint, ...resultado });
+  else saida.casos[`${id}/${n}`] = resultado;
   F.liberar(sim);
+  if (ref) {
+    const r = extra ? ref.casos[i] : ref.casos[`${id}/${n}`];
+    if (!r) throw new Error(`Caso ausente na referência: ${caso}`);
+    const primeira = r.resumos.findIndex((h, i) => h !== resumos[i]);
+    const contadoresDiferentes = Object.keys(uso).filter((k) => r.uso[k] !== uso[k]);
+    const ok = primeira < 0 && r.resumos.length === resumos.length && r.assinatura === assinatura && !contadoresDiferentes.length;
+    if (!ok) falhas++;
+    console.log(`${ok ? "IGUAL    " : "DIFERENTE"} ${caso} assinatura ${assinatura} (ref ${r.assinatura})` +
+      (primeira >= 0 ? ` — primeiro resumo diferente no passo ${Math.min(total, (primeira + 1) * K)}` : "") +
+      (contadoresDiferentes.length ? ` — contadores: ${contadoresDiferentes.join(", ")}` : "") +
+      (r.resumos.length !== resumos.length ? " — quantidade de resumos diferente" : ""));
+  } else console.log(caso, assinatura, JSON.stringify(uso));
 }
 if (ref) { console.log(falhas ? `FALHOU: ${falhas} caso(s) diferente(s)` : "OK: tudo idêntico ao original"); process.exit(falhas ? 1 : 0); }
 fs.writeFileSync(arq, JSON.stringify(saida));
