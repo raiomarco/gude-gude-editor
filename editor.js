@@ -241,7 +241,7 @@ function cartaoDaPista(p, oficial) {
     const w = Math.round(previa.clientWidth * dpr), h = Math.round(previa.clientHeight * dpr);
     if (!w || !h || !a.pista) return;
     previa.width = w; previa.height = h;
-    desenharPistaPequena(previa.getContext("2d"), a.pista, w, h, 10 * dpr);
+    desenharPistaPequena(previa.getContext("2d"), a.pista, w, h, 10 * dpr, JSON.stringify(p.blocos));
   });
   return cartao;
 }
@@ -557,7 +557,7 @@ function abrirTemas() {
     const c = b.querySelector("canvas"), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
     if (!w || !h || !analise || !analise.pista) continue;
     c.width = w; c.height = h;
-    desenharPistaPequena(c.getContext("2d"), { ...analise.pista, tema: b.dataset.tema }, w, h, 6 * dpr);
+    desenharPistaPequena(c.getContext("2d"), { ...analise.pista, tema: b.dataset.tema }, w, h, 6 * dpr, analise.pista);
   }
 }
 function fecharTemas() { $("ed-temas").hidden = true; }
@@ -2069,7 +2069,7 @@ function redesenharPrevias() {
     // (e a da LIGAÇÃO vem fazendo um "S" — pedido do usuário, 01/12; a peça nova continua reta)
     const params = peca.dataset.tipo === "ligacao" ? { fim_x: 520, fim_y: 220, fim_giro: 0 } : {};
     const g = geometriaDoBloco(peca.dataset.tipo, params, 120, peca.dataset.tipo === "funil" ? 300 : null);
-    desenharPistaPequena(c.getContext("2d"), { ...g, tema }, w, h, 6 * dpr);
+    desenharPistaPequena(c.getContext("2d"), { ...g, tema }, w, h, 6 * dpr, g);
   }
 }
 

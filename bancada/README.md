@@ -457,6 +457,89 @@ Dois casos do 3D foram repetidos com a versão otimizada primeiro, 120 amostras 
 
 As medições reproduzem o desenho do editor no Chromium e nos estados de corrida congelados acima. O tempo real do jogo ainda depende dos passos da física no mesmo quadro e da cadência do monitor.
 
+## F19 desenho 2
+
+**02/12/2026, surge.** Referência `cf0f375` da branch `otimizado`. A F2 já reaproveitava o `Path2D` de piso, paredes e postes no simples. A F19 reaproveita as texturas determinísticas por tema/material/cenário, guarda dois atlas por escala física exata e reaproveita a miniatura pronta. A miniatura usa a definição do cartão ou a geometria montada, mais tema, dimensões e margem. O cache tem até 64 entradas e 4 milhões de pixels.
+
+No simples, a placa e as setas de turbos fora da tela ficam de fora do desenho. Se alguma pode aparecer, o primeiro turbo visível abre o recorte global do piso e os turbos visíveis continuam na mesma ordem. Pistas com pelo menos 100 polígonos de piso guardam o fundo opaco com o piso quando a câmera repete exatamente a transformação. Panorama, zoom, mudança de tamanho ou de tema refazem o piso. A cópia tem no máximo 4 milhões de pixels e a placa animada do turbo fica fora dela.
+
+### Topos dos postes
+
+Na Maratona inteira, o passe manda 2.065 `drawImage` por quadro. São 1.659 cópias de um sprite de 128 × 128 e 406 de um de 308 × 308, com 406 trocas de sprite. O zoom de 0,013806 da bancada projeta cada um em 0,41 e 1,03 px físicos em DPR 1 e em 0,83 e 2,07 px em DPR 2. O custo está em milhares de cópias minificadas de apenas dois sprites. A troca por `ImageBitmap` preservou os pixels no ensaio, com 22,74 → 22,45 ms no passe em DPR 2.
+
+O recorte novo usa a amostragem bilinear sem mipmap do Chromium na qualidade `low`. Para um topo menor que 1 px físico, procura centros de pixels dentro do retângulo com uma folga para arredondamento. Quando todos os centros ficam fora, as amostras vêm da borda transparente do adesivo. A guarda exige transformação sem rotação, composição `source-over` e pintura sem sombra nem filtro. Os outros navegadores continuam com o recorte geométrico que já existia. [Amostragem no Chromium](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/paint/paint_flags.cc)
+
+| Maratona inteira | Cópias de topo antes → depois | Passe dos topos médio antes → depois | Desenho médio antes → depois |
+| --- | ---: | ---: | ---: |
+| DPR 1 | 2.065 → 717 | 14,93 → 1,36 ms | 23,21 → 9,48 ms |
+| DPR 2 | 2.065 → 1.597 | 19,80 → 19,28 ms | 32,51 → 32,24 ms |
+
+Cinco pares intercalados de 16 quadros quentes no passo 180. O exame dos centros elimina 65% das cópias em DPR 1 e 23% em DPR 2.
+
+A camada transparente foi desenhada na mesma transformação, com os mesmos sprites e na ordem original. A cópia da camada para o quadro usou transformação identidade, alinhada ao pixel físico. A hipótese para o desvio de 1/255 é o arredondamento da composição no intermediário transparente, seguido de uma segunda composição sobre o quadro. Os topos são pintados depois das bolinhas e das sombras, então incorporá-los aos ladrilhos também mudaria essa ordem.
+
+| Ensaio na Maratona inteira, DPR | Desenho médio antes → ensaio | Passe dos topos médio antes → ensaio | Maior diferença RGBA nas capturas |
+| --- | ---: | ---: | ---: |
+| Camada transparente, 1 | 28,71 → 10,21 ms | 18,11 → 0,03 ms | 123 / 921.600 pixels (0,0133%), Δ máx. 1/255 |
+| Camada transparente, 2 | 40,97 → 16,74 ms | 24,35 → 0,03 ms | 435 / 3.686.400 pixels (0,0118%), Δ máx. 1/255 |
+| Pular todo topo menor que 1 px, 1 | 24,29 → 9,34 ms | 15,37 → 0,80 ms | 226 / 921.600 pixels (0,0245%), Δ máx. 32/255 |
+| Pular todo topo menor que 1 px, 2 | 33,40 → 14,16 ms | 20,00 → 0,76 ms | 856 / 3.686.400 pixels (0,0232%), Δ máx. 125/255 |
+| Passar as coordenadas físicas ao `drawImage`, 1 | 24,46 → 23,76 ms | 15,41 → 15,15 ms | 13 / 921.600 pixels (0,0014%), Δ máx. 4/255 |
+| Passar as coordenadas físicas ao `drawImage`, 2 | 33,03 → 33,63 ms | 19,76 → 20,21 ms | 57 / 3.686.400 pixels (0,0015%), Δ máx. 4/255 |
+
+Cada variante da tabela muda o visual, precisa do aval do Felps. Os valores são de cinco pares de 12 quadros para a camada transparente e 16 quadros para as demais variantes, com ladrilhos quentes. A comparação usa passo 180, com câmera nominal e deslocamento fracionário.
+
+### Medição antes × depois
+
+Chromium 157.0.8103.38 com ANGLE/Vulkan na RTX 4090 Laptop. O CDP confirmou Canvas 2D, raster e composição acelerados. O Chromium rodou nas CPUs 28–29 e o Node na CPU 3, com servidor local em `127.0.0.1` e pedidos externos bloqueados. Viewport de 1.280 × 720 CSS, 1.000 bolinhas, semente `123456789` e cinco pares A/B de 24 quadros intercalados. A comparação inverte a ordem dentro do par a cada repetição.
+
+Os tempos de desenho estão em média / p95 / p99. O replay congela a física no passo 180 com fração 0,5 e aquece a câmera parada por pelo menos 11 quadros. A câmera toda enquadra a caixa da pista e a de perto parte da primeira bolinha em zoom 0,8. O Testar usa a página e o Rapier reais, com física na thread principal. A câmera toda é a do botão do editor. De perto, mantém zoom 0,8 na posição inicial da primeira bolinha. A coleta começa no clique de **Largar**, após 12 quadros de preparação. O FPS é o inverso da média dos intervalos de rAF, com física, desenho e interface.
+
+| Pista | Modo | Câmera | DPR | Desenho congelado (ms) | Desenho no Testar (ms) | FPS no Testar |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| cima1 | simples | toda | 1 | 0,67 / 0,90 / 1,00 → 0,68 / 0,90 / 1,00 | 0,43 / 0,60 / 0,70 → 0,44 / 0,60 / 0,90 | 60,01 → 60,00 |
+| cima1 | simples | perto | 1 | 0,63 / 1,00 / 1,10 → 0,69 / 1,00 / 1,00 | 0,37 / 0,50 / 0,60 → 0,50 / 1,10 / 2,10 | 60,00 → 50,00 |
+| cima1 | 3D | toda | 1 | 8,07 / 9,20 / 10,70 → 7,79 / 9,00 / 10,50 | 3,78 / 4,30 / 5,10 → 3,78 / 4,20 / 4,30 | 54,55 → 54,14 |
+| cima1 | 3D | perto | 1 | 10,90 / 11,90 / 19,60 → 11,07 / 12,50 / 17,10 | 13,61 / 15,50 / 17,30 → 13,13 / 14,20 / 15,70 | 33,33 → 34,78 |
+| cima1 | simples | toda | 2 | 0,42 / 0,50 / 0,50 → 0,44 / 0,50 / 0,60 | 0,42 / 0,60 / 1,20 → 0,42 / 0,50 / 1,50 | 59,01 → 60,01 |
+| cima1 | simples | perto | 2 | 0,46 / 0,60 / 0,60 → 0,48 / 0,60 / 0,70 | 0,36 / 0,40 / 0,50 → 0,35 / 0,40 / 0,50 | 60,01 → 60,00 |
+| cima1 | 3D | toda | 2 | 14,43 / 15,20 / 16,00 → 14,46 / 15,30 / 16,70 | 17,47 / 20,20 / 22,40 → 17,16 / 18,50 / 19,70 | 27,59 → 27,80 |
+| cima1 | 3D | perto | 2 | 31,63 / 37,50 / 43,10 → 32,08 / 38,10 / 42,10 | 39,79 / 50,10 / 51,70 → 38,94 / 48,20 / 53,10 | 11,65 → 11,88 |
+| cima4 | simples | toda | 1 | 1,21 / 1,40 / 1,60 → 1,20 / 1,30 / 1,50 | 1,16 / 1,30 / 1,50 → 1,20 / 1,40 / 1,60 | 21,18 → 22,71 |
+| cima4 | simples | perto | 1 | 0,93 / 1,10 / 1,10 → 1,14 / 1,40 / 1,60 | 1,00 / 1,20 / 1,20 → 0,96 / 1,10 / 1,20 | 51,43 → 60,00 |
+| cima4 | 3D | toda | 1 | 23,12 / 25,20 / 26,80 → 9,57 / 11,20 / 12,60 | 22,21 / 23,80 / 25,40 → 8,97 / 10,60 / 11,10 | 30,00 → 37,70 |
+| cima4 | 3D | perto | 1 | 17,96 / 18,50 / 26,70 → 18,44 / 19,60 / 27,10 | 11,14 / 12,60 / 22,50 → 11,09 / 15,40 / 22,30 | 30,25 → 30,64 |
+| cima4 | simples | toda | 2 | 1,20 / 1,30 / 1,40 → 1,23 / 1,30 / 2,70 | 1,19 / 1,50 / 1,90 → 1,18 / 1,30 / 1,50 | 15,69 → 16,94 |
+| cima4 | simples | perto | 2 | 1,07 / 1,10 / 4,50 → 0,97 / 1,00 / 1,10 | 1,08 / 1,30 / 1,90 → 1,02 / 1,20 / 1,30 | 31,17 → 34,12 |
+| cima4 | 3D | toda | 2 | 33,68 / 43,40 / 46,70 → 31,97 / 36,50 / 40,30 | 31,75 / 35,80 / 38,30 → 14,63 / 15,50 / 17,40 | 19,84 → 21,62 |
+| cima4 | 3D | perto | 2 | 83,00 / 91,70 / 94,90 → 85,17 / 95,30 / 106,90 | 56,05 / 67,20 / 75,10 → 55,06 / 69,60 / 73,90 | 10,68 → 10,88 |
+
+Em `cima1` simples de perto e DPR 1, o Testar variou de 60,00 a 50,00 FPS. As três últimas repetições da F19 ficaram em 60 FPS. Uma rechecagem com outros cinco pares deu 59,02 → 60,00 FPS, com 0,39 ms de desenho médio dos dois lados.
+
+### Reentrada, zoom e miniaturas
+
+Cinco pares A/B na Maratona. A reentrada mede `criarDesenho` pela segunda vez em Floresta, com a mesma geometria. O zoom alterna entre 17/21 e 18/21 px físicos por unidade do mundo por 16 quadros congelados, perto da bolinha 100. A miniatura mede um novo desenho num canvas de 400 × 240 CSS e margem de 10 CSS, depois de já ter desenhado a mesma pista.
+
+| Ensaio | DPR 1, média antes → depois | DPR 2, média antes → depois |
+| --- | ---: | ---: |
+| Reentrada em Floresta | 89,50 → 38,92 ms | 97,16 → 40,60 ms |
+| Desenho com zoom alternado | 40,28 → 13,01 ms | 79,93 → 54,32 ms |
+| Cadência do replay com zoom alternado | 17,91 → 35,56 FPS | 10,30 → 14,16 FPS |
+| Miniatura já desenhada | 16,38 → 0,20 ms | 15,30 → 0,26 ms |
+
+O quadro da reentrada em Floresta coincidiu em cinco pares por DPR. As miniaturas coincidiram em 60 comparações, com duas larguras e variação de tema e definição.
+
+### Equivalência de imagem e física
+
+Foram **384 quadros RGBA idênticos**, 884.736.000 pixels no total, nas quatro pistas, nos dois modos, nas duas câmeras e em DPR 1 e 2. O replay usou passos 0, 120 e 450, fração 0,5, mesmo relógio de animação e do cache de ladrilhos. Em cada passo houve uma captura na câmera nominal e três após um deslocamento fracionário. Também passaram 24 quadros de `cima4` de perto com zoom físico alternado entre 17/21 e 18/21, 216 quadros 3D de `cima4` inteira variando as frações da câmera e 16 quadros de `cima4` com o Canvas 2D em software. Ao todo, **640 quadros de jogo idênticos**.
+
+```sh
+taskset -c 3 node bancada/conferir.mjs comparar . bancada/referencia-c0bf620.json
+taskset -c 3 node bancada/conferir.mjs comparar . bancada/referencia-c0bf620-extra.json
+```
+
+O conferidor devolveu `IGUAL` nos oito casos oficiais e nos seis extras.
+
 ## F12 preparação (02/12/2026)
 
 A grade fina conserva o tamanho de 15 px e a caixa de consulta da F3. Cada
