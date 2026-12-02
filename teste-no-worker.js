@@ -1,0 +1,109 @@
+// TESTE no worker (02/12): remontar a parte da simulação que o desenho lê.
+// O buffer vai e volta sem cópia. Cada bolinha continua sendo o mesmo
+// objeto aqui, inclusive a que já cruzou a linha de chegada.
+function aplicarRetrato(sim, m) {
+  for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos"]) sim[k] = m[k];
+  const { numeros, extras, eventos } = m;
+  if (m.acao === "pronto") {
+    sim.gradeDosPisos = m.gradeDosPisos;
+    const quantas = (numeros.length - 2 * sim.rotores.length - sim.caixas.length - sim.bumpers.length) / 7;
+    sim.bolinhas = Array.from({ length: quantas }, (_, id) => ({
+      id, skin: 1 + (id % 5), x: 0, y: 0, g: 0, ax: 0, ay: 0, ag: 0,
+      viva: true, chegou: false, voo: null, tubo: null, quique: null, saiuDoCano: undefined, chegada: null, tempo: null,
+    }));
+  }
+  let i = 0;
+  for (const b of sim.bolinhas) {
+    b.x = numeros[i++]; b.y = numeros[i++]; b.g = numeros[i++];
+    b.ax = numeros[i++]; b.ay = numeros[i++]; b.ag = numeros[i++];
+    const estado = numeros[i++]; b.viva = estado === 1; b.chegou = estado === 2;
+    b.voo = b.tubo = b.quique = null; b.saiuDoCano = undefined;
+  }
+  for (const r of sim.rotores) { r.angulo = numeros[i++]; r.anterior = numeros[i++]; }
+  for (const c of sim.caixas) { const p = numeros[i++]; c.quebrou = Number.isNaN(p) ? null : p; }
+  for (const u of sim.bumpers) u.batida = numeros[i++];
+  for (const { id, voo, tubo, quique, saiuDoCano } of extras) {
+    const b = sim.bolinhas[id];
+    // (o clarão do canhão compara por identidade com a peça da pista)
+    if (voo) { voo.canhao = sim.pista.canhoes[voo.canhao] ?? null; b.voo = voo; }
+    if (tubo) { tubo.funil = sim.pista.funis[tubo.funil]; b.tubo = tubo; }
+    b.quique = quique; b.saiuDoCano = saiuDoCano;
+  }
+  for (const { id, chegada, tempo } of eventos.chegaram || []) {
+    const b = sim.bolinhas[id];
+    b.chegada = chegada; b.tempo = tempo; sim.chegaram.push(b);
+  }
+  for (const id of eventos.sairam || []) sim.sairam.push(sim.bolinhas[id]);
+  for (const k of ["quedas", "mortes", "choques"]) {
+    if (eventos[k]) sim[k].push(...eventos[k]);
+  }
+}
+
+export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
+  const worker = new Worker(new URL("./teste-worker.js", import.meta.url), { type: "module" });
+  const sim = {
+    pista, bolinhas: [], chegaram: [], sairam: [], quedas: [], mortes: [], choques: [],
+    rotores: (pista.rotores || []).map((r) => ({ ...r })),
+    caixas: (pista.caixas || []).map(() => ({ quebrou: null })),
+    bumpers: (pista.bumpers || []).map(() => ({ batida: 0 })),
+  };
+  let numeros, emVoo = 0, naFila = 0, largarDepois = null, podeMandar = false, fechou = false, abriu = false;
+  let ultimoPasso = -1, ultimaFracao = 0;
+  let resolver, rejeitar;
+  const pronto = new Promise((ok, falha) => { resolver = ok; rejeitar = falha; });
+  const motor = {
+    sim, pronto, largou: false,
+    avancar(passos) {
+      // Se a física atrasou, guarda só mais um lote de até 4. Sem fila
+      // crescendo para sempre nem pulo de número de passo.
+      naFila = Math.min(4, naFila + passos);
+      mandar();
+    },
+    largar() {
+      if (motor.largou) return;
+      motor.largou = true;
+      largarDepois = naFila;
+      mandar();
+    },
+    fracao(resto, lenta) {
+      // O desenho já usa o passo anterior e o atual do retrato. Dá mais
+      // um passo de folga para ele voltar (a 20%, só 1/5 de passo).
+      const f = Math.max(0, Math.min(1, resto + emVoo + naFila - (lenta ? 0.2 : 1)));
+      ultimaFracao = ultimoPasso === sim.passos ? Math.max(f, ultimaFracao) : f;
+      ultimoPasso = sim.passos;
+      return ultimaFracao;
+    },
+    fechar() {
+      fechou = true;
+      worker.terminate();
+      resolver();
+    },
+  };
+  function mandar() {
+    if (fechou || !podeMandar || (!naFila && largarDepois === null)) return;
+    podeMandar = false;
+    emVoo = naFila;
+    worker.postMessage({ acao: "avancar", passos: naFila, largarDepois, numeros }, [numeros.buffer]);
+    naFila = 0; largarDepois = null;
+  }
+  function falhou(mensagem) {
+    if (fechou) return;
+    fechou = true;
+    worker.terminate();
+    if (abriu) aoFalhar();
+    else rejeitar(new Error(mensagem));
+  }
+  worker.addEventListener("error", (e) => { e.preventDefault(); falhou(e.message); });
+  worker.addEventListener("messageerror", () => falhou("O retrato do teste não abriu."));
+  worker.addEventListener("message", ({ data: m }) => {
+    if (fechou) return;
+    if (m.acao === "falhou") { falhou(m.mensagem); return; }
+    aplicarRetrato(sim, m);
+    numeros = m.numeros; emVoo = 0; podeMandar = true;
+    if (m.acao === "pronto") { abriu = true; resolver(); }
+    mandar();
+  });
+  try { worker.postMessage({ acao: "criar", pista, opcoes }); }
+  catch (erro) { falhou(String(erro)); }
+  return motor;
+}
