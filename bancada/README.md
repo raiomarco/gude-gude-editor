@@ -1083,3 +1083,221 @@ taskset -c 2 node bancada/criacao.mjs . cima4 1000
 taskset -c 2 node bancada/criacao.mjs /caminho/I2 longa 1000
 taskset -c 2 node bancada/criacao.mjs . longa 1000
 ```
+
+## Medição oficial — 02/12/2026, surge CPU 14
+
+Original `c0bf620` (confirmado em `upstream/main` antes da bateria) e `otimizado`
+`bdc2e2b` na física. A corrida no navegador usa a integração da F19
+`c8af61a`. A cópia local da página foi validada em `2e9cc97`.
+Intel Core i9-13980HX, Node v26.13.1, semente 123456789 e passo fixo de 1/60 s.
+A CPU 14 rodou o Node e a CPU irmã 15 ficou disponível nos blocos de física.
+Os blocos e suas execuções foram em série. [Dados da bancada](m1-surge-2026-12-02.jsonl).
+
+### Física nas quatro pistas
+
+Sete pares intercalados por caso. Cada processo roda 3.600 passos de corrida
+(60 s). As células mostram mediana [mín–máx], original → otimizado. A última
+coluna é a assinatura comum a todos os processos de cada caso.
+
+| Pista | Bolinhas | Média (ms) | p50 (ms) | p95 (ms) | p99 (ms) | Máx. (ms) | Passos > 16,7 ms | Assinatura |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| cima1 | 200 | 0,589 [0,555–0,599] → 0,454 [0,443–0,516] | 0,546 [0,542–0,561] → 0,384 [0,378–0,418] | 0,915 [0,813–0,963] → 0,750 [0,714–1,095] | 3,596 [2,511–3,857] → 3,764 [3,331–3,913] | 22,980 [15,920–30,600] → 22,730 [14,290–25,090] | 1 [0–2] → 1 [0–1] | `a9dbddff` |
+| cima1 | 1000 | 2,992 [2,923–3,770] → 2,272 [2,208–2,352] | 2,794 [2,747–3,352] → 2,006 [1,986–2,094] | 4,453 [4,315–7,757] → 3,828 [3,671–4,237] | 9,618 [8,827–14,864] → 8,039 [7,539–8,363] | 51,350 [47,500–54,590] → 47,170 [42,740–64,070] | 5 [2–26] → 3 [2–5] | `882d530b` |
+| cima2 | 200 | 0,620 [0,611–0,706] → 0,519 [0,514–0,600] | 0,551 [0,547–0,577] → 0,398 [0,393–0,415] | 1,771 [1,731–2,112] → 1,907 [1,777–1,972] | 4,003 [3,825–4,630] → 4,169 [3,969–4,576] | 32,790 [26,760–33,210] → 26,390 [21,690–88,800] | 1 [1–1] → 1 [1–2] | `c27f23de` |
+| cima2 | 1000 | 3,029 [3,014–3,110] → 2,306 [2,290–2,345] | 2,847 [2,823–2,875] → 2,045 [2,030–2,077] | 4,796 [4,663–5,312] → 4,158 [4,035–4,392] | 9,289 [8,933–9,833] → 7,723 [7,214–7,807] | 47,890 [42,990–50,460] → 44,190 [41,850–61,800] | 2 [2–3] → 2 [1–3] | `5d50e853` |
+| cima3 | 200 | 0,857 [0,850–0,863] → 0,665 [0,661–0,681] | 0,687 [0,682–0,693] → 0,502 [0,497–0,512] | 2,188 [2,033–2,211] → 1,997 [1,924–2,071] | 4,645 [4,278–4,822] → 3,971 [3,852–4,261] | 30,310 [24,600–37,660] → 28,560 [25,790–31,480] | 1 [1–1] → 1 [1–1] | `383d19ec` |
+| cima3 | 1000 | 3,894 [3,862–4,001] → 2,944 [2,910–2,956] | 3,588 [3,559–3,621] → 2,627 [2,609–2,647] | 6,481 [6,393–6,793] → 5,702 [5,630–5,827] | 11,118 [10,785–11,575] → 8,712 [8,432–9,126] | 56,830 [45,700–62,350] → 55,300 [45,040–73,390] | 5 [4–6] → 3 [2–5] | `09d81ae1` |
+| cima4 | 200 | 1,657 [1,630–1,692] → 0,882 [0,870–0,900] | 1,412 [1,394–1,437] → 0,634 [0,629–0,648] | 3,076 [2,988–3,163] → 2,330 [2,292–2,370] | 5,990 [5,739–6,163] → 5,078 [4,856–5,413] | 51,930 [45,040–58,340] → 43,960 [39,490–55,270] | 1 [1–2] → 1 [1–3] | `1638a67c` |
+| cima4 | 1000 | 7,375 [7,308–7,511] → 3,304 [3,275–3,415] | 6,856 [6,774–6,935] → 2,766 [2,743–2,804] | 9,250 [8,944–10,615] → 6,432 [6,328–6,594] | 18,275 [17,999–19,394] → 11,746 [10,969–14,583] | 85,770 [76,990–90,040] → 71,900 [64,550–80,640] | 53 [47–61] → 11 [9–23] | `4540ee44` |
+
+Na Maratona com 1.000 bolinhas, a média caiu de 7,375 para 3,304 ms por passo
+(ganho pareado mediano de 55,5%) e o p99 de 18,275 para 11,746 ms.
+Nas pistas `cima1` e `cima2` com 200 bolinhas, o p99 mediano subiu
+0,168 e 0,166 ms, respectivamente, com faixas sobrepostas.
+
+### Estresse e criação da simulação
+
+Cinco pares intercalados por pista de estresse, 1.000 bolinhas e 1.800 passos
+(30 s), usando as mesmas definições JSON dos dois lados. Tempos em ms por passo
+e contagens por execução, mediana [mín–máx], original → otimizado.
+
+| Pista | Bolinhas | Média (ms) | p50 (ms) | p95 (ms) | p99 (ms) | Máx. (ms) | Passos > 16,7 ms | Assinatura |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| tudo-caro | 1000 | 10,324 [10,118–10,614] → 5,573 [5,568–5,675] | 9,451 [9,371–9,651] → 4,855 [4,784–4,882] | 13,389 [13,192–14,907] → 12,986 [11,948–13,348] | 30,528 [27,996–38,097] → 23,279 [21,852–25,012] | 98,870 [90,660–103,240] → 91,390 [81,380–96,550] | 70 [51–75] → 46 [41–48] | `cf8eb0b7` |
+| longa | 1000 | 4,132 [4,063–4,220] → 3,207 [3,168–3,306] | 3,789 [3,739–3,818] → 2,935 [2,917–3,020] | 6,473 [6,338–6,549] → 5,316 [5,306–5,390] | 11,375 [10,741–12,204] → 8,377 [7,842–9,038] | 65,790 [65,010–79,830] → 65,710 [58,430–71,620] | 5 [3–7] → 1 [1–2] | `e44d586c` |
+| diagonal | 1000 | 3,545 [3,492–3,864] → 2,693 [2,664–2,789] | 3,411 [3,400–3,711] → 2,601 [2,575–2,679] | 4,053 [3,930–4,994] → 3,105 [3,085–3,472] | 7,294 [5,476–8,482] → 6,319 [5,543–6,586] | 47,710 [46,060–52,720] → 46,500 [41,690–48,330] | 3 [2–4] → 2 [1–2] | `0d502b77` |
+| roletas | 1000 | 26,784 [26,278–26,931] → 4,474 [4,445–4,509] | 25,920 [25,802–26,276] → 4,062 [4,042–4,143] | 38,309 [36,604–39,241] → 6,578 [6,505–6,684] | 49,888 [48,847–51,223] → 14,328 [13,518–14,815] | 119,270 [105,390–139,710] → 75,290 [69,990–84,520] | 1.576 [1.555–1.615] → 8 [8–13] | `5eb439ff` |
+| funis | 1000 | 14,533 [14,281–15,043] → 14,008 [13,726–14,920] | 13,526 [13,406–14,245] → 13,920 [13,560–14,309] | 27,420 [24,553–29,284] → 25,865 [23,327–29,398] | 58,306 [55,504–60,689] → 55,958 [54,113–63,093] | 255,370 [252,940–263,090] → 245,430 [95,400–317,700] | 314 [253–356] → 248 [201–419] | `4c4695e8` |
+
+Na criação são cinco pares alternados por pista, 1.000 bolinhas e processo
+novo por amostra. O tempo é a soma de criar o mundo e colocar as bolinhas.
+A segunda criação reaproveita a pista montada após liberar o primeiro
+mundo e executar GC. O cronômetro exclui a montagem e o GC. Mediana
+[mín–máx], original → otimizado.
+
+| Pista | 1ª criação (s) | 2ª criação (s) |
+| --- | ---: | ---: |
+| cima4 | 3,257 [3,237–3,501] → 0,227 [0,212–0,248] | 3,197 [3,132–3,237] → 0,036 [0,034–0,042] |
+| longa | 72,802 [71,825–73,595] → 1,342 [1,314–1,400] | 73,594 [73,383–74,366] → 0,097 [0,086–0,109] |
+
+O original foi extraído com `git archive c0bf620`. Do checkout da bancada,
+com `ORIGINAL` e `OTIMIZADO_I3` apontando para as duas versões:
+
+```sh
+taskset -c 14 node bancada/ab.mjs "$ORIGINAL" "$OTIMIZADO_I3" 14 cima1,cima2,cima3,cima4 200,1000 60 7
+taskset -c 14 node bancada/ab.mjs "$ORIGINAL" "$OTIMIZADO_I3" 14 tudo-caro,longa,diagonal,roletas,funis 1000 30 5
+# Repetir para cada versão e pista, alternando a ordem dentro de cinco pares.
+taskset -c 14 node --expose-gc bancada/preparacao.mjs "$ORIGINAL" cima4 1000 0
+```
+
+### Provas da integração F19
+
+- **Física** — 8 casos oficiais, 6 extras e 10 de estresse passaram em
+  `conferir.mjs`. Bateram os resumos intermediários, os contadores e as
+  assinaturas finais de `c0bf620`.
+- **Pixels** — `desenho.mjs --acao pixels --base c0bf620 --dpr 1,2`
+  comparou 384 imagens em DPR 1 e 384 em DPR 2.
+  Zero diferenças RGBA em simples e 3D, câmera toda e de perto, com GPU e
+  em software.
+- **Worker** — quatro corridas oficiais no passo 600 e canhões no passo
+  1.800. As assinaturas bateram no original, na principal e no Worker.
+  A Maratona com 1.000 também bateu no reinício (`dda8fb80`).
+  Os 406 choques e os retratos por lote de quatro passos
+  passaram em `worker.mjs prova`.
+- **Editor** — 20 definições, três configurações de montagem, códigos,
+  leitura e três PNGs de arrasto deram equivalência em `editor-f16.mjs`.
+  Os fluxos de abrir código, gerar e Testar produziram o mesmo estado.
+- **Página local** — `pages.mjs` comprovou simples sem Worker no passo 420 (`2961b9f2`), simples com Worker no passo 420 (`2961b9f2`), 3d sem Worker no passo 420 (`2961b9f2`), 3d com Worker no passo 420 (`2961b9f2`). A bancada
+  confirmou troca serial de iframes, cancelamento e largada em **Ao vivo**
+  com e sem Worker, com assinatura igual no passo 60.
+  O tree Git de `/original/` coincide com o de `c94fe3f`.
+
+A detecção de Chromium pelos brands e as condições de amostragem,
+transformação e pintura do Canvas do recorte dos topos foram preservadas.
+
+### Navegador com GPU
+
+Chromium `157.0.8103.38` nas CPUs 12–15. ANGLE/Vulkan confirmou
+Canvas 2D, rasterização e composição acelerados. Renderizador
+`ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.70.6.0)`.
+
+Cinco amostras por célula, em ordens alternadas. Viewport de 1.280 × 720
+CSS, DPR 1 e 2, câmera pista toda e 8 s de coleta após 2 s de aquecimento.
+A ordem das colunas dentro da célula é original → otimizado → otimizado
+com Worker. Cada valor é uma mediana. O tempo na thread principal soma
+o callback do Testar e o processamento das mensagens do Worker entre
+quadros. Para o tempo real, 100% equivale a 60 passos por segundo.
+
+| Pista | Bolinhas | Visual | DPR | FPS | Principal p50/p95/p99 (ms) | Quadros > 16,7 ms | Tempo real (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| cima1 | 200 | simples | 1 | 60,0 → 60,0 → 60,0 | 2,70/3,50/4,20 → 2,40/3,20/3,80 → 0,40/0,70/0,90 | 0 → 0 → 0 | 100,0 → 100,0 → 100,0 |
+| cima1 | 200 | 3d | 1 | 60,0 → 60,0 → 60,0 | 2,50/3,30/4,00 → 2,50/3,20/3,80 → 1,70/2,00/2,40 | 0 → 0 → 0 | 100,0 → 100,0 → 100,0 |
+| cima1 | 1000 | simples | 1 | 60,0 → 60,0 → 60,0 | 5,10/6,70/8,10 → 4,90/6,10/7,90 → 0,90/1,40/1,60 | 0 → 0 → 0 | 100,0 → 100,0 → 99,8 |
+| cima1 | 1000 | 3d | 1 | 60,0 → 60,0 → 60,0 | 5,60/7,60/9,30 → 5,10/6,70/7,90 → 2,40/3,30/4,10 | 0 → 0 → 0 | 100,0 → 100,0 → 100,0 |
+| cima4 | 200 | simples | 1 | 31,3 → 45,1 → 46,8 | 10,80/11,80/13,80 → 1,80/2,80/3,50 → 0,90/1,20/1,40 | 0 → 0 → 0 | 100,0 → 100,0 → 100,0 |
+| cima4 | 200 | 3d | 1 | 60,0 → 60,0 → 60,0 | 4,90/6,20/7,90 → 4,60/6,00/7,50 → 4,10/5,20/6,40 | 0 → 0 → 0 | 100,0 → 100,0 → 100,0 |
+| cima4 | 1000 | simples | 1 | 20,8 → 34,8 → 42,6 | 26,00/33,50/41,40 → 8,40/11,50/14,50 → 1,10/1,50/1,80 | 167 → 1 → 0 | 99,6 → 100,0 → 100,2 |
+| cima4 | 1000 | 3d | 1 | 48,4 → 59,6 → 60,0 | 17,00/25,80/31,50 → 8,10/11,80/14,40 → 4,40/6,90/8,70 | 252 → 2 → 0 | 100,0 → 100,0 → 100,0 |
+| cima1 | 200 | simples | 2 | 60,0 → 60,0 → 60,0 | 1,80/2,70/3,20 → 1,60/2,40/2,80 → 0,40/0,60/0,80 | 0 → 0 → 0 | 100,0 → 100,0 → 100,0 |
+| cima1 | 200 | 3d | 2 | 60,0 → 60,0 → 60,0 | 8,60/9,80/10,90 → 8,50/9,60/11,50 → 8,20/9,40/10,70 | 0 → 0 → 0 | 100,0 → 100,0 → 100,0 |
+| cima1 | 1000 | simples | 2 | 60,0 → 60,0 → 60,0 | 4,40/6,40/7,70 → 4,10/5,90/7,00 → 0,70/0,90/1,10 | 0 → 0 → 0 | 100,0 → 100,0 → 100,0 |
+| cima1 | 1000 | 3d | 2 | 51,0 → 52,5 → 59,9 | 13,00/17,90/21,50 → 12,50/16,90/19,60 → 9,90/11,20/13,80 | 47 → 24 → 1 | 100,0 → 100,0 → 100,0 |
+| cima4 | 200 | simples | 2 | 24,5 → 33,8 → 35,1 | 11,90/14,70/18,20 → 2,60/3,80/4,30 → 1,00/1,30/2,00 | 5 → 0 → 0 | 99,8 → 100,0 → 100,2 |
+| cima4 | 200 | 3d | 2 | 59,3 → 60,0 → 60,0 | 7,70/9,10/11,10 → 6,90/8,00/9,60 → 6,20/7,20/8,70 | 0 → 0 → 0 | 100,0 → 100,0 → 100,0 |
+| cima4 | 1000 | simples | 2 | 17,1 → 26,5 → 32,3 | 28,00/38,30/43,40 → 9,40/14,70/19,60 → 1,20/1,60/2,20 | 136 → 5 → 0 | 95,0 → 100,0 → 100,0 |
+| cima4 | 1000 | 3d | 2 | 33,3 → 41,5 → 53,3 | 27,80/33,90/39,80 → 12,50/18,40/23,30 → 8,10/10,80/13,60 | 265 → 41 → 0 | 100,0 → 100,0 → 100,0 |
+
+Na Maratona com 1.000 bolinhas e DPR 2, o 3D foi de 33,3 para
+41,5 FPS no otimizado e 53,3 FPS com Worker. No simples, a mesma pista
+foi de 17,1 para 26,5 e 32,3 FPS. O tempo real mede a cadência dos passos
+e pode ficar alguns décimos acima de 100% pela posição dos passos nas
+bordas da janela amostrada.
+
+A contagem > 16,7 ms considera o trabalho do quadro na principal. Os
+intervalos de rAF também estão no arquivo de dados. Para repetir, sirva
+as duas versões originais do editor, cada uma em seu subdiretório local,
+com barras finais. `CHROMIUM` aponta para um wrapper que executa
+`taskset -c 12-15 /usr/bin/chromium "$@"` e `PLAYWRIGHT_MODULE` para a
+instalação local do Playwright.
+
+```sh
+CHROMIUM_GPU=vulkan taskset -c 14 node bancada/worker.mjs "$URL_ORIGINAL" "$URL_OTIMIZADO" quadros 8 5 1
+CHROMIUM_GPU=vulkan taskset -c 14 node bancada/worker.mjs "$URL_ORIGINAL" "$URL_OTIMIZADO" quadros 8 5 2
+```
+
+### Editor com 200 peças
+
+`editor-f16.mjs medir-integracao` em Chromium preso às CPUs 12–15.
+A bancada do editor usa 1.280 × 800 CSS, DPR 1 e renderização por software.
+São cinco pares depois de dois pares de aquecimento em cada caso. A CPU
+4× usa throttling no renderizador via CDP. O arrasto cronometra quatro
+eventos da biblioteca no mesmo quadro e a pintura desse quadro. Tempos em
+ms, mediana [mín–máx], original → otimizado.
+
+| Ensaio | Pista sintética | Desktop (ms) | CPU 4× (ms) |
+| --- | ---: | ---: | ---: |
+| Arrasto | solta | 65,7 [63,5–72,5] → 4,1 [3,2–6,9] | 257,9 [245,2–282,7] → 16,9 [13,0–24,4] |
+| Codificar | conectada | 3,7 [1,6–5,6] → 0,8 [0,7–1,2] | 8,3 [5,5–14,4] → 2,8 [2,5–4,4] |
+| Codificar | solta | 64,1 [64,0–67,4] → 1,1 [1,0–1,3] | 275,0 [263,5–303,9] → 4,7 [3,8–5,2] |
+| Codificar | mista | 33,4 [33,3–34,2] → 1,1 [0,9–1,4] | 141,1 [138,7–149,5] → 3,9 [3,4–4,1] |
+| Montar | conectada | 4,9 [4,4–6,1] → 2,6 [2,1–3,5] | 20,4 [19,6–20,9] → 9,1 [7,0–11,8] |
+| Montar | solta | 5,8 [5,4–13,8] → 1,2 [1,2–1,7] | 23,9 [22,8–26,4] → 6,6 [5,2–9,1] |
+| Montar | mista | 5,4 [5,3–6,1] → 1,3 [1,1–2,3] | 23,6 [21,2–24,0] → 4,9 [4,3–5,2] |
+
+Na pista solta, o arrasto passou de 65,7 para 4,1 ms no desktop e de
+257,9 para 16,9 ms em CPU 4×.
+
+### Parede e mapa caindo
+
+Maratona com 1.000 bolinhas. Node na CPU 14, cinco rodadas por variante.
+Usamos o cenário silencioso da F20 (`a764b20`) e os lugares de largada
+adiantados das bancadas F8/F10. O relógio forçado começa após 300 passos.
+Cronometramos somente `F.passo` nos 300 passos anteriores e nos 300
+seguintes, incluindo T0 no segundo intervalo. O pior passo do primeiro
+segundo vem dos primeiros 60 passos após o disparo.
+
+Para (a), a bancada usa `estrategia: "ingenua"` e
+`consultaIngenua: (p) => B.distanciaNoCaminho(pista, p)`, como na F8.
+Para (c), usa os baldes da F20 (`605e6c4`). O mapa usa a implementação
+otimizada de `0b22fd2`. Cada amostra roda em um processo novo e as
+rodadas alternam a ordem. Tempos em ms, mediana [mín–máx].
+
+| Variante | −5 s (ms/passo) | +5 s (ms/passo) | T0 (ms) | Pior passo do 1º s (ms) | Δ depois − antes (ms/passo) | Assinatura |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Parede (a), projeção global | 7,460 [7,414–7,821] | 34,214 [33,862–34,269] | 55,211 [51,526–56,828] | 55,211 [51,526–56,828] | 26,610 [26,393–26,808] | `1332d98d` |
+| Parede (c), baldes F20 | 7,608 [7,487–7,742] | 7,146 [7,000–7,271] | 17,083 [15,114–20,221] | 23,890 [23,007–26,552] | -0,463 [-0,527–-0,336] | `1332d98d` |
+| Mapa caindo, otimizado | 7,505 [7,439–7,575] | 7,322 [7,311–7,368] | 7,759 [7,353–8,175] | 21,873 [21,191–24,272] | -0,194 [-0,252–-0,071] | `1332d98d` |
+
+O delta reúne a evolução natural da corrida e o efeito de acionar a frente
+nas duas janelas. Na parede (a), o custo médio subiu 26,610 ms por passo.
+Na parede (c) e no mapa otimizado, a média da janela caiu. O mapa fez
+o primeiro corte no passo 24 do relógio nas cinco rodadas.
+
+### Carga do surge
+
+As amostras são de `uptime` e `/proc/loadavg`, em horário de Brasília.
+A ociosidade vem dos deltas de `/proc/stat` para a CPU 15. Nos blocos
+Chromium, essa CPU faz parte do conjunto reservado ao navegador.
+
+| Bloco | Horário de Brasília | Load 1/5/15 min no início | Load 1/5/15 min no fim | CPU 15 ociosa |
+| --- | ---: | ---: | ---: | ---: |
+| fisica-oficial | 04:00:38–04:16:20 | 0,71 / 1,25 / 2,35 | 1,25 / 1,45 / 1,88 | 99,7% |
+| fisica-estresse | 04:16:21–04:38:59 | 1,25 / 1,45 / 1,88 | 3,32 / 2,11 / 1,86 | 99,8% |
+| criacao | 04:38:59–04:52:02 | 3,32 / 2,11 / 1,86 | 1,22 / 1,44 / 1,68 | 99,8% |
+| prova-fisica-oficial | 04:52:14–04:53:02 | 1,03 / 1,39 / 1,66 | 1,49 / 1,46 / 1,67 | 99,8% |
+| prova-fisica-extra | 04:53:02–04:53:54 | 1,53 / 1,47 / 1,67 | 1,78 / 1,54 / 1,69 | 100,0% |
+| prova-fisica-estresse | 04:53:54–04:56:30 | 1,78 / 1,54 / 1,69 | 2,99 / 1,92 / 1,80 | 99,7% |
+| prova-pixels | 04:56:30–05:01:41 | 2,99 / 1,92 / 1,80 | 2,34 / 2,41 / 2,07 | 65,4% |
+| prova-editor-dados | 05:01:41–05:01:43 | 2,34 / 2,41 / 2,07 | 2,23 / 2,39 / 2,07 | 100,0% |
+| prova-editor-fotos | 05:01:43–05:01:44 | 2,23 / 2,39 / 2,07 | 2,23 / 2,39 / 2,07 | 69,9% |
+| prova-editor-fluxos | 05:01:44–05:01:45 | 2,23 / 2,39 / 2,07 | 2,23 / 2,39 / 2,07 | 63,6% |
+| prova-worker | 05:01:45–05:02:26 | 2,23 / 2,39 / 2,07 | 4,93 / 2,96 / 2,27 | 68,6% |
+| prova-pages | 05:03:26–05:04:57 | 2,96 / 2,81 / 2,26 | 2,60 / 2,64 / 2,25 | 70,8% |
+| navegador-dpr1 | 05:05:06–05:28:41 | 2,39 / 2,59 / 2,24 | 1,15 / 1,29 / 1,55 | 71,8% |
+| navegador-dpr2 | 05:28:47–05:52:33 | 1,06 / 1,26 / 1,54 | 1,90 / 1,79 / 1,65 | 65,2% |
+| editor-medicao | 05:52:35–05:52:46 | 1,90 / 1,79 / 1,65 | 1,76 / 1,76 / 1,64 | 49,6% |
+| frentes | 05:52:46–05:55:32 | 1,76 / 1,76 / 1,64 | 2,02 / 1,78 / 1,66 | 99,9% |
+
+Os blocos aguardaram sempre que o load1 estava acima de 4. Os horários e as amostras de espera estão nos dados da bancada.
+No DPR 1, o load1 registrado ao fim de cada amostra foi de 1,06 a 2,43. 0 de 120 amostras terminaram acima de 4.
+No DPR 2, o load1 registrado ao fim de cada amostra foi de 0,84 a 2,69. 0 de 120 amostras terminaram acima de 4.

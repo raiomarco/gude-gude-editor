@@ -3,11 +3,12 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
+import { loadavg } from "node:os";
 
-const [original, atual, modo = "tudo", segundos = "15", repeticoes = "1"] = process.argv.slice(2);
+const [original, atual, modo = "tudo", segundos = "15", repeticoes = "1", dpr = "1"] = process.argv.slice(2);
 if (!original || !atual || !["tudo", "prova", "quadros"].includes(modo) || !(Number(segundos) > 0) ||
-    !/^\d+$/.test(repeticoes) || Number(repeticoes) < 1) {
-  console.error("Uso: node bancada/worker.mjs <URL-original/> <URL-atual/> [tudo|prova|quadros] [segundos] [repetições]");
+    !/^\d+$/.test(repeticoes) || Number(repeticoes) < 1 || !["1", "2"].includes(dpr)) {
+  console.error("Uso: node bancada/worker.mjs <URL-original/> <URL-atual/> [tudo|prova|quadros] [segundos] [repetições] [DPR]");
   process.exit(2);
 }
 const require = createRequire(import.meta.url);
@@ -19,14 +20,14 @@ const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM |
 const semente = 123456789, pistas = ["cima1", "cima4"], quantidades = [200, 1000];
 
 async function medir(pista, quantas, visual, versao, worker, rodada) {
-  const pagina = await navegador.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+  const pagina = await navegador.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: Number(dpr) });
   try {
     await pagina.addInitScript((s) => {
       Math.random = () => (s - 100000000 + 0.5) / 4194967295;
       const raf = window.requestAnimationFrame;
       let msDeRetrato = 0;
       window.requestAnimationFrame = (fn) => raf((agora) => {
-        if (fn.name !== "quadro" || !window.f4Quadros || !window.testeDoEditor?.sim) return fn(agora);
+        if (fn !== window.f4QuadroDoTeste || !window.f4Quadros || !window.testeDoEditor?.sim) return fn(agora);
         const inicio = performance.now();
         fn(agora);
         window.f4Quadros.push({ agora, ms: performance.now() - inicio + msDeRetrato, passos: window.testeDoEditor.sim.passos });
@@ -48,12 +49,16 @@ async function medir(pista, quantas, visual, versao, worker, rodada) {
     pagina.on("pageerror", (erro) => erros.push(erro.message));
     // cima4 passa do limite de 200 blocos do código público. Chama a
     // entrada normal do Testar com a pista inteira, nos dois lados.
-    await pagina.route("**/externo.js", async (rota) => {
-      const resposta = await rota.fetch();
-      await rota.fulfill({ response: resposta, body: (await resposta.text()) + "\nwindow.abrirTesteF4 = aoTestar;\n" });
-    });
     const url = new URL(versao === "original" ? original : atual);
     if (worker) url.searchParams.set("worker", "1");
+    await pagina.route("**/*", async (rota) => {
+      const pedido = new URL(rota.request().url());
+      if (pedido.origin !== url.origin) return rota.abort();
+      if (!pedido.pathname.endsWith("/externo.js")) return rota.continue();
+      const resposta = await rota.fetch();
+      const ponte = "\nwindow.abrirTesteF4 = aoTestar; window.f4QuadroDoTeste = quadro;\n";
+      await rota.fulfill({ response: resposta, body: (await resposta.text()) + ponte });
+    });
     await pagina.goto(url.href);
     const erroDePista = await pagina.evaluate(async ({ pista, quantas }) => {
       const { PISTAS_OFICIAIS } = await import("./blocos.js");
@@ -79,9 +84,11 @@ async function medir(pista, quantas, visual, versao, worker, rodada) {
     const criarMs = await pagina.evaluate(() => window.msParaTestar);
     assert.ok(criarMs > 0);
     if (visual === "3d") await pagina.locator('[data-modo="3d"]').click();
-    await pagina.evaluate(() => {
+    const camera = await pagina.evaluate(() => {
+      document.querySelector('[data-teste="toda"]').click();
       document.getElementById("teste-largar").click();
       window.testeDoEditor.pausado = false;
+      return { ...window.testeDoEditor.cam };
     });
     await pagina.waitForTimeout(2000);
     const quadros = await pagina.evaluate(async (ms) => {
@@ -90,6 +97,10 @@ async function medir(pista, quantas, visual, versao, worker, rodada) {
       return window.f4Quadros;
     }, Number(segundos) * 1000);
     assert.deepEqual(erros, []);
+    assert.deepEqual(await pagina.evaluate(() => ({
+      dpr: devicePixelRatio, visual: window.testeDoEditor.modo,
+      camera: { ...window.testeDoEditor.cam },
+    })), { dpr: Number(dpr), visual, camera });
     assert.ok(quadros.length > 1);
     const [primeiro, ...medidos] = quadros, ultimo = medidos.at(-1);
     const duracao = (ultimo.agora - primeiro.agora) / 1000;
@@ -99,7 +110,8 @@ async function medir(pista, quantas, visual, versao, worker, rodada) {
       return { p50: percentil(.50), p95: percentil(.95), p99: percentil(.99), acimaDe167: a.filter(ms => ms > 16.7).length };
     };
     const intervalos = medidos.map((q, i) => Math.round((q.agora - quadros[i].agora) * 1000) / 1000);
-    const passos = ultimo.passos - primeiro.passos;
+    assert.ok(intervalos.every((intervalo) => intervalo > 0), "Mais de um callback no mesmo quadro");
+    const passos = ultimo.passos - primeiro.passos, carga = loadavg();
     let recriarMs = null;
     if (pista === "cima4") {
       await pagina.evaluate(() => {
@@ -122,7 +134,8 @@ async function medir(pista, quantas, visual, versao, worker, rodada) {
         (!window.testeDoEditor.motor || window.testeDoEditor.motor !== window.motorAntesDeRecomecar)));
       assert.deepEqual(erros, []);
     }
-    return { pista, quantas, visual, versao, worker, rodada, criarMs, recriarMs, duracao, quadros: medidos.length, fps: medidos.length / duracao,
+    return { pista, quantas, visual, dpr: Number(dpr), versao, worker, rodada, carga, criarMs, recriarMs, duracao,
+      quadros: medidos.length, fps: medidos.length / duracao,
       intervalo: resumir(intervalos), trabalho: resumir(medidos.map(q => q.ms)), intervalosDe25: intervalos.filter(ms => ms >= 25).length, passos,
       tempoReal: passos / (60 * duracao) * 100 };
   } finally {
@@ -133,6 +146,9 @@ async function medir(pista, quantas, visual, versao, worker, rodada) {
 async function provar() {
   const pagina = await navegador.newPage();
   try {
+    const origem = new URL(atual).origin;
+    assert.equal(new URL(original).origin, origem);
+    await pagina.route("**/*", (rota) => new URL(rota.request().url()).origin === origem ? rota.continue() : rota.abort());
     await pagina.goto(atual);
     const canhoes = JSON.parse(readFileSync(new URL("./pistas-teste/canhoes-cruzados.json", import.meta.url), "utf8"));
     const casos = [
@@ -223,19 +239,25 @@ async function provar() {
 try {
   const cdp = await navegador.newBrowserCDPSession();
   const { gpu } = await cdp.send("SystemInfo.getInfo");
-  const canvas = gpu.featureStatus["2d_canvas"], renderer = gpu.auxAttributes.glRenderer;
-  console.log(JSON.stringify({ chromium: navegador.version(), canvas, raster: gpu.featureStatus.rasterization, renderer }));
+  const { "2d_canvas": canvas, rasterization: raster, gpu_compositing: composicao } = gpu.featureStatus;
+  const renderer = gpu.auxAttributes.glRenderer;
+  console.log(JSON.stringify({ chromium: navegador.version(), canvas, raster, composicao, renderer }));
   if (process.env.CHROMIUM_GPU === "vulkan") {
     assert.equal(canvas, "enabled", "O Canvas 2D precisa estar acelerado para esta rodada");
+    assert.equal(raster, "enabled");
+    assert.equal(composicao, "enabled");
     assert.match(renderer, /vulkan/i);
     assert.doesNotMatch(renderer, /swiftshader|llvmpipe/i);
   }
   if (modo !== "quadros") await provar();
+  const versoes = [["original", false], ["otimizado", false], ["otimizado", true]];
+  const ordens = [[0, 1, 2], [2, 1, 0], [1, 2, 0], [0, 2, 1], [2, 0, 1], [1, 0, 2]];
   if (modo !== "prova") for (const pista of pistas) for (const quantas of quantidades) {
     for (const visual of ["simples", "3d"]) for (let rodada = 1; rodada <= Number(repeticoes); rodada++) {
-      const ordem = [["original", false], ["otimizado", false], ["otimizado", true]];
-      if (rodada % 2 === 0) ordem.reverse();
-      for (const [versao, worker] of ordem) console.log(JSON.stringify(await medir(pista, quantas, visual, versao, worker, rodada)));
+      for (const i of ordens[(rodada - 1) % ordens.length]) {
+        const [versao, worker] = versoes[i];
+        console.log(JSON.stringify(await medir(pista, quantas, visual, versao, worker, rodada)));
+      }
     }
   }
 } finally {
