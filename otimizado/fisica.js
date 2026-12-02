@@ -87,17 +87,24 @@ const CELULA = 120;  // px: a grade para achar a zona de um ponto rápido
 const CELULA_PADRAO = CELULA;
 function montarGrade(zonas, folga = 0, CELULA = CELULA_PADRAO) {
   const grade = new Map();
-  zonas.forEach((z, indice) => {
-    const xs = z.poligono.map((p) => p[0]), ys = z.poligono.map((p) => p[1]);
-    for (let i = Math.floor((Math.min(...xs) - folga) / CELULA); i <= Math.floor((Math.max(...xs) + folga) / CELULA); i++) {
-      for (let j = Math.floor((Math.min(...ys) - folga) / CELULA); j <= Math.floor((Math.max(...ys) + folga) / CELULA); j++) {
-        const k = i * 65536 + j;
-        if (!grade.has(k)) grade.set(k, []);
-        grade.get(k).push(indice);
-      }
+  zonas.forEach(({ poligono }, indice) => {
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    for (const [x, y] of poligono) {
+      x1 = Math.min(x1, x); y1 = Math.min(y1, y);
+      x2 = Math.max(x2, x); y2 = Math.max(y2, y);
     }
+    guardarNaGrade(grade, indice, Math.floor((x1 - folga) / CELULA), Math.floor((y1 - folga) / CELULA),
+      Math.floor((x2 + folga) / CELULA), Math.floor((y2 + folga) / CELULA), 65536);
   });
   return grade;
+}
+// 02/12: mede a caixa uma vez. Cada quadrado recebe os mesmos índices, na mesma ordem.
+function guardarNaGrade(grade, indice, i1, j1, i2, j2, passoDaChave) {
+  for (let i = i1; i <= i2; i++) for (let j = j1; j <= j2; j++) {
+    const k = i * passoDaChave + j, lista = grade.get(k);
+    if (lista) lista.push(indice);
+    else grade.set(k, [indice]);
+  }
 }
 // (o editor: as setas do "Sentido da pista" usam a MESMA regra da física —
 // a mesma zona vence onde duas se cruzam, roleta gira, funil 3D vai para o
@@ -200,18 +207,34 @@ function contornoNaLinha(p, y) {
     if ((by > y) !== (ay > y)) cortes.push(((a[0] - b[0]) * (y - by)) / (ay - by) + b[0]);
     const dy = by - ay, ry = y - ay;
     if (ry - Math.max(0, dy) > LIMITE_DO_CONTORNO || ry - Math.min(0, dy) < -LIMITE_DO_CONTORNO) continue;
-    segmentos.push(a[0], ay, b[0], by);
+    const dx = b[0] - a[0];
+    segmentos.push(a[0], dx, dy, ry, dx * dx + dy * dy || 1);
   }
-  return { cortes, segmentos };
+  return { cortes, segmentos, x: NaN, classe: 0 };
 }
 function dentroNaLinha(x, cortes) {
   let dentro = false;
   for (let i = 0; i < cortes.length; i++) if (x < cortes[i]) dentro = !dentro;
   return dentro;
 }
-function pertoDoContorno(x, y, s) {
-  for (let i = 0; i < s.length; i += 4) if (distanciaAoSegmento(x, y, s[i], s[i + 1], s[i + 2], s[i + 3]) <= MEIA_DIAGONAL) return true;
+function pertoDoContorno(x, s) {
+  // 02/12: a projeção é a de sempre. Se um dos resíduos sozinho já passa
+  // da diagonal, nem precisa do hypot (deixa a mesma folga de arredondamento).
+  for (let i = 0; i < s.length; i += 5) {
+    const rx = x - s[i], dx = s[i + 1], dy = s[i + 2], ry = s[i + 3];
+    if (rx - Math.max(0, dx) > LIMITE_DO_CONTORNO || rx - Math.min(0, dx) < -LIMITE_DO_CONTORNO) continue;
+    const t = Math.max(0, Math.min(1, (rx * dx + ry * dy) / s[i + 4]));
+    const px = rx - t * dx, py = ry - t * dy;
+    if (Math.abs(px) <= LIMITE_DO_CONTORNO && Math.abs(py) <= LIMITE_DO_CONTORNO && Math.hypot(px, py) <= MEIA_DIAGONAL) return true;
+  }
   return false;
+}
+function classeNoContorno(x, c) {
+  if (c.x !== x) {
+    c.x = x;
+    c.classe = pertoDoContorno(x, c.segmentos) ? 2 : dentroNaLinha(x, c.cortes) ? 1 : 0;
+  }
+  return c.classe;
 }
 function montarCelulas(sim) {
   const zonas = sim.pista.zonas || [];
@@ -242,32 +265,35 @@ function montarCelulas(sim) {
   }
   const valores = new Uint32Array(blocos.size * CELULAS_POR_BLOCO);
   const pisos = sim.pista.pisos, vazio = sim.gradeDosPisos ? 0 : 1;
+  // 02/12: o piso e a zona costumam ser o mesmo polígono. Usam a mesma
+  // conta no centro da célula, cada um com a lista da sua própria grade.
+  const indiceDoPoligono = new Map(zonas.map((z, i) => [z.poligono, i]));
+  const indicesDosPisos = pisos?.map((p, i) => indiceDoPoligono.get(p) ?? zonas.length + i);
   for (const [by, linha] of linhas) {
     const j0 = by * LADO_DO_BLOCO - dy;
     for (let j = Math.max(0, j0); j < Math.min(ny, j0 + LADO_DO_BLOCO); j++) {
       const cy = y1 + (j + 0.5) * LADO, deslocamento = (j - j0) * LADO_DO_BLOCO;
-      const contornosDasZonas = [], contornosDosPisos = [];
+      const contornos = [];
       for (const { bx, base, zona, piso } of linha) {
         const i0 = bx * LADO_DO_BLOCO - dx;
         for (let i = Math.max(0, i0); i < Math.min(nx, i0 + LADO_DO_BLOCO); i++) {
           const cx = x1 + (i + 0.5) * LADO;
           let achada = -1, temPiso = vazio;
           if (zona) {
-            let perto = false;
             for (const n of zona) {
-              const c = contornosDasZonas[n] ?? (contornosDasZonas[n] = contornoNaLinha(zonas[n].poligono, cy));
-              if (pertoDoContorno(cx, cy, c.segmentos)) { perto = true; break; }
+              const c = contornos[n] ??= contornoNaLinha(zonas[n].poligono, cy);
+              const classe = classeNoContorno(cx, c);
+              if (classe === 2) { achada = -1; break; }
+              if (classe === 1) achada = n;  // a última da lista vale
             }
-            if (!perto) for (let n = zona.length - 1; n >= 0 && achada < 0; n--) if (dentroNaLinha(cx, contornosDasZonas[zona[n]].cortes)) achada = zona[n];
           }
           if (piso) {
-            let perto = false, dentro = false;
             for (const n of piso) {
-              const c = contornosDosPisos[n] ?? (contornosDosPisos[n] = contornoNaLinha(pisos[n], cy));
-              if (pertoDoContorno(cx, cy, c.segmentos)) { perto = true; break; }
-              if (!dentro && dentroNaLinha(cx, c.cortes)) dentro = true;
+              const indice = indicesDosPisos[n], c = contornos[indice] ??= contornoNaLinha(pisos[n], cy);
+              const classe = classeNoContorno(cx, c);
+              if (classe === 2) { temPiso = 0; break; }
+              if (classe === 1) temPiso = 1;
             }
-            if (!perto && dentro) temPiso = 1;
           }
           // Bit de baixo: piso confirmado. Nos demais: índice da zona + 1.
           valores[base + deslocamento + i - i0] = ((achada + 1) << 1) | temPiso;
@@ -583,7 +609,48 @@ const CONTATO = RAIO + ESPESSURA / 2;  // centro da bolinha encostada na parede 
 // O resultado é IDÊNTICO ao de antes (mesmas paredes, na mesma ordem).
 const CELULA_DAS_PAREDES = 48;
 function montarGradeDasParedes(paredes) {
-  return montarGrade(paredes.map(([x1, y1, x2, y2]) => ({ poligono: [[x1, y1], [x2, y2]] })), CONTATO + RAMPA.faixa + 1, CELULA_DAS_PAREDES);
+  return gradeDeParedes(paredes, CONTATO + RAMPA.faixa + 1, CELULA_DAS_PAREDES, 65536);
+}
+// 02/12: uma parede comprida na diagonal enchia todos os quadrados da sua
+// caixa. Guarda a faixa de linhas de uma vez por coluna. Ao visitar um
+// quadrado, devolve a lista antiga, inclusive a ordem e as chaves negativas.
+// As faixas só usam linhas que cabem na coluna da chave. Fora desse intervalo,
+// guarda por quadrado para manter as sobreposições de chaves da grade antiga.
+export function gradeDeParedes(paredes, folga, lado, passoDaChave) {
+  const grade = new Map(), faixas = new Map(), meia = Math.floor(passoDaChave / 2);
+  paredes.forEach(([x1, y1, x2, y2], n) => {
+    const i1 = Math.floor((Math.min(x1, x2) - folga) / lado), i2 = Math.floor((Math.max(x1, x2) + folga) / lado);
+    const j1 = Math.floor((Math.min(y1, y2) - folga) / lado), j2 = Math.floor((Math.max(y1, y2) + folga) / lado);
+    if (i2 - i1 < 8 || j2 - j1 < 8 || j1 < -meia || j2 >= passoDaChave - meia) {
+      guardarNaGrade(grade, n, i1, j1, i2, j2, passoDaChave);
+      return;
+    }
+    for (let i = i1; i <= i2; i++) {
+      const lista = faixas.get(i);
+      if (lista) lista.push(j1, j2, n);
+      else faixas.set(i, [j1, j2, n]);
+    }
+  });
+  if (!faixas.size) return grade;
+  const resolvidas = new Map();
+  return {
+    get(chave) {
+      const pronta = resolvidas.get(chave);
+      if (pronta) return pronta;
+      const coluna = Math.floor((chave + meia) / passoDaChave), linhas = faixas.get(coluna);
+      const lista = grade.get(chave);
+      if (!linhas) return lista;
+      const linha = chave - coluna * passoDaChave;
+      let achadas;
+      for (let i = 0; i < linhas.length; i += 3) {
+        if (linha >= linhas[i] && linha <= linhas[i + 1]) (achadas ??= []).push(linhas[i + 2]);
+      }
+      if (!achadas) return lista;
+      const juntas = lista ? lista.concat(achadas).sort((a, b) => a - b) : achadas;
+      resolvidas.set(chave, juntas);
+      return juntas;
+    },
+  };
 }
 function pontasDasParedes(paredes) {
   const a = new Float64Array(paredes.length * 4);
@@ -1107,6 +1174,15 @@ export function passo(sim) {
     if (SALTO_DA_PAREDE.ligado && sim.largou) talvezPularAParede(sim, b);
   }
   if (CHOQUE_NO_AR.ligado && sim.canhoes.length > 1) choquesNoAr(sim);
+  // (02/12) Só guarda os clarões que ainda podem aparecer neste quadro.
+  if (sim.choques?.length) {
+    let vencidos = 0;
+    while (vencidos < sim.choques.length && (sim.passos - sim.choques[vencidos].passo) / 60 > DURACAO_DO_CLARAO_DO_CHOQUE) vencidos++;
+    if (vencidos) {
+      sim.choques.copyWithin(0, vencidos);
+      sim.choques.length -= vencidos;
+    }
+  }
 }
 // ---------- PÁS RÁPIDAS DA ROLETA (01/12, visto pelo usuário em câmera lenta) ----------
 // Tambor grande + pás rápidas: a ponta da pá anda mais que uma bolinha por
@@ -1196,6 +1272,7 @@ export const SALTO_DA_PAREDE = { ligado: true, limite: 6.5, limiteDaRoleta: 18, 
 // continuam; sem chão, caem. As do mesmo canhão não batem entre si (seria
 // mudar as pistas de 1 canhão). Medido: ~0,04 ms por passo com 2 canhões.
 export const CHOQUE_NO_AR = { ligado: true, quique: 0.6 };
+export const DURACAO_DO_CLARAO_DO_CHOQUE = 0.35;
 // O tiro sai da altura da boca do canhão (px; o desenho usa a mesma)
 export const ELEVACAO_DO_CANHAO = 25;
 // A altura de quem está no ar (px acima do chão), para o desenho e o choque.
@@ -1208,9 +1285,12 @@ export function alturaNoAr(sim, b, fracao = 0) {
     const L = v.livre, h = Math.max(0, L.antes + (L.h - L.antes) * fracao);
     return { h, arco: h, f: Math.min(1, L.f0 + (1 - L.f0) * (sim.passos + fracao - L.desde) / 20) };
   }
-  const f = Math.max(0, Math.min(1, (sim.passos + fracao - v.inicio) / Math.max(1, v.fim - v.inicio)));
+  const f = fracaoDoArco(sim.passos, v, fracao);
   const arco = v.altura * 4 * f * (1 - f);
   return { h: arco + (v.canhao ? ELEVACAO_DO_CANHAO * (1 - f) : 0), arco, f };
+}
+function fracaoDoArco(passos, voo, fracao) {
+  return Math.max(0, Math.min(1, (passos + fracao - voo.inicio) / Math.max(1, voo.fim - voo.inicio)));
 }
 // O PULINHO de quem bateu forte e a parede segurou (só desenho, px acima do chão)
 export const DURACAO_DO_QUIQUE = 20;   // passos
@@ -1326,45 +1406,76 @@ function talvezPularAParede(sim, b) {
   return true;
 }
 // Choque no ar entre bolinhas de canhões diferentes (depois do passo)
-const CHOQUE_GRADE = new Map();
+// (02/12) A lista ligada de cada quadrado usa os índices de quem está no ar.
+// Reaproveita os buffers sem trocar a ordem da bolinha, do quadrado ou do par.
+function buffersDoChoque(n) {
+  return { grade: new Map(), ar: [], proxima: new Int32Array(n), cx: new Float64Array(n), cy: new Float64Array(n),
+    h: new Float64Array(n), f: new Float64Array(n), vx: new Float64Array(n), vy: new Float64Array(n), vz: new Float64Array(n),
+    leitura: { x: 0, y: 0 } };
+}
+function velocidadeNoAr(b, i, passo, porPasso, s) {
+  if (!Number.isNaN(s.vx[i])) return;  // (já leu neste passo; depois do choque sai da lista)
+  const voo = b.voo, D = Math.max(1, voo.fim - voo.inicio), f = (passo - voo.inicio) / D;
+  const v = velocidadeEm(b.corpo, s.leitura);
+  s.vx[i] = v.x * porPasso; s.vy[i] = v.y * porPasso;
+  s.vz[i] = (voo.altura * 4 * (1 - 2 * f) - ELEVACAO_DO_CANHAO) / D;
+}
+function soltarDepoisDoChoque(b, i, nx, ny, nz, k, porPasso, passo, s) {
+  const voo = b.voo, D = Math.max(1, voo.fim - voo.inicio), h = s.h[i];
+  const v = s.leitura;
+  v.x = (s.vx[i] + k * nx) / porPasso; v.y = (s.vy[i] + k * ny) / porPasso;
+  b.corpo.setLinvel(v, true);
+  voo.livre = { h, antes: h, vz: s.vz[i] + k * nz, g: (8 * voo.altura) / (D * D), desde: passo, f0: s.f[i] };
+}
 function choquesNoAr(sim) {
   const Q = CHOQUE_NO_AR, C = RAIO * 2;
-  CHOQUE_GRADE.clear();
-  const ar = [];
+  const n = sim.bolinhas.length;
+  const s = sim.buffersDoChoque && sim.buffersDoChoque.proxima.length >= n
+    ? sim.buffersDoChoque : (sim.buffersDoChoque = buffersDoChoque(n));
+  const { grade, ar, proxima, cx, cy, h, f, vx, vy, vz } = s;
+  ar.length = 0;
+  let primeiro = null, distintos = false;
   for (const b of sim.bolinhas) {
     if (!b.viva || !b.voo || !b.voo.canhao || b.voo.livre) continue;
-    const { h } = alturaNoAr(sim, b);
-    const k = Math.floor(b.x / C) * 65536 + Math.floor(b.y / C);
-    const item = { b, h };
-    ar.push(item);
-    const l = CHOQUE_GRADE.get(k);
-    if (l) l.push(item); else CHOQUE_GRADE.set(k, [item]);
+    primeiro ??= b.voo.canhao;
+    if (b.voo.canhao !== primeiro) distintos = true;
+    ar.push(b);
   }
-  if (ar.length < 2) return;
+  if (!distintos) return;
+  grade.clear();
+  // Enfia pelo começo, de trás para frente: cada lista fica na ordem de ar.
+  for (let a = ar.length - 1; a >= 0; a--) {
+    const b = ar[a], voo = b.voo, fa = fracaoDoArco(sim.passos, voo, 0);
+    f[a] = fa; h[a] = voo.altura * 4 * fa * (1 - fa) + ELEVACAO_DO_CANHAO * (1 - fa);
+    cx[a] = Math.floor(b.x / C); cy[a] = Math.floor(b.y / C);
+    const chave = cx[a] * 65536 + cy[a];
+    proxima[a] = grade.get(chave) ?? -1;
+    grade.set(chave, a);
+    vx[a] = NaN;
+  }
   const porPasso = ESCALA * PASSO;   // (m/s → px por passo)
-  for (const a of ar) {
-    if (a.b.voo.livre) continue;
-    const cx = Math.floor(a.b.x / C), cy = Math.floor(a.b.y / C);
-    for (let i = -1; i <= 1 && !a.b.voo.livre; i++) for (let j = -1; j <= 1 && !a.b.voo.livre; j++) {
-      const l = CHOQUE_GRADE.get((cx + i) * 65536 + cy + j);
-      if (!l) continue;
-      for (const o of l) {
-        if (o === a || o.b.voo.livre || o.b.voo.canhao === a.b.voo.canhao) continue;
-        const dx = a.b.x - o.b.x, dy = a.b.y - o.b.y, dh = a.h - o.h, d = Math.hypot(dx, dy, dh);
+  for (let a = 0; a < ar.length; a++) {
+    const b = ar[a], voo = b.voo;
+    if (voo.livre) continue;
+    for (let i = -1; i <= 1 && !voo.livre; i++) for (let j = -1; j <= 1 && !voo.livre; j++) {
+      for (let o = grade.get((cx[a] + i) * 65536 + cy[a] + j) ?? -1; o !== -1; o = proxima[o]) {
+        const outro = ar[o], vooDoOutro = outro.voo;
+        if (vooDoOutro.livre || vooDoOutro.canhao === voo.canhao) continue;
+        const dx = b.x - outro.x, dy = b.y - outro.y, dh = h[a] - h[o], d = Math.hypot(dx, dy, dh);
         if (d >= C || d < 1e-6) continue;
         // velocidades em px por passo (a de subir/descer vem do arco)
-        const sobe = (v) => { const D = Math.max(1, v.fim - v.inicio), f = (sim.passos - v.inicio) / D; return (v.altura * 4 * (1 - 2 * f) - ELEVACAO_DO_CANHAO) / D; };
-        const la = a.b.corpo.linvel(), lo = o.b.corpo.linvel();
-        const va = [la.x * porPasso, la.y * porPasso, sobe(a.b.voo)], vb = [lo.x * porPasso, lo.y * porPasso, sobe(o.b.voo)];
-        const n = [dx / d, dy / d, dh / d], u = (va[0] - vb[0]) * n[0] + (va[1] - vb[1]) * n[1] + (va[2] - vb[2]) * n[2];
+        velocidadeNoAr(b, a, sim.passos, porPasso, s);
+        velocidadeNoAr(outro, o, sim.passos, porPasso, s);
+        const nx = dx / d, ny = dy / d, nz = dh / d;
+        const u = (vx[a] - vx[o]) * nx + (vy[a] - vy[o]) * ny + (vz[a] - vz[o]) * nz;
         if (u >= 0) continue;   // (já se afastando)
         const k = ((1 + Q.quique) / 2) * u;
-        for (const [it, v, s] of [[a, va, -1], [o, vb, 1]]) {
-          const nv = [v[0] + s * k * n[0], v[1] + s * k * n[1], v[2] + s * k * n[2]], voo = it.b.voo, D = Math.max(1, voo.fim - voo.inicio);
-          it.b.corpo.setLinvel({ x: nv[0] / porPasso, y: nv[1] / porPasso }, true);
-          voo.livre = { h: it.h, antes: it.h, vz: nv[2], g: (8 * voo.altura) / (D * D), desde: sim.passos, f0: alturaNoAr(sim, it.b).f };
-        }
-        (sim.choques || (sim.choques = [])).push({ x: (a.b.x + o.b.x) / 2, y: (a.b.y + o.b.y) / 2, h: (a.h + o.h) / 2, passo: sim.passos, ids: [a.b.id, o.b.id] });
+        soltarDepoisDoChoque(b, a, nx, ny, nz, -1 * k, porPasso, sim.passos, s);
+        soltarDepoisDoChoque(outro, o, nx, ny, nz, 1 * k, porPasso, sim.passos, s);
+        const choque = { x: (b.x + outro.x) / 2, y: (b.y + outro.y) / 2, h: (h[a] + h[o]) / 2, passo: sim.passos, ids: [b.id, outro.id] };
+        (sim.choques || (sim.choques = [])).push(choque);
+        sim.totalDeChoques = (sim.totalDeChoques ?? 0) + 1;
+        sim.aoChoque?.(choque);
         break;
       }
     }

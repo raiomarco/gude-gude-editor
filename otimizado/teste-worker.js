@@ -8,7 +8,7 @@ function assinarDemo() {
   const intervalo = pedido.intervaloAssinatura;
   if (intervalo && sim.passos % intervalo === 0) assinaturasDemo.push([sim.passos, assinatura(sim)]);
 }
-const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, choques: 0 };
+const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0 };
 
 function retrato(dados, primeiro = false) {
   const tamanho = 7 * sim.bolinhas.length + 2 * sim.rotores.length + sim.caixas.length + sim.bumpers.length;
@@ -52,10 +52,11 @@ function retrato(dados, primeiro = false) {
       pedacos.push({ corpo: corpo ? true : null, forma, x, y, ax, ay, g, inicio, cai, caiu, sumiu });
     }
   }
-  const { passos, tempo, tempoDaLargada, largou } = sim;
+  // Os clarões vencem na física, então manda a lista atual inteira.
+  const { passos, tempo, tempoDaLargada, largou, choques, totalDeChoques } = sim;
   postMessage({
     acao: primeiro ? "pronto" : "retrato", rodada: pedido.rodada, passos, tempo, tempoDaLargada, largou, porteira: !!sim.porteira,
-    numeros, extras, eventos, pedacos,
+    numeros, extras, eventos, pedacos, choques, totalDeChoques,
     ...(pedido.intervaloAssinatura && { assinaturasDemo: assinaturasDemo.splice(0) }), ...(primeiro && pedido.enviarGrade !== false && { gradeDosPisos: sim.gradeDosPisos }),
   }, [numeros.buffer]);
 }

@@ -22,7 +22,7 @@ import "./marca.js";   // (TEM de ser o primeiro: liga o modo externo do editor)
 import { abrirEditor, desenharCanhaoSimples, temMudancaSemCodigo } from "./editor.js";
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
-import { PISTAS_OFICIAIS, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
+import { PISTAS_OFICIAIS, chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
 import { PASSO, RAIO, assinatura, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
 import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFunilSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { CORES } from "./bolinhas.js";
@@ -59,8 +59,8 @@ function mostrarInicio(caixa, { nova, abrir }) {
   abrirB.addEventListener("click", () => {
     erro.textContent = "";
     try {
-      const { pista } = lerPista(campo.value);
-      abrir(pista);
+      const { pista, analise } = lerPista(campo.value);
+      abrir(pista, { chave: chaveDaMontagem(pista), analise });
     } catch (e) {
       erro.textContent = e instanceof ErroDeCodigo ? e.message : "Esse código não abriu.";
     }
@@ -173,16 +173,17 @@ function diagnosticoDoTeste(etapa, erro) {
   const resumo = detalhe.replace(/\s+/g, " ").trim();
   return `${mensagem} ${resumo.length > 160 ? resumo.slice(0, 159) + "…" : resumo}`;
 }
-function aoTestar(def, aoVoltar) {
+function aoTestar(def, aoVoltar, montada) {
   let etapa = "montar a pista";
   try {
     if (typeof window.WebAssembly?.instantiate !== "function") {
       return "Este navegador desligou o WebAssembly (ex.: Modo de Bloqueio do iPhone ou navegador embutido de app). Abra no Chrome ou Safari.";
     }
-    // O editor manda uma cópia a cada Testar. A bandeira só escolhe onde as bolinhas nascem.
-    const chave = JSON.stringify([def.nome, def.tema, def.blocos]);
-    if (chave !== chaveDaPistaDoTeste) {
-      const analise = montarPista(def, { quantas: 1000 });
+    // A bandeira só escolhe onde as bolinhas nascem. Reusa a montagem
+    // completa do editor ou a que o Testar já preparou para a mesma pista.
+    const chave = chaveDaMontagem(def);
+    if (chave === null || chave !== chaveDaPistaDoTeste) {
+      const analise = chave !== null && montada?.chave === chave ? montada.analise : montarPista(def, { quantas: 1000 });
       if (!podeTestar(analise)) return (analise.erros.find((e) => !e.semFinal) || analise.erros[0] || { texto: "A pista tem um problema." }).texto;
       teste.pista = analise.pista;
       chaveDaPistaDoTeste = chave;

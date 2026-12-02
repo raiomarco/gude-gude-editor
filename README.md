@@ -16,8 +16,12 @@ No checkout de `pages`:
 python3 -m http.server 48726 --bind 127.0.0.1
 ```
 
-Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_MODULE` para a instalação local de Playwright e passe o endereço acima para `node bancada/pages.mjs`. O teste roda a Maratona com 1.000 bolinhas em simples e 3D, com e sem Worker, e confere a largada de **Ao vivo**.
+Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_MODULE` para a instalação local de Playwright e passe o endereço acima para `node bancada/pages.mjs`. O teste roda a Maratona com 1.000 bolinhas em simples e 3D, com e sem Worker, e confere a largada e as assinaturas de **Ao vivo** com os dois motores.
 
 `original/` contém o editor de `c0bf620` com o gancho de demo em `externo.js`. `otimizado/` contém o editor otimizado com o mesmo gancho e a coleta de assinaturas dentro do Worker. Os caminhos relativos permitem servir a página sob um subdiretório.
+
+## Integração otimizado — I3
+
+A cópia em `otimizado/` usa o jogo de `2204710`, com a F16 do editor, a F15 dos choques entre canhões e a F17 da criação da simulação. Os ganchos de largada e assinatura da demo continuam nos módulos do Testar e do Worker.
 
 Física: Rapier 2D 0.14 (Apache-2.0). Ícones: Tabler Icons (MIT, ver `original/icones/LICENCA-TABLER.txt`).
