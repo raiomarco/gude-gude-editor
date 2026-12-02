@@ -82,6 +82,9 @@ número de amostras. Os tempos são da thread principal até entregar os
 comandos ao Canvas. O custo exclusivo da faixa/rastro sai em
 `desenho_parede_ms`. `quadros_acima_16_7` conta desenho acima de 16,7 ms
 e `quadros_soma_acima_16_7` conta o desenho mais o passo associado.
+Na câmera que segue, a posição avança os 30 passos entre cada quadro
+amostrado. Isso inclui trabalho de ladrilhos da plataforma que entra no
+desenho total. A coluna exclusiva mede a faixa e o rastro à parte.
 
 | Candidata | Física | Desenho | Assinatura esperada da hipótese |
 |---|---|---|---|
@@ -98,11 +101,25 @@ há contato segundo a regra de progresso.
 
 ```sh
 taskset -c 16-18 node bancada/parede/curvas.mjs "$URL_LOCAL" cima4 1000 a 1 curvas-cima4-1000-a-1.json 30 '^3d/toda/1$'
-taskset -c 16-18 node bancada/parede/lote.mjs "$URL_LOCAL" "$PASTA_DE_MEDICOES"
-python3 bancada/parede/resumir.py "$PASTA_DE_MEDICOES" bancada/parede
+taskset -c 16-18 node bancada/parede/lote.mjs "$URL_LOCAL" "$PASTA_ESSENCIAL" 3 30 '/1$' '^(cima1|cima4)$'
+python3 bancada/parede/resumir.py "$PASTA_ESSENCIAL" bancada/parede --essencial --exigir-completo
 ```
 
 [Tabela do minuto e de T0](parede/tabelas.md) · [Curva da Maratona](parede/curva-cima4.svg) · [JSON da Maratona](parede/curvas-cima4.json).
+
+O recorte essencial mede `cima1` e `cima4` com três repetições,
+DPR 1 e as quatro combinações de modo e câmera. A física é cronometrada
+na vista 3D da pista toda. As outras vistas repetem o estado da corrida
+com baldes exatos, conferem assinatura final, contagens de vivas e mortes
+por segundo e reutilizam as estatísticas da física. O desenho tem
+medição nova em cada vista. Os JSON marcam `fisica_reutilizada` nesses casos.
+
+Para estender a quatro pistas, DPR 1 e 2 e cinco repetições:
+
+```sh
+taskset -c 16-18 node bancada/parede/lote.mjs "$URL_LOCAL" "$PASTA_MATRIZ_COMPLETA" 5 30
+python3 bancada/parede/resumir.py "$PASTA_MATRIZ_COMPLETA" bancada/parede --exigir-completo
+```
 
 ### Cenários e reprodução
 
@@ -150,7 +167,7 @@ taskset -c 16-17,19 node bancada/parede-chromium.mjs "$URL_LOCAL" rota longa sim
 taskset -c 16-17,19 node bancada/parede-chromium.mjs "$URL_LOCAL" fade cima4 3d f
 ```
 
-### O que cada variante faz
+### Métodos do ensaio de estresse
 
 | Método | Operação |
 |---|---|
@@ -288,3 +305,16 @@ acima de 16,7 ms em 100 quadros amostrados).
 | d | 3 | 11,60 / 64,13 | 32,20 / 35,70 · 100 | 75,30 / 105,10 · 100 | Sim |
 | e | 3 | 12,02 / 56,68 | 35,40 / 40,00 · 100 | 59,70 / 108,80 · 100 | Sim |
 | f | 3 | 11,56 / 57,41 | 32,80 / 36,20 · 100 | 63,10 / 91,90 · 100 | Sim |
+
+A posição da frente sozinha foi medida no Node sob a regra real do minuto,
+com zero bolinhas. Mediana de três processos, em microssegundos por
+consulta. Início e fim usam o primeiro e o último quartos do percurso.
+
+| Pista | Pontos | Varredura linear p50 início → fim / p99 | Índice incremental p50 início → fim / p99 |
+|---|---:|---:|---:|
+| cima4 | 1.566 | 8,79 → 24,36 / 41,21 | 0,81 → 0,21 / 4,36 |
+| longa | 13.361 | 34,97 → 213,12 / 413,84 | 0,86 → 0,37 / 3,32 |
+
+Buscar a frente desde a origem produz a curva crescente, com p99 de
+0,041 ms em `cima4`. A varredura isolada da frente custa menos que
+projetar mil bolinhas ou recortar todos os pisos.

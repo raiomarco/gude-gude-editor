@@ -4,12 +4,17 @@ import assert from "node:assert/strict";
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
-const [url, pista, n, impl, r, saida, intervaloArg = "30", filtro = "."] = process.argv.slice(2);
+const [url, pista, n, impl, r, saida, intervaloArg = "30", filtro = ".", arquivoFisica] = process.argv.slice(2);
 const bolinhas = Number(n), repeticao = Number(r);
 const intervalo = Number(intervaloArg);
 assert.ok(url && pista && [0, 200, 1000].includes(bolinhas) && ["a", "b", "c", "d"].includes(impl) && repeticao && saida);
 assert.equal(new URL(url).hostname, "127.0.0.1");
 assert.ok(Number.isInteger(intervalo) && intervalo >= 1 && intervalo <= 60);
+const fisicaMedida = arquivoFisica && JSON.parse(await readFile(arquivoFisica, "utf8"));
+if (fisicaMedida) {
+  const primeira = fisicaMedida.rows[0];
+  assert.deepEqual([primeira.pista, primeira.bolinhas, primeira.impl, primeira.repeticao], [pista, bolinhas, impl, repeticao]);
+}
 const { chromium } = await import(process.env.PLAYWRIGHT ? pathToFileURL(process.env.PLAYWRIGHT).href : "playwright");
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || "/usr/bin/chromium", headless: true,
@@ -43,7 +48,7 @@ export function desenharParedeDaMorte(...args) {
     return route.continue();
   });
   await page.goto(raiz.href);
-  const { rows, assinatura, eliminadas, comprimento } = await page.evaluate(async ({ pista, bolinhas, impl, repeticao, intervalo, filtro }) => {
+  const { rows, assinatura, eliminadas, comprimento } = await page.evaluate(async ({ pista, bolinhas, impl, repeticao, intervalo, filtro, reaproveitar }) => {
     const F = await import("/fisica.js"), D = await import("/desenho.js");
     const { pontoDaParede } = await import("/parede.js");
     const { PISTAS_OFICIAIS, montarPista, distanciaNoCaminho } = await import("/blocos.js");
@@ -57,7 +62,9 @@ export function desenharParedeDaMorte(...args) {
     const geometria = analise.pista;
     const lugares = lugaresNaFrente(geometria, bolinhas);
     const sim = F.criarSimulacao(R, geometria, { quantas: bolinhas, lugares, semente: 123456789, parede: {
-      timerNaLargada: true, estrategia: impl === "a" ? "ingenua" : "baldes",
+      // Nas vistas adicionais, os baldes exatos reconstituem a cena já
+      // medida. A física da outra vista entra depois, com assinatura conferida.
+      timerNaLargada: true, estrategia: impl === "a" && !reaproveitar ? "ingenua" : "baldes",
       rota: "indice", rastro: impl === "b" ? "inteiro" : impl === "d" ? "faixa-recortada" : "ladrilhos",
       consultaIngenua: (ponto) => distanciaNoCaminho(geometria, ponto),
     } });
@@ -160,8 +167,23 @@ export function desenharParedeDaMorte(...args) {
     const assinatura = F.assinatura(sim), eliminadas = sim.mortes?.length || 0;
     F.liberar(sim);
     return { rows, assinatura, eliminadas, comprimento: parede.fim };
-  }, { pista, bolinhas, impl, repeticao, intervalo, filtro });
+  }, { pista, bolinhas, impl, repeticao, intervalo, filtro, reaproveitar: Boolean(fisicaMedida) });
   assert.deepEqual(erros, []);
+  if (fisicaMedida) {
+    assert.equal(assinatura, fisicaMedida.assinatura);
+    assert.equal(eliminadas, fisicaMedida.eliminadas);
+    const referencia = new Map(fisicaMedida.rows.map((r) => [r.segundo, r]));
+    for (const row of rows) {
+      const ref = referencia.get(row.segundo);
+      for (const chave of ["vivas_no_inicio", "vivas_no_fim", "eliminadas_no_segundo"]) assert.equal(row[chave], ref[chave]);
+      row.fisica_ms = ref.fisica_ms;
+      row.fisica_reutilizada = true;
+      // O processo anterior guardou estatísticas por segundo, sem marcar
+      // o tempo de cada passo que caiu num quadro desta vista.
+      delete row.soma_ms;
+      delete row.quadros_soma_acima_16_7;
+    }
+  }
   const temporario = saida + ".incompleto";
   await writeFile(temporario, JSON.stringify({ renderer, recursos, assinatura, eliminadas, comprimento, rows }) + "\n");
   await rename(temporario, saida);

@@ -1,4 +1,5 @@
-// 02/12 — Parede da morte do Testar. Regra proposta, a confirmar pelo VOD/Felps.
+// 02/12 — Parede da morte do Testar. O minuto e o gatilho vêm do relato
+// do Marco. O resto da regra fica a confirmar pelo VOD/Felps.
 import { LADO_DA_CELULA as LADO, atualizarBaldesDeProgresso, baldeDeProgresso, celulaDeProgresso, indiceDaFrente,
   progressoDaFrente, progressoNaJanela, projetarProgresso as progresso, segmentosDoCaminho } from "./progresso.js";
 
