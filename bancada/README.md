@@ -188,3 +188,98 @@ comprimentos acumulados e `indiceDaFrente` reaproveita o índice anterior.
 `atualizarBaldesDeProgresso` recebe os itens e a regra de inclusão do
 chamador. `progressoNaJanela` usa o índice anterior por bolinha,
 com a diferença de resultado medida abaixo.
+
+### Consulta de progresso para o Top 10 e a F10
+
+1.000 consultas por batelada. Mediana de cinco processos intercalados,
+em ms. Cada método mostra p50/p99 nas bateladas depois da primeira.
+A grade guarda só as células visitadas e ainda faz a projeção exata.
+
+| Pista | `distanciaNoCaminho` p50/p99 | Grade exata p50/p99 | Preparo da grade | Primeira batelada, original → grade | Comparação ponto a ponto |
+|---|---:|---:|---:|---:|---|
+| cima1 | 2,89 / 3,75 | 0,82 / 2,82 | 0,26 | 16,49 → 10,81 | 32.080 iguais |
+| cima2 | 4,24 / 4,81 | 0,77 / 4,12 | 0,36 | 22,79 → 12,78 | 32.114 iguais |
+| cima3 | 8,87 / 9,63 | 1,06 / 3,72 | 0,38 | 27,14 → 17,16 | 32.237 iguais |
+| cima4 | 58,47 / 66,06 | 3,07 / 10,83 | 1,76 | 88,73 → 99,80 | 33.566 iguais |
+
+Em `cima4`, a primeira batelada atravessa muitas regiões da pista pela
+primeira vez. O p50 das bateladas seguintes cai de 58,47 para 3,07 ms.
+As faixas por repetição e os ensaios intermediários estão em
+`parede/ensaios.jsonl`. O commit `db8f9b2` contém a consulta independente.
+
+No protótipo integrado, comprimentos acumulados, grade e baldes deram
+igualdade ponto a ponto nas 32.000 consultas de cada uma de `cima3` e
+`cima4`. A janela ±8 mudou 54 e 7 projeções, com mudança de lado da
+parede em 10 e 0 pontos. A projeção global saltou mais de 1.000 px de
+progresso três vezes em cada pista nessa amostra de pontos vizinhos.
+O raster de 16 px mudou 29.367 e 30.195 projeções, com mudança de lado
+em 4 e 0 pontos. Em `cima4`, guardou 5,20 MiB de amostras float32.
+A primeira preparação de raster em `cima4` levou 6,89 s e aumentou o
+heap JS em 28,70 MiB.
+
+### Rajadas e verificações
+
+No estresse de 1.000 bolinhas, a parede de teste matou 450 no mesmo passo.
+Em `cima4`, os cinco segundos tiveram 78, 130, 456, 0 e 104 mortes pela
+parede. Grade, baldes, fila e reserva produziram a mesma assinatura
+`32597cc7` e os mesmos eventos da projeção global. A segunda pista,
+`cima3`, deu `9aa20c66` nesses métodos. O raster mudou as assinaturas
+para `8ff09c24` e `6c35c7c1`, respectivamente.
+
+Rajada isolada dentro do mundo Rapier da Maratona, em ms. Três processos
+por caso. Mede as chamadas do JS, com contatos ativos, antes do próximo
+passo.
+
+| Corpos | `removeRigidBody` | `setEnabled(false)` |
+|---:|---:|---:|
+| 100 | 1,10 | 0,17 |
+| 300 | 2,52 | 0,23 |
+
+A fila e a reserva deslocam esse custo e mantiveram a corrida nos
+cenários medidos. O engasgo relatado em T0 aparece antes desse tipo de
+trabalho. A escolha inicial do protótipo é remoção imediata.
+
+Parede desligada, os oito casos de `referencia-c0bf620.json` deram
+`OK: tudo idêntico ao original`. Com a parede ligada, a passagem de
+um ganhador pela linha iniciou o timer, e a frente atingiu 0%, 50% e 100%
+nos passos 0, 1.800 e 3.600 do minuto. O Testar mostrou a faixa no modo
+simples e no 3D com `?parede=1&timer=agora`.
+
+### Variantes da bancada complementar
+
+Em ms por 1.000 consultas. Os p50/p99 vêm das 31 bateladas após a
+primeira. A coluna fria mede a primeira visita de uma vez a pontos
+espalhados por toda a pista. Os baldes usam a mesma projeção de b
+nesta prova de consultas. O filtro por faixa aparece no estresse.
+
+| Pista | Método | Processos | Preparo | Fria | p50/p99 | Projeção igual à original |
+|---|---|---:|---:|---:|---:|---|
+| cima3 | a | 3 | 0,23 | 28,87 | 9,22 / 9,85 | Referência |
+| cima3 | acumulada | 3 | 0,21 | 20,48 | 7,74 / 9,35 | Sim |
+| cima3 | janela | 3 | 0,24 | 21,24 | 0,78 / 1,52 | Não |
+| cima3 | b | 3 | 0,20 | 21,33 | 0,85 / 3,10 | Sim |
+| cima3 | c | 3 | 0,24 | 20,15 | 0,81 / 3,27 | Sim |
+| cima3 | raster | 3 | 93,30 | 8,61 | 0,48 / 2,29 | Não |
+| cima4 | a | 3 | 3,57 | 96,08 | 64,09 / 68,49 | Referência |
+| cima4 | acumulada | 3 | 1,59 | 78,37 | 50,54 / 56,62 | Sim |
+| cima4 | janela | 3 | 2,79 | 65,13 | 0,65 / 0,99 | Não |
+| cima4 | b | 3 | 2,99 | 105,46 | 3,77 / 6,15 | Sim |
+| cima4 | c | 3 | 2,94 | 102,95 | 3,76 / 6,16 | Sim |
+| cima4 | raster | 3 | 6890,57 | 19,47 | 0,76 / 2,61 | Não |
+
+Estresse com 1.000 bolinhas, 300 passos, `cima4`. Node em ms/passo
+(média/p99). Chromium sem a configuração Vulkan do ensaio do minuto,
+1 processo por variante e vista, em ms/quadro (p95/p99 e contagem
+acima de 16,7 ms em 100 quadros amostrados).
+
+| Método | Node, processos | Node, média/p99 | Simples, p95/p99 · >16,7 | 3D, p95/p99 · >16,7 | Assinatura igual |
+|---|---:|---:|---:|---:|---|
+| a | 3 | 47,77 / 110,75 | 111,40 / 113,50 · 100 | 133,30 / 183,20 · 100 | Sim |
+| acumulada | 3 | 45,33 / 115,60 | 92,80 / 99,70 · 100 | 118,20 / 146,00 · 100 | Sim |
+| janela | 4 | 11,70 / 60,81 | 32,00 / 40,00 · 100 | 60,60 / 81,60 · 100 | Sim |
+| b | 3 | 11,36 / 54,17 | 30,90 / 36,10 · 100 | 57,20 / 106,40 · 100 | Sim |
+| c | 3 | 10,75 / 53,16 | 33,10 / 43,30 · 100 | 59,90 / 68,60 · 100 | Sim |
+| raster | 4 | 11,37 / 55,45 | 31,30 / 36,60 · 100 | 72,00 / 101,40 · 100 | Não |
+| d | 3 | 11,60 / 64,13 | 32,20 / 35,70 · 100 | 75,30 / 105,10 · 100 | Sim |
+| e | 3 | 12,02 / 56,68 | 35,40 / 40,00 · 100 | 59,70 / 108,80 · 100 | Sim |
+| f | 3 | 11,56 / 57,41 | 32,80 / 36,20 · 100 | 63,10 / 91,90 · 100 | Sim |
