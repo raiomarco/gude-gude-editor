@@ -1,6 +1,6 @@
 # Bancada de desempenho (fork do raiomarco)
 
-Roda o motor da corrida do editor (`fisica.js`, Rapier 2D 0.14) sem tela, em Node. A bancada aceita as quatro pistas oficiais e as pistas de teste.
+Roda o motor da corrida do editor (`fisica.js`, Rapier 2D 0.14) sem tela, em Node. A bancada aceita as quatro pistas oficiais, as pistas de teste e as pistas de estresse.
 
 ```
 node bancada/bench.mjs <pasta-do-repo> [pistas] [bolinhas] [segundos]
@@ -88,6 +88,21 @@ A referência extra inclui a largada de `cima4` com 200 bolinhas e 180 s. Uma so
 As pistas salvas geram funis com boca retangular e canhões com mira em área. Os ajustes padrão desabilitam a marcação de contatos e a curva antiga de força no funil, o puxão da roleta para a saída, a rejeição de pouso ruim e os pedaços móveis após pousar. A cobertura de blocos do V8 também apontou caminhos sem ocorrência nos casos medidos, entre eles a remoção pelo limite externo, o passo de uma bolinha sem zona e o rebote do bumper fora de uma zona.
 
 Para testar a detecção de regressão, a condição `FUNIL_3D.pinoTiraGiro > 0` foi trocada por `> 1` em uma cópia descartável do original. O conferidor retornou `DIFERENTE` no resumo do passo 300, com assinatura `d11241a5` em vez de `e7ab7258` e código de saída 1. O A/B também rejeitou a assinatura divergente com código 1.
+
+## Pistas de estresse
+
+Os cinco casos têm 200 blocos cada, com validação do encaixe, da geometria e da ida e volta do código do editor. As definições, os códigos para colar, a geometria e os resultados ficam em [pistas-estresse](pistas-estresse/README.md).
+
+```sh
+node bancada/gerar-estresse.mjs
+node bancada/bench.mjs . estresse 200,1000 60
+node bancada/bench.mjs . roletas,funis 200,1000 60
+node bancada/conferir.mjs comparar . bancada/referencia-c0bf620-estresse.json
+```
+
+`bench.mjs` também registra tempo de criação, RSS, quedas e deslocamento máximo por passo para essas cinco pistas. Para medir o pico de RSS de cada caso, inicie um processo por combinação de pista e quantidade. A Longa e a Diagonal alocam grades de vários GiB no motor original.
+
+`gravar-extra /caminho/original referencia.json estresse` usa os dez casos de 60 s com resumo por segundo, no mesmo formato da referência extra. Os IDs de estresse também funcionam na forma `pista/bolinhas/segundos[/K]`. A referência versionada foi gravada com os arquivos originais do commit `c0bf620`.
 
 ## Linha de base (02/12/2026, container de 2 vCPU, Node 22, commit c0bf620)
 
