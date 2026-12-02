@@ -1,7 +1,7 @@
 // F10 — 60 segundos simulados. Servidor estático em 127.0.0.1 e PLAYWRIGHT opcional.
 // Uso: taskset -c 12-13 node bancada/mapa-caindo-chromium.mjs URL PASTA [repetições] [filtro] [passos-por-amostra] [cortes-extras/s]
 import { strict as assert } from "node:assert";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { resumir, VERSOES } from "./mapa-caindo.mjs";
@@ -34,6 +34,17 @@ try {
       .filter(({ modo, camera, dpr }) => incluir.test(`${pista}/${bolinhas}/${modo}/${camera}/${dpr}`));
     if (!vistas.length) continue;
     for (const impl of repeticao % 2 ? VERSOES : [...VERSOES].reverse()) {
+      const arquivo = join(pasta, `curvas-${pista}-${bolinhas}-${impl}-${repeticao}.json`);
+      if (process.env.RETOMAR === "1") {
+        try {
+          const dados = JSON.parse(await readFile(arquivo, "utf8"));
+          const temTudo = vistas.every(({ modo, camera, dpr }) =>
+            dados.filter((r) => r.modo === modo && r.camera === camera && r.dpr === dpr).length === 65);
+          if (temTudo) continue;
+        } catch (erro) {
+          if (erro.code !== "ENOENT") throw erro;
+        }
+      }
       await page.goto(raiz.href, { waitUntil: "load" });
       const resultado = await page.evaluate(async ({ pista, bolinhas, impl, vistas, intervalo, cortesPorSegundo }) => {
         const F = await import("/fisica.js"), D = await import("/desenho.js");
@@ -127,7 +138,8 @@ try {
             amostras_desenho_ms: tomadas.map(([, t]) => t) });
         }
       }
-      await writeFile(join(pasta, `curvas-${pista}-${bolinhas}-${impl}-${repeticao}.json`), JSON.stringify(registros) + "\n");
+      await writeFile(`${arquivo}.tmp`, JSON.stringify(registros) + "\n");
+      await rename(`${arquivo}.tmp`, arquivo);
       for (const resumo of resumos) console.log(JSON.stringify(resumo));
     }
   }
