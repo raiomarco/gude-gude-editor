@@ -33,6 +33,63 @@ export function selecionarSegmentos(segmentos, i, j) {
   return segmentos.filter((_, k) => distancias[k] <= limite);
 }
 
+// 02/12 — Para os baldes da parede, guarda as caixas dos trechos uma vez.
+// Quando chega uma bolinha num quadrado novo, só mede os trechos que a
+// caixa não deixa descartar. A ordem segue a do caminho, inclusive no empate.
+export function criarIndiceDeProgresso(segmentos) {
+  function montar(de, ate) {
+    if (ate - de <= 8) {
+      let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      for (let k = de; k < ate; k++) {
+        const { x, y, dx, dy } = segmentos[k], bx = x + dx, by = y + dy;
+        x1 = Math.min(x1, x, bx); y1 = Math.min(y1, y, by);
+        x2 = Math.max(x2, x, bx); y2 = Math.max(y2, y, by);
+      }
+      return { x1, y1, x2, y2, de, ate };
+    }
+    const meio = (de + ate) >>> 1, a = montar(de, meio), b = montar(meio, ate);
+    return { x1: Math.min(a.x1, b.x1), y1: Math.min(a.y1, b.y1),
+      x2: Math.max(a.x2, b.x2), y2: Math.max(a.y2, b.y2), a, b };
+  }
+  const raiz = montar(0, segmentos.length);
+  const escala = Math.max(Math.abs(raiz.x1), Math.abs(raiz.y1), Math.abs(raiz.x2), Math.abs(raiz.y2));
+  return (i, j) => {
+    const x = (i + 0.5) * LADO_DA_CELULA, y = (j + 0.5) * LADO_DA_CELULA;
+    // A caixa só serve para pular trabalho. Dá folga para o arredondamento
+    // das pontas e da distância à caixa, sem afrouxar a seleção dos trechos.
+    const folga = FOLGA_DA_PROJECAO + 16 * Number.EPSILON * Math.max(escala, Math.abs(x), Math.abs(y));
+    const distanciaDaCaixa = (c) => Math.hypot(Math.max(0, c.x1 - x, x - c.x2), Math.max(0, c.y1 - y, y - c.y2));
+    const distanciaDoTrecho = (s) => {
+      const t = projetar(s, x, y);
+      return Math.hypot(x - s.x - t * s.dx, y - s.y - t * s.dy);
+    };
+    let menor = Infinity;
+    function maisPerto(c, distancia) {
+      if (distancia > menor + folga) return;
+      if (!c.a) {
+        for (let k = c.de; k < c.ate; k++) menor = Math.min(menor, distanciaDoTrecho(segmentos[k]));
+        return;
+      }
+      const a = distanciaDaCaixa(c.a), b = distanciaDaCaixa(c.b);
+      if (a <= b) { maisPerto(c.a, a); maisPerto(c.b, b); }
+      else { maisPerto(c.b, b); maisPerto(c.a, a); }
+    }
+    maisPerto(raiz, distanciaDaCaixa(raiz));
+    const limite = menor + DIAGONAL + FOLGA_DA_PROJECAO;
+    const candidatos = [];
+    function recolher(c) {
+      if (distanciaDaCaixa(c) > limite + folga) return;
+      if (c.a) { recolher(c.a); recolher(c.b); return; }
+      for (let k = c.de; k < c.ate; k++) {
+        const s = segmentos[k];
+        if (distanciaDoTrecho(s) <= limite) candidatos.push(s);
+      }
+    }
+    recolher(raiz);
+    return candidatos;
+  };
+}
+
 export function projetarProgresso(segmentos, x, y) {
   // Mesma conta e ordem de distanciaNoCaminho: no empate fica o primeiro.
   let menor = Infinity, onde = 0;
@@ -58,11 +115,11 @@ export function progressoNaJanela(segmentos, x, y, anterior, k = 8) {
   return { indice, andou };
 }
 
-export function celulaDeProgresso(segmentos, grade, i, j) {
+export function celulaDeProgresso(segmentos, grade, i, j, selecionar = null) {
   const chave = `${i},${j}`, existente = grade.get(chave);
   if (existente) return existente;
   const lado = LADO_DA_CELULA, x = i * lado, y = j * lado;
-  const candidatos = selecionarSegmentos(segmentos, i, j);
+  const candidatos = selecionar ? selecionar(i, j) : selecionarSegmentos(segmentos, i, j);
   let min = Infinity, max = -Infinity;
   for (const s of candidatos) {
     const a = projetar(s, s.dx >= 0 ? x : x + lado, s.dy >= 0 ? y : y + lado);
@@ -77,12 +134,13 @@ export function celulaDeProgresso(segmentos, grade, i, j) {
 }
 
 export const baldeDeProgresso = (p) => Math.floor(p / TAMANHO_DO_BALDE);
-export function atualizarBaldesDeProgresso({ segmentos, grade, baldes, celulas }, itens, incluir) {
+export function atualizarBaldesDeProgresso({ segmentos, grade, baldes, celulas, selecionar }, itens, incluir) {
   for (const b of itens) {
     const antes = celulas[b.id], apta = incluir(b);
+    if (!apta && !antes) continue;
     const i = Math.floor(b.x / LADO_DA_CELULA), j = Math.floor(b.y / LADO_DA_CELULA);
     if (apta && antes?.i === i && antes.j === j) continue;
-    const agora = apta ? celulaDeProgresso(segmentos, grade, i, j) : null;
+    const agora = apta ? celulaDeProgresso(segmentos, grade, i, j, selecionar) : null;
     if (antes?.balde !== agora?.balde) {
       if (antes) {
         const lista = baldes.get(antes.balde);

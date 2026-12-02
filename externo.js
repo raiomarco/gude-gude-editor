@@ -26,6 +26,7 @@ import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
 import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
 import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFunilSimples, desenharMortes, desenharParedeDaMorte, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { CORES } from "./bolinhas.js";
+import { prepararRastro } from "./rastro.js";
 // (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
 let RAPIER = null;
 
@@ -194,6 +195,7 @@ async function recomecar(manterCamera = false) {
   const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
   const parede = testarParede ? { timerNaLargada } : null;
   const sim = criarSimulacao(RAPIER, teste.pista, { quantas, semente, lugares, parede });
+  prepararRastro(sim.parede, teste.pista);
   if (lugares && lugares.length && !manterCamera) {   // (a câmera nas bolinhas do checkpoint)
     const xs = lugares.map((q) => q[0]), ys = lugares.map((q) => q[1]), topo = $("teste-barra").getBoundingClientRect().bottom + 10;
     teste.cam.zoom = Math.min(innerWidth / (Math.max(...xs) - Math.min(...xs) + 1200), (innerHeight - topo) / (Math.max(...ys) - Math.min(...ys) + 1200));

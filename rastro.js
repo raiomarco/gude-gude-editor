@@ -118,24 +118,34 @@ function desenharLadrilhos(ctx, parede, pisos, cam, w, h, p) {
 
 // Na pista toda, centenas de drawImage custam mais que a tinta. Guarda
 // uma única imagem em escala de mapa e usa os ladrilhos quando aproxima.
-function desenharMapa(ctx, parede, pisos, caixa, p) {
+function prepararMapa(parede, pisos, caixa) {
   const { x1, y1, x2, y2 } = caixa, w = x2 - x1, h = y2 - y1;
-  if (!parede.mapa) {
-    const z = Math.min(0.08, 1536 / Math.max(w, h));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.ceil(w * z); canvas.height = Math.ceil(h * z);
-    const g = canvas.getContext("2d");
-    const zx = canvas.width / w, zy = canvas.height / h;
-    g.setTransform(zx, 0, 0, zy, -x1 * zx, -y1 * zy);
-    recortarPelosPisos(g, pisos);
-    const cursor = parede.segmentos.findIndex((s) => s.ate > parede.inicio);
-    parede.mapa = { canvas, ctx: g, trechos: parede.segmentos, cursor, pintado: parede.inicio };
-  }
-  pintarLadrilho(parede.mapa, p);
+  const z = Math.min(0.08, 1536 / Math.max(w, h));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(w * z); canvas.height = Math.ceil(h * z);
+  const g = canvas.getContext("2d");
+  const zx = canvas.width / w, zy = canvas.height / h;
+  g.setTransform(zx, 0, 0, zy, -x1 * zx, -y1 * zy);
+  recortarPelosPisos(g, pisos);
+  const cursor = parede.segmentos.findIndex((s) => s.ate > parede.inicio);
+  return { canvas, ctx: g, trechos: parede.segmentos, cursor, pintado: parede.inicio };
+}
+function desenharMapa(ctx, parede, pisos, caixa, p) {
+  const { x1, y1, x2, y2 } = caixa;
+  const mapa = parede.mapa ||= prepararMapa(parede, pisos, caixa);
+  pintarLadrilho(mapa, p);
   ctx.save();
   ctx.globalAlpha = OPACIDADE;
-  ctx.drawImage(parede.mapa.canvas, x1, y1, w, h);
+  ctx.drawImage(mapa.canvas, x1, y1, x2 - x1, y2 - y1);
   ctx.restore();
+}
+
+// 02/12 — Monta o recorte e a grade quando abre o Testar. A tinta só
+// começa a aparecer quando a parede anda, e os ladrilhos ainda abrem sob demanda.
+export function prepararRastro(parede, { pisos, caixa }) {
+  if (parede?.rastro !== "ladrilhos" || !pisos?.length) return;
+  parede.ladrilhos ||= prepararLadrilhos(parede, pisos);
+  if (caixa?.x2 > caixa?.x1 && caixa.y2 > caixa.y1) parede.mapa ||= prepararMapa(parede, pisos, caixa);
 }
 
 export function desenharRastro(ctx, parede, pista, cam, w, h, p) {

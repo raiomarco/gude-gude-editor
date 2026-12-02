@@ -1,9 +1,9 @@
 // 02/12 — Parede da morte do Testar. O minuto e o gatilho vêm do relato
 // do Marco. O resto da regra fica a confirmar pelo VOD/Felps.
-import { LADO_DA_CELULA as LADO, atualizarBaldesDeProgresso, baldeDeProgresso, celulaDeProgresso, indiceDaFrente,
+import { LADO_DA_CELULA as LADO, atualizarBaldesDeProgresso, baldeDeProgresso, celulaDeProgresso, criarIndiceDeProgresso, indiceDaFrente,
   progressoDaFrente, progressoNaJanela, projetarProgresso as progresso, segmentosDoCaminho } from "./progresso.js";
 
-const celulaDaParede = (parede, i, j) => celulaDeProgresso(parede.segmentos, parede.grade, i, j);
+const celulaDaParede = (parede, i, j) => celulaDeProgresso(parede.segmentos, parede.grade, i, j, parede.selecionar);
 function ficouAtras(parede, b, cel) {
   if (cel) {
     if (cel.min >= parede.atual) return false;
@@ -58,7 +58,6 @@ const podeMorrer = (b) => b.viva && !b.voo && !b.tubo;
 // sempre a dos IDs, igual à varredura direta.
 function mortesNosBaldes(sim, parede, eliminar) {
   const { baldes, celulas } = parede;
-  atualizarBaldesDeProgresso(parede, sim.bolinhas, podeMorrer);
   const limite = baldeDeProgresso(parede.atual), mortes = [];
   for (const [balde, lista] of baldes) {
     if (balde > limite) continue;
@@ -83,8 +82,12 @@ export function criarParedeDaMorte(sim, {
     ultimos: estrategia === "janela" ? [] : null,
     baldes: estrategia === "baldes" ? new Map() : null,
     celulas: estrategia === "baldes" ? [] : null,
+    selecionar: estrategia === "baldes" ? criarIndiceDeProgresso(segmentos) : null,
     corpos: retirada === "imediata" ? null : [], primeiroCorpo: 0,
   };
+  // 02/12 — Já tem os lugares da largada. Enche os primeiros baldes aqui,
+  // inclusive para o teste em que o minuto começa junto com a corrida.
+  if (parede.baldes && sim.bolinhas) atualizarBaldesDeProgresso(parede, sim.bolinhas, podeMorrer);
   if (estrategia === "raster") parede.raster = montarRaster(parede, sim.pista.pisos || []);
   return parede;
 }
@@ -101,6 +104,9 @@ export function avancarParedeDaMorte(sim, parede, eliminar, duracaoDoPasso) {
     if (ate === parede.corpos.length) { parede.corpos.length = 0; parede.primeiroCorpo = 0; }
   }
   if (!sim.largou) return;
+  // 02/12 — Enquanto ninguém chega, as trocas de quadrado já vão entrando
+  // nos baldes. Quando a frente aparece, não tem uma fila inteira para pôr.
+  if (parede.baldes) atualizarBaldesDeProgresso(parede, sim.bolinhas, podeMorrer);
   // 02/12, regra repassada pelo Marco: a chegada da primeira bolinha
   // dispara o minuto. No laboratório também dá para disparar ao largar.
   if (parede.passoInicial === null) {
