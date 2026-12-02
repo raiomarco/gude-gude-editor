@@ -951,16 +951,18 @@ node bancada/conferir-criacao.mjs /caminho/otimizado . diagonal
 
 ## Integração otimizado — I3
 
-02/12/2026, surge. A partir da I2 (`cf0f375`), entraram a F16 (`1868c92`) e a F15 (`8678d1d`). O Testar reaproveita a análise completa do editor pela chave da pista e conserva o diagnóstico e o cache da I2. A leitura da velocidade nos choques usa o auxiliar da F1. O Worker manda a lista atual de clarões e o contador acumulado. O conferidor guarda o histórico dos choques na prova extra e mantém a leitura das referências do jogo original.
+02/12/2026, surge. A partir da I2 (`cf0f375`), entraram a F16 (`1868c92`), a F15 (`8678d1d`) e a F17 (`f50b63a`), que traz as pistas de estresse da F14. O Testar reaproveita a análise completa do editor pela chave da pista e conserva o diagnóstico e o cache da I2. A leitura da velocidade nos choques usa o auxiliar da F1. O Worker manda a lista atual de clarões e o contador acumulado. O conferidor guarda o histórico dos choques na prova extra e mantém a leitura das referências do jogo original. A grade da F16 filtra os pares de blocos e conserva a ordem dos erros de cruzamento. Dentro de cada par, a F17 reutiliza os polígonos encolhidos e filtra as zonas pelas caixas. Também compartilha o contorno entre piso e zona e compacta as grades de paredes da montagem e da física.
 
 ### Equivalência com o original
 
-- **Física** — 8 casos oficiais e 6 extras iguais a `c0bf620`. Em `canhoes-cruzados`, a prova adicional de 1.000 bolinhas por 30 s conferiu 406 choques, resumos a cada 6 passos e a assinatura `ed25e4a6`. Os 10 casos de `exp/pistas-estresse` também bateram, com a referência e as cinco pistas extraídas em diretório temporário.
+- **Física** — 8 casos oficiais e 6 extras iguais a `c0bf620`. Em `canhoes-cruzados`, a prova adicional de 1.000 bolinhas por 30 s conferiu 406 choques, resumos a cada 6 passos e a assinatura `ed25e4a6`. A referência de estresse também passou nos 10 casos da F14. Na criação, a Maratona e a Longa também mantiveram as grades, os descritores, a ordem, os handles e os snapshots do Rapier. Foram 17.772 e 67.420 criações de corpos ou colisores, respectivamente.
 - **Editor** — a F16 comparou 20 definições em três configurações de montagem. Bateram o JSON canônico, os códigos byte a byte quando geráveis e o resultado da leitura. Três PNGs de arrasto bateram byte a byte. Os fluxos de abrir código, gerar e Testar mantiveram o mesmo estado. As montagens do Testar sem alteração foram de 2 para 0.
 - **Pixels** — F2 no passo 180, em simples e 3D, com GPU e por software. Zero divergências em 384 comparações a DPR 1 e 192 a DPR 2.
 - **Worker** — original, principal e Worker bateram em quatro casos oficiais no passo 600, inclusive no reinício da Maratona com 1.000 bolinhas (`dda8fb80`). Em `canhoes-cruzados`, bateram no passo 1.800 (`ed25e4a6`). A cada lote de quatro passos, o retrato coincidiu com as posições atuais e anteriores, os clarões ativos e o contador. A lista encolheu durante a corrida e o total chegou a 406.
 
 - **Diagnóstico F13** — no checkout integrado e na cópia da comparação, com e sem Worker, a falta de WebAssembly, o bloqueio por CSP, o erro HTTP 503 do Rapier e a falta do Canvas 2D principal devolveram a edição com recado. Sem canvas temporário, o teste avisou e prosseguiu em 2D. WebKit com perfil iPhone 13 e sem filtro de canvas seguiu em 3D. As falhas induzidas do Worker na abertura e na largada acionaram a recuperação na thread principal.
+
+- **Página de comparação** — `bancada/pages.mjs` rodou num subdiretório local. Em **Um de cada vez**, simples e 3D deram `2961b9f2` no passo 420, com e sem Worker. Em **Ao vivo**, os dois motores largaram com o original no passo 0 e as assinaturas bateram no passo 60. A bancada também conferiu o cancelamento e a troca de iframes em série.
 
 ### Medição sobre a I2
 
@@ -970,19 +972,31 @@ No editor, as pistas sintéticas tinham 200 peças. O arrasto incluiu quatro eve
 
 | Operação | Pista | Desktop | CPU 4× |
 |---|---|---:|---:|
-| Arrasto | solta | 101,8 [94,8–112,6] → 6,9 [4,7–12,5] | 360,7 [349,1–396,0] → 21,0 [17,5–32,7] |
-| Codificar | conectada | 4,2 [2,6–5,4] → 1,2 [1,0–1,5] | 12,4 [7,7–13,0] → 4,5 [3,8–5,4] |
-| Codificar | solta | 101,3 [98,1–107,0] → 1,8 [1,6–2,0] | 388,3 [357,6–416,4] → 6,9 [6,1–7,6] |
-| Codificar | mista | 58,0 [49,4–77,0] → 1,4 [1,3–1,7] | 208,8 [207,6–228,8] → 5,9 [5,7–7,7] |
-| Montar | conectada | 7,3 [6,8–7,9] → 2,6 [2,2–4,7] | 41,0 [31,3–55,9] → 11,0 [8,7–19,7] |
-| Montar | solta | 9,0 [8,5–14,8] → 2,1 [2,1–3,8] | 36,6 [33,8–41,2] → 8,6 [7,2–11,1] |
-| Montar | mista | 8,1 [7,9–9,3] → 1,9 [1,9–2,9] | 32,0 [30,6–42,1] → 6,5 [6,3–7,1] |
+| Arrasto | solta | 99,6 [91,5–108,9] → 7,8 [4,9–11,9] | 371,3 [360,4–413,9] → 21,9 [19,8–33,5] |
+| Codificar | conectada | 4,4 [2,4–6,1] → 1,4 [1,1–2,3] | 11,8 [8,1–19,3] → 4,5 [4,2–6,0] |
+| Codificar | solta | 95,6 [91,0–105,8] → 1,5 [1,4–1,7] | 337,9 [336,7–389,9] → 5,6 [4,7–5,9] |
+| Codificar | mista | 54,9 [46,9–66,5] → 1,3 [1,1–1,6] | 181,9 [176,7–212,7] → 4,7 [4,2–5,9] |
+| Montar | conectada | 7,0 [6,9–9,7] → 2,6 [2,2–2,8] | 28,7 [28,2–38,3] → 10,5 [8,3–10,9] |
+| Montar | solta | 8,1 [7,8–11,7] → 2,0 [1,7–2,3] | 30,4 [28,7–45,9] → 7,5 [6,7–9,6] |
+| Montar | mista | 8,2 [7,8–14,7] → 1,6 [1,5–2,1] | 30,6 [28,8–40,2] → 7,8 [6,1–10,8] |
 
-Em `canhoes-cruzados` com 1.000 bolinhas, cada processo simulou 30 s. A média por passo caiu de 3,614 para 3,466 ms (ganho mediano de 4,5% nos pares, faixa de −10,6% a 5,7%). O p99 foi de 16,932 para 16,576 ms. As faixas se sobrepuseram. A assinatura `ed25e4a6` bateu nos cinco pares.
+Em `canhoes-cruzados` com 1.000 bolinhas, cada processo simulou 30 s. A média por passo foi de 3,614 para 3,466 ms na integração da F15 e F16. No conjunto com a F17, foi de 3,267 [3,171–3,747] para 3,246 [3,186–3,417] ms, com ganho mediano pareado de −0,6% [−4,0%–13,4%]. O p50 passou de 2,468 para 2,573 ms e o p99 de 16,925 para 16,630 ms. As faixas se sobrepuseram, e a assinatura `ed25e4a6` bateu nos cinco pares de cada rodada.
+
+A criação fria usa 1.000 bolinhas e um processo por amostra. Os cinco pares alternam qual versão roda primeiro. Montagem, simulação e total são medianas independentes. O pico de RSS inclui todo o processo. Tempos em segundos, mediana [mín–máx], I2 → I3.
+
+| Pista | Montar (s) | Criar a simulação (s) | Total (s) | Pico de RSS (MiB) |
+|---|---:|---:|---:|---:|
+| `cima4` | 0,202 [0,174–0,206] → 0,131 [0,129–0,189] | 0,604 [0,538–0,653] → 0,365 [0,316–0,382] | 0,810 [0,714–0,856] → 0,496 [0,446–0,567] | 229,8 [226,8–236,8] → 202,3 [201,2–205,7] |
+| `longa` | 1,229 [1,051–1,626] → 0,471 [0,376–0,507] | 4,736 [4,374–4,909] → 1,921 [1,830–1,943] | 6,127 [5,476–6,362] → 2,375 [2,261–2,410] | 725,9 [722,0–727,1] → 614,9 [614,0–619,6] |
 
 Para repetir o A/B a partir de `otimizado`, extraia `cf0f375` com `git archive` para o diretório de referência. Aponte `CHROMIUM` para um executável que lance o navegador com afinidade nas CPUs 4–11.
 
 ```sh
 taskset -c 2 node bancada/editor-f16.mjs medir-integracao /caminho/I2 .
 taskset -c 2 node bancada/ab.mjs /caminho/I2 . 2 canhoes-cruzados 1000 30 5
+# Para cada pista e versão, repita em processos novos e alterne a ordem.
+taskset -c 2 node bancada/criacao.mjs /caminho/I2 cima4 1000
+taskset -c 2 node bancada/criacao.mjs . cima4 1000
+taskset -c 2 node bancada/criacao.mjs /caminho/I2 longa 1000
+taskset -c 2 node bancada/criacao.mjs . longa 1000
 ```
