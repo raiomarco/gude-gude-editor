@@ -334,6 +334,10 @@ export function colocarBolinhas(sim, { quantas = 100, semente = 1, lugares: luga
                         viva: true, chegou: false, tempo: null, parada: 0, lenta: 0 });
   }
   sim.faltaram = quantas - n;  // (a largada não coube: o laboratório avisa)
+  if (typeof mundo.bodies?.raw?.rbCopiarEstados === "function") {
+    const capacidade = sim.bolinhas.length;
+    sim.loteRapier = { handles: new Float64Array(capacidade), estados: new Float32Array(capacidade * 6) };
+  }
   return sim;
 }
 // PEÇAS LONGE DESLIGADAS (28/11, autorizado pelo usuário: "pode desligar; se
@@ -672,12 +676,15 @@ function andarPedacos(sim) {
   }
 }
 export function passo(sim) {
-  const { mundo, ajuste: a, pista } = sim;
+  const { mundo, ajuste: a, pista, loteRapier } = sim;
+  const estados = loteRapier?.estados;
+  let corposNoLote = 0;
   if (DESLIGAR_PECAS_LONGE && sim.passos % PASSOS_DAS_PECAS === 0) ligarPecasPerto(sim);
   if (sim.funis.length && (FUNIL_3D.freioNoChoque > 0 || FUNIL_3D.choquePerdeGiro)) marcarEncostadasNoFunil(sim);
   for (const r of sim.rotores) { r.anterior = r.angulo; r.angulo = r.omega * (sim.passos + 1) * PASSO; r.corpo.setNextKinematicRotation(r.angulo); }
   for (const b of sim.bolinhas) {
     if (!b.viva) continue;
+    if (loteRapier) loteRapier.handles[corposNoLote++] = b.corpo.handle;
     b.ax = b.x; b.ay = b.y; b.ag = b.g;
     if (b.voo || b.tubo) continue;  // CANHÃO voando / FUNIL 3D no cano: nada empurra
     // PULO DA PAREDE: a velocidade de antes do passo (a da batida)
@@ -758,11 +765,25 @@ export function passo(sim) {
   sim.tempo += PASSO;
   if (PAS_RAPIDAS.ligado && sim.rotores.length) varrerPasRapidas(sim);
   if (sim.pedacos && sim.pedacos.length) andarPedacos(sim);
+  // As pás já fizeram suas correções. Cada bolinha recebe a posição no
+  // ponto original do laço para manter a ordem das consultas do cano.
+  if (corposNoLote) {
+    mundo.bodies.raw.rbCopiarEstados(
+      loteRapier.handles.subarray(0, corposNoLote), estados.subarray(0, corposNoLote * 6));
+  }
   const l = pista.limites;
+  let iEstado = 0;
   for (const b of sim.bolinhas) {
     if (!b.viva) continue;
-    const p = b.corpo.translation();
-    b.x = p.x * ESCALA; b.y = p.y * ESCALA; b.g = b.corpo.rotation();
+    let vx, vy, relerVelocidade = !estados;
+    if (estados) {
+      b.x = estados[iEstado] * ESCALA; b.y = estados[iEstado + 1] * ESCALA; b.g = estados[iEstado + 2];
+      vx = estados[iEstado + 3]; vy = estados[iEstado + 4];
+      iEstado += 6;
+    } else {
+      const p = b.corpo.translation();
+      b.x = p.x * ESCALA; b.y = p.y * ESCALA; b.g = b.corpo.rotation();
+    }
     if (pista.chegada) {
       const t = cruzou(b.ax, b.ay, b.x, b.y, pista.chegada);
       if (t !== null && sim.largou) {
@@ -847,6 +868,7 @@ export function passo(sim) {
         else {
           const tx = -ry / d, ty = rx / d, v = b.corpo.linvel(), vt = (v.x * tx + v.y * ty) * FUNIL_3D.pinoTiraGiro;
           b.corpo.setLinvel({ x: v.x - vt * tx, y: v.y - vt * ty }, true);
+          relerVelocidade = true;  // o lote foi lido antes desse ajuste
           if (g.pino) g.pino = null;   // (saiu do pino: outra batida no mesmo pino conta de novo)
         }
       }
@@ -918,7 +940,7 @@ export function passo(sim) {
       }
       if (b.voo) continue;
     }
-    const v = b.corpo.linvel();
+    if (relerVelocidade) ({ x: vx, y: vy } = b.corpo.linvel());
     if (sim.largou && sim.bumpers.length) {
       for (const u of sim.bumpers) {
         const dx = b.x - u.centro[0], dy = b.y - u.centro[1], lim = u.raio + RAIO + BUMPER.folga;
@@ -932,14 +954,14 @@ export function passo(sim) {
         // (sem voltar). Batida bem de frente: o lado sai do número da bolinha.
         const dz = direcaoNoPonto(sim, b.x, b.y);
         if (dz) {
-          const fx = dz.ux, fy = dz.uy, frente = Math.max(0, v.x * fx + v.y * fy);
+          const fx = dz.ux, fy = dz.uy, frente = Math.max(0, vx * fx + vy * fy);
           let lado = nx * -fy + ny * fx;
           if (Math.abs(lado) < 0.05) lado = b.id % 2 ? 1 : -1;
           const s = lado > 0 ? 1 : -1;
           b.corpo.setLinvel({ x: fx * frente - fy * s * u.forca, y: fy * frente + fx * s * u.forca }, true);
         } else {
-          const vn = v.x * nx + v.y * ny;
-          b.corpo.setLinvel({ x: v.x - vn * nx + nx * u.forca, y: v.y - vn * ny + ny * u.forca }, true);
+          const vn = vx * nx + vy * ny;
+          b.corpo.setLinvel({ x: vx - vn * nx + nx * u.forca, y: vy - vn * ny + ny * u.forca }, true);
         }
         b.bumper = u.i; b.passoDoBumper = sim.passos; u.batida = sim.passos;
         break;
@@ -956,12 +978,12 @@ export function passo(sim) {
     // desenho (de onde caiu e com que velocidade, em px/s)
     const celDoPiso = sim.celulas ? celula(sim.celulas, b.x, b.y) : -1;
     if (!(celDoPiso >= 0 && sim.celulas.piso[celDoPiso]) && !emCimaDoPiso(sim, b.x, b.y)) {
-      sim.quedas.push({ id: b.id, x: b.x, y: b.y, ax: b.ax, ay: b.ay, vx: v.x * ESCALA, vy: v.y * ESCALA, passo: sim.passos });
+      sim.quedas.push({ id: b.id, x: b.x, y: b.y, ax: b.ax, ay: b.ay, vx: vx * ESCALA, vy: vy * ESCALA, passo: sim.passos });
       b.caiu = true;
       tirar(sim, b, false);
       continue;
     }
-    b.parada = Math.hypot(v.x, v.y) < PARADA ? b.parada + 1 : 0;
+    b.parada = Math.hypot(vx, vy) < PARADA ? b.parada + 1 : 0;
     if (SALTO_DA_PAREDE.ligado && sim.largou) talvezPularAParede(sim, b);
   }
   if (CHOQUE_NO_AR.ligado && sim.canhoes.length > 1) choquesNoAr(sim);

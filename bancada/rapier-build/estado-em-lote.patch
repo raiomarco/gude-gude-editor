@@ -1,0 +1,41 @@
+diff --git a/src/dynamics/rigid_body.rs b/src/dynamics/rigid_body.rs
+index 126ac1e..c24c5ad 100644
+--- a/src/dynamics/rigid_body.rs
++++ b/src/dynamics/rigid_body.rs
+@@ -4,6 +4,8 @@ use crate::geometry::RawColliderSet;
+ use crate::math::RawSdpMatrix3;
+ use crate::math::{RawRotation, RawVector};
+ use crate::utils::{self, FlatHandle};
++#[cfg(feature = "dim2")]
++use js_sys::Float32Array;
+ use rapier::dynamics::MassProperties;
+ use wasm_bindgen::prelude::*;
+
+@@ -19,6 +21,27 @@ impl RawRigidBodySet {
+         self.map(handle, |rb| RawRotation(rb.position().rotation))
+     }
+
++    /// Copia seis valores por corpo, na ordem dos handles: x, y, ângulo, vx, vy e ω.
++    #[cfg(feature = "dim2")]
++    pub fn rbCopiarEstados(&self, handles: &[FlatHandle], saida: &Float32Array) {
++        let mut estados = vec![0.0; handles.len() * 6];
++        for (&handle, estado) in handles.iter().zip(estados.chunks_exact_mut(6)) {
++            self.map(handle, |rb| {
++                let posicao = rb.position();
++                let velocidade = rb.linvel();
++                estado.copy_from_slice(&[
++                    posicao.translation.vector.x,
++                    posicao.translation.vector.y,
++                    posicao.rotation.angle(),
++                    velocidade.x,
++                    velocidade.y,
++                    rb.angvel(),
++                ]);
++            });
++        }
++        saida.copy_from(&estados);
++    }
++
+     /// Put the given rigid-body to sleep.
+     pub fn rbSleep(&mut self, handle: FlatHandle) {
+         self.map_mut(handle, |rb| rb.sleep());
