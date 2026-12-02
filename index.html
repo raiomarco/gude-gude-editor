@@ -15,6 +15,12 @@
     <p>Compare o desempenho do editor original e do otimizado com a mesma pista, o mesmo número de bolinhas e a mesma semente.</p>
   </header>
   <form id="configuracao" aria-label="Configuração da corrida">
+    <label>Comparação
+      <select id="ensaio">
+        <option value="medicao">Um de cada vez</option>
+        <option value="vivo">Ao vivo</option>
+      </select>
+    </label>
     <label>Pista
       <select id="pista">
         <option value="cima1">Circuito Espacial</option>
@@ -31,42 +37,45 @@
     </label>
     <label class="opcao"><input id="worker" type="checkbox"> Worker no otimizado</label>
     <div class="acoes">
-      <button id="preparar" type="button" class="secundario">Preparar de novo</button>
-      <button id="largar" type="submit" disabled>Largar os dois juntos</button>
+      <button id="cancelar" type="button" hidden>Cancelar</button>
+      <button id="largar" type="submit">Iniciar comparação</button>
     </div>
   </form>
+  <p class="metodo" id="aviso-medicao">Cada versão roda sozinha por <strong id="segundos">8</strong> segundos. A tabela usa o trecho que as duas completaram.</p>
+  <p class="metodo" id="aviso-vivo" hidden>Os dois testes dividem o processador da aba. Este modo serve para ver as corridas juntas.</p>
   <div class="resultado">
-    <p id="situacao" role="status">Preparando as duas versões…</p>
-    <p id="comparacao" role="status">Aguardando o primeiro passo em comum.</p>
+    <p id="situacao" role="status">Pronto para comparar.</p>
+    <p id="comparacao" role="status"></p>
   </div>
-  <div class="paineis">
+  <section id="medicao" class="painel" aria-labelledby="medicao-titulo" hidden>
+    <div class="cabeca"><h2 id="medicao-titulo">Corrida em medição</h2></div>
+  </section>
+  <section id="resultados" class="painel" aria-labelledby="resultados-titulo" hidden>
+    <div class="cabeca"><h2 id="resultados-titulo">Desempenho no mesmo trecho</h2><span class="motor" id="motor-medicao"></span></div>
+    <table aria-labelledby="resultados-titulo">
+      <thead><tr><th scope="col">Métrica</th><th scope="col">Original</th><th scope="col">Otimizado</th></tr></thead>
+      <tbody>
+        <tr data-medida="fps"><th scope="row">FPS</th><td>—</td><td>—</td></tr>
+        <tr data-medida="media"><th scope="row">ms/quadro · média</th><td>—</td><td>—</td></tr>
+        <tr data-medida="p95"><th scope="row">ms/quadro · p95</th><td>—</td><td>—</td></tr>
+        <tr data-medida="tempoReal"><th scope="row">Tempo real (%)</th><td>—</td><td>—</td></tr>
+        <tr data-medida="ms"><th scope="row">Duração do trecho (s)</th><td>—</td><td>—</td></tr>
+        <tr data-medida="hash"><th scope="row">Assinatura da física</th><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <div class="paineis" id="paineis" hidden>
     <section class="painel" id="original" aria-labelledby="titulo-original">
-      <div class="cabeca"><h2 id="titulo-original">Original</h2><span class="motor">Thread principal</span></div>
-      <dl>
-        <div><dt>FPS</dt><dd data-medida="fps">—</dd></div>
-        <div><dt>ms/quadro · média</dt><dd data-medida="media">—</dd></div>
-        <div><dt>ms/quadro · p95</dt><dd data-medida="p95">—</dd></div>
-        <div><dt>Tempo real</dt><dd data-medida="tempoReal">—</dd></div>
-      </dl>
-      <p class="assinatura"><span>Assinatura</span> <output>—</output> <span class="passo"></span></p>
-      <iframe title="Testar do editor original"></iframe>
+      <div class="cabeca"><h2 id="titulo-original">Original</h2><span class="motor"></span></div>
     </section>
     <section class="painel" id="otimizado" aria-labelledby="titulo-otimizado">
-      <div class="cabeca"><h2 id="titulo-otimizado">Otimizado</h2><span class="motor">Thread principal</span></div>
-      <dl>
-        <div><dt>FPS</dt><dd data-medida="fps">—</dd></div>
-        <div><dt>ms/quadro · média</dt><dd data-medida="media">—</dd></div>
-        <div><dt>ms/quadro · p95</dt><dd data-medida="p95">—</dd></div>
-        <div><dt>Tempo real</dt><dd data-medida="tempoReal">—</dd></div>
-      </dl>
-      <p class="assinatura"><span>Assinatura</span> <output>—</output> <span class="passo"></span></p>
-      <iframe title="Testar do editor otimizado"></iframe>
+      <div class="cabeca"><h2 id="titulo-otimizado">Otimizado</h2><span class="motor"></span></div>
     </section>
   </div>
   <details>
     <summary>Como ler as medidas</summary>
-    <p>A janela móvel usa os últimos 2 segundos. FPS mede a cadência. Os ms/quadro medem o trabalho na thread principal de cada Testar. Em 95% dos quadros, esse trabalho cabe no p95. Em tempo real, 100% equivale a 60 passos de física por segundo.</p>
-    <p>A semente é <code>123456789</code>. A assinatura resume o estado das bolinhas e o número do passo e é registrada a cada 60 passos. A faixa acima mostra o último passo em que os dois lados puderam ser comparados. Os dois testes dividem os recursos do navegador.</p>
+    <p>FPS mede a cadência dos quadros. Os ms/quadro medem o tempo gasto no callback de atualização e desenho da thread principal. Em 95% dos quadros, esse tempo cabe no p95. Em tempo real, 100% equivale a 60 passos de física por segundo.</p>
+    <p>A semente é <code>123456789</code>. A assinatura resume o estado da física a cada 60 passos. A tabela usa os dados da largada até a última assinatura comum. Cada lado pode levar um tempo diferente para chegar lá.</p>
   </details>
 </main>
 </body>

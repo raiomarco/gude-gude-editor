@@ -1,19 +1,30 @@
-// (02/12) A ponte da demo usa o Testar do editor dos dois lados.
+// A ponte da demo usa o Testar do editor dos dois lados.
 export function prepararDemo(parametros, teste, assinatura, pistas) {
   const pista = parametros.get("demo");
   const quantas = Number(parametros.get("bolinhas"));
   const semente = Number(parametros.get("semente"));
   const modo = parametros.get("modo");
   const rodada = parametros.get("rodada");
+  const duracao = Number(parametros.get("medir"));
   const intervaloAssinatura = 60;
   const enviar = (tipo, dados = {}) => parent.postMessage({ demoGude: true, rodada, tipo, ...dados }, location.origin);
   const porId = nome => document.getElementById(nome);
-  let amostras = [], assinaturas = [], ultimoEnvio = 0, pintado = false, partiu = false, noWorker = false;
+  let assinaturas = [], pintado = false, partiu = false, noWorker = false, inicioLocal, falhou = false;
+  const tempos = [], marcas = [];
+  let soma = 0;
+
+  function informarErro(texto) {
+    if (falhou) return;
+    falhou = true;
+    teste.pausado = true;
+    enviar("erro", { texto });
+  }
 
   function abrir(aoTestar) {
     if (!/^cima[1-4]$/.test(pista) || !pistas[pista] || !Number.isInteger(quantas) || quantas < 10 || quantas > 1000 ||
-        !Number.isInteger(semente) || semente < 1 || semente > 0xffffffff || !["simples", "3d"].includes(modo)) {
-      enviar("erro", { texto: "Os parâmetros da corrida são inválidos." });
+        !Number.isInteger(semente) || semente < 1 || semente > 0xffffffff || !["simples", "3d"].includes(modo) ||
+        !Number.isFinite(duracao) || duracao < 0 || duracao > 30000) {
+      informarErro("Os parâmetros da corrida são inválidos.");
       return;
     }
     const estilo = document.createElement("style");
@@ -23,21 +34,28 @@ export function prepararDemo(parametros, teste, assinatura, pistas) {
       #teste-barra { display: flex; flex-direction: row; justify-content: space-between; }
     `;
     document.head.append(estilo);
-    // (os controles compartilhados ficam na página de comparação)
     window.addEventListener("keydown", (e) => {
-      if ([" ", "Escape", "Tab", "c", "C"].includes(e.key)) e.stopImmediatePropagation();
+      if (duracao || [" ", "Escape", "Tab", "c", "C"].includes(e.key)) e.stopImmediatePropagation();
     }, true);
+    window.addEventListener("unhandledrejection", e => {
+      informarErro(`Falha na simulação. ${e.reason?.message || e.reason}`);
+    });
+    window.addEventListener("error", e => {
+      if (e.error) informarErro(`Falha na simulação. ${e.message}`);
+    });
     porId("teste-quantas").value = quantas;
     document.querySelector(`[data-modo="${modo}"]`).click();
     teste.pausado = true;
-    const erro = aoTestar(pistas[pista], () => {});
-    if (erro) enviar("erro", { texto: erro });
+    const erro = aoTestar(pistas[pista], (falha) => {
+      if (falha) informarErro(falha);
+    });
+    if (erro) informarErro(erro);
   }
 
   function pronta(sim, motor) {
     teste.pausado = true;
-    amostras = [];
     assinaturas = [];
+    tempos.length = marcas.length = soma = 0;
     pintado = partiu = false;
     noWorker = !!motor;
     if (!noWorker) passou(sim);
@@ -47,39 +65,47 @@ export function prepararDemo(parametros, teste, assinatura, pistas) {
     if (sim.passos % intervaloAssinatura === 0) assinaturas.push([sim.passos, assinatura(sim)]);
   }
 
-  // O pai chama os dois quadros na mesma tarefa do navegador, com o mesmo relógio.
   window.largarDemoGude = (inicio) => {
-    if (!pintado || partiu || !teste.sim) return false;
+    if (falhou || !pintado || partiu || !teste.sim) return false;
     porId("teste-largar").click();
+    inicioLocal = inicio - performance.timeOrigin;
     teste.acumulado = 0;
-    teste.ultimo = inicio - performance.timeOrigin;
+    teste.ultimo = inicioLocal;
     teste.pausado = false;
     partiu = true;
     return true;
   };
 
-  function quadro(sim, agora, trabalho) {
+  function quadro(sim, trabalho) {
+    if (falhou) return;
+    if (teste.modo !== modo) {
+      informarErro(porId("teste-aviso-3d").querySelector("span").textContent);
+      return;
+    }
     if (sim.assinaturasDemo?.length) assinaturas.push(...sim.assinaturasDemo.splice(0));
     if (!pintado) {
       pintado = true;
-      enviar("pronto", { noWorker, assinaturas: assinaturas.splice(0) });
+      enviar("pronto", { noWorker, assinaturas: assinaturas.splice(0), tela: [innerWidth, innerHeight, devicePixelRatio] });
     }
     if (!partiu) return;
-    amostras.push({ agora, trabalho, passos: sim.passos });
-    while (amostras.length > 2 && agora - amostras[0].agora > 2000) amostras.shift();
-    if (amostras.length < 2 || agora - ultimoEnvio < 250) return;
-    ultimoEnvio = agora;
-    const janela = agora - amostras[0].agora;
-    if (janela <= 0) return;
-    const tempos = amostras.slice(1).map(a => a.trabalho).sort((a, b) => a - b);
-    enviar("medidas", {
-      fps: tempos.length * 1000 / janela,
-      media: tempos.reduce((a, b) => a + b, 0) / tempos.length,
-      p95: tempos[Math.ceil(tempos.length * .95) - 1],
-      tempoReal: (sim.passos - amostras[0].passos) * 100000 / (60 * janela),
-      passos: sim.passos,
-      assinaturas: assinaturas.splice(0),
-    });
+    if (!duracao) {
+      if (assinaturas.length) enviar("assinaturas", { assinaturas: assinaturas.splice(0) });
+      return;
+    }
+    const ms = performance.now() - inicioLocal;
+    if (ms > duracao) {
+      partiu = false;
+      teste.pausado = true;
+      enviar("fim", { marcas });
+      return;
+    }
+    tempos.push(trabalho);
+    soma += trabalho;
+    for (const [passo, hash] of assinaturas.splice(0)) {
+      const ordenados = tempos.slice().sort((a, b) => a - b);
+      marcas.push({ passo, hash, ms, fps: tempos.length * 1000 / ms, media: soma / tempos.length,
+        p95: ordenados[Math.ceil(tempos.length * .95) - 1], tempoReal: passo * 100000 / (60 * ms) });
+    }
   }
   return { abrir, pronta, passou, quadro, semente, intervaloAssinatura };
 }

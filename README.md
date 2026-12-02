@@ -1,7 +1,23 @@
-# GUDE GUDE · Editor de pistas
+# GUDE GUDE · Comparação do editor
 
-Monte uma pista, clique em **Gerar código** e mande o código no formulário da live.
+Demonstração não oficial do fork do editor de pistas. O seletor usa as quatro pistas oficiais do editor, com opções de 200 ou 1.000 bolinhas. A semente é sempre `123456789`.
 
-Nada fica salvo neste site: guarde o código no seu computador para mexer depois.
+- **Um de cada vez** é o modo padrão. O original roda sozinho por 8 segundos. Seu iframe é removido antes da abertura do otimizado, que mede no mesmo espaço por mais 8 segundos. A tabela e as barras de FPS usam a largada e o último passo assinado que as duas versões completaram dentro do prazo.
+- **Ao vivo** mostra os dois testes lado a lado com largada simultânea. Os dois iframes dividem a thread principal da aba. Use este modo para acompanhar as corridas.
+- **Worker no otimizado** move a física dessa versão para um Web Worker. O resultado identifica o motor efetivo. Se o Worker falhar na abertura, o Testar tenta rodar na thread principal.
 
-Física: Rapier 2D 0.14 (Apache-2.0). Ícones: Tabler Icons (MIT, ver icones/LICENCA-TABLER.txt).
+A tabela informa FPS, tempo de trabalho no callback de cada quadro (média e p95), percentual de tempo real, duração do trecho e assinatura. 100% de tempo real equivale a 60 passos por segundo. O Worker calcula a assinatura no passo exato. Uma divergência nas assinaturas descarta a medição. Trocar de aba ou redimensionar a janela durante a medição pede uma nova rodada.
+
+## Rodar localmente
+
+No checkout de `pages`:
+
+```sh
+python3 -m http.server 48726 --bind 127.0.0.1
+```
+
+Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_MODULE` para a instalação local de Playwright e passe o endereço acima para `node bancada/pages.mjs`. O teste roda a Maratona com 1.000 bolinhas em simples e 3D, com e sem Worker, e confere a largada de **Ao vivo**.
+
+`original/` contém o editor de `c0bf620` com o gancho de demo em `externo.js`. `otimizado/` contém o editor otimizado com o mesmo gancho e a coleta de assinaturas dentro do Worker. Os caminhos relativos permitem servir a página sob um subdiretório.
+
+Física: Rapier 2D 0.14 (Apache-2.0). Ícones: Tabler Icons (MIT, ver `original/icones/LICENCA-TABLER.txt`).

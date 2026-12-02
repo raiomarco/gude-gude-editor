@@ -598,7 +598,7 @@ function preparar(d) {
   // 1) A sombra da plataforma no cenário (o cenário está "plataforma" px
   //    abaixo: aparece deslocado para baixo na tela, e a sombra vai pela luz)
   d.sombraDaPlataforma = camada(pista.caixa, 0.35, (g, s) => {
-    g.filter = `blur(${((8 + v.plataforma * 0.35) * s).toFixed(2)}px)`;  // (px da camada = px da pista × escala)
+    if ("filter" in g) g.filter = `blur(${((8 + v.plataforma * 0.35) * s).toFixed(2)}px)`;  // (px da camada = px da pista × escala)
     const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * k;
     g.translate(ox, oy);
     encherPiso(g, pisos, css(PRETO, 0.6 * v.sombra + 0.25));
@@ -610,12 +610,12 @@ function preparar(d) {
     caminhoDosPisos(g, pisos);
     g.lineWidth = BEIRADA * 2; g.lineJoin = "round";
     g.clip();  // (o contorno grosso não entra no recorte: a beirada fica sem sombra, tudo bem)
-    g.filter = `blur(${(6 * s).toFixed(2)}px)`;
+    if ("filter" in g) g.filter = `blur(${(6 * s).toFixed(2)}px)`;
     g.lineCap = "round"; g.lineJoin = "round";
     caminhoDasParedes(g, pista.paredes);
     g.strokeStyle = css(PRETO, 0.28 * v.sombra + 0.06); g.lineWidth = ESPESSURA + 14; g.stroke();
     const sx = L[0] * v.parede * 0.9 * v.comprimento, sy = L[1] * v.parede * 0.9 * v.comprimento;
-    g.filter = `blur(${(3 * s).toFixed(2)}px)`;
+    if ("filter" in g) g.filter = `blur(${(3 * s).toFixed(2)}px)`;
     caminhoDasParedes(g, pista.paredes, sx * 0.5, sy * 0.5);
     g.strokeStyle = css(PRETO, 0.5 * v.sombra); g.lineWidth = ESPESSURA + v.parede * 0.6 * v.comprimento; g.stroke();
     g.fillStyle = css(PRETO, 0.5 * v.sombra);

@@ -40,15 +40,40 @@ function aplicarRetrato(sim, m) {
   }
 }
 
-export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura = 0) {
+let sessao;
+function abrirSessao() {
   const worker = new Worker(new URL("./teste-worker.js", import.meta.url), { type: "module" });
+  const estado = { worker, rodada: 0, atual: null, pista: null, grade: undefined };
+  function falhou(mensagem) {
+    worker.terminate();
+    if (sessao === estado) sessao = null;
+    const atual = estado.atual;
+    estado.atual = null;
+    atual?.falhou(mensagem);
+  }
+  estado.falhou = falhou;
+  worker.addEventListener("error", (e) => { e.preventDefault(); falhou(e.message); });
+  worker.addEventListener("messageerror", () => falhou("O retrato do teste não abriu."));
+  worker.addEventListener("message", ({ data: m }) => {
+    const atual = estado.atual;
+    if (!atual || m.rodada !== atual.rodada) return;
+    if (m.acao === "falhou") { falhou(m.mensagem); return; }
+    try { atual.receber(m); }
+    catch (erro) { falhou(String(erro)); }
+  });
+  return estado;
+}
+
+export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura = 0) {
+  const estado = sessao ??= abrirSessao();
+  const { worker } = estado, rodada = ++estado.rodada;
   const sim = {
     pista, bolinhas: [], chegaram: [], sairam: [], quedas: [], mortes: [], choques: [],
     rotores: (pista.rotores || []).map((r) => ({ ...r })),
     caixas: (pista.caixas || []).map(() => ({ quebrou: null })),
     bumpers: (pista.bumpers || []).map(() => ({ batida: 0 })),
   };
-  let numeros, emVoo = 0, naFila = 0, largarDepois = null, podeMandar = false, fechou = false, abriu = false;
+  let numeros, emVoo = 0, naFila = 0, largarDepois = null, podeMandar = false, abriu = false;
   let ultimoPasso = -1, ultimaFracao = 0;
   let resolver, rejeitar;
   const pronto = new Promise((ok, falha) => { resolver = ok; rejeitar = falha; });
@@ -75,36 +100,43 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura =
       return ultimaFracao;
     },
     fechar() {
-      fechou = true;
-      worker.terminate();
+      if (estado.atual?.rodada !== rodada) return;
+      estado.atual = null;
       resolver();
+      worker.postMessage({ acao: "liberar", rodada });
     },
   };
   function mandar() {
-    if (fechou || !podeMandar || (!naFila && largarDepois === null)) return;
+    if (estado.atual?.rodada !== rodada || !podeMandar || (!naFila && largarDepois === null)) return;
     podeMandar = false;
     emVoo = naFila;
-    worker.postMessage({ acao: "avancar", passos: naFila, largarDepois, numeros }, [numeros.buffer]);
+    worker.postMessage({ acao: "avancar", rodada, passos: naFila, largarDepois, numeros }, [numeros.buffer]);
     naFila = 0; largarDepois = null;
   }
-  function falhou(mensagem) {
-    if (fechou) return;
-    fechou = true;
-    worker.terminate();
-    if (abriu) aoFalhar();
-    else rejeitar(new Error(mensagem));
-  }
-  worker.addEventListener("error", (e) => { e.preventDefault(); falhou(e.message); });
-  worker.addEventListener("messageerror", () => falhou("O retrato do teste não abriu."));
-  worker.addEventListener("message", ({ data: m }) => {
-    if (fechou) return;
-    if (m.acao === "falhou") { falhou(m.mensagem); return; }
+  function receber(m) {
+    if (m.acao === "pronto") {
+      if ("gradeDosPisos" in m) estado.grade = m.gradeDosPisos;
+      m.gradeDosPisos = estado.grade;
+    }
     aplicarRetrato(sim, m);
     numeros = m.numeros; emVoo = 0; podeMandar = true;
     if (m.acao === "pronto") { abriu = true; resolver(); }
     mandar();
-  });
-  try { worker.postMessage({ acao: "criar", pista, opcoes, intervaloAssinatura }); }
-  catch (erro) { falhou(String(erro)); }
+  }
+  estado.atual = {
+    rodada, receber,
+    falhou(mensagem) {
+      if (abriu) aoFalhar();
+      else rejeitar(new Error(mensagem));
+    },
+  };
+  // A mesma pista montada mantém a preparação no Worker. O desenho também
+  // reaproveita a grade recebida no primeiro retrato dessa pista.
+  const mudou = estado.pista !== pista;
+  try {
+    worker.postMessage({ acao: "criar", rodada, ...(mudou && { pista }), opcoes, intervaloAssinatura, enviarGrade: mudou || estado.grade === undefined });
+    if (mudou) estado.grade = undefined;
+    estado.pista = pista;
+  } catch (erro) { estado.falhou(String(erro)); }
   return motor;
 }

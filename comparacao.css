@@ -72,16 +72,24 @@ button:disabled { opacity: .55; cursor: default; }
 .cabeca h2 { margin: 0; font-size: 1.35rem; }
 .motor { color: var(--secundario); font-size: .8rem; }
 #otimizado .cabeca { background: var(--sucesso); }
-dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem; padding: .65rem 1rem 0; margin: 0; border-top: 1px solid var(--linha); }
-dt { font-size: .74rem; color: var(--secundario); }
-dd { margin: 0; font-size: clamp(.95rem, 2.2vw, 1.65rem); font-weight: 740; font-variant-numeric: tabular-nums; }
-.assinatura { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; font-size: .8rem; margin: .55rem 1rem .75rem; color: var(--secundario); }
-output, code { font-family: ui-monospace, monospace; color: var(--texto); }
+[hidden] { display: none !important; }
+.metodo { color: var(--secundario); font-size: .9rem; margin: .9rem 0 0; }
+#medicao { width: calc((100% - .95rem) / 2); margin-inline: auto; }
+#medicao iframe { pointer-events: none; }
+#resultados table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#resultados th, #resultados td { padding: .55rem clamp(.5rem, 2vw, 1rem); text-align: start; border-top: 1px solid var(--linha); }
+#resultados thead th { background: var(--sucesso); }
+#resultados tbody th { color: var(--secundario); font-size: .9rem; font-weight: 600; }
+#resultados tbody td { width: 28%; font-weight: 650; }
+[data-medida="hash"] td, code { font-family: ui-monospace, monospace; }
+.barra-fps { height: .35rem; margin-block-start: .3rem; border-radius: 1rem; background: var(--destaque); }
+[data-medida="fps"] td:nth-child(2) .barra-fps { background: var(--secundario); }
 iframe { display: block; width: 100%; height: clamp(19rem, 58vh, 39rem); border: 0; background: #18222f; }
 details { margin-top: 1rem; color: var(--secundario); font-size: .87rem; }
 details p { max-width: 75ch; }
 summary { cursor: pointer; width: fit-content; color: var(--destaque); font-weight: 750; }
 @media (max-width: 780px) {
   .paineis { grid-template-columns: 1fr; }
+  #medicao { width: 100%; }
   .acoes { margin-inline-start: 0; }
 }

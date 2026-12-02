@@ -342,7 +342,7 @@ function quadro(agora) {
     $("teste-cairam").textContent = sim.sairam.length;
     const t = sim.largou ? Math.max(0, sim.tempo - (sim.tempoDaLargada || 0)) : 0;
     $("teste-tempo").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-    demo?.quadro(sim, agora, performance.now() - inicioDaDemo);
+    if (demo) demo.quadro(sim, performance.now() - inicioDaDemo);
   }
   requestAnimationFrame(quadro);
 }
