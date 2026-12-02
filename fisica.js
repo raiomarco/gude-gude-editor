@@ -965,6 +965,15 @@ export function passo(sim) {
     if (SALTO_DA_PAREDE.ligado && sim.largou) talvezPularAParede(sim, b);
   }
   if (CHOQUE_NO_AR.ligado && sim.canhoes.length > 1) choquesNoAr(sim);
+  // (02/12) Só guarda os clarões que ainda podem aparecer neste quadro.
+  if (sim.choques?.length) {
+    let vencidos = 0;
+    while (vencidos < sim.choques.length && (sim.passos - sim.choques[vencidos].passo) / 60 > DURACAO_DO_CLARAO_DO_CHOQUE) vencidos++;
+    if (vencidos) {
+      sim.choques.copyWithin(0, vencidos);
+      sim.choques.length -= vencidos;
+    }
+  }
 }
 // ---------- PÁS RÁPIDAS DA ROLETA (01/12, visto pelo usuário em câmera lenta) ----------
 // Tambor grande + pás rápidas: a ponta da pá anda mais que uma bolinha por
@@ -1036,6 +1045,7 @@ export const SALTO_DA_PAREDE = { ligado: true, limite: 6.5, limiteDaRoleta: 18, 
 // continuam; sem chão, caem. As do mesmo canhão não batem entre si (seria
 // mudar as pistas de 1 canhão). Medido: ~0,04 ms por passo com 2 canhões.
 export const CHOQUE_NO_AR = { ligado: true, quique: 0.6 };
+export const DURACAO_DO_CLARAO_DO_CHOQUE = 0.35;
 // O tiro sai da altura da boca do canhão (px; o desenho usa a mesma)
 export const ELEVACAO_DO_CANHAO = 25;
 // A altura de quem está no ar (px acima do chão), para o desenho e o choque.
@@ -1048,9 +1058,12 @@ export function alturaNoAr(sim, b, fracao = 0) {
     const L = v.livre, h = Math.max(0, L.antes + (L.h - L.antes) * fracao);
     return { h, arco: h, f: Math.min(1, L.f0 + (1 - L.f0) * (sim.passos + fracao - L.desde) / 20) };
   }
-  const f = Math.max(0, Math.min(1, (sim.passos + fracao - v.inicio) / Math.max(1, v.fim - v.inicio)));
+  const f = fracaoDoArco(sim.passos, v, fracao);
   const arco = v.altura * 4 * f * (1 - f);
   return { h: arco + (v.canhao ? ELEVACAO_DO_CANHAO * (1 - f) : 0), arco, f };
+}
+function fracaoDoArco(passos, voo, fracao) {
+  return Math.max(0, Math.min(1, (passos + fracao - voo.inicio) / Math.max(1, voo.fim - voo.inicio)));
 }
 // O PULINHO de quem bateu forte e a parede segurou (só desenho, px acima do chão)
 export const DURACAO_DO_QUIQUE = 20;   // passos
@@ -1166,45 +1179,76 @@ function talvezPularAParede(sim, b) {
   return true;
 }
 // Choque no ar entre bolinhas de canhões diferentes (depois do passo)
-const CHOQUE_GRADE = new Map();
+// (02/12) A lista ligada de cada quadrado usa os índices de quem está no ar.
+// Reaproveita os buffers sem trocar a ordem da bolinha, do quadrado ou do par.
+function buffersDoChoque(n) {
+  return { grade: new Map(), ar: [], proxima: new Int32Array(n), cx: new Float64Array(n), cy: new Float64Array(n),
+    h: new Float64Array(n), f: new Float64Array(n), vx: new Float64Array(n), vy: new Float64Array(n), vz: new Float64Array(n),
+    leitura: { x: 0, y: 0 } };
+}
+function velocidadeNoAr(b, i, passo, porPasso, s) {
+  if (!Number.isNaN(s.vx[i])) return;  // (já leu neste passo; depois do choque sai da lista)
+  const voo = b.voo, D = Math.max(1, voo.fim - voo.inicio), f = (passo - voo.inicio) / D;
+  const v = b.corpo.linvel();
+  s.vx[i] = v.x * porPasso; s.vy[i] = v.y * porPasso;
+  s.vz[i] = (voo.altura * 4 * (1 - 2 * f) - ELEVACAO_DO_CANHAO) / D;
+}
+function soltarDepoisDoChoque(b, i, nx, ny, nz, k, porPasso, passo, s) {
+  const voo = b.voo, D = Math.max(1, voo.fim - voo.inicio), h = s.h[i];
+  const v = s.leitura;
+  v.x = (s.vx[i] + k * nx) / porPasso; v.y = (s.vy[i] + k * ny) / porPasso;
+  b.corpo.setLinvel(v, true);
+  voo.livre = { h, antes: h, vz: s.vz[i] + k * nz, g: (8 * voo.altura) / (D * D), desde: passo, f0: s.f[i] };
+}
 function choquesNoAr(sim) {
   const Q = CHOQUE_NO_AR, C = RAIO * 2;
-  CHOQUE_GRADE.clear();
-  const ar = [];
+  const n = sim.bolinhas.length;
+  const s = sim.buffersDoChoque && sim.buffersDoChoque.proxima.length >= n
+    ? sim.buffersDoChoque : (sim.buffersDoChoque = buffersDoChoque(n));
+  const { grade, ar, proxima, cx, cy, h, f, vx, vy, vz } = s;
+  ar.length = 0;
+  let primeiro = null, distintos = false;
   for (const b of sim.bolinhas) {
     if (!b.viva || !b.voo || !b.voo.canhao || b.voo.livre) continue;
-    const { h } = alturaNoAr(sim, b);
-    const k = Math.floor(b.x / C) * 65536 + Math.floor(b.y / C);
-    const item = { b, h };
-    ar.push(item);
-    const l = CHOQUE_GRADE.get(k);
-    if (l) l.push(item); else CHOQUE_GRADE.set(k, [item]);
+    primeiro ??= b.voo.canhao;
+    if (b.voo.canhao !== primeiro) distintos = true;
+    ar.push(b);
   }
-  if (ar.length < 2) return;
+  if (!distintos) return;
+  grade.clear();
+  // Enfia pelo começo, de trás para frente: cada lista fica na ordem de ar.
+  for (let a = ar.length - 1; a >= 0; a--) {
+    const b = ar[a], voo = b.voo, fa = fracaoDoArco(sim.passos, voo, 0);
+    f[a] = fa; h[a] = voo.altura * 4 * fa * (1 - fa) + ELEVACAO_DO_CANHAO * (1 - fa);
+    cx[a] = Math.floor(b.x / C); cy[a] = Math.floor(b.y / C);
+    const chave = cx[a] * 65536 + cy[a];
+    proxima[a] = grade.get(chave) ?? -1;
+    grade.set(chave, a);
+    vx[a] = NaN;
+  }
   const porPasso = ESCALA * PASSO;   // (m/s → px por passo)
-  for (const a of ar) {
-    if (a.b.voo.livre) continue;
-    const cx = Math.floor(a.b.x / C), cy = Math.floor(a.b.y / C);
-    for (let i = -1; i <= 1 && !a.b.voo.livre; i++) for (let j = -1; j <= 1 && !a.b.voo.livre; j++) {
-      const l = CHOQUE_GRADE.get((cx + i) * 65536 + cy + j);
-      if (!l) continue;
-      for (const o of l) {
-        if (o === a || o.b.voo.livre || o.b.voo.canhao === a.b.voo.canhao) continue;
-        const dx = a.b.x - o.b.x, dy = a.b.y - o.b.y, dh = a.h - o.h, d = Math.hypot(dx, dy, dh);
+  for (let a = 0; a < ar.length; a++) {
+    const b = ar[a], voo = b.voo;
+    if (voo.livre) continue;
+    for (let i = -1; i <= 1 && !voo.livre; i++) for (let j = -1; j <= 1 && !voo.livre; j++) {
+      for (let o = grade.get((cx[a] + i) * 65536 + cy[a] + j) ?? -1; o !== -1; o = proxima[o]) {
+        const outro = ar[o], vooDoOutro = outro.voo;
+        if (vooDoOutro.livre || vooDoOutro.canhao === voo.canhao) continue;
+        const dx = b.x - outro.x, dy = b.y - outro.y, dh = h[a] - h[o], d = Math.hypot(dx, dy, dh);
         if (d >= C || d < 1e-6) continue;
         // velocidades em px por passo (a de subir/descer vem do arco)
-        const sobe = (v) => { const D = Math.max(1, v.fim - v.inicio), f = (sim.passos - v.inicio) / D; return (v.altura * 4 * (1 - 2 * f) - ELEVACAO_DO_CANHAO) / D; };
-        const la = a.b.corpo.linvel(), lo = o.b.corpo.linvel();
-        const va = [la.x * porPasso, la.y * porPasso, sobe(a.b.voo)], vb = [lo.x * porPasso, lo.y * porPasso, sobe(o.b.voo)];
-        const n = [dx / d, dy / d, dh / d], u = (va[0] - vb[0]) * n[0] + (va[1] - vb[1]) * n[1] + (va[2] - vb[2]) * n[2];
+        velocidadeNoAr(b, a, sim.passos, porPasso, s);
+        velocidadeNoAr(outro, o, sim.passos, porPasso, s);
+        const nx = dx / d, ny = dy / d, nz = dh / d;
+        const u = (vx[a] - vx[o]) * nx + (vy[a] - vy[o]) * ny + (vz[a] - vz[o]) * nz;
         if (u >= 0) continue;   // (já se afastando)
         const k = ((1 + Q.quique) / 2) * u;
-        for (const [it, v, s] of [[a, va, -1], [o, vb, 1]]) {
-          const nv = [v[0] + s * k * n[0], v[1] + s * k * n[1], v[2] + s * k * n[2]], voo = it.b.voo, D = Math.max(1, voo.fim - voo.inicio);
-          it.b.corpo.setLinvel({ x: nv[0] / porPasso, y: nv[1] / porPasso }, true);
-          voo.livre = { h: it.h, antes: it.h, vz: nv[2], g: (8 * voo.altura) / (D * D), desde: sim.passos, f0: alturaNoAr(sim, it.b).f };
-        }
-        (sim.choques || (sim.choques = [])).push({ x: (a.b.x + o.b.x) / 2, y: (a.b.y + o.b.y) / 2, h: (a.h + o.h) / 2, passo: sim.passos, ids: [a.b.id, o.b.id] });
+        soltarDepoisDoChoque(b, a, nx, ny, nz, -1 * k, porPasso, sim.passos, s);
+        soltarDepoisDoChoque(outro, o, nx, ny, nz, 1 * k, porPasso, sim.passos, s);
+        const choque = { x: (b.x + outro.x) / 2, y: (b.y + outro.y) / 2, h: (h[a] + h[o]) / 2, passo: sim.passos, ids: [b.id, outro.id] };
+        (sim.choques || (sim.choques = [])).push(choque);
+        sim.totalDeChoques = (sim.totalDeChoques ?? 0) + 1;
+        sim.aoChoque?.(choque);
         break;
       }
     }

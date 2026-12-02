@@ -53,6 +53,7 @@ function hasher() {
   };
 }
 const tam = (a) => (a ? a.length : 0);
+const totalDeChoques = (sim) => sim.totalDeChoques ?? tam(sim.choques);
 function resumirCorpo(H, corpo) {
   const v = corpo.linvel(); H.n(v.x); H.n(v.y); H.n(corpo.angvel());
   const t = corpo.translation(); H.n(t.x); H.n(t.y); H.n(corpo.rotation());
@@ -73,7 +74,9 @@ function resumo(sim, extra, atividade) {
     }
   }
   H.n(sim.passos); H.n(sim.tempo);
-  for (const k of ["quedas", "chegaram", "sairam", "saltos", "choques", "toquesNoPino", "mortes", "pedacos"]) H.n(tam(sim[k]));
+  for (const k of ["quedas", "chegaram", "sairam", "saltos"]) H.n(tam(sim[k]));
+  H.n(totalDeChoques(sim));
+  for (const k of ["toquesNoPino", "mortes", "pedacos"]) H.n(tam(sim[k]));
   for (const q of sim.quedas || []) { H.n(q.id); H.n(q.passo); H.n(q.x); H.n(q.y); }
   for (const c of sim.caixas || []) H.n(c.quebrou);
   for (const r of sim.rotores || []) H.n(r.angulo);
@@ -87,7 +90,7 @@ function resumo(sim, extra, atividade) {
       for (const [x, y] of p.forma) { H.n(x); H.n(y); }
       if (p.corpo) resumirCorpo(H, p.corpo);
     }
-    for (const c of sim.choques ?? []) {
+    for (const c of (sim.totalDeChoques === undefined ? sim.choques ?? [] : atividade.choques)) {
       H.n(c.passo); H.n(c.x); H.n(c.y); H.n(c.h); H.n(c.ids[0]); H.n(c.ids[1]);
     }
     for (const p of sim.toquesNoPino ?? []) { H.n(p.id); H.n(p.passo); }
@@ -117,7 +120,10 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
   if (sim.faltaram) throw new Error(`${caso}: faltaram ${sim.faltaram} lugares para as bolinhas`);
   F.largar(sim);
   const resumos = [];
-  const atividade = { canhoesDisparados: new Set(), esperaramNaBoca: new Set() };
+  const atividade = { canhoesDisparados: new Set(), esperaramNaBoca: new Set(), choques: [] };
+  // (02/12) A referência extra inclui todos os choques em ordem. Só quem
+  // confere guarda o histórico inteiro; a corrida conserva os clarões vivos.
+  if (extra) sim.aoChoque = (choque) => atividade.choques.push(choque);
   for (let k = 1; k <= total; k++) {
     F.passo(sim);
     if (extra && (p.canhoes.length || p.funis.length)) for (const b of sim.bolinhas) {
@@ -127,7 +133,7 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
     if (k % K === 0 || (extra && k === total)) resumos.push(resumo(sim, extra, atividade));
   }
   const uso = { canhoes: tam(p.canhoes), funis: tam(p.funis), rotores: tam(p.rotores), bumpers: tam(p.bumpers), caixas: tam(p.caixas), turbos: tam(p.turbos),
-    saltos: tam(sim.saltos), choques: tam(sim.choques), toquesNoPino: tam(sim.toquesNoPino), quedas: tam(sim.quedas), chegaram: tam(sim.chegaram) };
+    saltos: tam(sim.saltos), choques: totalDeChoques(sim), toquesNoPino: tam(sim.toquesNoPino), quedas: tam(sim.quedas), chegaram: tam(sim.chegaram) };
   if (extra) Object.assign(uso, {
     foraDosLimites: sim.sairam.length - uso.quedas,
     canhoesDisparados: atividade.canhoesDisparados.size,

@@ -14,7 +14,7 @@
 // As cores vêm dos temas atuais (temas.js). Só desenho: a física não muda.
 // Tudo que é experimento fica em VISUAL (o laboratório deixa mexer).
 
-import { BEIRADA, ESPESSURA, RAIO, alturaDoQuique, alturaNoAr, emCimaDoPiso, sorteador } from "./fisica.js";
+import { BEIRADA, DURACAO_DO_CLARAO_DO_CHOQUE, ESPESSURA, RAIO, alturaDoQuique, alturaNoAr, emCimaDoPiso, sorteador } from "./fisica.js";
 import { TEMAS, TEMA_PADRAO } from "./temas.js";
 import { adesivoDaSkin, adesivosDeImagem, brilhoDeSub, luzDaBolinha } from "./bolinhas.js";
 
@@ -935,8 +935,8 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   // CHOQUE NO AR: um clarão rápido onde as duas bateram
   if (sim.choques) for (let k = sim.choques.length - 1; k >= 0; k--) {
     const q = sim.choques[k], t = (sim.passos + fracao - q.passo) / 60;
-    if (t > 0.35) break;
-    const [ox, oy] = alto(RAIO + q.h), a = 1 - t / 0.35;
+    if (t > DURACAO_DO_CLARAO_DO_CHOQUE) break;
+    const [ox, oy] = alto(RAIO + q.h), a = 1 - t / DURACAO_DO_CLARAO_DO_CHOQUE;
     // (menor e bem mais fraco — pedido do usuário, 30/11)
     ctx.globalAlpha = 0.3 * a; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(q.x + ox, q.y + oy, RAIO * (0.9 + t * 2.5), 0, Math.PI * 2); ctx.stroke();
