@@ -1,13 +1,14 @@
 // 02/12 — Minuto inteiro da parede, com o desenho do editor. Cada chamada
 // abre um Chromium e mede as duas câmeras, os dois modos e os dois DPRs.
 import assert from "node:assert/strict";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, rename, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const [url, pista, n, impl, r, saida, intervaloArg = "30", filtro = "."] = process.argv.slice(2);
 const bolinhas = Number(n), repeticao = Number(r);
 const intervalo = Number(intervaloArg);
 assert.ok(url && pista && [0, 200, 1000].includes(bolinhas) && ["a", "b", "c", "d"].includes(impl) && repeticao && saida);
+assert.equal(new URL(url).hostname, "127.0.0.1");
 assert.ok(Number.isInteger(intervalo) && intervalo >= 1 && intervalo <= 60);
 const { chromium } = await import(process.env.PLAYWRIGHT ? pathToFileURL(process.env.PLAYWRIGHT).href : "playwright");
 const browser = await chromium.launch({
@@ -161,7 +162,9 @@ export function desenharParedeDaMorte(...args) {
     return { rows, assinatura, eliminadas, comprimento: parede.fim };
   }, { pista, bolinhas, impl, repeticao, intervalo, filtro });
   assert.deepEqual(erros, []);
-  await writeFile(saida, JSON.stringify({ renderer, recursos, assinatura, eliminadas, comprimento, rows }) + "\n");
+  const temporario = saida + ".incompleto";
+  await writeFile(temporario, JSON.stringify({ renderer, recursos, assinatura, eliminadas, comprimento, rows }) + "\n");
+  await rename(temporario, saida);
   console.log(JSON.stringify({ pista, bolinhas, impl, repeticao, renderer, assinatura, eliminadas }));
 } finally {
   await browser.close();

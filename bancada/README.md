@@ -98,7 +98,11 @@ há contato segundo a regra de progresso.
 
 ```sh
 taskset -c 16-18 node bancada/parede/curvas.mjs "$URL_LOCAL" cima4 1000 a 1 curvas-cima4-1000-a-1.json 30 '^3d/toda/1$'
+taskset -c 16-18 node bancada/parede/lote.mjs "$URL_LOCAL" "$PASTA_DE_MEDICOES"
+python3 bancada/parede/resumir.py "$PASTA_DE_MEDICOES" bancada/parede
 ```
+
+[Tabela do minuto e de T0](parede/tabelas.md) · [Curva da Maratona](parede/curva-cima4.svg) · [JSON da Maratona](parede/curvas-cima4.json).
 
 ### Cenários e reprodução
 
@@ -237,7 +241,8 @@ passo.
 
 A fila e a reserva deslocam esse custo e mantiveram a corrida nos
 cenários medidos. O engasgo relatado em T0 aparece antes desse tipo de
-trabalho. A escolha inicial do protótipo é remoção imediata.
+trabalho. O Testar usa grade e baldes exatos, rastro incremental e
+remoção imediata.
 
 Parede desligada, os oito casos de `referencia-c0bf620.json` deram
 `OK: tudo idêntico ao original`. Com a parede ligada, a passagem de

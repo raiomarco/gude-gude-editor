@@ -68,7 +68,7 @@ function mortesNosBaldes(sim, parede, eliminar) {
 }
 
 export function criarParedeDaMorte(sim, {
-  estrategia = "grade", retirada = "imediata", fade = "original",
+  estrategia = "baldes", retirada = "imediata", fade = "original",
   timerNaLargada = false, avanco = null, consultaIngenua = null,
   rota = "indice", rastro = "ladrilhos",
 } = {}) {
