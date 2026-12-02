@@ -78,8 +78,8 @@ export function sorteador(semente) {
 function dentroDoPoligono(x, y, p) {
   let dentro = false;
   for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    const [xi, yi] = p[i], [xj, yj] = p[j];
-    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dentro = !dentro;
+    const a = p[i], b = p[j], yi = a[1], yj = b[1];
+    if ((yi > y) !== (yj > y) && x < ((b[0] - a[0]) * (y - yi)) / (yj - yi) + a[0]) dentro = !dentro;
   }
   return dentro;
 }
@@ -108,6 +108,10 @@ export function direcoesDaPista(pista) {
 }
 // A direção da força no ponto (ou null fora de qualquer zona) e a zona
 export function direcaoNoPonto(sim, x, y) {
+  const zona = zonaNoPonto(sim, x, y);
+  return zona ? direcaoDaZona(zona, x, y) : null;
+}
+function zonaNoPonto(sim, x, y) {
   const lista = sim.grade.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA));
   if (!lista) return null;
   let achada = null;
@@ -126,31 +130,30 @@ export function direcaoNoPonto(sim, x, y) {
       }
     }
   }
-  return achada ? direcaoDaZona(achada, x, y) : null;
+  return achada;
 }
-function direcaoDaZona(z, x, y) {
-  if (z.tipo === "arco") {
+function direcaoDaZona(z, x, y, saida = { zona: z, ux: 0, uy: 0 }) {
+  saida.zona = z;
+  if (z.tipo === "arco" || z.tipo === "roleta") {
     const rx = x - z.centro[0], ry = y - z.centro[1], d = Math.hypot(rx, ry) || 1;
-    return { zona: z, ux: (-ry / d) * z.sentido, uy: (rx / d) * z.sentido };
-  }
-  if (z.tipo === "roleta") {
-    const rx = x - z.centro[0], ry = y - z.centro[1], d = Math.hypot(rx, ry) || 1;
-    return { zona: z, ux: (-ry / d) * z.sentido, uy: (rx / d) * z.sentido };
+    saida.ux = (-ry / d) * z.sentido; saida.uy = (rx / d) * z.sentido;
+    return saida;
   }
   if (z.tipo === "funil3d") {
     // FUNIL 3D: a força aponta para o centro (o chão afunda até o buraco)
     const rx = z.centro[0] - x, ry = z.centro[1] - y, d = Math.hypot(rx, ry) || 1;
-    return { zona: z, ux: rx / d, uy: ry / d, r: d };
+    saida.ux = rx / d; saida.uy = ry / d; saida.r = d;
+    return saida;
   }
   if (z.tipo === "saida") {
     // Salão/área: de cada ponto, na direção da SAÍDA (alvo). Com uma direção
     // só para a área toda, o canto do lado de lá da saída vira armadilha
     // (medido: 40 de 300 presas ali); assim, todo ponto "desce" para a boca
     const dx = z.alvo[0] - x, dy = z.alvo[1] - y, d = Math.hypot(dx, dy);
-    if (d > 1) return { zona: z, ux: dx / d, uy: dy / d };
-    return { zona: z, ux: z.dir[0], uy: z.dir[1] };
+    if (d > 1) { saida.ux = dx / d; saida.uy = dy / d; return saida; }
   }
-  return { zona: z, ux: z.dir[0], uy: z.dir[1] };
+  saida.ux = z.dir[0]; saida.uy = z.dir[1];
+  return saida;
 }
 
 // ---------- O piso (onde a bolinha pode estar sem cair) ----------
@@ -182,8 +185,30 @@ export function emCimaDoPiso(sim, x, y) {
 // borda (célula marcada -1/0) faz a conta exata de sempre. O resultado é
 // IDÊNTICO ao de antes (conferido pela assinatura); só fica mais rápido.
 const LADO = 15, MEIA_DIAGONAL = LADO * Math.SQRT1_2 + 0.01;  // (120 é múltiplo de 15: cada célula cai numa só da grade grossa)
-function pertoDoContorno(x, y, p, limite) {
-  for (let k = 0, j = p.length - 1; k < p.length; j = k++) if (distanciaAoSegmento(x, y, p[j][0], p[j][1], p[k][0], p[k][1]) <= limite) return true;
+// (02/12) Toda a linha da grade tem o mesmo y. Guarda onde o raio cruza o
+// polígono, com a mesma conta de dentroDoPoligono, e só os segmentos que
+// podem estar perto. Como t vai de 0 a 1, os resíduos em y nas duas
+// pontas limitam o resíduo em qualquer t. Dá folga ao arredondamento
+// do hypot e faz a conta exata de sempre nos segmentos que sobraram.
+const LIMITE_DO_CONTORNO = MEIA_DIAGONAL + 1e-9;
+function contornoNaLinha(p, y) {
+  const cortes = [], segmentos = [];
+  for (let k = 0, j = p.length - 1; k < p.length; j = k++) {
+    const a = p[j], b = p[k], ay = a[1], by = b[1];
+    if ((by > y) !== (ay > y)) cortes.push(((a[0] - b[0]) * (y - by)) / (ay - by) + b[0]);
+    const dy = by - ay, ry = y - ay;
+    if (ry - Math.max(0, dy) > LIMITE_DO_CONTORNO || ry - Math.min(0, dy) < -LIMITE_DO_CONTORNO) continue;
+    segmentos.push(a[0], ay, b[0], by);
+  }
+  return { cortes, segmentos };
+}
+function dentroNaLinha(x, cortes) {
+  let dentro = false;
+  for (let i = 0; i < cortes.length; i++) if (x < cortes[i]) dentro = !dentro;
+  return dentro;
+}
+function pertoDoContorno(x, y, s) {
+  for (let i = 0; i < s.length; i += 4) if (distanciaAoSegmento(x, y, s[i], s[i + 1], s[i + 2], s[i + 3]) <= MEIA_DIAGONAL) return true;
   return false;
 }
 function montarCelulas(sim) {
@@ -195,22 +220,33 @@ function montarCelulas(sim) {
   const nx = Math.ceil((x2 - x1) / LADO) + 1, ny = Math.ceil((y2 - y1) / LADO) + 1;
   const zona = new Int32Array(nx * ny).fill(-1), piso = new Uint8Array(nx * ny);
   const pisos = sim.pista.pisos;
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-    const cx = x1 + (i + 0.5) * LADO, cy = y1 + (j + 0.5) * LADO, chave = Math.floor(cx / CELULA) * 65536 + Math.floor(cy / CELULA);
-    const lista = sim.grade.get(chave);
-    if (lista) {
-      let achada = -1, perto = false;
-      for (const n of lista) if (pertoDoContorno(cx, cy, zonas[n].poligono, MEIA_DIAGONAL)) { perto = true; break; }
-      if (!perto) for (let n = lista.length - 1; n >= 0 && achada < 0; n--) if (dentroDoPoligono(cx, cy, zonas[lista[n]].poligono)) achada = lista[n];
-      if (!perto && achada >= 0) zona[j * nx + i] = achada;
-    }
-    if (!sim.gradeDosPisos) piso[j * nx + i] = 1;
-    else {
-      const lp = sim.gradeDosPisos.get(chave);
-      if (lp) {
-        let perto = false, dentro = false;
-        for (const n of lp) { if (pertoDoContorno(cx, cy, pisos[n], MEIA_DIAGONAL)) { perto = true; break; } if (!dentro && dentroDoPoligono(cx, cy, pisos[n])) dentro = true; }
-        if (!perto && dentro) piso[j * nx + i] = 1;
+  for (let j = 0; j < ny; j++) {
+    const cy = y1 + (j + 0.5) * LADO, linha = Math.floor(cy / CELULA);
+    const contornosDasZonas = [], contornosDosPisos = [];
+    for (let i = 0; i < nx; i++) {
+      const cx = x1 + (i + 0.5) * LADO, chave = Math.floor(cx / CELULA) * 65536 + linha;
+      const lista = sim.grade.get(chave);
+      if (lista) {
+        let achada = -1, perto = false;
+        for (const n of lista) {
+          const c = contornosDasZonas[n] ?? (contornosDasZonas[n] = contornoNaLinha(zonas[n].poligono, cy));
+          if (pertoDoContorno(cx, cy, c.segmentos)) { perto = true; break; }
+        }
+        if (!perto) for (let n = lista.length - 1; n >= 0 && achada < 0; n--) if (dentroNaLinha(cx, contornosDasZonas[lista[n]].cortes)) achada = lista[n];
+        if (!perto && achada >= 0) zona[j * nx + i] = achada;
+      }
+      if (!sim.gradeDosPisos) piso[j * nx + i] = 1;
+      else {
+        const lp = sim.gradeDosPisos.get(chave);
+        if (lp) {
+          let perto = false, dentro = false;
+          for (const n of lp) {
+            const c = contornosDosPisos[n] ?? (contornosDosPisos[n] = contornoNaLinha(pisos[n], cy));
+            if (pertoDoContorno(cx, cy, c.segmentos)) { perto = true; break; }
+            if (!dentro && dentroNaLinha(cx, c.cortes)) dentro = true;
+          }
+          if (!perto && dentro) piso[j * nx + i] = 1;
+        }
       }
     }
   }
@@ -676,6 +712,9 @@ export function passo(sim) {
   if (DESLIGAR_PECAS_LONGE && sim.passos % PASSOS_DAS_PECAS === 0) ligarPecasPerto(sim);
   if (sim.funis.length && (FUNIL_3D.freioNoChoque > 0 || FUNIL_3D.choquePerdeGiro)) marcarEncostadasNoFunil(sim);
   for (const r of sim.rotores) { r.anterior = r.angulo; r.angulo = r.omega * (sim.passos + 1) * PASSO; r.corpo.setNextKinematicRotation(r.angulo); }
+  // (02/12) A roleta pode virar a direção aqui. Reaproveita um objeto
+  // entre as bolinhas e deixa a direção pública do editor independente.
+  const direcao = { zona: null, ux: 0, uy: 0, r: 0 };
   for (const b of sim.bolinhas) {
     if (!b.viva) continue;
     b.ax = b.x; b.ay = b.y; b.ag = b.g;
@@ -693,8 +732,9 @@ export function passo(sim) {
       }
     }
     const cel = sim.celulas ? celula(sim.celulas, b.x, b.y) : -1, zi = cel >= 0 ? sim.celulas.zona[cel] : -1;
-    const d = zi >= 0 ? direcaoDaZona(pista.zonas[zi], b.x, b.y) : direcaoNoPonto(sim, b.x, b.y);
-    if (!d) continue;
+    const zona = zi >= 0 ? pista.zonas[zi] : zonaNoPonto(sim, b.x, b.y);
+    if (!zona) continue;
+    const d = direcaoDaZona(zona, b.x, b.y, direcao);
     // ROLETA: a força acompanha o giro e, com o tempo lá dentro, vira para a
     // boca de saída (todo o puxão em SEGUNDOS_DA_ROLETA)
     // (ROLETA_PUXA_PARA_A_SAIDA = false: fica só a tangente do giro)
@@ -978,15 +1018,31 @@ export function passo(sim) {
 // EXATAMENTE como antes (o Rapier dá conta). Só depende da pista e do passo.
 export const PAS_RAPIDAS = { ligado: true, fracao: 0.5 };
 function varrerPasRapidas(sim) {
+  const bolinhas = sim.bolinhas;
+  let posicoes = sim.posicoesNasPas, primeira = true;
+  if (!posicoes || posicoes.length < bolinhas.length * 2) posicoes = sim.posicoesNasPas = new Float64Array(bolinhas.length * 2);
+  // (02/12) Cada roleta só muda a posição da bolinha que acerta. Se
+  // acertou, marca NaN para a próxima ler a posição arredondada no Rapier.
   for (const r of sim.rotores) {
     const giro = r.angulo - r.anterior, D = Math.abs(giro);
     if (!D) continue;
     const dMin = Math.max(r.cubo, (RAIO * PAS_RAPIDAS.fracao) / D), dMax = r.braco + RAIO;
     if (dMin >= dMax) continue;
     const s = giro > 0 ? 1 : -1, [cx, cy] = r.centro, entre = (Math.PI * 2) / r.pas, w = Math.abs(r.omega);
-    for (const b of sim.bolinhas) {
+    // (02/12) Longe da caixa da roleta, a distância já passou do alcance
+    // da pá. Deixa uma folga e mantém o hypot para a conta que vale.
+    const caixa = dMax + Math.abs(dMax) * (2 * Number.EPSILON);
+    for (let i = 0; i < bolinhas.length; i++) {
+      const b = bolinhas[i];
       if (!b.viva || b.voo || b.tubo || !b.corpo) continue;
-      const p = b.corpo.translation(), dx = p.x * ESCALA - cx, dy = p.y * ESCALA - cy, dist = Math.hypot(dx, dy);
+      const k = i * 2;
+      if (primeira || Number.isNaN(posicoes[k])) {
+        const p = b.corpo.translation();
+        posicoes[k] = p.x * ESCALA; posicoes[k + 1] = p.y * ESCALA;
+      }
+      const dx = posicoes[k] - cx, dy = posicoes[k + 1] - cy;
+      if (Math.abs(dx) > caixa || Math.abs(dy) > caixa) continue;
+      const dist = Math.hypot(dx, dy);
       if (dist < dMin || dist > dMax) continue;
       const folga = (RAIO + r.espessura / 2) / dist, alfa = Math.atan2(dy, dx);
       // quanto a bolinha está À FRENTE da pá de trás dela, no sentido do giro (0..entre)
@@ -998,10 +1054,12 @@ function varrerPasRapidas(sim) {
       else continue;
       const a2 = alfa + s * desloca, ca = Math.cos(a2), sa = Math.sin(a2);
       b.corpo.setTranslation({ x: m(cx + ca * dist), y: m(cy + sa * dist) }, true);
+      posicoes[k] = NaN;
       const v = b.corpo.linvel(), tx = -sa * s, ty = ca * s;
       const radial = v.x * ca + v.y * sa, lado = Math.max(v.x * tx + v.y * ty, m(w * dist));
       b.corpo.setLinvel({ x: ca * radial + tx * lado, y: sa * radial + ty * lado }, true);
     }
+    primeira = false;
   }
 }
 // ---------- PULO DA PAREDE (30/11, ideia e números do usuário) ----------
