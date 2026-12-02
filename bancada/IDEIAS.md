@@ -11,7 +11,7 @@ Rascunho vivo. Nada aqui é decisão; cada ideia diz de onde veio e em que pé e
 ### 1. Gerador de pistas de estresse (PRIORIDADE — serve à otimização)
 Origem: Claude chat, 02/12. Marco: "pra oq a gnt ta fzd, a de performance é especialmente util".
 Gerar pistas válidas no pior caso (200 blocos, parâmetros no máximo, muitas peças caras: roletas, funis 3D, caixas, salões com pinos) e usar como cenário de estresse na bancada, junto das 4 oficiais.
-Estado: pedido à Liderança do GUDE GUDE.
+Estado: feito em `exp/pistas-estresse`, `71c616d1f37d`.
 
 ### 2. MCP do GUDE GUDE (IA monta pista testando)
 Ferramentas: listar blocos e parâmetros, montar pista (com os erros do `montarPista`), prévia em imagem (`desenharPistaPequena`), simular corrida sem tela (chegaram, tempo, quedas, onde trava) e gerar o código. A IA itera até a pista ficar boa antes de entregar.
