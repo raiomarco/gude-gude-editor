@@ -2,6 +2,7 @@
 // vezes (por exemplo, o Top 10). Monte a consulta uma vez por pista.
 export const LADO_DA_CELULA = 64, FOLGA_DA_PROJECAO = 1e-7;
 const DIAGONAL = Math.SQRT2 * LADO_DA_CELULA;
+const TAMANHO_DO_BALDE = 128;
 export function segmentosDoCaminho(caminho) {
   const segmentos = [];
   let de = 0;
@@ -40,6 +41,73 @@ export function projetarProgresso(segmentos, x, y) {
     if (d < menor) { menor = d; onde = s.de + t * s.l; }
   }
   return onde;
+}
+
+// A janela acompanha o segmento anterior sem cruzar a pista inteira.
+// Um salto para longe pode dar outro progresso que a projeção exata.
+export function progressoNaJanela(segmentos, x, y, anterior, k = 8) {
+  const fim = segmentos.length - 1;
+  const de = anterior == null ? 0 : Math.max(0, anterior - k);
+  const ate = anterior == null ? fim : Math.min(fim, anterior + k);
+  let menor = Infinity, indice = de, andou = 0;
+  for (let i = de; i <= ate; i++) {
+    const s = segmentos[i], t = projetar(s, x, y);
+    const d = Math.hypot(x - s.x - t * s.dx, y - s.y - t * s.dy);
+    if (d < menor) { menor = d; indice = i; andou = s.de + t * s.l; }
+  }
+  return { indice, andou };
+}
+
+export function celulaDeProgresso(segmentos, grade, i, j) {
+  const chave = `${i},${j}`, existente = grade.get(chave);
+  if (existente) return existente;
+  const lado = LADO_DA_CELULA, x = i * lado, y = j * lado;
+  const candidatos = selecionarSegmentos(segmentos, i, j);
+  let min = Infinity, max = -Infinity;
+  for (const s of candidatos) {
+    const a = projetar(s, s.dx >= 0 ? x : x + lado, s.dy >= 0 ? y : y + lado);
+    const b = projetar(s, s.dx >= 0 ? x + lado : x, s.dy >= 0 ? y + lado : y);
+    min = Math.min(min, s.de + a * s.l);
+    max = Math.max(max, s.de + b * s.l);
+  }
+  min -= FOLGA_DA_PROJECAO; max += FOLGA_DA_PROJECAO;
+  const cel = { i, j, candidatos, min, max, balde: baldeDeProgresso(min) };
+  grade.set(chave, cel);
+  return cel;
+}
+
+export const baldeDeProgresso = (p) => Math.floor(p / TAMANHO_DO_BALDE);
+export function atualizarBaldesDeProgresso({ segmentos, grade, baldes, celulas }, itens, incluir) {
+  for (const b of itens) {
+    const antes = celulas[b.id], apta = incluir(b);
+    const i = Math.floor(b.x / LADO_DA_CELULA), j = Math.floor(b.y / LADO_DA_CELULA);
+    if (apta && antes?.i === i && antes.j === j) continue;
+    const agora = apta ? celulaDeProgresso(segmentos, grade, i, j) : null;
+    if (antes?.balde !== agora?.balde) {
+      if (antes) {
+        const lista = baldes.get(antes.balde);
+        lista.delete(b);
+        if (!lista.size) baldes.delete(antes.balde);
+      }
+      if (agora) {
+        if (!baldes.has(agora.balde)) baldes.set(agora.balde, new Set());
+        baldes.get(agora.balde).add(b);
+      }
+    }
+    celulas[b.id] = agora;
+  }
+}
+
+export const DURACAO_DA_FRENTE = 60; // segundos simulados após o primeiro ganhador
+export function progressoDaFrente(comprimento, passosDesdeInicio, duracaoDoPasso, duracaoDaTravessia = DURACAO_DA_FRENTE) {
+  const passosDaTravessia = Math.round(duracaoDaTravessia / duracaoDoPasso);
+  return comprimento * Math.max(0, Math.min(1, passosDesdeInicio / passosDaTravessia));
+}
+export function indiceDaFrente(segmentos, indice, p) {
+  let i = indice;
+  while (i + 1 < segmentos.length && segmentos[i].ate < p) i++;
+  while (i > 0 && segmentos[i - 1].ate >= p) i--;
+  return i;
 }
 
 export function criarProgressoNoCaminho(pista) {

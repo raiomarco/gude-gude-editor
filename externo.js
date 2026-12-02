@@ -24,7 +24,7 @@ import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, l
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
 import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
-import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFunilSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFunilSimples, desenharMortes, desenharParedeDaMorte, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { CORES } from "./bolinhas.js";
 // (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
 let RAPIER = null;
@@ -155,6 +155,12 @@ let rapierPronto = null;
 const teste = { sim: null, pista: null, desenho: null, def: null, voltar: null, modo: "simples", acumulado: 0, ultimo: 0, cam: { x: 0, y: 0, zoom: 0.2 }, arraste: null };
 const tela = $("teste-tela"), ctx = tela.getContext("2d");
 window.testeDoEditor = teste;   // (para conferir nos testes: só leitura)
+// 02/12 — A proposta da parede entra no Testar com ?parede=1. Usa a mesma
+// semente a cada recomeço (ou ?semente=123) para repetir a corrida.
+const parametrosDoTeste = new URLSearchParams(window.location.search);
+const testarParede = parametrosDoTeste.get("parede") === "1";
+const sementeDaParede = Number(parametrosDoTeste.get("semente") || "123456789") >>> 0;
+const timerNaLargada = parametrosDoTeste.get("timer") === "agora";
 // CHECKPOINT (01/12, igual ao do programa): com a bandeira do editor, o teste
 // começa nela (30 bolinhas) e as bandeiras Início/Checkpoint, antes de largar,
 // trocam onde começa; o teste roda também sem o Final. Parado até largar (lá não
@@ -184,9 +190,10 @@ async function recomecar(manterCamera = false) {
   const campo = $("teste-quantas");
   if (noCheckpoint()) { if (!campo.disabled) campo.dataset.antes = campo.value; campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true; }
   else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
-  const semente = 100000000 + Math.floor(Math.random() * 4194967295);
+  const semente = testarParede ? sementeDaParede : 100000000 + Math.floor(Math.random() * 4194967295);
   const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
-  const sim = criarSimulacao(RAPIER, teste.pista, { quantas, semente, lugares });
+  const parede = testarParede ? { timerNaLargada } : null;
+  const sim = criarSimulacao(RAPIER, teste.pista, { quantas, semente, lugares, parede });
   if (lugares && lugares.length && !manterCamera) {   // (a câmera nas bolinhas do checkpoint)
     const xs = lugares.map((q) => q[0]), ys = lugares.map((q) => q[1]), topo = $("teste-barra").getBoundingClientRect().bottom + 10;
     teste.cam.zoom = Math.min(innerWidth / (Math.max(...xs) - Math.min(...xs) + 1200), (innerHeight - topo) / (Math.max(...ys) - Math.min(...ys) + 1200));
@@ -332,7 +339,11 @@ function quadro(agora) {
     const fracao = teste.acumulado / PASSO, dpr = Math.min(2, window.devicePixelRatio || 1);
     if (teste.modo === "3d") {
       if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
-      desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
+      const desenharParede = sim.parede?.visivel && ((g) => {
+        const z = teste.cam.zoom * dpr;
+        desenharParedeDaMorte(g, sim, teste.cam, tela.width / z, tela.height / z, fracao);
+      });
+      desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora, desenharParede);
     } else desenharSimples(sim, fracao, dpr, agora);
     desenharBandeirasDoTeste(sim, dpr);
     // (o placar: só ícone + número; o nome de cada um fica na dica)
@@ -361,8 +372,9 @@ function bandeiraNoTeste(cx, cy) {
   return null;
 }
 // SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
-function desenharSimples(sim, fracao, dpr, agora) {
-  const p = teste.pista, paleta = paletaDoTema(p.tema), cam = teste.cam, z = cam.zoom * dpr, w = tela.width, h = tela.height;
+function desenharSimples(sim, fracao, dpr, agora, cam = teste.cam, contexto = ctx) {
+  const ctx = contexto, { width: w, height: h } = ctx.canvas;
+  const p = sim.pista, paleta = paletaDoTema(p.tema), z = cam.zoom * dpr;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
   ctx.fillStyle = css(paleta.terreno); ctx.fillRect(0, 0, w, h);
@@ -432,6 +444,7 @@ function desenharSimples(sim, fracao, dpr, agora) {
     }
   }
   if (sim.porteira && p.porteira) { ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(p.porteira[0], p.porteira[1]); ctx.lineTo(p.porteira[2], p.porteira[3]); ctx.stroke(); }
+  if (sim.parede) desenharParedeDaMorte(ctx, sim, cam, w / z, h / z, fracao);
   // as bolinhas (só a cor de cada uma); as do CANHÃO, no ar, por cima de
   // tudo, um pouco maiores e com a sombra no chão
   const voando = [];
@@ -451,6 +464,10 @@ function desenharSimples(sim, fracao, dpr, agora) {
     ctx.fillStyle = "rgba(0, 0, 0, 0.25)"; ctx.beginPath(); ctx.arc(x, y, RAIO, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = CORES[b.skin] || CORES[1];
     ctx.beginPath(); ctx.arc(x, y - sobe, RAIO * (1 + 0.3 * f), 0, Math.PI * 2); ctx.fill();
+  }
+  if (sim.mortes?.length) {
+    const vis = { x1: cam.x - w / z / 2, y1: cam.y - h / z / 2, x2: cam.x + w / z / 2, y2: cam.y + h / z / 2 };
+    desenharMortes(ctx, sim, 0, 0, false, vis, fracao, true);
   }
 }
 

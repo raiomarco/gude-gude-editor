@@ -21,6 +21,8 @@
 // mesma ordem. Mesma pista + mesma semente + mesmo ajuste + mesmo número de
 // passos = mesmo estado. assinatura() resume o estado num número para comparar.
 
+import { avancarParedeDaMorte, criarParedeDaMorte } from "./parede.js";
+
 export const ESCALA = 30;            // 30 px = 1 metro (igual à corrida atual)
 // O tamanho das bolinhas (28/11, decisão do usuário depois das medições: era
 // 8,5; agora 10,5 — bolinhas maiores em relação à pista, sem aumentar a pista).
@@ -234,7 +236,9 @@ function celula(c, x, y) {
 // hora da largada. É exatamente a mesma sequência de antes (pista, depois as
 // bolinhas, sem nenhum passo no meio): o resultado é o mesmo.
 export function criarSimulacao(RAPIER, pista, opcoes = {}) {
-  return colocarBolinhas(criarMundo(RAPIER, pista, opcoes), opcoes);
+  const sim = colocarBolinhas(criarMundo(RAPIER, pista, opcoes), opcoes);
+  if (opcoes.parede) sim.parede = criarParedeDaMorte(sim, opcoes.parede);
+  return sim;
 }
 export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
   const a = { ...AJUSTE_PADRAO, ...ajuste };
@@ -415,6 +419,7 @@ export function largar(sim) {
   if (sim.largou) return;
   sim.largou = true;
   sim.tempoDaLargada = sim.tempo;
+  if (sim.parede) sim.passoDaLargada = sim.passos;
   if (sim.porteira) { sim.mundo.removeCollider(sim.porteira, true); sim.porteira = null; }
   for (const b of sim.bolinhas) b.corpo.wakeUp();
 }
@@ -965,6 +970,9 @@ export function passo(sim) {
     if (SALTO_DA_PAREDE.ligado && sim.largou) talvezPularAParede(sim, b);
   }
   if (CHOQUE_NO_AR.ligado && sim.canhoes.length > 1) choquesNoAr(sim);
+  // 02/12 — Depois de pousos, quedas e chegadas: quem a parede pegar
+  // neste passo já fica fora do próximo choque.
+  if (sim.parede) avancarParedeDaMorte(sim, sim.parede, eliminar, PASSO);
 }
 // ---------- PÁS RÁPIDAS DA ROLETA (01/12, visto pelo usuário em câmera lenta) ----------
 // Tambor grande + pás rápidas: a ponta da pá anda mais que uma bolinha por
@@ -1213,15 +1221,20 @@ function choquesNoAr(sim) {
 // A corrida tira uma bolinha por uma regra dela (ex.: a parede da morte)
 // (28/11, pedido do usuário: quem a parede da morte pega fica vermelho-escuro
 // e some num fade — sim.mortes guarda onde e quando, só para o desenho)
-export function eliminar(sim, b) {
+export function eliminar(sim, b, parede = null) {
   if (!b.viva) return;
   (sim.mortes || (sim.mortes = [])).push({ id: b.id, x: b.x, y: b.y, g: b.g, passo: sim.passos });
-  tirar(sim, b, false);
+  tirar(sim, b, false, parede);
 }
-function tirar(sim, b, chegou) {
+function tirar(sim, b, chegou, parede = null) {
   b.viva = false;
   b.chegou = chegou;
-  sim.mundo.removeRigidBody(b.corpo);
+  if (parede?.corpos) {
+    // 02/12 — A fila e o pool desligam também os colisores do corpo. A
+    // bolinha some da corrida agora, mesmo se o corpo ficar no mundo.
+    b.corpo.setEnabled(false);
+    parede.corpos.push(b.corpo);
+  } else sim.mundo.removeRigidBody(b.corpo);
   b.corpo = null;
   (chegou ? sim.chegaram : sim.sairam).push(b);
 }

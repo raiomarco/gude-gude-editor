@@ -16,7 +16,9 @@
 
 import { BEIRADA, ESPESSURA, RAIO, alturaDoQuique, alturaNoAr, emCimaDoPiso, sorteador } from "./fisica.js";
 import { TEMAS, TEMA_PADRAO } from "./temas.js";
-import { adesivoDaSkin, adesivosDeImagem, brilhoDeSub, luzDaBolinha } from "./bolinhas.js";
+import { CORES, adesivoDaSkin, adesivosDeImagem, brilhoDeSub, luzDaBolinha } from "./bolinhas.js";
+import { pontoDaParede } from "./parede.js";
+import { desenharRastro, recortarPelosPisos } from "./rastro.js";
 
 // VISUAL APROVADO pelo usuário (Etapa 1; revisão de 28/11): é a referência
 // da corrida nova. Não mudar sem necessidade; se precisar (técnica ou
@@ -1730,13 +1732,51 @@ function desenharQuedas(d, ctx, sim, alto, frente, fracao = 0) {
 // (as vivas vão um passo atrás: ax → x). posicaoDaMorte/posicaoDaChegada são
 // a MESMA conta para a bolinha e para o NOME que some junto (cima/corrida.js).
 const DURACAO_DA_MORTE = 0.7;
+// 02/12 — Uma faixa no chão, atravessada no caminho. Só dois traços, e nem
+// isso se estiver fora da câmera. A faixa mostra onde a parede está.
+export function desenharParedeDaMorte(ctx, sim, cam, w, h, fracao) {
+  const { parede } = sim;
+  if (!parede.visivel) return;
+  const { p, x, y, nx, ny } = pontoDaParede(parede, fracao), meia = 110;
+  const recorteInteiro = parede.rastro === "faixa-recortada";
+  if (!recorteInteiro) {
+    desenharRastro(ctx, parede, sim.pista, cam, w, h, p);
+    if (Math.abs(x - cam.x) > w / 2 + meia + 12 || Math.abs(y - cam.y) > h / 2 + meia + 12) return;
+  }
+  ctx.save();
+  if (recorteInteiro) recortarPelosPisos(ctx, sim.pista.pisos);
+  ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(x - nx * meia, y - ny * meia); ctx.lineTo(x + nx * meia, y + ny * meia);
+  ctx.strokeStyle = "rgba(103, 14, 29, 0.85)"; ctx.lineWidth = 16; ctx.stroke();
+  ctx.strokeStyle = "#fb6179"; ctx.lineWidth = 4; ctx.stroke();
+  ctx.restore();
+}
 export function posicaoDaMorte(sim, m, fracao = 0) {
   const t = Math.max(0, (sim.passos + fracao - m.passo) / 60);
   if (t > DURACAO_DA_MORTE) return null;
   const b = sim.bolinhas[m.id];
   return { x: b.ax ?? m.x, y: b.ay ?? m.y, g: b.ag ?? m.g, alfa: 1 - t / DURACAO_DA_MORTE, vermelho: Math.min(1, t / 0.15) };
 }
-function desenharMortes(ctx, sim, bx, by, gira, vis, fracao) {
+// 02/12 — No Testar só entram as skins de cor. Dá para montar a cor, o
+// vermelho (10 tons nos primeiros 0,15 s) e a luz de uma vez, e baixar
+// só a opacidade depois. A corrida que tem skin de imagem usa o desenho
+// antigo, com o giro e a luz separados.
+const SPRITES_DA_MORTE = new Map();
+function spriteDaMorte(skin, vermelho, simples) {
+  const nivel = Math.round(vermelho * 9), chave = (simples ? 100 : 0) + skin * 10 + nivel;
+  if (SPRITES_DA_MORTE.has(chave)) return SPRITES_DA_MORTE.get(chave);
+  const c = document.createElement("canvas"), T = 64;
+  c.width = c.height = T;
+  const g = c.getContext("2d");
+  g.beginPath(); g.arc(T / 2, T / 2, T / 2, 0, Math.PI * 2);
+  if (simples) { g.fillStyle = CORES[skin]; g.fill(); }
+  else g.drawImage(adesivoDaSkin(skin), 0, 0, T, T);
+  g.fillStyle = `rgba(70, 4, 8, ${0.82 * nivel / 9})`; g.fill();
+  if (!simples) g.drawImage(luzDaBolinha, 0, 0, T, T);
+  SPRITES_DA_MORTE.set(chave, c);
+  return c;
+}
+export function desenharMortes(ctx, sim, bx, by, gira, vis, fracao, simples = false) {
   for (let i = sim.mortes.length - 1; i >= 0; i--) {
     const m = sim.mortes[i], p = posicaoDaMorte(sim, m, fracao);
     if (!p) break;   // (em ordem: as de antes já sumiram)
@@ -1744,12 +1784,22 @@ function desenharMortes(ctx, sim, bx, by, gira, vis, fracao) {
     if (x < vis.x1 - 40 || x > vis.x2 + 40 || y < vis.y1 - 40 || y > vis.y2 + 40) continue;
     const b = sim.bolinhas[m.id];
     ctx.globalAlpha = p.alfa;
-    ctx.save(); ctx.translate(x, y); if (gira) ctx.rotate(p.g || 0);
-    ctx.drawImage(adesivoDaSkin(b.skin), -RAIO, -RAIO, RAIO * 2, RAIO * 2);
-    ctx.restore();
+    const skin = b.skin in CORES ? b.skin : 1;
+    if (sim.parede?.fade === "sprite" && (simples || !adesivosDeImagem[skin])) {
+      ctx.drawImage(spriteDaMorte(skin, p.vermelho, simples), x - RAIO, y - RAIO, RAIO * 2, RAIO * 2);
+      continue;
+    }
+    if (simples) {
+      ctx.fillStyle = CORES[skin];
+      ctx.beginPath(); ctx.arc(x, y, RAIO, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.save(); ctx.translate(x, y); if (gira) ctx.rotate(p.g || 0);
+      ctx.drawImage(adesivoDaSkin(b.skin), -RAIO, -RAIO, RAIO * 2, RAIO * 2);
+      ctx.restore();
+    }
     ctx.fillStyle = `rgba(70, 4, 8, ${0.82 * p.vermelho})`;
     ctx.beginPath(); ctx.arc(x, y, RAIO, 0, Math.PI * 2); ctx.fill();
-    ctx.drawImage(luzDaBolinha, x - RAIO, y - RAIO, RAIO * 2, RAIO * 2);
+    if (!simples) ctx.drawImage(luzDaBolinha, x - RAIO, y - RAIO, RAIO * 2, RAIO * 2);
   }
   ctx.globalAlpha = 1;
 }
