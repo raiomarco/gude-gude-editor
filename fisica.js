@@ -707,8 +707,18 @@ function andarPedacos(sim) {
     if (sim.passos >= p.fim) { p.sumiu = sim.passos; sim.mundo.removeRigidBody(p.corpo); p.corpo = null; }
   }
 }
+// (02/12: o passo usa os números na hora, então pode reaproveitar o mesmo
+// objeto para as leituras. Com o bundle original, valem os getters do Rapier.)
+function velocidadeEm(corpo, alvo) {
+  return corpo.velocidadeEm?.(alvo) ?? corpo.linvel();
+}
+function posicaoEm(corpo, alvo) {
+  return corpo.posicaoEm?.(alvo) ?? corpo.translation();
+}
 export function passo(sim) {
   const { mundo, ajuste: a, pista } = sim;
+  // (02/12) Os dois getters usam este objeto. Copia os números antes de ler de novo.
+  const leitura = { x: 0, y: 0 };
   if (DESLIGAR_PECAS_LONGE && sim.passos % PASSOS_DAS_PECAS === 0) ligarPecasPerto(sim);
   if (sim.funis.length && (FUNIL_3D.freioNoChoque > 0 || FUNIL_3D.choquePerdeGiro)) marcarEncostadasNoFunil(sim);
   for (const r of sim.rotores) { r.anterior = r.angulo; r.angulo = r.omega * (sim.passos + 1) * PASSO; r.corpo.setNextKinematicRotation(r.angulo); }
@@ -720,7 +730,7 @@ export function passo(sim) {
     b.ax = b.x; b.ay = b.y; b.ag = b.g;
     if (b.voo || b.tubo) continue;  // CANHÃO voando / FUNIL 3D no cano: nada empurra
     // PULO DA PAREDE: a velocidade de antes do passo (a da batida)
-    if (SALTO_DA_PAREDE.ligado) { const v0 = b.corpo.linvel(); b.vx0 = v0.x; b.vy0 = v0.y; }
+    if (SALTO_DA_PAREDE.ligado) { const v0 = velocidadeEm(b.corpo, leitura); b.vx0 = v0.x; b.vy0 = v0.y; }
     // TURBO: dentro dele, um empurrão a mais (forca, m/s²) na direção dele —
     // que é a do trecho em que ele está (regra de direção). Igual ao turbo da
     // corrida original: força constante enquanto a bolinha está dentro.
@@ -764,7 +774,7 @@ export function passo(sim) {
     if (fatorDeLado < 1 || freio > 0) {
       // devolve a parte do atrito que o motor tira do movimento de lado (e,
       // com freio, tira mais: FUNIL 3D encostada)
-      const v = b.corpo.linvel(), frente = v.x * d.ux + v.y * d.uy, lx = v.x - frente * d.ux, ly = v.y - frente * d.uy;
+      const v = velocidadeEm(b.corpo, leitura), frente = v.x * d.ux + v.y * d.uy, lx = v.x - frente * d.ux, ly = v.y - frente * d.uy;
       const c = ((1 - fatorDeLado) * a.atrito - freio) * PASSO * b.massa;
       ex += lx * c; ey += ly * c;
     }    b.corpo.applyImpulse({ x: d.ux * k + ex, y: d.uy * k + ey }, true);
@@ -774,7 +784,7 @@ export function passo(sim) {
     // contornar o obstáculo (o lado troca a cada 6 s; é escolhido pela
     // bolinha e pelo passo, sem sorteio: todas as páginas fazem igual)
     if (a.forcaDoMinimo > 0 && d.zona.minimo !== false && sim.largou) {
-      const v = b.corpo.linvel(), noSentido = v.x * d.ux + v.y * d.uy;
+      const v = velocidadeEm(b.corpo, leitura), noSentido = v.x * d.ux + v.y * d.uy;
       if (noSentido < a.minimo) {
         b.lenta++;
         let ux = d.ux, uy = d.uy;
@@ -796,19 +806,19 @@ export function passo(sim) {
                              mundo.bodies, mundo.colliders, mundo.impulseJoints, mundo.multibodyJoints, mundo.ccdSolver, undefined, undefined);
   sim.passos++;
   sim.tempo += PASSO;
-  if (PAS_RAPIDAS.ligado && sim.rotores.length) varrerPasRapidas(sim);
+  if (PAS_RAPIDAS.ligado && sim.rotores.length) varrerPasRapidas(sim, leitura);
   if (sim.pedacos && sim.pedacos.length) andarPedacos(sim);
   const l = pista.limites;
   for (const b of sim.bolinhas) {
     if (!b.viva) continue;
-    const p = b.corpo.translation();
-    b.x = p.x * ESCALA; b.y = p.y * ESCALA; b.g = b.corpo.rotation();
+    const p = posicaoEm(b.corpo, leitura);
+    b.x = p.x * ESCALA; b.y = p.y * ESCALA; b.g = b.corpo.anguloSemWrapper?.() ?? b.corpo.rotation();
     if (pista.chegada) {
       const t = cruzou(b.ax, b.ay, b.x, b.y, pista.chegada);
       if (t !== null && sim.largou) {
         b.tempo = sim.tempo - (1 - t) * PASSO - sim.tempoDaLargada;
         // (só para o desenho: o "fade out" de quem chegou, ver desenho.js)
-        const vc = b.corpo.linvel();
+        const vc = velocidadeEm(b.corpo, leitura);
         b.chegada = { passo: sim.passos, vx: vc.x * ESCALA, vy: vc.y * ESCALA };
         tirar(sim, b, true);
         continue;
@@ -885,7 +895,7 @@ export function passo(sim) {
         const rx = b.x - g.funil.centro[0], ry = b.y - g.funil.centro[1], d = Math.hypot(rx, ry) || 1;
         if (d > g.funil.raio) b.semGiro = null;
         else {
-          const tx = -ry / d, ty = rx / d, v = b.corpo.linvel(), vt = (v.x * tx + v.y * ty) * FUNIL_3D.pinoTiraGiro;
+          const tx = -ry / d, ty = rx / d, v = velocidadeEm(b.corpo, leitura), vt = (v.x * tx + v.y * ty) * FUNIL_3D.pinoTiraGiro;
           b.corpo.setLinvel({ x: v.x - vt * tx, y: v.y - vt * ty }, true);
           if (g.pino) g.pino = null;   // (saiu do pino: outra batida no mesmo pino conta de novo)
         }
@@ -923,7 +933,7 @@ export function passo(sim) {
         if (L.h > 0) continue;
         // pousou: em cima de uma parede ou num vão fechado = cai
         if (SALTO_DA_PAREDE.conferirPouso && lugarDePouso(sim, b.x, b.y) === "ruim") {
-          const vq = b.corpo.linvel();
+          const vq = velocidadeEm(b.corpo, leitura);
           sim.quedas.push({ id: b.id, x: b.x, y: b.y, ax: b.ax, ay: b.ay, vx: vq.x * ESCALA, vy: vq.y * ESCALA, passo: sim.passos });
           b.caiu = true;
           tirar(sim, b, false);
@@ -936,7 +946,7 @@ export function passo(sim) {
     } else {
       for (const c of sim.canhoes) {
         if (cruzou(b.ax, b.ay, b.x, b.y, c.gatilho) === null) continue;
-        const v0 = b.corpo.linvel();
+        const v0 = velocidadeEm(b.corpo, leitura);
         if (v0.x * c.dir[0] + v0.y * c.dir[1] <= 0) continue;  // (só quem sai pela boca)
         // MIRA NUMA ÁREA (28/11): o ponto do pouso é sorteado dentro de
         // c.area (ver canhao() em tartaruga.js) com a semente, o número da
@@ -958,7 +968,7 @@ export function passo(sim) {
       }
       if (b.voo) continue;
     }
-    const v = b.corpo.linvel();
+    const v = velocidadeEm(b.corpo, leitura);
     if (sim.largou && sim.bumpers.length) {
       for (const u of sim.bumpers) {
         const dx = b.x - u.centro[0], dy = b.y - u.centro[1], lim = u.raio + RAIO + BUMPER.folga;
@@ -1017,7 +1027,7 @@ export function passo(sim) {
 // mais que `fracao` do raio da bolinha por passo: as roletas devagar continuam
 // EXATAMENTE como antes (o Rapier dá conta). Só depende da pista e do passo.
 export const PAS_RAPIDAS = { ligado: true, fracao: 0.5 };
-function varrerPasRapidas(sim) {
+function varrerPasRapidas(sim, leitura) {
   const bolinhas = sim.bolinhas;
   let posicoes = sim.posicoesNasPas, primeira = true;
   if (!posicoes || posicoes.length < bolinhas.length * 2) posicoes = sim.posicoesNasPas = new Float64Array(bolinhas.length * 2);
@@ -1037,7 +1047,7 @@ function varrerPasRapidas(sim) {
       if (!b.viva || b.voo || b.tubo || !b.corpo) continue;
       const k = i * 2;
       if (primeira || Number.isNaN(posicoes[k])) {
-        const p = b.corpo.translation();
+        const p = posicaoEm(b.corpo, leitura);
         posicoes[k] = p.x * ESCALA; posicoes[k + 1] = p.y * ESCALA;
       }
       const dx = posicoes[k] - cx, dy = posicoes[k + 1] - cy;
@@ -1055,7 +1065,7 @@ function varrerPasRapidas(sim) {
       const a2 = alfa + s * desloca, ca = Math.cos(a2), sa = Math.sin(a2);
       b.corpo.setTranslation({ x: m(cx + ca * dist), y: m(cy + sa * dist) }, true);
       posicoes[k] = NaN;
-      const v = b.corpo.linvel(), tx = -sa * s, ty = ca * s;
+      const v = velocidadeEm(b.corpo, leitura), tx = -sa * s, ty = ca * s;
       const radial = v.x * ca + v.y * sa, lado = Math.max(v.x * tx + v.y * ty, m(w * dist));
       b.corpo.setLinvel({ x: ca * radial + tx * lado, y: sa * radial + ty * lado }, true);
     }
