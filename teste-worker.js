@@ -1,8 +1,8 @@
 // TESTE no worker (02/12): o Rapier e o passo de verdade moram aqui. A página
 // manda quanto tempo cabe no quadro e recebe só o que dá para desenhar.
-import { assinatura, criarSimulacao, DURACAO_DO_QUIQUE, largar, passo } from "./fisica.js";
+import { assinatura, criarSimulacao, DURACAO_DO_QUIQUE, largar, liberar, passo } from "./fisica.js";
 
-let sim, rapier;
+let sim, pista, rapierPronto, pedido;
 const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, choques: 0 };
 
 function retrato(dados, primeiro = false) {
@@ -49,19 +49,36 @@ function retrato(dados, primeiro = false) {
   }
   const { passos, tempo, tempoDaLargada, largou } = sim;
   postMessage({
-    acao: primeiro ? "pronto" : "retrato", passos, tempo, tempoDaLargada, largou, porteira: !!sim.porteira,
-    numeros, extras, eventos, pedacos, ...(primeiro && { gradeDosPisos: sim.gradeDosPisos }),
+    acao: primeiro ? "pronto" : "retrato", rodada: pedido.rodada, passos, tempo, tempoDaLargada, largou, porteira: !!sim.porteira,
+    numeros, extras, eventos, pedacos, ...(primeiro && pedido.enviarGrade !== false && { gradeDosPisos: sim.gradeDosPisos }),
   }, [numeros.buffer]);
 }
 
 self.onmessage = async ({ data: m }) => {
   try {
     if (m.acao === "criar") {
-      rapier = (await import("./rapier2d-compat-0.14.0.es.js")).default;
-      await rapier.init();
-      sim = criarSimulacao(rapier, m.pista, m.opcoes);
+      pedido = m;
+      if (m.pista) pista = m.pista;
+      // Mantém só a pista mais recente. Opções e geometria da mensagem
+      // ficam disponíveis para a criação, mesmo se ela esperar pelo Wasm.
+      rapierPronto ??= import("./rapier2d-compat-0.14.0.es.js").then(async ({ default: rapier }) => {
+        await rapier.init();
+        return rapier;
+      });
+      const rapier = await rapierPronto;
+      if (pedido !== m) return;
+      if (sim) liberar(sim);
+      for (const lista of Object.keys(enviados)) enviados[lista] = 0;
+      sim = criarSimulacao(rapier, pista, m.opcoes);
       retrato(null, true);
-    } else if (m.acao === "avancar") {
+      return;
+    }
+    if (!pedido || m.rodada !== pedido.rodada) return;
+    if (m.acao === "liberar") {
+      pedido = null;
+      if (sim) liberar(sim);
+      sim = null;
+    } else if (m.acao === "avancar" && sim) {
       // (a largada entra na fila entre os passos de antes e os de depois)
       for (let i = 0; i < m.passos; i++) {
         if (i === m.largarDepois) largar(sim);
@@ -69,10 +86,10 @@ self.onmessage = async ({ data: m }) => {
       }
       if (m.largarDepois === m.passos) largar(sim);
       retrato(m.numeros);
-    } else if (m.acao === "assinatura") {
-      postMessage({ acao: "assinatura", passos: sim.passos, assinatura: assinatura(sim) });
+    } else if (m.acao === "assinatura" && sim) {
+      postMessage({ acao: "assinatura", rodada: pedido.rodada, passos: sim.passos, assinatura: assinatura(sim) });
     }
   } catch (erro) {
-    postMessage({ acao: "falhou", mensagem: String(erro) });
+    postMessage({ acao: "falhou", rodada: m.rodada, mensagem: String(erro) });
   }
 };
