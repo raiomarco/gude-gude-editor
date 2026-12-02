@@ -689,20 +689,6 @@ const NADA = new Set();
 // (com MARGEM_DO_RECORTE de folga, mais que a altura e a espessura de tudo):
 // o que fica de fora não aparece na tela, então o quadro sai igual.
 const RECORTE = 1024, MARGEM_DO_RECORTE = 500;
-// Roleta e canhão deixam o pincel configurado (ponta, espessura, cor...) para
-// o que vem depois, então o que fica fora da tela passa pelo MESMO código num
-// "pincel cego": as configurações valem, mas nada é pintado — assim o
-// desenho seguinte sai exatamente como antes do recorte.
-const SO_PINTA = new Set(["fill", "stroke", "fillRect", "strokeRect", "clearRect", "drawImage", "fillText", "strokeText", "putImageData", "clip",
-                          "beginPath", "moveTo", "lineTo", "arc", "arcTo", "closePath", "rect", "roundRect", "ellipse", "bezierCurveTo", "quadraticCurveTo"]);
-const cegos = new WeakMap();
-function pincelCego(ctx) {
-  if (!cegos.has(ctx)) cegos.set(ctx, new Proxy(ctx, {
-    get: (alvo, nome) => { const v = alvo[nome]; return typeof v === "function" ? (SO_PINTA.has(nome) ? () => {} : v.bind(alvo)) : v; },
-    set: (alvo, nome, valor) => { alvo[nome] = valor; return true; },
-  }));
-  return cegos.get(ctx);
-}
 function recorteDaTela(d, vis) {
   const q = (n) => Math.floor(n / RECORTE) * RECORTE;
   const x1 = q(vis.x1 - MARGEM_DO_RECORTE), y1 = q(vis.y1 - MARGEM_DO_RECORTE), x2 = q(vis.x2 + MARGEM_DO_RECORTE) + RECORTE, y2 = q(vis.y2 + MARGEM_DO_RECORTE) + RECORTE;
@@ -775,15 +761,20 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   desenharQuedas(d, ctx, sim, alto, true, fracao);
   // Os turbos (no piso; as setas andam, então não vão nos ladrilhos)
   if (pista.turbos && pista.turbos.length) desenharTurbos(ctx, pista.turbos, agora, vis, d);
-  for (const c of pista.canhoes || []) { const L = c.velocidade * 30 * c.duracao; desenharPouso(d, rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400) ? ctx : pincelCego(ctx), c); }
+  for (const c of pista.canhoes || []) {
+    const L = c.velocidade * 30 * c.duracao;
+    if (rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400)) desenharPouso(d, ctx, c);
+  }
   if (antesDasBolinhas) { ctx.save(); antesDasBolinhas(ctx); ctx.restore(); }
   const passo = Math.max(1, 1.2 / Math.max(0.2, cam.zoom) / Math.max(0.15, Math.hypot(vx, vy)));
   // As bolinhas: primeiro as sombras de contato, depois elas (um raio acima).
   // Só as que aparecem na tela (as de fora não mudam nada no quadro)
   const vivas = [], voando = [], caindoNoBuraco = [], folga = RAIO * 6, funis = pista.funis || [];
   // ROLETA: as laterais das pás (embaixo das bolinhas; o topo vem depois)
-  const rotores = sim.rotores || [], ctxDoRotor = rotores.map((r) => (rec.perto(r.centro[0], r.centro[1], r.braco + 100) ? ctx : pincelCego(ctx)));
-  rotores.forEach((r, i) => desenharRotor(ctxDoRotor[i], r, d, fracao, alto, "lado"));
+  // (02/12) Se mudar o desenho das roletas ou dos canhões, conferir também
+  // o estado que eles deixam no pincel quando ficam fora da tela.
+  const rotores = sim.rotores || [], rotorNaTela = rotores.map(r => rec.perto(r.centro[0], r.centro[1], r.braco + 100));
+  rotores.forEach((r, i) => desenharRotor(ctx, r, d, fracao, alto, "lado", rotorNaTela[i]));
   // BUMPER e CAIXA: as laterais (embaixo das bolinhas; o topo vem depois)
   const agoraNaFisica = (sim.passos || 0) + fracao;
   desenharBumpers(ctx, pista, sim, d, alto, agoraNaFisica, vis, "lado");
@@ -883,7 +874,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     if (cx + f < vis.x1 || cx - f > vis.x2 || cy + f < vis.y1 || cy - f > vis.y2) continue;
     ctx.drawImage(t, cx - r - 1, cy - r - 1, (r + 1) * 2, (r + 1) * 2);
   }
-  rotores.forEach((r, i) => desenharRotor(ctxDoRotor[i], r, d, fracao, alto, "topo"));
+  rotores.forEach((r, i) => desenharRotor(ctx, r, d, fracao, alto, "topo", rotorNaTela[i]));
   desenharBumpers(ctx, pista, sim, d, alto, agoraNaFisica, vis, "topo");
   desenharCaixas(ctx, pista, sim, alto, vis, "topo");
   if (sim.pedacos && sim.pedacos.length) desenharPedacos(ctx, sim, fracao, agoraNaFisica, alto, vis);
@@ -908,14 +899,24 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     let disparo = Infinity;
     // (o clarão é só do canhão que atirou: antes todos piscavam juntos — visto pelo usuário, 30/11)
     for (const [b] of voando) if (b.voo.canhao === c) disparo = Math.min(disparo, sim.passos + fracao - b.voo.inicio);
-    const pincel = rec.perto(c.de[0], c.de[1], 500) ? ctx : pincelCego(ctx);
+    const naTela = rec.perto(c.de[0], c.de[1], 500);
     // (a bolinha dele que ainda não saiu para o lado da câmera fica atrás do
     // corpo: de costas = todas, pois vão para longe; de frente = só as que
     // ainda estão dentro do cano, antes da boca)
-    const deCostas = c.dir[0] * lx + c.dir[1] * ly < 0;
+    const orientacao = c.dir[0] * lx + c.dir[1] * ly;
+    const deCostas = orientacao < 0;
     const boca = c.de[0] * lx + c.de[1] * ly, fundo = (c.de[0] - c.dir[0] * 200) * lx + (c.de[1] - c.dir[1] * 200) * ly;
     const limite = Math.max(boca, fundo);
     for (const v of voando) if (v[0].voo.canhao === c && v[1] * lx + v[2] * ly <= limite) { desenharVoando(...v); jaDesenhadas.add(v[0]); }
+    // (02/12) Fora da tela o canhão de costas só deixa estas três opções
+    // no pincel. O resto (fatias, degradês e recorte da boca) não pinta nada.
+    if (!naTela) {
+      if (!(orientacao > 0)) {
+        ctx.fillStyle = css(misturar(p.paredeBorda, BRANCO, 0.25));
+        ctx.strokeStyle = css(p.paredeBorda); ctx.lineWidth = 2.5;
+      }
+      continue;
+    }
     // (as bolinhas da esteira que estão ENTRANDO: o canhão as desenha de novo
     // dentro da abertura — pedido do usuário, 30/11: pareciam passar por baixo)
     const dentro = (g, ok) => {
@@ -930,9 +931,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       g.globalAlpha = 1;
     };
     if (deCostas) {
-      desenharCanhao(pincel, c, d, alto, disparo, "clarao");
-      desenharCanhao(pincel, c, d, alto, disparo, "corpo", false, dentro);
-    } else desenharCanhao(pincel, c, d, alto, disparo, null, false, dentro);
+      desenharCanhao(ctx, c, d, alto, disparo, "clarao");
+      desenharCanhao(ctx, c, d, alto, disparo, "corpo", false, dentro);
+    } else desenharCanhao(ctx, c, d, alto, disparo, null, false, dentro);
   }
   for (const v of voando) if (!jaDesenhadas.has(v[0])) desenharVoando(...v);
   // CHOQUE NO AR: um clarão rápido onde as duas bateram
@@ -1578,8 +1579,8 @@ function desenharPedacos(ctx, sim, fracao, agora, alto, vis) {
 }
 // ROLETA: o rotor no giro da física (interpolado entre os passos). "lado":
 // a espessura das pás (embaixo das bolinhas); "topo": a face de cima
-function desenharRotor(ctx, r, d, fracao, alto, parte) {
-  const p = d.paleta, v = d.visual, a0 = (r.anterior ?? 0) + ((r.angulo ?? 0) - (r.anterior ?? 0)) * fracao;
+function desenharRotor(ctx, r, d, fracao, alto, parte, naTela) {
+  const p = d.paleta, a0 = (r.anterior ?? 0) + ((r.angulo ?? 0) - (r.anterior ?? 0)) * fracao;
   const pecas = (ox, oy) => {
     ctx.beginPath();
     for (let j = 0; j < r.pas; j++) {
@@ -1591,16 +1592,19 @@ function desenharRotor(ctx, r, d, fracao, alto, parte) {
   };
   ctx.lineCap = "round"; ctx.lineWidth = r.espessura;
   if (parte === "lado") {
-    for (let h = 0; h < ALTURA_DAS_PECAS; h += 2) {
-      const [ox, oy] = alto(h), cor = css(misturar(p.paredeLado, p.paredeTopo, (h / ALTURA_DAS_PECAS) * 0.35));
-      ctx.strokeStyle = cor; ctx.fillStyle = cor; pecas(ox, oy);
+    // (02/12) De fora só vale a cor que a última fatia deixa no pincel.
+    for (let h = naTela ? 0 : ALTURA_DAS_PECAS - 2; h < ALTURA_DAS_PECAS; h += 2) {
+      const cor = css(misturar(p.paredeLado, p.paredeTopo, (h / ALTURA_DAS_PECAS) * 0.35));
+      ctx.strokeStyle = cor; ctx.fillStyle = cor;
+      if (naTela) pecas(...alto(h));
     }
     return;
   }
   const [ox, oy] = alto(ALTURA_DAS_PECAS);
-  ctx.strokeStyle = css(p.paredeTopo); ctx.fillStyle = css(misturar(p.paredeTopo, BRANCO, 0.1)); pecas(ox, oy);
+  ctx.strokeStyle = css(p.paredeTopo); ctx.fillStyle = css(misturar(p.paredeTopo, BRANCO, 0.1));
+  if (naTela) pecas(ox, oy);
   ctx.lineWidth = Math.max(1.2, r.espessura * 0.22); ctx.strokeStyle = css(p.paredeBorda, 0.6);
-  ctx.beginPath(); ctx.arc(r.centro[0] + ox, r.centro[1] + oy, r.cubo * 0.55, 0, Math.PI * 2); ctx.stroke();
+  if (naTela) { ctx.beginPath(); ctx.arc(r.centro[0] + ox, r.centro[1] + oy, r.cubo * 0.55, 0, Math.PI * 2); ctx.stroke(); }
 }
 // CANHÃO (refeito em 28/11, pedido do usuário: nas artes da pista): o cano é
 // feito como as paredes e os pinos — lateral empilhada (relevo) na cor da
