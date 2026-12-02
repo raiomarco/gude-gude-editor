@@ -1,0 +1,554 @@
+// externo/externo.js — o EDITOR EXTERNO do GUDE GUDE (etapa 2, 30/11,
+// pedido do usuário). É o site público, no GitHub Pages, onde o pessoal da
+// live monta pistas e gera um CÓDIGO para mandar no formulário da live.
+//
+// Regras (decisões do usuário):
+// - NADA fica salvo aqui (nem no navegador): para rever uma pista depois, só
+//   com o código que a pessoa guardou. A tela inicial avisa isso.
+// - O editor é o MESMO do programa (cima/editor.js no modo externo): "Salvar"
+//   vira "Gerar código" e tem o campo do autor (até 25 letras; o nome da
+//   pista, até 40 — os mesmos limites de cima/codigo.js).
+// - TESTE com a física de verdade, com bolinhas só de cores (sem as imagens
+//   das skins do streamer), e dois jeitos de ver: SIMPLES (igual ao editor:
+//   sem sombra nem nada, leve) ou 3D (o desenho da corrida; avisa que pode
+//   ficar pesado).
+// - Segurança: a página só lê os próprios arquivos (nenhum pedido para fora,
+//   nenhum dado guardado). O código é só texto, gerado aqui.
+//
+// Este arquivo NÃO roda no programa da live: o CORRIDA/externo/preparar.py
+// junta ele, o editor e o resto numa pasta pronta para o GitHub.
+
+import "./marca.js";   // (TEM de ser o primeiro: liga o modo externo do editor)
+import { abrirEditor, desenharCanhaoSimples, temMudancaSemCodigo } from "./editor.js";
+import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
+import { VERSAO_DO_JOGO } from "./versao.js";
+import { PISTAS_OFICIAIS, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
+import { PASSO, RAIO, assinatura, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
+import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFunilSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+import { CORES } from "./bolinhas.js";
+import { abrirMotorDoTeste } from "./teste-no-worker.js";
+// (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
+let RAPIER = null;
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, classe, texto) => { const e = document.createElement(tag); if (classe) e.className = classe; if (texto !== undefined) e.textContent = texto; return e; };
+const icone = (nome) => { const i = document.createElement("i"); i.className = `ti ti-${nome}`; i.setAttribute("aria-hidden", "true"); return i; };
+const css = ([r, g, b], a = 1) => `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${a})`;
+document.documentElement.style.setProperty("--k", "1");
+
+// ---------- A tela inicial (no lugar de "Minhas pistas") ----------
+function mostrarInicio(caixa, { nova, abrir }) {
+  caixa.replaceChildren();
+  const inicio = el("div", "ext-inicio");
+  const subtitulo = el("p", "ext-subtitulo");
+  subtitulo.append(icone("pencil"), document.createTextNode(" Editor de pistas"));   // (o lápis junto: pedido do usuário, 30/11)
+  inicio.append(el("p", "ext-titulo", "GUDE GUDE"), subtitulo);
+  const aviso = el("div", "ext-aviso");
+  aviso.append(icone("alert-triangle"), el("span", "", "O Editor de GUDE GUDE não salva. Gere o código e guarde com você."));
+  const botoes = el("div", "ext-botoes");
+  const novaB = el("button", "principal"); novaB.append(icone("plus"), document.createTextNode(" Nova pista"));
+  novaB.addEventListener("click", nova);
+  botoes.append(novaB);
+  const abrirCaixa = el("div", "ext-abrir");
+  abrirCaixa.append(el("p", "ext-rotulo", "Abra um Código:"));
+  const campo = el("textarea", "ext-campo");
+  Object.assign(campo, { spellcheck: false, placeholder: "Cole o código aqui" });
+  campo.setAttribute("aria-label", "Código da pista");
+  const erro = el("p", "ext-erro", "");
+  const abrirB = el("button", ""); abrirB.append(icone("folder-open"), document.createTextNode(" Abrir"));
+  abrirB.addEventListener("click", () => {
+    erro.textContent = "";
+    try {
+      const { pista } = lerPista(campo.value);
+      abrir(pista);
+    } catch (e) {
+      erro.textContent = e instanceof ErroDeCodigo ? e.message : "Esse código não abriu.";
+    }
+  });
+  abrirCaixa.append(campo, abrirB, erro);
+  inicio.append(aviso, botoes, abrirCaixa, el("p", "ext-versao", `GUDE GUDE v${VERSAO_DO_JOGO} • FELPS`));
+  caixa.append(inicio);
+}
+
+// ---------- Gerar código ----------
+function gerarCodigo(pista, autor) {
+  let codigo;
+  try { codigo = codificar(pista, autor); } catch (e) { return e instanceof ErroDeCodigo ? e.message : "Não consegui gerar o código."; }
+  $("codigo-texto").value = codigo;
+  $("codigo-info").textContent = `${pista.blocos.length} blocos · ${codigo.length} letras`;
+  $("codigo-copiado").textContent = "";
+  $("codigo-externo").hidden = false;
+  $("codigo-texto").select();
+  return null;
+}
+$("codigo-copiar").addEventListener("click", async () => {
+  const campo = $("codigo-texto");
+  try { await navigator.clipboard.writeText(campo.value); } catch (e) { campo.select(); document.execCommand("copy"); }
+  $("codigo-copiado").textContent = "Copiado!";
+});
+$("codigo-fechar").addEventListener("click", () => { $("codigo-externo").hidden = true; });
+// A janela do nome da pista e do autor (antes de gerar o código). ok(nome,
+// autor) devolve null (gerou) ou o erro, que aparece aqui
+let aoConfirmarNomes = null;
+function pedirNomes(atual, ok) {
+  aoConfirmarNomes = ok;
+  $("nomes-pista").value = atual.nome || ""; $("nomes-autor").value = atual.autor || "";
+  conferirNomes();
+  $("nomes-externo").hidden = false;
+  ($("nomes-pista").value ? $("nomes-autor") : $("nomes-pista")).focus();
+}
+const limpo = (v) => v.replace(/\s+/g, " ").trim();
+// LETRAS QUE NÃO PODEM, AVISADAS NA HORA (01/12, pedidos do usuário): a mesma
+// regra do código de pista (limparTexto de codigo.js: letras, números e
+// pontuação simples; sem emoji, invisível ou acento solto). O campo fica com a
+// borda vermelha, aparece SÓ o que é permitido e o OK fica desabilitado até tirar
+const PONTUACAO_QUE_PODE = `. , ! ? ' " ( ) - _ & : ; # + / @ *`;
+function letrasQueNaoPodem(valor) {
+  const ruins = [];
+  for (const letra of valor.normalize("NFC")) {
+    if (/\s/.test(letra) || limparTexto(letra, 2)) continue;
+    const mostrar = /[\p{C}\p{M}\p{Z}]/u.test(letra) ? "(invisível)" : letra;
+    if (!ruins.includes(mostrar)) ruins.push(mostrar);
+  }
+  return ruins;
+}
+function conferirNomes() {
+  contarLetras();
+  let ruim = false;
+  for (const id of ["nomes-pista", "nomes-autor"]) {
+    const ruins = letrasQueNaoPodem($(id).value).length > 0;
+    $(id).classList.toggle("campo-com-erro", ruins);
+    if (ruins) ruim = true;
+  }
+  $("nomes-erro").textContent = ruim ? `Use só letras, números e ${PONTUACAO_QUE_PODE}` : "";
+  $("nomes-ok").disabled = ruim || !limpo($("nomes-pista").value) || !limpo($("nomes-autor").value);
+}
+function confirmarNomes() {
+  const nome = limpo($("nomes-pista").value), autor = limpo($("nomes-autor").value);
+  if (!nome || !autor) { $("nomes-erro").textContent = "Escreva o nome da pista e o seu nome."; return; }
+  const erro = aoConfirmarNomes ? aoConfirmarNomes(nome, autor) : null;
+  if (erro) { $("nomes-erro").textContent = erro; return; }
+  $("nomes-externo").hidden = true;
+}
+$("nomes-pista").maxLength = TAMANHO_DO_NOME; $("nomes-autor").maxLength = TAMANHO_DO_AUTOR;
+// CONTADOR DE LETRAS embaixo de cada campo (01/12, pedido do usuário): "12/40" e "5/25"
+const contadoresDeLetras = {};
+for (const [id, maximo] of [["nomes-pista", TAMANHO_DO_NOME], ["nomes-autor", TAMANHO_DO_AUTOR]]) {
+  const c = document.createElement("span");
+  c.className = "contador-ext";
+  $(id).after(c);
+  contadoresDeLetras[id] = () => {
+    const n = [...$(id).value].length;
+    c.textContent = `${n}/${maximo}`;
+    c.classList.toggle("cheio", n >= maximo);
+  };
+}
+const contarLetras = () => { for (const f of Object.values(contadoresDeLetras)) f(); };
+for (const id of ["nomes-pista", "nomes-autor"]) {
+  $(id).addEventListener("input", conferirNomes);
+  $(id).addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); if (!$("nomes-ok").disabled) confirmarNomes(); } if (ev.key === "Escape") $("nomes-externo").hidden = true; });
+}
+$("nomes-ok").addEventListener("click", confirmarNomes);
+$("nomes-voltar").addEventListener("click", () => { $("nomes-externo").hidden = true; });
+
+// ---------- TESTE (física de verdade; SIMPLES ou 3D) ----------
+let rapierPronto = null, demo = null;
+const teste = { sim: null, motor: null, vez: 0, pista: null, desenho: null, def: null, voltar: null, modo: "simples", acumulado: 0, ultimo: 0, cam: { x: 0, y: 0, zoom: 0.2 }, arraste: null };
+const tela = $("teste-tela"), ctx = tela.getContext("2d");
+window.testeDoEditor = teste;   // (para conferir nos testes: só leitura)
+// (02/12: experimental, só com ?worker=1. Se não abrir, roda como sempre.)
+const querWorker = new URLSearchParams(location.search).get("worker") === "1" && typeof Worker === "function";
+// CHECKPOINT (01/12, igual ao do programa): com a bandeira do editor, o teste
+// começa nela (30 bolinhas) e as bandeiras Início/Checkpoint, antes de largar,
+// trocam onde começa; o teste roda também sem o Final. Parado até largar (lá não
+// há porteira segurando).
+const BOLINHAS_NO_CHECKPOINT = 30;
+const noCheckpoint = () => teste.comeco >= 0 && !!(teste.checkpoints || [])[teste.comeco];   // (comeco: -1 = Início; 0, 1, 2 = o checkpoint)
+let chaveDaPistaDoTeste = null;
+function aoTestar(def, aoVoltar) {
+  // 02/12: o editor manda uma cópia a cada Testar. Se é a mesma pista,
+  // reaproveita a montagem. A bandeira só escolhe onde as bolinhas nascem.
+  const chave = JSON.stringify([def.nome, def.tema, def.blocos]);
+  if (chave !== chaveDaPistaDoTeste) {
+    const analise = montarPista(def, { quantas: 1000 });
+    if (!podeTestar(analise)) return (analise.erros.find((e) => !e.semFinal) || analise.erros[0] || { texto: "A pista tem um problema." }).texto;
+    teste.pista = analise.pista;
+    chaveDaPistaDoTeste = chave;
+  }
+  teste.def = def; teste.voltar = aoVoltar; teste.desenho = null;
+  teste.checkpoints = (Array.isArray(def.checkpoints) ? def.checkpoints : []).filter((q) => Array.isArray(q)).slice(0, 3)
+    .sort((a, b) => distanciaNoCaminho(teste.pista, a) - distanciaNoCaminho(teste.pista, b));   // (na ordem da pista)
+  teste.comeco = !demo && teste.checkpoints.length ? 0 : -1;
+  $("teste-externo").hidden = false;
+  $("teste-nome").textContent = `TESTE · ${def.nome || "Pista sem nome"}`;
+  ajustarTela();
+  verPistaToda();
+  recomecar();
+  return null;
+}
+function fecharSimulacao() {
+  if (teste.motor) teste.motor.fechar();
+  else if (teste.sim) liberar(teste.sim);
+  teste.motor = teste.sim = null;
+}
+async function recomecar(manterCamera = false, semente = demo?.semente ?? (100000000 + Math.floor(Math.random() * 4194967295))) {
+  const vez = ++teste.vez;   // (02/12: pode voltar ou recomeçar enquanto o motor ainda está abrindo)
+  fecharSimulacao();
+  $("teste-largar").disabled = true;
+  if (!noCheckpoint() && $("teste-quantas").disabled) { $("teste-quantas").disabled = false; $("teste-quantas").value = $("teste-quantas").dataset.antes || 200; }   // (voltou para o Início: o número de antes)
+  const quantas = noCheckpoint() ? BOLINHAS_NO_CHECKPOINT : Math.max(10, Math.min(1000, Math.round(Number($("teste-quantas").value) || 200)));
+  const campo = $("teste-quantas");
+  if (noCheckpoint()) { if (!campo.disabled) campo.dataset.antes = campo.value; campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true; }
+  else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
+  const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
+  const opcoes = { quantas, semente, lugares };
+  let sim;
+  if (querWorker && !teste.workerIndisponivel) {
+    try {
+      const motor = abrirMotorDoTeste(teste.pista, opcoes, () => {
+        // (se o worker cair depois de abrir, recomeça da mesma semente)
+        teste.workerIndisponivel = true;
+        recomecar(true, semente);
+      }, demo?.intervaloAssinatura);
+      teste.motor = motor;
+      await motor.pronto;
+      if (vez !== teste.vez) return;
+      sim = motor.sim;
+    } catch (erro) {
+      if (vez !== teste.vez) return;
+      fecharSimulacao();
+      teste.workerIndisponivel = true;
+    }
+  }
+  if (!sim) {
+    rapierPronto = rapierPronto || import("./rapier2d-compat-0.14.0.es.js").then((m) => { RAPIER = m.default; return RAPIER.init(); });
+    await rapierPronto;
+    if (vez !== teste.vez) return;
+    sim = criarSimulacao(RAPIER, teste.pista, opcoes);
+    sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
+  }
+  if (lugares && lugares.length && !manterCamera) {   // (a câmera nas bolinhas do checkpoint)
+    const xs = lugares.map((q) => q[0]), ys = lugares.map((q) => q[1]), topo = $("teste-barra").getBoundingClientRect().bottom + 10;
+    teste.cam.zoom = Math.min(innerWidth / (Math.max(...xs) - Math.min(...xs) + 1200), (innerHeight - topo) / (Math.max(...ys) - Math.min(...ys) + 1200));
+    teste.cam.x = (Math.min(...xs) + Math.max(...xs)) / 2; teste.cam.y = (Math.min(...ys) + Math.max(...ys)) / 2 - (topo / 2) / teste.cam.zoom;
+  }
+  teste.sim = sim; teste.acumulado = 0; teste.ultimo = performance.now();
+  demo?.pronta(sim, teste.motor);
+  $("teste-largar").disabled = false;
+  if (!teste.rodando) { teste.rodando = true; teste.quadro = requestAnimationFrame(quadro); }
+}
+function sairDoTeste() {
+  teste.rodando = false;
+  cancelAnimationFrame(teste.quadro);
+  teste.vez++;
+  const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
+  fecharSimulacao();
+  $("teste-externo").hidden = true;
+  const voltar = teste.voltar; teste.voltar = null;
+  if (voltar) voltar();
+}
+const largouNoTeste = () => teste.motor ? teste.motor.largou : teste.sim?.largou;
+$("teste-largar").addEventListener("click", () => {
+  if (!teste.sim || largouNoTeste()) return;
+  if (teste.motor) teste.motor.largar(); else largar(teste.sim);
+  $("teste-largar").disabled = true;
+});
+$("teste-recomecar").addEventListener("click", () => recomecar(true));   // (Recomeçar não mexe na câmera)
+$("teste-voltar").addEventListener("click", sairDoTeste);
+for (const b of document.querySelectorAll("[data-modo]")) {
+  b.addEventListener("click", () => {
+    teste.modo = b.dataset.modo;
+    for (const x of document.querySelectorAll("[data-modo]")) x.classList.toggle("escolhido", x === b);
+    if (teste.modo === "3d") mostrarAviso3d(); else esconderAviso3d();
+  });
+}
+// O aviso do 3D: aparece ao escolher o 3D, fecha no X ou sozinho em 30 s
+let tempoDoAviso3d = 0;
+function mostrarAviso3d() {
+  const aviso = $("teste-aviso-3d");
+  aviso.style.top = ($("teste-barra").getBoundingClientRect().bottom + 10) + "px";   // (logo abaixo da barra, que no celular tem 2 linhas)
+  aviso.hidden = false;
+  clearTimeout(tempoDoAviso3d);
+  tempoDoAviso3d = setTimeout(esconderAviso3d, 30000);
+}
+function esconderAviso3d() { clearTimeout(tempoDoAviso3d); $("teste-aviso-3d").hidden = true; }
+$("teste-aviso-fechar").addEventListener("click", esconderAviso3d);
+// a câmera: arrastar move, a rodinha aproxima, V mostra a pista toda
+function ajustarTela() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);   // (no máximo 2x: desempenho no celular)
+  tela.width = Math.max(1, Math.round(innerWidth * dpr)); tela.height = Math.max(1, Math.round(innerHeight * dpr));
+}
+window.addEventListener("resize", () => { if (!$("teste-externo").hidden) ajustarTela(); });
+// (o ZOOM tem um limite para longe: metade do que mostra a pista toda — antes dava
+// para afastar sem fim e a pista sumia; pedido do usuário, 30/11)
+function zoomDaPistaToda() {
+  const pts = teste.pista.pisos.flat(), topo = $("teste-barra").getBoundingClientRect().bottom + 10, w = innerWidth, h = innerHeight - topo;
+  const x1 = Math.min(...pts.map((p) => p[0])), y1 = Math.min(...pts.map((p) => p[1])), x2 = Math.max(...pts.map((p) => p[0])), y2 = Math.max(...pts.map((p) => p[1]));
+  return Math.min(w / (x2 - x1 + 200), h / (y2 - y1 + 200));
+}
+const zoomMinimoDoTeste = () => (teste.pista ? Math.min(0.5, zoomDaPistaToda() * 0.5) : 0.02);
+function verPistaToda() {
+  // (a caixa de TODO o chão da pista)
+  const pts = teste.pista.pisos.flat(), topo = $("teste-barra").getBoundingClientRect().bottom + 10, w = innerWidth, h = innerHeight - topo;
+  const c = { x1: Math.min(...pts.map((p) => p[0])), y1: Math.min(...pts.map((p) => p[1])), x2: Math.max(...pts.map((p) => p[0])), y2: Math.max(...pts.map((p) => p[1])) };
+  teste.cam.x = (c.x1 + c.x2) / 2; teste.cam.y = (c.y1 + c.y2) / 2 - (topo / 2) / Math.max(0.01, Math.min(w / (c.x2 - c.x1 + 200), h / (c.y2 - c.y1 + 200)));
+  teste.cam.zoom = Math.min(w / (c.x2 - c.x1 + 200), h / (c.y2 - c.y1 + 200));
+}
+// (toque: dois dedos = pinça para o zoom, como no editor)
+const dedosDoTeste = new Map();
+let pincaDoTeste = null;
+const medirPinca = () => { const [a, b] = [...dedosDoTeste.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; };
+tela.addEventListener("pointerdown", (e) => {
+  tela.setPointerCapture(e.pointerId);
+  if (e.pointerType === "touch") {
+    dedosDoTeste.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (dedosDoTeste.size >= 2) { teste.arraste = null; pincaDoTeste = medirPinca(); return; }
+  }
+  teste.arraste = { sx: e.clientX, sy: e.clientY, x: teste.cam.x, y: teste.cam.y };
+});
+const soltarDoTeste = (e) => {
+  const a = teste.arraste;
+  dedosDoTeste.delete(e.pointerId); if (dedosDoTeste.size < 2) pincaDoTeste = null; teste.arraste = null;
+  // (clique sem arrastar numa BANDEIRA, antes de largar: escolhe onde começa)
+  if (e.type === "pointerup" && a && Math.hypot(e.clientX - a.sx, e.clientY - a.sy) < 6) {
+    const b = bandeiraNoTeste(e.clientX, e.clientY);
+    // (sem mexer na câmera — pedido do usuário: "clicar na bandeira não deve dar zoom")
+    if (!demo && b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
+  }
+};
+tela.addEventListener("pointercancel", soltarDoTeste);
+tela.addEventListener("pointermove", (e) => {
+  if (dedosDoTeste.has(e.pointerId)) dedosDoTeste.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pincaDoTeste) {
+    if (dedosDoTeste.size < 2) return;
+    const p = medirPinca(), f = p.d / pincaDoTeste.d, mx = p.cx - innerWidth / 2, my = p.cy - innerHeight / 2;
+    const novo = Math.max(zoomMinimoDoTeste(), Math.min(4, teste.cam.zoom * f));
+    teste.cam.x += mx / teste.cam.zoom - mx / novo - (p.cx - pincaDoTeste.cx) / novo;
+    teste.cam.y += my / teste.cam.zoom - my / novo - (p.cy - pincaDoTeste.cy) / novo;
+    teste.cam.zoom = novo; pincaDoTeste = p;
+    return;
+  }
+  if (!teste.arraste) return;
+  teste.cam.x = teste.arraste.x - (e.clientX - teste.arraste.sx) / teste.cam.zoom;
+  teste.cam.y = teste.arraste.y - (e.clientY - teste.arraste.sy) / teste.cam.zoom;
+});
+tela.addEventListener("pointerup", soltarDoTeste);
+tela.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const mx = e.clientX - innerWidth / 2, my = e.clientY - innerHeight / 2;
+  const novo = Math.max(zoomMinimoDoTeste(), Math.min(4, teste.cam.zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+  teste.cam.x += mx / teste.cam.zoom - mx / novo; teste.cam.y += my / teste.cam.zoom - my / novo;
+  teste.cam.zoom = novo;
+}, { passive: false });
+// A engrenagem do TESTE: pausar, câmera lenta, pista toda (só a página: a física não muda)
+function pausarTeste(valor = !teste.pausado) {
+  teste.pausado = valor;
+  const b = document.querySelector('[data-teste="pausar"]');
+  b.classList.toggle("ligado", valor);
+  b.querySelector("i").className = "ti " + (valor ? "ti-player-play" : "ti-player-pause");
+  b.querySelector(".texto").textContent = valor ? "Resumir" : "Pausar";
+}
+function lentaNoTeste(valor = !teste.lenta) { teste.lenta = valor; document.querySelector('[data-teste="lenta"]').classList.toggle("ligado", valor); }
+$("botao-gaveta").addEventListener("click", () => { $("controles").hidden = !$("controles").hidden; });
+document.querySelector('[data-teste="pausar"]').addEventListener("click", () => pausarTeste());
+document.querySelector('[data-teste="lenta"]').addEventListener("click", () => lentaNoTeste());
+document.querySelector('[data-teste="toda"]').addEventListener("click", () => verPistaToda());
+$("teste-centralizar").addEventListener("click", () => verPistaToda());
+window.addEventListener("keydown", (e) => {
+  if ($("teste-externo").hidden) return;
+  // (Espaço: antes da largada = LARGAR; depois = pausar — pedido do usuário, 30/11)
+  if (e.key === " ") {
+    e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    if (teste.sim && !largouNoTeste() && !$("teste-largar").disabled) $("teste-largar").click(); else pausarTeste();
+  }
+  else if (e.key === "c" || e.key === "C") lentaNoTeste();
+  else if (e.key === "Tab") { e.preventDefault(); $("controles").hidden = !$("controles").hidden; }
+  else if (e.key === "v" || e.key === "V" || e.key === "Home") verPistaToda();
+  else if (e.key === "Escape") sairDoTeste();
+});
+function quadro(agora) {
+  if (!teste.rodando) return;
+  const inicioDaDemo = demo && performance.now();
+  const sim = teste.sim;
+  if (sim) {
+    // passo fixo (como na corrida): até 4 passos por quadro
+    // (pausado: não anda; câmera lenta: 20% do tempo, como na corrida)
+    const dt = teste.pausado ? 0 : ((agora - teste.ultimo) / 1000) * (teste.lenta ? 0.2 : 1);
+    teste.acumulado = Math.min(teste.acumulado + dt, PASSO * 4);
+    teste.ultimo = agora;
+    if (teste.motor) {
+      let passos = 0;
+      while (teste.acumulado >= PASSO) { passos++; teste.acumulado -= PASSO; }
+      // (02/12: pausar é parar de pedir passos; câmera lenta pede 1/5.
+      // No checkpoint, só pede depois de largar, como no teste de sempre.)
+      if (passos && (teste.motor.largou || !noCheckpoint())) teste.motor.avancar(passos);
+    } else {
+      while (teste.acumulado >= PASSO) { if (sim.largou || !noCheckpoint()) { passo(sim); demo?.passou(sim); } teste.acumulado -= PASSO; }
+    }
+    const resto = teste.acumulado / PASSO, fracao = teste.motor ? teste.motor.fracao(resto, teste.lenta) : resto;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (teste.modo === "3d") {
+      if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
+      desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
+    } else desenharSimples(sim, fracao, dpr, agora);
+    desenharBandeirasDoTeste(sim, dpr);
+    // (o placar: só ícone + número; o nome de cada um fica na dica)
+    $("teste-chegaram").textContent = sim.chegaram.length;
+    $("teste-cairam").textContent = sim.sairam.length;
+    const t = sim.largou ? Math.max(0, sim.tempo - (sim.tempoDaLargada || 0)) : 0;
+    $("teste-tempo").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+    demo?.quadro(sim, agora, performance.now() - inicioDaDemo);
+  }
+  teste.quadro = requestAnimationFrame(quadro);
+}
+function bandeirasDoTeste(sim) {
+  if (!(teste.checkpoints || []).length || !sim || largouNoTeste()) return [];
+  const q = teste.pista.porteira, v = teste.pista.vistaDaLargada, inicio = q ? [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2] : v ? [(v.x1 + v.x2) / 2, (v.y1 + v.y2) / 2] : [0, 0];
+  return [{ qual: -1, p: inicio, nome: "Início", acesa: teste.comeco < 0 }, ...teste.checkpoints.map((p, i) => ({ qual: i, p, nome: String(i + 1), acesa: teste.comeco === i }))];
+}
+const naTelaDoTeste = (x, y) => [(x - teste.cam.x) * teste.cam.zoom + innerWidth / 2, (y - teste.cam.y) * teste.cam.zoom + innerHeight / 2];
+function desenharBandeirasDoTeste(sim, dpr) {
+  const lista = bandeirasDoTeste(sim);
+  if (!lista.length) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (const b of lista) { const [sx, sy] = naTelaDoTeste(...b.p); desenharBandeira(ctx, sx, sy, b.acesa ? (b.qual < 0 ? "#22c55e" : "#f59e0b") : "rgba(148, 163, 184, 0.75)", b.nome, b.acesa); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+function bandeiraNoTeste(cx, cy) {
+  for (const b of bandeirasDoTeste(teste.sim)) { const [sx, sy] = naTelaDoTeste(...b.p); if (cx >= sx - 12 && cx <= sx + 70 && cy >= sy - 70 && cy <= sy + 10) return b.qual; }
+  return null;
+}
+// (02/12) Guarda os caminhos no mundo: a câmera pode andar à vontade sem
+// remontar ponto por ponto a pista. O chão e o recorte do turbo usam o mesmo caminho.
+const caminhosSimples = new WeakMap();
+function caminhosDaPistaSimples(p) {
+  let c = caminhosSimples.get(p);
+  if (c) return c;
+  const pisos = new Path2D(), paredes = new Path2D(), postes = new Path2D();
+  for (const q of p.pisos) { pisos.moveTo(...q[0]); for (let i = 1; i < q.length; i++) pisos.lineTo(...q[i]); pisos.closePath(); }
+  for (const [x1, y1, x2, y2] of p.paredes) { paredes.moveTo(x1, y1); paredes.lineTo(x2, y2); }
+  for (const [x, y, r] of p.postes) { postes.moveTo(x + r, y); postes.arc(x, y, r, 0, Math.PI * 2); }
+  c = { pisos, paredes, postes };
+  caminhosSimples.set(p, c);
+  return c;
+}
+// SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
+function desenharSimples(sim, fracao, dpr, agora) {
+  const p = teste.pista, paleta = paletaDoTema(p.tema), cam = teste.cam, z = cam.zoom * dpr, w = tela.width, h = tela.height;
+  const caminhos = caminhosDaPistaSimples(p);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = css(paleta.terreno); ctx.fillRect(0, 0, w, h);
+  ctx.setTransform(z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z);
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.fillStyle = css(paleta.chao); ctx.strokeStyle = css(paleta.chao); ctx.lineWidth = 24;
+  ctx.fill(caminhos.pisos); ctx.stroke(caminhos.pisos);
+  const segundos = agora / 1000;
+  // (o turbo só aparece onde tem pista: recortado pelo chão — pedido do usuário, 30/11)
+  if (p.turbos.length) { ctx.save(); ctx.clip(caminhos.pisos); }
+  for (const t of p.turbos) {
+    ctx.fillStyle = "rgba(245, 158, 11, 0.40)";
+    ctx.beginPath(); t.poligono.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.translate(...t.origem); ctx.rotate(t.angulo);
+    ctx.fillStyle = "rgba(245, 158, 11, 0.95)";
+    const ande = (segundos * 60) % 40;
+    for (let x = 14 + ande - 40; x < t.comprimento - 18; x += 40) { if (x < 6) continue; ctx.beginPath(); ctx.moveTo(x, -12); ctx.lineTo(x + 14, 0); ctx.lineTo(x, 12); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
+  }
+  if (p.turbos.length) ctx.restore();
+  ctx.fillStyle = css(paleta.paredeTopo);
+  for (const o of p.obstaculos) { ctx.beginPath(); o.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill(); }
+  ctx.strokeStyle = css(paleta.paredeTopo); ctx.lineWidth = Math.max(10, 1.5 / cam.zoom);
+  ctx.stroke(caminhos.paredes);
+  ctx.fillStyle = css(paleta.posteTopo);
+  ctx.fill(caminhos.postes);
+  // BUMPER e CAIXA: a caixa só até quebrar; depois, os pedaços (como a física)
+  const inteiras = (p.caixas || []).filter((_, i) => !sim.caixas || !sim.caixas[i] || sim.caixas[i].quebrou === null);
+  desenharSoltosSimples(ctx, { bumpers: p.bumpers, caixas: inteiras }, paleta, cam.zoom, false);
+  const agoraNaFisica = sim.passos + fracao;
+  for (const pd of sim.pedacos || []) {
+    if (pd.sumiu !== null || (pd.caiu !== null && agoraNaFisica - pd.caiu > 20)) continue;
+    const parado = pd.corpo === null;
+    const x = parado ? pd.x : pd.ax + (pd.x - pd.ax) * fracao, y = parado ? pd.y : pd.ay + (pd.y - pd.ay) * fracao;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(pd.g || 0);
+    ctx.beginPath(); pd.forma.forEach(([fx, fy], i) => (i ? ctx.lineTo(fx, fy) : ctx.moveTo(fx, fy))); ctx.closePath();
+    ctx.fillStyle = "#c08443"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#7a4f24"; ctx.stroke();
+    ctx.restore();
+  }
+  // ROLETA: as pás no ângulo da física
+  for (const ro of sim.rotores || []) {
+    const ang = (ro.anterior ?? ro.angulo ?? 0) + ((ro.angulo ?? 0) - (ro.anterior ?? ro.angulo ?? 0)) * fracao;
+    ctx.strokeStyle = css(paleta.paredeTopo); ctx.fillStyle = css(paleta.paredeTopo); ctx.lineWidth = ro.espessura;
+    ctx.beginPath();
+    for (let j = 0; j < ro.pas; j++) { const a = (j * Math.PI * 2) / ro.pas + ang; ctx.moveTo(ro.centro[0] + Math.cos(a) * ro.cubo, ro.centro[1] + Math.sin(a) * ro.cubo); ctx.lineTo(ro.centro[0] + Math.cos(a) * ro.braco, ro.centro[1] + Math.sin(a) * ro.braco); }
+    ctx.stroke(); ctx.beginPath(); ctx.arc(ro.centro[0], ro.centro[1], ro.cubo, 0, Math.PI * 2); ctx.fill();
+  }
+  for (const f of p.funis || []) desenharFunilSimples(ctx, f, paleta, cam.zoom);
+  // CANHÃO (o mesmo desenho do editor) e as colunas do FINAL: ARCO
+  for (const c of p.canhoes || []) desenharCanhaoSimples(ctx, c, paleta);
+  if (p.arco) {
+    ctx.fillStyle = css(paleta.paredeTopo);
+    for (const [x, y] of [p.arco.a, p.arco.b]) { ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill(); }
+  }
+  if (p.chegada) {
+    const [c1, c2, c3, c4] = p.chegada, l = Math.hypot(c3 - c1, c4 - c2), n = Math.max(2, Math.round(l / 16)), ux = (c3 - c1) / l, uy = (c4 - c2) / l, q = l / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) {
+      ctx.fillStyle = (i + j) % 2 ? "#111114" : "#f4f4f5";
+      const ox = c1 + ux * q * i - uy * q * (j - 1), oy = c2 + uy * q * i + ux * q * (j - 1);
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + ux * q, oy + uy * q); ctx.lineTo(ox + ux * q - uy * q, oy + uy * q + ux * q); ctx.lineTo(ox - uy * q, oy + ux * q); ctx.closePath(); ctx.fill();
+    }
+  }
+  if (sim.porteira && p.porteira) { ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(p.porteira[0], p.porteira[1]); ctx.lineTo(p.porteira[2], p.porteira[3]); ctx.stroke(); }
+  // as bolinhas (só a cor de cada uma); as do CANHÃO, no ar, por cima de
+  // tudo, um pouco maiores e com a sombra no chão
+  const voando = [];
+  for (const b of sim.bolinhas) {
+    if (!b.viva || b.tubo) continue;
+    const x = b.ax + (b.x - b.ax) * fracao, y = b.ay + (b.y - b.ay) * fracao;
+    if (b.voo) { voando.push([b, x, y]); continue; }
+    // (o pulinho de quem bateu forte e a parede segurou: sombra no chão, bolinha em cima)
+    const hq = b.quique ? alturaDoQuique(sim, b, fracao) * 0.9 : 0;
+    if (hq) { ctx.fillStyle = "rgba(0, 0, 0, 0.25)"; ctx.beginPath(); ctx.arc(x, y, RAIO, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = CORES[b.skin] || CORES[1];
+    ctx.beginPath(); ctx.arc(x, y - hq, RAIO, 0, Math.PI * 2); ctx.fill();
+  }
+  for (const [b, x, y] of voando) {
+    const { h, arco } = alturaNoAr(sim, b, fracao), f = Math.min(1, arco / Math.max(1, b.voo.altura || 120));
+    const sobe = h * 0.9;   // (a altura da física: canhão, pulinho da parede ou queda depois de um choque no ar)
+    ctx.fillStyle = "rgba(0, 0, 0, 0.25)"; ctx.beginPath(); ctx.arc(x, y, RAIO, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = CORES[b.skin] || CORES[1];
+    ctx.beginPath(); ctx.arc(x, y - sobe, RAIO * (1 + 0.3 * f), 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+// ---------- Começar ----------
+// (os limites do nome e do autor são os do código)
+$("ed-nome").maxLength = TAMANHO_DO_NOME;
+$("ed-autor-campo").maxLength = TAMANHO_DO_AUTOR;
+// O VOLTAR do celular (ou do navegador) não sai do site sem querer (30/11):
+// fecha o que estiver aberto, um por vez — janela do nome, código, TESTE,
+// lista de temas, a pista (como o botão Início: com mudança sem código, o 1º
+// voltar pede confirmação e o 2º sai) — e só no começo sai do site.
+history.replaceState({ gude: "base" }, "");
+history.pushState({ gude: "guarda" }, "");
+window.addEventListener("popstate", () => {
+  const ficar = () => history.pushState({ gude: "guarda" }, "");
+  if (!$("nomes-externo").hidden) { $("nomes-externo").hidden = true; ficar(); return; }
+  if (!$("codigo-externo").hidden) { $("codigo-externo").hidden = true; ficar(); return; }
+  if (!$("teste-externo").hidden) { sairDoTeste(); ficar(); return; }
+  if (!$("ed-temas").hidden) { $("ed-temas").hidden = true; ficar(); return; }
+  if (!$("ed-construcao").hidden) { $("ed-sair").click(); ficar(); return; }
+  history.back();   // (no começo: sai do site de verdade)
+});
+abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gerarCodigo, aoPedirNomes: pedirNomes, aoTestar, aoSair: () => {} });
+// fechar a página com mudança sem código gerado: o navegador pergunta antes
+window.addEventListener("beforeunload", (e) => { if (temMudancaSemCodigo()) { e.preventDefault(); e.returnValue = ""; } });
+
+// (02/12) A comparação do fork abre o mesmo Testar, com a largada combinada.
+const parametrosDaDemo = new URLSearchParams(location.search);
+if (parametrosDaDemo.has("demo") && window.parent !== window) {
+  import("../demo.js").then(({ prepararDemo }) => {
+    demo = prepararDemo(parametrosDaDemo, teste, assinatura, PISTAS_OFICIAIS);
+    demo.abrir(aoTestar);
+  });
+}

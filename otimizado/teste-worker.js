@@ -2,7 +2,11 @@
 // manda quanto tempo cabe no quadro e recebe só o que dá para desenhar.
 import { assinatura, criarSimulacao, DURACAO_DO_QUIQUE, largar, passo } from "./fisica.js";
 
-let sim, rapier;
+let sim, rapier, intervaloAssinatura = 0;
+const assinaturasDemo = [];
+function assinarDemo() {
+  if (intervaloAssinatura && sim.passos % intervaloAssinatura === 0) assinaturasDemo.push([sim.passos, assinatura(sim)]);
+}
 const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, choques: 0 };
 
 function retrato(dados, primeiro = false) {
@@ -50,7 +54,7 @@ function retrato(dados, primeiro = false) {
   const { passos, tempo, tempoDaLargada, largou } = sim;
   postMessage({
     acao: primeiro ? "pronto" : "retrato", passos, tempo, tempoDaLargada, largou, porteira: !!sim.porteira,
-    numeros, extras, eventos, pedacos, ...(primeiro && { gradeDosPisos: sim.gradeDosPisos }),
+    numeros, extras, eventos, pedacos, ...(intervaloAssinatura && { assinaturasDemo: assinaturasDemo.splice(0) }), ...(primeiro && { gradeDosPisos: sim.gradeDosPisos }),
   }, [numeros.buffer]);
 }
 
@@ -60,12 +64,15 @@ self.onmessage = async ({ data: m }) => {
       rapier = (await import("./rapier2d-compat-0.14.0.es.js")).default;
       await rapier.init();
       sim = criarSimulacao(rapier, m.pista, m.opcoes);
+      intervaloAssinatura = m.intervaloAssinatura;
+      assinarDemo();
       retrato(null, true);
     } else if (m.acao === "avancar") {
       // (a largada entra na fila entre os passos de antes e os de depois)
       for (let i = 0; i < m.passos; i++) {
         if (i === m.largarDepois) largar(sim);
         passo(sim);
+        assinarDemo();
       }
       if (m.largarDepois === m.passos) largar(sim);
       retrato(m.numeros);

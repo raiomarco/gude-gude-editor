@@ -1,0 +1,87 @@
+/* Voz direta. Bancada em duas pistas. O jogo em movimento é a imagem.
+   Fundo de papel, verde escuro e tipografia de sistema. Dois painéis iguais. */
+:root {
+  color-scheme: light dark;
+  --fundo: #f3f3e9;
+  --painel: #fcfcf7;
+  --texto: #192824;
+  --secundario: #475b52;
+  --linha: #cdd6c8;
+  --destaque: #174c3d;
+  --sobre-destaque: #fff;
+  --sucesso: #e4f0df;
+  --erro: #8b3223;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #151f1b;
+    --painel: #202e28;
+    --texto: #f1f4e9;
+    --secundario: #bacfc3;
+    --linha: #41564a;
+    --destaque: #b6e2ca;
+    --sobre-destaque: #12291f;
+    --sucesso: #294738;
+    --erro: #ffb7a6;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); }
+main { max-width: 100rem; margin-inline: auto; padding: clamp(1rem, 3vw, 2.5rem); }
+header { border-block-start: 5px solid var(--destaque); padding-block: 1rem 1.5rem; }
+header p { color: var(--secundario); margin: .35rem 0 0; }
+header .origem { font-size: .85rem; font-weight: 650; }
+h1 {
+  margin: .25rem 0;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+h1 span { color: var(--destaque); }
+form { display: flex; flex-wrap: wrap; align-items: end; gap: .85rem; }
+label { display: grid; gap: .2rem; color: var(--secundario); font-size: .85rem; font-weight: 700; }
+select, button {
+  min-height: 44px;
+  border: 1px solid var(--linha);
+  border-radius: .45rem;
+  padding: .4rem .65rem;
+  background: var(--painel);
+  color: var(--texto);
+  font: inherit;
+}
+button { font-weight: 700; padding-inline: .9rem; cursor: pointer; }
+button[type="submit"] { background: var(--destaque); color: var(--sobre-destaque); border-color: var(--destaque); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; }
+.opcao { display: flex; align-items: center; gap: .4rem; min-height: 44px; }
+.opcao input { inline-size: 1rem; block-size: 1rem; accent-color: var(--destaque); }
+.acoes { display: flex; flex-wrap: wrap; gap: .55rem; margin-inline-start: auto; }
+.resultado {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem;
+  min-height: 3rem; align-items: center; margin-block: 1rem .85rem;
+  border-block: 1px solid var(--linha); padding: .45rem 0;
+  font-size: .9rem; color: var(--secundario);
+}
+.resultado p { margin: 0; }
+#comparacao[data-estado="igual"] { color: var(--destaque); font-weight: 750; }
+#comparacao[data-estado="diferente"], #situacao[data-estado="erro"] { color: var(--erro); font-weight: 750; }
+.paineis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .95rem; }
+.painel { background: var(--painel); border: 1px solid var(--linha); border-radius: .8rem; overflow: hidden; }
+.cabeca { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .2rem .5rem; padding: .75rem 1rem; }
+.cabeca h2 { margin: 0; font-size: 1.35rem; }
+.motor { color: var(--secundario); font-size: .8rem; }
+#otimizado .cabeca { background: var(--sucesso); }
+dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem; padding: .65rem 1rem 0; margin: 0; border-top: 1px solid var(--linha); }
+dt { font-size: .74rem; color: var(--secundario); }
+dd { margin: 0; font-size: clamp(.95rem, 2.2vw, 1.65rem); font-weight: 740; font-variant-numeric: tabular-nums; }
+.assinatura { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; font-size: .8rem; margin: .55rem 1rem .75rem; color: var(--secundario); }
+output, code { font-family: ui-monospace, monospace; color: var(--texto); }
+iframe { display: block; width: 100%; height: clamp(19rem, 58vh, 39rem); border: 0; background: #18222f; }
+details { margin-top: 1rem; color: var(--secundario); font-size: .87rem; }
+details p { max-width: 75ch; }
+summary { cursor: pointer; width: fit-content; color: var(--destaque); font-weight: 750; }
+@media (max-width: 780px) {
+  .paineis { grid-template-columns: 1fr; }
+  .acoes { margin-inline-start: 0; }
+}

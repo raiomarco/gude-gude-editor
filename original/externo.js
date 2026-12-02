@@ -22,11 +22,10 @@ import "./marca.js";   // (TEM de ser o primeiro: liga o modo externo do editor)
 import { abrirEditor, desenharCanhaoSimples, temMudancaSemCodigo } from "./editor.js";
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
-import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
-import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
+import { PISTAS_OFICIAIS, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
+import { PASSO, RAIO, assinatura, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
 import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFunilSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { CORES } from "./bolinhas.js";
-import { abrirMotorDoTeste } from "./teste-no-worker.js";
 // (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
 let RAPIER = null;
 
@@ -152,33 +151,23 @@ $("nomes-ok").addEventListener("click", confirmarNomes);
 $("nomes-voltar").addEventListener("click", () => { $("nomes-externo").hidden = true; });
 
 // ---------- TESTE (física de verdade; SIMPLES ou 3D) ----------
-let rapierPronto = null;
-const teste = { sim: null, motor: null, vez: 0, pista: null, desenho: null, def: null, voltar: null, modo: "simples", acumulado: 0, ultimo: 0, cam: { x: 0, y: 0, zoom: 0.2 }, arraste: null };
+let rapierPronto = null, demo = null;
+const teste = { sim: null, pista: null, desenho: null, def: null, voltar: null, modo: "simples", acumulado: 0, ultimo: 0, cam: { x: 0, y: 0, zoom: 0.2 }, arraste: null };
 const tela = $("teste-tela"), ctx = tela.getContext("2d");
 window.testeDoEditor = teste;   // (para conferir nos testes: só leitura)
-// (02/12: experimental, só com ?worker=1. Se não abrir, roda como sempre.)
-const querWorker = new URLSearchParams(location.search).get("worker") === "1" && typeof Worker === "function";
 // CHECKPOINT (01/12, igual ao do programa): com a bandeira do editor, o teste
 // começa nela (30 bolinhas) e as bandeiras Início/Checkpoint, antes de largar,
 // trocam onde começa; o teste roda também sem o Final. Parado até largar (lá não
 // há porteira segurando).
 const BOLINHAS_NO_CHECKPOINT = 30;
 const noCheckpoint = () => teste.comeco >= 0 && !!(teste.checkpoints || [])[teste.comeco];   // (comeco: -1 = Início; 0, 1, 2 = o checkpoint)
-let chaveDaPistaDoTeste = null;
 function aoTestar(def, aoVoltar) {
-  // 02/12: o editor manda uma cópia a cada Testar. Se é a mesma pista,
-  // reaproveita a montagem. A bandeira só escolhe onde as bolinhas nascem.
-  const chave = JSON.stringify([def.nome, def.tema, def.blocos]);
-  if (chave !== chaveDaPistaDoTeste) {
-    const analise = montarPista(def, { quantas: 1000 });
-    if (!podeTestar(analise)) return (analise.erros.find((e) => !e.semFinal) || analise.erros[0] || { texto: "A pista tem um problema." }).texto;
-    teste.pista = analise.pista;
-    chaveDaPistaDoTeste = chave;
-  }
-  teste.def = def; teste.voltar = aoVoltar; teste.desenho = null;
+  const analise = montarPista(def, { quantas: 1000 });
+  if (!podeTestar(analise)) return (analise.erros.find((e) => !e.semFinal) || analise.erros[0] || { texto: "A pista tem um problema." }).texto;
+  teste.def = def; teste.pista = analise.pista; teste.voltar = aoVoltar; teste.desenho = null;
   teste.checkpoints = (Array.isArray(def.checkpoints) ? def.checkpoints : []).filter((q) => Array.isArray(q)).slice(0, 3)
-    .sort((a, b) => distanciaNoCaminho(teste.pista, a) - distanciaNoCaminho(teste.pista, b));   // (na ordem da pista)
-  teste.comeco = teste.checkpoints.length ? 0 : -1;
+    .sort((a, b) => distanciaNoCaminho(analise.pista, a) - distanciaNoCaminho(analise.pista, b));   // (na ordem da pista)
+  teste.comeco = !demo && teste.checkpoints.length ? 0 : -1;
   $("teste-externo").hidden = false;
   $("teste-nome").textContent = `TESTE · ${def.nome || "Pista sem nome"}`;
   ajustarTela();
@@ -186,72 +175,38 @@ function aoTestar(def, aoVoltar) {
   recomecar();
   return null;
 }
-function fecharSimulacao() {
-  if (teste.motor) teste.motor.fechar();
-  else if (teste.sim) liberar(teste.sim);
-  teste.motor = teste.sim = null;
-}
-async function recomecar(manterCamera = false, semente = 100000000 + Math.floor(Math.random() * 4194967295)) {
-  const vez = ++teste.vez;   // (02/12: pode voltar ou recomeçar enquanto o motor ainda está abrindo)
-  fecharSimulacao();
-  $("teste-largar").disabled = true;
+async function recomecar(manterCamera = false) {
+  rapierPronto = rapierPronto || import("./rapier2d-compat-0.14.0.es.js").then((m) => { RAPIER = m.default; return RAPIER.init(); });
+  await rapierPronto;
+  if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   if (!noCheckpoint() && $("teste-quantas").disabled) { $("teste-quantas").disabled = false; $("teste-quantas").value = $("teste-quantas").dataset.antes || 200; }   // (voltou para o Início: o número de antes)
   const quantas = noCheckpoint() ? BOLINHAS_NO_CHECKPOINT : Math.max(10, Math.min(1000, Math.round(Number($("teste-quantas").value) || 200)));
   const campo = $("teste-quantas");
   if (noCheckpoint()) { if (!campo.disabled) campo.dataset.antes = campo.value; campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true; }
   else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
+  const semente = demo?.semente ?? (100000000 + Math.floor(Math.random() * 4194967295));
   const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
-  const opcoes = { quantas, semente, lugares };
-  let sim;
-  if (querWorker && !teste.workerIndisponivel) {
-    try {
-      const motor = abrirMotorDoTeste(teste.pista, opcoes, () => {
-        // (se o worker cair depois de abrir, recomeça da mesma semente)
-        teste.workerIndisponivel = true;
-        recomecar(true, semente);
-      });
-      teste.motor = motor;
-      await motor.pronto;
-      if (vez !== teste.vez) return;
-      sim = motor.sim;
-    } catch (erro) {
-      if (vez !== teste.vez) return;
-      fecharSimulacao();
-      teste.workerIndisponivel = true;
-    }
-  }
-  if (!sim) {
-    rapierPronto = rapierPronto || import("./rapier2d-compat-0.14.0.es.js").then((m) => { RAPIER = m.default; return RAPIER.init(); });
-    await rapierPronto;
-    if (vez !== teste.vez) return;
-    sim = criarSimulacao(RAPIER, teste.pista, opcoes);
-    sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
-  }
+  const sim = criarSimulacao(RAPIER, teste.pista, { quantas, semente, lugares });
   if (lugares && lugares.length && !manterCamera) {   // (a câmera nas bolinhas do checkpoint)
     const xs = lugares.map((q) => q[0]), ys = lugares.map((q) => q[1]), topo = $("teste-barra").getBoundingClientRect().bottom + 10;
     teste.cam.zoom = Math.min(innerWidth / (Math.max(...xs) - Math.min(...xs) + 1200), (innerHeight - topo) / (Math.max(...ys) - Math.min(...ys) + 1200));
     teste.cam.x = (Math.min(...xs) + Math.max(...xs)) / 2; teste.cam.y = (Math.min(...ys) + Math.max(...ys)) / 2 - (topo / 2) / teste.cam.zoom;
   }
-  teste.sim = sim; teste.acumulado = 0; teste.ultimo = performance.now();
+  sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
+  teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
+  demo?.pronta(sim, teste.motor);
   $("teste-largar").disabled = false;
-  if (!teste.rodando) { teste.rodando = true; teste.quadro = requestAnimationFrame(quadro); }
+  if (!teste.rodando) { teste.rodando = true; requestAnimationFrame(quadro); }
 }
 function sairDoTeste() {
   teste.rodando = false;
-  cancelAnimationFrame(teste.quadro);
-  teste.vez++;
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
-  fecharSimulacao();
+  if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   $("teste-externo").hidden = true;
   const voltar = teste.voltar; teste.voltar = null;
   if (voltar) voltar();
 }
-const largouNoTeste = () => teste.motor ? teste.motor.largou : teste.sim?.largou;
-$("teste-largar").addEventListener("click", () => {
-  if (!teste.sim || largouNoTeste()) return;
-  if (teste.motor) teste.motor.largar(); else largar(teste.sim);
-  $("teste-largar").disabled = true;
-});
+$("teste-largar").addEventListener("click", () => { if (teste.sim && !teste.sim.largou) { largar(teste.sim); $("teste-largar").disabled = true; } });
 $("teste-recomecar").addEventListener("click", () => recomecar(true));   // (Recomeçar não mexe na câmera)
 $("teste-voltar").addEventListener("click", sairDoTeste);
 for (const b of document.querySelectorAll("[data-modo]")) {
@@ -312,7 +267,7 @@ const soltarDoTeste = (e) => {
   if (e.type === "pointerup" && a && Math.hypot(e.clientX - a.sx, e.clientY - a.sy) < 6) {
     const b = bandeiraNoTeste(e.clientX, e.clientY);
     // (sem mexer na câmera — pedido do usuário: "clicar na bandeira não deve dar zoom")
-    if (b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
+    if (!demo && b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
   }
 };
 tela.addEventListener("pointercancel", soltarDoTeste);
@@ -358,7 +313,7 @@ window.addEventListener("keydown", (e) => {
   // (Espaço: antes da largada = LARGAR; depois = pausar — pedido do usuário, 30/11)
   if (e.key === " ") {
     e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
-    if (teste.sim && !largouNoTeste() && !$("teste-largar").disabled) $("teste-largar").click(); else pausarTeste();
+    if (teste.sim && !teste.sim.largou && !$("teste-largar").disabled) $("teste-largar").click(); else pausarTeste();
   }
   else if (e.key === "c" || e.key === "C") lentaNoTeste();
   else if (e.key === "Tab") { e.preventDefault(); $("controles").hidden = !$("controles").hidden; }
@@ -367,6 +322,7 @@ window.addEventListener("keydown", (e) => {
 });
 function quadro(agora) {
   if (!teste.rodando) return;
+  const inicioDaDemo = demo && performance.now();
   const sim = teste.sim;
   if (sim) {
     // passo fixo (como na corrida): até 4 passos por quadro
@@ -374,17 +330,8 @@ function quadro(agora) {
     const dt = teste.pausado ? 0 : ((agora - teste.ultimo) / 1000) * (teste.lenta ? 0.2 : 1);
     teste.acumulado = Math.min(teste.acumulado + dt, PASSO * 4);
     teste.ultimo = agora;
-    if (teste.motor) {
-      let passos = 0;
-      while (teste.acumulado >= PASSO) { passos++; teste.acumulado -= PASSO; }
-      // (02/12: pausar é parar de pedir passos; câmera lenta pede 1/5.
-      // No checkpoint, só pede depois de largar, como no teste de sempre.)
-      if (passos && (teste.motor.largou || !noCheckpoint())) teste.motor.avancar(passos);
-    } else {
-      while (teste.acumulado >= PASSO) { if (sim.largou || !noCheckpoint()) passo(sim); teste.acumulado -= PASSO; }
-    }
-    const resto = teste.acumulado / PASSO, fracao = teste.motor ? teste.motor.fracao(resto, teste.lenta) : resto;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    while (teste.acumulado >= PASSO) { if (sim.largou || !noCheckpoint()) { passo(sim); demo?.passou(sim); } teste.acumulado -= PASSO; }
+    const fracao = teste.acumulado / PASSO, dpr = Math.min(2, window.devicePixelRatio || 1);
     if (teste.modo === "3d") {
       if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
       desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
@@ -395,11 +342,12 @@ function quadro(agora) {
     $("teste-cairam").textContent = sim.sairam.length;
     const t = sim.largou ? Math.max(0, sim.tempo - (sim.tempoDaLargada || 0)) : 0;
     $("teste-tempo").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+    demo?.quadro(sim, agora, performance.now() - inicioDaDemo);
   }
-  teste.quadro = requestAnimationFrame(quadro);
+  requestAnimationFrame(quadro);
 }
 function bandeirasDoTeste(sim) {
-  if (!(teste.checkpoints || []).length || !sim || largouNoTeste()) return [];
+  if (!(teste.checkpoints || []).length || !sim || sim.largou) return [];
   const q = teste.pista.porteira, v = teste.pista.vistaDaLargada, inicio = q ? [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2] : v ? [(v.x1 + v.x2) / 2, (v.y1 + v.y2) / 2] : [0, 0];
   return [{ qual: -1, p: inicio, nome: "Início", acesa: teste.comeco < 0 }, ...teste.checkpoints.map((p, i) => ({ qual: i, p, nome: String(i + 1), acesa: teste.comeco === i }))];
 }
@@ -415,34 +363,21 @@ function bandeiraNoTeste(cx, cy) {
   for (const b of bandeirasDoTeste(teste.sim)) { const [sx, sy] = naTelaDoTeste(...b.p); if (cx >= sx - 12 && cx <= sx + 70 && cy >= sy - 70 && cy <= sy + 10) return b.qual; }
   return null;
 }
-// (02/12) Guarda os caminhos no mundo: a câmera pode andar à vontade sem
-// remontar ponto por ponto a pista. O chão e o recorte do turbo usam o mesmo caminho.
-const caminhosSimples = new WeakMap();
-function caminhosDaPistaSimples(p) {
-  let c = caminhosSimples.get(p);
-  if (c) return c;
-  const pisos = new Path2D(), paredes = new Path2D(), postes = new Path2D();
-  for (const q of p.pisos) { pisos.moveTo(...q[0]); for (let i = 1; i < q.length; i++) pisos.lineTo(...q[i]); pisos.closePath(); }
-  for (const [x1, y1, x2, y2] of p.paredes) { paredes.moveTo(x1, y1); paredes.lineTo(x2, y2); }
-  for (const [x, y, r] of p.postes) { postes.moveTo(x + r, y); postes.arc(x, y, r, 0, Math.PI * 2); }
-  c = { pisos, paredes, postes };
-  caminhosSimples.set(p, c);
-  return c;
-}
 // SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
 function desenharSimples(sim, fracao, dpr, agora) {
   const p = teste.pista, paleta = paletaDoTema(p.tema), cam = teste.cam, z = cam.zoom * dpr, w = tela.width, h = tela.height;
-  const caminhos = caminhosDaPistaSimples(p);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
   ctx.fillStyle = css(paleta.terreno); ctx.fillRect(0, 0, w, h);
   ctx.setTransform(z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z);
   ctx.lineJoin = "round"; ctx.lineCap = "round";
   ctx.fillStyle = css(paleta.chao); ctx.strokeStyle = css(paleta.chao); ctx.lineWidth = 24;
-  ctx.fill(caminhos.pisos); ctx.stroke(caminhos.pisos);
+  ctx.beginPath();
+  for (const q of p.pisos) { ctx.moveTo(...q[0]); for (let i = 1; i < q.length; i++) ctx.lineTo(...q[i]); ctx.closePath(); }
+  ctx.fill(); ctx.stroke();
   const segundos = agora / 1000;
   // (o turbo só aparece onde tem pista: recortado pelo chão — pedido do usuário, 30/11)
-  if (p.turbos.length) { ctx.save(); ctx.clip(caminhos.pisos); }
+  if (p.turbos.length) { ctx.save(); ctx.beginPath(); for (const q of p.pisos) { ctx.moveTo(...q[0]); for (let i = 1; i < q.length; i++) ctx.lineTo(...q[i]); ctx.closePath(); } ctx.clip(); }
   for (const t of p.turbos) {
     ctx.fillStyle = "rgba(245, 158, 11, 0.40)";
     ctx.beginPath(); t.poligono.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill();
@@ -456,9 +391,13 @@ function desenharSimples(sim, fracao, dpr, agora) {
   ctx.fillStyle = css(paleta.paredeTopo);
   for (const o of p.obstaculos) { ctx.beginPath(); o.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill(); }
   ctx.strokeStyle = css(paleta.paredeTopo); ctx.lineWidth = Math.max(10, 1.5 / cam.zoom);
-  ctx.stroke(caminhos.paredes);
+  ctx.beginPath();
+  for (const [x1, y1, x2, y2] of p.paredes) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
+  ctx.stroke();
   ctx.fillStyle = css(paleta.posteTopo);
-  ctx.fill(caminhos.postes);
+  ctx.beginPath();
+  for (const [x, y, r] of p.postes) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
+  ctx.fill();
   // BUMPER e CAIXA: a caixa só até quebrar; depois, os pedaços (como a física)
   const inteiras = (p.caixas || []).filter((_, i) => !sim.caixas || !sim.caixas[i] || sim.caixas[i].quebrou === null);
   desenharSoltosSimples(ctx, { bumpers: p.bumpers, caixas: inteiras }, paleta, cam.zoom, false);
@@ -540,3 +479,12 @@ window.addEventListener("popstate", () => {
 abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gerarCodigo, aoPedirNomes: pedirNomes, aoTestar, aoSair: () => {} });
 // fechar a página com mudança sem código gerado: o navegador pergunta antes
 window.addEventListener("beforeunload", (e) => { if (temMudancaSemCodigo()) { e.preventDefault(); e.returnValue = ""; } });
+
+// (02/12) A comparação do fork abre o mesmo Testar, com a largada combinada.
+const parametrosDaDemo = new URLSearchParams(location.search);
+if (parametrosDaDemo.has("demo") && window.parent !== window) {
+  import("../demo.js").then(({ prepararDemo }) => {
+    demo = prepararDemo(parametrosDaDemo, teste, assinatura, PISTAS_OFICIAIS);
+    demo.abrir(aoTestar);
+  });
+}

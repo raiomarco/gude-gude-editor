@@ -4,6 +4,7 @@
 function aplicarRetrato(sim, m) {
   for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos"]) sim[k] = m[k];
   const { numeros, extras, eventos } = m;
+  if (m.assinaturasDemo?.length) (sim.assinaturasDemo ??= []).push(...m.assinaturasDemo);
   if (m.acao === "pronto") {
     sim.gradeDosPisos = m.gradeDosPisos;
     const quantas = (numeros.length - 2 * sim.rotores.length - sim.caixas.length - sim.bumpers.length) / 7;
@@ -39,7 +40,7 @@ function aplicarRetrato(sim, m) {
   }
 }
 
-export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
+export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura = 0) {
   const worker = new Worker(new URL("./teste-worker.js", import.meta.url), { type: "module" });
   const sim = {
     pista, bolinhas: [], chegaram: [], sairam: [], quedas: [], mortes: [], choques: [],
@@ -103,7 +104,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
     if (m.acao === "pronto") { abriu = true; resolver(); }
     mandar();
   });
-  try { worker.postMessage({ acao: "criar", pista, opcoes }); }
+  try { worker.postMessage({ acao: "criar", pista, opcoes, intervaloAssinatura }); }
   catch (erro) { falhou(String(erro)); }
   return motor;
 }
