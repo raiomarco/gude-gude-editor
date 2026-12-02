@@ -23,6 +23,12 @@ for (const id of pistas) for (const n of ns) {
   const r = { pista: id, bolinhas: n, passos: total, ms_total: +ms.toFixed(0), ms_passo_med: +(ms / total).toFixed(3),
     p50: +pct(tempos, 0.5).toFixed(3), p95: +pct(tempos, 0.95).toFixed(3), p99: +pct(tempos, 0.99).toFixed(3), max: +Math.max(...tempos).toFixed(2),
     acima_16ms: tempos.filter((t) => t > 16.67).length, chegaram: sim.chegaram.length, sairam: sim.sairam.length, assinatura: F.assinatura(sim) };
+  if (process.env.GUDE_F5 === "1") {
+    r.primeira_s = sim.chegaram.length ? Math.min(...sim.chegaram.map((b) => b.tempo)) : null;
+    r.quedas = sim.quedas.length;
+    r.paradas_5s = sim.bolinhas.filter((b) => b.viva && b.parada * F.PASSO >= 5).length;
+    r.posicoes_invalidas = sim.bolinhas.filter((b) => b.viva && !Number.isFinite(b.x + b.y)).length;
+  }
   out.push(r); console.log(JSON.stringify(r));
   F.liberar(sim);
 }

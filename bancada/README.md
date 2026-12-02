@@ -34,3 +34,38 @@ Perfil de CPU: `node --cpu-prof --cpu-prof-dir=prof bancada/bench.mjs . cima4 10
 - 21% na cola JS do Rapier (wasm-bindgen): `__wrap` 15%, `__destroy_into_raw` 5% — objetos criados a cada `translation()`/`linvel()`/`rotation()` por bolinha por passo
 - 7% coletor de lixo (consequência do item acima)
 - só ~28% é a física em WASM de verdade
+
+## F5 muda a física — só medição
+
+A F5 usa cópias isoladas de `fisica.js` em `bancada/rapier-novo/`. Qualquer troca de versão que mude a corrida precisa do aval do Felps.
+
+### Versões e tamanho
+
+Em 02/12/2026, a tag `latest` do npm era **0.21.0** para os três pacotes `-compat`. A 0.19.3 é a última versão antes da reescrita do repouso de corpos, do CCD e do broad phase da série 0.20. O carregamento do editor usa o módulo ES com o WASM embutido. A coluna WASM identifica o tamanho binário no pacote, já incluído em base64 no módulo ES.
+
+| Variante | Pacote npm | Publicação | Módulo ES (bytes) | ES gzip -9 (bytes) | WASM (bytes) |
+|---|---|---|---:|---:|---:|
+| Original | [`@dimforge/rapier2d-compat@0.14.0`](https://www.npmjs.com/package/@dimforge/rapier2d-compat/v/0.14.0) | 20/07/2024 | 1.545.053 | 582.454 | 1.069.893 |
+| Intermediária | [`@dimforge/rapier2d-compat@0.19.3`](https://www.npmjs.com/package/@dimforge/rapier2d-compat/v/0.19.3) | 05/11/2025 | 1.694.060 | 633.351 | 1.175.792 |
+| Estável | [`@dimforge/rapier2d-compat@0.21.0`](https://www.npmjs.com/package/@dimforge/rapier2d-compat/v/0.21.0) | 25/09/2026 | 3.409.863 | 1.295.185 | 2.404.467 |
+| SIMD | [`@dimforge/rapier2d-simd-compat@0.21.0`](https://www.npmjs.com/package/@dimforge/rapier2d-simd-compat/v/0.21.0) | 25/09/2026 | 3.430.459 | 1.297.287 | 2.419.913 |
+| Deterministic | [`@dimforge/rapier2d-deterministic-compat@0.21.0`](https://www.npmjs.com/package/@dimforge/rapier2d-deterministic-compat/v/0.21.0) | 25/09/2026 | 3.452.335 | 1.307.703 | 2.436.321 |
+
+O módulo 0.14.0 do fork tem o mesmo SHA-256 de `rapier.es.js` no pacote npm. A 0.19.3 publica `rapier.mjs` na raiz do pacote e, a partir da 0.20, o módulo fica em `dist/rapier.mjs`. O nome de arquivo legado nas cinco pastas da F5 é o ponto de entrada que `bench.mjs` carrega. O pacote SIMD exige Wasm SIMD (`simd128`). [Changelog histórico do rapier.js](https://github.com/dimforge/rapier.js/blob/master/CHANGELOG.md) · [Changelog TypeScript da 0.21](https://github.com/dimforge/rapier/blob/b716d375efc0201003f0cd9ef7168eee0b62c177/bindings/typescript/CHANGELOG.md) · [Changelog do motor Rust 0.36](https://github.com/dimforge/rapier/blob/b716d375efc0201003f0cd9ef7168eee0b62c177/CHANGELOG.md).
+
+### Adaptação de API
+
+- A cópia 0.19.3 roda com o mesmo `fisica.js` do 0.14.0. Nas três cópias 0.21.0, a única alteração foi incluir `mundo.softBodies` entre `mundo.colliders` e `mundo.impulseJoints` em `physicsPipeline.step`. A assinatura passa de 12 para 13 argumentos. O conjunto de corpos moles fica vazio.
+- `setNextKinematicRotation(angle: number)` continua aceitando o mesmo ângulo em 2D. `linvel()` mantém `{ x, y }` e ganhou um vetor de destino opcional na 0.21.0, assim como `translation()`. A bancada usa as chamadas existentes. `World.timestep` e `integrationParameters.dt` continuam disponíveis e o passo padrão medido é 1/60 s.
+- Os valores padrão lidos em execução foram 4 iterações de solver e 1 subpasso de CCD em todas as versões. A distância normalizada de contato preditivo passou de 0,002 para 0,02 e o erro linear normalizado de 0,001 para 0,005 nas três variantes 0.21.0. `minIslandSize` foi removido na 0.20. O jogo usa os padrões. As mudanças internas na 0.18 (broad phase), 0.19 (solver de contato) e 0.20 (repouso, CCD e contatos) também podem afetar o percurso. [Changelog TypeScript](https://github.com/dimforge/rapier/blob/b716d375efc0201003f0cd9ef7168eee0b62c177/bindings/typescript/CHANGELOG.md).
+
+### Como reproduzir
+
+```sh
+taskset -c 24-31 python3 bancada/rapier-novo/baixar.py
+python3 bancada/rapier-novo/serie.py /tmp/gude-f5-medicoes
+taskset -c 22 node bancada/rapier-novo/sondar-node.mjs deterministic /tmp/gude-f5-node.json
+taskset -c 22 node bancada/rapier-novo/chromium.mjs /tmp/gude-f5-chromium.json
+```
+
+O último comando usa `playwright` ou o caminho absoluto de seu módulo ES em `PLAYWRIGHT`. Para sondar as paredes das demais versões, passe `original`, `intermediaria`, `estavel` ou `simd` no comando Node. As sondagens são corridas separadas dos cronômetros do benchmark.
