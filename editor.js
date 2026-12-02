@@ -26,7 +26,7 @@
 // As pistas ficam no PROGRAMA (pistas_personalizadas.json, com modo "cima").
 
 import { BLOCOS, GIRO_PADRAO, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, caixaDaPonta, chaoParaChoques, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
-         geometriaDoBloco, gradeEspacial, ligarBlocos, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
+         geometriaDoBloco, gradeEspacial, ligarPontas, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
 import { desenharBandeira, desenharCanhaoDeCima, desenharFunilSimples, desenharPistaPequena, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { TEMAS } from "./temas.js";
 import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista } from "./fisica.js";
@@ -1638,7 +1638,7 @@ function imaPara(movendo, guardado = {}, daBiblioteca = false) {
   }
   // A peça da biblioteca entra no FIM: as pontas paradas têm preferência
   // na montagem. Nenhuma junta entre parados depende da peça que entrou.
-  if (daBiblioteca && !guardado.ligacoes) guardado.ligacoes = ligarBlocos(parados).ligacoes;
+  if (daBiblioteca && !guardado.ligacoes) guardado.ligacoes = ligarPontas(parados, guardado.conexoes);
   const ligacoes = daBiblioteca ? guardado.ligacoes : analise.ligacoes;
   // (as conexões já ocupadas entre blocos PARADOS não servem)
   const ocupadas = new Set();

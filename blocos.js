@@ -551,7 +551,8 @@ export function encaixar(b, qual, indice, k, quantas = 1000) {
 }
 export const encaixarEntrada = (b, k, quantas) => encaixar(b, "entrada", 0, k, quantas);
 export const encaixarSaida = (b, k, quantas) => encaixar(b, "saida", 0, k, quantas);
-export const conectados = (a, b) => !!a && !!b && Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) < 1.5 &&
+export const DISTANCIA_DA_JUNTA = 1.5;
+export const conectados = (a, b) => !!a && !!b && Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) < DISTANCIA_DA_JUNTA &&
   Math.abs(normalizarGiro(((a.t - b.t) * 180) / Math.PI)) < 1.5;
 
 // Pista em SEQUÊNCIA (sem giro: as oficiais e as salvas antes da montagem
@@ -614,15 +615,24 @@ export function ligarBlocos(blocos, quantas = 1000) {
   for (const b of blocos) {
     try { conexoes.set(b.id, conexoesDoBloco(b, quantas)); } catch (erro) { /* (o erro aparece na montagem) */ }
   }
-  const ligacoes = [], ocupada = new Set();
-  for (const a of blocos) (conexoes.get(a.id) || { saidas: [] }).saidas.forEach((s, i) => {
-    for (const b of blocos) {
-      if (b === a || !conexoes.has(b.id)) continue;
-      const j = conexoes.get(b.id).entradas.findIndex((e, j) => !ocupada.has(`${b.id}:${j}`) && conectados(s, e));
-      if (j >= 0) { ligacoes.push([a.id, b.id, i, j]); ocupada.add(`${b.id}:${j}`); return; }
-    }
+  return { conexoes, ligacoes: ligarPontas(blocos, conexoes) };
+}
+export function ligarPontas(blocos, conexoes) {
+  // 02/12: só olha entradas próximas, na MESMA ordem de bloco e de ponta.
+  const grade = gradeEspacial(16);
+  let ordem = 0;
+  for (const b of blocos) conexoes.get(b.id)?.entradas.forEach((e, j) => {
+    grade.inserir(caixaDaPonta(e.p), { b, e, j, ordem: ordem++, chave: `${b.id}:${j}` });
   });
-  return { conexoes, ligacoes };
+  const ligacoes = [], ocupada = new Set();
+  for (const a of blocos) conexoes.get(a.id)?.saidas.forEach((s, i) => {
+    let primeira = null;
+    for (const p of grade.buscar(caixaDaPonta(s.p, DISTANCIA_DA_JUNTA))) {
+      if (p.b !== a && (!primeira || p.ordem < primeira.ordem) && !ocupada.has(p.chave) && conectados(s, p.e)) primeira = p;
+    }
+    if (primeira) { ligacoes.push([a.id, primeira.b.id, i, primeira.j]); ocupada.add(primeira.chave); }
+  });
+  return ligacoes;
 }
 function largurasDasLigacoes(conexoes, ligacoes) {
   const larguras = new Map();
@@ -749,17 +759,23 @@ export function montarPista(definicao, { quantas = 1000, lados = true } = {}) {
   pista.limites = { x1: pista.caixa.x1 - 400, y1: pista.caixa.y1 - 400, x2: pista.caixa.x2 + 400, y2: pista.caixa.y2 + 400 };
   // Trechos que se cruzam sem estar encaixados (ainda não há pontes)
   const ligados = new Set(ligacoes.map(([a, b]) => `${a}-${b}`));
-  for (let i = 0; i < pista.blocos.length; i++) for (let j = i + 1; j < pista.blocos.length; j++) {
-    const a = pista.blocos[i], b = pista.blocos[j];
-    if (BLOCOS[a.tipo].solto || BLOCOS[b.tipo].solto || ligados.has(`${a.id}-${b.id}`) || ligados.has(`${b.id}-${a.id}`)) continue;
-    const p = a.caixa, q = b.caixa;
-    if (p.x2 < q.x1 || q.x2 < p.x1 || p.y2 < q.y1 || q.y2 < p.y1) continue;
-    // (pedido do usuário, 28/11: bloco dentro de outro é ERRO — não corre nem
-    // salva, e o editor pinta os dois de vermelho; só valerá com pontes/subsolo)
-    if (formasSeTocam(pista, a, b)) {
-      erros.push({ texto: `${nomeDoBloco(a.tipo)} e ${nomeDoBloco(b.tipo)} estão um dentro do outro: afaste (ainda não há pontes).`, bloco: b.id, cruza: [a.id, b.id] });
-      pista.cruzados = pista.cruzados || new Set();
-      pista.cruzados.add(a.id); pista.cruzados.add(b.id);
+  const gradeDosBlocos = gradeEspacial(512);
+  pista.blocos.forEach((b, i) => { if (!BLOCOS[b.tipo].solto) gradeDosBlocos.inserir(b.caixa, i); });
+  for (let i = 0; i < pista.blocos.length; i++) {
+    const a = pista.blocos[i], p = a.caixa;
+    if (BLOCOS[a.tipo].solto) continue;
+    // 02/12: a grade só tira pares distantes. Os avisos saem na ordem de antes.
+    const candidatos = [...gradeDosBlocos.buscar(p)].filter((j) => j > i).sort((j, k) => j - k);
+    for (const j of candidatos) {
+      const b = pista.blocos[j], q = b.caixa;
+      if (p.x2 < q.x1 || q.x2 < p.x1 || p.y2 < q.y1 || q.y2 < p.y1 || ligados.has(`${a.id}-${b.id}`) || ligados.has(`${b.id}-${a.id}`)) continue;
+      // (pedido do usuário, 28/11: bloco dentro de outro é ERRO — não corre nem
+      // salva, e o editor pinta os dois de vermelho; só valerá com pontes/subsolo)
+      if (formasSeTocam(pista, a, b)) {
+        erros.push({ texto: `${nomeDoBloco(a.tipo)} e ${nomeDoBloco(b.tipo)} estão um dentro do outro: afaste (ainda não há pontes).`, bloco: b.id, cruza: [a.id, b.id] });
+        pista.cruzados = pista.cruzados || new Set();
+        pista.cruzados.add(a.id); pista.cruzados.add(b.id);
+      }
     }
   }
   pista.ladoDasParedes = lados ? ladosDasParedes(pista.paredes, pista.blocoDaParede, chaoDosBlocos) : null;

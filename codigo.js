@@ -29,7 +29,7 @@
 // tabelas dele, e o leitor do 1 fica aqui para sempre. Peça nova = entra no
 // fim de TIPOS_1 (e em PARAMETROS_1), sem mexer nas que já existem.
 
-import { BLOCOS, caixaDaPonta, conexoesDoBloco, conectados, emSequencia, encadear, encaixar, gradeEspacial, montarPista, normalizarGiro, parametrosDoBloco } from "./blocos.js";
+import { BLOCOS, DISTANCIA_DA_JUNTA, caixaDaPonta, conexoesDoBloco, conectados, emSequencia, encadear, encaixar, gradeEspacial, montarPista, normalizarGiro, parametrosDoBloco } from "./blocos.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 
 // FORMATO 2 (01/12, pinos no meio do Funil): as mesmas tabelas do 1 + a barra
@@ -200,8 +200,8 @@ function indiceDosEncaixes(con) {
   const encaixes = new Map();
   const registrar = (j, o, posto) => {
     const c = con[j], perto = new Set();
-    for (const k of c.saidas) for (const i of entradas.buscar(caixaDaPonta(k.p, 1.5))) perto.add(i);
-    for (const k of c.entradas) for (const i of saidas.buscar(caixaDaPonta(k.p, 1.5))) perto.add(i);
+    for (const k of c.saidas) for (const i of entradas.buscar(caixaDaPonta(k.p, DISTANCIA_DA_JUNTA))) perto.add(i);
+    for (const k of c.entradas) for (const i of saidas.buscar(caixaDaPonta(k.p, DISTANCIA_DA_JUNTA))) perto.add(i);
     for (const i of perto) {
       if (posto.has(i) || encaixes.has(i)) continue;
       function achar(minhas, deles, modo) {
