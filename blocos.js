@@ -28,6 +28,7 @@
 
 import { Tartaruga, centroDoFunil3d, maximoDaMira, profundidadeDaLargada } from "./tartaruga.js";
 import { ESPESSURA, GARGALO, RAIO as RAIO_DA_BOLINHA } from "./fisica.js";
+import { GEOMETRIA_DOS_BLOCOS } from "./mapa-caindo.js";
 
 // O tema padrão (pedido do usuário, 28/11: o CLÁSSICO como fundo de tudo;
 // antes era o Espacial). Pista sem tema usa este.
@@ -616,6 +617,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true } = {}) {
     let g;
     try { g = geometriaDoBloco(b.tipo, b.params, quantas, larguraQueChega.get(b.id)); } catch (erro) { erros.push({ texto: `Não consegui montar ${nomeDoBloco(b.tipo)}.`, bloco: b.id }); continue; }
     const T = transformacao(b), P = T.ponto, D = T.dir;
+    const pecas = Object.fromEntries(GEOMETRIA_DOS_BLOCOS.map((k) => [k, [pista[k].length, 0]]));
     const z0 = pista.zonas.length, formas = [];
     for (const z of g.zonas) {
       const zona = { ...z, poligono: z.poligono.map(P) };
@@ -652,8 +654,11 @@ export function montarPista(definicao, { quantas = 1000, lados = true } = {}) {
       formas.push(cantos);
     }
     if (BLOCOS[b.tipo].final) pista.chegada = [...P(g.chegada.slice(0, 2)), ...P(g.chegada.slice(2))];
+    // (02/12: no Testar, cada bloco leva o que criou quando o mapa é apagado.)
+    for (const k of GEOMETRIA_DOS_BLOCOS) pecas[k][1] = pista[k].length;
     const c = conexoes.get(b.id) || conexoesDoBloco(b, quantas);
-    const registro = { id: b.id, tipo: b.tipo, zonas: [z0, pista.zonas.length], formas, caixa: caixaDe(formas.flat()),
+    const registro = { id: b.id, tipo: b.tipo, zonas: [z0, pista.zonas.length], formas, caixa: caixaDe(formas.flat()), pecas,
+                       solto: !!BLOCOS[b.tipo].solto, temChegada: !!BLOCOS[b.tipo].final,
                        entradas: c.entradas, saidas: c.saidas, entrada: c.entrada, saida: c.saida, caminho: g.caminho.map(P),
                        inicio: c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 }, fim: c.saida || c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 } };
     pista.blocos.push(registro);
@@ -662,6 +667,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true } = {}) {
   // (com erro a pista não corre, mas o editor continua desenhando tudo o que
   // dá: antes, sem o FINAL, os blocos sumiam da tela — visto em 28/11)
   const seguinte = new Map();  // o 1º encaixe de cada saída (o caminho segue a 1ª saída)
+  pista.ligacoes = ligacoes;
   for (const [a, b, i] of ligacoes) if (!seguinte.has(a) || i === 0) seguinte.set(a, b);
   // O caminho: do COMEÇO pelos encaixes; depois, reto até a chegada
   const comeco = pista.blocos.find((b) => b.tipo === "comeco"), final = pista.blocos.find((b) => BLOCOS[b.tipo].final);
@@ -670,11 +676,13 @@ export function montarPista(definicao, { quantas = 1000, lados = true } = {}) {
   for (let b = comeco; b && !vistos.has(b.id); b = info.get(seguinte.get(b.id))) {
     vistos.add(b.id);
     juntar(b.caminho);
+    b.fimNoCaminho = pista.caminho.length - 1;
     if (b === final) break;
   }
   if (final && !vistos.has(final.id)) {
     avisos.push({ texto: "Final não encaixado.", bloco: final.id, localizar: true });   // (curto: pedido do usuário, 30/11; o caminho segue reto do último encaixe até ele)
     juntar(final.caminho);
+    final.fimNoCaminho = pista.caminho.length - 1;
   }
   // Avisos (montagem livre: nada disso impede correr)
   const usadas = new Set(), entraram = new Set();

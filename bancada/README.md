@@ -104,6 +104,46 @@ Para testar a detecção de regressão, a condição `FUNIL_3D.pinoTiraGiro > 0`
 
 60 s de corrida (3600 passos) depois da largada. Orçamento: 16,7 ms por quadro para física + desenho; o laço do editor faz até 4 passos por quadro quando atrasa, e acima disso a corrida fica em câmera lenta.
 
+## F10 mapa caindo (02/12/2026)
+
+No **Testar → engrenagem → Mapa caindo**, o padrão é **Desligado**. Ao trocar a versão, o teste recomeça com a mesma semente. A primeira chegada dispara um timer de 60 s simulados. **Iniciar queda agora** dispara o mesmo timer e serve também em pista sem final.
+
+### A frente percorre o caminho em 60 s
+
+A frente anda a `comprimentoDoCaminho / 60` e chega à metade no passo 1.800. O último corte acontece no passo 3.600. Em `cima1` são 10.358 px, 173 px/s e 16 cortes. Em `cima4` são 369.607 px, 6.160 px/s e 276 cortes. O cálculo usa os comprimentos acumulados da F8 (`progresso.js`).
+
+**Proposta a confirmar pelo VOD/Felps.** Um pedaço é um bloco inteiro. A frente apaga o bloco ao atingir seu fim, com até um a cada passo. Os 50% aos 30 s são da distância percorrida pela frente. O chão muda em degraus, de acordo com o comprimento de cada bloco. Em uma divisão, as saídas são enfileiradas juntas na ordem dos encaixes. Grupos desconectados saem depois da parte conectada. Peças soltas acompanham o chão mais próximo do seu centro.
+
+Saem no mesmo corte piso, força, paredes, postes, roletas, turbos, funis e canhões do trecho. Quem está no chão que sumiu entra no efeito de queda. Quem está no cano de um funil removido cai no ponto atual. Um voo de canhão continua até pousar e usa o piso ainda presente. Chegada e arco saem junto com o bloco final. Peças de uma caixa saem com ela, e seus pedaços já assentados também somem se perderem o chão.
+
+### Três implementações no mesmo motor
+
+| Versão | Física | Desenho |
+|---|---|---|
+| Reconstrução integral | Refaz todas as grades e a grade fina a cada corte | Invalida todos os ladrilhos e refaz as duas camadas de sombra |
+| Ingênua | Atualiza as grades grossas e reconstrói as células finas tocadas | Refaz as regiões tocadas das sombras e invalida os ladrilhos que as cruzam |
+| Otimizada | Atualiza as grades grossas e invalida os atalhos das células finas tocadas. Nessas células, consulta a geometria que sobrou | No 2D, reutiliza os contornos entre cortes. No 3D, para de copiar o bloco apagado. Os vizinhos permanecem no cache |
+
+Os índices, as máscaras e as cópias das grades alteradas pertencem à simulação. As três versões removem os mesmos colisores na mesma ordem. O Rapier 0.14 recebe um `removeCollider` por colisor e um `removeRigidBody` por bolinha. A versão 3D por bloco compõe emendas e sombras separadamente e limita o raster a 0,25 px por unidade da pista. No zoom próximo, o acabamento é mais suave e blocos que entram na tela ainda podem precisar de rasterização.
+
+### Como medir
+
+Node v26.13.1 na CPU 19 do surge. Chromium headless 157 nas CPUs 12–13, com Canvas2D, composição e rasterização acelerados via ANGLE/Vulkan na RTX 4090 Laptop GPU. Os dois conjuntos têm cinco repetições A/B, com a ordem do par alternada. As faixas das tabelas são o mínimo e o máximo das repetições.
+
+No Chromium, o protocolo da F8 usa 1.280 × 720, DPR 1 e 2, câmera na pista toda ou seguindo a frente com zoom 0,55, física em todos os passos e desenho real a cada 30 passos. A física é reaproveitada entre as oito vistas de cada amostra, cada uma com o seu canvas e cache. As bolinhas começam adiante, nas mesmas posições da F8. Depois de 5 s de corrida, T0 dispara a frente. O desenho é o tempo da chamada no Chromium com GPU habilitada. As amostras por segundo cobrem o minuto simulado e não medem isoladamente a duração da GPU nem a cadência de uma única tela.
+
+No Node, as bolinhas partem da largada e a chave dispara após 1 s, para exercitar a remoção simultânea de corpos. Os testes de 15 s e 120 s alteram só a duração no laboratório. O Testar usa 60 s. A reconstrução integral foi cronometrada nos quatro primeiros cortes dos respectivos cenários de controle.
+
+```sh
+taskset -c 19 node bancada/mapa-caindo-verificar.mjs
+taskset -c 19 node bancada/mapa-caindo.mjs 5 'cima[14]/(0|200|1000)/minuto'
+taskset -c 19 node bancada/mapa-caindo.mjs 5 'cima[14]/(0|1000)/(rapido|devagar)' 4 integral,otimizada
+taskset -c 12-13 node bancada/mapa-caindo-chromium.mjs http://127.0.0.1:48319 bancada/mapa-caindo 5 . 30 0
+python3 bancada/mapa-caindo-grafico.py
+```
+
+O comando de Chromium espera um servidor estático do repositório na porta indicada. `PLAYWRIGHT` pode apontar para a instalação local de `playwright/index.mjs`. Os códigos das assinaturas de custo são (1) contínuo e proporcional às bolinhas vivas, (2) cresce conforme a frente avança mesmo sem bolinhas, (3) fixo em relação ao número de bolinhas. Os picos são apresentados à parte dos custos recorrentes.
+
 ## Perfil (cima4, 1000 bolinhas, 20 s)
 
 - 42% em JS do jogo (`fisica.js`): `distanciaAoSegmento` 14%, `dentroDoPoligono` 8%, `varrerPasRapidas` 5%, `passo` 4%

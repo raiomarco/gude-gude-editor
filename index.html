@@ -164,6 +164,7 @@
   #controles button { gap: 10px; }
   #controles .dica-teclas { margin: 2px 2px 0; font-size: 12px; color: var(--apagado); line-height: 1.8; max-width: 190px; }
   #controles .dica-teclas kbd { margin: 0 1px; }
+  #teste-mapa { font: inherit; color: var(--texto); background: var(--linha-fundo); border: 1px solid var(--borda); border-radius: 6px; padding: 4px; }
   button { font: inherit; color: var(--texto); background: var(--linha-fundo); border: 1px solid #333a4b; border-radius: 8px;
            padding: 6px 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
   button:hover { border-color: var(--marca); }
@@ -1003,6 +1004,14 @@
       <button data-teste="pausar"><i class="ti ti-player-pause" aria-hidden="true"></i> <span class="texto">Pausar</span> <kbd>Espaço</kbd></button>
       <button data-teste="lenta"><i class="ti ti-clock-pause" aria-hidden="true"></i> Câmera lenta <kbd>C</kbd></button>
       <button data-teste="toda"><i class="ti ti-maximize" aria-hidden="true"></i> Pista toda <kbd>V</kbd></button>
+      <label>Mapa caindo <select id="teste-mapa" title="Trocar a versão reinicia o teste">
+        <option value="">Desligado</option>
+        <option value="otimizada">Otimizado</option>
+        <option value="ingenua">Ingênuo</option>
+        <option value="integral">Reconstrução integral</option>
+      </select></label>
+      <button id="teste-mapa-agora" disabled>Iniciar queda agora</button>
+      <p id="teste-mapa-tempo" class="dica-teclas" hidden></p>
       <p class="dica-teclas"><kbd>Esc</kbd> volta ao editor</p>
     </div>
   </div>

@@ -23,8 +23,9 @@ import { abrirEditor, desenharCanhaoSimples, temMudancaSemCodigo } from "./edito
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
-import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
-import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFunilSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, iniciarMapaCaindo, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
+import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFunilSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema, posicaoDaQueda } from "./desenho.js";
+import { pistaVisivel } from "./mapa-caindo.js";
 import { CORES } from "./bolinhas.js";
 // (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
 let RAPIER = null;
@@ -178,15 +179,19 @@ function aoTestar(def, aoVoltar) {
 async function recomecar(manterCamera = false) {
   rapierPronto = rapierPronto || import("./rapier2d-compat-0.14.0.es.js").then((m) => { RAPIER = m.default; return RAPIER.init(); });
   await rapierPronto;
+  if ($("teste-externo").hidden) return;
+  if (teste.sim?.mapaCaindo) teste.desenho = null;
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   if (!noCheckpoint() && $("teste-quantas").disabled) { $("teste-quantas").disabled = false; $("teste-quantas").value = $("teste-quantas").dataset.antes || 200; }   // (voltou para o Início: o número de antes)
   const quantas = noCheckpoint() ? BOLINHAS_NO_CHECKPOINT : Math.max(10, Math.min(1000, Math.round(Number($("teste-quantas").value) || 200)));
   const campo = $("teste-quantas");
   if (noCheckpoint()) { if (!campo.disabled) campo.dataset.antes = campo.value; campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true; }
   else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
-  const semente = 100000000 + Math.floor(Math.random() * 4194967295);
+  const versao = $("teste-mapa").value, mapaCaindo = versao ? { versao } : null;
+  // (02/12: para repetir a queda, Recomeçar usa a mesma largada.)
+  const semente = mapaCaindo ? 123456789 : 100000000 + Math.floor(Math.random() * 4194967295);
   const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
-  const sim = criarSimulacao(RAPIER, teste.pista, { quantas, semente, lugares });
+  const sim = criarSimulacao(RAPIER, teste.pista, { quantas, semente, lugares, mapaCaindo });
   if (lugares && lugares.length && !manterCamera) {   // (a câmera nas bolinhas do checkpoint)
     const xs = lugares.map((q) => q[0]), ys = lugares.map((q) => q[1]), topo = $("teste-barra").getBoundingClientRect().bottom + 10;
     teste.cam.zoom = Math.min(innerWidth / (Math.max(...xs) - Math.min(...xs) + 1200), (innerHeight - topo) / (Math.max(...ys) - Math.min(...ys) + 1200));
@@ -195,6 +200,7 @@ async function recomecar(manterCamera = false) {
   sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
   $("teste-largar").disabled = false;
+  atualizarControlesDoMapa(sim);
   if (!teste.rodando) { teste.rodando = true; requestAnimationFrame(quadro); }
 }
 function sairDoTeste() {
@@ -207,6 +213,13 @@ function sairDoTeste() {
 }
 $("teste-largar").addEventListener("click", () => { if (teste.sim && !teste.sim.largou) { largar(teste.sim); $("teste-largar").disabled = true; } });
 $("teste-recomecar").addEventListener("click", () => recomecar(true));   // (Recomeçar não mexe na câmera)
+$("teste-mapa").addEventListener("change", () => recomecar(true));
+$("teste-mapa-agora").addEventListener("click", () => {
+  if (!teste.sim?.mapaCaindo) return;
+  if (!teste.sim.largou) $("teste-largar").click();
+  iniciarMapaCaindo(teste.sim);
+  atualizarControlesDoMapa(teste.sim);
+});
 $("teste-voltar").addEventListener("click", sairDoTeste);
 for (const b of document.querySelectorAll("[data-modo]")) {
   b.addEventListener("click", () => {
@@ -309,6 +322,7 @@ document.querySelector('[data-teste="toda"]').addEventListener("click", () => ve
 $("teste-centralizar").addEventListener("click", () => verPistaToda());
 window.addEventListener("keydown", (e) => {
   if ($("teste-externo").hidden) return;
+  if (e.target === $("teste-mapa") && e.key !== "Escape") return;
   // (Espaço: antes da largada = LARGAR; depois = pausar — pedido do usuário, 30/11)
   if (e.key === " ") {
     e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
@@ -333,7 +347,8 @@ function quadro(agora) {
     if (teste.modo === "3d") {
       if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
       desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
-    } else desenharSimples(sim, fracao, dpr, agora);
+    } else desenharSimples(sim, fracao, dpr, agora, ctx, teste.cam, tela.width, tela.height);
+    if (sim.mapaCaindo) atualizarControlesDoMapa(sim);
     desenharBandeirasDoTeste(sim, dpr);
     // (o placar: só ícone + número; o nome de cada um fica na dica)
     $("teste-chegaram").textContent = sim.chegaram.length;
@@ -342,6 +357,15 @@ function quadro(agora) {
     $("teste-tempo").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   }
   requestAnimationFrame(quadro);
+}
+function atualizarControlesDoMapa(sim) {
+  const m = sim.mapaCaindo, tempo = $("teste-mapa-tempo");
+  $("teste-mapa-agora").disabled = !m || m.imediato || m.inicio !== null;
+  tempo.hidden = !m;
+  if (!m) return;
+  const segundos = m.inicio === null ? null : Math.max(0, Math.ceil((m.total - sim.passos + m.inicio) * PASSO));
+  const texto = segundos === null ? "Começa na primeira chegada." : segundos ? `Mapa caindo · ${segundos} s` : "O mapa caiu.";
+  if (tempo.textContent !== texto) tempo.textContent = texto;
 }
 function bandeirasDoTeste(sim) {
   if (!(teste.checkpoints || []).length || !sim || sim.largou) return [];
@@ -361,20 +385,39 @@ function bandeiraNoTeste(cx, cy) {
   return null;
 }
 // SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
-function desenharSimples(sim, fracao, dpr, agora) {
-  const p = teste.pista, paleta = paletaDoTema(p.tema), cam = teste.cam, z = cam.zoom * dpr, w = tela.width, h = tela.height;
+const contornosDoMapa = new WeakMap();
+function contornarPisos(ctx, pisos) {
+  for (const q of pisos) { ctx.moveTo(...q[0]); for (let i = 1; i < q.length; i++) ctx.lineTo(...q[i]); ctx.closePath(); }
+}
+function contornarParedes(ctx, paredes) {
+  for (const [x1, y1, x2, y2] of paredes) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
+}
+export function desenharSimples(sim, fracao, dpr, agora, ctx, cam, w, h, versao = sim.mapaCaindo?.versao) {
+  const p = pistaVisivel(sim), paleta = paletaDoTema(p.tema), z = cam.zoom * dpr;
+  let contornos = null;
+  if (versao === "otimizada") {
+    if (!contornosDoMapa.has(p)) {
+      const piso = new Path2D(), paredes = new Path2D();
+      contornarPisos(piso, p.pisos); contornarParedes(paredes, p.paredes);
+      contornosDoMapa.set(p, { piso, paredes });
+    }
+    contornos = contornosDoMapa.get(p);
+  }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
   ctx.fillStyle = css(paleta.terreno); ctx.fillRect(0, 0, w, h);
   ctx.setTransform(z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z);
   ctx.lineJoin = "round"; ctx.lineCap = "round";
   ctx.fillStyle = css(paleta.chao); ctx.strokeStyle = css(paleta.chao); ctx.lineWidth = 24;
-  ctx.beginPath();
-  for (const q of p.pisos) { ctx.moveTo(...q[0]); for (let i = 1; i < q.length; i++) ctx.lineTo(...q[i]); ctx.closePath(); }
-  ctx.fill(); ctx.stroke();
+  if (contornos) { ctx.fill(contornos.piso); ctx.stroke(contornos.piso); }
+  else { ctx.beginPath(); contornarPisos(ctx, p.pisos); ctx.fill(); ctx.stroke(); }
   const segundos = agora / 1000;
   // (o turbo só aparece onde tem pista: recortado pelo chão — pedido do usuário, 30/11)
-  if (p.turbos.length) { ctx.save(); ctx.beginPath(); for (const q of p.pisos) { ctx.moveTo(...q[0]); for (let i = 1; i < q.length; i++) ctx.lineTo(...q[i]); ctx.closePath(); } ctx.clip(); }
+  if (p.turbos.length) {
+    ctx.save();
+    if (contornos) ctx.clip(contornos.piso);
+    else { ctx.beginPath(); contornarPisos(ctx, p.pisos); ctx.clip(); }
+  }
   for (const t of p.turbos) {
     ctx.fillStyle = "rgba(245, 158, 11, 0.40)";
     ctx.beginPath(); t.poligono.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill();
@@ -388,9 +431,8 @@ function desenharSimples(sim, fracao, dpr, agora) {
   ctx.fillStyle = css(paleta.paredeTopo);
   for (const o of p.obstaculos) { ctx.beginPath(); o.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill(); }
   ctx.strokeStyle = css(paleta.paredeTopo); ctx.lineWidth = Math.max(10, 1.5 / cam.zoom);
-  ctx.beginPath();
-  for (const [x1, y1, x2, y2] of p.paredes) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
-  ctx.stroke();
+  if (contornos) ctx.stroke(contornos.paredes);
+  else { ctx.beginPath(); contornarParedes(ctx, p.paredes); ctx.stroke(); }
   ctx.fillStyle = css(paleta.posteTopo);
   ctx.beginPath();
   for (const [x, y, r] of p.postes) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
@@ -432,6 +474,16 @@ function desenharSimples(sim, fracao, dpr, agora) {
     }
   }
   if (sim.porteira && p.porteira) { ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(p.porteira[0], p.porteira[1]); ctx.lineTo(p.porteira[2], p.porteira[3]); ctx.stroke(); }
+  if (sim.mapaCaindo && sim.mapaCaindo.inicio !== null) {
+    // (02/12: no Simples também dá para ver a bolinha sumir no limbo.)
+    for (let i = sim.quedas.length - 1; i >= 0; i--) {
+      const q = sim.quedas[i], pos = posicaoDaQueda({ visual: VISUAL_PADRAO }, sim, q, fracao);
+      if (!pos) break;
+      ctx.globalAlpha = pos.alfa; ctx.fillStyle = CORES[sim.bolinhas[q.id].skin] || CORES[1];
+      ctx.beginPath(); ctx.arc(pos.x, pos.y, RAIO, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
   // as bolinhas (só a cor de cada uma); as do CANHÃO, no ar, por cima de
   // tudo, um pouco maiores e com a sombra no chão
   const voando = [];
