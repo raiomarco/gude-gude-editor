@@ -39,7 +39,7 @@ export function preparar({ pista, bolinhas, camera, passos, modo: m }) {
   teste.desenho = modo === "3d" ? criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema }) : null;
   desenhar = modo === "3d"
     ? (fracao, agora) => desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, teste.sim, fracao, agora)
-    : (fracao, agora) => desenharSimples(teste.sim, fracao, dpr, agora);
+    : (fracao, agora) => desenharSimples(teste.sim, fracao, dpr, agora, ctx);
   return { assinatura: assinatura(teste.sim), vivas: teste.sim.bolinhas.filter(b => b.viva).length, pose: cam };
 }
 

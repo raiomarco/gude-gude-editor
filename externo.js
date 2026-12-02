@@ -454,7 +454,7 @@ function quadro(agora) {
         mostrarAviso3d(`Continuando em 2D. ${detalhe}`);
       }
     }
-    if (teste.modo === "simples") desenharSimples(sim, fracao, dpr, agora);
+    if (teste.modo === "simples") desenharSimples(sim, fracao, dpr, agora, ctx);
     desenharBandeirasDoTeste(sim, dpr);
     // (o placar: só ícone + número; o nome de cada um fica na dica)
     $("teste-chegaram").textContent = sim.chegaram.length;
@@ -499,7 +499,7 @@ function caminhosDaPistaSimples(p) {
   return c;
 }
 // SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
-function desenharSimples(sim, fracao, dpr, agora) {
+function desenharSimples(sim, fracao, dpr, agora, ctx) {
   const p = teste.pista, paleta = paletaDoTema(p.tema), cam = teste.cam, z = cam.zoom * dpr, w = tela.width, h = tela.height;
   const caminhos = caminhosDaPistaSimples(p);
   ctx.setTransform(1, 0, 0, 1, 0, 0);

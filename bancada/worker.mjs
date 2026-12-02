@@ -141,7 +141,6 @@ async function provar() {
         const RAPIEROriginal = (await import(new URL("rapier2d-compat-0.14.0.es.js", original))).default;
         await Promise.all([RAPIER.init(), RAPIEROriginal.init()]);
         const geometria = montarPista(PISTAS_OFICIAIS[pista], { quantas: 1000 }).pista, opcoes = { quantas, semente };
-        const local = F.criarSimulacao(RAPIER, geometria, opcoes);
         const base = O.criarSimulacao(RAPIEROriginal, geometria, opcoes);
         const worker = new Worker(new URL("./teste-worker.js", location.href), { type: "module" });
         const pedir = (m, transferidos = []) => new Promise((resolver, rejeitar) => {
@@ -149,27 +148,47 @@ async function provar() {
           worker.onerror = rejeitar;
           worker.postMessage(m, transferidos);
         });
-        try {
-          let retrato = await pedir({ acao: "criar", pista: geometria, opcoes });
-          F.largar(local);
-          for (let k = 0; k < 600; k += 4) {
-            const { numeros } = retrato;
-            retrato = await pedir({ acao: "avancar", passos: 4, largarDepois: k === 0 ? 0 : null, numeros }, [numeros.buffer]);
-            for (let i = 0; i < 4; i++) F.passo(local);
-            // O retrato traz inclusive a posição do passo anterior, que o
-            // desenho precisa para interpolar quando o lote tem vários passos.
-            const campos = ["x", "y", "g", "ax", "ay", "ag"];
-            for (const b of local.bolinhas) for (let i = 0; i < campos.length; i++) {
-              if (b[campos[i]] !== retrato.numeros[b.id * 7 + i]) throw new Error(`Retrato divergente no passo ${retrato.passos}, bolinha ${b.id}, ${campos[i]}`);
+        async function compararRetrato(rodada) {
+          const local = F.criarSimulacao(RAPIER, geometria, opcoes);
+          try {
+            let retrato = await pedir({
+              acao: "criar", rodada, opcoes,
+              ...(rodada === 1 ? { pista: geometria } : { enviarGrade: false }),
+            });
+            if (rodada === 2 && "gradeDosPisos" in retrato) throw new Error("O Worker reenviou a grade no reinício.");
+            F.largar(local);
+            for (let k = 0; k < 600; k += 4) {
+              const { numeros } = retrato;
+              retrato = await pedir({ acao: "avancar", rodada, passos: 4, largarDepois: k === 0 ? 0 : null, numeros }, [numeros.buffer]);
+              for (let i = 0; i < 4; i++) F.passo(local);
+              // O desenho interpola a posição do passo anterior com a do atual.
+              const campos = ["x", "y", "g", "ax", "ay", "ag"];
+              for (const b of local.bolinhas) for (let i = 0; i < campos.length; i++) {
+                if (b[campos[i]] !== retrato.numeros[b.id * 7 + i]) throw new Error(`Retrato divergente na rodada ${rodada}, passo ${retrato.passos}, bolinha ${b.id}, ${campos[i]}`);
+              }
             }
+            const resposta = await pedir({ acao: "assinatura", rodada });
+            return { ...resposta, principal: F.assinatura(local) };
+          } finally {
+            F.liberar(local);
           }
-          const resposta = await pedir({ acao: "assinatura" });
+        }
+        try {
+          const resposta = await compararRetrato(1);
+          let reinicio;
+          if (pista === "cima4" && quantas === 1000) {
+            worker.postMessage({ acao: "liberar", rodada: 1 });
+            const outra = await compararRetrato(2);
+            if (outra.passos !== 600 || outra.assinatura !== resposta.assinatura || outra.assinatura !== outra.principal) {
+              throw new Error("Assinatura divergente após reaproveitar a preparação no Worker.");
+            }
+            reinicio = outra.assinatura;
+          }
           O.largar(base);
           for (let i = 0; i < resposta.passos; i++) O.passo(base);
-          return { pista, quantas, passos: resposta.passos, original: O.assinatura(base), principal: F.assinatura(local), worker: resposta.assinatura };
+          return { pista, quantas, passos: resposta.passos, original: O.assinatura(base), principal: resposta.principal, worker: resposta.assinatura, reinicio };
         } finally {
           worker.terminate();
-          F.liberar(local);
           O.liberar(base);
         }
       }, { original, pista, quantas, semente });

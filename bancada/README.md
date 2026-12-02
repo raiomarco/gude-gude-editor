@@ -703,3 +703,56 @@ PLAYWRIGHT_MODULE=/caminho/node_modules/playwright \
 ```
 
 O teste local serviu o site no subcaminho `/gude-gude-editor/` em `127.0.0.1`. Confirmou o primeiro quadro dos dois lados, a mesma hora de largada no passo 0, os oito contadores em movimento e assinaturas iguais no passo 60. Passou na Maratona com 1.000 bolinhas em modo simples e no Circuito Espacial com 200 em 3D e Worker no otimizado. Os dois casos rodaram sem isolamento de origem, erros de página ou pedidos externos. Conferência de arquivos contra `git archive` confirmou que o único blob mudado na cópia original é `externo.js`.
+
+## Integração otimizado — I2
+
+### A página antiga acoplava os dois testes
+
+No Chromium 157.0.8103.38 do surge, as marcas do `requestAnimationFrame` do original e do otimizado da página `df3b505` saíram com o mesmo PID e TID no rastreamento CDP. Os iframes da mesma origem dividiam a thread principal do renderer, inclusive com o Worker de física habilitado em um deles.
+
+Medi a Maratona (`cima4`) com 1.000 bolinhas, semente `123456789`, viewport de 1.280 × 1.000, DPR 1, Node na CPU 2 e Chromium nas CPUs 4–11. O Canvas 2D e o raster estavam acelerados na RTX 4090 Laptop via ANGLE/Vulkan. Na página antiga, o ensaio solo trocou o outro iframe por `about:blank` após a preparação, preservando tamanho e câmera. Fiz duas rodadas de 8 s por configuração, invertendo a ordem das três condições na segunda. Os valores são medianas das rodadas, cada rodada resumida pela mediana das últimas 16 leituras de sua janela móvel de 2 s. A GPU era compartilhada.
+
+| Visual | Worker no otimizado | Original FPS solo → junto | Otimizado FPS solo → junto | Original tempo real solo → junto | Otimizado tempo real solo → junto |
+|---|---|---:|---:|---:|---:|
+| Simples | Desligado | 15,3 → 9,6 (−37%) | 27,6 → 9,6 (−65%) | 91,3% → 64,1% | 100,0% → 64,1% |
+| Simples | Ligado | 13,6 → 10,5 (−23%) | 34,0 → 10,4 (−69%) | 85,4% → 69,9% | 100,0% → 69,6% |
+| 3D | Desligado | 28,1 → 10,6 (−62%) | 39,2 → 10,4 (−73%) | 100,0% → 70,4% | 100,0% → 69,5% |
+| 3D | Ligado | 27,3 → 13,5 (−51%) | 57,0 → 13,5 (−76%) | 99,6% → 84,6% | 100,0% → 83,0% |
+
+### Um de cada vez, com o mesmo trecho da corrida
+
+O padrão mede o original por 8 s após o primeiro quadro pronto. Remove o iframe e só então cria o do otimizado, no mesmo lugar e com a mesma configuração. O comparador usa quadros da largada até o quadro que contém a última assinatura comum dentro das duas janelas. Assim, se um lado se adiantar, a tabela compara a mesma parte da corrida. O tempo por quadro mede o callback de atualização e desenho. No Worker, o recebimento dos dados em outra tarefa fica fora desse contador. **Ao vivo** mantém a largada conjunta com aviso de disputa pela thread da aba.
+
+O teste `bancada/pages.mjs` rodou a página sob um subdiretório em loopback, com o mesmo navegador, afinidade e semente do ensaio anterior. Verificou a troca de iframes, as dimensões idênticas de 592 × 580, o motor selecionado, o cancelamento, a largada simultânea ao vivo e as assinaturas.
+
+Uma rodada da página por configuração, original → otimizado. O último passo comum foi 420 em todos os casos, com assinatura `2961b9f2`.
+
+| Visual | Worker no otimizado | FPS | Média (ms/quadro) | p95 (ms/quadro) | Tempo real | Duração do trecho (s) |
+|---|---|---:|---:|---:|---:|---:|
+| Simples | Desligado | 14,6 → 27,0 | 40,4 → 11,2 | 53,0 → 19,0 | 88,3% → 99,0% | 7,93 → 7,07 |
+| Simples | Ligado | 15,8 → 37,7 | 36,8 → 0,9 | 48,2 → 1,5 | 90,5% → 99,2% | 7,74 → 7,06 |
+| 3D | Desligado | 29,7 → 38,7 | 31,7 → 23,8 | 48,3 → 38,0 | 94,0% → 96,0% | 7,44 → 7,29 |
+| 3D | Ligado | 25,7 → 50,2 | 36,7 → 17,6 | 48,0 → 22,9 | 96,1% → 96,9% | 7,28 → 7,22 |
+
+### Recomeçar reaproveita a preparação do Worker
+
+O Worker guarda o Rapier carregado e a última pista que recebeu. A preparação usa o cache já existente da física, pela identidade da pista montada. Cada reinício cria um mundo e um retrato novos. As mensagens identificam a corrida para descartar retratos antigos. O ensaio de troca de pista registrou um único Worker, envio completo na primeira abertura e na troca, e três reinícios sem reenvio da pista. A saída para o editor encerra a simulação.
+
+Quatro pares na Maratona com 1.000 bolinhas. Medição no botão **Testar** (entrada com a pista oficial inteira) e no **Recomeçar**, até o botão **Largar** ficar habilitado, antes da próxima pintura. A referência desta medição é o otimizado da página `df3b505`. Tempos em ms, mediana [mín–máx].
+
+| Motor | Testar antes → depois | Recomeçar antes → depois |
+|---|---:|---:|
+| Thread principal | 594,2 [569,8–640,7] → 585,5 [574,3–608,9] | 22,5 [21,9–35,0] → 23,4 [21,3–33,7] |
+| Worker | 640,8 [563,7–684,2] → 686,8 [584,9–830,3] | 464,5 [455,2–534,0] → 23,4 [20,9–39,9] |
+
+O Worker reduziu a mediana de **Recomeçar** em 95%. Na primeira criação, as faixas se sobrepuseram.
+
+### Diagnóstico do Testar
+
+A correção da F13 entrou na thread principal e em `/otimizado/` da branch `pages`. A falha de abertura ou de execução do Worker aciona a thread principal com a mesma semente. Se a física também falhar lá, o Testar devolve o editor com o recado. O conteúdo de `original/` foi conferido contra `c0bf620`. A única diferença é o gancho em `externo.js`.
+
+No botão **Testar**, usei Grande Prêmio codificada, 200 bolinhas, os dois checkouts otimizados e as opções com e sem `?worker=1`. WebKit com perfil iPhone 13 e WebAssembly removido mostrou o recado sem pedir o Rapier. Chromium com HTTP 503 no módulo do Rapier mostrou o erro da carga e retornou ao editor. Com canvas temporário sem contexto, o jogo avisou **Continuando em 2D** e a corrida avançou. WebKit com `ctx.filter` ausente desenhou em 3D sem desfoque. Também foi verificada a recuperação quando o Worker falha na abertura ou após o clique de largada.
+
+O conferidor retornou **OK: tudo idêntico ao original** nos oito casos oficiais e nos seis extras. A bancada F4 comparou as assinaturas no passo 600 de `cima1` e `cima4`, com 200 e 1.000 bolinhas, no original, na thread principal e no Worker. As posições atual e anterior coincidiram a cada lote de quatro passos na comparação com o Worker. Na Maratona com 1.000 bolinhas, o reinício no mesmo Worker repetiu a assinatura `dda8fb80`.
+
+A bancada F2 comparou os bytes RGBA a partir de quadros congelados no passo 180, em modo simples e 3D. Foram **zero pixels diferentes** em 384 comparações a DPR 1 e 192 a DPR 2, somando Canvas acelerado e raster por software.
