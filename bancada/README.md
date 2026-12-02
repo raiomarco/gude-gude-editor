@@ -869,6 +869,86 @@ taskset -c 30,31 node bancada/conferir.mjs comparar . bancada/referencia-c0bf620
 
 O caminho local do Playwright pode ser configurado com `PLAYWRIGHT_CORE` e o navegador com `CHROMIUM`. Use `F16_SO_FOTOS=1` para rodar só a comparação visual e `F16_FOTOS=/caminho/das/fotos` para guardar os PNGs. O modo `navegador` imprime as cinco amostras de cada lado. O modo `igualdade` imprime os hashes dos resultados comparados.
 
+## F17 criação (02/12/2026)
+
+As cinco [pistas de estresse da F14](pistas-estresse/README.md) e a Maratona (`cima4`) foram montadas com o mesmo limite de 1.000 lugares do editor. Cada processo mede `montarPista` e `criarSimulacao` em separado, com 200 ou 1.000 bolinhas e semente `123456789`. A medição termina antes da largada. O RSS de pico do processo inclui o Node, as alocações do Wasm e toda a criação. O relógio começa depois dos imports, da leitura do JSON e de `Rapier.init()`. O pico vem de `VmHWM` no Linux, com `maxRSS` nas duas primeiras amostras da Longa/200 (original e otimizado).
+
+No surge (i9-13980HX, Node v26.13.1), usamos a CPU 1 para as três versões. O original veio de `c0bf620` e o otimizado de `213c675`. Foram três rodadas na Longa e cinco nas demais pistas, por lotação, com a ordem das três versões alternada entre rodadas e processo novo em cada amostra. [Medições brutas](criacao-surge-2026-12-02.jsonl).
+
+Foram 168 amostras. A CPU irmã (0) passou 95,2% do tempo ociosa durante os processos, pelos deltas de `/proc/stat`.
+
+Tempos em segundos. Cada coluna de tempo traz as medianas independentes de montar / simulação / total. Para a memória, o valor de cada versão é a mediana dos picos de RSS em MiB, com o maior pico observado entre parênteses.
+
+| Pista | Bolinhas | Original (s) | Otimizado (s) | F17 (s) | RSS original / otimizado / F17 (MiB) |
+|---|---:|---:|---:|---:|---:|
+| Tudo caro | 200 | 0,265 / 9,491 / 9,765 | 0,244 / 0,669 / 0,913 | 0,234 / 0,394 / 0,637 | 291 (293) / 261 (263) / 239 (239) |
+| Tudo caro | 1000 | 0,245 / 9,218 / 9,562 | 0,254 / 0,861 / 1,116 | 0,261 / 0,421 / 0,683 | 292 (294) / 261 (262) / 239 (240) |
+| Longa | 200 | 1,182 / 121,975 / 123,157 | 1,208 / 4,913 / 6,121 | 0,436 / 1,981 / 2,418 | 3381 (3446) / 719 (728) / 613 (614) |
+| Longa | 1000 | 1,129 / 130,064 / 131,366 | 1,208 / 5,143 / 6,352 | 0,518 / 2,102 / 2,631 | 3156 (3292) / 726 (729) / 613 (614) |
+| Diagonal | 200 | 0,131 / 22,259 / 22,390 | 0,129 / 1,149 / 1,269 | 0,031 / 0,475 / 0,503 | 3564 (3613) / 354 (359) / 210 (213) |
+| Diagonal | 1000 | 0,130 / 20,720 / 20,860 | 0,144 / 1,205 / 1,354 | 0,028 / 0,475 / 0,503 | 3462 (3517) / 355 (356) / 212 (213) |
+| Roletas | 200 | 0,187 / 8,075 / 8,264 | 0,194 / 0,702 / 0,892 | 0,175 / 0,408 / 0,579 | 228 (232) / 238 (245) / 229 (230) |
+| Roletas | 1000 | 0,202 / 8,027 / 8,231 | 0,193 / 0,691 / 0,885 | 0,180 / 0,398 / 0,574 | 235 (239) / 246 (248) / 229 (231) |
+| Funis | 200 | 0,222 / 11,225 / 11,455 | 0,228 / 0,782 / 1,010 | 0,225 / 0,372 / 0,598 | 256 (262) / 254 (256) / 240 (243) |
+| Funis | 1000 | 0,230 / 11,213 / 11,427 | 0,227 / 0,773 / 0,998 | 0,219 / 0,409 / 0,625 | 259 (264) / 256 (259) / 240 (244) |
+| cima4 | 200 | 0,193 / 4,738 / 4,921 | 0,192 / 0,559 / 0,751 | 0,154 / 0,329 / 0,493 | 260 (264) / 224 (228) / 197 (200) |
+| cima4 | 1000 | 0,184 / 4,868 / 5,052 | 0,178 / 0,589 / 0,767 | 0,158 / 0,347 / 0,504 | 264 (265) / 237 (239) / 203 (206) |
+
+A F17 reduziu a mediana da criação em 30% a 63% frente ao otimizado. Com 1.000 bolinhas, a Longa foi de 6,35 s para 2,63 s e a Diagonal de 1,35 s para 0,50 s.
+
+Para repetir uma amostra na CPU 1, use a mesma bancada para os três checkouts.
+
+```sh
+taskset -c 1 node bancada/criacao.mjs /caminho/original longa 1000
+taskset -c 1 node bancada/criacao.mjs /caminho/otimizado longa 1000
+taskset -c 1 node bancada/criacao.mjs . longa 1000
+```
+
+### Onde estava o tempo no `otimizado`
+
+Perfis frios com 1.000 bolinhas. `montarPista` + `criarSimulacao` levaram 1.260 + 4.912 ms na Longa e 135 + 1.094 ms na Diagonal nos processos perfilados. A tabela usa tempo amostrado por pilha, em ms. Coleta de lixo e inicialização aparecem à parte. As amostras de `createCollider` incluem JS e Wasm.
+
+| Etapa amostrada | Longa | Diagonal |
+|---|---:|---:|
+| Grade fina (`montarCelulas`) | 3.321 (53%) | 686 (52%) |
+| Grades grossas de zona, piso e turbo | 456 | 50 |
+| Grade das paredes no motor | 185 | 116 |
+| Lados das paredes na montagem | 252 | 59 |
+| Cruzamentos entre blocos na montagem | 656 | < 1 amostra |
+| Geometria da tartaruga/blocos | 5 | 2 |
+| Transformações, encaixes e restante da montagem | 168 | 23 |
+| Rapier, colisores de parede e porteira | 92 | 4 |
+| Rapier, outros colisores | 11 | 7 |
+| Rapier, criação de corpos | 4 | 6 |
+| Quadrados das peças | 4 | 2 |
+| Pontas das paredes | 3 | < 1 amostra |
+| Restante da criação | 213 | 40 |
+| Coletor | 788 | 229 |
+| Imports, inicialização, bancada e ociosidade | 106 | 98 |
+
+`distanciaAoSegmento` sozinha apareceu em 34% das amostras de cada pista. `ligarPecasPerto` só entra em `passo`. A versão original guardava os quadrados em `guardarPeca`, e o `otimizado` os monta em `quadradosDaPeca` na preparação. O Rapier 2D JS 0.14.0 expõe um descritor por chamada em `World`, `ColliderSet` e na interface Wasm. A API dessa versão não oferece inserção em lote. [World](https://unpkg.com/@dimforge/rapier2d-compat@0.14.0/pipeline/world.d.ts) · [ColliderSet](https://unpkg.com/@dimforge/rapier2d-compat@0.14.0/geometry/collider_set.d.ts) · [Wasm](https://unpkg.com/@dimforge/rapier2d-compat@0.14.0/rapier_wasm2d.d.ts).
+
+```sh
+taskset -c 1 node --cpu-prof --cpu-prof-name=longa.cpuprofile bancada/criacao.mjs /caminho/otimizado longa 1000
+node bancada/top.mjs longa.cpuprofile --criacao
+```
+
+### O que mudou na criação
+
+- Piso e zona reaproveitam a transformação quando saem do mesmo polígono. A grade fina faz uma conta por contorno e centro de célula. Os segmentos que podem estar perto usam a projeção e o `Math.hypot` de sempre, com rejeição antecipada pelos resíduos em X e Y. As listas de piso e de zona continuam com as folgas próprias.
+- As grades grossas calculam os limites uma vez por polígono. Para paredes com caixa grande nos dois eixos, a montagem e o motor guardam intervalos de linhas por coluna. Uma consulta resolve os mesmos índices da célula, na ordem original, e guarda o resultado ao encontrar uma parede da faixa. A Diagonal tinha 533.603 chaves na grade de paredes do motor antes da compressão.
+- A busca de encaixes e o laço de pares de blocos ainda são quadráticos no número de blocos. Na Longa, o custo maior vinha dos pares de polígonos dentro de caixas de blocos sobrepostas. A montagem agora reaproveita os polígonos encolhidos e descarta pares com caixas de polígonos disjuntas antes de procurar cruzamentos. A F12 já cortava a grade fina da caixa inteira da pista. O trabalho que resta nessa grade percorre as células finas das caixas de cada zona ou piso.
+
+### Conferência
+
+As três referências do original deram **OK: tudo idêntico ao original** (8 casos oficiais, 6 extras e 10 de estresse). A comparação antes do passo 1 entre `213c675` e F17 conferiu as 12 pistas das referências, com geometria, células finas, listas de paredes, descritores, ordem, handles e bytes do snapshot do Rapier iguais. Na Longa foram 67.420 criações de corpo ou colisor. Os descritores, a ordem, os handles e os snapshots também bateram nas 12 pistas com `c0bf620`. Nessa checagem isolada, um gancho em `montarCelulas` no original pulou a grade fina, que só é consultada a partir de `passo`. Um ensaio adicional conferiu 81 montagens (23 com sobreposição) e 111.690 consultas de parede, incluindo chaves negativas, colisões de chave e células vazias.
+
+```sh
+for ref in bancada/referencia-c0bf620{,-extra,-estresse}.json; do
+  node bancada/conferir.mjs comparar . "$ref"
+done
+node bancada/conferir-criacao.mjs /caminho/otimizado . diagonal
+
 ## Integração otimizado — I3
 
 02/12/2026, surge. A partir da I2 (`cf0f375`), entraram a F16 (`1868c92`) e a F15 (`8678d1d`). O Testar reaproveita a análise completa do editor pela chave da pista e conserva o diagnóstico e o cache da I2. A leitura da velocidade nos choques usa o auxiliar da F1. O Worker manda a lista atual de clarões e o contador acumulado. O conferidor guarda o histórico dos choques na prova extra e mantém a leitura das referências do jogo original.

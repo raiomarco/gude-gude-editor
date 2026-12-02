@@ -1,0 +1,2606 @@
+{
+  "nome": "Estresse - Diagonal",
+  "autor": "Bancada",
+  "tema": "classico",
+  "modo": "cima",
+  "blocos": [
+    {
+      "id": 1,
+      "tipo": "comeco",
+      "x": -199900,
+      "y": -199900,
+      "espelhado": false,
+      "params": {
+        "largura": 1400,
+        "corredor": 600,
+        "saida": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 2,
+      "tipo": "reta",
+      "x": -198782.771,
+      "y": -198782.771,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 3,
+      "tipo": "reta",
+      "x": -196767.517,
+      "y": -196767.517,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 4,
+      "tipo": "reta",
+      "x": -194752.263,
+      "y": -194752.263,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 5,
+      "tipo": "reta",
+      "x": -192737.009,
+      "y": -192737.009,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 6,
+      "tipo": "reta",
+      "x": -190721.755,
+      "y": -190721.755,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 7,
+      "tipo": "reta",
+      "x": -188706.501,
+      "y": -188706.501,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 8,
+      "tipo": "reta",
+      "x": -186691.247,
+      "y": -186691.247,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 9,
+      "tipo": "reta",
+      "x": -184675.993,
+      "y": -184675.993,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 10,
+      "tipo": "reta",
+      "x": -182660.739,
+      "y": -182660.739,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 11,
+      "tipo": "reta",
+      "x": -180645.485,
+      "y": -180645.485,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 12,
+      "tipo": "reta",
+      "x": -178630.231,
+      "y": -178630.231,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 13,
+      "tipo": "reta",
+      "x": -176614.977,
+      "y": -176614.977,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 14,
+      "tipo": "reta",
+      "x": -174599.723,
+      "y": -174599.723,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 15,
+      "tipo": "reta",
+      "x": -172584.469,
+      "y": -172584.469,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 16,
+      "tipo": "reta",
+      "x": -170569.215,
+      "y": -170569.215,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 17,
+      "tipo": "reta",
+      "x": -168553.961,
+      "y": -168553.961,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 18,
+      "tipo": "reta",
+      "x": -166538.707,
+      "y": -166538.707,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 19,
+      "tipo": "reta",
+      "x": -164523.453,
+      "y": -164523.453,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 20,
+      "tipo": "reta",
+      "x": -162508.199,
+      "y": -162508.199,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 21,
+      "tipo": "reta",
+      "x": -160492.945,
+      "y": -160492.945,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 22,
+      "tipo": "reta",
+      "x": -158477.691,
+      "y": -158477.691,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 23,
+      "tipo": "reta",
+      "x": -156462.437,
+      "y": -156462.437,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 24,
+      "tipo": "reta",
+      "x": -154447.183,
+      "y": -154447.183,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 25,
+      "tipo": "reta",
+      "x": -152431.929,
+      "y": -152431.929,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 26,
+      "tipo": "reta",
+      "x": -150416.675,
+      "y": -150416.675,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 27,
+      "tipo": "reta",
+      "x": -148401.421,
+      "y": -148401.421,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 28,
+      "tipo": "reta",
+      "x": -146386.167,
+      "y": -146386.167,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 29,
+      "tipo": "reta",
+      "x": -144370.913,
+      "y": -144370.913,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 30,
+      "tipo": "reta",
+      "x": -142355.659,
+      "y": -142355.659,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 31,
+      "tipo": "reta",
+      "x": -140340.405,
+      "y": -140340.405,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 32,
+      "tipo": "reta",
+      "x": -138325.151,
+      "y": -138325.151,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 33,
+      "tipo": "reta",
+      "x": -136309.897,
+      "y": -136309.897,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 34,
+      "tipo": "reta",
+      "x": -134294.643,
+      "y": -134294.643,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 35,
+      "tipo": "reta",
+      "x": -132279.389,
+      "y": -132279.389,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 36,
+      "tipo": "reta",
+      "x": -130264.135,
+      "y": -130264.135,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 37,
+      "tipo": "reta",
+      "x": -128248.881,
+      "y": -128248.881,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 38,
+      "tipo": "reta",
+      "x": -126233.627,
+      "y": -126233.627,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 39,
+      "tipo": "reta",
+      "x": -124218.373,
+      "y": -124218.373,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 40,
+      "tipo": "reta",
+      "x": -122203.119,
+      "y": -122203.119,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 41,
+      "tipo": "reta",
+      "x": -120187.865,
+      "y": -120187.865,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 42,
+      "tipo": "reta",
+      "x": -118172.611,
+      "y": -118172.611,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 43,
+      "tipo": "reta",
+      "x": -116157.357,
+      "y": -116157.357,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 44,
+      "tipo": "reta",
+      "x": -114142.103,
+      "y": -114142.103,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 45,
+      "tipo": "reta",
+      "x": -112126.849,
+      "y": -112126.849,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 46,
+      "tipo": "reta",
+      "x": -110111.595,
+      "y": -110111.595,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 47,
+      "tipo": "reta",
+      "x": -108096.341,
+      "y": -108096.341,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 48,
+      "tipo": "reta",
+      "x": -106081.087,
+      "y": -106081.087,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 49,
+      "tipo": "reta",
+      "x": -104065.833,
+      "y": -104065.833,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 50,
+      "tipo": "reta",
+      "x": -102050.579,
+      "y": -102050.579,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 51,
+      "tipo": "reta",
+      "x": -100035.325,
+      "y": -100035.325,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 52,
+      "tipo": "reta",
+      "x": -98020.071,
+      "y": -98020.071,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 53,
+      "tipo": "reta",
+      "x": -96004.817,
+      "y": -96004.817,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 54,
+      "tipo": "reta",
+      "x": -93989.563,
+      "y": -93989.563,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 55,
+      "tipo": "reta",
+      "x": -91974.309,
+      "y": -91974.309,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 56,
+      "tipo": "reta",
+      "x": -89959.055,
+      "y": -89959.055,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 57,
+      "tipo": "reta",
+      "x": -87943.801,
+      "y": -87943.801,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 58,
+      "tipo": "reta",
+      "x": -85928.547,
+      "y": -85928.547,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 59,
+      "tipo": "reta",
+      "x": -83913.293,
+      "y": -83913.293,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 60,
+      "tipo": "reta",
+      "x": -81898.039,
+      "y": -81898.039,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 61,
+      "tipo": "reta",
+      "x": -79882.785,
+      "y": -79882.785,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 62,
+      "tipo": "reta",
+      "x": -77867.531,
+      "y": -77867.531,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 63,
+      "tipo": "reta",
+      "x": -75852.277,
+      "y": -75852.277,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 64,
+      "tipo": "reta",
+      "x": -73837.023,
+      "y": -73837.023,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 65,
+      "tipo": "reta",
+      "x": -71821.769,
+      "y": -71821.769,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 66,
+      "tipo": "reta",
+      "x": -69806.515,
+      "y": -69806.515,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 67,
+      "tipo": "reta",
+      "x": -67791.261,
+      "y": -67791.261,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 68,
+      "tipo": "reta",
+      "x": -65776.007,
+      "y": -65776.007,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 69,
+      "tipo": "reta",
+      "x": -63760.753,
+      "y": -63760.753,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 70,
+      "tipo": "reta",
+      "x": -61745.499,
+      "y": -61745.499,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 71,
+      "tipo": "reta",
+      "x": -59730.245,
+      "y": -59730.245,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 72,
+      "tipo": "reta",
+      "x": -57714.991,
+      "y": -57714.991,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 73,
+      "tipo": "reta",
+      "x": -55699.737,
+      "y": -55699.737,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 74,
+      "tipo": "reta",
+      "x": -53684.483,
+      "y": -53684.483,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 75,
+      "tipo": "reta",
+      "x": -51669.229,
+      "y": -51669.229,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 76,
+      "tipo": "reta",
+      "x": -49653.975,
+      "y": -49653.975,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 77,
+      "tipo": "reta",
+      "x": -47638.721,
+      "y": -47638.721,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 78,
+      "tipo": "reta",
+      "x": -45623.467,
+      "y": -45623.467,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 79,
+      "tipo": "reta",
+      "x": -43608.213,
+      "y": -43608.213,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 80,
+      "tipo": "reta",
+      "x": -41592.959,
+      "y": -41592.959,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 81,
+      "tipo": "reta",
+      "x": -39577.705,
+      "y": -39577.705,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 82,
+      "tipo": "reta",
+      "x": -37562.451,
+      "y": -37562.451,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 83,
+      "tipo": "reta",
+      "x": -35547.197,
+      "y": -35547.197,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 84,
+      "tipo": "reta",
+      "x": -33531.943,
+      "y": -33531.943,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 85,
+      "tipo": "reta",
+      "x": -31516.689,
+      "y": -31516.689,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 86,
+      "tipo": "reta",
+      "x": -29501.435,
+      "y": -29501.435,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 87,
+      "tipo": "reta",
+      "x": -27486.181,
+      "y": -27486.181,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 88,
+      "tipo": "reta",
+      "x": -25470.927,
+      "y": -25470.927,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 89,
+      "tipo": "reta",
+      "x": -23455.673,
+      "y": -23455.673,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 90,
+      "tipo": "reta",
+      "x": -21440.419,
+      "y": -21440.419,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 91,
+      "tipo": "reta",
+      "x": -19425.165,
+      "y": -19425.165,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 92,
+      "tipo": "reta",
+      "x": -17409.911,
+      "y": -17409.911,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 93,
+      "tipo": "reta",
+      "x": -15394.657,
+      "y": -15394.657,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 94,
+      "tipo": "reta",
+      "x": -13379.403,
+      "y": -13379.403,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 95,
+      "tipo": "reta",
+      "x": -11364.149,
+      "y": -11364.149,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 96,
+      "tipo": "reta",
+      "x": -9348.895,
+      "y": -9348.895,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 97,
+      "tipo": "reta",
+      "x": -7333.641,
+      "y": -7333.641,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 98,
+      "tipo": "reta",
+      "x": -5318.387,
+      "y": -5318.387,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 99,
+      "tipo": "reta",
+      "x": -3303.133,
+      "y": -3303.133,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 100,
+      "tipo": "reta",
+      "x": -1287.879,
+      "y": -1287.879,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 101,
+      "tipo": "reta",
+      "x": 727.375,
+      "y": 727.375,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 102,
+      "tipo": "reta",
+      "x": 2742.629,
+      "y": 2742.629,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 103,
+      "tipo": "reta",
+      "x": 4757.883,
+      "y": 4757.883,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 104,
+      "tipo": "reta",
+      "x": 6773.137,
+      "y": 6773.137,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 105,
+      "tipo": "reta",
+      "x": 8788.391,
+      "y": 8788.391,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 106,
+      "tipo": "reta",
+      "x": 10803.645,
+      "y": 10803.645,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 107,
+      "tipo": "reta",
+      "x": 12818.899,
+      "y": 12818.899,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 108,
+      "tipo": "reta",
+      "x": 14834.153,
+      "y": 14834.153,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 109,
+      "tipo": "reta",
+      "x": 16849.407,
+      "y": 16849.407,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 110,
+      "tipo": "reta",
+      "x": 18864.661,
+      "y": 18864.661,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 111,
+      "tipo": "reta",
+      "x": 20879.915,
+      "y": 20879.915,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 112,
+      "tipo": "reta",
+      "x": 22895.169,
+      "y": 22895.169,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 113,
+      "tipo": "reta",
+      "x": 24910.423,
+      "y": 24910.423,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 114,
+      "tipo": "reta",
+      "x": 26925.677,
+      "y": 26925.677,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 115,
+      "tipo": "reta",
+      "x": 28940.931,
+      "y": 28940.931,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 116,
+      "tipo": "reta",
+      "x": 30956.185,
+      "y": 30956.185,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 117,
+      "tipo": "reta",
+      "x": 32971.439,
+      "y": 32971.439,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 118,
+      "tipo": "reta",
+      "x": 34986.693,
+      "y": 34986.693,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 119,
+      "tipo": "reta",
+      "x": 37001.947,
+      "y": 37001.947,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 120,
+      "tipo": "reta",
+      "x": 39017.201,
+      "y": 39017.201,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 121,
+      "tipo": "reta",
+      "x": 41032.455,
+      "y": 41032.455,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 122,
+      "tipo": "reta",
+      "x": 43047.709,
+      "y": 43047.709,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 123,
+      "tipo": "reta",
+      "x": 45062.963,
+      "y": 45062.963,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 124,
+      "tipo": "reta",
+      "x": 47078.217,
+      "y": 47078.217,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 125,
+      "tipo": "reta",
+      "x": 49093.471,
+      "y": 49093.471,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 126,
+      "tipo": "reta",
+      "x": 51108.725,
+      "y": 51108.725,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 127,
+      "tipo": "reta",
+      "x": 53123.979,
+      "y": 53123.979,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 128,
+      "tipo": "reta",
+      "x": 55139.233,
+      "y": 55139.233,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 129,
+      "tipo": "reta",
+      "x": 57154.487,
+      "y": 57154.487,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 130,
+      "tipo": "reta",
+      "x": 59169.741,
+      "y": 59169.741,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 131,
+      "tipo": "reta",
+      "x": 61184.995,
+      "y": 61184.995,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 132,
+      "tipo": "reta",
+      "x": 63200.249,
+      "y": 63200.249,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 133,
+      "tipo": "reta",
+      "x": 65215.503,
+      "y": 65215.503,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 134,
+      "tipo": "reta",
+      "x": 67230.757,
+      "y": 67230.757,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 135,
+      "tipo": "reta",
+      "x": 69246.011,
+      "y": 69246.011,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 136,
+      "tipo": "reta",
+      "x": 71261.265,
+      "y": 71261.265,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 137,
+      "tipo": "reta",
+      "x": 73276.519,
+      "y": 73276.519,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 138,
+      "tipo": "reta",
+      "x": 75291.773,
+      "y": 75291.773,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 139,
+      "tipo": "reta",
+      "x": 77307.027,
+      "y": 77307.027,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 140,
+      "tipo": "reta",
+      "x": 79322.281,
+      "y": 79322.281,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 141,
+      "tipo": "reta",
+      "x": 81337.535,
+      "y": 81337.535,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 142,
+      "tipo": "reta",
+      "x": 83352.789,
+      "y": 83352.789,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 143,
+      "tipo": "reta",
+      "x": 85368.043,
+      "y": 85368.043,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 144,
+      "tipo": "reta",
+      "x": 87383.297,
+      "y": 87383.297,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 145,
+      "tipo": "reta",
+      "x": 89398.551,
+      "y": 89398.551,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 146,
+      "tipo": "reta",
+      "x": 91413.805,
+      "y": 91413.805,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 147,
+      "tipo": "reta",
+      "x": 93429.059,
+      "y": 93429.059,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 148,
+      "tipo": "reta",
+      "x": 95444.313,
+      "y": 95444.313,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 149,
+      "tipo": "reta",
+      "x": 97459.567,
+      "y": 97459.567,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 150,
+      "tipo": "reta",
+      "x": 99474.821,
+      "y": 99474.821,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 151,
+      "tipo": "reta",
+      "x": 101490.075,
+      "y": 101490.075,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 152,
+      "tipo": "reta",
+      "x": 103505.329,
+      "y": 103505.329,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 153,
+      "tipo": "reta",
+      "x": 105520.583,
+      "y": 105520.583,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 154,
+      "tipo": "reta",
+      "x": 107535.837,
+      "y": 107535.837,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 155,
+      "tipo": "reta",
+      "x": 109551.091,
+      "y": 109551.091,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 156,
+      "tipo": "reta",
+      "x": 111566.345,
+      "y": 111566.345,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2850,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 157,
+      "tipo": "reta",
+      "x": 113581.599,
+      "y": 113581.599,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 158,
+      "tipo": "reta",
+      "x": 115589.782,
+      "y": 115589.782,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 159,
+      "tipo": "reta",
+      "x": 117597.965,
+      "y": 117597.965,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 160,
+      "tipo": "reta",
+      "x": 119606.148,
+      "y": 119606.148,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 161,
+      "tipo": "reta",
+      "x": 121614.331,
+      "y": 121614.331,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 162,
+      "tipo": "reta",
+      "x": 123622.514,
+      "y": 123622.514,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 163,
+      "tipo": "reta",
+      "x": 125630.697,
+      "y": 125630.697,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 164,
+      "tipo": "reta",
+      "x": 127638.88,
+      "y": 127638.88,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 165,
+      "tipo": "reta",
+      "x": 129647.063,
+      "y": 129647.063,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 166,
+      "tipo": "reta",
+      "x": 131655.246,
+      "y": 131655.246,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 167,
+      "tipo": "reta",
+      "x": 133663.429,
+      "y": 133663.429,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 168,
+      "tipo": "reta",
+      "x": 135671.612,
+      "y": 135671.612,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 169,
+      "tipo": "reta",
+      "x": 137679.795,
+      "y": 137679.795,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 170,
+      "tipo": "reta",
+      "x": 139687.978,
+      "y": 139687.978,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 171,
+      "tipo": "reta",
+      "x": 141696.161,
+      "y": 141696.161,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 172,
+      "tipo": "reta",
+      "x": 143704.344,
+      "y": 143704.344,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 173,
+      "tipo": "reta",
+      "x": 145712.527,
+      "y": 145712.527,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 174,
+      "tipo": "reta",
+      "x": 147720.71,
+      "y": 147720.71,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 175,
+      "tipo": "reta",
+      "x": 149728.893,
+      "y": 149728.893,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 176,
+      "tipo": "reta",
+      "x": 151737.076,
+      "y": 151737.076,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 177,
+      "tipo": "reta",
+      "x": 153745.259,
+      "y": 153745.259,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 178,
+      "tipo": "reta",
+      "x": 155753.442,
+      "y": 155753.442,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 179,
+      "tipo": "reta",
+      "x": 157761.625,
+      "y": 157761.625,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 180,
+      "tipo": "reta",
+      "x": 159769.808,
+      "y": 159769.808,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 181,
+      "tipo": "reta",
+      "x": 161777.991,
+      "y": 161777.991,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 182,
+      "tipo": "reta",
+      "x": 163786.174,
+      "y": 163786.174,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 183,
+      "tipo": "reta",
+      "x": 165794.357,
+      "y": 165794.357,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 184,
+      "tipo": "reta",
+      "x": 167802.54,
+      "y": 167802.54,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 185,
+      "tipo": "reta",
+      "x": 169810.723,
+      "y": 169810.723,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 186,
+      "tipo": "reta",
+      "x": 171818.906,
+      "y": 171818.906,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 187,
+      "tipo": "reta",
+      "x": 173827.089,
+      "y": 173827.089,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 188,
+      "tipo": "reta",
+      "x": 175835.272,
+      "y": 175835.272,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 189,
+      "tipo": "reta",
+      "x": 177843.455,
+      "y": 177843.455,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 190,
+      "tipo": "reta",
+      "x": 179851.638,
+      "y": 179851.638,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 191,
+      "tipo": "reta",
+      "x": 181859.821,
+      "y": 181859.821,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 192,
+      "tipo": "reta",
+      "x": 183868.004,
+      "y": 183868.004,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 193,
+      "tipo": "reta",
+      "x": 185876.187,
+      "y": 185876.187,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 194,
+      "tipo": "reta",
+      "x": 187884.37,
+      "y": 187884.37,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 195,
+      "tipo": "reta",
+      "x": 189892.553,
+      "y": 189892.553,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 196,
+      "tipo": "reta",
+      "x": 191900.736,
+      "y": 191900.736,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 197,
+      "tipo": "reta",
+      "x": 193908.919,
+      "y": 193908.919,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 198,
+      "tipo": "reta",
+      "x": 195917.102,
+      "y": 195917.102,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 199,
+      "tipo": "reta",
+      "x": 197925.285,
+      "y": 197925.285,
+      "espelhado": false,
+      "params": {
+        "comprimento": 2840,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 45
+      }
+    },
+    {
+      "id": 200,
+      "tipo": "final",
+      "x": 199933.468,
+      "y": 199933.468,
+      "espelhado": false,
+      "params": {
+        "corredor": 600,
+        "giro": 45
+      }
+    }
+  ]
+}

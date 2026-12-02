@@ -5,12 +5,13 @@
 // uso:
 //   node bancada/conferir.mjs gravar   <repo> <saida.json>  [pistas] [bolinhas] [segundos] [K]
 //   node bancada/conferir.mjs gravar-extra <repo> <saida.json> pista/bolinhas/segundos[/K][@final] [...]
+//   node bancada/conferir.mjs gravar-extra <repo> <saida.json> estresse
 //   node bancada/conferir.mjs comparar <repo> <ref.json>
 // padrão: cima1,cima2,cima3,cima4  200,1000  60 s  K=60 (um resumo por segundo de corrida)
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
-import { montarPistaDaBancada, PISTAS_PADRAO, SEMENTE } from "./pista.mjs";
+import { montarPistaDaBancada, PISTAS_ESTRESSE, PISTAS_PADRAO, SEMENTE } from "./pista.mjs";
 
 const [modo, repoArg, arq, ...args] = process.argv.slice(2);
 if (!["gravar", "gravar-extra", "comparar"].includes(modo) || !repoArg || !arq ||
@@ -26,13 +27,16 @@ if (ref?.versao !== undefined && ref.versao !== 2) throw new Error(`Versão de r
 const extra = modo === "gravar-extra" || ref?.versao === 2;
 const [pistasArg = PISTAS_PADRAO, nsArg = "200,1000", segArg = "60", kArg = "60"] = args;
 const config = extra ? { versao: 2 } : {
-  pistas: ref?.pistas ?? pistasArg.split(","),
+  pistas: ref?.pistas ?? (pistasArg === "estresse" ? PISTAS_ESTRESSE : pistasArg.split(",")),
   bolinhas: ref?.bolinhas ?? nsArg.split(",").map(Number),
   segundos: ref?.segundos ?? Number(segArg),
   K: ref?.K ?? Number(kArg),
 };
+const specs = args.length === 1 && pistasArg === "estresse"
+  ? PISTAS_ESTRESSE.flatMap((id) => [`${id}/200/60`, `${id}/1000/60`])
+  : args;
 const casos = extra
-  ? ref?.casos ?? args.map((spec) => {
+  ? ref?.casos ?? specs.map((spec) => {
     const m = /^([a-z0-9-]+)\/(\d+)\/(\d+)(?:\/(\d+))?(?:@(final))?$/.exec(spec);
     if (!m) throw new Error(`Caso inválido: ${spec} (use pista/bolinhas/segundos[/K][@final])`);
     const [, pista, n, s, K = "60", checkpoint] = m;
