@@ -1,0 +1,3398 @@
+{
+  "nome": "Estresse - Roletas",
+  "autor": "Bancada",
+  "tema": "classico",
+  "modo": "cima",
+  "blocos": [
+    {
+      "id": 1,
+      "tipo": "comeco",
+      "x": -193000,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "largura": 1400,
+        "corredor": 160,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 2,
+      "tipo": "roleta",
+      "x": -191420,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 3,
+      "tipo": "roleta",
+      "x": -189580,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 4,
+      "tipo": "roleta",
+      "x": -187740,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 5,
+      "tipo": "roleta",
+      "x": -185900,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 6,
+      "tipo": "roleta",
+      "x": -184060,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 7,
+      "tipo": "roleta",
+      "x": -182220,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 8,
+      "tipo": "roleta",
+      "x": -180380,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 9,
+      "tipo": "roleta",
+      "x": -178540,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 10,
+      "tipo": "roleta",
+      "x": -176700,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 11,
+      "tipo": "roleta",
+      "x": -174860,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 12,
+      "tipo": "roleta",
+      "x": -173020,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 13,
+      "tipo": "roleta",
+      "x": -171180,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 14,
+      "tipo": "roleta",
+      "x": -169340,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 15,
+      "tipo": "roleta",
+      "x": -167500,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 16,
+      "tipo": "roleta",
+      "x": -165660,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 17,
+      "tipo": "roleta",
+      "x": -163820,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 18,
+      "tipo": "roleta",
+      "x": -161980,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 19,
+      "tipo": "roleta",
+      "x": -160140,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 20,
+      "tipo": "roleta",
+      "x": -158300,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 21,
+      "tipo": "roleta",
+      "x": -156460,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 22,
+      "tipo": "roleta",
+      "x": -154620,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 23,
+      "tipo": "roleta",
+      "x": -152780,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 24,
+      "tipo": "roleta",
+      "x": -150940,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 25,
+      "tipo": "roleta",
+      "x": -149100,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 26,
+      "tipo": "roleta",
+      "x": -147260,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 27,
+      "tipo": "roleta",
+      "x": -145420,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 28,
+      "tipo": "roleta",
+      "x": -143580,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 29,
+      "tipo": "roleta",
+      "x": -141740,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 30,
+      "tipo": "roleta",
+      "x": -139900,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 31,
+      "tipo": "roleta",
+      "x": -138060,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 32,
+      "tipo": "roleta",
+      "x": -136220,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 33,
+      "tipo": "roleta",
+      "x": -134380,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 34,
+      "tipo": "roleta",
+      "x": -132540,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 35,
+      "tipo": "roleta",
+      "x": -130700,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 36,
+      "tipo": "roleta",
+      "x": -128860,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 37,
+      "tipo": "roleta",
+      "x": -127020,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 38,
+      "tipo": "roleta",
+      "x": -125180,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 39,
+      "tipo": "roleta",
+      "x": -123340,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 40,
+      "tipo": "roleta",
+      "x": -121500,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 41,
+      "tipo": "roleta",
+      "x": -119660,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 42,
+      "tipo": "roleta",
+      "x": -117820,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 43,
+      "tipo": "roleta",
+      "x": -115980,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 44,
+      "tipo": "roleta",
+      "x": -114140,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 45,
+      "tipo": "roleta",
+      "x": -112300,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 46,
+      "tipo": "roleta",
+      "x": -110460,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 47,
+      "tipo": "roleta",
+      "x": -108620,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 48,
+      "tipo": "roleta",
+      "x": -106780,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 49,
+      "tipo": "roleta",
+      "x": -104940,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 50,
+      "tipo": "roleta",
+      "x": -103100,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 51,
+      "tipo": "roleta",
+      "x": -101260,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 52,
+      "tipo": "roleta",
+      "x": -99420,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 53,
+      "tipo": "roleta",
+      "x": -97580,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 54,
+      "tipo": "roleta",
+      "x": -95740,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 55,
+      "tipo": "roleta",
+      "x": -93900,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 56,
+      "tipo": "roleta",
+      "x": -92060,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 57,
+      "tipo": "roleta",
+      "x": -90220,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 58,
+      "tipo": "roleta",
+      "x": -88380,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 59,
+      "tipo": "roleta",
+      "x": -86540,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 60,
+      "tipo": "roleta",
+      "x": -84700,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 61,
+      "tipo": "roleta",
+      "x": -82860,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 62,
+      "tipo": "roleta",
+      "x": -81020,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 63,
+      "tipo": "roleta",
+      "x": -79180,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 64,
+      "tipo": "roleta",
+      "x": -77340,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 65,
+      "tipo": "roleta",
+      "x": -75500,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 66,
+      "tipo": "roleta",
+      "x": -73660,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 67,
+      "tipo": "roleta",
+      "x": -71820,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 68,
+      "tipo": "roleta",
+      "x": -69980,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 69,
+      "tipo": "roleta",
+      "x": -68140,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 70,
+      "tipo": "roleta",
+      "x": -66300,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 71,
+      "tipo": "roleta",
+      "x": -64460,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 72,
+      "tipo": "roleta",
+      "x": -62620,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 73,
+      "tipo": "roleta",
+      "x": -60780,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 74,
+      "tipo": "roleta",
+      "x": -58940,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 75,
+      "tipo": "roleta",
+      "x": -57100,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 76,
+      "tipo": "roleta",
+      "x": -55260,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 77,
+      "tipo": "roleta",
+      "x": -53420,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 78,
+      "tipo": "roleta",
+      "x": -51580,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 79,
+      "tipo": "roleta",
+      "x": -49740,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 80,
+      "tipo": "roleta",
+      "x": -47900,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 81,
+      "tipo": "roleta",
+      "x": -46060,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 82,
+      "tipo": "roleta",
+      "x": -44220,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 83,
+      "tipo": "roleta",
+      "x": -42380,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 84,
+      "tipo": "roleta",
+      "x": -40540,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 85,
+      "tipo": "roleta",
+      "x": -38700,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 86,
+      "tipo": "roleta",
+      "x": -36860,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 87,
+      "tipo": "roleta",
+      "x": -35020,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 88,
+      "tipo": "roleta",
+      "x": -33180,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 89,
+      "tipo": "roleta",
+      "x": -31340,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 90,
+      "tipo": "roleta",
+      "x": -29500,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 91,
+      "tipo": "roleta",
+      "x": -27660,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 92,
+      "tipo": "roleta",
+      "x": -25820,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 93,
+      "tipo": "roleta",
+      "x": -23980,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 94,
+      "tipo": "roleta",
+      "x": -22140,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 95,
+      "tipo": "roleta",
+      "x": -20300,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 96,
+      "tipo": "roleta",
+      "x": -18460,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 97,
+      "tipo": "roleta",
+      "x": -16620,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 98,
+      "tipo": "roleta",
+      "x": -14780,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 99,
+      "tipo": "roleta",
+      "x": -12940,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 100,
+      "tipo": "roleta",
+      "x": -11100,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 101,
+      "tipo": "roleta",
+      "x": -9260,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 102,
+      "tipo": "roleta",
+      "x": -7420,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 103,
+      "tipo": "roleta",
+      "x": -5580,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 104,
+      "tipo": "roleta",
+      "x": -3740,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 105,
+      "tipo": "roleta",
+      "x": -1900,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 106,
+      "tipo": "roleta",
+      "x": -60,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 107,
+      "tipo": "roleta",
+      "x": 1780,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 108,
+      "tipo": "roleta",
+      "x": 3620,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 109,
+      "tipo": "roleta",
+      "x": 5460,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 110,
+      "tipo": "roleta",
+      "x": 7300,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 111,
+      "tipo": "roleta",
+      "x": 9140,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 112,
+      "tipo": "roleta",
+      "x": 10980,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 113,
+      "tipo": "roleta",
+      "x": 12820,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 114,
+      "tipo": "roleta",
+      "x": 14660,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 115,
+      "tipo": "roleta",
+      "x": 16500,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 116,
+      "tipo": "roleta",
+      "x": 18340,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 117,
+      "tipo": "roleta",
+      "x": 20180,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 118,
+      "tipo": "roleta",
+      "x": 22020,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 119,
+      "tipo": "roleta",
+      "x": 23860,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 120,
+      "tipo": "roleta",
+      "x": 25700,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 121,
+      "tipo": "roleta",
+      "x": 27540,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 122,
+      "tipo": "roleta",
+      "x": 29380,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 123,
+      "tipo": "roleta",
+      "x": 31220,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 124,
+      "tipo": "roleta",
+      "x": 33060,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 125,
+      "tipo": "roleta",
+      "x": 34900,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 126,
+      "tipo": "roleta",
+      "x": 36740,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 127,
+      "tipo": "roleta",
+      "x": 38580,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 128,
+      "tipo": "roleta",
+      "x": 40420,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 129,
+      "tipo": "roleta",
+      "x": 42260,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 130,
+      "tipo": "roleta",
+      "x": 44100,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 131,
+      "tipo": "roleta",
+      "x": 45940,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 132,
+      "tipo": "roleta",
+      "x": 47780,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 133,
+      "tipo": "roleta",
+      "x": 49620,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 134,
+      "tipo": "roleta",
+      "x": 51460,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 135,
+      "tipo": "roleta",
+      "x": 53300,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 136,
+      "tipo": "roleta",
+      "x": 55140,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 137,
+      "tipo": "roleta",
+      "x": 56980,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 138,
+      "tipo": "roleta",
+      "x": 58820,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 139,
+      "tipo": "roleta",
+      "x": 60660,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 140,
+      "tipo": "roleta",
+      "x": 62500,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 141,
+      "tipo": "roleta",
+      "x": 64340,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 142,
+      "tipo": "roleta",
+      "x": 66180,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 143,
+      "tipo": "roleta",
+      "x": 68020,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 144,
+      "tipo": "roleta",
+      "x": 69860,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 145,
+      "tipo": "roleta",
+      "x": 71700,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 146,
+      "tipo": "roleta",
+      "x": 73540,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 147,
+      "tipo": "roleta",
+      "x": 75380,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 148,
+      "tipo": "roleta",
+      "x": 77220,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 149,
+      "tipo": "roleta",
+      "x": 79060,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 150,
+      "tipo": "roleta",
+      "x": 80900,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 151,
+      "tipo": "roleta",
+      "x": 82740,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 152,
+      "tipo": "roleta",
+      "x": 84580,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 153,
+      "tipo": "roleta",
+      "x": 86420,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 154,
+      "tipo": "roleta",
+      "x": 88260,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 155,
+      "tipo": "roleta",
+      "x": 90100,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 156,
+      "tipo": "roleta",
+      "x": 91940,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 157,
+      "tipo": "roleta",
+      "x": 93780,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 158,
+      "tipo": "roleta",
+      "x": 95620,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 159,
+      "tipo": "roleta",
+      "x": 97460,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 160,
+      "tipo": "roleta",
+      "x": 99300,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 161,
+      "tipo": "roleta",
+      "x": 101140,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 162,
+      "tipo": "roleta",
+      "x": 102980,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 163,
+      "tipo": "roleta",
+      "x": 104820,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 164,
+      "tipo": "roleta",
+      "x": 106660,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 165,
+      "tipo": "roleta",
+      "x": 108500,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 166,
+      "tipo": "roleta",
+      "x": 110340,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 167,
+      "tipo": "roleta",
+      "x": 112180,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 168,
+      "tipo": "roleta",
+      "x": 114020,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 169,
+      "tipo": "roleta",
+      "x": 115860,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 170,
+      "tipo": "roleta",
+      "x": 117700,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 171,
+      "tipo": "roleta",
+      "x": 119540,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 172,
+      "tipo": "roleta",
+      "x": 121380,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 173,
+      "tipo": "roleta",
+      "x": 123220,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 174,
+      "tipo": "roleta",
+      "x": 125060,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 175,
+      "tipo": "roleta",
+      "x": 126900,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 176,
+      "tipo": "roleta",
+      "x": 128740,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 177,
+      "tipo": "roleta",
+      "x": 130580,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 178,
+      "tipo": "roleta",
+      "x": 132420,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 179,
+      "tipo": "roleta",
+      "x": 134260,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 180,
+      "tipo": "roleta",
+      "x": 136100,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 181,
+      "tipo": "roleta",
+      "x": 137940,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 182,
+      "tipo": "roleta",
+      "x": 139780,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 183,
+      "tipo": "roleta",
+      "x": 141620,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 184,
+      "tipo": "roleta",
+      "x": 143460,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 185,
+      "tipo": "roleta",
+      "x": 145300,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 186,
+      "tipo": "roleta",
+      "x": 147140,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 187,
+      "tipo": "roleta",
+      "x": 148980,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 188,
+      "tipo": "roleta",
+      "x": 150820,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 189,
+      "tipo": "roleta",
+      "x": 152660,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 190,
+      "tipo": "roleta",
+      "x": 154500,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 191,
+      "tipo": "roleta",
+      "x": 156340,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 192,
+      "tipo": "roleta",
+      "x": 158180,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 193,
+      "tipo": "roleta",
+      "x": 160020,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 194,
+      "tipo": "roleta",
+      "x": 161860,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 195,
+      "tipo": "roleta",
+      "x": 163700,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 196,
+      "tipo": "roleta",
+      "x": 165540,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 197,
+      "tipo": "roleta",
+      "x": 167380,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 198,
+      "tipo": "roleta",
+      "x": 169220,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 199,
+      "tipo": "roleta",
+      "x": 171060,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 700,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 200,
+      "tipo": "final",
+      "x": 172900,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "corredor": 160,
+        "giro": 0
+      }
+    }
+  ]
+}
