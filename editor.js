@@ -475,11 +475,12 @@ function testar() {
   $("editor").hidden = true;
   fecharTemas();
   const copia = JSON.parse(JSON.stringify({ nome: rascunho.nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, checkpoints: checkpointsNoMundo() }));
-  const erro = aoTestar(copia, () => {
+  const erro = aoTestar(copia, (falha) => {
     $("editor").hidden = false;
     ajustarTela();
     requestAnimationFrame(quadro);
-    recado("Voltou do teste.", "ok");
+    if (falha) recado(`Para testar: ${falha}`, "erro");
+    else recado("Voltou do teste.", "ok");
   });
   if (erro) { $("editor").hidden = false; recado(`Para testar: ${erro}`, "erro"); requestAnimationFrame(quadro); }
 }
