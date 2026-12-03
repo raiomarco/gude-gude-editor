@@ -148,14 +148,19 @@ try {
   let diferencas = 0, total = 0;
   const nomes = Object.keys(versoes);
   const roteiros = menu("roteiros");
-  let i = 0;
+  const pistas = [];
   for (const pista of menu("pistas")) {
     const definicao = pista === "longa" ? JSON.parse(await readFile(join(raiz, "bancada/pistas-estresse/longa.json"))) : undefined;
-    for (const bolinhas of menu("bolinhas").map(Number)) for (const modo of menu("modos")) {
-      for (const dpr of menu("dpr").map(Number)) for (const queda of menu("queda").map(Number)) {
+    pistas.push([pista, definicao]);
+  }
+  let i = 0;
+  for (const bolinhas of menu("bolinhas").map(Number)) for (const modo of menu("modos")) {
+    for (const dpr of menu("dpr").map(Number)) for (const queda of menu("queda").map(Number)) {
+      for (const [pista, definicao] of pistas) {
         const caso = { pista, bolinhas, modo, dpr, queda };
         if (filtro && !filtro.test([pista, bolinhas, modo, dpr, queda].join("/"))) continue;
-        const rodizio = op.pixels ? 0 : i++ % nomes.length;
+        const rodizio = op.pixels ? 0 : i % nomes.length;
+        i++;
         const resultados = [];
         for (const nome of [...nomes.slice(rodizio), ...nomes.slice(0, rodizio)]) {
           resultados.push(await medirCaso(browser, nome, caso, definicao, roteiros));
@@ -178,6 +183,7 @@ try {
       }
     }
   }
+  if (!i) throw new Error("Nenhum caso atende ao recorte solicitado");
   if (op.pixels) emitir({ fim: true, total, diferentes: diferencas });
   if (diferencas) process.exitCode = 1;
 } finally {

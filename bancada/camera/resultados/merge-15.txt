@@ -1,0 +1,16 @@
+Candidata 919989a700ad04ba3a4fc2192c830381446367fa
+pr/codificar 5711e1d5a81a6cf0d2a18faf81a1bb4f3579a994 limpo
+pr/desenho-cache 7208fd4c42a46105eb23ca4fa0a13d58fb76734a limpo
+pr/diagnostico-testar 5433abc5ff07c9a79126e49a997d8eb56c6f5887 limpo
+pr/grade-fina 6e315fed7d975a20b825e1383079cd07048421a0 limpo
+pr/ima-editor 2b757ba6867856f6c7bc5790d6c39ea99bf8fb0a limpo
+pr/leituras-rapier a250205f12874a4b2ed198c5a2938f14273ab95f limpo
+pr/montagem-editor 733ce2e76b7610549348cab0e22c0fbf4b8e4ee3 limpo
+pr/pas-rapidas e1b018cdef5e61f3cfd697b801fd4ce222dc1c20 limpo
+pr/portais 5e1b149a86748d157ea0de62bb12c0e939439b61 limpo
+pr/preparar-pista bbb064a37ac4085128da138d9df89cc00c9d8042 limpo
+pr/queda-ladrilhos 48597e85f43da891716b3c777ae5e103b73efa3e conflito desenho.js
+pr/queda-rampa a632eb9be4a48800e830b76a4dac5fbaaa4e6e7b conflito desenho.js
+pr/queda-sombra c6d4a33f69a613124e24e929ccfa6380a07069aa limpo
+pr/reuso-editor 14471a20e0b11566f197ed756978e89a7bd54613 limpo
+pr/worker-testar 1b29632c8d092bc71f7922320052c35bb93d1d3e limpo
