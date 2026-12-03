@@ -399,7 +399,23 @@ function desenharRampa(ctx, pista, indices, pisos, ladrilho, cache) {
   const { normal, pontas } = selecionarRampa(pista, indices);
   // A sombra vai numa CAMADA à parte (branca = sem sombra), que depois é
   // multiplicada no chão: assim dá para apagá-la num degradê nas pontas
-  const W = ctx.canvas.width, H = ctx.canvas.height, T = ctx.getTransform();
+  const W = ctx.canvas.width, H = ctx.canvas.height;
+  const T = ctx.getTransform();
+  // (03/12: a máscara só tem cobertura perto do piso e da beirada.
+  // Na vista de longe, copia esse retângulo com uma folga de um pixel.)
+  let xDaRampa = 0, yDaRampa = 0, wDaRampa = W, hDaRampa = H;
+  if (ladrilho) {
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    for (const piso of pisos) for (const [a, b] of piso) {
+      x1 = Math.min(x1, a); y1 = Math.min(y1, b);
+      x2 = Math.max(x2, a); y2 = Math.max(y2, b);
+    }
+    xDaRampa = Math.max(0, Math.floor((x1 - BEIRADA) * T.a + T.e) - 1);
+    yDaRampa = Math.max(0, Math.floor((y1 - BEIRADA) * T.d + T.f) - 1);
+    wDaRampa = Math.min(W, Math.ceil((x2 + BEIRADA) * T.a + T.e) + 1) - xDaRampa;
+    hDaRampa = Math.min(H, Math.ceil((y2 + BEIRADA) * T.d + T.f) + 1) - yDaRampa;
+    if (wDaRampa <= 0 || hDaRampa <= 0) return;
+  }
   // (03/12: a foto do bloco podia jogar fora as telas dos ladrilhos a cada
   // corte. As cópias entre as telas pequenas da rampa ficam na CPU.)
   const telas = telasDaRampa(W, H, ladrilho);
@@ -478,10 +494,12 @@ function desenharRampa(ctx, pista, indices, pisos, ladrilho, cache) {
   m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H);
   m.setTransform(T); encherPiso(m, pisos, "#000");
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "destination-in";
-  g.drawImage(telas.chao, 0, 0);
+  if (ladrilho) g.drawImage(telas.chao, xDaRampa, yDaRampa, wDaRampa, hDaRampa, xDaRampa, yDaRampa, wDaRampa, hDaRampa);
+  else g.drawImage(telas.chao, 0, 0);
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply";
-  ctx.drawImage(telas.rampa, 0, 0);
+  if (ladrilho) ctx.drawImage(telas.rampa, xDaRampa, yDaRampa, wDaRampa, hDaRampa, xDaRampa, yDaRampa, wDaRampa, hDaRampa);
+  else ctx.drawImage(telas.rampa, 0, 0);
   ctx.restore();
 }
 
