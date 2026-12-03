@@ -38,7 +38,7 @@ def medidas(valores, limiar):
 
 
 def select(quadros, metrica):
-    return [q[metrica] for q in quadros if q.get(metrica) is not None]
+    return [round(q[metrica], 3) for q in quadros if q.get(metrica) is not None]
 
 
 def pico(quadros):
@@ -65,14 +65,16 @@ def emitir(casos, fases, metrica):
 
     if not fases:
         return
-    print("\n| Pista | Bolinhas | Visual | DPR | Queda | Roteiro | Versão | Pior durante o movimento | Pior troca de nível |")
-    print("|" + " --- |" * 9)
+    print("\n| Pista | Bolinhas | Visual | DPR | Queda | Roteiro | Versão | Pior início | Pior no meio | Pior troca de nível |")
+    print("|" + " --- |" * 10)
     for dimensoes, lados in casos.items():
         for versao, quadros in lados.items():
             gesto = [q for q in quadros if q["fase"] not in FASES_PARADAS]
+            inicios = gesto[:1] + [b for a, b in zip(gesto, gesto[1:]) if a["fase"] != b["fase"]]
             meio = [b for a, b in zip(gesto, gesto[1:]) if a["fase"] == b["fase"]]
             troca = transicoes(gesto)
-            registro = [*map(str, dimensoes), versao, pico_formatado(pico(meio)), pico_formatado(pico(troca))]
+            registro = [*map(str, dimensoes), versao, pico_formatado(pico(inicios)),
+                        pico_formatado(pico(meio)), pico_formatado(pico(troca))]
             print("| " + " | ".join(registro) + " |")
 
 

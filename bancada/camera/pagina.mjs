@@ -65,7 +65,7 @@ export function posicionar(roteiro) {
   return [de, [de[0] - x, de[1] - y]];
 }
 
-export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixels }) {
+export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixels, quedaAcelerada }) {
   if (teste.sim) F.liberar(teste.sim);
   const analise = B.montarPista(definicao ?? B.PISTAS_OFICIAIS[pista], { quantas: 1000 });
   if (!analise.pista || !analise.ok) throw new Error(`${pista}: ${JSON.stringify(analise.erros)}`);
@@ -77,9 +77,11 @@ export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixe
   caiu = queda;
   modo = visual;
   prova = pixels;
-  // A janela acelera só a agenda hipotética da queda, com o primeiro corte
-  // durante o primeiro gesto. O modo de controle percorre os mesmos passos.
-  const intervalo = Math.max(3, Math.min(25, Math.floor(600 / (teste.pista.blocos.length - 1))));
+  // O primeiro corte cai durante o gesto. O intervalo representa um minuto
+  // de queda, como na bancada M2, ou a janela intensiva da prova de corte.
+  const blocos = Math.max(1, teste.pista.blocos.length - 1);
+  const intervalo = quedaAcelerada ? Math.max(3, Math.min(25, Math.floor(600 / blocos)))
+    : Math.max(1, Math.round(60 / F.PASSO / blocos));
   agenda = agendar(analise, B, F.PASSO, { primeiraQueda: 105, intervalo });
   for (let i = 0; i < 90; i++) F.passo(teste.sim);
   tela.width = Math.round(innerWidth * dpr);
