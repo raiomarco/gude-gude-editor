@@ -8,6 +8,15 @@ O apagamento combina `destination-out` e `filter: blur()` no canvas da sombra do
 
 O recorte termina depois do bloco, com folga para o traço mais grosso e o borrado. Os limites usam coordenadas inteiras do canvas. Os ensaios com recorte justo e margens de 3σ, 6σ e 12σ mudaram os mesmos pixels de alfa na Maratona. Fixar apenas o eixo X ainda mudou 16 pixels no corte do passo 209. Fixar os dois eixos na origem da camada preservou todos os pixels nessas amostras.
 
+| Pista | Canvas da sombra | Cortes | Mediana da cópia isolada, ms |
+|---|---:|---:|---:|
+| Circuito Espacial | 2.208 × 2.870 | 15 | 206,3 → 80,5 |
+| Maratona | 2.571 × 3.501 | 60 | 363,4 → 51,6 |
+| Longa | 3.154 × 2.854 | 60 | 337,8 → 47,5 |
+| Diagonal | 3.000 × 3.000 | 60 | 348,6 → 34,2 |
+
+A cópia isolada mede a transferência da camada pós-apagamento para um canvas de leitura no mesmo navegador. O quadro completo usa o canvas acelerado da tela.
+
 ## Bancada local
 
 Surge, i9-13980HX, RTX 4090 Laptop, Chromium 157.0.8103.38 com ANGLE/Vulkan. CDP confirmou Canvas 2D, rasterização e composição por GPU. Chromium nas CPUs 16–17 e coleta no Node 26.13.1 na CPU 18.
@@ -16,15 +25,32 @@ Há um quadro 3D por passo de 1/60 s, em 1.280 × 720, DPR 1. A bancada renderiz
 
 O agendador da R3 é uma **suposição sobre o `corrida.js` fechado**. Os cortes seguem a ordem dos encaixes ao longo de 60 s de simulação e preservam o Final. O trecho medido começa no primeiro vencedor nas corridas com bolinhas e no passo 300 nas vazias.
 
-### Primeira comparação do minuto
+### Comparação do minuto
 
-Em milissegundos, com 3.600 quadros por versão e um par concluído.
+Em milissegundos, com 3.600 quadros por versão e rodada. P95 e p99 são as medianas por rodada e o pior quadro é o máximo observado. Cada linha usa pares A/B concluídos.
 
-| Pista | Bolinhas | Câmera | p95 v2.0 → candidata | p99 | Pior quadro |
-|---|---:|---|---:|---:|---:|
-| Maratona | 0 | Toda | 480,0 → 256,4 | 710,1 → 406,6 | 1.200,5 → 663,7 |
+<!-- tabela-tempos:inicio -->
 
-Na Maratona vazia, a composição da sombra nos 275 cortes caiu de 376,2 para 106,4 ms de mediana. Entre cortes, ficou abaixo de 0,1 ms de mediana dos dois lados. No pior quadro original, a cópia da sombra levou 709,6 ms e os ladrilhos, 359 ms. [Resumo por rodada e fase](../queda/cadencia-sombra.jsonl)
+| Pista | Bolinhas | Câmera | Pares | p95 | p99 | Pior quadro |
+|---|---:|---|---:|---:|---:|---:|
+| Maratona | 0 | Toda | 2 | 466,4 → 210,5 | 667,5 → 337,6 | 1.200,5 → 663,7 |
+| Maratona | 0 | Segue | 1 | 573,8 → 341,7 | 740,4 → 689,7 | 1.013,4 → 3.272,1 |
+| Maratona | 1000 | Toda | 1 | 439,5 → 178,4 | 560,9 → 280,0 | 846,8 → 442,5 |
+| Maratona | 1000 | Segue | 1 | 423,7 → 156,8 | 556,9 → 262,6 | 884,5 → 477,3 |
+| Diagonal | 0 | Toda | 1 | 312,0 → 46,9 | 343,2 → 230,8 | 446,1 → 328,4 |
+| Diagonal | 0 | Segue | 1 | 357,2 → 76,2 | 429,8 → 286,4 | 1.012,2 → 508,2 |
+| Diagonal | 1000 | Toda | 1 | 332,0 → 61,1 | 438,5 → 252,6 | 621,4 → 355,6 |
+| Diagonal | 1000 | Segue | 1 | 362,0 → 94,6 | 450,1 → 281,7 | 1.010,2 → 404,0 |
+| Circuito Espacial | 0 | Toda | 1 | 46,1 → 35,0 | 154,8 → 96,0 | 6.087,6 → 2.213,3 |
+| Circuito Espacial | 0 | Segue | 1 | 53,5 → 72,9 | 141,1 → 178,1 | 4.305,1 → 1.002,3 |
+| Circuito Espacial | 1000 | Toda | 1 | 52,7 → 47,4 | 100,7 → 82,0 | 839,4 → 923,5 |
+| Circuito Espacial | 1000 | Segue | 1 | 44,0 → 23,5 | 101,4 → 43,9 | 746,2 → 182,6 |
+
+<!-- tabela-tempos:fim -->
+
+Na primeira rodada da Maratona vazia, vista inteira, a composição da sombra nos 275 cortes caiu de 376,2 para 106,4 ms de mediana. Entre cortes, a mediana arredondou a 0,0 ms nos dois lados. No pior quadro original, a cópia da sombra levou 709,6 ms e os ladrilhos, 359 ms. [Resumo por rodada e fase](../queda/cadencia-sombra.jsonl)
+
+Na vista que segue a frente, essa rodada teve um pico de 3.272,1 ms na candidata, entre cortes. A chamada dos ladrilhos tomou 3.214,9 ms nesse quadro. A execução no surge dividiu a GPU com outras medições e o processo registrou a carga do host em cada caso.
 
 ### Prova de equivalência
 
