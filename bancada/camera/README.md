@@ -58,3 +58,20 @@ bancada/camera/carga.sh bancada/camera/medir.mjs \
   --versoes v2=6e572f1,candidata=pr/camera-ladrilhos > prova.jsonl
 python3 bancada/camera/resumir.py prova.jsonl
 ```
+
+Para reproduzir os ensaios de agendamento, as duas versões apontam para a v2.0 e o alias `exp` recebe a intervenção. O código de saída 1 em `--pixels` indica que o RGBA divergiu.
+
+```sh
+bancada/camera/carga.sh bancada/camera/medir.mjs \
+  --compacta --sequencia --versoes v2=6e572f1,exp=6e572f1 \
+  --pistas cima4 --bolinhas 0 --modos 3d --dpr 1 --queda 0 --roteiros pan,zoom \
+  --experimento tempo --pixels
+```
+
+Troque `tempo` por `direcao` para verificar a prioridade dos vizinhos. Sem `--pixels`, o comando mede o desempenho em RAF. A seleção das peças tem uma medição instrumentada própria.
+
+```sh
+bancada/camera/carga.sh bancada/camera/medir.mjs \
+  --compacta --sequencia --versoes v2=6e572f1,candidata=pr/camera-ladrilhos \
+  --pistas cima4 --bolinhas 0 --modos 3d --dpr 1 --queda 0 --roteiros pan,zoom --selecao
+```

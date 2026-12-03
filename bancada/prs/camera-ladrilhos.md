@@ -34,8 +34,17 @@ Cada célula traz o p95 do desenho em ms, **sem queda / com queda**. As versões
 
 O p95 do manipulador da roda, considerando só os quadros com roda ativa, foi **3,1 → 0,2 ms** sem queda. No desenho sem queda, o pior quadro durante a roda caiu de **168,4 → 154,3 ms** ao abrir o zoom no degrau −4. Com queda, o pior quadro do zoom subiu de **502,9 → 675,8 ms**. Os três PRs da queda levaram esse pior quadro a 196,5 ms.
 
+Na Maratona vazia, DPR 1, sem queda, a seleção média de peças por janela caiu de **0,37 para 0,05 ms**, em 53 consultas de cada versão. [Medição da seleção](../camera/resultados/selecao.jsonl.gz)
+
 [Percentis, limites de 16,7 ms, início, meio e troca de nível](../camera/resultados/maratona.md) · [Quadros da rodada](../camera/resultados/foco.jsonl.gz) · [Perfil da sondagem](../camera/resultados/primeira.cpuprofile.gz)
 <!-- comparacao:fim -->
+
+## Experimentos de agendamento
+
+Maratona vazia, 3D, DPR 1, sem queda, com pan e roda.
+
+- **Vizinhos na direção do movimento.** O p95 do desenho foi de 19,6 → 19,4 ms no pan e de 58,6 → 57,1 ms no zoom. Houve 0 diferenças em 164 quadros com a mesma pose. A prioridade pode mudar quais ladrilhos ficam disponíveis nos quadros seguintes. O ensaio cobre um percurso e essa prioridade continua experimental. [Medição e hashes](../camera/resultados/direcao.jsonl.gz)
+- **Cota só por tempo. Muda o visual.** O pior zoom caiu de 172,5 para 106,0 ms. O RGBA divergiu em 33 de 164 quadros com a mesma pose e leituras de relógio. [Medição e hashes](../camera/resultados/tempo.jsonl.gz)
 
 ## Prova
 
