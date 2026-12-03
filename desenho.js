@@ -730,20 +730,6 @@ const NADA = new Set();
 // (com MARGEM_DO_RECORTE de folga, mais que a altura e a espessura de tudo):
 // o que fica de fora não aparece na tela, então o quadro sai igual.
 const RECORTE = 1024, MARGEM_DO_RECORTE = 500;
-// Roleta e canhão deixam o pincel configurado (ponta, espessura, cor...) para
-// o que vem depois, então o que fica fora da tela passa pelo MESMO código num
-// "pincel cego": as configurações valem, mas nada é pintado — assim o
-// desenho seguinte sai exatamente como antes do recorte.
-const SO_PINTA = new Set(["fill", "stroke", "fillRect", "strokeRect", "clearRect", "drawImage", "fillText", "strokeText", "putImageData", "clip",
-                          "beginPath", "moveTo", "lineTo", "arc", "arcTo", "closePath", "rect", "roundRect", "ellipse", "bezierCurveTo", "quadraticCurveTo"]);
-const cegos = new WeakMap();
-function pincelCego(ctx) {
-  if (!cegos.has(ctx)) cegos.set(ctx, new Proxy(ctx, {
-    get: (alvo, nome) => { const v = alvo[nome]; return typeof v === "function" ? (SO_PINTA.has(nome) ? () => {} : v.bind(alvo)) : v; },
-    set: (alvo, nome, valor) => { alvo[nome] = valor; return true; },
-  }));
-  return cegos.get(ctx);
-}
 function recorteDaTela(d, vis) {
   const q = (n) => Math.floor(n / RECORTE) * RECORTE;
   const x1 = q(vis.x1 - MARGEM_DO_RECORTE), y1 = q(vis.y1 - MARGEM_DO_RECORTE), x2 = q(vis.x2 + MARGEM_DO_RECORTE) + RECORTE, y2 = q(vis.y2 + MARGEM_DO_RECORTE) + RECORTE;
@@ -828,7 +814,10 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     if (tremorDoQuadro) for (const t of pista.turbos) if (tremorDoQuadro.has(t.bloco) && !(caidos && caidos.has(t.bloco))) comTremor(ctx, t.bloco, () => desenharTurbos(ctx, [t], agora, vis, d));
   }
   for (const c of pista.canhoes || []) {
-    if (caidos && caidos.has(c.bloco)) continue; const L = c.velocidade * 30 * c.duracao; desenharPouso(d, rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400) ? ctx : pincelCego(ctx), c); }
+    if (caidos?.has(c.bloco)) continue;
+    const L = c.velocidade * 30 * c.duracao;
+    if (rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400)) desenharPouso(d, ctx, c);
+  }
   // PORTAL: o lado de trás do portão azul e a sombra do rosa (embaixo das bolinhas)
   if (pista.portais && pista.portais.length) desenharPortais(ctx, d, alto, agora, vis, "atras", caidos, queda, cam.zoom);
   if (antesDasBolinhas) { ctx.save(); antesDasBolinhas(ctx); ctx.restore(); }
@@ -837,8 +826,8 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   // Só as que aparecem na tela (as de fora não mudam nada no quadro)
   const vivas = [], voando = [], caindoNoBuraco = [], folga = RAIO * 6, funis = pista.funis || [];
   // ROLETA: as laterais das pás (embaixo das bolinhas; o topo vem depois)
-  const rotores = sim.rotores || [], ctxDoRotor = rotores.map((r) => (rec.perto(r.centro[0], r.centro[1], r.braco + 100) ? ctx : pincelCego(ctx)));
-  rotores.forEach((r, i) => { if (!r.caiu) comTremor(ctxDoRotor[i], r.bloco, () => desenharRotor(ctxDoRotor[i], r, d, fracao, alto, "lado")); });
+  const rotores = sim.rotores || [], rotorNaTela = rotores.map((r) => rec.perto(r.centro[0], r.centro[1], r.braco + 100));
+  rotores.forEach((r, i) => { if (!r.caiu) comTremor(ctx, r.bloco, () => desenharRotor(ctx, r, d, fracao, alto, "lado", rotorNaTela[i])); });
   // BUMPER e CAIXA: as laterais (embaixo das bolinhas; o topo vem depois)
   const agoraNaFisica = (sim.passos || 0) + fracao;
   desenharBumpers(ctx, pista, sim, d, alto, agoraNaFisica, vis, "lado");
@@ -999,7 +988,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     ctx.drawImage(topoDoPoste(d, r), xp, yp, lado, lado);
     if (caidos || tremorDoQuadro) ctx.globalAlpha = 1;
   }
-  rotores.forEach((r, i) => { if (!r.caiu) comTremor(ctxDoRotor[i], r.bloco, () => desenharRotor(ctxDoRotor[i], r, d, fracao, alto, "topo")); });
+  rotores.forEach((r, i) => { if (!r.caiu) comTremor(ctx, r.bloco, () => desenharRotor(ctx, r, d, fracao, alto, "topo", rotorNaTela[i])); });
   desenharBumpers(ctx, pista, sim, d, alto, agoraNaFisica, vis, "topo");
   desenharCaixas(ctx, pista, sim, alto, vis, "topo");
   if (sim.pedacos && sim.pedacos.length) desenharPedacos(ctx, sim, fracao, agoraNaFisica, alto, vis);
@@ -1024,7 +1013,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     let disparo = Infinity;
     // (o clarão é só do canhão que atirou: antes todos piscavam juntos — visto pelo usuário, 30/11)
     for (const [b] of voando) if (b.voo.canhao === c) disparo = Math.min(disparo, sim.passos + fracao - b.voo.inicio);
-    const pincel = rec.perto(c.de[0], c.de[1], 500) ? ctx : pincelCego(ctx);
+    const naTela = rec.perto(c.de[0], c.de[1], 500);
     // (QUEDA DE BLOCOS: treme com o bloco; caído, some em FADE_DO_CANHAO s)
     let sumindo = 1;
     if (caidos && caidos.has(c.bloco)) {
@@ -1032,7 +1021,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       if (sumindo <= 0) continue;
     }
     const tremor = tremorDoQuadro && tremorDoQuadro.get(c.bloco);
-    pincel.save();
+    ctx.save();
     if (tremor) pincel.translate(tremor[0], tremor[1]);
     if (sumindo < 1) pincel.globalAlpha = sumindo;
     // (a bolinha dele que ainda não saiu para o lado da câmera fica atrás do
@@ -1043,6 +1032,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     const boca = c.de[0] * lx + c.de[1] * ly, fundo = (c.de[0] - c.dir[0] * 200) * lx + (c.de[1] - c.dir[1] * 200) * ly;
     const limite = Math.max(boca, fundo);
     for (const v of voando) if (v[0].voo.canhao === c && v[1] * lx + v[2] * ly <= limite) { desenharVoando(...v); jaDesenhadas.add(v[0]); }
+    // As bolinhas ainda usam a transformação do canhão. O corpo fora
+    // da tela não precisa ajustar o pincel, pois o restore já encerra o grupo.
+    if (!naTela) { ctx.restore(); continue; }
     // (as bolinhas da esteira que estão ENTRANDO: o canhão as desenha de novo
     // dentro da abertura — pedido do usuário, 30/11: pareciam passar por baixo)
     const dentro = (g, ok) => {
@@ -1057,10 +1049,10 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       g.globalAlpha = 1;
     };
     if (deCostas) {
-      desenharCanhao(pincel, c, d, alto, disparo, "clarao");
-      desenharCanhao(pincel, c, d, alto, disparo, "corpo", false, dentro);
-    } else desenharCanhao(pincel, c, d, alto, disparo, null, false, dentro);
-    pincel.restore();
+      desenharCanhao(ctx, c, d, alto, disparo, "clarao");
+      desenharCanhao(ctx, c, d, alto, disparo, "corpo", false, dentro);
+    } else desenharCanhao(ctx, c, d, alto, disparo, null, false, dentro);
+    ctx.restore();
   }
   // CHOQUE NO AR: o pulso leve onde a destacada pousou (0,5 s)
   {
@@ -2118,8 +2110,8 @@ function desenharPedacos(ctx, sim, fracao, agora, alto, vis) {
 }
 // ROLETA: o rotor no giro da física (interpolado entre os passos). "lado":
 // a espessura das pás (embaixo das bolinhas); "topo": a face de cima
-function desenharRotor(ctx, r, d, fracao, alto, parte) {
-  const p = d.paleta, v = d.visual, a0 = (r.anterior ?? 0) + ((r.angulo ?? 0) - (r.anterior ?? 0)) * fracao;
+function desenharRotor(ctx, r, d, fracao, alto, parte, naTela) {
+  const p = d.paleta, a0 = (r.anterior ?? 0) + ((r.angulo ?? 0) - (r.anterior ?? 0)) * fracao;
   const pecas = (ox, oy) => {
     ctx.beginPath();
     for (let j = 0; j < r.pas; j++) {
@@ -2131,16 +2123,19 @@ function desenharRotor(ctx, r, d, fracao, alto, parte) {
   };
   ctx.lineCap = "round"; ctx.lineWidth = r.espessura;
   if (parte === "lado") {
-    for (let h = 0; h < ALTURA_DAS_PECAS; h += 2) {
-      const [ox, oy] = alto(h), cor = css(misturar(p.paredeLado, p.paredeTopo, (h / ALTURA_DAS_PECAS) * 0.35));
-      ctx.strokeStyle = cor; ctx.fillStyle = cor; pecas(ox, oy);
+    // (02/12) De fora só vale a cor que a última fatia deixa no pincel.
+    for (let h = naTela ? 0 : ALTURA_DAS_PECAS - 2; h < ALTURA_DAS_PECAS; h += 2) {
+      const cor = css(misturar(p.paredeLado, p.paredeTopo, (h / ALTURA_DAS_PECAS) * 0.35));
+      ctx.strokeStyle = cor; ctx.fillStyle = cor;
+      if (naTela) pecas(...alto(h));
     }
     return;
   }
   const [ox, oy] = alto(ALTURA_DAS_PECAS);
-  ctx.strokeStyle = css(p.paredeTopo); ctx.fillStyle = css(misturar(p.paredeTopo, BRANCO, 0.1)); pecas(ox, oy);
+  ctx.strokeStyle = css(p.paredeTopo); ctx.fillStyle = css(misturar(p.paredeTopo, BRANCO, 0.1));
+  if (naTela) pecas(ox, oy);
   ctx.lineWidth = Math.max(1.2, r.espessura * 0.22); ctx.strokeStyle = css(p.paredeBorda, 0.6);
-  ctx.beginPath(); ctx.arc(r.centro[0] + ox, r.centro[1] + oy, r.cubo * 0.55, 0, Math.PI * 2); ctx.stroke();
+  if (naTela) { ctx.beginPath(); ctx.arc(r.centro[0] + ox, r.centro[1] + oy, r.cubo * 0.55, 0, Math.PI * 2); ctx.stroke(); }
 }
 // CANHÃO (refeito em 28/11, pedido do usuário: nas artes da pista): o cano é
 // feito como as paredes e os pinos — lateral empilhada (relevo) na cor da
