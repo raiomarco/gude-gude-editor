@@ -14,6 +14,18 @@ assert(!comparar || !navegador, "A medição A/B em um processo está disponíve
 const playwright = navegador && (await import(process.env.PLAYWRIGHT ? pathToFileURL(process.env.PLAYWRIGHT).href : "playwright")).chromium;
 const fontes = new Map();
 if (navegador) for (const f of ["queda.mjs", "agendador.mjs"]) fontes.set(f, await readFile(new URL(f, import.meta.url)));
+const chave = (id, n, ligada, rodada, variante) => JSON.stringify([id, n, ligada, rodada, variante]);
+const feitos = new Set();
+if (process.env.GUDE_QUEDA_RETOMAR === "1") {
+  const dados = await readFile(destino, "utf8");
+  for (const linha of dados.trim().split("\n")) {
+    if (!linha) continue;
+    const r = JSON.parse(linha);
+    assert.equal(r.camada, camada);
+    assert.equal(r.minuto.n, +limite || 3600);
+    feitos.add(chave(r.id, r.n, r.ligada, r.rodada, r.variante));
+  }
+}
 const mime = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html",
   ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".json": "application/json" };
 
@@ -76,6 +88,7 @@ async function medirPista(id, n, rodada) {
     const opcoes = { id, n, ligada, navegador, prova, limite: +limite };
     let anterior;
     for (const [variante, repo] of rodada % 2 ? origens : origens.toReversed()) {
+      if (feitos.has(chave(id, n, ligada, rodada, variante))) continue;
       const progresso = (segundo) => console.log(id, n, rodada, ligada ? "queda" : "controle", segundo + "s");
       const r = navegador ? await medirNoChromium(opcoes, progresso) : await medirQueda(
         (f) => import(pathToFileURL(join(repo, f)).href), async (id) => JSON.parse(await readFile(join(bancada, id + ".json"))), opcoes);
