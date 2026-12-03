@@ -1,0 +1,51 @@
+# Queda de blocos da v2.0
+
+## Rodada 2 — v2.0
+
+O código público de `6e572f1` apresenta a queda de blocos como substituta da
+parede da morte. `derrubarBlocos(sim, ids)` retira piso, zonas, paredes e peças
+do mundo. Portais deixam de transportar se cair a entrada ou a saída. O
+desenho 3D consome `d.queda`, colore e sacode os blocos, usa o fade nativo de
+0,25 s e atualiza os ladrilhos atingidos. O agendador citado em `corrida.js`
+fica no jogo fechado. Na live 375, Marco relatou em 03/12, às 00h56 de Brasília,
+um teste com pista curta, 1.000 bolinhas e cerca de um minuto, sem lag
+percebido. A bancada mede as pistas e câmeras descritas abaixo.
+
+Os experimentos da 1.95 ficam em `exp/parede-sem-soluco` (`a764b20`) e
+`exp/mapa-caindo` (`0b22fd2`).
+
+### Agendador de laboratório
+
+- **Suposição sobre o jogo fechado.** O primeiro ganhador inicia 60 s de
+  simulação. Os blocos caem em intervalos iguais na ordem dos encaixes,
+  começando pelo Começo. O último corte ocorre no passo 3.600. Cada bloco
+  treme por até 1 s, com força crescente. O Final fica, conforme o comentário
+  da API pública. Um checkpoint próximo da chegada dá a partida no relógio
+  dos casos com 1.000 bolinhas. As outras 999 saem da largada. Sem bolinhas,
+  o relógio parte no passo 300.
+- **Controle.** Mantém o mesmo agendador e o mesmo alvo da câmera, com todos
+  os blocos presentes. A câmera de perto aponta para o próximo bloco
+  programado para cair, com zoom 0,55. Na outra vista, a pista toda cabe em
+  1.280 × 720, DPR 1.
+- **3D.** O código chama o renderizador da v2.0 diretamente. Uma amostra por
+  segundo da simulação significa que alguns cortes chegam juntos ao próximo
+  desenho. O cronômetro mede a chamada de Canvas das quatro vistas. Os
+  resultados descrevem os quadros amostrados. A rasterização, composição e
+  Canvas 2D acelerados foram conferidos no Chromium.
+- **Simples.** A bancada chama o desenho 2D do Testar com o recorte da
+  geometria ainda de pé. Essa vista do editor não recebe `d.queda` e o
+  recorte na bancada não anima tremor nem fade.
+
+### Reprodução
+
+Rode a partir do repositório com Node 26. O argumento `BASE` aponta para uma
+exportação local de `bancada-2.0`. O executável indicado por `CHROMIUM` roda
+`taskset -c 16-17 /usr/bin/chromium "$@"`. `PLAYWRIGHT` pode apontar para o
+`index.mjs` da instalação local. O roteiro ativa ANGLE/Vulkan e usa os
+traçados Longa e Diagonal de [pistas de estresse](../pistas-estresse/README.md).
+
+```sh
+taskset -c 18 node bancada/queda/medir-queda.mjs "$BASE" queda.jsonl chromium 3
+GUDE_QUEDA_COMPARAR="$PWD" taskset -c 18 node bancada/queda/medir-queda.mjs "$BASE" corte-ab.jsonl node 3 'cima4|longa/0'
+GUDE_QUEDA_COMPARAR="$PWD" taskset -c 24-27 node bancada/queda/medir-queda.mjs "$BASE" prova.jsonl prova-node 1 '^cima4/1000$'
+```

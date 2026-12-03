@@ -113,6 +113,9 @@ Para testar a detecção de regressão, a condição `FUNIL_3D.pinoTiraGiro > 0`
 
 ## Rodada 2 — v2.0
 
+A frente R3 mediu a [queda de blocos da v2.0](queda/README.md), com um agendador
+de bancada e um controle com a mesma câmera para cada vista.
+
 A referência é o jogo de Felps no commit `6e572f1`. As quatro pistas oficiais conservaram as definições da 1.95. A v2.0 mudou a geometria montada delas. A largada tem folga maior e cantos arredondados, as transições de largura foram suavizadas e o salto de parede passou a usar limites de 12 m/s para paredes comuns e 20 m/s para roletas. Entre 6,5 e 12 m/s, o salto na parede comum tem chance de 0,1%. A criação do mundo registra os blocos donos das zonas e peças. A queda de um bloco atualiza as grades e desliga as peças dele. Portais preservam o lado da entrada e giram a velocidade na direção da saída, onde a bolinha começa um voo solto. `assinatura()` manteve o algoritmo.
 
 No desenho, entraram os portais, o destaque e o rastro de choque no ar, as animações do Apocalipse e o tema Natal. No editor, entraram Começo Reto, transições de largura, encontros que recortam paredes, pareamento e arrasto de portais, campo fixo de 32.000 × 32.000 px e códigos nos formatos 5 e 6.
