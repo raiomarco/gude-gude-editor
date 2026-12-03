@@ -1,5 +1,19 @@
 # Reaproveita a montagem ao abrir, gerar e testar uma pista
 
+## Rodada 3 — v2.5
+
+Base `d2f2987`. **Complementar.** Atualizado no fork em `93faaa5`.
+
+`lerPista` na v2.5 aceita códigos fora do campo no modo de edição, e o editor faz outra montagem ao abrir. O PR reaproveita a montagem da leitura e confere a chave antes de testar a pista. Conflito em `externo.js`. A abertura mantém `{ paraEditar: true }` e passa a montagem adiante.
+
+**A/B em 03/12/2026.** 18,4 → 9,8 ms para ler e abrir, redução de 46,7%. Montagens ao abrir 2 → 1 e ao Testar 2 → 0. 200 peças conectadas, cinco pares sem throttling. Load 1/5/15 min 4,16 / 4,16 / 3,34.
+
+**Prova.** Montagem e códigos iguais, três PNGs do arrasto e fluxos com estados iguais. Abertura para edição de código legado fora do campo e arrasto da alça laranja conferidos no Chromium.
+
+Os dados brutos e as cargas estão em `bancada/provas-d2f2987/` na branch `bancada-2.5`.
+
+## Histórico — v2.0
+
 O editor guarda a montagem completa enquanto nome, tema e blocos forem iguais. A abertura por código passa adiante a montagem da leitura. O Testar também reaproveita a pista montada, e o editor recalcula seus avisos.
 
 **A/B oficial em 03/12/2026.** v2.0 → PR isolado. **12,90 → 7,60 ms para ler e abrir.**

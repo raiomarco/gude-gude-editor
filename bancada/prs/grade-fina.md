@@ -1,5 +1,19 @@
 # Monta a grade fina só onde há pista
 
+## Rodada 3 — v2.5
+
+Base `d2f2987`. **Complementar.** Atualizado no fork em `df90801`.
+
+A v2.5 amortiza a reconstrução depois de cortar um bloco. `montarCelulas` ainda preenche um retângulo denso. O PR reduz o mapa inicial e reaproveita os cruzamentos no contorno. Conflito em `fisica.js`. A invalidação mantém a consulta exata imediata e a fila de até 250 células por passo, com armazenamento esparso.
+
+**A/B em 03/12/2026.** Maratona. Grade inicial 3.474 → 199 ms e 43,23 → 6,85 MB. Primeiro mundo 3.646 → 362 ms. Três pares de processos novos com dois mundos, 1.000 bolinhas. Load1 do lote 4,49–5,08 nos limites da coleta.
+
+**Prova.** 43 casos de física. Mapa fino completo, criação de corpos e snapshot do Rapier coincidiram na Maratona, na Diagonal e na pista de peças da v2.5.
+
+Os dados brutos e as cargas estão em `bancada/provas-d2f2987/` na branch `bancada-2.5`.
+
+## Histórico — v2.0
+
 Agrupa as células de 15 px em quadrados de 8 × 8 e reaproveita os cruzamentos de cada linha com o contorno. Perto da borda ainda vale a consulta exata. Uma queda recalcula as células afetadas.
 
 **A/B oficial em 03/12/2026.** v2.0 → PR isolado. **grade na 1ª criação 3.384,2 → 214,5 ms e 43,23 → 6,86 MB, mundo 3.537,2 → 363,5 ms.**

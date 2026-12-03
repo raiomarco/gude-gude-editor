@@ -1,5 +1,19 @@
 # Reaproveita os encaixes ao gerar o código
 
+## Rodada 3 — v2.5
+
+Base `d2f2987`. **Complementar.** Atualizado no fork em `163a3d0`.
+
+A v2.5 escolhe a menor saída após a leitura de conferência do fluxo aritmético. O PR acelera a busca pelo primeiro encaixe em `ordemDosBlocos`, que os codificadores antigos e o aritmético continuam usando. Aplicação limpa em `codigo.js`. O formato 8 também chama `ordemDosBlocos`.
+
+**A/B em 03/12/2026.** 247,33 → 17,55 ms para gerar o código, redução de 92,9%. 200 peças soltas, sete pares intercalados e dois aquecimentos. Load 1/5/15 min 3,15 / 3,80 / 3,29.
+
+**Prova.** Montagens canônicas de 23 pistas em três configurações e leitura de código antigo fora do campo. Formatos gerados, inclusive o 8 forçado, coincidiram byte a byte. Física e desenho do `d2f2987` byte a byte.
+
+Os dados brutos e as cargas estão em `bancada/provas-d2f2987/` na branch `bancada-2.5`.
+
+## Histórico — v2.0
+
 Cada peça guarda o primeiro encaixe com a sequência que já foi escrita. A ordem das peças, a prioridade das pontas e a escolha do formato continuam iguais.
 
 **A/B oficial em 03/12/2026.** v2.0 → PR isolado. **141,9 → 14,3 ms na geração do código.**

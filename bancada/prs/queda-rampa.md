@@ -1,5 +1,19 @@
 # Reaproveita a rampa quando um bloco cai
 
+## Rodada 3 — v2.5
+
+Base `d2f2987`. **Complementar.** Atualizado no fork em `47051c9`.
+
+A v2.5 limita quantos ladrilhos são refeitos, e guarda parte das telas para reutilizar. A rampa ainda monta seus caminhos e passa as camadas pelas mesmas operações. O PR reaproveita essa rasterização. Aplicação limpa em `desenho.js`. Preservados o pool de telas, a cota e os ladrilhos fixos. A liberação do desenho também limpa as rampas guardadas.
+
+**A/B em 03/12/2026.** p95 do desenho na Maratona. Toda 345,6 → 269,1 ms, redução de 22,1%. Segue 280,4 → 288,9 ms, sem ganho neste recorte. Dois pares por câmera, 180 quadros e 20 de aquecimento, 1.000 bolinhas, DPR 1. Load1 3,45–5,75.
+
+**Prova.** 162/162 quadros com queda e 96/96 sem queda em DPR 1 e 2. Na pista guardada, os quadros coincidiram e a liberação zerou dois ladrilhos fixos e quatro rampas. Física do `d2f2987` byte a byte.
+
+Os dados brutos e as cargas estão em `bancada/provas-d2f2987/` na branch `bancada-2.5`.
+
+## Histórico — v2.0
+
 **A/B oficial em 03/12/2026.** v2.0 → PR isolado. **p95 do desenho, toda 228,0 → 185,3 ms, segue 243,2 → 209,8 ms.**
 
 surge (i9-13980HX, RTX 4090 Laptop), Chromium 157.0.8103.38 em ANGLE/Vulkan nas CPUs 12–15, Node 26.13.1 na CPU 14. Load de 1/5/15 min 1,60–3,95 / 1,89–3,12 / 2,28–3,13.

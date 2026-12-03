@@ -1,5 +1,19 @@
 # Reutiliza o preparo quando a mesma pista recomeça
 
+## Rodada 3 — v2.5
+
+Base `d2f2987`. **Complementar.** Atualizado no fork em `73bbd85`.
+
+`refazerCelulas` distribui o custo de reconstrução após corte. `criarMundo` ainda calcula novamente as grades ao recomeçar. O PR guarda a preparação e isola a primeira queda em cada mundo. Conflito em `fisica.js` ao criar o mundo. Narizes, atrito mínimo dos pinos, descritores e fila de células da v2.5 foram preservados.
+
+**A/B em 03/12/2026.** Maratona. Primeiro mundo 4.490 → 4.516 ms. Segundo mundo 4.511 → 48 ms. Três pares de processos novos com dois mundos, 1.000 bolinhas. As amostras e load das criações estão no recibo.
+
+**Prova.** 43 casos de física. Mapa fino, ordem e descritores dos corpos e snapshot do Rapier coincidiram em três pistas. O ensaio de isolamento verificou mundos abertos e novos.
+
+Os dados brutos e as cargas estão em `bancada/provas-d2f2987/` na branch `bancada-2.5`.
+
+## Histórico — v2.0
+
 Uma pista montada guarda as grades e medidas de largada e colisores. Cada mundo cria os próprios corpos na ordem original. A primeira queda copia as grades que o Apocalipse altera.
 
 **A/B oficial em 03/12/2026.** v2.0 → PR isolado. **1º mundo 3.354,9 → 3.213,9 ms, 2º mundo 3.237,4 → 30,8 ms.**

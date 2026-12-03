@@ -1,5 +1,19 @@
 # Reutiliza os vetores de leitura do Rapier
 
+## Rodada 3 — v2.5
+
+Base `d2f2987`. **Complementar.** Atualizado no fork em `3e90883`.
+
+A v2.5 reaproveita a velocidade anterior ao passo quando os impulsos intermediários permitem, e guarda posições das pás. O PR elimina alocações do wrapper ao ler os vetores restantes e a rotação, com o mesmo Wasm. Conflitos em `fisica.js` na leitura de velocidade, captura do portal e cache das posições das pás. Preservados os três caminhos da v2.5.
+
+**A/B em 03/12/2026.** Cima1 4,64 → 3,87 ms/passo. Maratona 5,34 → 4,53 ms/passo. 1.000 bolinhas, três pares de 480 passos com processos novos por pista. Load1 2,83–3,54.
+
+**Prova.** 43 casos de física, inclusive trilho, nariz e pino da v2.5. O Wasm embutido coincide byte a byte.
+
+Os dados brutos e as cargas estão em `bancada/provas-d2f2987/` na branch `bancada-2.5`.
+
+## Histórico — v2.0
+
 Durante o passo da física, usa um só objeto JavaScript para ler posição e velocidade e lê o ângulo direto do retorno do Rapier. O portal usa a velocidade que acabou de ler. O Wasm embutido continua sendo o mesmo.
 
 **A/B oficial em 03/12/2026.** v2.0 → PR isolado. **cima1 4,77 → 3,93 ms/passo, cima4 9,19 → 4,76 ms/passo.**

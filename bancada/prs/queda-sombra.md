@@ -1,5 +1,19 @@
 # Recorta o borrado da sombra na queda de blocos
 
+## Rodada 3 — v2.5
+
+Base `d2f2987`. **Complementar.** Atualizado no fork em `7051bde`.
+
+A grade em `caiuComOBloco` evita percorrer todos os blocos ao desenhar uma queda. O PR reduz a área apagada no canvas grande da sombra em `tirarBlocoDoDesenho`. São operações distintas. Aplicação limpa em `desenho.js`.
+
+**A/B em 03/12/2026.** p95 do desenho na Maratona, 1.000 bolinhas, DPR 1. Toda 324,2 → 112,6 ms. Segue 312,8 → 79,0 ms. Dois pares por câmera, 180 quadros por amostra após o primeiro ganhador, 20 quadros de aquecimento. Load1 3,31–7,82.
+
+**Prova.** 162/162 quadros com queda e 96/96 sem queda em DPR 1 e 2. Física do `d2f2987` byte a byte.
+
+Os dados brutos e as cargas estão em `bancada/provas-d2f2987/` na branch `bancada-2.5`.
+
+## Histórico — v2.0
+
 **A/B oficial em 03/12/2026.** v2.0 → PR isolado. **p95 do desenho, toda 228,0 → 93,4 ms, segue 243,2 → 85,0 ms.**
 
 surge (i9-13980HX, RTX 4090 Laptop), Chromium 157.0.8103.38 em ANGLE/Vulkan nas CPUs 12–15, Node 26.13.1 na CPU 14. Load de 1/5/15 min 1,57–3,72 / 1,89–2,79 / 2,28–3,13.

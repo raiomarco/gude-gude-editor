@@ -1,5 +1,19 @@
 # Reduz o custo de refazer os ladrilhos quando os blocos caem
 
+## Rodada 3 — v2.5
+
+Base `d2f2987`. **Sobreposição parcial.** Candidata local `00f64b7`. O fork segue em `48597e8`.
+
+A v2.5 reaproveita telas e limita a fila na queda. O PR também indexa as peças para selecionar o conteúdo e recorta cópias na rampa, mas muda o backend dos canvas de ladrilho. Conflito em `desenho.js` ao criar o canvas. O PR mantém o reaproveitamento, os ladrilhos fixos e a cota de reconstrução da v2.5.
+
+**A/B em 03/12/2026.** p95 do desenho. Toda 311,1 → 316,3 ms. Segue 302,2 → 289,5 ms. Os dois pares deram piora na vista toda e ganhos pequenos seguindo. Dois pares por câmera, 180 quadros e 20 de aquecimento na Maratona com 1.000 bolinhas e DPR 1. Load1 3,45–6,50.
+
+**Prova.** 162/162 quadros com queda e 96/96 sem queda em DPR 1 e 2. A medição teve ganho pequeno seguindo a frente e piora na vista toda. O fork conserva a branch anterior.
+
+Os dados brutos e as cargas estão em `bancada/provas-d2f2987/` na branch `bancada-2.5`.
+
+## Histórico — v2.0
+
 **A/B oficial em 03/12/2026.** v2.0 → PR isolado. **p95 do desenho, toda 228,0 → 225,3 ms, segue 243,2 → 237,2 ms.**
 
 surge (i9-13980HX, RTX 4090 Laptop), Chromium 157.0.8103.38 em ANGLE/Vulkan nas CPUs 12–15, Node 26.13.1 na CPU 14. Load de 1/5/15 min 1,57–3,62 / 1,89–3,31 / 2,28–3,13.

@@ -1,5 +1,19 @@
 # Reaproveita as pontas dos blocos parados durante o arrasto
 
+## Rodada 3 — v2.5
+
+Base `d2f2987`. **Complementar.** Atualizado no fork em `d099734`.
+
+As alças laranja escolhem a conexão mais próxima ao editar a Roleta e o Funil 3D. O PR evita reconstruir os candidatos parados do ímã ao arrastar as peças. Aplicação limpa em `editor.js`.
+
+**A/B em 03/12/2026.** 4,085 → 0,145 ms por chamada do ímã, redução de 96,5%. 200 peças soltas, vinte chamadas por amostra e cinco pares. Load1 4,16–4,35.
+
+**Prova.** Três PNGs e estados de arrasto iguais. Fluxos de ler, gerar, Testar, ímã duplo e alça laranja deram os mesmos estados.
+
+Os dados brutos e as cargas estão em `bancada/provas-d2f2987/` na branch `bancada-2.5`.
+
+## Histórico — v2.0
+
 O ímã guarda as pontas e a verificação de quais já estão tomadas. Se um dos blocos parados muda, refaz a lista. A ordem dos candidatos e a escolha do encaixe continuam iguais.
 
 **A/B oficial em 03/12/2026.** v2.0 → PR isolado. **4,47 → 0,14 ms por chamada do ímã.**

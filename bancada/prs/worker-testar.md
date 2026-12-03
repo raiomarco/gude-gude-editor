@@ -1,5 +1,19 @@
 # Move a física do Testar para um Worker opcional
 
+## Rodada 3 — v2.5
+
+Base `d2f2987`. **Complementar.** Atualizado no fork em `1edac0c`.
+
+No `externo.js` da v2.5, o laço do Testar chama `passo(sim)` na thread principal. O PR continua oferecendo Worker opcional e preserva os cortes na fila. Conflito nos imports de `externo.js`, preservando as quatro faixas e o Worker. Os dois commits foram reaplicados.
+
+**A/B em 03/12/2026.** Trabalho da principal no simples 4,60 → 0,40 ms/quadro, no 3D 6,50 → 2,00 ms/quadro. Os dois modos sustentaram 60 FPS. Cima1, 1.000 bolinhas, DPR 1, três pares de 4 s após 2 s de aquecimento. O tempo de abertura simples foi 99,9 → 125,6 ms.
+
+**Prova.** Seis casos de retratos e assinaturas, incluindo canhões, portais e reinício. 84/84 quadros com queda, com ordem do corte na fila e isolamento ao reiniciar. A recuperação na abertura e pelo botão Recomeçar foi exercitada com falhas induzidas.
+
+Os dados brutos e as cargas estão em `bancada/provas-d2f2987/` na branch `bancada-2.5`.
+
+## Histórico — v2.0
+
 Com `?worker=1`, o Worker roda os passos e manda à página posições, eventos e o estado que o desenho usa. Se falhar na abertura, o Testar abre na thread principal. Se falhar durante a corrida, o painel oferece Recomeçar na thread principal.
 
 **A/B oficial em 03/12/2026.** v2.0 → PR isolado. **3D 60,0 → 60,0 FPS e 6,00 → 2,40 ms/quadro na principal, simples 5,20 → 1,00 ms/quadro.**
