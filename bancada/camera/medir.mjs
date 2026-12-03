@@ -1,0 +1,177 @@
+import { createServer } from "node:http";
+import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { readFile, writeFile } from "node:fs/promises";
+import { once } from "node:events";
+import { loadavg } from "node:os";
+import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+import { executar, ROTEIROS } from "./gestos.mjs";
+import { alterarAgendamento, marcarSelecao } from "./experimentos.mjs";
+
+const { values: op } = parseArgs({ options: {
+  versoes: { type: "string", default: "v2=6e572f1,queda=4c0ac7b,otimizado=otimizado-2.0,candidata=pr/camera-ladrilhos" },
+  pistas: { type: "string", default: "cima4,longa" },
+  bolinhas: { type: "string", default: "0,1000" },
+  queda: { type: "string", default: "0,1" },
+  modos: { type: "string", default: "3d,simples" },
+  dpr: { type: "string", default: "1,2" },
+  roteiros: { type: "string", default: ROTEIROS.join(",") },
+  sequencia: { type: "boolean" },
+  compacta: { type: "boolean" },
+  pixels: { type: "boolean" },
+  "cota-variavel": { type: "boolean" },
+  perfil: { type: "string" },
+  selecao: { type: "boolean" },
+  experimento: { type: "string" },
+} });
+const raiz = fileURLToPath(new URL("../..", import.meta.url));
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || "playwright");
+const menu = chave => op[chave].split(",");
+const git = (...args) => execFileSync("git", args, { cwd: raiz, encoding: "utf8", maxBuffer: 12e6 });
+const versoes = Object.fromEntries(menu("versoes").map(entrada => {
+  const [nome, ref] = entrada.split("=");
+  if (!/^\w+$/.test(nome) || !ref) throw new Error("Informe cada versão como nome=ref");
+  return [nome, git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").trim()];
+}));
+if (op.pixels && Object.keys(versoes).length !== 2) throw new Error("Pixels precisa de duas versões");
+if (menu("roteiros").some(r => !ROTEIROS.includes(r))) throw new Error("Roteiro desconhecido");
+if (op.experimento && !Object.hasOwn(versoes, "exp")) throw new Error("Dê à variante experimental o nome exp");
+if (op.selecao && (op.pixels || op.modos !== "3d")) throw new Error("Seleção precisa de uma medição em 3D");
+const ponteDaCamera = await readFile(join(raiz, "bancada/camera/pagina.mjs"), "utf8");
+const agendador = await readFile(join(raiz, "bancada/queda/agendador.mjs"), "utf8");
+const sources = new Map();
+const servidor = createServer(async (req, res) => {
+  const rota = new URL(req.url, "http://127.0.0.1").pathname;
+  const [, lado, ...partes] = rota.split("/");
+  const nome = partes.join("/");
+  const comum = lado === "bancada" && nome === "queda/agendador.mjs";
+  const ponte = nome === "pagina-camera.mjs";
+  if ((!comum && !Object.hasOwn(versoes, lado)) || !/^[\w./-]+$/.test(nome)) {
+    res.writeHead(404).end(); return;
+  }
+  try {
+    if (!sources.has(rota)) {
+      let fonte = comum ? agendador : ponte ? ponteDaCamera : git("show", versoes[lado] + ":" + nome);
+      if (nome === "externo.js") fonte += "\nexport { desenharSimples, verPistaToda };\n";
+      if (nome === "desenho.js" && lado === "exp") fonte = alterarAgendamento(fonte, op.experimento);
+      if (nome === "desenho.js" && op.selecao) fonte = marcarSelecao(fonte);
+      sources.set(rota, fonte);
+    }
+    const mime = nome.endsWith(".html") ? "text/html" : nome.endsWith(".css") ? "text/css" : "text/javascript";
+    res.writeHead(200, { "Content-Type": mime + "; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self' data: blob:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'" });
+    res.end(sources.get(rota));
+  } catch {
+    res.writeHead(404).end();
+  }
+});
+servidor.listen(0, "127.0.0.1");
+await once(servidor, "listening");
+const url = "http://127.0.0.1:" + servidor.address().port;
+
+const chamar = (p, metodo, ...args) => p.evaluate(([m, a]) => window.bancada[m](...a), [metodo, args]);
+const emitir = r => console.log(JSON.stringify(r));
+const viewport = { width: 1280, height: 720 };
+
+async function abrir(browser, versao, dpr) {
+  const p = await browser.newPage({ viewport, deviceScaleFactor: dpr, hasTouch: true });
+  p.on("pageerror", erro => console.error(erro));
+  await p.route("**/*", r => r.request().url().startsWith(url + "/") ? r.continue() : r.abort());
+  await p.goto(`${url}/${versao}/index.html`);
+  await p.evaluate(async () => { window.bancada = await import("./pagina-camera.mjs"); });
+  return p;
+}
+
+async function medirCaso(browser, versao, caso, definicao, roteiros) {
+  const pagina = await abrir(browser, versao, caso.dpr);
+  try {
+    const cdp = await pagina.context().newCDPSession(pagina);
+    if (op.perfil) {
+      await cdp.send("Profiler.enable");
+      await cdp.send("Profiler.setSamplingInterval", { interval: 200 });
+      await cdp.send("Profiler.start");
+    }
+    const resultados = [];
+    for (const roteiro of roteiros) {
+      if (!op.sequencia || !resultados.length) {
+        const pixels = op.pixels && (op["cota-variavel"] ? "variavel" : "fixa");
+        await chamar(pagina, "preparar", { ...caso, definicao, pixels });
+      } else {
+        await pagina.keyboard.press("Home");
+      }
+      const inicio = await chamar(pagina, "enquadramento");
+      if (op.compacta) inicio.trajeto = await chamar(pagina, "posicionar", roteiro);
+      const preparo = await chamar(pagina, "repetir", 10, "aquecimento", false);
+      inicio.alvo = preparo.at(-1).alvo;
+      if (op.selecao) await pagina.evaluate(() => { window.selecoesDaBancada = []; });
+      const quadros = await executar(pagina, cdp, roteiro, inicio, chamar, op.compacta);
+      if (op.pixels) quadros.unshift(...preparo);
+      const selecao = op.selecao ? await pagina.evaluate(() => window.selecoesDaBancada) : undefined;
+      const registro = { versao, ...caso, roteiro, lider: inicio.lider, load: loadavg(), quadros, selecao };
+      emitir(registro);
+      resultados.push(registro);
+    }
+    if (op.perfil) {
+      const { profile } = await cdp.send("Profiler.stop");
+      await writeFile(op.perfil + "-" + versao + ".cpuprofile", JSON.stringify(profile));
+    }
+    return resultados;
+  } finally {
+    await pagina.close();
+  }
+}
+
+let browser;
+try {
+  const args = ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"];
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM || join(raiz, "bancada/camera/chromium.sh"), args });
+  const cdp = await browser.newBrowserCDPSession();
+  const { gpu } = await cdp.send("SystemInfo.getInfo");
+  await cdp.detach();
+  const canvas = gpu.featureStatus["2d_canvas"], renderer = gpu.auxAttributes.glRenderer;
+  if (canvas !== "enabled" || !renderer?.includes("Vulkan") || renderer.includes("SwiftShader")) {
+    throw new Error(`Canvas GPU/Vulkan indisponível (${canvas}, ${renderer})`);
+  }
+  emitir({ versoes, viewport, chromium: browser.version(), canvas, renderer, args, pixels: !!op.pixels,
+    sequencia: !!op.sequencia, compacta: !!op.compacta, experimento: op.experimento, selecao: !!op.selecao,
+    cotaVariavel: !!op["cota-variavel"], load: loadavg() });
+  let diferencas = 0, total = 0;
+  const nomes = Object.keys(versoes);
+  const roteiros = menu("roteiros");
+  let i = 0;
+  for (const pista of menu("pistas")) {
+    const definicao = pista === "longa" ? JSON.parse(await readFile(join(raiz, "bancada/pistas-estresse/longa.json"))) : undefined;
+    for (const bolinhas of menu("bolinhas").map(Number)) for (const modo of menu("modos")) {
+      for (const dpr of menu("dpr").map(Number)) for (const queda of menu("queda").map(Number)) {
+        const caso = { pista, bolinhas, modo, dpr, queda };
+        const rodizio = op.pixels ? 0 : i++ % nomes.length;
+        const resultados = [];
+        for (const nome of [...nomes.slice(rodizio), ...nomes.slice(0, rodizio)]) {
+          resultados.push(await medirCaso(browser, nome, caso, definicao, roteiros));
+        }
+        if (op.pixels) for (const [i, a] of resultados[0].entries()) {
+          const b = resultados[1][i];
+          if (a.quadros.length !== b.quadros.length) throw new Error(`${a.roteiro}: número de quadros diferente`);
+          const diferentes = [];
+          for (const [j, q] of a.quadros.entries()) {
+            const r = b.quadros[j];
+            if (q.fase !== r.fase || q.passo !== r.passo || q.blocosCaidos !== r.blocosCaidos || q.pose.some((x, k) => x !== r.pose[k])) {
+              throw new Error(`Trajetória diferente em ${JSON.stringify(caso)} ${a.roteiro} quadro ${j}\n${JSON.stringify([q, r])}`);
+            }
+            if (q.pixels !== r.pixels) diferentes.push(j);
+          }
+          total += a.quadros.length;
+          diferencas += diferentes.length;
+          emitir({ prova: a.roteiro, ...caso, total: a.quadros.length, diferentes });
+        }
+      }
+    }
+  }
+  if (op.pixels) emitir({ fim: true, total, diferentes: diferencas });
+  if (diferencas) process.exitCode = 1;
+} finally {
+  await browser?.close();
+  servidor.close();
+}
