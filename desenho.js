@@ -869,7 +869,7 @@ export function liberarDesenho(d) {
   if (!d || d.liberado) return;
   d.liberado = true;
   const zerar = (c) => { if (c && c.width !== undefined) { c.width = 0; c.height = 0; } };
-  for (const m of [d.ladrilhos, d.ladrilhosFixos]) if (m) { for (const t of m.values()) zerar(t.canvas); m.clear(); }
+  for (const m of [d.ladrilhos, d.ladrilhosFixos, d.atlasPorZoom, d.rampasDosLadrilhos]) if (m) { for (const t of m.values()) zerar(t.canvas); m.clear(); }
   for (const l of [d.telasLivres, d.telasSaindo]) if (l) { for (const c of l) zerar(c); l.length = 0; }
   for (const camada of [d.sombraDaPlataforma, d.sombrasDoPiso, d.sombraDeContato, d.atlas]) if (camada) zerar(camada.canvas);
   if (d.fotos) { for (const f of d.fotos.values()) zerar(f && f.canvas); d.fotos.clear(); }
