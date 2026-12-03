@@ -37,3 +37,5 @@ Os arquivos de `original/` vêm de `6e572f1` byte a byte. O gancho em `externo.j
 No lado otimizado, o Worker devolve as assinaturas junto com os retratos. O comparador valida o mesmo número de passos em ambas as versões. A medição usa um quadro de cada vez. No modo ao vivo, a página manda a mesma largada aos dois quadros.
 
 A bancada `bancada/pages.mjs` exercita os dois visuais em medição, com e sem Worker, e os dois motores ao vivo.
+
+A cópia em `otimizado/` inclui as correções de queda da `otimizado-2.0` em `e7cde66`. O gancho da demo continua registrando as assinaturas nos mesmos passos.

@@ -679,6 +679,17 @@ const CELULA_DAS_PAREDES = 48;
 function montarGradeDasParedes(paredes) {
   return gradeDeParedes(paredes, CONTATO + RAMPA.faixa + 1, CELULA_DAS_PAREDES, 65536);
 }
+function copiarGradeDasParedes(grade) {
+  if (grade instanceof Map) return new Map(grade);
+  // A grade esparsa resolve as faixas sob demanda. Cada corrida guarda
+  // apenas as células alteradas, inclusive as que ficaram vazias.
+  const alteradas = new Map();
+  return {
+    get: (chave) => alteradas.has(chave) ? alteradas.get(chave) : grade.get(chave),
+    set: (chave, lista) => alteradas.set(chave, lista),
+    delete: (chave) => alteradas.set(chave, undefined),
+  };
+}
 // 02/12: uma parede comprida na diagonal enchia todos os quadrados da sua
 // caixa. Guarda a faixa de linhas de uma vez por coluna. Ao visitar um
 // quadrado, devolve a lista antiga, inclusive a ordem e as chaves negativas.
@@ -1623,7 +1634,7 @@ export function derrubarBlocos(sim, ids) {
     sim.grade = new Map(sim.grade);
     if (sim.gradeDosPisos) sim.gradeDosPisos = new Map(sim.gradeDosPisos);
     if (sim.gradeDosTurbos) sim.gradeDosTurbos = new Map(sim.gradeDosTurbos);
-    sim.gradeDasParedes = new Map(sim.gradeDasParedes);
+    sim.gradeDasParedes = copiarGradeDasParedes(sim.gradeDasParedes);
     if (sim.celulas) sim.celulas = { ...sim.celulas, valores: sim.celulas.valores.slice() };
   }
   for (const id of ids) sim.blocosCaidos.add(id);
