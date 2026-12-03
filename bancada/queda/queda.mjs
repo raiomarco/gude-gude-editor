@@ -19,13 +19,14 @@ export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, prov
   const analise = B.montarPista(B.PISTAS_OFICIAIS[id] || await lerPista(id), { quantas: 1000 });
   if (!analise.ok) throw Error(JSON.stringify(analise.erros.slice(0, 3)));
   const pista = analise.pista;
-  const lugares = F.lugaresDaLargada(pista, n, SEMENTE);
+  const lugares = n ? lugaresEspalhados(F, pista, n - 1) : [];
   if (n) {
     const { chegada } = pista, { entrada } = pista.blocos.find((b) => B.BLOCOS[b.tipo].final);
     const x = (chegada[0] + chegada[2]) / 2 - 50 * Math.cos(entrada.t);
     const y = (chegada[1] + chegada[3]) / 2 - 50 * Math.sin(entrada.t);
-    lugares[n - 1] = F.lugaresNoCheckpoint(pista, [x, y], 1)[0];
-    if (!lugares[n - 1]) throw Error("Final sem lugar para o checkpoint");
+    const [ganhador] = F.lugaresNoCheckpoint(pista, [x, y], 1);
+    if (!ganhador) throw Error("Final sem lugar para o checkpoint");
+    lugares.push(ganhador);
   }
   const sim = F.criarSimulacao(R, pista, { quantas: n, lugares, semente: SEMENTE });
   if (sim.faltaram) throw Error(`Faltaram ${sim.faltaram} bolinhas`);
@@ -100,6 +101,38 @@ export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, prov
   F.liberar(sim);
   for (const t of telas) { t.ctx.canvas.width = 1; t.ctx.canvas.remove(); }
   return saida;
+}
+
+function lugaresEspalhados(F, pista, quantas) {
+  const caminho = pista.caminho, distancias = [0], lugares = [], ocupados = new Map();
+  for (let i = 1; i < caminho.length; i++) {
+    const [x, y] = caminho[i], [a, b] = caminho[i - 1];
+    distancias.push(distancias[i - 1] + Math.hypot(x - a, y - b));
+  }
+  const lado = 2.2 * F.RAIO, fim = distancias.at(-1);
+  let trecho = 1;
+  for (let i = 0; i < 64; i++) {
+    const d = fim * (0.20 + 0.60 * i / 63);
+    while (distancias[trecho] < d) trecho++;
+    const [x, y] = caminho[trecho - 1], [a, b] = caminho[trecho];
+    const f = (d - distancias[trecho - 1]) / (distancias[trecho] - distancias[trecho - 1]);
+    const pontos = F.lugaresNoCheckpoint(pista, [x + (a - x) * f, y + (b - y) * f], 32);
+    for (const q of pontos) {
+      const [px, py] = q, j = Math.floor(px / lado), k = Math.floor(py / lado);
+      let livre = true;
+      for (let dj = -1; dj <= 1 && livre; dj++) for (let dk = -1; dk <= 1 && livre; dk++) {
+        const perto = ocupados.get(`${j + dj},${k + dk}`);
+        livre = !perto?.some(([u, v]) => Math.hypot(u - px, v - py) < lado);
+      }
+      if (!livre) continue;
+      const chave = `${j},${k}`;
+      if (!ocupados.has(chave)) ocupados.set(chave, []);
+      ocupados.get(chave).push(q);
+      lugares.push(q);
+    }
+  }
+  if (lugares.length < quantas) throw Error(`Há ${lugares.length} posições separadas para ${quantas} bolinhas`);
+  return Array.from({ length: quantas }, (_, i) => lugares[Math.floor(i * lugares.length / quantas)]);
 }
 
 function desenharQuadro(tela, agora, queda, prova) {

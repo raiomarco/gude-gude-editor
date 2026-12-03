@@ -21,8 +21,9 @@ Os experimentos da 1.95 ficam em `exp/parede-sem-soluco` (`a764b20`) e
   começando pelo Começo. O último corte ocorre no passo 3.600. Cada bloco
   treme por até 1 s, com força crescente. O Final fica, conforme o comentário
   da API pública. Um checkpoint próximo da chegada dá a partida no relógio
-  dos casos com 1.000 bolinhas. As outras 999 saem da largada. Sem bolinhas,
-  o relógio parte no passo 300.
+  dos casos com 1.000 bolinhas. A bancada espalha as outras 999 entre 20% e
+  80% do caminho para manter bolinhas em movimento depois dos primeiros
+  cortes. Sem bolinhas, o relógio parte no passo 300.
 - **Controle.** Mantém o mesmo agendador e o mesmo alvo da câmera, com todos
   os blocos presentes. A câmera de perto aponta para o próximo bloco
   programado para cair, com zoom 0,55. Na outra vista, a pista toda cabe em
