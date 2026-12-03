@@ -104,6 +104,7 @@ export async function renderizarCaso(id, definicao, n, noWorker, fase) {
     sim.bolinhas.forEach(b => { b.skin = 1 + b.id % 5; });
   }
   if (sim.bolinhas.length !== n) throw new Error("Faltaram bolinhas");
+  const motorDaAgenda = motor ? { derrubarBlocos: (_, ids) => motor.derrubarBlocos(ids) } : F;
   const fotos = selecionarQuadros(pista, agenda, fase), quadros = [];
   const gradeInicial = motor && grade(sim);
   const { x1, x2, y1, y2 } = pista.caixa;
@@ -143,7 +144,7 @@ export async function renderizarCaso(id, definicao, n, noWorker, fase) {
       } else while (sim.passos < proximo) F.passo(sim);
       if (agenda.cortes[corte]?.fim === proximo) {
         const idDoBloco = agenda.cortes[corte++].id;
-        agenda.avancar(sim, motor ?? F, proximo, true);
+        agenda.avancar(sim, motorDaAgenda, proximo, true);
         if (motor) await esperar(() => sim.blocosCaidos?.has(idDoBloco));
       }
       while (fotos[foto]?.passo === proximo) {
