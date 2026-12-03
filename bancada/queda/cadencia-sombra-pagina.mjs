@@ -7,8 +7,9 @@ const modulo = (lado, nome) => import("/" + lado + "/" + nome);
 const lerPista = async nome => (await fetch("/pistas/" + nome + ".json")).json();
 
 export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, janelas, navegador, aquecimento,
-  comparar, semQueda, cameraFracionaria, zoomMovel, orcamentoVariavel, trilha, visual }) {
-  const { F, pista, sim, agenda, preparo } = await prepararQueda(f => modulo("base", f), lerPista, id, n);
+  comparar, semQueda, cameraFracionaria, zoomMovel, orcamentoVariavel, trilha, visual, guardada, fisicaDaCandidata }) {
+  const ladoDaFisica = fisicaDaCandidata && lado === "candidata" ? lado : "base";
+  const { F, pista, sim, agenda, preparo } = await prepararQueda(f => modulo(ladoDaFisica, f), lerPista, id, n);
   sim.bolinhas.forEach(b => { b.skin = 1 + b.id % 5; });
   const lados = prova ? comparar : [lado];
   const cam = { x: (pista.caixa.x1 + pista.caixa.x2) / 2, y: (pista.caixa.y1 + pista.caixa.y2) / 2,
@@ -22,7 +23,8 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
     canvas.style.cssText = `width:${largura}px;height:${altura}px;display:block`;
     document.body.append(canvas);
     const d = D.criarDesenho(pista, { tema: pista.tema, ...visual });
-    telas.push({ d, ctx: canvas.getContext("2d"), desenhar: D.desenharQuadro });
+    if (guardada && !D.guardarPistaToda(d, [cam.zoom * dpr, cam.zoom * 1.08 * dpr], dpr)) throw new Error("A pista toda não gerou ladrilhos fixos");
+    telas.push({ d, ctx: canvas.getContext("2d"), desenhar: D.desenharQuadro, liberar: D.liberarDesenho });
   }
   const medirTela = (t, agora, queda, fracao) => {
     t.d.queda = queda;
@@ -130,10 +132,15 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
   }
   const camada = telas[0].d.sombraDaPlataforma.canvas;
   const resultado = { id, n, vista, lado, dpr, limite, preparo, t0, quadros, pixels,
-    ...(prova && { comparar, semQueda, cameraFracionaria, zoomMovel, orcamentoVariavel, visual, ...(trilha && { ordem }) }),
+    ...(prova && { comparar, semQueda, cameraFracionaria, zoomMovel, orcamentoVariavel, guardada, visual, ...(trilha && { ordem }) }),
     assinatura: F.assinatura(sim), caidos: [...agenda.caidos], camada: [camada.width, camada.height],
     eventos: { chegadas: sim.chegaram.map(b => [b.id, b.tempo]), quedas: sim.quedas } };
   F.liberar(sim);
+  if (guardada) for (const t of telas) {
+    const fixos = Array.from(t.d.ladrilhosFixos.values(), l => l.canvas);
+    t.liberar(t.d);
+    if (t.d.ladrilhosFixos.size || fixos.some(c => c.width || c.height)) throw new Error("Ladrilhos fixos ainda alocados após liberarDesenho");
+  }
   return resultado;
 }
 

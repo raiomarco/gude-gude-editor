@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { once } from "node:events";
+import { loadavg } from "node:os";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -22,6 +23,7 @@ const { values: op } = parseArgs({ options: {
   quadros: { type: "string", default: "300" },
   aquecer: { type: "string", default: "45" },
   passos: { type: "string", default: "180" },
+  repeticoes: { type: "string", default: "1" },
   dpr: { type: "string", default: "1" },
   saida: { type: "string" },
 }});
@@ -38,8 +40,8 @@ if (!["medir", "perfil", "pixels", "fontes"].includes(op.acao)) throw new Error(
 if (op.acao === "pixels" && op["so-alvo"]) throw new Error("A comparação de pixels precisa das duas versões.");
 if (op.acao === "fontes" && op.modos !== "3d") throw new Error("Use --modos 3d para medir as fontes de drawImage.");
 if (!menu("raster").every(r => r === "gpu" || r === "software")) throw new Error("Use --raster gpu,software.");
-const quadros = Number(op.quadros), aquecer = Number(op.aquecer), passos = Number(op.passos);
-if (![quadros, aquecer, passos].every(Number.isSafeInteger) || quadros < 1 || aquecer < 0 || passos < 0) {
+const quadros = Number(op.quadros), aquecer = Number(op.aquecer), passos = Number(op.passos), repeticoes = Number(op.repeticoes);
+if (![quadros, aquecer, passos, repeticoes].every(Number.isSafeInteger) || quadros < 1 || aquecer < 0 || passos < 0 || repeticoes < 1) {
   throw new Error("O número de quadros deve ser positivo. Aquecimento e passos podem ser zero.");
 }
 const servidor = createServer(async (req, res) => {
@@ -194,7 +196,8 @@ try {
                 emitir({ raster, dpr, ...caso, ...r });
                 continue;
               }
-              for (const lado of lados) {
+              for (let rodada = 1; rodada <= repeticoes; rodada++) for (const lado of rodada % 2 ? lados : [...lados].reverse()) {
+                const cargaAntes = loadavg();
                 const p = paginas[lado]; await p.bringToFront();
                 const s = await chamar(p, "preparar", caso);
                 let r;
@@ -208,7 +211,7 @@ try {
                   const amostras = await chamar(p, "medir", quadros, aquecer, op.mover);
                   r = { cpu: resumo(amostras.cpu), raf: resumo(amostras.raf) };
                 }
-                emitir({ raster, dpr, lado, ...caso, ...s, ...r });
+                emitir({ raster, dpr, lado, rodada, ...caso, ...s, ...r, cargaAntes, cargaDepois: loadavg() });
               }
             }
         } finally {

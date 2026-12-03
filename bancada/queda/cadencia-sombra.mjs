@@ -33,12 +33,15 @@ const { values: op } = parseArgs({ options: {
   lados: { type: "string", default: "base,candidata" },
   base: { type: "string", default: "6e572f1" },
   candidata: { type: "string" },
+  "fisica-da-candidata": { type: "boolean" },
+  guardada: { type: "boolean" },
   aquecimento: { type: "string", default: "20" },
 } });
 assert(op.saida && process.env.CHROMIUM, "Informe --saida e o CHROMIUM com afinidade das CPUs 16–17.");
 assert(["lotes", "raf"].includes(op.navegador) && [op.perfil, op.perfilLadrilhos, op.perfilRampa, op.prova, op.camada].filter(Boolean).length <= 1);
 assert(!(op.janelas || op.trilha || op.orcamentoVariavel) || op.prova, "As janelas, a trilha e o relógio simulado são só para a prova de pixels.");
 assert(!op.prova || op.comparar.split(",").length === 2, "Informe os dois lados da prova em --comparar.");
+assert(!op["fisica-da-candidata"] || (!op.prova && op.candidata), "Informe --candidata para medir sua física no A/B.");
 assert([op.repeticoes, op.quadros, op.aquecimento, op.daRodada].every(v => /^\d+$/.test(v)) && +op.repeticoes > 0 && +op.quadros > 0);
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");
 const git = (...args) => execFileSync("git", args, { maxBuffer: 8e6, encoding: "utf8" });
@@ -59,7 +62,7 @@ async function fonte(caminho) {
   if (lado === "bancada") texto = await readFile("." + caminho, "utf8");
   else if (lado === "pistas") texto = await readFile("bancada/pistas-estresse/" + arquivo, "utf8");
   else {
-    const ref = arquivo !== "desenho.js" ? op.base :
+    const ref = arquivo !== "desenho.js" && !(op["fisica-da-candidata"] && lado === "candidata") ? op.base :
       { base: op.base, sombra: "c6d4a33", candidata: op.candidata ?? null, f23: "e0cadbd", isolada: "pr/queda-rampa", ladrilhos: "pr/queda-ladrilhos" }[lado];
     assert.notEqual(ref, undefined, lado);
     texto = ref ? git("show", ref + ":" + arquivo) : await readFile(arquivo, "utf8");
@@ -239,9 +242,11 @@ async function rodar(caso) {
     }, { ...caso, prova: op.prova, janelas: op.janelas, perfil: op.perfil || op.perfilLadrilhos || op.perfilRampa, limite,
       comparar: op.comparar.split(","), semQueda: op.semQueda, cameraFracionaria: op.cameraFracionaria,
       zoomMovel: op.zoomMovel, orcamentoVariavel: op.orcamentoVariavel, trilha: op.trilha,
-      navegador: op.navegador, visual: JSON.parse(op.visual), aquecimento: Number(op.aquecimento) });
+      navegador: op.navegador, visual: JSON.parse(op.visual), aquecimento: Number(op.aquecimento),
+      guardada: op.guardada, fisicaDaCandidata: op["fisica-da-candidata"] });
     await appendFile(op.saida, JSON.stringify({ ...resultado, ...caso, limite, chromium: browser.version(),
       navegador: op.navegador, semQueda: !!op.semQueda, cargaAntes, cargaDepois: loadavg() }) + "\n");
+    if (op.prova && resultado.pixels.some(amostra => amostra.pixels)) throw new Error(`${rotulo}: RGBA diferente`);
     console.error(rotulo, "concluiu");
   } finally { await p.close(); }
 }

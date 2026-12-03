@@ -191,7 +191,7 @@ async function provar() {
               for (let i = 0; i < 4; i++) F.passo(local);
               const choques = local.choques ?? [];
               const ativos = choques.filter(q => (local.passos - q.passo) / 60 <= 0.35);
-              if (retrato.totalDeChoques !== (local.totalDeChoques ?? choques.length) ||
+              if ((retrato.totalDeChoques ?? 0) !== (local.totalDeChoques ?? choques.length) ||
                   JSON.stringify(retrato.choques ?? []) !== JSON.stringify(ativos)) {
                 throw new Error('Clarões divergentes no passo ' + retrato.passos);
               }
