@@ -6,7 +6,7 @@ const relogio = performance.now.bind(performance);
 const modulo = (lado, nome) => import("/" + lado + "/" + nome);
 const lerPista = async nome => (await fetch("/pistas/" + nome + ".json")).json();
 
-export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, janelas, estado, navegador, aquecimento }) {
+export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, janelas, navegador, aquecimento }) {
   const { F, pista, sim, agenda, preparo } = await prepararQueda(f => modulo("base", f), lerPista, id, n);
   sim.bolinhas.forEach(b => { b.skin = 1 + b.id % 5; });
   const lados = prova ? ["base", "candidata"] : [lado];
@@ -50,7 +50,7 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
     desenhar(-i * F.PASSO * 1000, null);
   }
   F.largar(sim);
-  const quadros = [], pixels = [], fisica = [];
+  const quadros = [], pixels = [];
   const ler = prova && new OffscreenCanvas(largura * dpr, altura * dpr).getContext("2d", { willReadFrequently: true });
   const amostra = prova && momentosDaProva(agenda.cortes, limite);
   const ultimasJanelas = janelas && new Set([...amostra.keys()].flatMap(passo =>
@@ -65,7 +65,6 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
     const passo = t0 === null ? -1 : k - t0;
     const corte = agenda.avancar(sim, F, passo, true);
     const msFisica = relogio() - inicio;
-    if (estado && passo >= 0) fisica.push(F.assinatura(sim));
     if (passo <= 0 || (ultimasJanelas && !corte && !ultimasJanelas.has(passo))) continue;
     const queda = agenda.quadro(sim, passo);
     if (vista === "segue") {
@@ -92,7 +91,7 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
     }
   }
   const camada = telas[0].d.sombraDaPlataforma.canvas;
-  const resultado = { id, n, vista, lado, dpr, limite, preparo, t0, quadros, pixels, fisica,
+  const resultado = { id, n, vista, lado, dpr, limite, preparo, t0, quadros, pixels,
     assinatura: F.assinatura(sim), caidos: [...agenda.caidos], camada: [camada.width, camada.height],
     eventos: { chegadas: sim.chegaram.map(b => [b.id, b.tempo]), quedas: sim.quedas } };
   F.liberar(sim);

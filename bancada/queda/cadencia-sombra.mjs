@@ -12,7 +12,6 @@ const { values: op } = parseArgs({ options: {
   camada: { type: "boolean" },
   visual: { type: "string", default: "{}" },
   perfil: { type: "boolean" },
-  estado: { type: "boolean" },
   retomar: { type: "boolean" },
   repeticoes: { type: "string", default: "3" },
   quadros: { type: "string", default: "3600" },
@@ -119,7 +118,7 @@ async function rodar(caso) {
   const { dpr, id, n, vista, lado, rodada } = caso;
   const cargaAntes = loadavg();
   const p = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: dpr });
-  const rotulo = `${rodada} ${id}/${n}/${vista}/dpr${dpr}/${lado}`;
+  const rotulo = lado === "camada" ? `${rodada} ${id}/camada` : `${rodada} ${id}/${n}/${vista}/dpr${dpr}/${lado}`;
   try {
     await p.exposeFunction("andamento", passo => console.error(rotulo, passo));
     await p.addInitScript(() => { globalThis.somarF22 = (chave, t) => {
@@ -138,7 +137,7 @@ async function rodar(caso) {
     const resultado = await p.evaluate(async opcoes => {
       const pagina = await import("/bancada/queda/cadencia-sombra-pagina.mjs");
       return opcoes.lado === "camada" ? pagina.rodarCamada(opcoes) : pagina.rodar(opcoes);
-    }, { ...caso, prova: op.prova, janelas: op.janelas, perfil: op.perfil, limite, estado: op.estado,
+    }, { ...caso, prova: op.prova, janelas: op.janelas, perfil: op.perfil, limite,
       navegador: op.navegador, visual: JSON.parse(op.visual), aquecimento: Number(op.aquecimento) });
     await appendFile(op.saida, JSON.stringify({ ...resultado, ...caso, limite, chromium: browser.version(),
       navegador: op.navegador, cargaAntes, cargaDepois: loadavg() }) + "\n");

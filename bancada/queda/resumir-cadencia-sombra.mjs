@@ -13,15 +13,20 @@ function estatistica(valores) {
 
 const fases = ["apagar", "comporSombra", "ladrilhos", "refazerVelhos", "sobreposicao", "tremor", "foto"];
 const chaves = new Set();
+const assinaturas = new Map();
 for (const arquivo of arquivos) {
   for (const linha of (await readFile(arquivo, "utf8")).split("\n").filter(Boolean)) {
     const { quadros, pixels, fisica, caidos, eventos, ...meta } = JSON.parse(linha);
-    if (!quadros.length) continue;
+    if (!quadros?.length) continue;
     assert.equal(quadros.length, meta.limite);
     assert.equal(quadros.filter(q => q.corte).length, caidos.length);
     const chave = JSON.stringify([meta.id, meta.n, meta.vista, meta.dpr, meta.lado, meta.rodada, meta.limite]);
     assert(!chaves.has(chave), chave);
     chaves.add(chave);
+    const simulacao = JSON.stringify([meta.id, meta.n, meta.limite]);
+    const assinatura = JSON.stringify([meta.assinatura, meta.t0, caidos, eventos]);
+    if (assinaturas.has(simulacao)) assert.equal(assinatura, assinaturas.get(simulacao), simulacao);
+    assinaturas.set(simulacao, assinatura);
     const porCorte = (lista, corte) => lista.filter(q => q.corte === corte);
     const corte = porCorte(quadros, true), entreCortes = porCorte(quadros, false);
     const soMs = lista => estatistica(lista.map(q => q.ms));
