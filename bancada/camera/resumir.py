@@ -57,10 +57,12 @@ def transicoes(quadros):
 
 
 def emitir(casos, fases, metrica):
-    print("| Pista | Bolinhas | Visual | DPR | Queda | Roteiro | " + " | ".join(VERSOES) + " |")
-    print("|" + " --- |" * (6 + len(VERSOES)))
+    presentes = dict.fromkeys(v for lados in casos.values() for v in lados)
+    versoes = [v for v in VERSOES if v in presentes] + [v for v in presentes if v not in VERSOES]
+    print("| Pista | Bolinhas | Visual | DPR | Queda | Roteiro | " + " | ".join(versoes) + " |")
+    print("|" + " --- |" * (6 + len(versoes)))
     for dimensoes, lados in casos.items():
-        celulas = [medidas(select(lados.get(v, []), metrica), 16.7) for v in VERSOES]
+        celulas = [medidas(select(lados.get(v, []), metrica), 16.7) for v in versoes]
         print("| " + " | ".join([*map(str, dimensoes), *celulas]) + " |")
 
     if not fases:
