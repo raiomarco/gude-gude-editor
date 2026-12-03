@@ -43,6 +43,27 @@ rodadas e coincidiram entre si nos oito cenários. As oito assinaturas
 diferiram da 0.14.0. Nenhuma das 96 corridas deixou posições inválidas.
 A troca continua sendo uma medição isolada do motor.
 
+### Rapier 0.21.0 deterministic com otimizado-2.0
+
+O ensaio integrado usou `bae28456c04fd1e78ebaaea27fb438a761b512d5` com as mesmas
+quatro pistas, duas lotações e três rodadas. As assinaturas finais
+coincidiram com a 0.21.0 deterministic na base da v2.0. Na Maratona com
+1.000 bolinhas, o p50 passou de 9,449 para 5,516 ms e o p99 de 20,301 para
+9,442 ms. [Dados das 24 corridas](medicoes-otimizado-v2.jsonl).
+
+p50 / p99, em ms por passo.
+
+| Pista | Bolinhas | Deterministic na v2.0 | Deterministic + otimizado-2.0 |
+|---|---:|---|---|
+| cima1 | 200 | 0,731 / 13,054 | 0,550 / 14,931 |
+| cima1 | 1000 | 4,118 / 11,954 | 3,137 / 8,585 |
+| cima2 | 200 | 0,721 / 1,359 | 0,516 / 1,051 |
+| cima2 | 1000 | 4,593 / 8,238 | 3,203 / 5,747 |
+| cima3 | 200 | 0,894 / 8,179 | 0,674 / 5,643 |
+| cima3 | 1000 | 5,495 / 9,375 | 3,905 / 8,012 |
+| cima4 | 200 | 1,514 / 10,007 | 1,034 / 13,071 |
+| cima4 | 1000 | 9,449 / 20,301 | 5,516 / 9,442 |
+
 ### Reprodução
 
 ```sh
