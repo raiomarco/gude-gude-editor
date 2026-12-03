@@ -128,3 +128,5 @@ taskset -c 2 node bancada/conferir.mjs gravar-extra ORIGINAL bancada/referencia-
 ```
 
 A linha de base rápida está em [baseline-6e572f1-rapida.jsonl](baseline-6e572f1-rapida.jsonl). São três execuções de 20 s, com 200 e 1.000 bolinhas nas quatro oficiais, Node 26.13.1 na CPU 2 do surge.
+
+O modo `gravar-queda` e a prova de pixels com tremor e fade estão descritos na [bancada de queda](queda/README.md).

@@ -6,29 +6,34 @@
 //   node bancada/conferir.mjs gravar   <repo> <saida.json>  [pistas] [bolinhas] [segundos] [K]
 //   node bancada/conferir.mjs gravar-extra <repo> <saida.json> pista/bolinhas/segundos[/K][@final] [...]
 //   node bancada/conferir.mjs gravar-extra <repo> <saida.json> estresse
+//   node bancada/conferir.mjs gravar-queda <repo> <saida.json>
 //   node bancada/conferir.mjs comparar <repo> <ref.json>
 // padrão: cima1,cima2,cima3,cima4  200,1000  60 s  K=60 (um resumo por segundo de corrida)
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
-import { definicaoDaPista, montarPistaDaBancada, PISTAS_ESTRESSE, PISTAS_PADRAO, SEMENTE } from "./pista.mjs";
+import { isDeepStrictEqual } from "node:util";
+import { analisarPistaDaBancada, definicaoDaPista, PISTAS_ESTRESSE, PISTAS_PADRAO, SEMENTE } from "./pista.mjs";
+import { agendaDaProva, opcoesDaProva, PISTAS_DE_QUEDA } from "./queda/casos.mjs";
+import { estadoDasGrades, estadoDoDesenho, prepararSondas, provarIsolamento } from "./queda/estado.mjs";
 
 const [modo, repoArg, arq, ...opcoes] = process.argv.slice(2);
 const args = opcoes.filter((arg) => arg !== "--v2");
-if (!["gravar", "gravar-extra", "comparar"].includes(modo) || !repoArg || !arq ||
-    (modo === "comparar" && args.length) || (modo === "gravar-extra" && !args.length) ||
+if (!["gravar", "gravar-extra", "gravar-queda", "comparar"].includes(modo) || !repoArg || !arq ||
+    (["comparar", "gravar-queda"].includes(modo) && args.length) || (modo === "gravar-extra" && !args.length) ||
     (modo === "gravar" && args.length > 4)) {
-  console.error("Uso: node conferir.mjs <gravar|gravar-extra|comparar> <repo> <arquivo.json> [casos]");
+  console.error("Uso: node conferir.mjs <gravar|gravar-extra|gravar-queda|comparar> <repo> <arquivo.json> [casos]");
   process.exit(2);
 }
 const repo = path.resolve(repoArg);
 const imp = (f) => import(pathToFileURL(path.join(repo, f)).href);
 const ref = modo === "comparar" ? JSON.parse(fs.readFileSync(arq, "utf8")) : null;
-if (ref?.versao !== undefined && ![2, 3].includes(ref.versao)) throw new Error(`Versão de referência desconhecida: ${ref.versao}`);
-const v2 = ref ? ref.versao === 3 : opcoes.includes("--v2");
-const extra = modo === "gravar-extra" || (ref && Array.isArray(ref.casos));
+if (ref?.versao !== undefined && ![2, 3, 4].includes(ref.versao)) throw new Error(`Versão de referência desconhecida: ${ref.versao}`);
+const queda = modo === "gravar-queda" || ref?.versao === 4;
+const v2 = queda || (ref ? ref.versao === 3 : opcoes.includes("--v2"));
+const extra = queda || modo === "gravar-extra" || (ref && Array.isArray(ref.casos));
 const [pistasArg = PISTAS_PADRAO, nsArg = "200,1000", segArg = "60", kArg = "60"] = args;
-const config = extra ? { versao: v2 ? 3 : 2 } : {
+const config = extra ? { versao: queda ? 4 : v2 ? 3 : 2 } : {
   ...(v2 ? { versao: 3 } : {}),
   pistas: ref?.pistas ?? (pistasArg === "estresse" ? PISTAS_ESTRESSE : pistasArg.split(",")),
   bolinhas: ref?.bolinhas ?? nsArg.split(",").map(Number),
@@ -38,7 +43,9 @@ const config = extra ? { versao: v2 ? 3 : 2 } : {
 const specs = args.length === 1 && pistasArg === "estresse"
   ? PISTAS_ESTRESSE.flatMap((id) => [`${id}/200/60`, `${id}/1000/60`])
   : args;
-const casos = extra
+const casos = queda
+  ? ref?.casos ?? PISTAS_DE_QUEDA.flatMap(pista => [200, 1000].map(n => ({ pista, n, K: 60 })))
+  : extra
   ? ref?.casos ?? specs.map((spec) => {
     const m = /^([a-z0-9-]+)\/(\d+)\/(\d+)(?:\/(\d+))?(?:@(final))?$/.exec(spec);
     if (!m) throw new Error(`Caso inválido: ${spec} (use pista/bolinhas/segundos[/K][@final])`);
@@ -133,21 +140,35 @@ function lugaresPertoDoFinal(pista, n) {
 const saida = { ...config, semente: SEMENTE, casos: extra ? [] : {} };
 let falhas = 0;
 for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
-  const caso = `${id}/${n}/${segundos}s${checkpoint ? ` @${checkpoint}` : ""}`;
-  const total = Math.round(segundos / F.PASSO);
+  const caso = `${id}/${n}${queda ? " com queda" : "/" + segundos + "s"}${checkpoint ? ` @${checkpoint}` : ""}`;
+  const analise = analisarPistaDaBancada(blocos, id);
+  const p = analise.pista;
+  const agenda = queda ? agendaDaProva(analise, blocos, F) : null;
+  const total = agenda ? agenda.total + 60 : Math.round(segundos / F.PASSO);
   if (!Number.isInteger(n) || n < 1 || n > 1000 || !Number.isSafeInteger(total) || total < 1 ||
       !Number.isInteger(K) || K < 1 || (checkpoint && checkpoint !== "final")) {
     throw new Error(`Configuração inválida: ${caso}, K=${K}`);
   }
-  const p = montarPistaDaBancada(blocos, id);
+  const derrubar = (sim, caem) => {
+    try {
+      F.derrubarBlocos(sim, caem);
+    } catch (erro) {
+      throw new Error(`${caso}: queda dos blocos ${[...caem]} no passo ${sim.passos}: ${erro}`, { cause: erro });
+    }
+  };
+  const sondas = agenda && prepararSondas(p, F);
+  const isolamento = agenda && n === 200
+    ? provarIsolamento(F, RAPIER, p, agenda.cortes[0].id, derrubar) : undefined;
   const lugares = checkpoint ? lugaresPertoDoFinal(p, n) : null;
-  const sim = F.criarSimulacao(RAPIER, p, { quantas: n, semente: SEMENTE, lugares });
-  const eventos = v2 && extra ? definicaoDaPista(blocos, id).bancada : null;
+  const sim = F.criarSimulacao(RAPIER, p, agenda ? opcoesDaProva(id, p, F, n, SEMENTE) : { quantas: n, semente: SEMENTE, lugares });
+  const eventos = v2 && extra && !agenda ? definicaoDaPista(blocos, id).bancada : null;
   if (v2 && extra) { sim.anotarPortais = true; sim.batidas = []; }
   if (sim.faltaram) throw new Error(`${caso}: faltaram ${sim.faltaram} lugares para as bolinhas`);
   F.largar(sim);
   const resumos = [];
-  const atividade = { canhoesDisparados: new Set(), esperaramNaBoca: new Set(), choques: [] };
+  const cortes = [], desenho = [];
+  let proximo = 0;
+  const atividade = { canhoesDisparados: new Set(), esperaramNaBoca: new Set(), choques: [], entrouNoFunil: false };
   // (02/12) A referência extra inclui todos os choques em ordem. Só quem
   // confere guarda o histórico inteiro; a corrida conserva os clarões vivos.
   if (extra) sim.aoChoque = (choque) => atividade.choques.push(choque);
@@ -155,11 +176,20 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
     const caem = eventos?.quedas?.[k];
     if (caem) F.derrubarBlocos(sim, new Set(caem));
     F.passo(sim);
+    const cortou = agenda?.avancar(sim, { derrubarBlocos: derrubar }, k, true);
+    if (cortou) {
+      const { id } = agenda.cortes[proximo++];
+      cortes.push({ id, passo: k, grades: estadoDasGrades(sim, sondas(id)) });
+    }
     if (extra && (p.canhoes.length || p.funis.length)) for (const b of sim.bolinhas) {
       if (b.voo?.canhao) atividade.canhoesDisparados.add(b.voo.canhao.bloco);
+      if (b.tubo) atividade.entrouNoFunil = true;
       if (b.tubo?.esperando) atividade.esperaramNaBoca.add(b.id);
     }
     if (k % K === 0 || (extra && k === total)) resumos.push(resumo(sim, extra, atividade));
+    if (agenda && (cortou || k % K === 0 || k === total)) {
+      desenho.push([k, estadoDoDesenho(sim, agenda.quadro(sim, k))]);
+    }
   }
   const uso = { canhoes: tam(p.canhoes), funis: tam(p.funis), rotores: tam(p.rotores), bumpers: tam(p.bumpers), caixas: tam(p.caixas), turbos: tam(p.turbos),
     saltos: tam(sim.saltos), choques: totalDeChoques(sim), toquesNoPino: tam(sim.toquesNoPino), quedas: tam(sim.quedas), chegaram: tam(sim.chegaram) };
@@ -186,8 +216,24 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
   for (const k of eventos?.exigir || []) {
     if (!uso[k]) throw new Error(`${caso}: o caminho ${k} não foi exercitado`);
   }
+  if (agenda && (cortes.length !== agenda.cortes.length || !uso.pecasCaidas ||
+      !isDeepStrictEqual([...sim.blocosCaidos], agenda.cortes.map(c => c.id)))) {
+    throw new Error(`${caso}: o agendador não derrubou todos os blocos e suas peças na ordem prevista`);
+  }
+  if (agenda) {
+    uso.entrouNoFunil = atividade.entrouNoFunil;
+    const exercitou = {
+      "portal-e-encontro": uso.portadas > 0,
+      "canhoes-cruzados": uso.canhoesDisparados === p.canhoes.length,
+      "funil-com-pinos": uso.entrouNoFunil,
+      apocalipse: sim.rotores.every(r => r.caiu) && sim.caixas.every(c => c.caiu) && sim.bumpers.every(u => u.caiu),
+    };
+    if (exercitou[id] === false) throw new Error(`${caso}: a peça que motiva o caso não foi exercitada`);
+  }
   const assinatura = F.assinatura(sim);
-  const resultado = { assinatura, resumos, uso };
+  const resultado = { assinatura, resumos, uso, ...(agenda && {
+    blocosCaidos: [...sim.blocosCaidos], cortes, desenho, isolamento,
+  }) };
   if (extra) saida.casos.push({ pista: id, n, segundos, K, checkpoint, ...resultado });
   else saida.casos[`${id}/${n}`] = resultado;
   F.liberar(sim);
@@ -196,10 +242,19 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
     if (!r) throw new Error(`Caso ausente na referência: ${caso}`);
     const primeira = r.resumos.findIndex((h, i) => h !== resumos[i]);
     const contadoresDiferentes = Object.keys(uso).filter((k) => r.uso[k] !== uso[k]);
-    const ok = primeira < 0 && r.resumos.length === resumos.length && r.assinatura === assinatura && !contadoresDiferentes.length;
+    const camposDaQueda = agenda ? ["blocosCaidos", "cortes", "desenho", "isolamento"] : [];
+    const diferentes = camposDaQueda.flatMap(campo => {
+      if (isDeepStrictEqual(r[campo], resultado[campo])) return [];
+      const item = Array.isArray(r[campo]) && r[campo].findIndex((v, j) => !isDeepStrictEqual(v, resultado[campo][j]));
+      const passo = typeof item === "number" && item >= 0 && (r[campo][item]?.passo ?? r[campo][item]?.[0]);
+      return [passo ? `${campo} no passo ${passo}` : campo];
+    });
+    const ok = primeira < 0 && r.resumos.length === resumos.length && r.assinatura === assinatura &&
+      !contadoresDiferentes.length && !diferentes.length;
     if (!ok) falhas++;
     console.log(`${ok ? "IGUAL    " : "DIFERENTE"} ${caso} assinatura ${assinatura} (ref ${r.assinatura})` +
       (primeira >= 0 ? ` — primeiro resumo diferente no passo ${Math.min(total, (primeira + 1) * K)}` : "") +
+      (diferentes.length ? ` — queda: ${diferentes.join(", ")}` : "") +
       (contadoresDiferentes.length ? ` — contadores: ${contadoresDiferentes.join(", ")}` : "") +
       (r.resumos.length !== resumos.length ? " — quantidade de resumos diferente" : ""));
   } else console.log(caso, assinatura, JSON.stringify(uso));
