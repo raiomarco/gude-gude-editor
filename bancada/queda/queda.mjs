@@ -1,0 +1,120 @@
+import { agendar } from "./agendador.mjs";
+
+const SEMENTE = 123456789;
+const media = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+const arred = (v) => v === null || v === undefined ? null : +v.toFixed(3);
+function resumo(tempos) {
+  if (!tempos.length) return null;
+  const ordenados = tempos.toSorted((a, b) => a - b);
+  const p = (f) => arred(ordenados[Math.max(0, Math.ceil(ordenados.length * f) - 1)]);
+  return { n: tempos.length, media: arred(media(tempos)), p50: p(0.5), p95: p(0.95), p99: p(0.99),
+    max: p(1), acima16: tempos.filter((ms) => ms > 16.67).length };
+}
+
+export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, desenho = true, prova = false, limite = 0 }) {
+  const F = await imp("fisica.js"), B = await imp("blocos.js");
+  const R = (await imp("rapier2d-compat-0.14.0.es.js")).default;
+  await R.init();
+  const inicioPreparo = performance.now();
+  const analise = B.montarPista(B.PISTAS_OFICIAIS[id] || await lerPista(id), { quantas: 1000 });
+  if (!analise.ok) throw Error(JSON.stringify(analise.erros.slice(0, 3)));
+  const pista = analise.pista;
+  const lugares = F.lugaresDaLargada(pista, n, SEMENTE);
+  if (n) {
+    const { chegada } = pista, { entrada } = pista.blocos.find((b) => B.BLOCOS[b.tipo].final);
+    const x = (chegada[0] + chegada[2]) / 2 - 50 * Math.cos(entrada.t);
+    const y = (chegada[1] + chegada[3]) / 2 - 50 * Math.sin(entrada.t);
+    lugares[n - 1] = F.lugaresNoCheckpoint(pista, [x, y], 1)[0];
+    if (!lugares[n - 1]) throw Error("Final sem lugar para o checkpoint");
+  }
+  const sim = F.criarSimulacao(R, pista, { quantas: n, lugares, semente: SEMENTE });
+  if (sim.faltaram) throw Error(`Faltaram ${sim.faltaram} bolinhas`);
+  const agenda = agendar(analise, B, F.PASSO), preparo = performance.now() - inicioPreparo;
+  const telas = [];
+  if (navegador && desenho) {
+    const D = await imp("desenho.js"), E = await imp("externo.js");
+    const { x1, x2, y1, y2 } = pista.caixa, w = 1280, h = 720;
+    sim.bolinhas.forEach((b) => { b.skin = 1 + b.id % 5; });
+    for (const modo of ["3d", "simples"]) for (const vista of ["toda", "segue"]) {
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h; canvas.style.cssText = "width: 25%; height: auto";
+      document.body.append(canvas);
+      const ctx = canvas.getContext("2d", { willReadFrequently: prova });
+      const d = modo === "3d" ? D.criarDesenho(pista, { ...D.VISUAL_PADRAO, tema: pista.tema }) : null;
+      const cam = { x: (x1 + x2) / 2, y: (y1 + y2) / 2, zoom: Math.min(w / (x2 - x1 + 200), h / (y2 - y1 + 200)) };
+      const desenhar = (agora, queda) => {
+        if (vista === "segue") { const [x, y] = agenda.foco(); Object.assign(cam, { x, y, zoom: 0.55 }); }
+        if (d) {
+          d.queda = queda;
+          D.desenharQuadro(d, ctx, cam, w, h, 1, sim, 1, agora);
+        } else E.desenharSimplesDaBancada(sim, ctx, cam, pistaSimples(pista, sim.blocosCaidos), agora);
+      };
+      telas.push({ modo, vista, desenhar, ctx, tempos: [], pixels: [] });
+    }
+    for (let i = 0; i < 6; i++) {
+      await new Promise(requestAnimationFrame);
+      for (const t of telas) t.desenhar(0, null);
+    }
+  }
+  F.largar(sim);
+  const fisica = [], cortes = [], estados = [];
+  let t0 = n ? null : 300;
+  let partida, primeiro;
+  const total = limite || agenda.total;
+  for (let k = 1; t0 === null || k <= t0 + total; k++) {
+    const antes = performance.now();
+    F.passo(sim);
+    if (t0 === null && sim.chegaram.length) t0 = sim.passos;
+    if (k > 1200 && t0 === null) throw Error("Sem ganhador pelo checkpoint");
+    const decorrido = t0 === null ? -1 : k - t0;
+    const antesCorte = performance.now(), cortou = agenda.avancar(sim, F, decorrido, ligada);
+    const depoisCorte = performance.now();
+    if (cortou) cortes.push({ passo: decorrido, ms: arred(depoisCorte - antesCorte) });
+    if (decorrido === 0) partida = depoisCorte - antes;
+    if (decorrido > 0) fisica.push(depoisCorte - antes);
+    if (prova && decorrido >= 0) estados.push(F.assinatura(sim));
+    if (telas.length && decorrido > 0 && (decorrido - 1) % 30 === 0) {
+      await new Promise(requestAnimationFrame);
+      const queda = ligada ? agenda.quadro(sim, decorrido) : null;
+      for (const t of telas) {
+        const td = performance.now();
+        t.desenhar(k * F.PASSO * 1000, queda);
+        t.tempos.push(performance.now() - td);
+        if (prova) t.pixels.push(hashPixels(t.ctx));
+      }
+    }
+  }
+  if (!limite && cortes.length !== agenda.cortes.length) throw Error("A agenda não completou os cortes");
+  const assinatura = F.assinatura(sim), vivas = sim.bolinhas.filter((b) => b.viva).length;
+  const saida = { id, n, ligada, t0, preparo: arred(preparo), partida: arred(partida),
+    primeiro: resumo(fisica.slice(0, 60)), minuto: resumo(fisica),
+    cortes: { total: cortes.length, primeiro: cortes[0], tempos: resumo(cortes.map((c) => c.ms)) },
+    desenho: Object.fromEntries(telas.map((t) => [t.modo + "/" + t.vista, resumo(t.tempos)])),
+    assinatura, vivas, ...(prova ? { estados, pixels: telas.map((t) => [t.modo, t.vista, t.pixels]) } : {}),
+  };
+  F.liberar(sim);
+  for (const t of telas) { t.ctx.canvas.width = 1; t.ctx.canvas.remove(); }
+  return saida;
+}
+
+// O editor não expõe d.queda na vista simples. Na bancada ela usa a mesma
+// função do editor sobre as peças que ainda existem, sem animar a queda.
+function pistaSimples(pista, caidos) {
+  if (!caidos?.size) return pista;
+  const recorte = { ...pista };
+  for (const [tipo, dono] of [["pisos", "blocoDoPiso"], ["paredes", "blocoDaParede"],
+    ["obstaculos", "blocoDoObstaculo"], ["postes", "blocoDoPoste"]]) {
+    recorte[tipo] = pista[tipo].filter((_, i) => !caidos.has(pista[dono][i]));
+  }
+  for (const tipo of ["turbos", "portais", "saidasDePortal", "bumpers", "caixas", "funis", "canhoes"]) {
+    recorte[tipo] = pista[tipo].filter((p) => !caidos.has(p.bloco));
+  }
+  return recorte;
+}
+
+function hashPixels(ctx) {
+  const { width, height } = ctx.canvas, dados = ctx.getImageData(0, 0, width, height).data;
+  let h = 2166136261;
+  for (const v of dados) h = Math.imul(h ^ v, 16777619);
+  return (h >>> 0).toString(16);
+}
