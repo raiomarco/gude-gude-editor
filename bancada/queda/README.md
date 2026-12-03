@@ -131,6 +131,10 @@ agendador de bancada, base e candidata bateram nas 3.601 assinaturas por
 pista e na lista ordenada de quedas, chegadas e blocos removidos, com
 1.000 bolinhas na Maratona, na Longa e na Diagonal. [Hashes da prova](prova-fisica.json).
 
+Na Maratona com 1.000, os 28 quadros comparados deram o mesmo SHA-256
+dos pixels RGBA. São sete quadros por vista, com relógio de desenho
+fixado e leitura de pixels no Canvas. [Hashes dos quadros](prova-pixels.json).
+
 ### Candidata de física
 
 Tempos em ms. Cada célula mostra a mediana base → candidata em três
