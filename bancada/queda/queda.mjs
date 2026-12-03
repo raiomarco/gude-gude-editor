@@ -80,7 +80,7 @@ export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, prov
         const td = performance.now();
         desenharQuadro(t, k * F.PASSO * 1000 + 1_100, queda, prova);
         t.tempos.push(performance.now() - td);
-        if (prova) t.pixels.push(hashPixels(t.ctx));
+        if (prova) t.pixels.push(await hashPixels(t.ctx));
       }
     }
     if (decorrido > 0 && decorrido % 600 === 0) progresso(decorrido / 60);
@@ -126,9 +126,7 @@ function pistaSimples(pista, caidos) {
   return recorte;
 }
 
-function hashPixels(ctx) {
+async function hashPixels(ctx) {
   const { width, height } = ctx.canvas, dados = ctx.getImageData(0, 0, width, height).data;
-  let h = 2166136261;
-  for (const v of dados) h = Math.imul(h ^ v, 16777619);
-  return (h >>> 0).toString(16);
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", dados)).toHex();
 }

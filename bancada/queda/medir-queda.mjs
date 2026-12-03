@@ -38,6 +38,7 @@ async function medirNoChromium(opcoes, progresso) {
   const browser = await playwright.launch({ executablePath: process.env.CHROMIUM, headless: true,
     args: ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"] });
   try {
+    const host = opcoes.prova ? "localhost" : "gude-queda.test";
     const cdp = await browser.newBrowserCDPSession();
     const { gpu } = await cdp.send("SystemInfo.getInfo"), renderer = gpu.auxAttributes?.glRenderer;
     assert(/Vulkan/i.test(renderer) && !/swiftshader|llvmpipe|software/i.test(renderer), renderer);
@@ -48,7 +49,7 @@ async function medirNoChromium(opcoes, progresso) {
     page.on("pageerror", (erro) => erros.push(erro.message));
     await page.route("**/*", async (route) => {
       const url = new URL(route.request().url()), caminho = url.pathname.slice(1) || "index.html";
-      if (url.hostname !== "gude-queda.test") return route.abort();
+      if (url.hostname !== host) return route.abort();
       const contentType = mime[extname(caminho)];
       if (fontes.has(caminho)) return route.fulfill({ contentType, body: fontes.get(caminho) });
       try {
@@ -58,7 +59,7 @@ async function medirNoChromium(opcoes, progresso) {
         return await route.fulfill({ contentType, body });
       } catch (erro) { if (erro.code !== "ENOENT") throw erro; return route.fulfill({ status: 404, body: "" }); }
     });
-    await page.goto("http://gude-queda.test/");
+    await page.goto(`http://${host}/`);
     const resultado = await page.evaluate(async (opcoes) => {
       document.querySelector("#editor").hidden = true;
       return (await import("/queda.mjs")).medirQueda((f) => import("/" + f),
