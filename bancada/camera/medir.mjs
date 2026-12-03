@@ -7,8 +7,10 @@ import { loadavg } from "node:os";
 import { fileURLToPath } from "node:url";
 import { extname, join } from "node:path";
 import { parseArgs } from "node:util";
+import { gunzipSync } from "node:zlib";
 import { executar, ROTEIROS } from "./gestos.mjs";
 import { alterarAgendamento, marcarSelecao } from "./experimentos.mjs";
+import { marcarDegrau, trocarRaster } from "./degrau.mjs";
 
 const { values: op } = parseArgs({ options: {
   versoes: { type: "string", default: "v2=6e572f1,queda=4c0ac7b,otimizado=otimizado-2.0,candidata=pr/camera-ladrilhos" },
@@ -27,6 +29,10 @@ const { values: op } = parseArgs({ options: {
   perfil: { type: "string" },
   selecao: { type: "boolean" },
   experimento: { type: "string" },
+  degrau: { type: "boolean" },
+  raster: { type: "string" },
+  repeticoes: { type: "string", default: "1" },
+  "replay-f25": { type: "boolean" },
 } });
 const raiz = fileURLToPath(new URL("../..", import.meta.url));
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || "playwright");
@@ -41,7 +47,27 @@ const versoes = Object.fromEntries(menu("versoes").map(entrada => {
 if (op.pixels && Object.keys(versoes).length !== 2) throw new Error("Pixels precisa de duas versões");
 if (menu("roteiros").some(r => !ROTEIROS.includes(r))) throw new Error("Roteiro desconhecido");
 if (op.experimento && !Object.hasOwn(versoes, "exp")) throw new Error("Dê à variante experimental o nome exp");
+if (op.raster && !Object.hasOwn(versoes, "exp")) throw new Error("Dê à variante de raster o nome exp");
 if (op.selecao && (op.pixels || op.modos !== "3d")) throw new Error("Seleção precisa de uma medição em 3D");
+if (op["replay-f25"] && (!op.sequencia || !op.compacta)) {
+  throw new Error("As poses gravadas na F25 foram feitas com --sequencia --compacta");
+}
+const repeticoes = Number(op.repeticoes);
+if (!Number.isSafeInteger(repeticoes) || repeticoes < 1) throw new Error("Use um número inteiro de repetições");
+const chaveDoRoteiro = ({ pista, bolinhas, modo, dpr, queda }, roteiro) =>
+  [pista, bolinhas, modo, dpr, queda, roteiro].join("/");
+const gravacoes = new Map();
+if (op["replay-f25"]) {
+  for (const arquivo of ["foco.jsonl.gz", "ampla.jsonl.gz"]) {
+    const bruto = gunzipSync(await readFile(join(raiz, "bancada/camera/resultados", arquivo)));
+    for (const linha of bruto.toString().trimEnd().split("\n")) {
+      const r = JSON.parse(linha);
+      if (r.versao !== "v2") continue;
+      const quadros = r.quadros.map(({ pose, passo, fase, blocosCaidos }) => ({ pose, passo, fase, blocosCaidos }));
+      gravacoes.set(chaveDoRoteiro(r, r.roteiro), quadros);
+    }
+  }
+}
 const ponteDaCamera = await readFile(join(raiz, "bancada/camera/pagina.mjs"), "utf8");
 const agendador = await readFile(join(raiz, "bancada/queda/agendador.mjs"), "utf8");
 const mimes = new Map([
@@ -65,6 +91,8 @@ const servidor = createServer(async (req, res) => {
       let fonte = comum ? agendador : ponte ? ponteDaCamera : git("show", versoes[lado] + ":" + nome);
       if (nome === "externo.js") fonte = fonte.toString() + "\nexport { desenharSimples, verPistaToda };\n";
       if (nome === "desenho.js" && lado === "exp") fonte = alterarAgendamento(fonte.toString(), op.experimento);
+      if (nome === "desenho.js" && lado === "exp" && op.raster) fonte = trocarRaster(fonte.toString(), op.raster);
+      if (nome === "desenho.js" && op.degrau) fonte = marcarDegrau(fonte.toString());
       if (nome === "desenho.js" && op.selecao) fonte = marcarSelecao(fonte.toString());
       sources.set(rota, fonte);
     }
@@ -92,7 +120,7 @@ async function abrir(browser, versao, dpr) {
   return p;
 }
 
-async function medirCaso(browser, versao, caso, definicao, roteiros) {
+async function medirCaso(browser, versao, caso, definicao, roteiros, repeticao) {
   const pagina = await abrir(browser, versao, caso.dpr);
   try {
     const cdp = await pagina.context().newCDPSession(pagina);
@@ -114,10 +142,14 @@ async function medirCaso(browser, versao, caso, definicao, roteiros) {
       const preparo = await chamar(pagina, "repetir", 10, "aquecimento", false);
       inicio.alvo = preparo.at(-1).alvo;
       if (op.selecao) await pagina.evaluate(() => { window.selecoesDaBancada = []; });
-      const quadros = await executar(pagina, cdp, roteiro, inicio, chamar, op.compacta);
+      const chave = chaveDoRoteiro(caso, roteiro);
+      const gravados = gravacoes.get(chave);
+      if (op["replay-f25"] && !gravados) throw new Error("Roteiro da F25 ausente: " + chave);
+      const quadros = gravados ? await chamar(pagina, "reproduzir", gravados, !op["queda-acelerada"])
+        : await executar(pagina, cdp, roteiro, inicio, chamar, op.compacta);
       if (op.pixels) quadros.unshift(...preparo);
       const selecao = op.selecao ? await pagina.evaluate(() => window.selecoesDaBancada) : undefined;
-      const registro = { versao, ...caso, roteiro, lider: inicio.lider, load: loadavg(), quadros, selecao };
+      const registro = { versao, ...caso, roteiro, repeticao, lider: inicio.lider, load: loadavg(), quadros, selecao };
       emitir(registro);
       resultados.push(registro);
     }
@@ -144,7 +176,8 @@ try {
   }
   emitir({ versoes, viewport, chromium: browser.version(), canvas, renderer, args, pixels: !!op.pixels,
     sequencia: !!op.sequencia, compacta: !!op.compacta, experimento: op.experimento, selecao: !!op.selecao,
-    cotaVariavel: !!op["cota-variavel"], quedaAcelerada: !!op["queda-acelerada"], load: loadavg() });
+    cotaVariavel: !!op["cota-variavel"], quedaAcelerada: !!op["queda-acelerada"], degrau: !!op.degrau,
+    raster: op.raster, repeticoes, replayF25: !!op["replay-f25"], load: loadavg() });
   let diferencas = 0, total = 0;
   const nomes = Object.keys(versoes);
   const roteiros = menu("roteiros");
@@ -159,26 +192,29 @@ try {
       for (const [pista, definicao] of pistas) {
         const caso = { pista, bolinhas, modo, dpr, queda };
         if (filtro && !filtro.test([pista, bolinhas, modo, dpr, queda].join("/"))) continue;
-        const rodizio = op.pixels ? 0 : i % nomes.length;
-        i++;
-        const resultados = [];
-        for (const nome of [...nomes.slice(rodizio), ...nomes.slice(0, rodizio)]) {
-          resultados.push(await medirCaso(browser, nome, caso, definicao, roteiros));
-        }
-        if (op.pixels) for (const [i, a] of resultados[0].entries()) {
-          const b = resultados[1][i];
-          if (a.quadros.length !== b.quadros.length) throw new Error(`${a.roteiro}: número de quadros diferente`);
-          const diferentes = [];
-          for (const [j, q] of a.quadros.entries()) {
-            const r = b.quadros[j];
-            if (q.fase !== r.fase || q.passo !== r.passo || q.blocosCaidos !== r.blocosCaidos || q.pose.some((x, k) => x !== r.pose[k])) {
-              throw new Error(`Trajetória diferente em ${JSON.stringify(caso)} ${a.roteiro} quadro ${j}\n${JSON.stringify([q, r])}`);
-            }
-            if (q.pixels !== r.pixels) diferentes.push(j);
+        for (let repeticao = 0; repeticao < repeticoes; repeticao++) {
+          const rodizio = op.pixels ? 0 : i % nomes.length;
+          i++;
+          const resultados = [];
+          for (const nome of [...nomes.slice(rodizio), ...nomes.slice(0, rodizio)]) {
+            resultados.push(await medirCaso(browser, nome, caso, definicao, roteiros, repeticao));
           }
-          total += a.quadros.length;
-          diferencas += diferentes.length;
-          emitir({ prova: a.roteiro, ...caso, total: a.quadros.length, diferentes });
+          if (!op.pixels) continue;
+          for (const [i, a] of resultados[0].entries()) {
+            const b = resultados[1][i];
+            if (a.quadros.length !== b.quadros.length) throw new Error(`${a.roteiro}: número de quadros diferente`);
+            const diferentes = [];
+            for (const [j, q] of a.quadros.entries()) {
+              const r = b.quadros[j];
+              if (q.fase !== r.fase || q.passo !== r.passo || q.nivel !== r.nivel || q.blocosCaidos !== r.blocosCaidos || q.pose.some((x, k) => x !== r.pose[k])) {
+                throw new Error(`Trajetória diferente em ${JSON.stringify(caso)} ${a.roteiro} quadro ${j}\n${JSON.stringify([q, r])}`);
+              }
+              if (q.pixels !== r.pixels) diferentes.push(j);
+            }
+            total += a.quadros.length;
+            diferencas += diferentes.length;
+            emitir({ prova: a.roteiro, ...caso, repeticao, total: a.quadros.length, diferentes });
+          }
         }
       }
     }

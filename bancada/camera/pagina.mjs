@@ -148,8 +148,9 @@ export async function renderizar(fase, entrada, seguir = false) {
   const terminou = relogio(), intervalo = anterior === null ? null : raf - anterior;
   anterior = raf;
   const nivel = desenho?.nivelDosLadrilhos ?? null;
+  const degrau = window.perfilDoDegrau?.splice(0);
   return {
-    fase, passo: sim.passos, pose: pose(), nivel, blocosCaidos: agenda.caidos.size,
+    fase, passo: sim.passos, pose: pose(), nivel, blocosCaidos: agenda.caidos.size, degrau,
     ...(prova ? { pixels: await capturar() } : {
       ms: terminou - iniciouDesenho, fisica: iniciouDesenho - inicio, raf: intervalo, entradaMs,
     }),
@@ -160,5 +161,18 @@ export async function renderizar(fase, entrada, seguir = false) {
 export async function repetir(n, fase, seguir) {
   const amostras = [];
   for (let i = 0; i < n; i++) amostras.push(await renderizar(fase, null, seguir));
+  return amostras;
+}
+
+export async function reproduzir(gravados, conferirCortes) {
+  const amostras = [];
+  for (const { pose: [x, y, zoom], passo, fase, blocosCaidos } of gravados) {
+    Object.assign(teste.cam, { x, y, zoom });
+    const q = await renderizar(fase);
+    if (q.passo !== passo || (conferirCortes && q.blocosCaidos !== blocosCaidos)) {
+      throw new Error(`O replay divergiu no passo ${passo} (${fase})`);
+    }
+    amostras.push(q);
+  }
   return amostras;
 }
