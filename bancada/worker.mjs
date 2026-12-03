@@ -6,9 +6,9 @@ import { readFileSync } from "node:fs";
 import { loadavg } from "node:os";
 
 const [original, atual, modo = "tudo", segundos = "15", repeticoes = "1", dpr = "1"] = process.argv.slice(2);
-if (!original || !atual || !["tudo", "prova", "quadros"].includes(modo) || !(Number(segundos) > 0) ||
+if (!original || !atual || !["tudo", "prova", "quadros", "falhas"].includes(modo) || !(Number(segundos) > 0) ||
     !/^\d+$/.test(repeticoes) || Number(repeticoes) < 1 || !["1", "2"].includes(dpr)) {
-  console.error("Uso: node bancada/worker.mjs <URL-original/> <URL-atual/> [tudo|prova|quadros] [segundos] [repetições] [DPR]");
+  console.error("Uso: node bancada/worker.mjs <URL-original/> <URL-atual/> [tudo|prova|quadros|falhas] [segundos] [repetições] [DPR]");
   process.exit(2);
 }
 const require = createRequire(import.meta.url);
@@ -257,6 +257,61 @@ async function provar() {
   }
 }
 
+async function provarFalhas() {
+  const url = new URL(atual);
+  url.searchParams.set("worker", "1");
+  for (const caso of ["abertura", "corrida"]) {
+    const pagina = await navegador.newPage();
+    try {
+      await pagina.addInitScript(caso => {
+        const Nativo = window.Worker;
+        window.Worker = class extends Nativo {
+          constructor(...args) {
+            if (caso === "abertura") throw new Error("Worker indisponível na bancada");
+            super(...args);
+            window.workerDaProva = this;
+          }
+        };
+      }, caso);
+      await pagina.route("**/*", async rota => {
+        const pedido = new URL(rota.request().url());
+        if (pedido.origin !== url.origin) return rota.abort();
+        if (!pedido.pathname.endsWith("/externo.js")) return rota.continue();
+        const resposta = await rota.fetch();
+        await rota.fulfill({ response: resposta, body: `${await resposta.text()}\nwindow.abrirTesteF4 = aoTestar;\n` });
+      });
+      await pagina.goto(url.href);
+      await pagina.evaluate(async () => {
+        const { PISTAS_OFICIAIS } = await import("./blocos.js");
+        document.getElementById("teste-quantas").value = 200;
+        const erro = window.abrirTesteF4(PISTAS_OFICIAIS.cima1, () => {});
+        if (erro) throw new Error(erro);
+      });
+      await pagina.waitForFunction(() => window.testeDoEditor.sim);
+      const tinhaWorker = await pagina.evaluate(() => Boolean(window.testeDoEditor.motor));
+      assert.equal(tinhaWorker, caso === "corrida");
+      let caminho = "principal na abertura";
+      if (caso === "corrida") {
+        await pagina.locator("#teste-largar").click();
+        await pagina.waitForFunction(() => window.testeDoEditor.sim?.largou);
+        await pagina.evaluate(() => window.workerDaProva.dispatchEvent(new Event("messageerror")));
+        await pagina.waitForFunction(() => window.testeDoEditor.erro || !window.testeDoEditor.motor);
+        const apresentouErro = await pagina.evaluate(() => window.testeDoEditor.erro);
+        if (apresentouErro) {
+          await pagina.locator("#teste-situacao").getByRole("button", { name: "Recomeçar" }).click();
+        }
+        caminho = apresentouErro ? "principal após Recomeçar" : "principal após recuperação automática";
+      }
+      await pagina.waitForFunction(() => window.testeDoEditor.sim && !window.testeDoEditor.motor);
+      await pagina.locator("#teste-largar").click();
+      await pagina.waitForFunction(() => window.testeDoEditor.sim?.largou && window.testeDoEditor.sim.passos > 0);
+      console.log(JSON.stringify({ caso, caminho }));
+    } finally {
+      await pagina.close();
+    }
+  }
+}
+
 try {
   const cdp = await navegador.newBrowserCDPSession();
   const { gpu } = await cdp.send("SystemInfo.getInfo");
@@ -270,10 +325,11 @@ try {
     assert.match(renderer, /vulkan/i);
     assert.doesNotMatch(renderer, /swiftshader|llvmpipe/i);
   }
-  if (modo !== "quadros") await provar();
+  if (modo === "prova" || modo === "tudo") await provar();
+  if (modo !== "quadros") await provarFalhas();
   const versoes = [["original", false], ["otimizado", false], ["otimizado", true]];
   const ordens = [[0, 1, 2], [2, 1, 0], [1, 2, 0], [0, 2, 1], [2, 0, 1], [1, 0, 2]];
-  if (modo !== "prova") for (const pista of pistasAB) for (const quantas of quantidadesAB) {
+  if (modo === "quadros" || modo === "tudo") for (const pista of pistasAB) for (const quantas of quantidadesAB) {
     for (const visual of ["simples", "3d"]) for (let rodada = 1; rodada <= Number(repeticoes); rodada++) {
       for (const i of ordens[(rodada - 1) % ordens.length]) {
         const [versao, worker] = versoes[i];
