@@ -1674,10 +1674,11 @@ export function derrubarBlocos(sim, ids) {
       const j1 = Math.max(0, Math.floor((b1 - M - c.y1) / LADO)), j2 = Math.min(c.ny - 1, Math.floor((b2 + M - c.y1) / LADO));
       for (let j = j1; j <= j2; j++) for (let i = i1; i <= i2; i++) {
         const k = indiceDaCelula(c, i, j);
-        if (k < 0 || vista.has(k)) continue;
-        vista.add(k);
+        if (k < 0) continue;
         const valor = c.valores[k];
         if (!(valor & 1) && !dele.has((valor >>> 1) - 1)) continue;
+        if (vista.has(k)) continue;
+        vista.add(k);
         c.valores[k] = refazerCelula(sim, c, i, j);
       }
     }

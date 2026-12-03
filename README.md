@@ -38,4 +38,8 @@ No lado otimizado, o Worker devolve as assinaturas junto com os retratos. O comp
 
 A bancada `bancada/pages.mjs` exercita os dois visuais em medição, com e sem Worker, e os dois motores ao vivo.
 
-A cópia em `otimizado/` inclui as correções de queda da `otimizado-2.0` em `e7cde66`. O gancho da demo continua registrando as assinaturas nos mesmos passos.
+## I4 — queda no otimizado
+
+A cópia em `otimizado/` usa o jogo da `otimizado-2.0` em `509e9da`. A integração recorta o apagamento da sombra, acelera a atualização dos ladrilhos, reaproveita a rampa e limita a deduplicação da grade às células recalculadas em cada queda.
+
+O gancho da demo registra as assinaturas nos mesmos passos nos dois motores. O `bancada/README.md` da branch `otimizado-2.0` traz os resultados da queda na Maratona.
