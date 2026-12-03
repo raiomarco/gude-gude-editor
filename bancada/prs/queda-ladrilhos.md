@@ -41,20 +41,20 @@ Cada célula tem **p50 / p95 / p99 / pior**, em ms, e **quadros acima de 16,7 ms
 
 <!-- matriz:inicio -->
 
-**26 de 60 corridas completas, com 24 da F22 e 2 da F23.** A tabela usa rodadas com as três variantes concluídas. [Corridas da F23](../queda/quadros-ladrilhos.jsonl.gz) · [Corridas da F22](../queda/quadros-sombra.jsonl.gz)
+**37 de 60 corridas completas, com 24 da F22 e 13 da F23.** A tabela usa rodadas com as três variantes concluídas. [Corridas da F23](../queda/quadros-ladrilhos.jsonl.gz) · [Corridas da F22](../queda/quadros-sombra.jsonl.gz)
 
 | Pista | Bolinhas | Câmera | n | v2.0 | Sombra | Sombra + ladrilhos |
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| Maratona | 0 | Toda | 0 | — | — | — |
-| Maratona | 0 | Segue | 0 | — | — | — |
+| Maratona | 0 | Toda | 1 | 38,3 / 480 / 710,1 / 1.200,5 · 3.580 | 42,7 / 256,4 / 406,6 / 663,7 · 3.599 | 29 / 141,9 / 224,6 / 367,3 · 3.348 |
+| Maratona | 0 | Segue | 1 | 45,7 / 573,8 / 740,4 / 1.013,4 · 3.600 | 70,2 / 341,7 / 689,7 / 3.272,1 · 3.600 | 31,4 / 140 / 210,5 / 342,6 · 3.600 |
 | Maratona | 1.000 | Toda | 1 | 34,6 / 439,5 / 560,9 / 846,8 · 3.599 | 34,2 / 178,4 / 280 / 442,5 · 3.599 | 35,8 / 166,2 / 276,8 / 613,9 · 3.599 |
 | Maratona | 1.000 | Segue | 1 | 31,4 / 423,7 / 556,9 / 884,5 · 3.599 | 31,7 / 156,8 / 262,6 / 477,3 · 3.600 | 30,6 / 149 / 236,8 / 529,3 · 3.598 |
-| Longa | 0 | Toda | 0 | — | — | — |
-| Longa | 0 | Segue | 0 | — | — | — |
-| Longa | 1.000 | Toda | 0 | — | — | — |
-| Longa | 1.000 | Segue | 0 | — | — | — |
-| Circuito Espacial | 1.000 | Toda | 0 | — | — | — |
-| Circuito Espacial | 1.000 | Segue | 0 | — | — | — |
+| Longa | 0 | Toda | 1 | 43 / 325 / 415,6 / 533,7 · 3.007 | 45 / 152,1 / 254,1 / 371,9 · 3.050 | 42,4 / 135,1 / 243 / 376,7 · 2.955 |
+| Longa | 0 | Segue | 1 | 33,5 / 362,4 / 414,5 / 621,7 · 3.597 | 34,1 / 127,6 / 257,1 / 387,3 · 3.597 | 30,6 / 98 / 221,4 / 360,6 · 3.596 |
+| Longa | 1.000 | Toda | 1 | 49,1 / 318,6 / 424,9 / 723,2 · 3.529 | 42,5 / 134,4 / 208,2 / 320,7 · 3.476 | 43,4 / 134,4 / 206 / 299,8 · 3.527 |
+| Longa | 1.000 | Segue | 1 | 28,8 / 335 / 378,3 / 454,2 · 3.598 | 28,8 / 96,9 / 212,6 / 313,5 · 3.599 | 28,7 / 98,3 / 214,9 / 318,3 · 3.598 |
+| Circuito Espacial | 1.000 | Toda | 1 | 20,6 / 52,7 / 100,7 / 839,4 · 2.289 | 18,6 / 47,4 / 82 / 923,5 · 2.110 | 10 / 19,1 / 28,4 / 121 · 527 |
+| Circuito Espacial | 1.000 | Segue | 1 | 17,3 / 44 / 101,4 / 746,2 · 1.918 | 14,3 / 23,5 / 43,9 / 182,6 · 859 | 12,6 / 18 / 34,8 / 138,3 · 306 |
 
 <!-- matriz:fim -->
 
