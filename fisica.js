@@ -1202,13 +1202,14 @@ function varrerPasRapidas(sim) {
     const dMin = Math.max(r.cubo, (RAIO * PAS_RAPIDAS.fracao) / D), dMax = r.braco + RAIO;
     if (dMin >= dMax) continue;
     const s = giro > 0 ? 1 : -1, [cx, cy] = r.centro, entre = (Math.PI * 2) / r.pas, w = Math.abs(r.omega);
+    const caixa = dMax + Math.abs(dMax) * (2 * Number.EPSILON);
     if (!pos) pos = posicoesDoPasso(sim);
     const bs = sim.bolinhas;
     for (let n = 0; n < bs.length; n++) {
       const b = bs[n];
       if (!b.viva || b.voo || b.tubo || !b.corpo) continue;
       const px = pos[2 * n], py = pos[2 * n + 1], dx = px * ESCALA - cx, dy = py * ESCALA - cy;
-      if (Math.abs(dx) > dMax || Math.abs(dy) > dMax) continue;
+      if (Math.abs(dx) > caixa || Math.abs(dy) > caixa) continue;
       const dist = Math.hypot(dx, dy);
       if (dist < dMin || dist > dMax) continue;
       const folga = (RAIO + r.espessura / 2) / dist, alfa = Math.atan2(dy, dx);
