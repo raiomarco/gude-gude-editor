@@ -323,6 +323,12 @@ O [recibo da rodada](provas-0741412/README.md) traz as amostras e o resultado de
 
 ```sh
 taskset -c 2 node bancada/editor-f16.mjs medir-cadencia V25 V27
+taskset -c 2 node bancada/desenho.mjs --base d2f2987 --alvo 0741412 \
+  --raster gpu --pistas cima4 --bolinhas 200,1000 --cameras toda --modos simples \
+  --dpr 1,2 --quadros 90 --aquecer 25 --repeticoes 3
+taskset -c 2 node bancada/desenho.mjs --base 0741412 --alvo c772c8a --acao preparo \
+  --raster gpu --pistas cima1,cima4 --bolinhas 1000 --cameras perto --modos 3d \
+  --dpr 1 --quadros 20 --aquecer 5 --repeticoes 3
 F16_SO_FOTOS=1 F16_REFERENCIA=bancada/referencia-0741412-editor.json \
   taskset -c 2 node bancada/editor-f16.mjs navegador V27 ALVO
 taskset -c 2 node bancada/desenho.mjs --alvo ALVO --acao conferir-pixels \
@@ -333,3 +339,5 @@ taskset -c 2 node bancada/queda/pixels.mjs comparar ALVO bancada/referencia-0741
 ```
 
 Para regravar os hashes de desenho, use `--acao gravar-pixels --alvo 0741412` com a mesma matriz. Na prova do editor, use os caminhos de dois arquivos extraídos com `git archive 0741412` e grave o campo `visual` da saída no JSON de referência. `F16_FOTOS` guarda os PNGs para inspeção. Use o mesmo Chromium e backend para comparar as imagens.
+
+No surge, `CHROMIUM` aponta para um executável que inicia o navegador com `systemd-run --user --scope -p MemoryMax=4G -- taskset -c 4-11`. Passe um endereço D-Bus sem socket apenas ao processo do Chromium para mantê-lo no escopo, por exemplo com `env DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/gude-sem-barramento` antes do binário. O Node recebe o próprio `taskset -c 2`.
