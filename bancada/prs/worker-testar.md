@@ -6,4 +6,6 @@ Com `?worker=1`, o Worker roda os passos e manda à página posições, eventos 
 
 **Prova.** `bancada/worker.mjs` verificou assinaturas iguais em seis casos no Worker e na v2.0, incluindo reinício da Maratona, portais e canhões. Três cenas tiveram PNGs iguais nos dois modos em passos fixos. Os dois caminhos de recuperação foram acionados com falhas induzidas.
 
-**Reversão.** Remover `worker=1` da URL ou usar `git revert 808728d`. **PR #1.** Sem conflito novo. O PR #1 local já conflita com a v2.0 em `editor.js`.
+**Queda de blocos (F21).** Em `808728d`, o motor do Worker não recebia os cortes. O commit `1b29632` faz a queda respeitar a fila de passos e envia ao desenho a grade de piso, os blocos caídos e o estado de roletas, caixas e bumpers. A referência da v2.0 pura bateu em 84 de 84 quadros, com portal, canhões, funil e Apocalipse no Chromium/Vulkan. O teste também conferiu a posição de um corte entre passos já enfileirados e o reinício com o piso inteiro.
+
+**Reversão.** Remover `worker=1` da URL ou usar `git revert 1b29632 808728d`. **PR #1.** Sem conflito novo. O PR #1 local já conflita com a v2.0 em `editor.js`.
