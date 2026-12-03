@@ -636,7 +636,8 @@ export function encaixar(b, qual, indice, k, quantas = 1000) {
 }
 export const encaixarEntrada = (b, k, quantas) => encaixar(b, "entrada", 0, k, quantas);
 export const encaixarSaida = (b, k, quantas) => encaixar(b, "saida", 0, k, quantas);
-export const conectados = (a, b) => !!a && !!b && Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) < 1.5 &&
+export const DISTANCIA_DA_JUNTA = 1.5;
+export const conectados = (a, b) => !!a && !!b && Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) < DISTANCIA_DA_JUNTA &&
   Math.abs(normalizarGiro(((a.t - b.t) * 180) / Math.PI)) < 1.5;
 
 // Pista em SEQUÊNCIA (sem giro: as oficiais e as salvas antes da montagem
@@ -657,6 +658,104 @@ export function encadear(blocos, quantas = 1000) {
   return saida;
 }
 export const emSequencia = (blocos) => blocos.length > 0 && blocos.every((b) => !b.params || !Number.isFinite(Number(b.params.giro)));
+
+// 02/12: as pontas e as caixas só precisam olhar o que cai nas mesmas células.
+// Caixa enorme ou fora do campo vai à parte, sem encher a grade de quadrados.
+export function gradeEspacial(tamanho) {
+  const celulas = new Map(), todos = [], grandes = [];
+  function faixa({ x1, y1, x2, y2 }) {
+    const a = Math.floor(x1 / tamanho), b = Math.floor(y1 / tamanho);
+    const c = Math.floor(x2 / tamanho), d = Math.floor(y2 / tamanho);
+    if (![a, b, c, d].every(Number.isSafeInteger) || c < a || d < b || (c - a + 1) * (d - b + 1) > 64) return null;
+    return [a, b, c, d];
+  }
+  function percorrer([a, b, c, d], visitar) {
+    for (let x = a; x <= c; x++) for (let y = b; y <= d; y++) visitar(`${x},${y}`);
+  }
+  return {
+    inserir(caixa, item) {
+      todos.push(item);
+      const f = faixa(caixa);
+      if (!f) { grandes.push(item); return; }
+      percorrer(f, (chave) => {
+        const lista = celulas.get(chave);
+        if (lista) lista.push(item); else celulas.set(chave, [item]);
+      });
+    },
+    buscar(caixa) {
+      const f = faixa(caixa);
+      if (!f) return new Set(todos);
+      const candidatos = new Set(grandes);
+      percorrer(f, (chave) => { for (const item of celulas.get(chave) || []) candidatos.add(item); });
+      return candidatos;
+    },
+  };
+}
+export const caixaDaPonta = ([x, y], margem = 0) => ({ x1: x - margem, y1: y - margem, x2: x + margem, y2: y + margem });
+
+// As LIGAÇÕES: uma saída exatamente numa entrada de outro bloco
+// ([quem sai, quem entra, saída, entrada]).
+export function ligarBlocos(blocos, quantas = 1000) {
+  const conexoes = new Map();
+  for (const b of blocos) {
+    try { conexoes.set(b.id, conexoesDoBloco(b, quantas)); } catch (erro) { /* (o erro aparece na montagem) */ }
+  }
+  return { conexoes, ligacoes: ligarPontas(blocos, conexoes) };
+}
+export function ligarPontas(blocos, conexoes) {
+  // 02/12: só olha entradas próximas, na MESMA ordem de bloco e de ponta.
+  const grade = gradeEspacial(16);
+  let ordem = 0;
+  for (const b of blocos) conexoes.get(b.id)?.entradas.forEach((e, j) => {
+    grade.inserir(caixaDaPonta(e.p), { b, e, j, ordem: ordem++, chave: `${b.id}:${j}` });
+  });
+  const ligacoes = [], ocupada = new Set();
+  for (const a of blocos) conexoes.get(a.id)?.saidas.forEach((s, i) => {
+    let primeira = null;
+    for (const p of grade.buscar(caixaDaPonta(s.p, DISTANCIA_DA_JUNTA))) {
+      if (p.b !== a && (!primeira || p.ordem < primeira.ordem) && !ocupada.has(p.chave) && conectados(s, p.e)) primeira = p;
+    }
+    if (primeira) { ligacoes.push([a.id, primeira.b.id, i, primeira.j]); ocupada.add(primeira.chave); }
+  });
+  return ligacoes;
+}
+function largurasDasLigacoes(conexoes, ligacoes) {
+  const larguras = new Map();
+  for (const [a, b, i, j] of ligacoes) if (j === 0) larguras.set(b, conexoes.get(a).saidas[i].W);
+  return larguras;
+}
+const canhaoNoMundo = (c, b, P, D) => ({ ...c, gatilho: [...P(c.gatilho.slice(0, 2)), ...P(c.gatilho.slice(2))], dir: D(c.dir), de: P(c.de), bloco: b.id });
+
+// 02/12: o aviso de choque da biblioteca olha o lugar ANTES do ímã, como antes.
+// Para esse aviso basta o chão e os tiros, sem montar a pista inteira.
+export function chaoParaChoques(blocos) {
+  const { conexoes, ligacoes } = ligarBlocos(blocos), larguras = largurasDasLigacoes(conexoes, ligacoes);
+  const pisos = [], canhoes = [];
+  for (const b of blocos) {
+    if (!BLOCOS[b.tipo] || BLOCOS[b.tipo].solto) continue;
+    let g;
+    try { g = geometriaDoBloco(b.tipo, b.params, 1000, larguras.get(b.id)); } catch (erro) { continue; }
+    const { ponto: P, dir: D } = transformacao(b);
+    for (const q of g.pisos) pisos.push(q.map(P));
+    for (const c of g.canhoes || []) canhoes.push(canhaoNoMundo(c, b, P, D));
+  }
+  return { pisos, canhoes };
+}
+
+// 02/12: só reaproveita a montagem COMPLETA para o mesmo nome, tema e
+// blocos, incluindo a ordem. Checkpoints são do Testar, não da montagem.
+export function chaveDaMontagem({ nome, tema, blocos }) {
+  let exata = true;
+  const chave = JSON.stringify([nome, tema, blocos], (_, v) => {
+    if (typeof v === "number" && (!Number.isFinite(v) || Object.is(v, -0))) exata = false;
+    if (typeof v === "undefined" || typeof v === "function" || typeof v === "symbol" || typeof v === "bigint") {
+      exata = false;
+      return null;
+    }
+    return v;
+  });
+  return exata ? chave : null;
+}
 
 // ---------- Montar uma pista (a corrida, o editor e as oficiais) ----------
 // definicao: {nome, tema, blocos}; quantas: o tamanho da caixa da largada (o
@@ -682,23 +781,9 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   const pista = { nome: (definicao && definicao.nome) || "Pista", tema: (definicao && definicao.tema) || TEMA_DE_CIMA, modo: "cima",
                   paredes: [], ladoDasParedes: [], blocoDaParede: [], blocoDoPiso: [], blocoDoPoste: [], blocoDoObstaculo: [], postes: [], zonas: [], pisos: [], obstaculos: [], turbos: [], rotores: [], canhoes: [], funis: [], bumpers: [], caixas: [], arco: null, blocos: [], caminho: [], portais: [], saidasDePortal: [] };
   const info = new Map(), chaoDosBlocos = new Map();
-  // As conexões de cada bloco e as LIGAÇÕES: uma saída exatamente numa entrada
-  // de outro bloco ([quem sai, quem entra, saída, entrada])
-  const conexoes = new Map();
-  for (const b of blocos) {
-    try { conexoes.set(b.id, conexoesDoBloco(b, quantas)); } catch (erro) { /* (o erro aparece abaixo) */ }
-  }
-  const ligacoes = [], ocupada = new Set();
-  for (const a of blocos) (conexoes.get(a.id) || { saidas: [] }).saidas.forEach((s, i) => {
-    for (const b of blocos) {
-      if (b === a || !conexoes.has(b.id)) continue;
-      const j = conexoes.get(b.id).entradas.findIndex((e, j) => !ocupada.has(`${b.id}:${j}`) && conectados(s, e));
-      if (j >= 0) { ligacoes.push([a.id, b.id, i, j]); ocupada.add(`${b.id}:${j}`); return; }
-    }
-  });
+  const { conexoes, ligacoes } = ligarBlocos(blocos, quantas);
   // a largura de quem chega na 1ª entrada (para o funil da transição)
-  const larguraQueChega = new Map();
-  for (const [a, b, i, j] of ligacoes) if (j === 0) larguraQueChega.set(b, conexoes.get(a).saidas[i].W);
+  const larguraQueChega = largurasDasLigacoes(conexoes, ligacoes);
   for (const b of blocos) {
     let g;
     try { g = geometriaDoBloco(b.tipo, b.params, quantas, larguraQueChega.get(b.id)); } catch (erro) { erros.push({ texto: `Não consegui montar ${nomeDoBloco(b.tipo)}.`, bloco: b.id }); continue; }
@@ -713,6 +798,8 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
       pista.zonas.push(zona);
       formas.push(zona.poligono);
     }
+    // 02/12: quando o piso é o contorno da zona, o desenho e a física leem a
+    // mesma foto. Transforma os pontos uma vez, também depois de girar o bloco.
     const meusPisos = g.pisos.map((q) => poligonos.get(q) || q.map(P));
     for (const q of meusPisos) { pista.pisos.push(q); pista.blocoDoPiso.push(b.id); }
     const minhasParedes = g.paredes.map(([x1, y1, x2, y2]) => [...P([x1, y1]), ...P([x2, y2])]);
@@ -728,7 +815,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
     for (const u of g.bumpers || []) { const bu = { ...u, centro: P(u.centro), bloco: b.id }; pista.bumpers.push(bu); formas.push(contornoDoBumper(bu)); }
     for (const c of g.caixas || []) { const cx = { ...c, centro: P(c.centro), angulo: (c.angulo || 0) + T.angulo, bloco: b.id }; pista.caixas.push(cx); formas.push(cantosDaCaixa(cx)); }
     for (const r of g.rotores || []) pista.rotores.push({ ...r, centro: P(r.centro), bloco: b.id });
-    for (const c of g.canhoes || []) pista.canhoes.push({ ...c, gatilho: [...P(c.gatilho.slice(0, 2)), ...P(c.gatilho.slice(2))], dir: D(c.dir), de: P(c.de), bloco: b.id });   // (bloco: só para o editor achar o canhão)
+    for (const c of g.canhoes || []) pista.canhoes.push(canhaoNoMundo(c, b, P, D));   // (bloco: só para o editor achar o canhão)
     for (const f of g.funis || []) pista.funis.push({ ...f, bloco: b.id, centro: P(f.centro), boca: P(f.boca), dir: D(f.dir), pinos: (f.pinos || []).map(([x, y, r]) => [...P([x, y]), r]) });
     if (g.arco) pista.arco = { a: P(g.arco.a), b: P(g.arco.b) };
     // PORTAL: o Azul (o portão) e o Rosa (no ar); a ligação vem depois de todos
@@ -810,21 +897,24 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   // Trechos que se cruzam sem estar encaixados (ainda não há pontes)
   const ligados = new Set(ligacoes.map(([a, b]) => `${a}-${b}`));
   const zonasEncolhidas = [];
-  for (let i = 0; i < pista.blocos.length; i++) for (let j = i + 1; j < pista.blocos.length; j++) {
-    const a = pista.blocos[i], b = pista.blocos[j];
-    if (BLOCOS[a.tipo].solto || BLOCOS[b.tipo].solto || ligados.has(`${a.id}-${b.id}`) || ligados.has(`${b.id}-${a.id}`)) continue;
-    // (ENCONTRO DE PISTAS, 02/12, pedido do usuário: duas peças de pista uma
-    // dentro da outra não são mais erro — as paredes que entraram uma na outra
-    // saem, ver abrirEncontros; com as especiais continua sendo erro)
-    if (BLOCOS_DO_ENCONTRO.has(a.tipo) && BLOCOS_DO_ENCONTRO.has(b.tipo)) continue;
-    const p = a.caixa, q = b.caixa;
-    if (p.x2 < q.x1 || q.x2 < p.x1 || p.y2 < q.y1 || q.y2 < p.y1) continue;
-    // (pedido do usuário, 28/11: bloco dentro de outro é ERRO — não corre nem
-    // salva, e o editor pinta os dois de vermelho; só valerá com pontes/subsolo)
-    if (formasSeTocam(pista, a, b, zonasEncolhidas)) {
-      erros.push({ texto: `${nomeDoBloco(a.tipo)} e ${nomeDoBloco(b.tipo)} estão um dentro do outro: afaste (ainda não há pontes).`, bloco: b.id, cruza: [a.id, b.id] });
-      pista.cruzados = pista.cruzados || new Set();
-      pista.cruzados.add(a.id); pista.cruzados.add(b.id);
+  const gradeDosBlocos = gradeEspacial(512);
+  pista.blocos.forEach((b, i) => { if (!BLOCOS[b.tipo].solto) gradeDosBlocos.inserir(b.caixa, i); });
+  for (let i = 0; i < pista.blocos.length; i++) {
+    const a = pista.blocos[i], p = a.caixa;
+    if (BLOCOS[a.tipo].solto) continue;
+    // 02/12: a grade só tira pares distantes. Os avisos saem na ordem de antes.
+    const candidatos = [...gradeDosBlocos.buscar(p)].filter((j) => j > i).sort((j, k) => j - k);
+    for (const j of candidatos) {
+      const b = pista.blocos[j], q = b.caixa;
+      if (BLOCOS_DO_ENCONTRO.has(a.tipo) && BLOCOS_DO_ENCONTRO.has(b.tipo)) continue;
+      if (p.x2 < q.x1 || q.x2 < p.x1 || p.y2 < q.y1 || q.y2 < p.y1 || ligados.has(`${a.id}-${b.id}`) || ligados.has(`${b.id}-${a.id}`)) continue;
+      // (pedido do usuário, 28/11: bloco dentro de outro é ERRO — não corre nem
+      // salva, e o editor pinta os dois de vermelho; só valerá com pontes/subsolo)
+      if (formasSeTocam(pista, a, b, zonasEncolhidas)) {
+        erros.push({ texto: `${nomeDoBloco(a.tipo)} e ${nomeDoBloco(b.tipo)} estão um dentro do outro: afaste (ainda não há pontes).`, bloco: b.id, cruza: [a.id, b.id] });
+        pista.cruzados = pista.cruzados || new Set();
+        pista.cruzados.add(a.id); pista.cruzados.add(b.id);
+      }
     }
   }
   pista.ladoDasParedes = lados ? ladosDasParedes(pista.paredes, pista.blocoDaParede, chaoDosBlocos) : null;
@@ -870,21 +960,23 @@ function abrirEncontros(pista) {
   // dele; pedaço "fundo" (mais que a margem para dentro) sai; "raso" (dentro,
   // perto da borda) fica marcado
   const pedacos = [];   // { w, id, orig, fundo, raso }
+  const vistos = new Int32Array(pisos.length), perto = [];
   let algum = false;
   pista.paredes.forEach((w, i) => {
     const id = pista.blocoDaParede[i], [ax, ay, bx, by] = w;
     if (!abre(id)) { pedacos.push({ w, id, orig: i }); return; }
-    const x1 = Math.min(ax, bx), y1 = Math.min(ay, by), x2 = Math.max(ax, bx), y2 = Math.max(ay, by), vistos = new Set(), perto = [];
+    const x1 = Math.min(ax, bx), y1 = Math.min(ay, by), x2 = Math.max(ax, bx), y2 = Math.max(ay, by), marca = i + 1;
+    perto.length = 0;
     for (let gi = Math.floor(x1 / C); gi <= Math.floor(x2 / C); gi++) for (let gj = Math.floor(y1 / C); gj <= Math.floor(y2 / C); gj++) {
       for (const k of grade.get(gi * 65536 + gj) || []) {
-        if (vistos.has(k)) continue;
-        vistos.add(k);
+        if (vistos[k] === marca) continue;
+        vistos[k] = marca;
         const p = pisos[k];
         if (p.id !== id && p.abre && !(x2 < p.x1 || x1 > p.x2 || y2 < p.y1 || y1 > p.y2)) perto.push(p);
       }
     }
     if (!perto.length) { pedacos.push({ w, id, orig: i }); return; }
-    const ts = [0, 1], rx = bx - ax, ry = by - ay;
+    const ts = [0, 1], rx = bx - ax, ry = by - ay, comprimento = Math.hypot(rx, ry);
     for (const { q } of perto) for (let k = 0, j = q.length - 1; k < q.length; j = k++) {
       const cx = q[j][0], cy = q[j][1], sx = q[k][0] - cx, sy = q[k][1] - cy, den = rx * sy - ry * sx;
       if (Math.abs(den) < 1e-9) continue;
@@ -895,14 +987,14 @@ function abrirEncontros(pista) {
     const meus = [];
     for (let k = 0; k < ts.length - 1; k++) {
       const t0 = ts[k], t1 = ts[k + 1];
-      if ((t1 - t0) * Math.hypot(rx, ry) < 0.01) continue;   // (cortes repetidos no mesmo ponto; parede minúscula — os arredondados são feitos de pedacinhos — também conta: o 0,01 é do PEDAÇO)
+      if ((t1 - t0) * comprimento < 0.01) continue;   // (cortes repetidos no mesmo ponto; parede minúscula — os arredondados são feitos de pedacinhos — também conta: o 0,01 é do PEDAÇO)
       // FUNDO = dentro do chão de outro bloco (não colado na borda dele) e com
       // chão dos DOIS lados da parede, a MARGEM_DO_ENCONTRO px (de qualquer
       // bloco: o próprio de um lado, o outro do outro). Pela distância à borda
       // do polígono só, a emenda entre dois pedaços de chão do mesmo bloco
       // contava como borda (02/12, achado pelo teste dos sorteios)
       const tm = (t0 + t1) / 2, mx = ax + rx * tm, my = ay + ry * tm, em = perto.filter((p) => dentroDoPoligono(mx, my, p.q));
-      const L = Math.hypot(rx, ry) || 1, nx = -ry / L * MARGEM_DO_ENCONTRO, ny = rx / L * MARGEM_DO_ENCONTRO;
+      const L = comprimento || 1, nx = -ry / L * MARGEM_DO_ENCONTRO, ny = rx / L * MARGEM_DO_ENCONTRO;
       const fundo = em.some((p) => longeDaBorda(mx, my, p.q, 3)) && temChao(mx + nx, my + ny) && temChao(mx - nx, my - ny);
       if (fundo) algum = true;
       meus.push({ w: [ax + rx * t0, ay + ry * t0, ax + rx * t1, ay + ry * t1], id, orig: i, fundo, raso: !fundo && em.length > 0 });
@@ -1005,6 +1097,7 @@ export function dentroDoPoligono(x, y, p) {
   }
   return d;
 }
+// (os polígonos um pouco encolhidos: encostar na emenda não conta)
 function encolherZona(poly) {
   const c = poly.reduce((s, v) => [s[0] + v[0], s[1] + v[1]], [0, 0]).map((v) => v / poly.length);
   const pontos = poly.map((v) => [v[0] + (c[0] - v[0]) * 0.06, v[1] + (c[1] - v[1]) * 0.06]);
