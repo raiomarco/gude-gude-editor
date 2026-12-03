@@ -300,3 +300,13 @@ taskset -c 2 node bancada/portais-pr.mjs ORIGINAL ALVO
 ```
 
 Use `comparar ALVO` no lugar de `gravar ORIGINAL` para conferir os arquivos de referência já gerados. A execução com GPU no surge usou Chromium 157.0.8103.38, ANGLE/Vulkan, RTX 4090 Laptop e Chromium nas CPUs 4–11 em escopo systemd com `MemoryMax=4G`. O Node 26.13.1 rodou na CPU 2. O agendador da queda continua sendo uma hipótese sobre o jogo fechado da live.
+
+O A/B curto da queda usa 180 quadros na Maratona com 1.000 bolinhas, vista toda e seguindo a frente. As versões alternam a ordem entre os dois pares. Use `--fisica-da-candidata` para medir desenho e física juntos na integração. `--guardada --prova` pré-carrega os ladrilhos da pista toda, compara RGBA durante os cortes e confere a liberação dos canvas fixos.
+
+```sh
+taskset -c 2 node bancada/queda/cadencia-sombra.mjs --base d2f2987 --candidata ALVO \
+  --saida queda-ab.jsonl --pistas cima4 --bolinhas 1000 --quadros 180 --repeticoes 2
+taskset -c 2 node bancada/desenho.mjs --base d2f2987 --alvo ALVO --acao pixels \
+  --raster gpu --pistas cima1,cima4 --bolinhas 1000 --cameras toda,perto --dpr 1,2
+taskset -c 2 node bancada/queda/pixels.mjs comparar ALVO bancada/referencia-d2f2987-queda-pixels.json --worker
+```

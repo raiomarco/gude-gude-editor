@@ -1,4 +1,5 @@
 // Bancada F2 (02/12): servidor só no loopback e Chromium novo por backend.
+import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -36,13 +37,18 @@ for (const [lado, ref] of Object.entries(versoes)) {
 }
 const emitir = r => console.log(JSON.stringify(r));
 const menu = chave => op[chave].split(",");
-if (!["medir", "perfil", "pixels", "fontes"].includes(op.acao)) throw new Error("Ação desconhecida: " + op.acao);
-if (op.acao === "pixels" && op["so-alvo"]) throw new Error("A comparação de pixels precisa das duas versões.");
+if (!["medir", "perfil", "pixels", "miniaturas", "fontes"].includes(op.acao)) throw new Error("Ação desconhecida: " + op.acao);
+if (["pixels", "miniaturas"].includes(op.acao) && op["so-alvo"]) throw new Error("A comparação de pixels precisa das duas versões.");
 if (op.acao === "fontes" && op.modos !== "3d") throw new Error("Use --modos 3d para medir as fontes de drawImage.");
 if (!menu("raster").every(r => r === "gpu" || r === "software")) throw new Error("Use --raster gpu,software.");
 const quadros = Number(op.quadros), aquecer = Number(op.aquecer), passos = Number(op.passos), repeticoes = Number(op.repeticoes);
 if (![quadros, aquecer, passos, repeticoes].every(Number.isSafeInteger) || quadros < 1 || aquecer < 0 || passos < 0 || repeticoes < 1) {
   throw new Error("O número de quadros deve ser positivo. Aquecimento e passos podem ser zero.");
+}
+const definicoes = new Map();
+for (const id of menu("pistas")) {
+  if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`Identificador de pista inválido: ${id}`);
+  if (!/^cima[1-4]$/.test(id)) definicoes.set(id, JSON.parse(await readFile(new URL(`./pistas-teste/${id}.json`, import.meta.url), "utf8")));
 }
 const servidor = createServer(async (req, res) => {
   const [, lado, nome] = req.url.split("/");
@@ -186,12 +192,18 @@ try {
         const paginas = {};
         for (const lado of lados) paginas[lado] = await abrir(browser, lado, dpr);
         try {
+          if (op.acao === "miniaturas") {
+            const antes = await chamar(paginas.antes, "miniaturas"), depois = await chamar(paginas.depois, "miniaturas");
+            assert.deepEqual(depois, antes, "RGBA das miniaturas no cache frio e quente");
+            emitir({ raster, dpr, imagens: antes.length, miniaturas: antes });
+            continue;
+          }
           for (const pista of menu("pistas")) for (const bolinhas of menu("bolinhas").map(Number))
             for (const camera of menu("cameras")) for (const modo of menu("modos")) {
-              const caso = { pista, bolinhas, camera, modo, passos };
+              const caso = { pista, bolinhas, camera, modo, passos }, entrada = { ...caso, definicao: definicoes.get(pista) };
               const id = [raster, dpr, pista, bolinhas, camera, modo].join("-");
               if (op.acao === "pixels") {
-                const r = await comparar(paginas.antes, paginas.depois, caso, id);
+                const r = await comparar(paginas.antes, paginas.depois, entrada, id);
                 if (r.diferencas.length) falhouPixels = true;
                 emitir({ raster, dpr, ...caso, ...r });
                 continue;
@@ -199,7 +211,7 @@ try {
               for (let rodada = 1; rodada <= repeticoes; rodada++) for (const lado of rodada % 2 ? lados : [...lados].reverse()) {
                 const cargaAntes = loadavg();
                 const p = paginas[lado]; await p.bringToFront();
-                const s = await chamar(p, "preparar", caso);
+                const s = await chamar(p, "preparar", entrada);
                 let r;
                 if (op.acao === "fontes") {
                   await chamar(p, "medir", 0, aquecer);

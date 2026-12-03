@@ -1,7 +1,7 @@
 // (02/12) Usa os dois pintores do editor. A simulação só anda antes da medição.
 import { montarPista, PISTAS_OFICIAIS } from "./blocos.js";
 import { assinatura, criarSimulacao, largar, liberar, passo } from "./fisica.js";
-import { VISUAL_PADRAO, criarDesenho, desenharQuadro } from "./desenho.js";
+import { VISUAL_PADRAO, criarDesenho, desenharPistaPequena, desenharQuadro } from "./desenho.js";
 import { desenharSimples, verPistaToda } from "./externo.js";
 import RAPIER from "./rapier2d-compat-0.14.0.es.js";
 
@@ -14,11 +14,11 @@ await RAPIER.init();
 // A tela precisa aparecer para o Chromium rasterizar e compor cada quadro.
 document.getElementById("teste-externo").hidden = false;
 
-export function preparar({ pista, bolinhas, camera, passos, modo: m }) {
+export function preparar({ pista, definicao, bolinhas, camera, passos, modo: m }) {
   const chave = `${pista}|${bolinhas}|${passos}`;
   if (simulacao !== chave) {
     if (teste.sim) liberar(teste.sim);
-    teste.pista = montarPista(PISTAS_OFICIAIS[pista], { quantas: 1000 }).pista;
+    teste.pista = montarPista(definicao ?? PISTAS_OFICIAIS[pista], { quantas: 1000 }).pista;
     teste.sim = criarSimulacao(RAPIER, teste.pista, { quantas: bolinhas, semente: 123456789 });
     teste.sim.bolinhas.forEach((b, i) => { b.skin = 1 + i % 5; });
     largar(teste.sim);
@@ -41,6 +41,23 @@ export function preparar({ pista, bolinhas, camera, passos, modo: m }) {
     ? (fracao, agora) => desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, teste.sim, fracao, agora)
     : (fracao, agora) => desenharSimples(teste.sim, fracao, dpr, agora, ctx);
   return { assinatura: assinatura(teste.sim), vivas: teste.sim.bolinhas.filter(b => b.viva).length, pose: cam };
+}
+
+export async function miniaturas() {
+  const tela = document.createElement("canvas");
+  const w = tela.width = 256, h = tela.height = 144;
+  const g = tela.getContext("2d"), amostras = [];
+  for (const [id, definicao] of Object.entries(PISTAS_OFICIAIS)) for (const tema of ["classico", "neon"]) {
+    const { pista } = montarPista({ ...definicao, tema }, { quantas: 1000 });
+    for (const rodada of [1, 2]) {
+      tela.width = w;
+      desenharPistaPequena(g, pista, w, h, 6, definicao);
+      const bytes = g.getImageData(0, 0, w, h).data;
+      const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)).toHex();
+      amostras.push({ id, tema, rodada, hash });
+    }
+  }
+  return amostras;
 }
 
 export async function medir(quadros, aquecer, mover = false) {
