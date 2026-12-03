@@ -1022,8 +1022,8 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     }
     const tremor = tremorDoQuadro && tremorDoQuadro.get(c.bloco);
     ctx.save();
-    if (tremor) pincel.translate(tremor[0], tremor[1]);
-    if (sumindo < 1) pincel.globalAlpha = sumindo;
+    if (tremor) ctx.translate(tremor[0], tremor[1]);
+    if (sumindo < 1) ctx.globalAlpha = sumindo;
     // (a bolinha dele que ainda não saiu para o lado da câmera fica atrás do
     // corpo: de costas = todas, pois vão para longe; de frente = só as que
     // ainda estão dentro do cano, antes da boca)
