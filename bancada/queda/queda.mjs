@@ -12,25 +12,7 @@ function resumo(tempos) {
 }
 
 export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, prova = false, limite = 0 }, progresso = () => {}) {
-  const F = await imp("fisica.js"), B = await imp("blocos.js");
-  const R = (await imp("rapier2d-compat-0.14.0.es.js")).default;
-  await R.init();
-  const inicioPreparo = performance.now();
-  const analise = B.montarPista(B.PISTAS_OFICIAIS[id] || await lerPista(id), { quantas: 1000 });
-  if (!analise.ok) throw Error(JSON.stringify(analise.erros.slice(0, 3)));
-  const pista = analise.pista;
-  const lugares = n ? lugaresEspalhados(F, pista, n - 1) : [];
-  if (n) {
-    const { chegada } = pista, { entrada } = pista.blocos.find((b) => B.BLOCOS[b.tipo].final);
-    const x = (chegada[0] + chegada[2]) / 2 - 50 * Math.cos(entrada.t);
-    const y = (chegada[1] + chegada[3]) / 2 - 50 * Math.sin(entrada.t);
-    const [ganhador] = F.lugaresNoCheckpoint(pista, [x, y], 1);
-    if (!ganhador) throw Error("Final sem lugar para o checkpoint");
-    lugares.push(ganhador);
-  }
-  const sim = F.criarSimulacao(R, pista, { quantas: n, lugares, semente: SEMENTE });
-  if (sim.faltaram) throw Error(`Faltaram ${sim.faltaram} bolinhas`);
-  const agenda = agendar(analise, B, F.PASSO), preparo = performance.now() - inicioPreparo;
+  const { F, pista, sim, agenda, preparo } = await prepararQueda(imp, lerPista, id, n);
   const telas = [];
   if (navegador) {
     const D = await imp("desenho.js"), E = await imp("externo.js");
@@ -101,6 +83,29 @@ export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, prov
   F.liberar(sim);
   for (const t of telas) { t.ctx.canvas.width = 1; t.ctx.canvas.remove(); }
   return saida;
+}
+
+export async function prepararQueda(imp, lerPista, id, n) {
+  const F = await imp("fisica.js"), B = await imp("blocos.js");
+  const R = (await imp("rapier2d-compat-0.14.0.es.js")).default;
+  await R.init();
+  const inicioPreparo = performance.now();
+  const analise = B.montarPista(B.PISTAS_OFICIAIS[id] || await lerPista(id), { quantas: 1000 });
+  if (!analise.ok) throw Error(JSON.stringify(analise.erros.slice(0, 3)));
+  const pista = analise.pista;
+  const lugares = n ? lugaresEspalhados(F, pista, n - 1) : [];
+  if (n) {
+    const { chegada } = pista, { entrada } = pista.blocos.find((b) => B.BLOCOS[b.tipo].final);
+    const x = (chegada[0] + chegada[2]) / 2 - 50 * Math.cos(entrada.t);
+    const y = (chegada[1] + chegada[3]) / 2 - 50 * Math.sin(entrada.t);
+    const [ganhador] = F.lugaresNoCheckpoint(pista, [x, y], 1);
+    if (!ganhador) throw Error("Final sem lugar para o checkpoint");
+    lugares.push(ganhador);
+  }
+  const sim = F.criarSimulacao(R, pista, { quantas: n, lugares, semente: SEMENTE });
+  if (sim.faltaram) throw Error(`Faltaram ${sim.faltaram} bolinhas`);
+  const agenda = agendar(analise, B, F.PASSO), preparo = performance.now() - inicioPreparo;
+  return { F, pista, sim, agenda, preparo };
 }
 
 function lugaresEspalhados(F, pista, quantas) {

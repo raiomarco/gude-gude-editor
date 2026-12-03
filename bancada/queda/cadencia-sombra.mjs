@@ -1,0 +1,147 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFile, appendFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { loadavg } from "node:os";
+import { parseArgs } from "node:util";
+
+const { values: op } = parseArgs({ options: {
+  saida: { type: "string" },
+  prova: { type: "boolean" },
+  janelas: { type: "boolean" },
+  camada: { type: "boolean" },
+  visual: { type: "string", default: "{}" },
+  perfil: { type: "boolean" },
+  estado: { type: "boolean" },
+  retomar: { type: "boolean" },
+  repeticoes: { type: "string", default: "3" },
+  quadros: { type: "string", default: "3600" },
+  pistas: { type: "string", default: "cima1,cima4,longa,diagonal" },
+  bolinhas: { type: "string", default: "0,1000" },
+  vistas: { type: "string", default: "toda,segue" },
+  dpr: { type: "string", default: "1" },
+  navegador: { type: "string", default: "lotes" },
+  lados: { type: "string", default: "base,candidata" },
+  aquecimento: { type: "string", default: "20" },
+} });
+assert(op.saida && process.env.CHROMIUM, "Informe --saida e o CHROMIUM com afinidade das CPUs 16–17.");
+assert(["lotes", "raf"].includes(op.navegador) && [op.perfil, op.prova, op.camada].filter(Boolean).length <= 1);
+assert(!op.janelas || op.prova, "O recorte em janelas é só para prova de pixels.");
+assert([op.repeticoes, op.quadros, op.aquecimento].every(v => /^\d+$/.test(v)) && +op.repeticoes > 0 && +op.quadros > 0);
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");
+const git = (...args) => execFileSync("git", args, { maxBuffer: 8e6, encoding: "utf8" });
+const fontes = new Map();
+const limite = Number(op.quadros);
+const chave = ({ id, n, vista, dpr, lado, rodada }) => JSON.stringify([id, n, vista, dpr, lado, rodada]);
+const feitos = new Set();
+if (op.retomar) for (const linha of (await readFile(op.saida, "utf8")).split("\n").filter(Boolean)) {
+  const r = JSON.parse(linha);
+  assert.equal(r.navegador, op.navegador);
+  assert.equal(r.limite ?? r.cortes.length, limite);
+  feitos.add(chave(r));
+}
+async function fonte(caminho) {
+  if (fontes.has(caminho)) return fontes.get(caminho);
+  const [, lado, arquivo] = caminho.split("/");
+  let texto;
+  if (lado === "bancada") texto = await readFile("." + caminho, "utf8");
+  else if (lado === "pistas") texto = await readFile("bancada/pistas-estresse/" + arquivo, "utf8");
+  else {
+    const ref = lado === "candidata" && arquivo === "desenho.js" ? null : "6e572f1";
+    texto = ref ? git("show", ref + ":" + arquivo) : await readFile(arquivo, "utf8");
+    if (arquivo === "desenho.js") {
+      if (op.perfil) texto = instrumentar(texto);
+      if (op.camada) texto += "\nexport { tirarBlocoDoDesenho };\n";
+    }
+  }
+  fontes.set(caminho, texto);
+  return texto;
+}
+
+function instrumentar(texto) {
+  const trocar = (a, b) => {
+    assert(texto.includes(a), a);
+    texto = texto.replace(a, b);
+  };
+  const trecho = (inicio, fim, chave) => {
+    trocar(inicio, `{ const tF22 = performance.now(); ${inicio}`);
+    trocar(fim, `${fim} globalThis.somarF22("${chave}", tF22); }`);
+  };
+  trecho('if (!pula.has("sombraPlataforma")) ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);',
+    'if (!pula.has("sombraPlataforma")) ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);', "comporSombra");
+  trecho("if (queda && queda.caidos) for (const id of queda.caidos)",
+    "queda.agora - (queda.hora.get(id) ?? -99) < FADE_DO_BLOCO);", "tirar");
+  trocar("else desenharLadrilhos(d, ctx, z, dpr, vis);",
+    'else { const tF22 = performance.now(); desenharLadrilhos(d, ctx, z, dpr, vis); globalThis.somarF22("ladrilhos", tF22); }');
+  trecho("if (queda) desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, cam.zoom);",
+    "if (queda) desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, cam.zoom);", "sobreposicao");
+  trecho("d.fotos.set(id, fotoDoBloco(d, id, f, z, dpr, vis));",
+    "d.fotos.set(id, fotoDoBloco(d, id, f, z, dpr, vis));", "foto");
+  trocar("  if (t) m.delete(chave);", "  const tVelhoF22 = t?.velho && performance.now();\n  if (t) m.delete(chave);");
+  trocar("  m.set(chave, t);\n  while (m.size", '  if (tVelhoF22) globalThis.somarF22("refazerVelhos", tVelhoF22);\n  m.set(chave, t);\n  while (m.size');
+  trocar("  // os que tremem (cada vez mais:", "  const tTremorF22 = performance.now();\n  // os que tremem (cada vez mais:");
+  trocar('\n}\nfunction copiarLadrilho', '\n  globalThis.somarF22("tremor", tTremorF22);\n}\nfunction copiarLadrilho');
+  const sombra = texto.indexOf("  const sp = d.sombraDaPlataforma, P = d.pista;");
+  assert(sombra >= 0);
+  texto = texto.slice(0, sombra) + texto.slice(sombra).replace("if (sp && P.blocoDoPiso) {",
+    "if (sp && P.blocoDoPiso) { const tF22 = performance.now();").replace(
+    "    g.restore();", '    g.restore(); globalThis.somarF22("apagar", tF22);');
+  return texto;
+}
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, headless: true,
+  args: ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"] });
+try {
+  const cdp = await browser.newBrowserCDPSession();
+  const { gpu } = await cdp.send("SystemInfo.getInfo");
+  const renderer = gpu.auxAttributes.glRenderer;
+  assert(/Vulkan/i.test(renderer) && !/swiftshader|llvmpipe|software/i.test(renderer), renderer);
+  for (const k of ["2d_canvas", "gpu_compositing", "rasterization"]) assert.equal(gpu.featureStatus[k], "enabled", k);
+  for (let rodada = 1; rodada <= Number(op.repeticoes); rodada++) {
+    for (const id of op.pistas.split(",")) {
+      if (op.camada) {
+        await rodar({ id, dpr: 1, lado: "camada", rodada, renderer });
+        continue;
+      }
+      for (const n of op.bolinhas.split(",").map(Number)) for (const vista of op.vistas.split(",")) {
+        for (const dpr of op.dpr.split(",").map(Number)) {
+          const lados = op.prova ? ["ab"] : op.lados.split(",");
+          if (!(rodada % 2)) lados.reverse();
+          for (const lado of lados) await rodar({ id, n, vista, dpr, lado, rodada, renderer });
+        }
+      }
+    }
+  }
+} finally { await browser.close(); }
+
+async function rodar(caso) {
+  if (feitos.has(chave(caso))) return;
+  const { dpr, id, n, vista, lado, rodada } = caso;
+  const cargaAntes = loadavg();
+  const p = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: dpr });
+  const rotulo = `${rodada} ${id}/${n}/${vista}/dpr${dpr}/${lado}`;
+  try {
+    await p.exposeFunction("andamento", passo => console.error(rotulo, passo));
+    await p.addInitScript(() => { globalThis.somarF22 = (chave, t) => {
+      if (globalThis.fases) globalThis.fases[chave] = (globalThis.fases[chave] || 0) + performance.now() - t;
+    }; });
+    await p.route("**/*", async r => {
+      const url = new URL(r.request().url()), caminho = url.pathname;
+      if (url.hostname !== "localhost") return r.abort();
+      if (caminho === "/") return r.fulfill({ contentType: "text/html", body: "<!doctype html><style>body{margin:0}</style>" });
+      if (caminho === "/favicon.ico") return r.fulfill({ status: 404 });
+      const contentType = caminho.endsWith(".json") ? "application/json" : "text/javascript";
+      return r.fulfill({ contentType, body: await fonte(caminho) });
+    });
+    await p.goto("http://localhost");
+    console.error(rotulo, "começou");
+    const resultado = await p.evaluate(async opcoes => {
+      const pagina = await import("/bancada/queda/cadencia-sombra-pagina.mjs");
+      return opcoes.lado === "camada" ? pagina.rodarCamada(opcoes) : pagina.rodar(opcoes);
+    }, { ...caso, prova: op.prova, janelas: op.janelas, perfil: op.perfil, limite, estado: op.estado,
+      navegador: op.navegador, visual: JSON.parse(op.visual), aquecimento: Number(op.aquecimento) });
+    await appendFile(op.saida, JSON.stringify({ ...resultado, ...caso, limite, chromium: browser.version(),
+      navegador: op.navegador, cargaAntes, cargaDepois: loadavg() }) + "\n");
+    console.error(rotulo, "concluiu");
+  } finally { await p.close(); }
+}
