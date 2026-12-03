@@ -136,11 +136,16 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
     assinatura: F.assinatura(sim), caidos: [...agenda.caidos], camada: [camada.width, camada.height],
     eventos: { chegadas: sim.chegaram.map(b => [b.id, b.tempo]), quedas: sim.quedas } };
   F.liberar(sim);
-  if (guardada) for (const t of telas) {
-    const fixos = Array.from(t.d.ladrilhosFixos.values(), l => l.canvas);
+  if (guardada) resultado.liberados = telas.map(t => {
+    const mapas = Object.fromEntries(["ladrilhosFixos", "atlasPorZoom", "rampasDosLadrilhos"]
+      .filter(campo => t.d[campo])
+      .map(campo => [campo, Array.from(t.d[campo].values(), l => l.canvas).filter(Boolean)]));
     t.liberar(t.d);
-    if (t.d.ladrilhosFixos.size || fixos.some(c => c.width || c.height)) throw new Error("Ladrilhos fixos ainda alocados após liberarDesenho");
-  }
+    for (const [campo, telas] of Object.entries(mapas)) {
+      if (t.d[campo].size || telas.some(c => c.width || c.height)) throw new Error(`${campo} ainda alocado após liberarDesenho`);
+    }
+    return Object.fromEntries(Object.entries(mapas).map(([campo, telas]) => [campo, telas.length]));
+  });
   return resultado;
 }
 
