@@ -12,6 +12,15 @@ const { values: op } = parseArgs({ options: {
   camada: { type: "boolean" },
   visual: { type: "string", default: "{}" },
   perfil: { type: "boolean" },
+  perfilLadrilhos: { type: "boolean" },
+  semQueda: { type: "boolean" },
+  cameraFracionaria: { type: "boolean" },
+  zoomMovel: { type: "boolean" },
+  orcamentoVariavel: { type: "boolean" },
+  trilha: { type: "boolean" },
+  comparar: { type: "string", default: "base,candidata" },
+  daRodada: { type: "string", default: "1" },
+  casos: { type: "string", default: "." },
   retomar: { type: "boolean" },
   repeticoes: { type: "string", default: "3" },
   quadros: { type: "string", default: "3600" },
@@ -24,9 +33,10 @@ const { values: op } = parseArgs({ options: {
   aquecimento: { type: "string", default: "20" },
 } });
 assert(op.saida && process.env.CHROMIUM, "Informe --saida e o CHROMIUM com afinidade das CPUs 16–17.");
-assert(["lotes", "raf"].includes(op.navegador) && [op.perfil, op.prova, op.camada].filter(Boolean).length <= 1);
-assert(!op.janelas || op.prova, "O recorte em janelas é só para prova de pixels.");
-assert([op.repeticoes, op.quadros, op.aquecimento].every(v => /^\d+$/.test(v)) && +op.repeticoes > 0 && +op.quadros > 0);
+assert(["lotes", "raf"].includes(op.navegador) && [op.perfil, op.perfilLadrilhos, op.prova, op.camada].filter(Boolean).length <= 1);
+assert(!(op.janelas || op.trilha || op.orcamentoVariavel) || op.prova, "As janelas, a trilha e o relógio simulado são só para a prova de pixels.");
+assert(!op.prova || op.comparar.split(",").length === 2, "Informe os dois lados da prova em --comparar.");
+assert([op.repeticoes, op.quadros, op.aquecimento, op.daRodada].every(v => /^\d+$/.test(v)) && +op.repeticoes > 0 && +op.quadros > 0);
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");
 const git = (...args) => execFileSync("git", args, { maxBuffer: 8e6, encoding: "utf8" });
 const fontes = new Map();
@@ -46,14 +56,51 @@ async function fonte(caminho) {
   if (lado === "bancada") texto = await readFile("." + caminho, "utf8");
   else if (lado === "pistas") texto = await readFile("bancada/pistas-estresse/" + arquivo, "utf8");
   else {
-    const ref = lado === "candidata" && arquivo === "desenho.js" ? null : "6e572f1";
+    const ref = arquivo !== "desenho.js" ? "6e572f1" :
+      { base: "6e572f1", sombra: "c6d4a33", candidata: null, ladrilhos: "pr/queda-ladrilhos" }[lado];
+    assert.notEqual(ref, undefined, lado);
     texto = ref ? git("show", ref + ":" + arquivo) : await readFile(arquivo, "utf8");
     if (arquivo === "desenho.js") {
       if (op.perfil) texto = instrumentar(texto);
+      if (op.perfilLadrilhos) texto = instrumentarLadrilhos(instrumentar(texto));
+      if (op.trilha) {
+        const inicio = "function copiarLadrilho(ctx, t, z) {";
+        assert(texto.includes(inicio));
+        texto = texto.replace(inicio, inicio + '\n  globalThis.trilha.push([t.S, t.i, t.j, !!t.velho]);');
+      }
       if (op.camada) texto += "\nexport { tirarBlocoDoDesenho };\n";
     }
   }
   fontes.set(caminho, texto);
+  return texto;
+}
+
+function instrumentarLadrilhos(texto) {
+  const trocar = (a, b) => {
+    assert(texto.includes(a), a);
+    texto = texto.replace(a, b);
+  };
+  const medir = (inicio, antesDe, nome) => {
+    trocar(inicio, `const inicio${nome} = performance.now();\n  ${inicio}`);
+    trocar(antesDe, `globalThis.perfilDaPlataforma("${nome}", inicio${nome});\n  ${antesDe}`);
+  };
+  medir("const fora = d.semBlocos", "// A lateral da plataforma", "Selecao");
+  medir('const sb = d.sombrasDoPiso;', '// A rampa junto das paredes', "Sombra");
+  medir('if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos', '// FUNIL 3D: a bacia afundando', "Rampa");
+  trocar("  const S = 2 ** k, W = LADRILHO / S;",
+    '  const inicioLadrilho = performance.now(), anterior = globalThis.ladrilhoEmGeracao;\n' +
+    '  const dados = { k, i, j, velho: !!t, pressa: d.pressaDosLadrilhos || 0 };\n' +
+    '  globalThis.ladrilhoEmGeracao = dados;\n  const S = 2 ** k, W = LADRILHO / S;');
+  trocar("  t = { canvas: c, S, W, i, j };",
+    '  if (globalThis.fases) (globalThis.fases.gerados ||= []).push({ ...dados, ms: performance.now() - inicioLadrilho });\n' +
+    '  globalThis.ladrilhoEmGeracao = anterior;\n  t = { canvas: c, S, W, i, j };');
+  trocar("  if (d.pressaDosLadrilhos > 0 && !mexendo && novos === NOVOS_POR_QUADRO) {",
+    '  if (d.pressaDosLadrilhos > 0 && !mexendo && novos === NOVOS_POR_QUADRO) {\n' +
+    '    if (globalThis.fases) globalThis.fases.pressa = (globalThis.fases.pressa || 0) + 1;');
+  trocar("function copiarLadrilho(ctx, t, z) {",
+    "function copiarLadrilho(ctx, t, z) {\n  const inicioCopia = performance.now();");
+  const fimCopia = "t.W + 2 * u, t.W + 2 * u);";
+  trocar(fimCopia, fimCopia + ' globalThis.somarF22("copiarLadrilho", inicioCopia);');
   return texto;
 }
 
@@ -96,13 +143,15 @@ try {
   const renderer = gpu.auxAttributes.glRenderer;
   assert(/Vulkan/i.test(renderer) && !/swiftshader|llvmpipe|software/i.test(renderer), renderer);
   for (const k of ["2d_canvas", "gpu_compositing", "rasterization"]) assert.equal(gpu.featureStatus[k], "enabled", k);
-  for (let rodada = 1; rodada <= Number(op.repeticoes); rodada++) {
+  const casos = new RegExp(op.casos);
+  for (let rodada = Number(op.daRodada); rodada < Number(op.daRodada) + Number(op.repeticoes); rodada++) {
     for (const id of op.pistas.split(",")) {
       if (op.camada) {
         await rodar({ id, dpr: 1, lado: "camada", rodada, renderer });
         continue;
       }
       for (const n of op.bolinhas.split(",").map(Number)) for (const vista of op.vistas.split(",")) {
+        if (!casos.test(`${id}/${n}/${vista}`)) continue;
         for (const dpr of op.dpr.split(",").map(Number)) {
           const lados = op.prova ? ["ab"] : op.lados.split(",");
           if (!(rodada % 2)) lados.reverse();
@@ -121,9 +170,16 @@ async function rodar(caso) {
   const rotulo = lado === "camada" ? `${rodada} ${id}/camada` : `${rodada} ${id}/${n}/${vista}/dpr${dpr}/${lado}`;
   try {
     await p.exposeFunction("andamento", passo => console.error(rotulo, passo));
-    await p.addInitScript(() => { globalThis.somarF22 = (chave, t) => {
-      if (globalThis.fases) globalThis.fases[chave] = (globalThis.fases[chave] || 0) + performance.now() - t;
-    }; });
+    await p.addInitScript(() => {
+      globalThis.somarF22 = (chave, t) => {
+        if (globalThis.fases) globalThis.fases[chave] = (globalThis.fases[chave] || 0) + performance.now() - t;
+      };
+      globalThis.perfilDaPlataforma = (chave, t) => {
+        const dados = globalThis.ladrilhoEmGeracao;
+        if (dados) dados[chave] = performance.now() - t;
+        else globalThis.somarF22("foto" + chave, t);
+      };
+    });
     await p.route("**/*", async r => {
       const url = new URL(r.request().url()), caminho = url.pathname;
       if (url.hostname !== "localhost") return r.abort();
@@ -137,7 +193,9 @@ async function rodar(caso) {
     const resultado = await p.evaluate(async opcoes => {
       const pagina = await import("/bancada/queda/cadencia-sombra-pagina.mjs");
       return opcoes.lado === "camada" ? pagina.rodarCamada(opcoes) : pagina.rodar(opcoes);
-    }, { ...caso, prova: op.prova, janelas: op.janelas, perfil: op.perfil, limite,
+    }, { ...caso, prova: op.prova, janelas: op.janelas, perfil: op.perfil || op.perfilLadrilhos, limite,
+      comparar: op.comparar.split(","), semQueda: op.semQueda, cameraFracionaria: op.cameraFracionaria,
+      zoomMovel: op.zoomMovel, orcamentoVariavel: op.orcamentoVariavel, trilha: op.trilha,
       navegador: op.navegador, visual: JSON.parse(op.visual), aquecimento: Number(op.aquecimento) });
     await appendFile(op.saida, JSON.stringify({ ...resultado, ...caso, limite, chromium: browser.version(),
       navegador: op.navegador, cargaAntes, cargaDepois: loadavg() }) + "\n");

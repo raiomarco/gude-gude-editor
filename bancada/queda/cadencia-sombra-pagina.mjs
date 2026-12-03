@@ -6,10 +6,11 @@ const relogio = performance.now.bind(performance);
 const modulo = (lado, nome) => import("/" + lado + "/" + nome);
 const lerPista = async nome => (await fetch("/pistas/" + nome + ".json")).json();
 
-export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, janelas, navegador, aquecimento }) {
+export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, janelas, navegador, aquecimento,
+  comparar, semQueda, cameraFracionaria, zoomMovel, orcamentoVariavel, trilha }) {
   const { F, pista, sim, agenda, preparo } = await prepararQueda(f => modulo("base", f), lerPista, id, n);
   sim.bolinhas.forEach(b => { b.skin = 1 + b.id % 5; });
-  const lados = prova ? ["base", "candidata"] : [lado];
+  const lados = prova ? comparar : [lado];
   const cam = { x: (pista.caixa.x1 + pista.caixa.x2) / 2, y: (pista.caixa.y1 + pista.caixa.y2) / 2,
     zoom: Math.min(largura / (pista.caixa.x2 - pista.caixa.x1 + 200), altura / (pista.caixa.y2 - pista.caixa.y1 + 200)) };
   const telas = [];
@@ -27,7 +28,8 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
     t.d.queda = queda;
     t.desenhar(t.d, t.ctx, cam, largura * dpr, altura * dpr, dpr, sim, fracao, agora);
   };
-  const desenhar = (agora, queda, fracao = 1) => {
+  const ordem = { quadros: 0, copias: 0, velhos: 0, quadrosComVelhos: 0 };
+  const desenhar = (agora, queda, fracao = 1, passo = 0) => {
     if (!prova) {
       globalThis.fases = perfil ? {} : null;
       const antes = relogio();
@@ -37,8 +39,30 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
       globalThis.fases = null;
       return perfil ? { ms, fases } : { ms };
     }
-    Object.defineProperty(performance, "now", { configurable: true, value: () => 10_000 + agora });
-    try { for (const t of telas) medirTela(t, agora, queda, fracao); }
+    const incremento = orcamentoVariavel ? [0.15, 1.25, 2.25, 4.5, 8.25][passo % 5] : 0;
+    let leitura;
+    Object.defineProperty(performance, "now", { configurable: true, value: () => 10_000 + agora + leitura++ * incremento });
+    try {
+      let referencia;
+      for (const t of telas) {
+        leitura = 0;
+        if (trilha) globalThis.trilha = [];
+        medirTela(t, agora, queda, fracao);
+        if (!trilha) continue;
+        const copias = globalThis.trilha;
+        if (referencia && JSON.stringify(copias) !== JSON.stringify(referencia)) {
+          throw Error(`${id}/${n}/${vista}/dpr${dpr}, passo ${passo}: a ordem dos ladrilhos divergiu`);
+        }
+        referencia = copias;
+      }
+      if (referencia && passo > 0) {
+        const velhos = referencia.filter(copia => copia[3]).length;
+        ordem.quadros++;
+        ordem.copias += referencia.length;
+        ordem.velhos += velhos;
+        ordem.quadrosComVelhos += Number(velhos > 0);
+      }
+    }
     finally { delete performance.now; }
   };
   if (vista === "segue") {
@@ -63,7 +87,7 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
     if (t0 === null && sim.chegaram.length) t0 = sim.passos;
     if (k > 1200 && t0 === null) throw Error("Sem ganhador pelo checkpoint");
     const passo = t0 === null ? -1 : k - t0;
-    const corte = agenda.avancar(sim, F, passo, true);
+    const corte = agenda.avancar(sim, F, passo, !semQueda);
     const msFisica = relogio() - inicio;
     if (passo <= 0 || (ultimasJanelas && !corte && !ultimasJanelas.has(passo))) continue;
     const queda = agenda.quadro(sim, passo);
@@ -71,9 +95,12 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
       const [x, y] = agenda.foco();
       Object.assign(cam, { x, y });
     }
+    if (cameraFracionaria) { cam.x += 0.375; cam.y -= 0.625; }
+    if (zoomMovel) cam.zoom = passo % 90 >= 35 && passo % 90 < 60 ? 0.36 : 0.55;
     if (navegador === "raf") await new Promise(requestAnimationFrame);
     const fracao = prova && passo % 2 ? 0.375 : 1;
-    const tempo = desenhar(k * F.PASSO * 1000, queda, fracao);
+    const tempo = desenhar(k * F.PASSO * 1000, semQueda ? null : queda, fracao, passo);
+    if (cameraFracionaria) { cam.x -= 0.375; cam.y += 0.625; }
     if (!prova) quadros.push({ passo, corte, tremendo: queda.tremendo.length, msFisica, ...tempo });
     if (amostra?.has(passo)) {
       const [a, b] = telas.map(t => {
@@ -83,7 +110,7 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
       });
       const diff = diferenca(a, b, w);
       const sha = await Promise.all([a, b].map(async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)).toHex()));
-      pixels.push({ passo, fase: amostra.get(passo), corte, fracao, ...diff, sha });
+      pixels.push({ passo, fase: semQueda ? "sem queda" : amostra.get(passo), corte: corte && !semQueda, fracao, ...diff, sha });
     }
     if (passo % 300 === 0) {
       await globalThis.andamento(passo);
@@ -92,6 +119,7 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
   }
   const camada = telas[0].d.sombraDaPlataforma.canvas;
   const resultado = { id, n, vista, lado, dpr, limite, preparo, t0, quadros, pixels,
+    ...(prova && { comparar, semQueda, cameraFracionaria, zoomMovel, orcamentoVariavel, ...(trilha && { ordem }) }),
     assinatura: F.assinatura(sim), caidos: [...agenda.caidos], camada: [camada.width, camada.height],
     eventos: { chegadas: sim.chegaram.map(b => [b.id, b.tempo]), quedas: sim.quedas } };
   F.liberar(sim);

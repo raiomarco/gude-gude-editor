@@ -8,7 +8,8 @@ function estatistica(valores) {
   if (!valores.length) return null;
   const ordenados = valores.toSorted((a, b) => a - b);
   const p = q => +ordenados[Math.ceil(q * ordenados.length) - 1].toFixed(3);
-  return { n: ordenados.length, p50: p(.5), p95: p(.95), p99: p(.99), pior: p(1) };
+  return { n: ordenados.length, p50: p(.5), p95: p(.95), p99: p(.99), pior: p(1),
+    acima16_7: ordenados.filter(v => v > 16.7).length };
 }
 
 const fases = ["apagar", "comporSombra", "ladrilhos", "refazerVelhos", "sobreposicao", "tremor", "foto"];
