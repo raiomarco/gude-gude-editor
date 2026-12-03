@@ -217,3 +217,36 @@ Criação fria com 1.000 bolinhas e cinco pares. Cada processo mede da montagem 
 | longa | 3.730,6 | 601,7 | 83,9% |
 
 [Faixas e assinaturas do A/B](provas-6e572f1/ab-fisica.txt) · [Amostras de criação](provas-6e572f1/ab-criacao.jsonl).
+
+## I4 — queda no otimizado
+
+A integração em `509e9da` traz o recorte da sombra, a atualização dos ladrilhos e o reaproveitamento da rampa. O conflito da rampa com os ladrilhos foi resolvido com o patch combinado de `432bf95`. Na física, a integração da F3, F12 e F17 já consultava as formas sob demanda. A adaptação de `cb94c2d` deduplica apenas as células recalculadas, usando o formato compactado da grade fina. A F21 isola as alterações na grade esparsa de paredes por corrida.
+
+### Maratona com 1.000 bolinhas
+
+Em 03/12/2026, duas rodadas por versão e câmera em 3D, a 1.280 × 720 e DPR 1. No surge, Node 26.13.1 na CPU 2 e Chromium 157.0.8103.38 nas CPUs 4–11, com ANGLE/Vulkan na RTX 4090 Laptop e limite de 4 GiB por escopo. O roteiro de cadência da M2, arquivado em `bancada-2.0-queda` (`6e22c80`), executa até quatro passos por quadro com orçamento de 25 ms para a física. O agendador da bancada modela a queda em 3.600 passos a partir do primeiro ganhador. A ordem dos cortes é uma hipótese sobre o jogo fechado.
+
+O lado dos três PRs usa o desenho de `432bf95` e a física de `6e572f1`, com a mesma afinidade da I4. A tabela mostra a mediana das duas rodadas. FPS e p95 do trabalho por quadro usam o primeiro minuto real.
+
+| Câmera | Versão | FPS | p95 (ms) | Tempo até o corte final (s) |
+| --- | --- | ---: | ---: | ---: |
+| Pista toda | v2.0 | 7,2 | 362,5 | 151,3 |
+| Pista toda | v2.0 + três PRs | 17,8 | 107,2 | 71,4 |
+| Pista toda | Otimizado I4 | 18,2 | 121,9 | 74,6 |
+| Segue a frente | v2.0 | 10,5 | 295,4 | 117,9 |
+| Segue a frente | v2.0 + três PRs | 18,4 | 131,5 | 75,1 |
+| Segue a frente | Otimizado I4 | 21,3 | 122,5 | 72,6 |
+
+A segunda tomada da I4 na pista toda fez 14,2 FPS e p95 de 147,2 ms, com load1 de 5,61 observado durante a execução. Na rechecagem da mesma vista, os três PRs fizeram 19,7 FPS e p95 de 95,5 ms. A I4 fez 22,9 FPS e p95 de 91,2 ms. Nessa rechecagem, o load1 no início e no fim das amostras ficou entre 2,10 e 3,31.
+
+As 14 corridas completaram os 275 cortes na mesma ordem, com os mesmos eventos e a assinatura final `bb6efabf`.
+
+Para reproduzir, extraia os roteiros `cadencia-sombra*.mjs` do campo `fonte` em `bancada/m2-surge-2026-12-03.jsonl.gz` (branch `bancada-2.0-queda`). Use o modo `tempo-real` com `--lados base,otimizado,candidata --pistas cima4 --bolinhas 1000 --vistas toda,segue --dpr 1 --repeticoes 2 --quadros 3600` e aponte o lado `otimizado` para `509e9da`.
+
+### Provas de equivalência
+
+- Física idêntica à v2.0 nos 42 casos das quatro referências da `bancada-2.0-queda`, incluindo os 16 com queda e as provas de isolamento da grade.
+- F21 com 162 quadros RGBA idênticos e 84 de 84 no Worker. A prova cobre a ordem da queda na fila e o reinício do motor. O Worker da cópia da Pages também passou nos 84 quadros.
+- F22 com 388 quadros RGBA idênticos. A matriz F24, que inclui os casos da F23, conferiu 626 quadros e a ordem das cópias dos ladrilhos em DPR 1 e 2, com zoom variável e controle sem queda. Cada versão carregou seus próprios módulos de física e desenho com as mesmas entradas.
+- F2 com 456 quadros idênticos. F16 com dados, três PNGs de arrasto e fluxos de montagem, código e Testar equivalentes.
+- `bancada/pages.mjs` validou quatro ensaios de medição e duas largadas ao vivo, nos modos principal e Worker.
