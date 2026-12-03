@@ -278,18 +278,31 @@ function ajustarTela() {
 window.addEventListener("resize", () => { if (!$("teste-externo").hidden) ajustarTela(); });
 // (o ZOOM tem um limite para longe: metade do que mostra a pista toda — antes dava
 // para afastar sem fim e a pista sumia; pedido do usuário, 30/11)
-function zoomDaPistaToda() {
-  const pts = teste.pista.pisos.flat(), topo = $("teste-barra").getBoundingClientRect().bottom + 10, w = innerWidth, h = innerHeight - topo;
-  const x1 = Math.min(...pts.map((p) => p[0])), y1 = Math.min(...pts.map((p) => p[1])), x2 = Math.max(...pts.map((p) => p[0])), y2 = Math.max(...pts.map((p) => p[1]));
-  return Math.min(w / (x2 - x1 + 200), h / (y2 - y1 + 200));
+// (03/12: a roda e a pinça só mudam a câmera. As pontas do chão só mudam
+// na montagem de outra pista; o tamanho da tela e da barra continua ao vivo.)
+const caixasDoTeste = new WeakMap();
+function caixaDaPistaToda(pista) {
+  let c = caixasDoTeste.get(pista);
+  if (c) return c;
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  for (const piso of pista.pisos) for (const [x, y] of piso) {
+    x1 = Math.min(x1, x); y1 = Math.min(y1, y);
+    x2 = Math.max(x2, x); y2 = Math.max(y2, y);
+  }
+  c = { x1, y1, x2, y2 };
+  caixasDoTeste.set(pista, c);
+  return c;
 }
-const zoomMinimoDoTeste = () => (teste.pista ? Math.min(0.5, zoomDaPistaToda() * 0.5) : 0.02);
+function medirPistaToda() {
+  const c = caixaDaPistaToda(teste.pista), topo = $("teste-barra").getBoundingClientRect().bottom + 10;
+  const zoom = Math.min(innerWidth / (c.x2 - c.x1 + 200), (innerHeight - topo) / (c.y2 - c.y1 + 200));
+  return { c, topo, zoom };
+}
+const zoomMinimoDoTeste = () => (teste.pista ? Math.min(0.5, medirPistaToda().zoom * 0.5) : 0.02);
 function verPistaToda() {
-  // (a caixa de TODO o chão da pista)
-  const pts = teste.pista.pisos.flat(), topo = $("teste-barra").getBoundingClientRect().bottom + 10, w = innerWidth, h = innerHeight - topo;
-  const c = { x1: Math.min(...pts.map((p) => p[0])), y1: Math.min(...pts.map((p) => p[1])), x2: Math.max(...pts.map((p) => p[0])), y2: Math.max(...pts.map((p) => p[1])) };
-  teste.cam.x = (c.x1 + c.x2) / 2; teste.cam.y = (c.y1 + c.y2) / 2 - (topo / 2) / Math.max(0.01, Math.min(w / (c.x2 - c.x1 + 200), h / (c.y2 - c.y1 + 200)));
-  teste.cam.zoom = Math.min(w / (c.x2 - c.x1 + 200), h / (c.y2 - c.y1 + 200));
+  const { c, topo, zoom } = medirPistaToda();
+  teste.cam.x = (c.x1 + c.x2) / 2; teste.cam.y = (c.y1 + c.y2) / 2 - (topo / 2) / Math.max(0.01, zoom);
+  teste.cam.zoom = zoom;
 }
 // (toque: dois dedos = pinça para o zoom, como no editor)
 const dedosDoTeste = new Map();
