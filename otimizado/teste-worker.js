@@ -23,9 +23,13 @@ function retrato(dados, primeiro = false) {
     const pulinho = quique && sim.passos - quique.passo < DURACAO_DO_QUIQUE ? quique : null;
     const saiu = sim.passos - saiuDoCano < 15 ? saiuDoCano : undefined;
     if (b.viva && (voo || tubo || pulinho || saiu !== undefined)) {
+      // A previsão de pouso do 3D usa a velocidade do voo após o choque.
+      const v = voo?.livre && !voo.portal ? b.corpo.linvel() : null;
       extras.push({
-        id: b.id, quique: pulinho, saiuDoCano: saiu,
-        voo: voo && { ...voo, canhao: sim.canhoes.indexOf(voo.canhao) },
+        id: b.id, quique: pulinho, saiuDoCano: saiu, v,
+        voo: voo && { ...voo, canhao: sim.canhoes.indexOf(voo.canhao),
+          portal: voo.portal ? sim.pista.saidasDePortal.indexOf(voo.portal) : undefined,
+          azul: voo.azul ? sim.pista.portais.indexOf(voo.azul) : undefined },
         tubo: tubo && { ...tubo, funil: sim.funis.indexOf(tubo.funil) },
       });
     }

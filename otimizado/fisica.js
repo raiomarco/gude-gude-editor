@@ -170,6 +170,15 @@ function distanciaAoSegmento(x, y, ax, ay, bx, by) {
   const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / n));
   return Math.hypot(x - ax - t * dx, y - ay - t * dy);
 }
+// O BLOCO cujo chão está embaixo do ponto (null = nenhum). Para a ordem da
+// queda (corrida.js: por onde as bolinhas passam de verdade)
+export function blocoEmbaixo(sim, x, y) {
+  const P = sim.pista;
+  if (!sim.gradeDosPisos || !P.blocoDoPiso) return null;
+  const lista = sim.gradeDosPisos.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA));
+  if (lista) for (const i of lista) if (dentroDoPoligono(x, y, P.pisos[i])) return P.blocoDoPiso[i];
+  return null;
+}
 export function emCimaDoPiso(sim, x, y) {
   if (!sim.gradeDosPisos) return true;  // pista sem piso marcado: nunca cai
   const lista = sim.gradeDosPisos.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA));
@@ -303,12 +312,42 @@ function montarCelulas(sim) {
   }
   return { x1, y1, nx, ny, dx, dy, colunas, blocos, valores, vazio };
 }
+function indiceDaCelula(c, i, j) {
+  const ix = i + c.dx, iy = j + c.dy;
+  const base = c.blocos.get(Math.floor(iy / LADO_DO_BLOCO) * c.colunas + Math.floor(ix / LADO_DO_BLOCO));
+  return base === undefined ? -1 : base + (iy % LADO_DO_BLOCO) * LADO_DO_BLOCO + (ix % LADO_DO_BLOCO);
+}
 function celula(c, x, y) {
   const i = Math.floor((x - c.x1) / LADO), j = Math.floor((y - c.y1) / LADO);
   if (!(i >= 0 && j >= 0 && i < c.nx && j < c.ny)) return 0;
-  const ix = i + c.dx, iy = j + c.dy;
-  const base = c.blocos.get(Math.floor(iy / LADO_DO_BLOCO) * c.colunas + Math.floor(ix / LADO_DO_BLOCO));
-  return base === undefined ? c.vazio : c.valores[base + (iy % LADO_DO_BLOCO) * LADO_DO_BLOCO + (ix % LADO_DO_BLOCO)];
+  const k = indiceDaCelula(c, i, j);
+  return k < 0 ? c.vazio : c.valores[k];
+}
+function refazerCelula(sim, c, i, j) {
+  const x = c.x1 + (i + 0.5) * LADO, y = c.y1 + (j + 0.5) * LADO;
+  const chave = Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA);
+  const zonas = sim.grade.get(chave), pisos = sim.gradeDosPisos?.get(chave);
+  let zona = -1, piso = c.vazio;
+  if (zonas) for (const n of zonas) {
+    const classe = classeNoPonto(x, y, sim.pista.zonas[n].poligono);
+    if (classe === 2) { zona = -1; break; }
+    if (classe === 1) zona = n;
+  }
+  if (pisos) for (const n of pisos) {
+    const classe = classeNoPonto(x, y, sim.pista.pisos[n]);
+    if (classe === 2) { piso = 0; break; }
+    if (classe === 1) piso = 1;
+  }
+  return ((zona + 1) << 1) | piso;
+}
+// Após a queda, poucas células vizinhas precisam da conta exata. Ler o
+// contorno diretamente evita criar vetores de cortes para cada célula.
+function classeNoPonto(x, y, poligono) {
+  for (let k = 0, j = poligono.length - 1; k < poligono.length; j = k++) {
+    const a = poligono[j], b = poligono[k];
+    if (distanciaAoSegmento(x, y, a[0], a[1], b[0], b[1]) <= MEIA_DIAGONAL) return 2;
+  }
+  return dentroDoPoligono(x, y, poligono) ? 1 : 0;
 }
 
 // ---------- Criar a simulação ----------
@@ -509,6 +548,7 @@ function ligarPecasPerto(sim) {
     for (let i = i0 - A; i <= i0 + A; i++) for (let j = j0 - A; j <= j0 + A; j++) perto.add(chaveDoQuadrado(i, j));
   }
   for (const p of sim.pecas) {
+    if (p.caida) continue;   // (QUEDA DE BLOCOS: desligada para sempre)
     let ligada = false;
     for (const k of p.quadrados) if (perto.has(k)) { ligada = true; break; }
     if (ligada !== p.ligada) { p.colisor.setEnabled(ligada); p.ligada = ligada; }
@@ -518,6 +558,37 @@ function ligarPecasPerto(sim) {
 // outra), na ordem sorteada pela semente, com um tremidinho também sorteado.
 // Separado da física: o lobby mostra cada bolinha exatamente onde ela vai
 // largar, sem criar o mundo (a corrida usa estes mesmos lugares).
+// FOLGA DAS PAREDES (02/12, pedido do usuário: "com 1000 bolinhas, umas ficam
+// no canto em cima da parede"): na caixa do Começo (`lg.canto` = raio dos
+// cantos arredondados, ver Tartaruga.largada) nenhum lugar fica a menos de
+// FOLGA_DA_LARGADA px da linha da parede — nas retas E nas curvas dos cantos
+// (antes: 32 px nas retas, mas só ~12 nos cantos, e a parede desenhada tem 9
+// px para dentro). A caixa cresce PARA TRÁS para caber todo mundo
+// (profundidadeDaLargada), sem mexer no resto da pista.
+export const FOLGA_DA_LARGADA = 45;
+const RECUO_DA_AREA = 30;   // (a área da largada é a caixa menos 30 px de cada lado)
+export function gradeDaLargada(lg) {
+  const passo = RAIO * 2 + 2, lugares = [];
+  if (!lg.canto) {   // (outras largadas: a grade de sempre)
+    for (let y = lg.y1 + RAIO + 2; y <= lg.y2 - RAIO - 2; y += passo)
+      for (let x = lg.x1 + RAIO + 2; x <= lg.x2 - RAIO - 2; x += passo) lugares.push([x, y]);
+    return lugares;
+  }
+  const bx1 = lg.x1 - RECUO_DA_AREA, by1 = lg.y1 - RECUO_DA_AREA, bx2 = lg.x2 + RECUO_DA_AREA, by2 = lg.y2 + RECUO_DA_AREA;
+  const m = RAIO + FOLGA_DA_LARGADA, C = lg.canto, limite = C - m;
+  // (a grade fica no meio: a mesma folga dos dois lados)
+  const nx = Math.floor((bx2 - bx1 - 2 * m) / passo) + 1, ny = Math.floor((by2 - by1 - 2 * m) / passo) + 1;
+  if (nx < 1 || ny < 1) return lugares;
+  const x0 = (bx1 + bx2) / 2 - (nx - 1) * passo / 2, y0 = (by1 + by2) / 2 - (ny - 1) * passo / 2;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const x = x0 + i * passo, y = y0 + j * passo;
+    // nos cantos arredondados: perto o bastante do centro da curva
+    const cx = x < bx1 + C ? bx1 + C : x > bx2 - C ? bx2 - C : null, cy = y < by1 + C ? by1 + C : y > by2 - C ? by2 - C : null;
+    if (cx !== null && cy !== null && Math.hypot(x - cx, y - cy) > limite) continue;
+    lugares.push([x, y]);
+  }
+  return lugares;
+}
 export function lugaresDaLargada(pista, quantas, semente) {
   const dados = dadosDaPista(pista);
   const { lugares: grade, gira } = dados.largada ?? (dados.largada = prepararLargada(pista.largada));
@@ -533,18 +604,15 @@ export function lugaresDaLargada(pista, quantas, semente) {
   return saida;
 }
 function prepararLargada(lg) {
-  const passo = RAIO * 2 + 2, lugares = [];
-  for (let y = lg.y1 + RAIO + 2; y <= lg.y2 - RAIO - 2; y += passo) {
-    for (let x = lg.x1 + RAIO + 2; x <= lg.x2 - RAIO - 2; x += passo) lugares.push([x, y]);
-  }
+  const lugares = gradeDaLargada(lg);
   // (a largada do editor pode estar girada: a grade é a da caixa, girada junto)
   const gira = Number.isFinite(lg.giro) ? { c: Math.cos(lg.giro), s: Math.sin(lg.giro), x: lg.x || 0, y: lg.y || 0 } : null;
   return { lugares, gira };
 }
 // Quantas bolinhas cabem na largada desta pista
 export function cabemNaLargada(pista) {
-  const lg = pista.largada, passo = RAIO * 2 + 2;
-  return Math.max(0, Math.floor((lg.y2 - lg.y1 - 2 * RAIO - 4) / passo) + 1) * Math.max(0, Math.floor((lg.x2 - lg.x1 - 2 * RAIO - 4) / passo) + 1);
+  const dados = dadosDaPista(pista);
+  return (dados.largada ??= prepararLargada(pista.largada)).lugares.length;
 }
 function formaDaParede(x1, y1, x2, y2) {
   const comprimento = Math.hypot(x2 - x1, y2 - y1);
@@ -876,11 +944,10 @@ function posicaoEm(corpo, alvo) {
 }
 export function passo(sim) {
   const { mundo, ajuste: a, pista } = sim;
-  // (02/12) Os dois getters usam este objeto. Copia os números antes de ler de novo.
-  const leitura = { x: 0, y: 0 };
+  const leitura = sim.leituraDoPasso ??= { x: 0, y: 0 };
   if (DESLIGAR_PECAS_LONGE && sim.passos % PASSOS_DAS_PECAS === 0) ligarPecasPerto(sim);
   if (sim.funis.length && (FUNIL_3D.freioNoChoque > 0 || FUNIL_3D.choquePerdeGiro)) marcarEncostadasNoFunil(sim);
-  for (const r of sim.rotores) { r.anterior = r.angulo; r.angulo = r.omega * (sim.passos + 1) * PASSO; r.corpo.setNextKinematicRotation(r.angulo); }
+  for (const r of sim.rotores) { if (r.caiu) continue; r.anterior = r.angulo; r.angulo = r.omega * (sim.passos + 1) * PASSO; r.corpo.setNextKinematicRotation(r.angulo); }
   // (02/12) A roleta pode virar a direção aqui. Reaproveita um objeto
   // entre as bolinhas e deixa a direção pública do editor independente.
   const direcao = { zona: null, ux: 0, uy: 0, r: 0 };
@@ -1103,7 +1170,24 @@ export function passo(sim) {
       b.corpo.setLinearDamping(a.atrito);
       b.voo = null;
     } else {
+      // PORTAL (02/12): cruzou o portão azul andando para dentro dele (no chão:
+      // aqui ela não está voando) = aparece no rosa e cai dele (ver atravessarPortal)
+      if (pista.portais && pista.portais.length) {
+        let foi = false;
+        for (const a of pista.portais) {
+          // (QUEDA DE BLOCOS: o Azul caído ou o Rosa caído — ele cai com o bloco embaixo dele — não leva mais)
+          if (a.saida < 0 || (sim.blocosCaidos && (sim.blocosCaidos.has(a.bloco) || sim.blocosCaidos.has(pista.saidasDePortal[a.saida].bloco)))) continue;
+          if (cruzou(b.ax, b.ay, b.x, b.y, a.linha) === null) continue;
+          const v0 = velocidadeEm(b.corpo, leitura);
+          if (v0.x * a.dir[0] + v0.y * a.dir[1] <= 0) continue;
+          atravessarPortal(sim, b, a, pista.saidasDePortal[a.saida], v0);
+          foi = true;
+          break;
+        }
+        if (foi) continue;
+      }
       for (const c of sim.canhoes) {
+        if (sim.blocosCaidos && sim.blocosCaidos.has(c.bloco)) continue;   // (QUEDA DE BLOCOS; pista.canhoes é da pista: não marcar nele)
         if (cruzou(b.ax, b.ay, b.x, b.y, c.gatilho) === null) continue;
         const v0 = velocidadeEm(b.corpo, leitura);
         if (v0.x * c.dir[0] + v0.y * c.dir[1] <= 0) continue;  // (só quem sai pela boca)
@@ -1130,6 +1214,7 @@ export function passo(sim) {
     const v = velocidadeEm(b.corpo, leitura);
     if (sim.largou && sim.bumpers.length) {
       for (const u of sim.bumpers) {
+        if (u.caiu) continue;
         const dx = b.x - u.centro[0], dy = b.y - u.centro[1], lim = u.raio + RAIO + BUMPER.folga;
         if (dx * dx + dy * dy > lim * lim) continue;
         if (b.bumper === u.i && sim.passos - b.passoDoBumper < BUMPER.espera) break;
@@ -1156,7 +1241,7 @@ export function passo(sim) {
     }
     if (sim.largou && sim.caixas.length) {
       for (const c of sim.caixas) {
-        if (c.quebrou !== null) continue;
+        if (c.quebrou !== null || c.caiu) continue;
         const dx = b.x - c.centro[0], dy = b.y - c.centro[1], co = Math.cos(c.angulo || 0), si = Math.sin(c.angulo || 0), lim = c.lado / 2 + RAIO + CAIXA.folga;
         if (Math.abs(dx * co + dy * si) < lim && Math.abs(-dx * si + dy * co) < lim) quebrarCaixa(sim, c, b);
       }
@@ -1184,6 +1269,28 @@ export function passo(sim) {
     }
   }
 }
+// PORTAL (02/12, pedido do usuário): a bolinha sai do ROSA com a velocidade
+// que tinha (girada da direção do azul para a do rosa) vezes s.velocidade e
+// do MESMO LADO (a esquerda do azul vira a esquerda do rosa), logo à frente
+// do portão, e CAI dele: voo solto de s.altura px (como depois de um choque no
+// ar), sem bater em nada até o chão; pousou numa parede ou fora da pista = cai.
+function atravessarPortal(sim, b, a, s, v) {
+  const giro = Math.atan2(s.dir[1], s.dir[0]) - Math.atan2(a.dir[1], a.dir[0]), c = Math.cos(giro), si = Math.sin(giro), k = s.velocidade;
+  const lado = (b.x - a.centro[0]) * -a.dir[1] + (b.y - a.centro[1]) * a.dir[0];
+  const l = Math.max(-1, Math.min(1, lado / Math.max(1, a.W / 2))) * Math.max(0, s.W / 2 - RAIO - 2), frente = s.tunel + RAIO;
+  const x = s.centro[0] + s.dir[0] * frente - s.dir[1] * l, y = s.centro[1] + s.dir[1] * frente + s.dir[0] * l;
+  b.corpo.setTranslation({ x: m(x), y: m(y) }, true);
+  b.corpo.setLinvel({ x: (v.x * c - v.y * si) * k, y: (v.x * si + v.y * c) * k }, true);
+  b.corpo.setLinearDamping(0);
+  b.colisor.setCollisionGroups(0);
+  b.x = x; b.y = y; b.ax = x; b.ay = y;
+  // (o Rosa é um CÍRCULO no ar — 02/12: a bolinha sai do MEIO dele, a altura + meia
+  // largura; a queda leva mais passos quanto mais alto, como uma queda de verdade)
+  const H = s.altura + s.W / 2, D = Math.max(1, Math.round(s.quedaPassos * Math.sqrt(H / s.altura)));
+  b.voo = { inicio: sim.passos, fim: sim.passos + D, altura: H, canhao: null, de: [x, y], portal: s, azul: a,
+            livre: { h: H, antes: H, vz: 0, g: (2 * H) / (D * D), desde: sim.passos, f0: 1 } };
+  if (sim.anotarPortais) (sim.portadas || (sim.portadas = [])).push(b.id, sim.passos, a.bloco);   // (só nos testes: quem passou, quando e por qual Azul)
+}
 // ---------- PÁS RÁPIDAS DA ROLETA (01/12, visto pelo usuário em câmera lenta) ----------
 // Tambor grande + pás rápidas: a ponta da pá anda mais que uma bolinha por
 // passo (670 / 370°/s ≈ 64 px por passo; bolinha 21, pá 12) e o Rapier não vê
@@ -1202,6 +1309,7 @@ function varrerPasRapidas(sim, leitura) {
   // (02/12) Cada roleta só muda a posição da bolinha que acerta. Se
   // acertou, marca NaN para a próxima ler a posição arredondada no Rapier.
   for (const r of sim.rotores) {
+    if (r.caiu) continue;
     const giro = r.angulo - r.anterior, D = Math.abs(giro);
     if (!D) continue;
     const dMin = Math.max(r.cubo, (RAIO * PAS_RAPIDAS.fracao) / D), dMax = r.braco + RAIO;
@@ -1264,7 +1372,11 @@ function varrerPasRapidas(sim, leitura) {
 // usuário: era ~26); primeiro: de onde começa a procurar chão; chancePousar:
 // achou a pista do lado no caminho = chance de pousar nela (senão cai no vão;
 // 01/12: 1 = sempre pousa, pedido do usuário)
-export const SALTO_DA_PAREDE = { ligado: true, limite: 6.5, limiteDaRoleta: 18, angulo: 65, chance: 0.5, encosta: 2, conferirPouso: false, alcance: 70, primeiro: 24, chancePousar: 1 };
+// 02/12, pedido do usuário ("só cair das paredes se a pessoa que fizer a pista
+// QUISER": velocidade de BUMPER forte; "menos que isso ser extremamente raro",
+// e mesmo acima continua 50%): limite 6,5 → 12 m/s e roleta 18 → 20 m/s; entre
+// `minimoRaro` e o limite (paredes comuns, não a roleta) a chance é `chanceRara`
+export const SALTO_DA_PAREDE = { ligado: true, limite: 12, limiteDaRoleta: 20, angulo: 65, chance: 0.5, minimoRaro: 6.5, chanceRara: 0.001, encosta: 2, conferirPouso: false, alcance: 70, primeiro: 24, chancePousar: 1 };
 // ---------- CHOQUE NO AR (30/11, pedido do usuário) ----------
 // Bolinhas de CANHÕES DIFERENTES que se encontram no ar (perto no chão e na
 // mesma altura) batem como bolas de verdade (massas iguais, `quique`) e seguem
@@ -1354,13 +1466,16 @@ function bolinhasPertoDaBoca(sim, f) {
 // Pula a parede? (chamado depois do passo, com a bolinha no chão)
 function talvezPularAParede(sim, b) {
   const S = SALTO_DA_PAREDE, vx = b.vx0, vy = b.vy0;
-  if (vx === undefined || vx * vx + vy * vy < S.limite * S.limite) return false;   // (devagar: nem procura a parede)
+  if (vx === undefined || vx * vx + vy * vy < S.minimoRaro * S.minimoRaro) return false;   // (devagar: nem procura a parede)
   const p = paredeEncostada(sim, b.x, b.y);
   if (!p) return false;
   const vn = -(vx * p.nx + vy * p.ny);   // (m/s, de frente contra a parede)
   const roleta = sim.paredeDaRoleta && sim.paredeDaRoleta[p.w];
-  if (vn < (roleta ? S.limiteDaRoleta : S.limite)) return false;
+  if (vn < (roleta ? S.limiteDaRoleta : S.minimoRaro)) return false;
   if (vn < Math.hypot(vx, vy) * Math.sin((S.angulo * Math.PI) / 180)) return false;
+  if (sim.batidas) sim.batidas.push(vn, roleta ? 1 : 0);   // (só nas medições: testes/medir_pulo.mjs)
+  const chance = roleta || vn >= S.limite ? S.chance : S.chanceRara;   // (abaixo do limite: muito raro)
+  if (chance <= 0) return false;
   // do outro lado: chão do MESMO bloco = pedra/ilha (não conta)
   const pista = sim.pista, alem = ESPESSURA / 2 + RAIO * 2 + 8, qx = p.cx - p.nx * alem, qy = p.cy - p.ny * alem;
   if (pista.blocoDaParede && pista.blocoDoPiso && sim.gradeDosPisos) {
@@ -1368,7 +1483,7 @@ function talvezPularAParede(sim, b) {
     if (lista) for (const i of lista) if (pista.blocoDoPiso[i] === pista.blocoDaParede[p.w] && dentroDoPoligono(qx, qy, pista.pisos[i])) return false;
   }
   const sorte = sorteador(((sim.semente || 1) ^ Math.imul(b.id + 1, 0x2c1b3c6d) ^ Math.imul(sim.passos + 1, 0x297a2d39)) >>> 0);
-  if (sorte() >= S.chance) {
+  if (sorte() >= chance) {
     // (subiu a rampa e voltou: a parede segura, como sempre; o desenho faz um
     // pulinho no lugar — pedido do usuário, 30/11; b.quique é só para o desenho)
     b.quique = { passo: sim.passos, altura: Math.min(24, 6 + vn * 1.2) };
@@ -1481,6 +1596,83 @@ function choquesNoAr(sim) {
     }
   }
 }
+// ---------- QUEDA DE BLOCOS (02/12, pedido do usuário: no lugar da parede da morte) ----------
+// Os blocos da pista somem um a um, do Começo ao Final (a ordem e a hora vêm de
+// corrida.js; o Final nunca cai). Um bloco que cai sai das GRADES que a física
+// já consulta (piso, zonas de força, turbos, paredes) e as peças dele
+// (paredes, pinos, bumper, caixa, roleta, canhão) saem do mundo. Quem estava em
+// cima fica sem chão e cai pela regra de sempre: nada novo a cada passo, o
+// custo é só no momento da queda. Só depende do passo: igual em todas as páginas.
+function tirarDaGrade(grade, forma, indices, folga, C) {
+  for (const n of indices) {
+    let a1 = Infinity, a2 = -Infinity, b1 = Infinity, b2 = -Infinity;
+    for (const [x, y] of forma(n)) { if (x < a1) a1 = x; if (x > a2) a2 = x; if (y < b1) b1 = y; if (y > b2) b2 = y; }
+    for (let i = Math.floor((a1 - folga) / C); i <= Math.floor((a2 + folga) / C); i++) for (let j = Math.floor((b1 - folga) / C); j <= Math.floor((b2 + folga) / C); j++) {
+      const k = i * 65536 + j, l = grade.get(k);
+      if (!l) continue;
+      const fica = l.filter((x) => x !== n);
+      if (fica.length) grade.set(k, fica); else grade.delete(k);
+    }
+  }
+}
+export function derrubarBlocos(sim, ids) {
+  const P = sim.pista, cai = (id) => ids.has(id);
+  if (!sim.blocosCaidos) {
+    sim.blocosCaidos = new Set();
+    // A preparação serve a várias corridas. Só esta simulação perde os blocos.
+    sim.grade = new Map(sim.grade);
+    if (sim.gradeDosPisos) sim.gradeDosPisos = new Map(sim.gradeDosPisos);
+    if (sim.gradeDosTurbos) sim.gradeDosTurbos = new Map(sim.gradeDosTurbos);
+    sim.gradeDasParedes = new Map(sim.gradeDasParedes);
+    if (sim.celulas) sim.celulas = { ...sim.celulas, valores: sim.celulas.valores.slice() };
+  }
+  for (const id of ids) sim.blocosCaidos.add(id);
+  const indices = (lista, de) => { const r = []; lista.forEach((x, i) => { if (cai(de(x, i))) r.push(i); }); return r; };
+  // o chão, as zonas e os turbos
+  const pisos = indices(P.pisos, (_, i) => P.blocoDoPiso[i]);
+  if (sim.gradeDosPisos) tirarDaGrade(sim.gradeDosPisos, (i) => P.pisos[i], pisos, BEIRADA + 2, CELULA);
+  const zonas = indices(P.zonas || [], (z) => z.bloco);
+  tirarDaGrade(sim.grade, (i) => P.zonas[i].poligono, zonas, 0, CELULA);
+  const turbos = indices(P.turbos || [], (t) => t.bloco);
+  if (sim.gradeDosTurbos) tirarDaGrade(sim.gradeDosTurbos, (i) => P.turbos[i].poligono, turbos, 0, CELULA);
+  // as paredes (a grade do empurrão e do pulo, e o colisor) e os pinos
+  const paredes = indices(P.paredes, (_, i) => P.blocoDaParede[i]);
+  tirarDaGrade(sim.gradeDasParedes, (i) => {
+    const [x1, y1, x2, y2] = P.paredes[i];
+    return [[x1, y1], [x2, y2]];
+  }, paredes, CONTATO + RAMPA.faixa + 1, CELULA_DAS_PAREDES);
+  const desligar = (p) => { if (p && !p.caida) { p.caida = true; p.colisor.setEnabled(false); } };
+  for (const i of paredes) desligar(sim.pecas[i]);
+  const nParedes = P.paredes.length, nPostes = (P.postes || []).length;
+  (P.blocoDoPoste || []).forEach((id, j) => { if (cai(id)) desligar(sim.pecas[nParedes + j]); });
+  sim.bumpers.forEach((u, k) => { if (cai(u.bloco) && !u.caiu) { u.caiu = true; desligar(sim.pecas[nParedes + nPostes + k]); } });
+  for (const c of sim.caixas) if (cai(c.bloco) && !c.caiu) { c.caiu = true; if (c.quebrou === null && c.colisor) c.colisor.setEnabled(false); }
+  for (const r of sim.rotores) if (cai(r.bloco) && !r.caiu) { r.caiu = true; r.corpo.setEnabled(false); }
+  // as células rápidas em volta do que saiu: refeitas sem ele
+  // (02/12, medido: um bloco grande levava ~60 ms — as caixas das zonas dele
+  // se cobrem e cada célula era refeita até ~19 vezes. Agora cada célula uma
+  // vez só, e só as que diziam "piso" ou "zona dele": as "lentas" (-1/0) já
+  // perguntam às grades, que não têm mais o bloco. Sem mudar o resultado.)
+  if (sim.celulas) {
+    const c = sim.celulas, formas = [...pisos.map((i) => P.pisos[i]), ...zonas.map((i) => P.zonas[i].poligono)], M = BEIRADA + LADO;
+    const dele = new Set(zonas), vista = new Set();
+    for (const f of formas) {
+      let a1 = Infinity, a2 = -Infinity, b1 = Infinity, b2 = -Infinity;
+      for (const [x, y] of f) { if (x < a1) a1 = x; if (x > a2) a2 = x; if (y < b1) b1 = y; if (y > b2) b2 = y; }
+      const i1 = Math.max(0, Math.floor((a1 - M - c.x1) / LADO)), i2 = Math.min(c.nx - 1, Math.floor((a2 + M - c.x1) / LADO));
+      const j1 = Math.max(0, Math.floor((b1 - M - c.y1) / LADO)), j2 = Math.min(c.ny - 1, Math.floor((b2 + M - c.y1) / LADO));
+      for (let j = j1; j <= j2; j++) for (let i = i1; i <= i2; i++) {
+        const k = indiceDaCelula(c, i, j);
+        if (k < 0 || vista.has(k)) continue;
+        vista.add(k);
+        const valor = c.valores[k];
+        if (!(valor & 1) && !dele.has((valor >>> 1) - 1)) continue;
+        c.valores[k] = refazerCelula(sim, c, i, j);
+      }
+    }
+  }
+}
+
 // A corrida tira uma bolinha por uma regra dela (ex.: a parede da morte)
 // (28/11, pedido do usuário: quem a parede da morte pega fica vermelho-escuro
 // e some num fade — sim.mortes guarda onde e quando, só para o desenho)

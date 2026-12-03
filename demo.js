@@ -107,5 +107,5 @@ export function prepararDemo(parametros, teste, assinatura, pistas) {
         p95: ordenados[Math.ceil(tempos.length * .95) - 1], tempoReal: passo * 100000 / (60 * ms) });
     }
   }
-  return { abrir, pronta, passou, quadro, semente, intervaloAssinatura };
+  return { abrir, pronta, passou, quadro, erro: informarErro, semente, intervaloAssinatura };
 }

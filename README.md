@@ -18,7 +18,7 @@ python3 -m http.server 48726 --bind 127.0.0.1
 
 Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_MODULE` para a instalação local de Playwright e passe o endereço acima para `node bancada/pages.mjs`. O teste roda a Maratona com 1.000 bolinhas em simples e 3D, com e sem Worker, e confere a largada e as assinaturas de **Ao vivo** com os dois motores.
 
-`original/` contém o editor de `c0bf620` com o gancho de demo em `externo.js`. `otimizado/` contém o editor otimizado com o mesmo gancho e a coleta de assinaturas dentro do Worker. Os caminhos relativos permitem servir a página sob um subdiretório.
+`original/` contém o editor de `6e572f1` com o gancho de demo em `externo.js`. `otimizado/` contém o editor otimizado com o mesmo gancho e a coleta de assinaturas dentro do Worker. Os caminhos relativos permitem servir a página sob um subdiretório.
 
 ## Integração otimizado — I3
 
@@ -29,3 +29,11 @@ A cópia em `otimizado/` usa o jogo de `2204710`, com a F16 do editor, a F15 dos
 A cópia em `otimizado/` usa o desenho de `c8af61a`. A F19 reaproveita texturas, atlas por zoom e miniaturas, e reduz as cópias transparentes dos topos no Chromium. Os ganchos de demonstração continuam ativos.
 
 Física: Rapier 2D 0.14 (Apache-2.0). Ícones: Tabler Icons (MIT, ver `original/icones/LICENCA-TABLER.txt`).
+
+## Rodada 2 — v2.0
+
+Os arquivos de `original/` vêm de `6e572f1` byte a byte. O gancho em `externo.js` é a única diferença. Ele usa o Testar da v2.0, fixa a semente escolhida e registra assinaturas nos mesmos passos que o lado otimizado. [Diff do gancho](bancada/gancho-original-v2.0.diff).
+
+No lado otimizado, o Worker devolve as assinaturas junto com os retratos. O comparador valida o mesmo número de passos em ambas as versões. A medição usa um quadro de cada vez. No modo ao vivo, a página manda a mesma largada aos dois quadros.
+
+A bancada `bancada/pages.mjs` exercita os dois visuais em medição, com e sem Worker, e os dois motores ao vivo.

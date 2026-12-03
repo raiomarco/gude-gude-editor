@@ -1,0 +1,42 @@
+--- v2.0/externo.js
++++ original/externo.js
+@@ -25,2 +25,2 @@
+-import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
+-import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
++import { PISTAS_OFICIAIS, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
++import { PASSO, RAIO, assinatura, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
+@@ -154 +154 @@
+-let rapierPronto = null;
++let rapierPronto = null, demo = null;
+@@ -170 +170 @@
+-  teste.comeco = teste.checkpoints.length ? 0 : -1;
++  teste.comeco = !demo && teste.checkpoints.length ? 0 : -1;
+@@ -204,0 +205 @@
++  demo?.erro(motivoDoErro(e));
+@@ -230 +231 @@
+-  const semente = 100000000 + Math.floor(Math.random() * 4194967295);
++  const semente = demo?.semente ?? (100000000 + Math.floor(Math.random() * 4194967295));
+@@ -240,0 +242 @@
++  demo?.pronta(sim, teste.motor);
+@@ -313 +315 @@
+-    if (b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
++    if (!demo && b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
+@@ -386 +388 @@
+-  const sim = teste.sim;
++  const sim = teste.sim, inicioDaDemo = demo && performance.now();
+@@ -400 +402 @@
+-      if (sim.largou || !noCheckpoint()) passo(sim);
++      if (sim.largou || !noCheckpoint()) { passo(sim); demo?.passou(sim); }
+@@ -415,0 +418 @@
++    if (demo) demo.quadro(sim, performance.now() - inicioDaDemo);
+@@ -552,0 +556,10 @@
++
++
++// O gancho só entra nos frames da comparação do fork.
++const parametrosDaDemo = new URLSearchParams(location.search);
++if (parametrosDaDemo.has("demo") && window.parent !== window) {
++  import("../demo.js").then(({ prepararDemo }) => {
++    demo = prepararDemo(parametrosDaDemo, teste, assinatura, PISTAS_OFICIAIS);
++    demo.abrir(aoTestar);
++  });
++}

@@ -9,7 +9,7 @@ function aplicarRetrato(sim, m) {
     sim.gradeDosPisos = m.gradeDosPisos;
     const quantas = (numeros.length - 2 * sim.rotores.length - sim.caixas.length - sim.bumpers.length) / 7;
     sim.bolinhas = Array.from({ length: quantas }, (_, id) => ({
-      id, skin: 1 + (id % 5), x: 0, y: 0, g: 0, ax: 0, ay: 0, ag: 0,
+      id, skin: 1 + (id % 5), corpo: { v: null, linvel() { return this.v; } }, x: 0, y: 0, g: 0, ax: 0, ay: 0, ag: 0,
       viva: true, chegou: false, voo: null, tubo: null, quique: null, saiuDoCano: undefined, chegada: null, tempo: null,
     }));
   }
@@ -23,10 +23,16 @@ function aplicarRetrato(sim, m) {
   for (const r of sim.rotores) { r.angulo = numeros[i++]; r.anterior = numeros[i++]; }
   for (const c of sim.caixas) { const p = numeros[i++]; c.quebrou = Number.isNaN(p) ? null : p; }
   for (const u of sim.bumpers) u.batida = numeros[i++];
-  for (const { id, voo, tubo, quique, saiuDoCano } of extras) {
+  for (const { id, voo, tubo, quique, saiuDoCano, v } of extras) {
     const b = sim.bolinhas[id];
     // (o clarão do canhão compara por identidade com a peça da pista)
-    if (voo) { voo.canhao = sim.pista.canhoes[voo.canhao] ?? null; b.voo = voo; }
+    if (voo) {
+      voo.canhao = sim.pista.canhoes[voo.canhao] ?? null;
+      if (voo.portal !== undefined) voo.portal = sim.pista.saidasDePortal[voo.portal];
+      if (voo.azul !== undefined) voo.azul = sim.pista.portais[voo.azul];
+      b.voo = voo;
+    }
+    b.corpo.v = v;
     if (tubo) { tubo.funil = sim.pista.funis[tubo.funil]; b.tubo = tubo; }
     b.quique = quique; b.saiuDoCano = saiuDoCano;
   }
