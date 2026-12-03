@@ -85,28 +85,33 @@ try {
   await pagina.locator("#pista").selectOption("cima1");
   await pagina.locator("#bolinhas").selectOption("200");
   await pagina.locator("#ensaio").selectOption("vivo");
-  await pagina.waitForFunction(() => !document.querySelector("#largar").disabled);
-  const largadas = await pagina.evaluate(() => {
-    const chamadas = [];
-    for (const { contentWindow: w } of document.querySelectorAll("iframe")) {
-      const iniciar = w.largarDemoGude;
-      w.largarDemoGude = inicio => {
-        chamadas.push({ inicio, passos: w.testeDoEditor.sim.passos });
-        return iniciar(inicio);
-      };
-    }
-    document.querySelector("#largar").click();
-    return chamadas;
-  });
-  assert.equal(largadas.length, 2);
-  assert.deepEqual(largadas[0], largadas[1]);
-  assert.equal(largadas[0].passos, 0);
-  assert.match(await pagina.locator("#aviso-vivo").innerText(), /dividem o processador da aba/);
-  await pagina.waitForFunction(() => /Assinaturas iguais no passo (?:60|[1-9]\d{2,})\./.test(document.querySelector("#comparacao").textContent));
-  assert.equal(await pagina.locator("#resultados").isVisible(), false);
+  for (const worker of [false, true]) {
+    await pagina.locator("#worker").setChecked(worker);
+    await pagina.waitForFunction(() => !document.querySelector("#largar").disabled);
+    const largadas = await pagina.evaluate(() => {
+      const chamadas = [];
+      for (const { contentWindow: w } of document.querySelectorAll("iframe")) {
+        const iniciar = w.largarDemoGude;
+        w.largarDemoGude = inicio => {
+          chamadas.push({ inicio, passos: w.testeDoEditor.sim.passos });
+          return iniciar(inicio);
+        };
+      }
+      document.querySelector("#largar").click();
+      return chamadas;
+    });
+    assert.equal(largadas.length, 2);
+    assert.deepEqual(largadas[0], largadas[1]);
+    assert.equal(largadas[0].passos, 0);
+    assert.match(await pagina.locator("#aviso-vivo").innerText(), /dividem o processador da aba/);
+    await pagina.waitForFunction(() => /Assinaturas iguais no passo (?:60|[1-9]\d{2,})\./.test(document.querySelector("#comparacao").textContent));
+    assert.equal(await pagina.locator("#resultados").isVisible(), false);
+    const quadroOtimizado = pagina.frameLocator('iframe[src*="/otimizado/"]');
+    assert.equal(await quadroOtimizado.locator("body").evaluate(() => !!window.testeDoEditor.motor), worker);
+    console.log(JSON.stringify({ aoVivo: await pagina.locator("#comparacao").innerText(), worker }));
+  }
   assert.deepEqual(erros, []);
   assert.deepEqual(externas, []);
-  console.log(JSON.stringify({ aoVivo: await pagina.locator("#comparacao").innerText() }));
 } finally {
   await navegador.close();
 }

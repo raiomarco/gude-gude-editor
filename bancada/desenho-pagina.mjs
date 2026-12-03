@@ -1,6 +1,6 @@
 // (02/12) Usa os dois pintores do editor. A simulação só anda antes da medição.
 import { montarPista, PISTAS_OFICIAIS } from "./blocos.js";
-import { assinatura, criarSimulacao, largar, liberar, passo } from "./fisica.js";
+import * as F from "./fisica.js";
 import { VISUAL_PADRAO, criarDesenho, desenharQuadro } from "./desenho.js";
 import { desenharSimples, verPistaToda } from "./externo.js";
 import RAPIER from "./rapier2d-compat-0.14.0.es.js";
@@ -9,20 +9,31 @@ const tela = document.getElementById("teste-tela"), ctx = tela.getContext("2d");
 const teste = window.testeDoEditor;
 const dpr = Math.min(2, devicePixelRatio);
 const proximoQuadro = () => new Promise(requestAnimationFrame);
-let modo, cam, desenhar, ultimaImagem, simulacao;
+const { assinatura, criarSimulacao, largar, liberar, passo } = F;
+let modo, cam, desenhar, ultimaImagem, simulacao, hora;
 await RAPIER.init();
 // A tela precisa aparecer para o Chromium rasterizar e compor cada quadro.
 document.getElementById("teste-externo").hidden = false;
 
-export function preparar({ pista, bolinhas, camera, passos, modo: m }) {
+export function preparar({ pista, bolinhas, camera, passos, modo: m, definicao }) {
   const chave = `${pista}|${bolinhas}|${passos}`;
   if (simulacao !== chave) {
     if (teste.sim) liberar(teste.sim);
-    teste.pista = montarPista(PISTAS_OFICIAIS[pista], { quantas: 1000 }).pista;
+    const analise = montarPista(definicao ?? PISTAS_OFICIAIS[pista], { quantas: 1000 });
+    if (!analise.ok) throw new Error(analise.erros[0].texto);
+    teste.pista = analise.pista;
     teste.sim = criarSimulacao(RAPIER, teste.pista, { quantas: bolinhas, semente: 123456789 });
     teste.sim.bolinhas.forEach((b, i) => { b.skin = 1 + i % 5; });
     largar(teste.sim);
-    for (let i = 0; i < passos; i++) passo(teste.sim);
+    hora = new Map();
+    for (let i = 0; i < passos; i++) {
+      const caem = definicao?.bancada?.quedas?.[i + 1];
+      if (caem) {
+        F.derrubarBlocos(teste.sim, new Set(caem));
+        for (const id of caem) hora.set(id, teste.sim.tempo);
+      }
+      passo(teste.sim);
+    }
     simulacao = chave;
   }
   tela.width = Math.round(innerWidth * dpr);
@@ -37,6 +48,10 @@ export function preparar({ pista, bolinhas, camera, passos, modo: m }) {
   cam = { ...teste.cam };
   modo = m;
   teste.desenho = modo === "3d" ? criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema }) : null;
+  if (teste.desenho && hora.size) {
+    const tremendo = [{ id: 3, forca: 0.7, h: 1 }];
+    teste.desenho.queda = { agora: teste.sim.tempo, caidos: teste.sim.blocosCaidos, hora, tremendo };
+  }
   desenhar = modo === "3d"
     ? (fracao, agora) => desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, teste.sim, fracao, agora)
     : (fracao, agora) => desenharSimples(teste.sim, fracao, dpr, agora, ctx);

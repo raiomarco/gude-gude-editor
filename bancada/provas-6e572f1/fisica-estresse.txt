@@ -1,0 +1,11 @@
+IGUAL     tudo-caro/200/60s assinatura 9081d4ba (ref 9081d4ba)
+IGUAL     tudo-caro/1000/60s assinatura 14074da7 (ref 14074da7)
+IGUAL     longa/200/60s assinatura 849c81ca (ref 849c81ca)
+IGUAL     longa/1000/60s assinatura 4fe1c6ca (ref 4fe1c6ca)
+IGUAL     diagonal/200/60s assinatura 1e1fd735 (ref 1e1fd735)
+IGUAL     diagonal/1000/60s assinatura 70588332 (ref 70588332)
+IGUAL     roletas/200/60s assinatura 06bae14c (ref 06bae14c)
+IGUAL     roletas/1000/60s assinatura d46de63c (ref d46de63c)
+IGUAL     funis/200/60s assinatura 0735d4a6 (ref 0735d4a6)
+IGUAL     funis/1000/60s assinatura f731ea1d (ref f731ea1d)
+OK: tudo idêntico ao original

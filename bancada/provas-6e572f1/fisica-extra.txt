@@ -1,0 +1,9 @@
+IGUAL     portal-e-encontro/200/25s assinatura e8d73264 (ref e8d73264)
+IGUAL     apocalipse/200/8s assinatura a1f7514e (ref a1f7514e)
+IGUAL     bumper-e-caixa/100/35s assinatura 977cefb5 (ref 977cefb5)
+IGUAL     funil-com-pinos/200/90s assinatura eb4a594e (ref eb4a594e)
+IGUAL     canhoes-cruzados/200/60s assinatura b9899ca2 (ref b9899ca2)
+IGUAL     cima3/200/180s assinatura d554eb4a (ref d554eb4a)
+IGUAL     cima4/200/180s assinatura 7dfd4275 (ref 7dfd4275)
+IGUAL     cima4/30/15s @final assinatura 7371d2bf (ref 7371d2bf)
+OK: tudo idêntico ao original

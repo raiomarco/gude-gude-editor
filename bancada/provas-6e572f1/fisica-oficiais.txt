@@ -1,0 +1,9 @@
+IGUAL     cima1/200/60s assinatura 84f7e366 (ref 84f7e366)
+IGUAL     cima1/1000/60s assinatura 11e16fac (ref 11e16fac)
+IGUAL     cima2/200/60s assinatura b1f954fe (ref b1f954fe)
+IGUAL     cima2/1000/60s assinatura 996f1945 (ref 996f1945)
+IGUAL     cima3/200/60s assinatura 0c150bce (ref 0c150bce)
+IGUAL     cima3/1000/60s assinatura e1ffe6b9 (ref e1ffe6b9)
+IGUAL     cima4/200/60s assinatura 64aea0a2 (ref 64aea0a2)
+IGUAL     cima4/1000/60s assinatura bc0792d9 (ref bc0792d9)
+OK: tudo idêntico ao original

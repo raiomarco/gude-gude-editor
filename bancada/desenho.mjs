@@ -34,6 +34,12 @@ for (const [lado, ref] of Object.entries(versoes)) {
 }
 const emitir = r => console.log(JSON.stringify(r));
 const menu = chave => op[chave].split(",");
+const definicoes = new Map();
+for (const id of menu("pistas")) {
+  if (/^cima[1-4]$/.test(id)) continue;
+  if (!/^[a-z0-9-]+$/.test(id)) throw new Error("Identificador de pista inválido: " + id);
+  definicoes.set(id, JSON.parse(await readFile(join(raiz, "bancada", "pistas-teste", id + ".json"), "utf8")));
+}
 if (!["medir", "perfil", "pixels", "fontes"].includes(op.acao)) throw new Error("Ação desconhecida: " + op.acao);
 if (op.acao === "pixels" && op["so-alvo"]) throw new Error("A comparação de pixels precisa das duas versões.");
 if (op.acao === "fontes" && op.modos !== "3d") throw new Error("Use --modos 3d para medir as fontes de drawImage.");
@@ -187,11 +193,12 @@ try {
           for (const pista of menu("pistas")) for (const bolinhas of menu("bolinhas").map(Number))
             for (const camera of menu("cameras")) for (const modo of menu("modos")) {
               const caso = { pista, bolinhas, camera, modo, passos };
+              if (definicoes.has(pista)) caso.definicao = definicoes.get(pista);
               const id = [raster, dpr, pista, bolinhas, camera, modo].join("-");
               if (op.acao === "pixels") {
                 const r = await comparar(paginas.antes, paginas.depois, caso, id);
                 if (r.diferencas.length) falhouPixels = true;
-                emitir({ raster, dpr, ...caso, ...r });
+                emitir({ raster, dpr, pista, bolinhas, camera, modo, passos, ...r });
                 continue;
               }
               for (const lado of lados) {
@@ -208,7 +215,7 @@ try {
                   const amostras = await chamar(p, "medir", quadros, aquecer, op.mover);
                   r = { cpu: resumo(amostras.cpu), raf: resumo(amostras.raf) };
                 }
-                emitir({ raster, dpr, lado, ...caso, ...s, ...r });
+                emitir({ raster, dpr, lado, pista, bolinhas, camera, modo, passos, ...s, ...r });
               }
             }
         } finally {

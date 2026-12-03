@@ -1,0 +1,72 @@
+
+39ac3bed438bca65411b420bcf602a54a53d6a42 F13: completa diagnóstico do Testar e recupera o 2D
+IGUAL     cima1/200/4s assinatura 8e10d8dd (ref 8e10d8dd)
+IGUAL     cima4/200/4s assinatura ed626a58 (ref ed626a58)
+IGUAL     apocalipse/200/4s assinatura 233824be (ref 233824be)
+IGUAL     portal-e-encontro/200/9s assinatura 36dd55b3 (ref 36dd55b3)
+IGUAL     canhoes-cruzados/200/10s assinatura 9dceeb13 (ref 9dceeb13)
+OK: tudo idêntico ao original
+
+7f56d2e7dc419fb5fb70c7e75bc40d511545a76d F1: reutiliza a leitura do Rapier e evita repetir a leitura no portal
+IGUAL     cima1/200/4s assinatura 8e10d8dd (ref 8e10d8dd)
+IGUAL     cima4/200/4s assinatura ed626a58 (ref ed626a58)
+IGUAL     apocalipse/200/4s assinatura 233824be (ref 233824be)
+IGUAL     portal-e-encontro/200/9s assinatura 36dd55b3 (ref 36dd55b3)
+IGUAL     canhoes-cruzados/200/10s assinatura 9dceeb13 (ref 9dceeb13)
+OK: tudo idêntico ao original
+
+97e0c266ba2c94dcd69cf3aca5b9f4940d8a5a24 F3, F12 e F17: aceleram grades, pás e criação sem compartilhar quedas
+IGUAL     cima1/200/4s assinatura 8e10d8dd (ref 8e10d8dd)
+IGUAL     cima4/200/4s assinatura ed626a58 (ref ed626a58)
+IGUAL     apocalipse/200/4s assinatura 233824be (ref 233824be)
+IGUAL     portal-e-encontro/200/9s assinatura 36dd55b3 (ref 36dd55b3)
+IGUAL     canhoes-cruzados/200/10s assinatura 9dceeb13 (ref 9dceeb13)
+OK: tudo idêntico ao original
+
+91af707a09dabf65588a30b78a6ccbcc9ddf96c0 F15: reaproveita buffers dos choques e guarda só clarões ativos
+IGUAL     cima1/200/4s assinatura 8e10d8dd (ref 8e10d8dd)
+IGUAL     cima4/200/4s assinatura ed626a58 (ref ed626a58)
+IGUAL     apocalipse/200/4s assinatura 233824be (ref 233824be)
+IGUAL     portal-e-encontro/200/9s assinatura 36dd55b3 (ref 36dd55b3)
+IGUAL     canhoes-cruzados/200/10s assinatura 9dceeb13 (ref 9dceeb13)
+OK: tudo idêntico ao original
+
+2d6b69ced1989bc72764544cc6c27b22e9f88148 F16: indexa encaixes e reaproveita a montagem no editor
+IGUAL     cima1/200/4s assinatura 8e10d8dd (ref 8e10d8dd)
+IGUAL     cima4/200/4s assinatura ed626a58 (ref ed626a58)
+IGUAL     apocalipse/200/4s assinatura 233824be (ref 233824be)
+IGUAL     portal-e-encontro/200/9s assinatura 36dd55b3 (ref 36dd55b3)
+IGUAL     canhoes-cruzados/200/10s assinatura 9dceeb13 (ref 9dceeb13)
+OK: tudo idêntico ao original
+
+54814bdb4ead43f6bb08ad5670ac8c6bf3d41046 F2 e F19: guardam caminhos, texturas, atlas e miniaturas
+IGUAL     cima1/200/4s assinatura 8e10d8dd (ref 8e10d8dd)
+IGUAL     cima4/200/4s assinatura ed626a58 (ref ed626a58)
+IGUAL     apocalipse/200/4s assinatura 233824be (ref 233824be)
+IGUAL     portal-e-encontro/200/9s assinatura 36dd55b3 (ref 36dd55b3)
+IGUAL     canhoes-cruzados/200/10s assinatura 9dceeb13 (ref 9dceeb13)
+OK: tudo idêntico ao original
+
+c552db247b3ec3c6c06f568a8982316fa59c28ee F2 e F19: recortam topos de postes fora da tela e entre pixels
+IGUAL     cima1/200/4s assinatura 8e10d8dd (ref 8e10d8dd)
+IGUAL     cima4/200/4s assinatura ed626a58 (ref ed626a58)
+IGUAL     apocalipse/200/4s assinatura 233824be (ref 233824be)
+IGUAL     portal-e-encontro/200/9s assinatura 36dd55b3 (ref 36dd55b3)
+IGUAL     canhoes-cruzados/200/10s assinatura 9dceeb13 (ref 9dceeb13)
+OK: tudo idêntico ao original
+
+691ade7f361fcdaf0fcb55b4efc62c58d0132788 F2: evita trabalhar no pincel cego fora da tela
+IGUAL     cima1/200/4s assinatura 8e10d8dd (ref 8e10d8dd)
+IGUAL     cima4/200/4s assinatura ed626a58 (ref ed626a58)
+IGUAL     apocalipse/200/4s assinatura 233824be (ref 233824be)
+IGUAL     portal-e-encontro/200/9s assinatura 36dd55b3 (ref 36dd55b3)
+IGUAL     canhoes-cruzados/200/10s assinatura 9dceeb13 (ref 9dceeb13)
+OK: tudo idêntico ao original
+
+74ab235b675d99654bcde950904bf3977273f02d F4: porta o Worker do Testar e os estados novos de voo
+IGUAL     cima1/200/4s assinatura 8e10d8dd (ref 8e10d8dd)
+IGUAL     cima4/200/4s assinatura ed626a58 (ref ed626a58)
+IGUAL     apocalipse/200/4s assinatura 233824be (ref 233824be)
+IGUAL     portal-e-encontro/200/9s assinatura 36dd55b3 (ref 36dd55b3)
+IGUAL     canhoes-cruzados/200/10s assinatura 9dceeb13 (ref 9dceeb13)
+OK: tudo idêntico ao original
