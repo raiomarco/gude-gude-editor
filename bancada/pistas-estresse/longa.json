@@ -1,0 +1,2815 @@
+{
+  "nome": "Estresse - Longa",
+  "autor": "Bancada",
+  "tema": "classico",
+  "modo": "cima",
+  "blocos": [
+    {
+      "id": 1,
+      "tipo": "comeco",
+      "x": -12000,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "largura": 1400,
+        "corredor": 600,
+        "saida": 0,
+        "comprimento": 1500,
+        "giro": 0
+      }
+    },
+    {
+      "id": 2,
+      "tipo": "zigue",
+      "x": -10420,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 3,
+      "tipo": "zigue",
+      "x": -8942.473,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 4,
+      "tipo": "zigue",
+      "x": -7464.946,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 5,
+      "tipo": "zigue",
+      "x": -5987.419,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 6,
+      "tipo": "zigue",
+      "x": -4509.892,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 7,
+      "tipo": "zigue",
+      "x": -3032.365,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 8,
+      "tipo": "zigue",
+      "x": -1554.838,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 9,
+      "tipo": "zigue",
+      "x": -77.311,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 10,
+      "tipo": "zigue",
+      "x": 1400.216,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 11,
+      "tipo": "zigue",
+      "x": 2877.743,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 12,
+      "tipo": "zigue",
+      "x": 4355.27,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 13,
+      "tipo": "zigue",
+      "x": 5832.797,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 14,
+      "tipo": "zigue",
+      "x": 7310.324,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 15,
+      "tipo": "zigue",
+      "x": 8787.851,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 16,
+      "tipo": "zigue",
+      "x": 10265.378,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 17,
+      "tipo": "zigue",
+      "x": 11742.905,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 18,
+      "tipo": "zigue",
+      "x": 13220.432,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 19,
+      "tipo": "curva",
+      "x": 14697.959,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "raio": 1280,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 20,
+      "tipo": "zigue",
+      "x": 14697.959,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 21,
+      "tipo": "zigue",
+      "x": 13220.432,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 22,
+      "tipo": "zigue",
+      "x": 11742.905,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 23,
+      "tipo": "zigue",
+      "x": 10265.378,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 24,
+      "tipo": "zigue",
+      "x": 8787.851,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 25,
+      "tipo": "zigue",
+      "x": 7310.324,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 26,
+      "tipo": "zigue",
+      "x": 5832.797,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 27,
+      "tipo": "zigue",
+      "x": 4355.27,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 28,
+      "tipo": "zigue",
+      "x": 2877.743,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 29,
+      "tipo": "zigue",
+      "x": 1400.216,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 30,
+      "tipo": "zigue",
+      "x": -77.311,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 31,
+      "tipo": "zigue",
+      "x": -1554.838,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 32,
+      "tipo": "zigue",
+      "x": -3032.365,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 33,
+      "tipo": "zigue",
+      "x": -4509.892,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 34,
+      "tipo": "zigue",
+      "x": -5987.419,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 35,
+      "tipo": "zigue",
+      "x": -7464.946,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 36,
+      "tipo": "zigue",
+      "x": -8942.473,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 37,
+      "tipo": "curva",
+      "x": -10420,
+      "y": -10440,
+      "espelhado": false,
+      "params": {
+        "raio": 1280,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 38,
+      "tipo": "zigue",
+      "x": -10420,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 39,
+      "tipo": "zigue",
+      "x": -8942.473,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 40,
+      "tipo": "zigue",
+      "x": -7464.946,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 41,
+      "tipo": "zigue",
+      "x": -5987.419,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 42,
+      "tipo": "zigue",
+      "x": -4509.892,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 43,
+      "tipo": "zigue",
+      "x": -3032.365,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 44,
+      "tipo": "zigue",
+      "x": -1554.838,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 45,
+      "tipo": "zigue",
+      "x": -77.311,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 46,
+      "tipo": "zigue",
+      "x": 1400.216,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 47,
+      "tipo": "zigue",
+      "x": 2877.743,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 48,
+      "tipo": "zigue",
+      "x": 4355.27,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 49,
+      "tipo": "zigue",
+      "x": 5832.797,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 50,
+      "tipo": "zigue",
+      "x": 7310.324,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 51,
+      "tipo": "zigue",
+      "x": 8787.851,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 52,
+      "tipo": "zigue",
+      "x": 10265.378,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 53,
+      "tipo": "zigue",
+      "x": 11742.905,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 54,
+      "tipo": "zigue",
+      "x": 13220.432,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 55,
+      "tipo": "curva",
+      "x": 14697.959,
+      "y": -7880,
+      "espelhado": false,
+      "params": {
+        "raio": 1280,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 56,
+      "tipo": "zigue",
+      "x": 14697.959,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 57,
+      "tipo": "zigue",
+      "x": 13220.432,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 58,
+      "tipo": "zigue",
+      "x": 11742.905,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 59,
+      "tipo": "zigue",
+      "x": 10265.378,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 60,
+      "tipo": "zigue",
+      "x": 8787.851,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 61,
+      "tipo": "zigue",
+      "x": 7310.324,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 62,
+      "tipo": "zigue",
+      "x": 5832.797,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 63,
+      "tipo": "zigue",
+      "x": 4355.27,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 64,
+      "tipo": "zigue",
+      "x": 2877.743,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 65,
+      "tipo": "zigue",
+      "x": 1400.216,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 66,
+      "tipo": "zigue",
+      "x": -77.311,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 67,
+      "tipo": "zigue",
+      "x": -1554.838,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 68,
+      "tipo": "zigue",
+      "x": -3032.365,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 69,
+      "tipo": "zigue",
+      "x": -4509.892,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 70,
+      "tipo": "zigue",
+      "x": -5987.419,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 71,
+      "tipo": "zigue",
+      "x": -7464.946,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 72,
+      "tipo": "zigue",
+      "x": -8942.473,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 73,
+      "tipo": "curva",
+      "x": -10420,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "raio": 1280,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 74,
+      "tipo": "zigue",
+      "x": -10420,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 75,
+      "tipo": "zigue",
+      "x": -8942.473,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 76,
+      "tipo": "zigue",
+      "x": -7464.946,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 77,
+      "tipo": "zigue",
+      "x": -5987.419,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 78,
+      "tipo": "zigue",
+      "x": -4509.892,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 79,
+      "tipo": "zigue",
+      "x": -3032.365,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 80,
+      "tipo": "zigue",
+      "x": -1554.838,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 81,
+      "tipo": "zigue",
+      "x": -77.311,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 82,
+      "tipo": "zigue",
+      "x": 1400.216,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 83,
+      "tipo": "zigue",
+      "x": 2877.743,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 84,
+      "tipo": "zigue",
+      "x": 4355.27,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 85,
+      "tipo": "zigue",
+      "x": 5832.797,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 86,
+      "tipo": "zigue",
+      "x": 7310.324,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 87,
+      "tipo": "zigue",
+      "x": 8787.851,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 88,
+      "tipo": "zigue",
+      "x": 10265.378,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 89,
+      "tipo": "zigue",
+      "x": 11742.905,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 90,
+      "tipo": "zigue",
+      "x": 13220.432,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 91,
+      "tipo": "curva",
+      "x": 14697.959,
+      "y": -2760,
+      "espelhado": false,
+      "params": {
+        "raio": 1280,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 92,
+      "tipo": "zigue",
+      "x": 14697.959,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 93,
+      "tipo": "zigue",
+      "x": 13220.432,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 94,
+      "tipo": "zigue",
+      "x": 11742.905,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 95,
+      "tipo": "zigue",
+      "x": 10265.378,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 96,
+      "tipo": "zigue",
+      "x": 8787.851,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 97,
+      "tipo": "zigue",
+      "x": 7310.324,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 98,
+      "tipo": "zigue",
+      "x": 5832.797,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 99,
+      "tipo": "zigue",
+      "x": 4355.27,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 100,
+      "tipo": "zigue",
+      "x": 2877.743,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 101,
+      "tipo": "zigue",
+      "x": 1400.216,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 102,
+      "tipo": "zigue",
+      "x": -77.311,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 103,
+      "tipo": "zigue",
+      "x": -1554.838,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 104,
+      "tipo": "zigue",
+      "x": -3032.365,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 105,
+      "tipo": "zigue",
+      "x": -4509.892,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 106,
+      "tipo": "zigue",
+      "x": -5987.419,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 107,
+      "tipo": "zigue",
+      "x": -7464.946,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 108,
+      "tipo": "zigue",
+      "x": -8942.473,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 109,
+      "tipo": "curva",
+      "x": -10420,
+      "y": -200,
+      "espelhado": false,
+      "params": {
+        "raio": 1280,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 110,
+      "tipo": "zigue",
+      "x": -10420,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 111,
+      "tipo": "zigue",
+      "x": -8942.473,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 112,
+      "tipo": "zigue",
+      "x": -7464.946,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 113,
+      "tipo": "zigue",
+      "x": -5987.419,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 114,
+      "tipo": "zigue",
+      "x": -4509.892,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 115,
+      "tipo": "zigue",
+      "x": -3032.365,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 116,
+      "tipo": "zigue",
+      "x": -1554.838,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 117,
+      "tipo": "zigue",
+      "x": -77.311,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 118,
+      "tipo": "zigue",
+      "x": 1400.216,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 119,
+      "tipo": "zigue",
+      "x": 2877.743,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 120,
+      "tipo": "zigue",
+      "x": 4355.27,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 121,
+      "tipo": "zigue",
+      "x": 5832.797,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 122,
+      "tipo": "zigue",
+      "x": 7310.324,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 123,
+      "tipo": "zigue",
+      "x": 8787.851,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 124,
+      "tipo": "zigue",
+      "x": 10265.378,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 125,
+      "tipo": "zigue",
+      "x": 11742.905,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 126,
+      "tipo": "zigue",
+      "x": 13220.432,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 127,
+      "tipo": "curva",
+      "x": 14697.959,
+      "y": 2360,
+      "espelhado": false,
+      "params": {
+        "raio": 1280,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 128,
+      "tipo": "zigue",
+      "x": 14697.959,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 129,
+      "tipo": "zigue",
+      "x": 13220.432,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 130,
+      "tipo": "zigue",
+      "x": 11742.905,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 131,
+      "tipo": "zigue",
+      "x": 10265.378,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 132,
+      "tipo": "zigue",
+      "x": 8787.851,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 133,
+      "tipo": "zigue",
+      "x": 7310.324,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 134,
+      "tipo": "zigue",
+      "x": 5832.797,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 135,
+      "tipo": "zigue",
+      "x": 4355.27,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 136,
+      "tipo": "zigue",
+      "x": 2877.743,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 137,
+      "tipo": "zigue",
+      "x": 1400.216,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 138,
+      "tipo": "zigue",
+      "x": -77.311,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 139,
+      "tipo": "zigue",
+      "x": -1554.838,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 140,
+      "tipo": "zigue",
+      "x": -3032.365,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 141,
+      "tipo": "zigue",
+      "x": -4509.892,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 142,
+      "tipo": "zigue",
+      "x": -5987.419,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 143,
+      "tipo": "zigue",
+      "x": -7464.946,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 144,
+      "tipo": "zigue",
+      "x": -8942.473,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 145,
+      "tipo": "curva",
+      "x": -10420,
+      "y": 4920,
+      "espelhado": false,
+      "params": {
+        "raio": 1280,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 146,
+      "tipo": "zigue",
+      "x": -10420,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 147,
+      "tipo": "zigue",
+      "x": -8942.473,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 148,
+      "tipo": "zigue",
+      "x": -7464.946,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 149,
+      "tipo": "zigue",
+      "x": -5987.419,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 150,
+      "tipo": "zigue",
+      "x": -4509.892,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 151,
+      "tipo": "zigue",
+      "x": -3032.365,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 152,
+      "tipo": "zigue",
+      "x": -1554.838,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 153,
+      "tipo": "zigue",
+      "x": -77.311,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 154,
+      "tipo": "zigue",
+      "x": 1400.216,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 155,
+      "tipo": "zigue",
+      "x": 2877.743,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 156,
+      "tipo": "zigue",
+      "x": 4355.27,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 157,
+      "tipo": "zigue",
+      "x": 5832.797,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 158,
+      "tipo": "zigue",
+      "x": 7310.324,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 159,
+      "tipo": "zigue",
+      "x": 8787.851,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 160,
+      "tipo": "zigue",
+      "x": 10265.378,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 161,
+      "tipo": "zigue",
+      "x": 11742.905,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 162,
+      "tipo": "zigue",
+      "x": 13220.432,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 163,
+      "tipo": "curva",
+      "x": 14697.959,
+      "y": 7480,
+      "espelhado": false,
+      "params": {
+        "raio": 1280,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 164,
+      "tipo": "zigue",
+      "x": 14697.959,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 165,
+      "tipo": "zigue",
+      "x": 13220.432,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 166,
+      "tipo": "zigue",
+      "x": 11742.905,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 167,
+      "tipo": "zigue",
+      "x": 10265.378,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 168,
+      "tipo": "zigue",
+      "x": 8787.851,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 169,
+      "tipo": "zigue",
+      "x": 7310.324,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 170,
+      "tipo": "zigue",
+      "x": 5832.797,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 171,
+      "tipo": "zigue",
+      "x": 4355.27,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 172,
+      "tipo": "zigue",
+      "x": 2877.743,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 173,
+      "tipo": "zigue",
+      "x": 1400.216,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 174,
+      "tipo": "zigue",
+      "x": -77.311,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 175,
+      "tipo": "zigue",
+      "x": -1554.838,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 176,
+      "tipo": "zigue",
+      "x": -3032.365,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 177,
+      "tipo": "zigue",
+      "x": -4509.892,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 178,
+      "tipo": "zigue",
+      "x": -5987.419,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 179,
+      "tipo": "zigue",
+      "x": -7464.946,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 180,
+      "tipo": "zigue",
+      "x": -8942.473,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 181,
+      "tipo": "zigue",
+      "x": -10420,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": -180
+      }
+    },
+    {
+      "id": 182,
+      "tipo": "curva",
+      "x": -11897.527,
+      "y": 10040,
+      "espelhado": false,
+      "params": {
+        "raio": 1280,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 600,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 183,
+      "tipo": "zigue",
+      "x": -11897.527,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 184,
+      "tipo": "zigue",
+      "x": -10420,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 185,
+      "tipo": "zigue",
+      "x": -8942.473,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 186,
+      "tipo": "zigue",
+      "x": -7464.946,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 187,
+      "tipo": "zigue",
+      "x": -5987.419,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 188,
+      "tipo": "zigue",
+      "x": -4509.892,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 189,
+      "tipo": "zigue",
+      "x": -3032.365,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 190,
+      "tipo": "zigue",
+      "x": -1554.838,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 191,
+      "tipo": "zigue",
+      "x": -77.311,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 192,
+      "tipo": "zigue",
+      "x": 1400.216,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 193,
+      "tipo": "zigue",
+      "x": 2877.743,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 194,
+      "tipo": "zigue",
+      "x": 4355.27,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 195,
+      "tipo": "zigue",
+      "x": 5832.797,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 196,
+      "tipo": "zigue",
+      "x": 7310.324,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 197,
+      "tipo": "zigue",
+      "x": 8787.851,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 198,
+      "tipo": "zigue",
+      "x": 10265.378,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 199,
+      "tipo": "zigue",
+      "x": 11742.905,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "raio": 310,
+        "angulo": 20,
+        "vezes": 6,
+        "corredor": 600,
+        "giro": 0
+      }
+    },
+    {
+      "id": 200,
+      "tipo": "final",
+      "x": 13220.432,
+      "y": 12600,
+      "espelhado": false,
+      "params": {
+        "corredor": 600,
+        "giro": 0
+      }
+    }
+  ]
+}
