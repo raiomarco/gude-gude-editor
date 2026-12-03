@@ -2,9 +2,9 @@
 
 ## Rodada 4 — v2.7
 
-Revalidado na v2.7. Na Maratona com 1.000 bolinhas e DPR 1, ativar o Worker reduziu a mediana do trabalho na thread principal de 6,50 para 0,80 ms/quadro no simples e de 15,70 para 12,10 ms/quadro no 3D. São três tomadas por visual e por motor na própria candidata.
+Revalidado na v2.7. Na Maratona com 1.000 bolinhas e DPR 1, ativar o Worker reduziu a mediana do trabalho na thread principal de 5,05 para 1,00 ms/quadro no simples e de 14,60 para 11,10 ms/quadro no 3D. São duas tomadas de três segundos por visual e por motor na própria candidata.
 
-As assinaturas do Testar, os pixels em passos fixos e as duas recuperações do Worker passaram. Os códigos, as montagens e os três PNGs do arrasto também coincidiram com a v2.7. Amostras em `bancada/provas-0741412/` na branch `bancada-2.7`.
+As assinaturas do Testar, os pixels em passos fixos e as duas recuperações do Worker passaram. O Worker reproduziu 84 quadros com queda. Os códigos, as montagens e os três PNGs do arrasto também coincidiram com a v2.7. Amostras em `bancada/provas-0741412/` na branch `bancada-2.7`.
 
 ## Rodada 3 — v2.5
 

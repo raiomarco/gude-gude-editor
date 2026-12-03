@@ -2,7 +2,7 @@
 
 ## Rodada 4 — v2.7
 
-Revalidado na v2.7. Mediana de 4,71 → 0,16 ms por chamada do ímã com 200 peças. Os códigos, as montagens, os três PNGs do arrasto e os fluxos do editor coincidiram.
+Revalidado na v2.7. Mediana de 3,75 → 0,13 ms por chamada do ímã com 200 peças. Os códigos, as montagens, os três PNGs do arrasto e os fluxos do editor coincidiram.
 
 Dados e comandos em `bancada/provas-0741412/` na branch `bancada-2.7`.
 
