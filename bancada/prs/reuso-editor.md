@@ -2,7 +2,11 @@
 
 O editor guarda a montagem completa enquanto nome, tema e blocos forem iguais. A abertura por código passa adiante a montagem da leitura. O Testar também reaproveita a pista montada, e o editor recalcula seus avisos.
 
-**A/B.** Surge (i9-13980HX, RTX 4090 Laptop), Chromium 157.0.8103.38 com Vulkan nas CPUs 4–11. Em cinco pares intercalados com 200 peças conectadas, ler e abrir caiu de **21,9 → 15,9 ms** na mediana, sem limitação artificial de CPU. Na sonda funcional, abrir por código passou de **2 → 1** montagem e testar sem mudanças de **2 → 0**. Load de cinco minutos de 8,51 no início da rodada.
+**A/B oficial em 03/12/2026.** v2.0 → PR isolado. **12,90 → 7,60 ms para ler e abrir.**
+
+surge (i9-13980HX, RTX 4090 Laptop), Chromium 157.0.8103.38 em ANGLE/Vulkan nas CPUs 12–15, Node 26.13.1 na CPU 14. Load de 1/5/15 min 2,85–3,01 / 3,44–3,48 / 3,43–3,44.
+
+200 peças conectadas, dois aquecimentos e cinco pares, sem throttling. Montagens em abrir 2 → 1 e Testar 2 → 0.
 
 **Prova.** `bancada/editor-f16.mjs` conferiu código, leitura e montagem nos 22 casos. Os fluxos de abrir, gerar, testar, mudar e repetir deram o mesmo estado. Três PNGs do arrasto ficaram iguais.
 

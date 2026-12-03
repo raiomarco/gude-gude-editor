@@ -2,7 +2,11 @@
 
 Com `?worker=1`, o Worker roda os passos e manda à página posições, eventos e o estado que o desenho usa. Se falhar na abertura, o Testar abre na thread principal. Se falhar durante a corrida, o painel oferece Recomeçar na thread principal.
 
-**A/B.** Surge (i9-13980HX, RTX 4090 Laptop), Chromium 157.0.8103.38 com Vulkan, CPUs 4–11. Cima1 com 1.000 bolinhas, DPR 1, três pares intercalados de 4 s e um controle do próprio patch sem Worker. No 3D, a mediana foi de **54,2 → 60,0 FPS** e **8,5 → 2,7 ms** de trabalho mediano por quadro na thread principal. No simples, de **6,2 → 0,6 ms**, com 60 FPS dos dois lados. A abertura do simples passou de 143 → 204 ms. Load de cinco minutos de 9,94 a 10,50.
+**A/B oficial em 03/12/2026.** v2.0 → PR isolado. **3D 60,0 → 60,0 FPS e 6,00 → 2,40 ms/quadro na principal, simples 5,20 → 1,00 ms/quadro.**
+
+surge (i9-13980HX, RTX 4090 Laptop), Chromium 157.0.8103.38 em ANGLE/Vulkan nas CPUs 12–15, Node 26.13.1 na CPU 14. Load de 1/5/15 min 1,51–2,43 / 2,68–3,22 / 3,13–3,35.
+
+Cima1, 1.000 bolinhas, DPR 1, três rodadas intercaladas de 4 s depois de 2 s de aquecimento. Controle isolado sem Worker no 3D deu 60,0 FPS e 5,90 ms/quadro na principal. Abertura do simples 98,8 → 119,6 ms.
 
 **Prova.** `bancada/worker.mjs` verificou assinaturas iguais em seis casos no Worker e na v2.0, incluindo reinício da Maratona, portais e canhões. Três cenas tiveram PNGs iguais nos dois modos em passos fixos. Os dois caminhos de recuperação foram acionados com falhas induzidas.
 
