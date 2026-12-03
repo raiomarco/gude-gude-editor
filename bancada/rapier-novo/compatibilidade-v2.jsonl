@@ -1,0 +1,8 @@
+{"variante":"original","id":"portal-e-encontro","passos":1500,"portadas":199,"blocosCaidos":0,"quedas":7,"assinatura":"e8d73264"}
+{"variante":"original","id":"apocalipse","passos":480,"portadas":0,"blocosCaidos":9,"quedas":200,"assinatura":"a1f7514e"}
+{"variante":"estavel","id":"portal-e-encontro","passos":1500,"portadas":200,"blocosCaidos":0,"quedas":5,"assinatura":"2fc061ac"}
+{"variante":"estavel","id":"apocalipse","passos":480,"portadas":0,"blocosCaidos":9,"quedas":200,"assinatura":"a1f7514e"}
+{"variante":"simd","id":"portal-e-encontro","passos":1500,"portadas":200,"blocosCaidos":0,"quedas":5,"assinatura":"2fc061ac"}
+{"variante":"simd","id":"apocalipse","passos":480,"portadas":0,"blocosCaidos":9,"quedas":200,"assinatura":"a1f7514e"}
+{"variante":"deterministic","id":"portal-e-encontro","passos":1500,"portadas":200,"blocosCaidos":0,"quedas":5,"assinatura":"2fc061ac"}
+{"variante":"deterministic","id":"apocalipse","passos":480,"portadas":0,"blocosCaidos":9,"quedas":200,"assinatura":"a1f7514e"}

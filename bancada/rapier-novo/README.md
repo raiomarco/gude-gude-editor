@@ -43,6 +43,12 @@ rodadas e coincidiram entre si nos oito cenários. As oito assinaturas
 diferiram da 0.14.0. Nenhuma das 96 corridas deixou posições inválidas.
 A troca continua sendo uma medição isolada do motor.
 
+Uma prova sem cronômetro exercitou dois casos novos da v2.0 com 200
+bolinhas. Em `portal-e-encontro`, as três variantes 0.21.0 registraram
+200 passagens e 5 quedas, ante 199 e 7 na 0.14.0. Em `apocalipse`, as
+quatro versões executaram os nove cortes da referência e terminaram
+com a assinatura final `a1f7514e`. [Dados da prova](compatibilidade-v2.jsonl).
+
 ### Rapier 0.21.0 deterministic com otimizado-2.0
 
 O ensaio integrado usou `bae28456c04fd1e78ebaaea27fb438a761b512d5` com as mesmas
