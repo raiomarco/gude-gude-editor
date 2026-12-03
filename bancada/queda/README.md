@@ -28,3 +28,38 @@ taskset -c 2 node bancada/queda/pixels.mjs comparar ALVO bancada/referencia-6e57
 ```
 
 O diagnóstico de uma cena pode usar `--pista ID`. Para comparar só uma fase, grave a referência com o mesmo filtro `--fase tremor`, `--fase fade` ou `--fase fim-do-fade`. O histórico de quadros muda o estado dos ladrilhos.
+
+## Resultado de 03/12/2026
+
+Na `otimizado-2.0` em `e7cde66`, os 16 casos de física igualaram a referência. São 714 cortes, 850 resumos de estado do desenho e oito provas de isolamento. O Chromium 157.0.8103.38 com ANGLE/Vulkan na RTX 4090 reproduziu os 162 quadros em RGBA idêntico, 54 por fase.
+
+| Falha reproduzida | Correção |
+| --- | --- |
+| A primeira chamada a `derrubarBlocos` nas quatro oficiais gerava `TypeError: object is not iterable` ao criar um `Map` com a grade esparsa de paredes. | `d1e3938` corrige `97e0c26`. A corrida mantém uma cópia das células alteradas, inclusive as removidas, e consulta as faixas intactas no preparo da pista. |
+| A Cima3 com 200 bolinhas gerava `ReferenceError: pincel is not defined` no canhão do bloco 40, no tremor no passo 321 e no fade no 344. | `e7cde66` corrige `691ade7`. O tremor e o fade usam o contexto do canhão no quadro. |
+| O Worker anterior não recebia o corte nem devolvia as mudanças no piso e nas peças. | `638d6a8` completa `74ab235`. A prova conferiu 84 de 84 quadros no Worker da integração e no PR independente, mais a ordem do corte na fila e o reinício. |
+
+A cópia da Pages em `af7647f` passou no `bancada/pages.mjs` nos quatro ensaios e nas duas largadas ao vivo. O Worker dessa cópia também repetiu os 24 quadros de Apocalipse com queda.
+
+A rodada anterior da v2.0 passou novamente nos 26 casos de física, nos 456 pares de quadros, nos seis casos de Worker e nas provas de dados, arrasto, fluxos e diagnóstico do editor. Os quadros anteriores incluem o roteiro manual de Apocalipse da referência extra.
+
+As duas referências da 1.95 também passaram sobre o código de `c0bf620`, exercitando a leitura dos formatos anteriores do conferidor.
+
+### Branches dos PRs
+
+As 12 branches passaram nos 16 casos de física com queda. A comparação visual também passou em todas:
+
+| Branch | Prova visual |
+| --- | --- |
+| `pr/codificar` | Módulos usados na captura idênticos aos de `6e572f1`. |
+| `pr/desenho-cache` | 162 de 162 quadros. |
+| `pr/diagnostico-testar` | Módulos usados na captura idênticos aos de `6e572f1`. |
+| `pr/grade-fina` | 162 de 162 quadros. |
+| `pr/ima-editor` | Módulos usados na captura idênticos aos de `6e572f1`. |
+| `pr/leituras-rapier` | 162 de 162 quadros. |
+| `pr/montagem-editor` | 162 de 162 quadros. |
+| `pr/pas-rapidas` | 162 de 162 quadros. |
+| `pr/portais` | 162 de 162 quadros. A prova específica da grade de portais também passou quando cai o azul ou o rosa. |
+| `pr/preparar-pista` | 162 de 162 quadros. |
+| `pr/reuso-editor` | 162 de 162 quadros. |
+| `pr/worker-testar` | Módulos da captura direta idênticos aos de `6e572f1`. Com o Worker, 84 de 84 quadros após `1b29632`. |
