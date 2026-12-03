@@ -1,0 +1,3003 @@
+{
+  "nome": "Estresse - Funis",
+  "autor": "Bancada",
+  "tema": "classico",
+  "modo": "cima",
+  "blocos": [
+    {
+      "id": 1,
+      "tipo": "comeco",
+      "x": -12500,
+      "y": -13500,
+      "espelhado": false,
+      "params": {
+        "largura": 1400,
+        "corredor": 160,
+        "saida": 0,
+        "comprimento": 1500,
+        "giro": 0
+      }
+    },
+    {
+      "id": 2,
+      "tipo": "funil3d",
+      "x": -10920,
+      "y": -13500,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 3,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": -14010,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 4,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": -13500,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 5,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": -14010,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 6,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": -13500,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 7,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": -14010,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 8,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": -13500,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 9,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": -14010,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 10,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": -13500,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 11,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": -14010,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 12,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": -13500,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 13,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": -14010,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 14,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": -13500,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 15,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": -14010,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 16,
+      "tipo": "curva",
+      "x": 15265.838,
+      "y": -13500,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 17,
+      "tipo": "funil3d",
+      "x": 15265.838,
+      "y": -11400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 18,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": -10890,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 19,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": -11400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 20,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": -10890,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 21,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": -11400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 22,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": -10890,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 23,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": -11400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 24,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": -10890,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 25,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": -11400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 26,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": -10890,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 27,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": -11400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 28,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": -10890,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 29,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": -11400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 30,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": -10890,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 31,
+      "tipo": "curva",
+      "x": -10920,
+      "y": -11400,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 32,
+      "tipo": "funil3d",
+      "x": -10920,
+      "y": -9300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 33,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": -9810,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 34,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": -9300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 35,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": -9810,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 36,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": -9300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 37,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": -9810,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 38,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": -9300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 39,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": -9810,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 40,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": -9300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 41,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": -9810,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 42,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": -9300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 43,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": -9810,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 44,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": -9300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 45,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": -9810,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 46,
+      "tipo": "curva",
+      "x": 15265.838,
+      "y": -9300,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 47,
+      "tipo": "funil3d",
+      "x": 15265.838,
+      "y": -7200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 48,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": -6690,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 49,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": -7200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 50,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": -6690,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 51,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": -7200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 52,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": -6690,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 53,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": -7200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 54,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": -6690,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 55,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": -7200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 56,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": -6690,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 57,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": -7200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 58,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": -6690,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 59,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": -7200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 60,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": -6690,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 61,
+      "tipo": "curva",
+      "x": -10920,
+      "y": -7200,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 62,
+      "tipo": "funil3d",
+      "x": -10920,
+      "y": -5100,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 63,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": -5610,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 64,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": -5100,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 65,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": -5610,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 66,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": -5100,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 67,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": -5610,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 68,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": -5100,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 69,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": -5610,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 70,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": -5100,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 71,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": -5610,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 72,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": -5100,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 73,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": -5610,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 74,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": -5100,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 75,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": -5610,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 76,
+      "tipo": "curva",
+      "x": 15265.838,
+      "y": -5100,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 77,
+      "tipo": "funil3d",
+      "x": 15265.838,
+      "y": -3000,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 78,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": -2490,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 79,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": -3000,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 80,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": -2490,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 81,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": -3000,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 82,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": -2490,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 83,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": -3000,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 84,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": -2490,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 85,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": -3000,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 86,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": -2490,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 87,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": -3000,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 88,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": -2490,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 89,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": -3000,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 90,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": -2490,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 91,
+      "tipo": "curva",
+      "x": -10920,
+      "y": -3000,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 92,
+      "tipo": "funil3d",
+      "x": -10920,
+      "y": -900,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 93,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": -1410,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 94,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": -900,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 95,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": -1410,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 96,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": -900,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 97,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": -1410,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 98,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": -900,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 99,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": -1410,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 100,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": -900,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 101,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": -1410,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 102,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": -900,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 103,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": -1410,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 104,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": -900,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 105,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": -1410,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 106,
+      "tipo": "curva",
+      "x": 15265.838,
+      "y": -900,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 107,
+      "tipo": "funil3d",
+      "x": 15265.838,
+      "y": 1200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 108,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": 1710,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 109,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": 1200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 110,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": 1710,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 111,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": 1200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 112,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": 1710,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 113,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": 1200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 114,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": 1710,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 115,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": 1200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 116,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": 1710,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 117,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": 1200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 118,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": 1710,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 119,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": 1200,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 120,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": 1710,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 121,
+      "tipo": "curva",
+      "x": -10920,
+      "y": 1200,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 122,
+      "tipo": "funil3d",
+      "x": -10920,
+      "y": 3300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 123,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": 2790,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 124,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": 3300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 125,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": 2790,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 126,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": 3300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 127,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": 2790,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 128,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": 3300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 129,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": 2790,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 130,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": 3300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 131,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": 2790,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 132,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": 3300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 133,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": 2790,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 134,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": 3300,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 135,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": 2790,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 136,
+      "tipo": "curva",
+      "x": 15265.838,
+      "y": 3300,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 137,
+      "tipo": "funil3d",
+      "x": 15265.838,
+      "y": 5400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 138,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": 5910,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 139,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": 5400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 140,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": 5910,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 141,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": 5400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 142,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": 5910,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 143,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": 5400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 144,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": 5910,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 145,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": 5400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 146,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": 5910,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 147,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": 5400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 148,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": 5910,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 149,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": 5400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 150,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": 5910,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 151,
+      "tipo": "funil3d",
+      "x": -10920,
+      "y": 5400,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 152,
+      "tipo": "curva",
+      "x": -12790.417,
+      "y": 5910,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 153,
+      "tipo": "funil3d",
+      "x": -12790.417,
+      "y": 8010,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 154,
+      "tipo": "funil3d",
+      "x": -10920,
+      "y": 7500,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 155,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": 8010,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 156,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": 7500,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 157,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": 8010,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 158,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": 7500,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 159,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": 8010,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 160,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": 7500,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 161,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": 8010,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 162,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": 7500,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 163,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": 8010,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 164,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": 7500,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 165,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": 8010,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 166,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": 7500,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 167,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": 8010,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 168,
+      "tipo": "curva",
+      "x": 15265.838,
+      "y": 7500,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 169,
+      "tipo": "funil3d",
+      "x": 15265.838,
+      "y": 9600,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 170,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": 10110,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 171,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": 9600,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 172,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": 10110,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 173,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": 9600,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 174,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": 10110,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 175,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": 9600,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 176,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": 10110,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 177,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": 9600,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 178,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": 10110,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 179,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": 9600,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 180,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": 10110,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 181,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": 9600,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 182,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": 10110,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 183,
+      "tipo": "funil3d",
+      "x": -10920,
+      "y": 9600,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 184,
+      "tipo": "curva",
+      "x": -12790.417,
+      "y": 10110,
+      "espelhado": false,
+      "params": {
+        "raio": 1050,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 185,
+      "tipo": "funil3d",
+      "x": -12790.417,
+      "y": 12210,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 186,
+      "tipo": "funil3d",
+      "x": -10920,
+      "y": 11700,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 187,
+      "tipo": "funil3d",
+      "x": -9049.583,
+      "y": 12210,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 188,
+      "tipo": "funil3d",
+      "x": -7179.166,
+      "y": 11700,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 189,
+      "tipo": "funil3d",
+      "x": -5308.749,
+      "y": 12210,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 190,
+      "tipo": "funil3d",
+      "x": -3438.332,
+      "y": 11700,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 191,
+      "tipo": "funil3d",
+      "x": -1567.915,
+      "y": 12210,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 192,
+      "tipo": "funil3d",
+      "x": 302.502,
+      "y": 11700,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 193,
+      "tipo": "funil3d",
+      "x": 2172.919,
+      "y": 12210,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 194,
+      "tipo": "funil3d",
+      "x": 4043.336,
+      "y": 11700,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 195,
+      "tipo": "funil3d",
+      "x": 5913.753,
+      "y": 12210,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 196,
+      "tipo": "funil3d",
+      "x": 7784.17,
+      "y": 11700,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 197,
+      "tipo": "funil3d",
+      "x": 9654.587,
+      "y": 12210,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 198,
+      "tipo": "funil3d",
+      "x": 11525.004,
+      "y": 11700,
+      "espelhado": false,
+      "params": {
+        "mira": -100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 199,
+      "tipo": "funil3d",
+      "x": 13395.421,
+      "y": 12210,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 200,
+      "tipo": "final",
+      "x": 15265.838,
+      "y": 11700,
+      "espelhado": false,
+      "params": {
+        "corredor": 160,
+        "giro": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{"pista":"cima1","bolinhas":200,"passos":3600,"ms_total":3386,"ms_passo_med":0.94,"p50":0.9,"p95":1.832,"p99":3.355,"max":12.01,"acima_16ms":0,"chegaram":198,"sairam":2,"assinatura":"a9dbddff"}
+{"pista":"cima1","bolinhas":1000,"passos":3600,"ms_total":18892,"ms_passo_med":5.248,"p50":5.072,"p95":7.675,"p99":9.633,"max":14.74,"acima_16ms":0,"chegaram":586,"sairam":66,"assinatura":"882d530b"}
+{"pista":"cima2","bolinhas":200,"passos":3600,"ms_total":3378,"ms_passo_med":0.938,"p50":0.941,"p95":1.75,"p99":2.563,"max":20.21,"acima_16ms":1,"chegaram":132,"sairam":67,"assinatura":"c27f23de"}
+{"pista":"cima2","bolinhas":1000,"passos":3600,"ms_total":19026,"ms_passo_med":5.285,"p50":5.232,"p95":8.255,"p99":10.315,"max":18.34,"acima_16ms":1,"chegaram":510,"sairam":123,"assinatura":"5d50e853"}
+{"pista":"cima3","bolinhas":200,"passos":3600,"ms_total":4945,"ms_passo_med":1.374,"p50":1.21,"p95":2.176,"p99":4.104,"max":17.53,"acima_16ms":1,"chegaram":0,"sairam":28,"assinatura":"383d19ec"}
+{"pista":"cima3","bolinhas":1000,"passos":3600,"ms_total":26037,"ms_passo_med":7.233,"p50":6.805,"p95":10.275,"p99":12.947,"max":20.46,"acima_16ms":6,"chegaram":0,"sairam":16,"assinatura":"09d81ae1"}
+{"pista":"cima4","bolinhas":200,"passos":3600,"ms_total":10469,"ms_passo_med":2.908,"p50":2.523,"p95":4.514,"p99":7.361,"max":29.79,"acima_16ms":6,"chegaram":0,"sairam":52,"assinatura":"1638a67c"}
+{"pista":"cima4","bolinhas":1000,"passos":3600,"ms_total":49951,"ms_passo_med":13.875,"p50":13.204,"p95":18.639,"p99":31.739,"max":53.97,"acima_16ms":307,"chegaram":0,"sairam":38,"assinatura":"4540ee44"}
