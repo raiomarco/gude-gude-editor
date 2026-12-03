@@ -187,8 +187,12 @@ async function provar() {
               const { numeros } = retrato;
               retrato = await pedir({ acao: "avancar", rodada, passos: 4, largarDepois: k === 0 ? 0 : null, numeros }, [numeros.buffer]);
               for (let i = 0; i < 4; i++) F.passo(local);
-              if (retrato.totalDeChoques !== local.totalDeChoques ||
-                  JSON.stringify(retrato.choques) !== JSON.stringify(local.choques)) {
+              // O Worker sozinho filtra os clarões no retrato. No conjunto da
+              // R2, a lista da física já contém só os clarões ativos.
+              const ativos = (local.choques || []).filter((c) => (local.passos - c.passo) / 60 <= 0.35);
+              const total = local.totalDeChoques ?? local.choques?.length ?? 0;
+              if ((retrato.totalDeChoques ?? 0) !== total ||
+                  JSON.stringify(retrato.choques || []) !== JSON.stringify(ativos)) {
                 throw new Error('Clarões divergentes no passo ' + retrato.passos);
               }
               listaEncolheu ||= (retrato.choques?.length ?? 0) < antes;
@@ -212,7 +216,7 @@ async function provar() {
               }
             }
             const resposta = await pedir({ acao: "assinatura", rodada });
-            return { ...resposta, principal: F.assinatura(local), totalDeChoques: local.totalDeChoques, listaEncolheu, retratosDePortal, retratosDeChoque };
+            return { ...resposta, principal: F.assinatura(local), totalDeChoques: local.totalDeChoques ?? local.choques?.length ?? 0, listaEncolheu, retratosDePortal, retratosDeChoque };
           } finally {
             F.liberar(local);
           }
