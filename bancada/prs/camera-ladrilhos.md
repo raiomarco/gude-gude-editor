@@ -49,7 +49,9 @@ Na Longa com 1.000 bolinhas, 3D, DPR 2 e sem queda, o p95 do zoom foi de **183,1
 
 [Percentis, limites de 16,7 ms, início, meio e troca de nível](../camera/resultados/maratona.md) · [Quadros da rodada](../camera/resultados/foco.jsonl.gz) · [Perfil da sondagem](../camera/resultados/primeira.cpuprofile.gz)
 
-A matriz completa tem **768 rodadas e 33.536 quadros**, com Maratona e Longa, 0 ou 1.000 bolinhas, 3D e simples, DPR 1 e 2, com e sem queda. Poses, passos e cortes coincidiram quadro a quadro nas quatro versões. O load de 1 min variou de 1,26 a 79,16. As maiores cargas coincidiram com os últimos casos do modo simples. [Todos os percentis e piores quadros](../camera/resultados/matriz.md) · [Dados da matriz ampliada](../camera/resultados/ampla.jsonl.gz) · [Verificação e faixas de load](../camera/resultados/verificacao-matriz.txt)
+A matriz completa tem **768 rodadas e 33.536 quadros**, com Maratona e Longa, 0 ou 1.000 bolinhas, 3D e simples, DPR 1 e 2, com e sem queda. Poses, passos e cortes coincidiram quadro a quadro nas quatro versões. [Todos os percentis e piores quadros](../camera/resultados/matriz.md) · [Dados da matriz ampliada](../camera/resultados/ampla.jsonl.gz)
+
+O load de 1 min variou de 1,32 a 7,35 nas 384 rodadas em 3D. A carga chegou a 79,16 no modo simples em DPR 2 e ficou em pelo menos 20 em 70 das 192 rodadas desse recorte. [Verificação e faixas de load](../camera/resultados/verificacao-matriz.txt)
 
 Nos casos em 3D, o p95 da candidata melhorou em 28 dos 48 roteiros sem queda e em 21 dos 48 roteiros com queda. Houve um empate em cada condição. Os demais tiveram p95 maior.
 <!-- comparacao:fim -->
@@ -64,7 +66,9 @@ Maratona vazia, 3D, DPR 1, sem queda, com pan e roda.
 ## Prova
 
 <!-- prova:inicio -->
-**RGBA.** A candidata reproduziu os 1.308 quadros da primeira prova, com a mesma pose, o mesmo passo e as mesmas leituras de relógio em cada quadro. São seis roteiros na Maratona, 1.000 bolinhas, 3D, DPR 1 e 2, com e sem queda acelerada. O hash `de19ef3` no JSONL tem a mesma árvore do commit final. [Hashes e poses por quadro](../camera/resultados/rgba-maratona.jsonl.gz)
+**RGBA.** Zero diferenças em **10.304 quadros**, incluindo os 192 roteiros da matriz. A verificação confirmou a mesma pose, passo, degrau de ladrilho e quantidade de blocos caídos em cada quadro. As duas versões receberam as mesmas leituras de relógio, incluindo passagens pelos limiares de 4 e 8 ms. [Primeira prova na Maratona](../camera/resultados/rgba-maratona.jsonl.gz) · [Prova das demais condições](../camera/resultados/rgba-ampla.jsonl.gz)
+
+A primeira prova cobre Maratona, 1.000 bolinhas, 3D, DPR 1 e 2, com e sem queda acelerada. A prova ampliada cobre as outras 28 condições com os intervalos da M2. O hash `de19ef3` nos arquivos de prova tem a mesma árvore do commit final.
 
 **Física.** O conferidor F21 deu `IGUAL` nos 42 casos das quatro referências, inclusive os 16 com queda. Os arquivos da física têm os mesmos hashes da v2.0. [Saída das quatro comparações](../camera/resultados/fisica.txt)
 <!-- prova:fim -->
