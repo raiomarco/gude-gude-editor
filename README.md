@@ -10,7 +10,7 @@ A tabela informa FPS, tempo de trabalho no callback de cada quadro (média e p95
 
 ## Rodar localmente
 
-No checkout de `pages`:
+No checkout de `pages-2.7`:
 
 ```sh
 python3 -m http.server 48726 --bind 127.0.0.1
@@ -18,7 +18,7 @@ python3 -m http.server 48726 --bind 127.0.0.1
 
 Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_MODULE` para a instalação local de Playwright e passe o endereço acima para `node bancada/pages.mjs`. O teste roda a Maratona com 1.000 bolinhas em simples e 3D, com e sem Worker, e confere a largada e as assinaturas de **Ao vivo** com os dois motores.
 
-`original/` contém o editor de `d2f2987` com o gancho de demo em `externo.js`. `otimizado/` contém o editor otimizado com o mesmo gancho e a coleta de assinaturas dentro do Worker. Os caminhos relativos permitem servir a página sob um subdiretório.
+`original/` contém o editor de `0741412` com o gancho de demo em `externo.js`. `otimizado/` contém o editor otimizado com o mesmo gancho e a coleta de assinaturas dentro do Worker. Os caminhos relativos permitem servir a página sob um subdiretório.
 
 ## Integração otimizado — I3
 
@@ -52,3 +52,12 @@ O gancho da demo registra as assinaturas nos mesmos passos nos dois motores. O `
 assinaturas na principal e no Worker. A base das duas versões inclui o
 formato 8, o corredor de 1 bolinha, o novo nariz da Divisão, o pino liso e
 as quatro faixas de chegada.
+
+## Rodada 4 — v2.7
+
+`original/` usa o editor do Felps em `0741412`. O único arquivo com
+alterações é `externo.js`, com o [gancho da demo](bancada/gancho-original-v2.7.diff).
+`otimizado/` usa a integração I4 da branch `otimizado-2.7`. Nos dois
+lados, o Testar 2D usa as camadas do chão e das paredes da v2.7 e os
+editores usam o zoom suave da rodinha. O lado otimizado também oferece o
+Worker de física.

@@ -1,0 +1,44 @@
+diff --git a/externo.js b/externo.js
+index 86709f3..7695634 100644
+--- a/externo.js
++++ b/externo.js
+@@ -25,2 +25,2 @@ import { VERSAO_DO_JOGO } from "./versao.js";
+-import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
+-import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
++import { PISTAS_OFICIAIS, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
++import { PASSO, RAIO, assinatura, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
+@@ -154 +154 @@ $("nomes-voltar").addEventListener("click", () => { $("nomes-externo").hidden =
+-let rapierPronto = null;
++let rapierPronto = null, demo = null;
+@@ -170 +170 @@ function aoTestar(def, aoVoltar) {
+-  teste.comeco = teste.checkpoints.length ? 0 : -1;
++  teste.comeco = !demo && teste.checkpoints.length ? 0 : -1;
+@@ -205,0 +206 @@ function mostrarErroDoTeste(e, onde) {
++  demo?.erro(motivoDoErro(e));
+@@ -231 +232 @@ function montarSimulacaoDoTeste(manterCamera) {
+-  const semente = 100000000 + Math.floor(Math.random() * 4194967295);
++  const semente = demo?.semente ?? (100000000 + Math.floor(Math.random() * 4194967295));
+@@ -241,0 +243 @@ function montarSimulacaoDoTeste(manterCamera) {
++  demo?.pronta(sim, teste.motor);
+@@ -315 +317 @@ const soltarDoTeste = (e) => {
+-    if (b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
++    if (!demo && b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
+@@ -404 +406 @@ function desenharQuadroDoTeste(agora) {
+-  const sim = teste.sim;
++  const sim = teste.sim, inicioDaDemo = demo && performance.now();
+@@ -418 +420 @@ function desenharQuadroDoTeste(agora) {
+-      if (sim.largou || !noCheckpoint()) passo(sim);
++      if (sim.largou || !noCheckpoint()) { passo(sim); demo?.passou(sim); }
+@@ -433,0 +436 @@ function desenharQuadroDoTeste(agora) {
++    if (demo) demo.quadro(sim, performance.now() - inicioDaDemo);
+@@ -569,0 +573,10 @@ window.addEventListener("beforeunload", (e) => { if (temMudancaSemCodigo()) { e.
++
++
++// O gancho só entra nos frames da comparação do fork.
++const parametrosDaDemo = new URLSearchParams(location.search);
++if (parametrosDaDemo.has("demo") && window.parent !== window) {
++  import("../demo.js").then(({ prepararDemo }) => {
++    demo = prepararDemo(parametrosDaDemo, teste, assinatura, PISTAS_OFICIAIS);
++    demo.abrir(aoTestar);
++  });
++}
