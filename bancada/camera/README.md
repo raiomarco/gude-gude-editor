@@ -17,10 +17,12 @@ O Testar aplica as poses diretamente, sem inércia nem suavização. A espera de
 
 O 3D tem ladrilhos de 512 px, borda de 4 px e cache de 96 entradas. O degrau é `ceil(log2(zoom × DPR) − 1e-6)`, limitado entre −7 e 4. Em zoom ativo, o desenho pode gerar o degrau de metade da resolução. Quando falta ladrilho, pode combinar os já guardados de metade ou um quarto da resolução, ou os filhos do degrau mais detalhado. Se a região continuaria descoberta, gera a cobertura de um quarto. Ao estabilizar, volta a gerar o degrau da tela e adianta vizinhos se houver cota.
 
+A cota normal é de dois ladrilhos novos por quadro. A queda pode liberar três a mais com o zoom parado. Se já passaram 8 ms desde o início do desenho, a cota zera. O fallback de um quarto ainda pode ser criado para cobrir um buraco mesmo com a cota zerada.
+
 ## Roteiros
 
 - **Pan.** Ida e volta lentas com 20 movimentos por trecho, depois ida e volta rápidas com 8. O zoom fica fixo perto de uma bolinha.
-- **Zoom da líder.** Começa com a pista toda. O ponteiro acompanha a projeção da bolinha mais adiantada ao entrar no roteiro e a roda vai até zoom de pelo menos 1,1. Depois volta à vista ampla. Com zero bolinhas, o começo da pista é o alvo.
+- **Zoom da líder.** Começa com a pista toda. A líder é escolhida pela posição projetada no caminho no início do roteiro. O ponteiro acompanha sua projeção na tela e a roda vai até zoom de pelo menos 1,1. Depois volta à vista ampla. Com zero bolinhas ou se a líder cair, o começo da pista é o alvo.
 - **Pinça.** Dois toques CDP se afastam e o ponto médio desliza. Depois de manter a pose por nove quadros, os dedos se aproximam.
 - **Vai e volta.** Passa entre as regiões de 20% e 75% da lista de blocos. A opção `--compacta` faz dois arrastos longos. Sem ela, alterna o enquadramento por teclado com três aproximações por roda.
 - **Pista toda.** Enquadra com `Home` e mantém a câmera parada por 32 quadros.

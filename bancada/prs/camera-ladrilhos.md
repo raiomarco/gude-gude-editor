@@ -23,6 +23,8 @@ Surge em 03/12/2026, i9-13980HX e RTX 4090 Laptop, Chromium 157.0.8103.38 em ANG
 
 Cada célula traz o p95 do desenho em ms, **sem queda / com queda**. As versões de referência são v2.0 `6e572f1`, +3 PRs da queda `4c0ac7b` e `otimizado-2.0` `509e9da`.
 
+A I4 publicou depois `0ddc776`, com alteração apenas em `bancada/README.md`. As medições usam o commit travado no início da bancada.
+
 | Roteiro | v2.0 | +3 PRs da queda | otimizado-2.0 | Candidata |
 | --- | ---: | ---: | ---: | ---: |
 | Pan | 15,8 / 359,5 | 16,5 / 73,9 | 15,0 / 70,5 | 15,7 / 346,8 |
@@ -33,6 +35,13 @@ Cada célula traz o p95 do desenho em ms, **sem queda / com queda**. As versões
 | Segue a frente | 52,2 / 365,3 | 50,1 / 102,5 | 47,3 / 102,1 | 49,2 / 416,0 |
 
 O p95 do manipulador da roda, considerando só os quadros com roda ativa, foi **3,1 → 0,2 ms** sem queda. No desenho sem queda, o pior quadro durante a roda caiu de **168,4 → 154,3 ms** ao abrir o zoom no degrau −4. Com queda, o pior quadro do zoom subiu de **502,9 → 675,8 ms**. Os três PRs da queda levaram esse pior quadro a 196,5 ms.
+
+| Quadro de zoom | v2.0 | +3 PRs da queda | otimizado-2.0 | Candidata |
+| --- | ---: | ---: | ---: | ---: |
+| Início da aproximação, sem queda | 24,4 | 24,5 | 11,7 | 25,0 |
+| Início da aproximação, com queda | 38,1 | 126,2 | 38,3 | 39,5 |
+| Pior troca de degrau, sem queda | 35,8 | 34,5 | 31,5 | 33,3 |
+| Pior troca de degrau, com queda | 179,1 | 172,7 | 156,3 | 341,3 |
 
 Na Maratona vazia, DPR 1, sem queda, a seleção média de peças por janela caiu de **0,37 para 0,05 ms**, em 53 consultas de cada versão. [Medição da seleção](../camera/resultados/selecao.jsonl.gz)
 
