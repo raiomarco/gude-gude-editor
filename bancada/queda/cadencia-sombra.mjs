@@ -62,7 +62,7 @@ async function fonte(caminho) {
   if (lado === "bancada") texto = await readFile("." + caminho, "utf8");
   else if (lado === "pistas") texto = await readFile("bancada/pistas-estresse/" + arquivo, "utf8");
   else {
-    const ref = arquivo !== "desenho.js" && !(op["fisica-da-candidata"] && lado === "candidata") ? op.base :
+    const ref = lado === "candidata" && op.candidata ? op.candidata : arquivo !== "desenho.js" ? op.base :
       { base: op.base, sombra: "c6d4a33", candidata: op.candidata ?? null, f23: "e0cadbd", isolada: "pr/queda-rampa", ladrilhos: "pr/queda-ladrilhos" }[lado];
     assert.notEqual(ref, undefined, lado);
     texto = ref ? git("show", ref + ":" + arquivo) : await readFile(arquivo, "utf8");
