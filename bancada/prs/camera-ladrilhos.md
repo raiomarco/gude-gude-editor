@@ -19,7 +19,7 @@ Em uma sondagem no surge com o profiler ligado, Maratona, 1.000 bolinhas, 3D, DP
 ## Comparação A/B
 
 <!-- comparacao:inicio -->
-Surge em 03/12/2026, i9-13980HX e RTX 4090 Laptop, Chromium 157.0.8103.38 em ANGLE/Vulkan. Chromium nas CPUs 16–17 e Node na CPU 18. Load de 1/5/15 min de 1,51–4,43 / 2,55–3,07 / 3,28–3,52. Maratona, 1.000 bolinhas, 3D, 1.280 × 720, DPR 1, uma passagem por versão em cada condição.
+Surge em 03/12/2026, i9-13980HX e RTX 4090 Laptop, Chromium 157.0.8103.38 em ANGLE/Vulkan nas CPUs 16–17, Node 26.13.1 na CPU 18. Load de 1/5/15 min de 1,51–4,43 / 2,55–3,07 / 3,28–3,52. Maratona, 1.000 bolinhas, 3D, 1.280 × 720, DPR 1, uma passagem por versão em cada condição.
 
 Cada célula traz o p95 do desenho em ms, **sem queda / com queda**. As versões de referência são v2.0 `6e572f1`, +3 PRs da queda `4c0ac7b` e `otimizado-2.0` `509e9da`.
 
@@ -45,7 +45,13 @@ O p95 do manipulador da roda, considerando só os quadros com roda ativa, foi **
 
 Na Maratona vazia, DPR 1, sem queda, a seleção média de peças por janela caiu de **0,37 para 0,05 ms**, em 53 consultas de cada versão. [Medição da seleção](../camera/resultados/selecao.jsonl.gz)
 
+Na Longa com 1.000 bolinhas, 3D, DPR 2 e sem queda, o p95 do zoom foi de **183,1 → 210,7 ms** e o pior quadro de **418,8 → 463,6 ms**. Com queda nas mesmas condições, o p95 foi de **403,7 → 387,2 ms** e o pior quadro de **554,3 → 564,3 ms**.
+
 [Percentis, limites de 16,7 ms, início, meio e troca de nível](../camera/resultados/maratona.md) · [Quadros da rodada](../camera/resultados/foco.jsonl.gz) · [Perfil da sondagem](../camera/resultados/primeira.cpuprofile.gz)
+
+A matriz completa tem **768 rodadas e 33.536 quadros**, com Maratona e Longa, 0 ou 1.000 bolinhas, 3D e simples, DPR 1 e 2, com e sem queda. Poses, passos e cortes coincidiram quadro a quadro nas quatro versões. O load de 1 min variou de 1,26 a 79,16. As maiores cargas coincidiram com os últimos casos do modo simples. [Todos os percentis e piores quadros](../camera/resultados/matriz.md) · [Dados da matriz ampliada](../camera/resultados/ampla.jsonl.gz) · [Verificação e faixas de load](../camera/resultados/verificacao-matriz.txt)
+
+Nos casos em 3D, o p95 da candidata melhorou em 28 dos 48 roteiros sem queda e em 21 dos 48 roteiros com queda. Houve um empate em cada condição. Os demais tiveram p95 maior.
 <!-- comparacao:fim -->
 
 ## Experimentos de agendamento
