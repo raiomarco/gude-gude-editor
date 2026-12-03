@@ -1306,10 +1306,10 @@ function choquesNoAr(sim) {
 // (paredes, pinos, bumper, caixa, roleta, canhão) saem do mundo. Quem estava em
 // cima fica sem chão e cai pela regra de sempre: nada novo a cada passo, o
 // custo é só no momento da queda. Só depende do passo: igual em todas as páginas.
-function tirarDaGrade(grade, formas, indices, folga, C) {
+function tirarDaGrade(grade, formas, indices, folga, C, pontos = (forma) => forma) {
   for (const n of indices) {
     let a1 = Infinity, a2 = -Infinity, b1 = Infinity, b2 = -Infinity;
-    for (const [x, y] of formas[n]) { if (x < a1) a1 = x; if (x > a2) a2 = x; if (y < b1) b1 = y; if (y > b2) b2 = y; }
+    for (const [x, y] of pontos(formas[n])) { if (x < a1) a1 = x; if (x > a2) a2 = x; if (y < b1) b1 = y; if (y > b2) b2 = y; }
     for (let i = Math.floor((a1 - folga) / C); i <= Math.floor((a2 + folga) / C); i++) for (let j = Math.floor((b1 - folga) / C); j <= Math.floor((b2 + folga) / C); j++) {
       const k = i * 65536 + j, l = grade.get(k);
       if (!l) continue;
@@ -1327,12 +1327,13 @@ export function derrubarBlocos(sim, ids) {
   const pisos = indices(P.pisos, (_, i) => P.blocoDoPiso[i]);
   if (sim.gradeDosPisos) tirarDaGrade(sim.gradeDosPisos, P.pisos, pisos, BEIRADA + 2, CELULA);
   const zonas = indices(P.zonas || [], (z) => z.bloco);
-  tirarDaGrade(sim.grade, P.zonas.map((z) => z.poligono), zonas, 0, CELULA);
+  tirarDaGrade(sim.grade, P.zonas, zonas, 0, CELULA, (z) => z.poligono);
   const turbos = indices(P.turbos || [], (t) => t.bloco);
-  if (sim.gradeDosTurbos) tirarDaGrade(sim.gradeDosTurbos, P.turbos.map((t) => t.poligono), turbos, 0, CELULA);
+  if (sim.gradeDosTurbos) tirarDaGrade(sim.gradeDosTurbos, P.turbos, turbos, 0, CELULA, (t) => t.poligono);
   // as paredes (a grade do empurrão e do pulo, e o colisor) e os pinos
   const paredes = indices(P.paredes, (_, i) => P.blocoDaParede[i]);
-  tirarDaGrade(sim.gradeDasParedes, P.paredes.map(([x1, y1, x2, y2]) => [[x1, y1], [x2, y2]]), paredes, CONTATO + RAMPA.faixa + 1, CELULA_DAS_PAREDES);
+  tirarDaGrade(sim.gradeDasParedes, P.paredes, paredes, CONTATO + RAMPA.faixa + 1, CELULA_DAS_PAREDES,
+    ([x1, y1, x2, y2]) => [[x1, y1], [x2, y2]]);
   const desligar = (p) => { if (p && !p.caida) { p.caida = true; p.colisor.setEnabled(false); } };
   for (const i of paredes) desligar(sim.pecas[i]);
   const nParedes = P.paredes.length, nPostes = (P.postes || []).length;
@@ -1355,9 +1356,11 @@ export function derrubarBlocos(sim, ids) {
       const j1 = Math.max(0, Math.floor((b1 - M - c.y1) / LADO)), j2 = Math.min(c.ny - 1, Math.floor((b2 + M - c.y1) / LADO));
       for (let j = j1; j <= j2; j++) for (let i = i1; i <= i2; i++) {
         const k = j * c.nx + i;
+        // Só precisa deduplicar uma célula que pode mudar. Repreencher
+        // outra célula não altera os valores guardados nesta.
+        if (!c.piso[k] && !(c.zona[k] >= 0 && dele.has(c.zona[k]))) continue;
         if (vista.has(k)) continue;
         vista.add(k);
-        if (!c.piso[k] && !(c.zona[k] >= 0 && dele.has(c.zona[k]))) continue;
         preencherCelula(sim, c, i, j);
       }
     }
