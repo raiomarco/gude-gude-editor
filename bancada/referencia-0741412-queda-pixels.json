@@ -1,0 +1,1318 @@
+{
+  "versao": 1,
+  "chromium": "159.0.8154.6",
+  "casos": {
+    "cima1/200": [
+      {
+        "passo": 105,
+        "bloco": 1,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "ab64000203210fec73f2e26fd629ac2762e668ab25489423de8c9c7c9680bbbf",
+        "pixels": "adf47f91b24651c6fb843f8687cb481e989b12e3de3d034908ca962e6a7f27a5"
+      },
+      {
+        "passo": 105,
+        "bloco": 1,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "ab64000203210fec73f2e26fd629ac2762e668ab25489423de8c9c7c9680bbbf",
+        "pixels": "b11c22fe0ce8373ea4853d36fe4ce35bb193d4098d9a6f94314f5e8074932806"
+      },
+      {
+        "passo": 128,
+        "bloco": 1,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "a07de1e4833b67ce711d998469414d6c15d506612655360a38922f4c9ab375a5",
+        "pixels": "8411abb4f10144e4f7fb707f01283d0257c05a637035b9bffe4373400d9b0737"
+      },
+      {
+        "passo": 128,
+        "bloco": 1,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "a07de1e4833b67ce711d998469414d6c15d506612655360a38922f4c9ab375a5",
+        "pixels": "853c78a629863b9b5e30acc86e748de43c619987d6f56badca6e37d3ace957af"
+      },
+      {
+        "passo": 160,
+        "bloco": 1,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "a0e59b8f313911cebc9b3524de681a8a108bb2e995532db06a206428933e3675",
+        "pixels": "c4820111a511a96ad2f04edefa18a40769098043a7ade77c079167be19f45c78"
+      },
+      {
+        "passo": 160,
+        "bloco": 1,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "a0e59b8f313911cebc9b3524de681a8a108bb2e995532db06a206428933e3675",
+        "pixels": "c9550dbcf2b302bf34c570e9e17166a9bc38d37ab3b6a292b47cd620c03b9260"
+      },
+      {
+        "passo": 665,
+        "bloco": 15,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "0a8aa10374bbb6a2179db96f2f8bded8c88266dc5b164f32acce4869f8a34e1d",
+        "pixels": "b20006b6d9dd82afd35a5e5cc6a9892d2f2b9260accfc6a08e2e4f3c3644fe95"
+      },
+      {
+        "passo": 665,
+        "bloco": 15,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "0a8aa10374bbb6a2179db96f2f8bded8c88266dc5b164f32acce4869f8a34e1d",
+        "pixels": "7f160a34b19d7a29e8ba924d453664be655a90f993c757c8b9b97c233bee59de"
+      },
+      {
+        "passo": 688,
+        "bloco": 15,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "bdbe3ff1db0caae7c5e775dc6b283a3f3ad463e631093000e7c4b50bf0f3a0d1",
+        "pixels": "c83178de8d46a52d1a32ff7e5270ce7681d1fb37e027bb8fb37462ad2bd8c0a9"
+      },
+      {
+        "passo": 688,
+        "bloco": 15,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "bdbe3ff1db0caae7c5e775dc6b283a3f3ad463e631093000e7c4b50bf0f3a0d1",
+        "pixels": "e02b9dd33b768ffcbb47d8ca55337a8bfbbb6977058cf82f3d21e67b87bb4d3d"
+      },
+      {
+        "passo": 720,
+        "bloco": 15,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "bdbe3ff1db0caae7c5e775dc6b283a3f3ad463e631093000e7c4b50bf0f3a0d1",
+        "pixels": "d0fd578ec6d6ff63c526bada9d7860262f64a3c3ab678234912951be02bebab0"
+      },
+      {
+        "passo": 720,
+        "bloco": 15,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "bdbe3ff1db0caae7c5e775dc6b283a3f3ad463e631093000e7c4b50bf0f3a0d1",
+        "pixels": "72f0a8742ec03b466a9cdb726736bf9ffc49caf4368f76ae10bd3c03fecc7723"
+      }
+    ],
+    "cima2/200": [
+      {
+        "passo": 105,
+        "bloco": 17,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "c5884d04bab045d142d1f715b36b5f49dafab1a8635fa605684a806acd22093e",
+        "pixels": "ef6fa64a7a441867e66d6086319dc979ec35f975b7adb3532ce5257e3d0826bf"
+      },
+      {
+        "passo": 105,
+        "bloco": 17,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "c5884d04bab045d142d1f715b36b5f49dafab1a8635fa605684a806acd22093e",
+        "pixels": "41434eaf51d822e36339c27227a05309150cd1d229c481aac000f1219278f5cf"
+      },
+      {
+        "passo": 128,
+        "bloco": 17,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "330b3326bb8206764936e182001dfaaf03ebd6e047b1b81cc2f1196d4b0bbc20",
+        "pixels": "6e6b7f7d746e7f72cf815037c5697cb18b074333b2455204e4b873fab8bfcbc0"
+      },
+      {
+        "passo": 128,
+        "bloco": 17,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "330b3326bb8206764936e182001dfaaf03ebd6e047b1b81cc2f1196d4b0bbc20",
+        "pixels": "10885e4a85e9b1b148dcb25dc3527ff6fde79b99a507b69563d989c7b77bbaf7"
+      },
+      {
+        "passo": 160,
+        "bloco": 17,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "330b3326bb8206764936e182001dfaaf03ebd6e047b1b81cc2f1196d4b0bbc20",
+        "pixels": "e7d5b351540d48a1baffbcd43e00d74ff639b7c7c6d146e1e5522d1a7f4fa225"
+      },
+      {
+        "passo": 160,
+        "bloco": 17,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "330b3326bb8206764936e182001dfaaf03ebd6e047b1b81cc2f1196d4b0bbc20",
+        "pixels": "d40f335d407b27817ef1ced08ddb327e1db0697845472b48cf6bb40a31665088"
+      },
+      {
+        "passo": 657,
+        "bloco": 29,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "96e0ac750bfcab40ad077329696b58d2ca5ea75153e7ae6ab857badfbcd4c817",
+        "pixels": "f8c69185eeda12562ec86329a7ac90655c465c5903fe328294c6e5652ba61d99"
+      },
+      {
+        "passo": 657,
+        "bloco": 29,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "96e0ac750bfcab40ad077329696b58d2ca5ea75153e7ae6ab857badfbcd4c817",
+        "pixels": "75848db3bc34be0978bb03a5be47d4de2ba9a7d4ae8618fdcc1cba6bc631bd60"
+      },
+      {
+        "passo": 680,
+        "bloco": 29,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "70a29be8fe69ffac46806f73eba10fb67f9ea16a395cef8063d0c85b92982298",
+        "pixels": "6e0e41e16a729a536e84953c7062f4766f22863ce55d39a67ad19122d8483d3c"
+      },
+      {
+        "passo": 680,
+        "bloco": 29,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "70a29be8fe69ffac46806f73eba10fb67f9ea16a395cef8063d0c85b92982298",
+        "pixels": "d86c1a895c314de369027e4e21aaae97efac029c9416e9809541d1d92996c12f"
+      },
+      {
+        "passo": 712,
+        "bloco": 29,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "70a29be8fe69ffac46806f73eba10fb67f9ea16a395cef8063d0c85b92982298",
+        "pixels": "d86924edaff714e349bdea0372b53b38f60e6929e2b70695d4620af6f55ba220"
+      },
+      {
+        "passo": 712,
+        "bloco": 29,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "70a29be8fe69ffac46806f73eba10fb67f9ea16a395cef8063d0c85b92982298",
+        "pixels": "9839775194f91ac61a973fc57f1524434769a947e2ac087d3c555e1c85b0159f"
+      }
+    ],
+    "cima3/200": [
+      {
+        "passo": 105,
+        "bloco": 31,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "96ed40ba768563b76dfb8ed676aee3307ca6cacf75b3fbf7e166a987022408a7",
+        "pixels": "493f5ded4b42066ab1ee1994813a6dff7f1152b62c9d7e4c2fc9ea3b7a0473b8"
+      },
+      {
+        "passo": 105,
+        "bloco": 31,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "96ed40ba768563b76dfb8ed676aee3307ca6cacf75b3fbf7e166a987022408a7",
+        "pixels": "c60c1fe8e438838436a6e86162e2f8c742a1e69349b9a1114046865d09541db6"
+      },
+      {
+        "passo": 128,
+        "bloco": 31,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "747a98b8ee7a17ccf6457038181c0cb36341dd481f6408a82ff07c83c9f1fd0e",
+        "pixels": "2931576e8df3fc8eaca6868b7e28bc27d1d603f9e04f4a33455d0bfa62e02f6c"
+      },
+      {
+        "passo": 128,
+        "bloco": 31,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "747a98b8ee7a17ccf6457038181c0cb36341dd481f6408a82ff07c83c9f1fd0e",
+        "pixels": "2235ffd51e96f78911fe45624cad7f2ed664e047197ae74a6016d9b74b8e7f24"
+      },
+      {
+        "passo": 160,
+        "bloco": 31,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "fea5d15d79de20cf1c3287a01c4c55737d0102f713096d066bfdb3df76024903",
+        "pixels": "de6f2e3cc53da3748986e783568a310a326eacc35ccd37e712d9caf68d120ce9"
+      },
+      {
+        "passo": 160,
+        "bloco": 31,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "fea5d15d79de20cf1c3287a01c4c55737d0102f713096d066bfdb3df76024903",
+        "pixels": "7b4f3cc335d6ed4a79c853b72e09407af345b1e30ea45adb9055e41875a152b1"
+      },
+      {
+        "passo": 321,
+        "bloco": 40,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "56ea173d8217a59872a61c15feebd66c22ecb3e0900823b7b4c9af313c1965ce",
+        "pixels": "6d8867927dd0ff5dcfd457f1c1ea004147c4daeb74d710dc5e7bf7f2aa7717ab"
+      },
+      {
+        "passo": 321,
+        "bloco": 40,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "56ea173d8217a59872a61c15feebd66c22ecb3e0900823b7b4c9af313c1965ce",
+        "pixels": "e2bc9ee8ec6af8034a1cb47eaaede5e7dee5d4eb78f2eedc0709e17d0c9d7eae"
+      },
+      {
+        "passo": 344,
+        "bloco": 40,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "9f8111b4f4ed2b937dd40bdffda680ec7a8f6609861c67b5200be4c6808d8f93",
+        "pixels": "c8f67b82c7d790c3bc5755bac01ea687d4c6b2e4e239ca8216e3e75a2d65d923"
+      },
+      {
+        "passo": 344,
+        "bloco": 40,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "9f8111b4f4ed2b937dd40bdffda680ec7a8f6609861c67b5200be4c6808d8f93",
+        "pixels": "82527adb090db42c40da5975eaf10e6cb5b40ea11fda1c7acb839bdce87526f9"
+      },
+      {
+        "passo": 376,
+        "bloco": 40,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "356baf8a0f710b93bc7f321602d88e11a7712c3cd85569271182715ce1f91b4e",
+        "pixels": "766e5d39e34f94a21c01bbb28a023d2ddf7fc426eb1f1b48481680080cb2bab7"
+      },
+      {
+        "passo": 376,
+        "bloco": 40,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "356baf8a0f710b93bc7f321602d88e11a7712c3cd85569271182715ce1f91b4e",
+        "pixels": "07f16005e7653e779ddcb568604550032eaac28fc84a8b9329aa3df46e3b24f4"
+      },
+      {
+        "passo": 393,
+        "bloco": 43,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "5e828e28a9b8e10ef9ef958b4d4364c19ea21fdecbfa54bbc630a304a6079a21",
+        "pixels": "53e5ebb77d2bdc4a98647671b980ec40525025a914d9149d663fe9c2b1f9f743"
+      },
+      {
+        "passo": 393,
+        "bloco": 43,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "5e828e28a9b8e10ef9ef958b4d4364c19ea21fdecbfa54bbc630a304a6079a21",
+        "pixels": "78d34f767b32f2d86738ee796057f6981bb953b4f666e9ee304847d09384cc46"
+      },
+      {
+        "passo": 416,
+        "bloco": 43,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "2e502f9cd13c383b3b9e1dfa51107cd18513363cd89aa7f7f14a87b904dfc7e4",
+        "pixels": "365fe5c8fc62d9491dafa762e13f4b47fb817f10242b1dfc4678f1823ffe26a2"
+      },
+      {
+        "passo": 416,
+        "bloco": 43,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "2e502f9cd13c383b3b9e1dfa51107cd18513363cd89aa7f7f14a87b904dfc7e4",
+        "pixels": "2af62563387140c89559800d68540a631154f7e1e774f8fba5a781aa8489f873"
+      },
+      {
+        "passo": 448,
+        "bloco": 43,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "8eed440d1bbf3723c9231b7438d65b025fafb7f06a0b17f1a7692a83298ba6f5",
+        "pixels": "fbb64d10e3b932bbcc112ad197ab17aea1fbe91b85f6e250086d1fe9c9cce11b"
+      },
+      {
+        "passo": 448,
+        "bloco": 43,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "8eed440d1bbf3723c9231b7438d65b025fafb7f06a0b17f1a7692a83298ba6f5",
+        "pixels": "82a17439bbba5c987cbc6263e92db063175b3869a4d51c690571b40126c07844"
+      },
+      {
+        "passo": 681,
+        "bloco": 55,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "2d23f7745c14b02a1aa4970e2271a32e088d5b6a7b1f78784da3710a95d469cf",
+        "pixels": "f48f2391efa06e2a94446304f4bc14ac4e3acf7120531b961d53b1d2a20937f8"
+      },
+      {
+        "passo": 681,
+        "bloco": 55,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "2d23f7745c14b02a1aa4970e2271a32e088d5b6a7b1f78784da3710a95d469cf",
+        "pixels": "4e2e6af9b1536f57ee97cf79cdd855cb8291af74778b7ae2c40d949ad34c6d42"
+      },
+      {
+        "passo": 704,
+        "bloco": 55,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "babd67378854ecddbeabdcd5f49d558f50e4da3d216ae9d50084e6566c5f50c8",
+        "pixels": "fdddc9059feead22287be0f535b74fb2b064fa5489d6a66a09c5669e9b9a9e0d"
+      },
+      {
+        "passo": 704,
+        "bloco": 55,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "babd67378854ecddbeabdcd5f49d558f50e4da3d216ae9d50084e6566c5f50c8",
+        "pixels": "f736acef11d3b446daf2a776e81fcdc98d96df886c09d1b173fdbf8cc8b0d05e"
+      },
+      {
+        "passo": 736,
+        "bloco": 55,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "babd67378854ecddbeabdcd5f49d558f50e4da3d216ae9d50084e6566c5f50c8",
+        "pixels": "1a8bcfe8117dda727936840764f19f778ad26643887dfb9f760e2e26c6173937"
+      },
+      {
+        "passo": 736,
+        "bloco": 55,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "babd67378854ecddbeabdcd5f49d558f50e4da3d216ae9d50084e6566c5f50c8",
+        "pixels": "23aa1e04cc8be30c690c0ca09e07f7673dd94066f52eeb51d853f2f6fec0d446"
+      }
+    ],
+    "cima4/1000": [
+      {
+        "passo": 105,
+        "bloco": 57,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "ca9aadbc1a5e9d8d3667c6e21fb3ae96f037a555d1f3c336b9c125516bcbbeeb",
+        "pixels": "22786d67fea2dd74dfd700db9b3cf37741abc0f08bc824ea5c95555b8705f850"
+      },
+      {
+        "passo": 105,
+        "bloco": 57,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "ca9aadbc1a5e9d8d3667c6e21fb3ae96f037a555d1f3c336b9c125516bcbbeeb",
+        "pixels": "f0235bc5ca678f26e77d4e224b8cc22064efdcedd1289817bc3fc119a7c75ba4"
+      },
+      {
+        "passo": 115,
+        "bloco": 62,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "ca9aadbc1a5e9d8d3667c6e21fb3ae96f037a555d1f3c336b9c125516bcbbeeb",
+        "pixels": "88cc36da94ab11a7dfb2c04eb3036aa404a0dd615196e0469919f7fb1a32a844"
+      },
+      {
+        "passo": 115,
+        "bloco": 62,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "ca9aadbc1a5e9d8d3667c6e21fb3ae96f037a555d1f3c336b9c125516bcbbeeb",
+        "pixels": "286c8c586ec867b1985ca9f413d7640589e782ada9ea4b4ac7042f19c8341154"
+      },
+      {
+        "passo": 119,
+        "bloco": 64,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "ca9aadbc1a5e9d8d3667c6e21fb3ae96f037a555d1f3c336b9c125516bcbbeeb",
+        "pixels": "300c52b16bb38f7654ebefb92f52a748c0e108b5aadf2081ba37e6f0e530159d"
+      },
+      {
+        "passo": 119,
+        "bloco": 64,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "ca9aadbc1a5e9d8d3667c6e21fb3ae96f037a555d1f3c336b9c125516bcbbeeb",
+        "pixels": "fff1580d93089c03c1c01cf429c64c601047cbfb589f3854e7b0abe494d4e9a8"
+      },
+      {
+        "passo": 128,
+        "bloco": 57,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "5de8a6363b243cb42c159a504a11a6ff1dc4669ef93b6352646a404c470196b5",
+        "pixels": "fd76d45e4b39a5ac232eb402c8fba9c1accc6c611d10a7872f2157eabbb180bd"
+      },
+      {
+        "passo": 128,
+        "bloco": 57,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "5de8a6363b243cb42c159a504a11a6ff1dc4669ef93b6352646a404c470196b5",
+        "pixels": "26887ad2ca0cf647092f81e6c89ee6af03a5f54ee65abe625a3931b651594243"
+      },
+      {
+        "passo": 135,
+        "bloco": 72,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "1461b93b4fa2a8ea24ad90f1eec60e09f1eb154bc78c507df4fcf8db382c278c",
+        "pixels": "23222dce3e2644307b30c5362615b8074c59894aaebb42eaf1dc0e56f73014d7"
+      },
+      {
+        "passo": 135,
+        "bloco": 72,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "1461b93b4fa2a8ea24ad90f1eec60e09f1eb154bc78c507df4fcf8db382c278c",
+        "pixels": "e8fe9b6b98716d4e9bb22da85e564540b6c12da2f5ee390dd0cbe68f24e6f4d7"
+      },
+      {
+        "passo": 138,
+        "bloco": 62,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "ad3f357f0bd9bef411a9ba5800ce15cbd16d8d3457aa175e7d4edd2b4effe76a",
+        "pixels": "ba44243337d7cee700ff4b9354e9eee1c505082289dcf63c0b072ef3770e92ba"
+      },
+      {
+        "passo": 138,
+        "bloco": 62,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "ad3f357f0bd9bef411a9ba5800ce15cbd16d8d3457aa175e7d4edd2b4effe76a",
+        "pixels": "ccf0101a2b4b62d7213d5e9c726318df7e307d4caf23906197535bdd94951861"
+      },
+      {
+        "passo": 142,
+        "bloco": 64,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "e7e70038216774eedc14edba23fdd5ccc3e3d82e0d6485c1746b35cb63e6794d",
+        "pixels": "9ae8a63474bdf440cf4cee43a6eb7ce6f54a5e90b0cf2b7900c40a23d87ddbf2"
+      },
+      {
+        "passo": 142,
+        "bloco": 64,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "e7e70038216774eedc14edba23fdd5ccc3e3d82e0d6485c1746b35cb63e6794d",
+        "pixels": "1e9f56f96d9eafb22a3eea32a142426590c1ae21968a79e3dc21634c24167a67"
+      },
+      {
+        "passo": 158,
+        "bloco": 72,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "2364a01186ee0f2caca34a6fc1c0703e3c94ed02c479c1fc317c2cc4a12a9217",
+        "pixels": "46aaafb3d32f7dab6a31403ab958bb9775863d09259f924d74907e68f93ad4e9"
+      },
+      {
+        "passo": 158,
+        "bloco": 72,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "2364a01186ee0f2caca34a6fc1c0703e3c94ed02c479c1fc317c2cc4a12a9217",
+        "pixels": "7dd46a2e380df4b7e84f147bd2227e46a148212111cdb8ed0965794a4794d5d4"
+      },
+      {
+        "passo": 160,
+        "bloco": 57,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "683fc0d9a00785f504d563313e6db87c8e3c21237afe59f300a7c7632c1bfdf8",
+        "pixels": "64f32d98ef5575a0a7d0692832ba9fa7f292ba1f496b0e4b4eea58f9cca21d9a"
+      },
+      {
+        "passo": 160,
+        "bloco": 57,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "683fc0d9a00785f504d563313e6db87c8e3c21237afe59f300a7c7632c1bfdf8",
+        "pixels": "3824cc6787b807870cd5286a492afb712757e167d02d47f60aed0acab7b3caa6"
+      },
+      {
+        "passo": 170,
+        "bloco": 62,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "d5fe31732234efefce832f3a6dcdc350628214059c0c7c98dc2411b3bbb29387",
+        "pixels": "64a76dcfca2992119e9417a20524b262fc62eeb2d4e3d6ba1a25840a9ff09c27"
+      },
+      {
+        "passo": 170,
+        "bloco": 62,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "d5fe31732234efefce832f3a6dcdc350628214059c0c7c98dc2411b3bbb29387",
+        "pixels": "ccf0101a2b4b62d7213d5e9c726318df7e307d4caf23906197535bdd94951861"
+      },
+      {
+        "passo": 174,
+        "bloco": 64,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "41078a3d2758f7fed3faf4f42a86f9e007d9e9a84c1883051a19bb172a378563",
+        "pixels": "06bbf035641474e108fa64d2873896c4d9a03511aeeda5b09cafd5e7b711addc"
+      },
+      {
+        "passo": 174,
+        "bloco": 64,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "41078a3d2758f7fed3faf4f42a86f9e007d9e9a84c1883051a19bb172a378563",
+        "pixels": "1e9f56f96d9eafb22a3eea32a142426590c1ae21968a79e3dc21634c24167a67"
+      },
+      {
+        "passo": 190,
+        "bloco": 72,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "b70ea6ffa3307c1faab62db9781090105e31cb0f0573fd28795328e537c60939",
+        "pixels": "5e81a00cac977f87ba19d42fe689dc359f7aa1fdeec0b1a131b8ff13cbe6f5e6"
+      },
+      {
+        "passo": 190,
+        "bloco": 72,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "b70ea6ffa3307c1faab62db9781090105e31cb0f0573fd28795328e537c60939",
+        "pixels": "051fa35ec9bbcc5226a9b28505acb1b624b75a5ad0cc32407ecca50e4286883e"
+      },
+      {
+        "passo": 653,
+        "bloco": 331,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "62ffa280e9d15194cb02d4ca9255bff632a075c2d389f0a1ac7dfc142f8c0de2",
+        "pixels": "576a47afa4e46df6a2ba250cbae090bfb426d19daac8cae1a5b08e0f90398418"
+      },
+      {
+        "passo": 653,
+        "bloco": 331,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "62ffa280e9d15194cb02d4ca9255bff632a075c2d389f0a1ac7dfc142f8c0de2",
+        "pixels": "1ce64162717671a270ee8894d5cdea0288189beb71d05b280feb07991ca93077"
+      },
+      {
+        "passo": 676,
+        "bloco": 331,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "dfd1a149444cba8777bcc3406d011583bbb92b934b330a55cd393dc97c3462ad",
+        "pixels": "a1e303186e622ae8780328a504c2e7baa8e48f995848ff2366b06439bc692d71"
+      },
+      {
+        "passo": 676,
+        "bloco": 331,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "dfd1a149444cba8777bcc3406d011583bbb92b934b330a55cd393dc97c3462ad",
+        "pixels": "afdbb2b4b88564fadb9b473c0e7629c8b26083ff5460c8d6977893a0e8ab2a1e"
+      },
+      {
+        "passo": 708,
+        "bloco": 331,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "dfd1a149444cba8777bcc3406d011583bbb92b934b330a55cd393dc97c3462ad",
+        "pixels": "862ff423c157df781321696b1c0c7f2495fc6d52fe2341a953af98e15298073f"
+      },
+      {
+        "passo": 708,
+        "bloco": 331,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "dfd1a149444cba8777bcc3406d011583bbb92b934b330a55cd393dc97c3462ad",
+        "pixels": "64f87a3b1544f58def8cb0e20dfd23fe9c93df6456f19a08f725cad3d1e80eb4"
+      }
+    ],
+    "portal-e-encontro/200": [
+      {
+        "passo": 105,
+        "bloco": 1,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "c781abf225ab0fca846b379da3a4b19ac97d94f35bda52020e5335ff947c4716",
+        "pixels": "de026feb29406f500940ea9999986676fec2497773fc24e4e2c9bbc1a6ac0fd1"
+      },
+      {
+        "passo": 105,
+        "bloco": 1,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "c781abf225ab0fca846b379da3a4b19ac97d94f35bda52020e5335ff947c4716",
+        "pixels": "310a366a3bd70ad8f388e271278b80ceb256ef248458a532f7d0cbbeabc39e48"
+      },
+      {
+        "passo": 128,
+        "bloco": 1,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "7163bc66f6430104300e837a9796442951b0d1a3c3ddb9d3ec2c0c1d669451a2",
+        "pixels": "8ef74d4f6e49b701667c404f0a9b2cf756e7d3a69bff5f98c6f571e7c6be6703"
+      },
+      {
+        "passo": 128,
+        "bloco": 1,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "7163bc66f6430104300e837a9796442951b0d1a3c3ddb9d3ec2c0c1d669451a2",
+        "pixels": "cf8915763738caaff86743bbe1f3ed1d577394c3a245e7a00d1a94d38b9d9780"
+      },
+      {
+        "passo": 160,
+        "bloco": 1,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "7163bc66f6430104300e837a9796442951b0d1a3c3ddb9d3ec2c0c1d669451a2",
+        "pixels": "e5343959c309b8f29c63d7a04fdfe7ae95b2595abec1d4865eeab19f39223c65"
+      },
+      {
+        "passo": 160,
+        "bloco": 1,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "7163bc66f6430104300e837a9796442951b0d1a3c3ddb9d3ec2c0c1d669451a2",
+        "pixels": "b3078ee701fdf0260a270eb7ff78c03b15a4afed28c89d5f52b753154da2d3fe"
+      },
+      {
+        "passo": 305,
+        "bloco": 3,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "22fe3bdaabff7c5faf6cc00056871cf06d7a2e8fbdabe491b74efa6d8a9df19c",
+        "pixels": "4e2ae7c20613797e5356cde5ead1ce93796a89d9be33c37b30b6159b4a1f835b"
+      },
+      {
+        "passo": 305,
+        "bloco": 3,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "22fe3bdaabff7c5faf6cc00056871cf06d7a2e8fbdabe491b74efa6d8a9df19c",
+        "pixels": "1ff2170c38df2aa6146c5d764ba0c9b3717adbc972eb372fa1bba1196fa8dd1a"
+      },
+      {
+        "passo": 328,
+        "bloco": 3,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "a8501b3aff7298dc3924b5811ad3d25ca9c52307f030bc7ed262564575530dbd",
+        "pixels": "bbe6359dd6d59b36b34dca1e1b23de91964e64f0aa9376022ce3db5353937690"
+      },
+      {
+        "passo": 328,
+        "bloco": 3,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "a8501b3aff7298dc3924b5811ad3d25ca9c52307f030bc7ed262564575530dbd",
+        "pixels": "c7c6b0fb32ab5866ac4e4adc37969095a3ba7c1a316b34a8123d65a5ed5ab13e"
+      },
+      {
+        "passo": 360,
+        "bloco": 3,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "a8501b3aff7298dc3924b5811ad3d25ca9c52307f030bc7ed262564575530dbd",
+        "pixels": "d1c139bab49b555aa4420a8f0b9a762d7c1da74cf29eefb46a5055805e3ee8d1"
+      },
+      {
+        "passo": 360,
+        "bloco": 3,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "a8501b3aff7298dc3924b5811ad3d25ca9c52307f030bc7ed262564575530dbd",
+        "pixels": "760ee58c21aca142b5d7fecf4272d6151e5bd56bd9358020cb76775a474c3dc7"
+      },
+      {
+        "passo": 405,
+        "bloco": 4,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "a8501b3aff7298dc3924b5811ad3d25ca9c52307f030bc7ed262564575530dbd",
+        "pixels": "894bd96b458cf28c7626b6a3a9cbe04800277701e3f0cc7df248f37578f7ae52"
+      },
+      {
+        "passo": 405,
+        "bloco": 4,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "a8501b3aff7298dc3924b5811ad3d25ca9c52307f030bc7ed262564575530dbd",
+        "pixels": "259d79d58599095d0cc36eab69cb5c9fe53578619f2a66b8c81cae0e4406b7a6"
+      },
+      {
+        "passo": 428,
+        "bloco": 4,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "ced10bdc7b73dc6e53dd6ba56628b798bc080be1d5635e467195da1ee2f5b121",
+        "pixels": "2394a84dd4154580f655b7bf056b918985f36bc980fd78a4d61b606aa39f0353"
+      },
+      {
+        "passo": 428,
+        "bloco": 4,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "ced10bdc7b73dc6e53dd6ba56628b798bc080be1d5635e467195da1ee2f5b121",
+        "pixels": "c4ef49e5025df10850637294a9ebd564f638278df1b3cd0c708f3cd9653afd48"
+      },
+      {
+        "passo": 460,
+        "bloco": 4,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "ced10bdc7b73dc6e53dd6ba56628b798bc080be1d5635e467195da1ee2f5b121",
+        "pixels": "b9d0a15d4b2e6587b514e8b88c86da029cc88b39d1a87f459f479239ff524f16"
+      },
+      {
+        "passo": 460,
+        "bloco": 4,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "ced10bdc7b73dc6e53dd6ba56628b798bc080be1d5635e467195da1ee2f5b121",
+        "pixels": "c1edd3d9239efdfacbbbb1d41bcf6718163d5f7cd2b903b10f3f197fa69a6d5f"
+      },
+      {
+        "passo": 605,
+        "bloco": 7,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "e37cf20875c64c2d86aa6dd2a067a0f237f93cdf4e48096be189c2ad1690ccd5",
+        "pixels": "0ff7b587d6f88051adb001c39d1b2b7b3d54261e50099f4e2fb5cf12e3ddeefc"
+      },
+      {
+        "passo": 605,
+        "bloco": 7,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "e37cf20875c64c2d86aa6dd2a067a0f237f93cdf4e48096be189c2ad1690ccd5",
+        "pixels": "97fe5ae9ea4c645c2f6bd85133bbdebc22d4b7bea2595f13474524b9af628b27"
+      },
+      {
+        "passo": 628,
+        "bloco": 7,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "c3203d37ce4c610abb0e96b66eb75a70a71a921ec48f2fa3cf35874445fa491e",
+        "pixels": "864ab48d9b698995b8a4d24e37bb664f0dd1641162831cdfb55572f9d6a3305c"
+      },
+      {
+        "passo": 628,
+        "bloco": 7,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "c3203d37ce4c610abb0e96b66eb75a70a71a921ec48f2fa3cf35874445fa491e",
+        "pixels": "beed42c9b62202ee515dd94bb1fd4b9520ef177d718f416a8b9b4fd882e2ee17"
+      },
+      {
+        "passo": 660,
+        "bloco": 7,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "c3203d37ce4c610abb0e96b66eb75a70a71a921ec48f2fa3cf35874445fa491e",
+        "pixels": "43b7e04a383ead18e1430e5d7069f549aac42da0c3ef81e9f56b72f835eba5b2"
+      },
+      {
+        "passo": 660,
+        "bloco": 7,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "c3203d37ce4c610abb0e96b66eb75a70a71a921ec48f2fa3cf35874445fa491e",
+        "pixels": "44881f5bbdddf8831c5b64184b1ca12a08ec74f965e3dd059d2eeb233cd84945"
+      }
+    ],
+    "canhoes-cruzados/1000": [
+      {
+        "passo": 105,
+        "bloco": 1,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "949a1e036a7f5b3743865f4aac1a08c79761085e69141d38225e48a4963fde1d",
+        "pixels": "cd6254a164f1ba17be5073233f215fed3934d58db5f333777691895c07923857"
+      },
+      {
+        "passo": 105,
+        "bloco": 1,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "949a1e036a7f5b3743865f4aac1a08c79761085e69141d38225e48a4963fde1d",
+        "pixels": "64dbb82ae1e86aa2132de145412a4e78a1566a72b658d950470f50d9cee7fada"
+      },
+      {
+        "passo": 128,
+        "bloco": 1,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "208878b01f5dba64e3d360e74b3046544e51c85c82afee156d1e9bd8ee65b980",
+        "pixels": "49b76920b9f8bfd7fd1f395d4fe9a0a56d47020225b4253b650fc881b30297e1"
+      },
+      {
+        "passo": 128,
+        "bloco": 1,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "208878b01f5dba64e3d360e74b3046544e51c85c82afee156d1e9bd8ee65b980",
+        "pixels": "a8e3e3284e3afa3ddcc25abacfebd68da8547b4f254f4c87cdc8abf7a257e059"
+      },
+      {
+        "passo": 160,
+        "bloco": 1,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "208878b01f5dba64e3d360e74b3046544e51c85c82afee156d1e9bd8ee65b980",
+        "pixels": "465222df349d98aef769b8024c3a39d778fe0f50aab3cabd67f6635dca2cc9c6"
+      },
+      {
+        "passo": 160,
+        "bloco": 1,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "208878b01f5dba64e3d360e74b3046544e51c85c82afee156d1e9bd8ee65b980",
+        "pixels": "d990e8e985df426527f9283ed99fc93b32f6bef021f1466e3755b49177fc463b"
+      },
+      {
+        "passo": 537,
+        "bloco": 6,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "51706662975ee5c433d5452d7bd6b55dcd7e23dc1845a8efec6f5b99dc84fcc5",
+        "pixels": "99f5eb1647a470e9068e85f39decffd294478ebf9ce5e2f15607520634e1a8ad"
+      },
+      {
+        "passo": 537,
+        "bloco": 6,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "51706662975ee5c433d5452d7bd6b55dcd7e23dc1845a8efec6f5b99dc84fcc5",
+        "pixels": "58a21583f0b6dcdbdba22cd9761fcad53f35ab07fe460b5b5017d942fe698fb6"
+      },
+      {
+        "passo": 560,
+        "bloco": 6,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "aafc57a745a0c2506d3a828cf09699bd3235ad3572ee455f150bb2227386b8f8",
+        "pixels": "c07995d27c9dab60983d26d84c1d1d26445611c0ec4445b66cb5fbb0cb17289d"
+      },
+      {
+        "passo": 560,
+        "bloco": 6,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "aafc57a745a0c2506d3a828cf09699bd3235ad3572ee455f150bb2227386b8f8",
+        "pixels": "41545943b131021a9b0a4984da0f42ffd9fb2553fae2ab0bf9621b9a5cb9a22b"
+      },
+      {
+        "passo": 592,
+        "bloco": 6,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "aafc57a745a0c2506d3a828cf09699bd3235ad3572ee455f150bb2227386b8f8",
+        "pixels": "dc27ae9d7b050c28ef7a374db0f41b5704336b459ec264df53ab92ac7f48d74f"
+      },
+      {
+        "passo": 592,
+        "bloco": 6,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "aafc57a745a0c2506d3a828cf09699bd3235ad3572ee455f150bb2227386b8f8",
+        "pixels": "b110453df77e552a91c6a12e7aec6741f765d7dc348feeab31d644808bfdb56c"
+      },
+      {
+        "passo": 645,
+        "bloco": 12,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "0ef2f69b1e9c957288a6adac90e20de9901424599e00eac31771534a265a5ab9",
+        "pixels": "02881a6023612d0d0ed54ead7af98eaa3830763b32ddb314985c08a2cbbe18fb"
+      },
+      {
+        "passo": 645,
+        "bloco": 12,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "0ef2f69b1e9c957288a6adac90e20de9901424599e00eac31771534a265a5ab9",
+        "pixels": "5db0a6243e26354ec7f2a745b4971e633e10a50b7184994e5f347d2d2a7c99ed"
+      },
+      {
+        "passo": 668,
+        "bloco": 12,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "75b2d85148bf72ad49b794fbbfa08feaa81c816313f9fbbcab8a5c521a9abd1c",
+        "pixels": "8549f443d02f07541b6966bc809ce64ddaa01b4a4bec707a6423709d15bb8fe6"
+      },
+      {
+        "passo": 668,
+        "bloco": 12,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "75b2d85148bf72ad49b794fbbfa08feaa81c816313f9fbbcab8a5c521a9abd1c",
+        "pixels": "8e9f71a47d53daf1291a36e9759df7803d6bbdba193fa00bb76ab222dd08b2ad"
+      },
+      {
+        "passo": 700,
+        "bloco": 12,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "75b2d85148bf72ad49b794fbbfa08feaa81c816313f9fbbcab8a5c521a9abd1c",
+        "pixels": "8f4ec40bbb28f260531fb37a191afa63fe8daaa5afa0b23b38fead38fd9ceaf5"
+      },
+      {
+        "passo": 700,
+        "bloco": 12,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "75b2d85148bf72ad49b794fbbfa08feaa81c816313f9fbbcab8a5c521a9abd1c",
+        "pixels": "01c33ed06fa9f3e5acf43e90b5316f505907cbbf79ce9fb2355740e7957ecb22"
+      }
+    ],
+    "funil-com-pinos/200": [
+      {
+        "passo": 105,
+        "bloco": 1,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "6f7971e26f17a9e17686254dfac0f4b7c158b82c393b09c777ee9475a5993f01",
+        "pixels": "0dd1f161e27872eae745e1491a9fd0ec699582f4bd9d47f7e0f005444ce4ed00"
+      },
+      {
+        "passo": 105,
+        "bloco": 1,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "6f7971e26f17a9e17686254dfac0f4b7c158b82c393b09c777ee9475a5993f01",
+        "pixels": "e00e3f664a3bf6258dcf0c2dd5c4e4fc3d5d28e02f4194b6a0a28c0f255d23bd"
+      },
+      {
+        "passo": 128,
+        "bloco": 1,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "b998af07a87cec840b97a0b17863dd8d83d18dfde7f0e2481541b9c2f66ba577",
+        "pixels": "07d024d43d2a21d96356e67f84632dfe1cbacfeeeb627009bbf988bb3fb72acc"
+      },
+      {
+        "passo": 128,
+        "bloco": 1,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "b998af07a87cec840b97a0b17863dd8d83d18dfde7f0e2481541b9c2f66ba577",
+        "pixels": "5bd00505d4b4a6196b219222acc3e738940a2a78212500b73b39d342aef0ba56"
+      },
+      {
+        "passo": 160,
+        "bloco": 1,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "b998af07a87cec840b97a0b17863dd8d83d18dfde7f0e2481541b9c2f66ba577",
+        "pixels": "79c95f38920c9bd7743cf44fdac4e752faa81b972ca48f0fcd99a27a7cbae628"
+      },
+      {
+        "passo": 160,
+        "bloco": 1,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "b998af07a87cec840b97a0b17863dd8d83d18dfde7f0e2481541b9c2f66ba577",
+        "pixels": "9983a323f8533e7a144872e2238804caf04cef3cff83f0a6c09efe8b251bf4db"
+      },
+      {
+        "passo": 205,
+        "bloco": 2,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "b998af07a87cec840b97a0b17863dd8d83d18dfde7f0e2481541b9c2f66ba577",
+        "pixels": "7852cf81a10d5fce1c8ec765c0af411a588c7ca7f806c159de4f4b36ccc4568c"
+      },
+      {
+        "passo": 205,
+        "bloco": 2,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "b998af07a87cec840b97a0b17863dd8d83d18dfde7f0e2481541b9c2f66ba577",
+        "pixels": "f2b8f361741287a5d58a05eac6c7928d4eda578e2724b42fe015a6cb06baa818"
+      },
+      {
+        "passo": 228,
+        "bloco": 2,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "2153cb3e8a28852b756f7ce5509b6785fe2a66557a7879922b83a0e93964d6cc",
+        "pixels": "4e62ecd8406d5936edd7d6e8c4a961e708cf1ad0255a01795e7a7a2b57e3a133"
+      },
+      {
+        "passo": 228,
+        "bloco": 2,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "2153cb3e8a28852b756f7ce5509b6785fe2a66557a7879922b83a0e93964d6cc",
+        "pixels": "16c874db05be6427da96773d6e8928aa620c735154dde66ed5a2568ab615715d"
+      },
+      {
+        "passo": 260,
+        "bloco": 2,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "2153cb3e8a28852b756f7ce5509b6785fe2a66557a7879922b83a0e93964d6cc",
+        "pixels": "bfdfb8ffaaa72f61b2da766320a8068b4e7f8f1883ee8bce7309c69772c69f8e"
+      },
+      {
+        "passo": 260,
+        "bloco": 2,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "2153cb3e8a28852b756f7ce5509b6785fe2a66557a7879922b83a0e93964d6cc",
+        "pixels": "104b7581710b7b52c046e4a922598bfa0a792d0bb5b729c846524895ee187f1b"
+      },
+      {
+        "passo": 305,
+        "bloco": 3,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "2153cb3e8a28852b756f7ce5509b6785fe2a66557a7879922b83a0e93964d6cc",
+        "pixels": "6a770ecaf2c50d06aced74bc3328cafd25006e9a95f674c584608fc0fd7e2586"
+      },
+      {
+        "passo": 305,
+        "bloco": 3,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "2153cb3e8a28852b756f7ce5509b6785fe2a66557a7879922b83a0e93964d6cc",
+        "pixels": "bf452246492c5c07de4e6a180d14b5b730cef4b4f46e24f05552a2548819b0a9"
+      },
+      {
+        "passo": 328,
+        "bloco": 3,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "06fa1753e5f439a00d0238fe63a121fec4c2f31e3e816e6f3ceb3f02fedf9acb",
+        "pixels": "14ae44182db0b961fcee44ae352d185781a81c5a79c4bd30d9ff17007ba4920c"
+      },
+      {
+        "passo": 328,
+        "bloco": 3,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "06fa1753e5f439a00d0238fe63a121fec4c2f31e3e816e6f3ceb3f02fedf9acb",
+        "pixels": "a656228a13162e094847d7385f979646728f847fd2f765f20935d63e2a67c1e3"
+      },
+      {
+        "passo": 360,
+        "bloco": 3,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "06fa1753e5f439a00d0238fe63a121fec4c2f31e3e816e6f3ceb3f02fedf9acb",
+        "pixels": "206c81f650da251fe26365f1987a75abf01cb1b4a994b1ac59b6e64388ed81cc"
+      },
+      {
+        "passo": 360,
+        "bloco": 3,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "06fa1753e5f439a00d0238fe63a121fec4c2f31e3e816e6f3ceb3f02fedf9acb",
+        "pixels": "cbe56713c768ad492f3c51caa8d8697c54926536751619b2545a65d148a6e6fd"
+      }
+    ],
+    "apocalipse/200": [
+      {
+        "passo": 105,
+        "bloco": 1,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "06c553681813a09b52b72a0decba271cb576ca73598b694e46a86aef75b78306",
+        "pixels": "1b654f1659ea5db18e9770024873e7565051dec14f5c8e676eba6217b5989508"
+      },
+      {
+        "passo": 105,
+        "bloco": 1,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "06c553681813a09b52b72a0decba271cb576ca73598b694e46a86aef75b78306",
+        "pixels": "8751a286546e2cf9653da4e643633833f4e19af889dd3e1070d9517d99ff9760"
+      },
+      {
+        "passo": 128,
+        "bloco": 1,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "0ca0a26a94860d457976c0aa344ebc91a6db11983fb6fb335df1348f0c5e0ce1",
+        "pixels": "7ee7a56c41ae8595b7e1411b736ea62ea80eac3e582990ef3d492e6b118f1af6"
+      },
+      {
+        "passo": 128,
+        "bloco": 1,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "0ca0a26a94860d457976c0aa344ebc91a6db11983fb6fb335df1348f0c5e0ce1",
+        "pixels": "d80800d936dd03a600b14b1f6817e1ff6830e08097ed086ad76575d4ebc9627a"
+      },
+      {
+        "passo": 160,
+        "bloco": 1,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "0ca0a26a94860d457976c0aa344ebc91a6db11983fb6fb335df1348f0c5e0ce1",
+        "pixels": "e5e2898edd28a1f54341208366c2240d4fcfd0408b298da11998ebe8191017cc"
+      },
+      {
+        "passo": 160,
+        "bloco": 1,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "0ca0a26a94860d457976c0aa344ebc91a6db11983fb6fb335df1348f0c5e0ce1",
+        "pixels": "fc6982300e99583b2e8042a934dbe433f76d28764034cb82a3750d6d4979a2e9"
+      },
+      {
+        "passo": 369,
+        "bloco": 5,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "a56741d52a74af06c56552849704e4aa4b2642e927a5437adde0af21b17fd576",
+        "pixels": "fd3ffc4f6dc0d934e4f65ed939b9ed6a0ce2d2c616c843f4caae28912e35c0a8"
+      },
+      {
+        "passo": 369,
+        "bloco": 5,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "a56741d52a74af06c56552849704e4aa4b2642e927a5437adde0af21b17fd576",
+        "pixels": "b25a79f2c8f33842fd05dc9a0c533a03d3947f1114b16d8f852fea700182cca5"
+      },
+      {
+        "passo": 392,
+        "bloco": 5,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "a39ac359b39a8ab1e563e03eda5a0bfdef3897d7c7337d67d192ec6759ffbc5f",
+        "pixels": "04d191652a3d66b9e5564a3807efc630967a6955b91552c237e5e6940c4849f5"
+      },
+      {
+        "passo": 392,
+        "bloco": 5,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "a39ac359b39a8ab1e563e03eda5a0bfdef3897d7c7337d67d192ec6759ffbc5f",
+        "pixels": "fb3809bdcb229f4caf80e44360e5d6f030bf1c3e170759c7fe5aea8ef5ff7475"
+      },
+      {
+        "passo": 424,
+        "bloco": 5,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "a39ac359b39a8ab1e563e03eda5a0bfdef3897d7c7337d67d192ec6759ffbc5f",
+        "pixels": "c3a927c0342ab60198fad3c2abcac314ea5e634b0ac7cf8199e3242be9d7fc35"
+      },
+      {
+        "passo": 424,
+        "bloco": 5,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "a39ac359b39a8ab1e563e03eda5a0bfdef3897d7c7337d67d192ec6759ffbc5f",
+        "pixels": "5824e8beda6283a7b814eeffebef16e84833f07197ca94184f06ce5873217e3e"
+      },
+      {
+        "passo": 501,
+        "bloco": 7,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "23b28ef96b4370fe3ca5da67a9d690bf862ee5b39c9c8c8e68a56117b39c2092",
+        "pixels": "e6aa025cd7aad41cc0c706ea7929a43e4a12ef1c1dcdcd13156997e38f116a4f"
+      },
+      {
+        "passo": 501,
+        "bloco": 7,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "23b28ef96b4370fe3ca5da67a9d690bf862ee5b39c9c8c8e68a56117b39c2092",
+        "pixels": "3ab38b8feacf8b52446dad863683777c8b662416935c59c4a2a44251169d7855"
+      },
+      {
+        "passo": 524,
+        "bloco": 7,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "9630b3f90f6bd807e433a9dc0ed00404cbb7cabf80e3f113a70a541505b4c12d",
+        "pixels": "c27d0f0c34557c2cf1ef7b779b0f7153c8e7095d9011192172e906981576d3ba"
+      },
+      {
+        "passo": 524,
+        "bloco": 7,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "9630b3f90f6bd807e433a9dc0ed00404cbb7cabf80e3f113a70a541505b4c12d",
+        "pixels": "25ed6b6fe9b442db9cdbc1af384f8b53770b89b4aeb2215c9711e975f5730bc7"
+      },
+      {
+        "passo": 556,
+        "bloco": 7,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "9630b3f90f6bd807e433a9dc0ed00404cbb7cabf80e3f113a70a541505b4c12d",
+        "pixels": "658e3de3222f30fea939bb25280c4962a8cc8792d423384eeb6736b5d15b8379"
+      },
+      {
+        "passo": 556,
+        "bloco": 7,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "9630b3f90f6bd807e433a9dc0ed00404cbb7cabf80e3f113a70a541505b4c12d",
+        "pixels": "ca116f94b6ffe9eb04ab4744214a7d9e168840d0264005489134d5c79d503cbf"
+      },
+      {
+        "passo": 633,
+        "bloco": 9,
+        "fase": "tremor",
+        "vista": "toda",
+        "estado": "b59ea3afb8f3b3fa409669f4c685bcf21d129d98751307511932f659543c39e4",
+        "pixels": "fe5188e9fdd0813666545db458bad1a7f744cda01a884a03d15a94343a5bc2ef"
+      },
+      {
+        "passo": 633,
+        "bloco": 9,
+        "fase": "tremor",
+        "vista": "perto",
+        "estado": "b59ea3afb8f3b3fa409669f4c685bcf21d129d98751307511932f659543c39e4",
+        "pixels": "816758802c77332ba9f7dee563bd2e2f88fdcb6c1d15a71711dc5a80f76541f7"
+      },
+      {
+        "passo": 656,
+        "bloco": 9,
+        "fase": "fade",
+        "vista": "toda",
+        "estado": "00d95118bffc3a07fe963994ddf71886708e84bbb7a80e5de4417f20c755689c",
+        "pixels": "699137c1c010cbf43eb4471d4289c1c2bccf009ae59eee463f03da1fe92e4edc"
+      },
+      {
+        "passo": 656,
+        "bloco": 9,
+        "fase": "fade",
+        "vista": "perto",
+        "estado": "00d95118bffc3a07fe963994ddf71886708e84bbb7a80e5de4417f20c755689c",
+        "pixels": "52d05db4d2f3cccfdc36b2f4994f6afd2c0f1c5b57d03a75091798930fc08485"
+      },
+      {
+        "passo": 688,
+        "bloco": 9,
+        "fase": "fim-do-fade",
+        "vista": "toda",
+        "estado": "00d95118bffc3a07fe963994ddf71886708e84bbb7a80e5de4417f20c755689c",
+        "pixels": "4c5aaab627a688eb13a09cd562b82000108cf73659ffb5143c9bcce4ac4ad485"
+      },
+      {
+        "passo": 688,
+        "bloco": 9,
+        "fase": "fim-do-fade",
+        "vista": "perto",
+        "estado": "00d95118bffc3a07fe963994ddf71886708e84bbb7a80e5de4417f20c755689c",
+        "pixels": "23f921b890869c716605b03f823903e1c840891692be6252d5c580c5e0d5baf8"
+      }
+    ]
+  }
+}

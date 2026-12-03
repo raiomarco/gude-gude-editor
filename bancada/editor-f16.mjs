@@ -11,8 +11,9 @@ const [modo, ...pastas] = process.argv.slice(2);
 const medirIntegracao = modo === "medir-integracao";
 const medirPar = modo === "medir-par";
 const medirDados = modo === "medir-dados";
-assert(medirIntegracao || medirPar || medirDados ? pastas.length === 2 : ["igualdade", "navegador"].includes(modo) && pastas.length >= 2,
-  "Use editor-f16.mjs <igualdade|navegador|medir-integracao|medir-par|medir-dados> <base> <versão> [<versão>...]");
+const medirCadencia = modo === "medir-cadencia";
+assert(medirIntegracao || medirPar || medirDados || medirCadencia ? pastas.length === 2 : ["igualdade", "navegador"].includes(modo) && pastas.length >= 2,
+  "Use editor-f16.mjs <igualdade|navegador|medir-integracao|medir-par|medir-dados|medir-cadencia> <base> <versão> [<versão>...]");
 const raizes = pastas.map((p) => path.resolve(p));
 const log = (dados) => console.log(JSON.stringify(dados));
 const hash = (dados) => createHash("sha256").update(dados).digest("hex");
@@ -173,7 +174,9 @@ async function provarNavegador() {
     res.setHeader("Content-Type", ({ ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2" })[ext] || "application/octet-stream");
     const arquivo = path.join(raiz, nome);
     if (nome === "editor.js") {
-      res.end(readFileSync(arquivo, "utf8") + "\nwindow.f16 = { quadro, precisaDesenhar, abrirDefinicao, mostrarLista, areaLivre, paraTela, alcasAgora, marcar: id => { marcados = new Set([id]); } };\n");
+      let fonte = readFileSync(arquivo, "utf8");
+      if (medirCadencia) fonte = fonte.replace("  requestAnimationFrame(quadro);\n}\n\n// O CANHÃO", "  window.f16Quadros?.push(agora);\n  requestAnimationFrame(quadro);\n}\n\n// O CANHÃO");
+      res.end(fonte + "\nwindow.f16 = { quadro, precisaDesenhar, abrirDefinicao, mostrarLista, areaLivre, paraTela, alcasAgora, blocoEm, marcar: id => { marcados = new Set([id]); } };\n");
     } else if (nome === "blocos.js" && process.env.F16_SO_FLUXOS) {
       res.end(readFileSync(arquivo, "utf8").replace(
         /^(export function montarPista\(.*?\) \{)$/m, "$1\n  window.f16Montagens = (window.f16Montagens || 0) + 1;"));
@@ -187,19 +190,38 @@ async function provarNavegador() {
       await c.route("**/*", (r) => r.request().url().startsWith(origem + "/") ? r.continue() : r.abort());
       // Um quadro manual inclui o desenho e a montagem adiada. Os pontos
       // capturados ficam no mesmo tempo, mesmo que o computador atrase.
-      await c.addInitScript({ content: `window.requestAnimationFrame = () => 0; window.sintetica = ${sintetica.toString()};` });
+      await c.addInitScript({ content: `${medirCadencia ? "" : "window.requestAnimationFrame = () => 0;"} window.sintetica = ${sintetica.toString()};` });
       const page = await c.newPage();
       const cdp = await c.newCDPSession(page);
       cdps[i] = cdp;
       await page.goto(`${origem}/${i}/index.html`, { waitUntil: "load" });
-      await page.evaluate(async () => {
+      await page.evaluate(async (comPistaVazia) => {
         window.B = await import("./blocos.js");
         window.C = await import("./codigo.js");
         window.ed = window.editorDeCima;
         await document.fonts.ready;
-        document.querySelector(".ext-botoes button").click();
-      });
+        if (comPistaVazia) document.querySelector(".ext-botoes button").click();
+      }, !medirCadencia);
       return page;
+    }
+    if (medirCadencia) {
+      const { gpu } = await (await browser.newBrowserCDPSession()).send("SystemInfo.getInfo");
+      const renderer = gpu.auxAttributes.glRenderer;
+      assert.equal(gpu.featureStatus["2d_canvas"], "enabled");
+      assert.match(renderer, /Vulkan/i);
+      assert.doesNotMatch(renderer, /swiftshader|llvmpipe/i);
+      log({ chromium: browser.version(), renderer });
+      for (const caso of ["arrastar-mapa", "arrastar-peca", "rodinha"]) {
+        for (let rodada = 1; rodada <= 3; rodada++) {
+          for (const i of rodada % 2 ? [0, 1] : [1, 0]) {
+            const p = await abrir(i), cargaAntes = loadavg();
+            try {
+              log({ caso, rodada, lado: i, ...await cadencia(p, caso), cargaAntes, cargaDepois: loadavg() });
+            } finally { await p.context().close(); }
+          }
+        }
+      }
+      return;
     }
     if (process.env.F16_SO_FLUXOS) {
       let base;
@@ -220,6 +242,7 @@ async function provarNavegador() {
         await page.context().close();
       }
       for (const atual of imgs.slice(1)) assert.deepEqual(atual, imgs[0], "arrasto, encaixe e avisos (PNG e estado)");
+      if (process.env.F16_REFERENCIA) assert.deepEqual(imgs[0], JSON.parse(readFileSync(process.env.F16_REFERENCIA, "utf8")));
       log({ visual: imgs[0] });
     }
     if (process.env.F16_SO_FOTOS) return;
@@ -261,6 +284,71 @@ async function provarNavegador() {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));
   }
+}
+
+async function cadencia(page, caso) {
+  const { x, y, pista, peca } = await page.evaluate(caso => {
+    const def = B.PISTAS_OFICIAIS.cima4;
+    f16.abrirDefinicao(def);
+    document.querySelector("#ed-atalhos").hidden = true;
+    const r = document.querySelector("#ed-tela").getBoundingClientRect();
+    const { blocos, pisos, paredes } = ed.analise.pista;
+    let peca = null;
+    if (caso === "arrastar-peca") {
+      const area = f16.areaLivre();
+      for (const b of blocos) {
+        const { x1, y1, x2, y2 } = b.caixa, wx = (x1 + x2) / 2, wy = (y1 + y2) / 2;
+        const [sx, sy] = f16.paraTela(wx, wy);
+        if (sx > area.x1 + 130 && sx < area.x2 - 130 && sy > area.y1 + 80 && sy < area.y2 - 80 && f16.blocoEm(wx, wy) === b.id) {
+          peca = { id: b.id, x: r.x + sx, y: r.y + sy, posicao: ed.rascunho.blocos.find(p => p.id === b.id).x };
+          break;
+        }
+      }
+    }
+    return { x: peca?.x ?? r.x + r.width / 2, y: peca?.y ?? r.y + r.height / 2, peca, pista: {
+      blocos: blocos.length, pisos: pisos.length, paredes: paredes.length, zoomInicial: ed.cam.zoom,
+    } };
+  }, caso);
+  if (caso === "arrastar-peca") assert(peca, "Peça acessível no centro da pista");
+  const botao = peca ? "left" : "right";
+  if (caso !== "rodinha") {
+    await page.mouse.move(x, y);
+    if (peca) await page.keyboard.down("Shift");
+    await page.mouse.down({ button: botao });
+  }
+  const amostras = await page.evaluate(async ({ caso, x, y, peca }) => {
+    const tela = document.querySelector("#ed-tela");
+    let eventos = 0;
+    const intervalo = setInterval(() => {
+      const k = eventos++;
+      if (caso === "rodinha") {
+        tela.dispatchEvent(new WheelEvent("wheel", { deltaY: k % 2 ? 100 : -100, clientX: x, clientY: y, cancelable: true }));
+      } else {
+        const clientX = x + Math.round(120 * Math.sin(k / 20)), clientY = y + Math.round(70 * Math.cos(k / 20));
+        tela.dispatchEvent(new PointerEvent("pointermove", { pointerId: 1,
+          pointerType: "mouse", buttons: peca ? 1 : 2, shiftKey: !!peca, clientX, clientY, bubbles: true }));
+      }
+    }, 16);
+    try {
+      await new Promise(resolve => setTimeout(resolve, 600));
+      eventos = 0;
+      window.f16Quadros = [];
+      const inicio = performance.now();
+      await new Promise(resolve => setTimeout(resolve, 2400));
+      const mudouPeca = peca && ed.rascunho.blocos.find(p => p.id === peca.id).x !== peca.posicao;
+      return { ms: performance.now() - inicio, quadros: [...new Set(window.f16Quadros)], eventos, mudouPeca };
+    } finally {
+      clearInterval(intervalo);
+      window.f16Quadros = null;
+    }
+  }, { caso, x, y, peca });
+  if (caso !== "rodinha") await page.mouse.up({ button: botao });
+  if (peca) await page.keyboard.up("Shift");
+  assert(amostras.quadros.length > 1 && amostras.eventos > 1, caso);
+  if (peca) assert(amostras.mudouPeca, "A peça precisa se mover durante o ensaio");
+  const intervalos = amostras.quadros.slice(1).map((t, i) => t - amostras.quadros[i]).sort((a, b) => a - b);
+  return { pista, fps: amostras.quadros.length * 1000 / amostras.ms, p95: intervalos[Math.ceil(intervalos.length * .95) - 1],
+    quadros: amostras.quadros.length, eventos: amostras.eventos, ms: amostras.ms };
 }
 
 async function fotosDoArrasto(page, cdp, i) {

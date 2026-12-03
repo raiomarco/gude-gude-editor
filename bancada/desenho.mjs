@@ -27,6 +27,7 @@ const { values: op } = parseArgs({ options: {
   repeticoes: { type: "string", default: "1" },
   dpr: { type: "string", default: "1" },
   saida: { type: "string" },
+  referencia: { type: "string" },
 }});
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");
@@ -37,8 +38,10 @@ for (const [lado, ref] of Object.entries(versoes)) {
 }
 const emitir = r => console.log(JSON.stringify(r));
 const menu = chave => op[chave].split(",");
-if (!["medir", "perfil", "pixels", "miniaturas", "fontes"].includes(op.acao)) throw new Error("Ação desconhecida: " + op.acao);
+const fotos = ["pixels", "gravar-pixels", "conferir-pixels"].includes(op.acao);
+if (!["medir", "perfil", "pixels", "miniaturas", "fontes", "gravar-pixels", "conferir-pixels", "preparo"].includes(op.acao)) throw new Error("Ação desconhecida: " + op.acao);
 if (["pixels", "miniaturas"].includes(op.acao) && op["so-alvo"]) throw new Error("A comparação de pixels precisa das duas versões.");
+if (fotos && op.acao !== "pixels" && !op.referencia) throw new Error("Informe o arquivo com --referencia.");
 if (op.acao === "fontes" && op.modos !== "3d") throw new Error("Use --modos 3d para medir as fontes de drawImage.");
 if (!menu("raster").every(r => r === "gpu" || r === "software")) throw new Error("Use --raster gpu,software.");
 const quadros = Number(op.quadros), aquecer = Number(op.aquecer), passos = Number(op.passos), repeticoes = Number(op.repeticoes);
@@ -156,13 +159,14 @@ async function perfilar(p, id) {
   return { cpu: resumo(r.cpu), raf: resumo(r.raf), js: top(amostras), trace: top(eventos) };
 }
 
+const cenas = [
+  [0, 1400, 0, 0, 1, 1], [.375, 1517, 0, 0, 1, 28], [.875, 1760, 0, 0, 1, 1],
+  [.1, 1890, 13.25, -8.4, 1, 1], [.65, 2000, -31.4, 9.2, 1.125, 1], [.375, 2200, -31.4, 9.2, 1.125, 28],
+  [.375, 2300, 0, 0, 1, 1],
+];
 async function comparar(antes, depois, caso, id) {
   const a = await chamar(antes, "preparar", caso), b = await chamar(depois, "preparar", caso);
   if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error("A sim ou a câmera diferiu: " + id);
-  const cenas = [
-    [0, 1400, 0, 0, 1, 1], [.375, 1517, 0, 0, 1, 28], [.875, 1760, 0, 0, 1, 1],
-    [.1, 1890, 13.25, -8.4, 1, 1], [.65, 2000, -31.4, 9.2, 1.125, 1], [.375, 2200, -31.4, 9.2, 1.125, 28],
-  ];
   const diferencas = [];
   for (const [i, args] of cenas.entries()) {
     const ha = await chamar(antes, "imagem", ...args), hb = await chamar(depois, "imagem", ...args);
@@ -178,6 +182,8 @@ async function comparar(antes, depois, caso, id) {
 }
 
 let falhouPixels = false;
+const referencia = op.acao === "conferir-pixels" ? JSON.parse(await readFile(op.referencia, "utf8")) : {};
+let casosDaReferencia = 0;
 try {
   if (op.saida) await mkdir(op.saida, { recursive: true });
   for (const raster of menu("raster")) {
@@ -188,7 +194,7 @@ try {
     try {
       emitir({ raster, chromium: browser.version(), ...await rasterizacao(browser, raster), versoes });
       for (const dpr of menu("dpr").map(Number)) {
-        const lados = op["so-alvo"] ? ["depois"] : Object.keys(versoes);
+        const lados = op["so-alvo"] || (fotos && op.acao !== "pixels") ? ["depois"] : Object.keys(versoes);
         const paginas = {};
         for (const lado of lados) paginas[lado] = await abrir(browser, lado, dpr);
         try {
@@ -208,6 +214,17 @@ try {
                 emitir({ raster, dpr, ...caso, ...r });
                 continue;
               }
+              if (fotos) {
+                const p = paginas.depois, imagens = [];
+                const pose = await chamar(p, "preparar", entrada);
+                for (const args of cenas) imagens.push(await chamar(p, "imagem", ...args));
+                const resultado = { ...pose, imagens };
+                if (op.acao === "gravar-pixels") referencia[id] = resultado;
+                else assert.deepEqual(resultado, referencia[id], id);
+                casosDaReferencia++;
+                emitir({ id, imagens: imagens.length });
+                continue;
+              }
               for (let rodada = 1; rodada <= repeticoes; rodada++) for (const lado of rodada % 2 ? lados : [...lados].reverse()) {
                 const cargaAntes = loadavg();
                 const p = paginas[lado]; await p.bringToFront();
@@ -216,6 +233,9 @@ try {
                 if (op.acao === "fontes") {
                   await chamar(p, "medir", 0, aquecer);
                   r = { fontes: await chamar(p, "fontes", quadros) };
+                } else if (op.acao === "preparo") {
+                  const amostras = await chamar(p, "medirPreparo", quadros, aquecer);
+                  r = Object.fromEntries(Object.entries(amostras).map(([nome, valores]) => [nome, resumo(valores)]));
                 } else if (op.acao === "perfil") {
                   await chamar(p, "medir", 0, aquecer, op.mover);
                   r = await perfilar(p, id + "-" + lado);
@@ -233,4 +253,8 @@ try {
     } finally { await browser.close(); }
   }
 } finally { servidor.close(); }
+if (fotos && op.acao !== "pixels") {
+  assert(casosDaReferencia, "Nenhum caso de pixels executado");
+  if (op.acao === "gravar-pixels") await writeFile(op.referencia, JSON.stringify(referencia, null, 2) + "\n");
+}
 if (falhouPixels) process.exitCode = 1;

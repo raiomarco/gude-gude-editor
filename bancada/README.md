@@ -312,3 +312,24 @@ taskset -c 2 node bancada/desenho.mjs --base d2f2987 --alvo ALVO --acao pixels \
   --raster gpu --pistas cima1,cima4 --bolinhas 1000 --cameras toda,perto --dpr 1,2
 taskset -c 2 node bancada/queda/pixels.mjs comparar ALVO bancada/referencia-d2f2987-queda-pixels.json --worker
 ```
+
+## Rodada 4 — v2.7
+
+A bancada parte de `0741412`, a v2.7 pura do Felps. `blocos.js`, `codigo.js`, `desenho.js`, `fisica.js` e `tartaruga.js` são idênticos à v2.5. O conferidor continua usando os quatro arquivos de referência de física da v2.5.
+
+O editor guarda os caminhos de chão, paredes, obstáculos e postes por montagem. Quando a pista está estável e a imagem cabe no limite, o editor reutiliza duas camadas rasterizadas. O Testar 2D usa essas mesmas funções e agrupa as bolinhas no chão por cor. A roda atualiza um alvo de zoom que a câmera segue quadro a quadro. A caixa tracejada acompanha os puxadores da peça girada.
+
+O [recibo da rodada](provas-0741412/README.md) traz as amostras e o resultado de cada prova. Os hashes de imagem usam o relógio e a câmera fixados. O ensaio de cadência do editor usa os eventos de arrastar e de rolar e conta as chamadas que desenharam um quadro.
+
+```sh
+taskset -c 2 node bancada/editor-f16.mjs medir-cadencia V25 V27
+F16_SO_FOTOS=1 F16_REFERENCIA=bancada/referencia-0741412-editor.json \
+  taskset -c 2 node bancada/editor-f16.mjs navegador V27 ALVO
+taskset -c 2 node bancada/desenho.mjs --alvo ALVO --acao conferir-pixels \
+  --referencia bancada/referencia-0741412-desenho.json --raster gpu \
+  --pistas cima1,cima4,pecas-v25,portal-e-encontro --bolinhas 200,1000 \
+  --cameras toda,perto --modos simples,3d --dpr 1,2
+taskset -c 2 node bancada/queda/pixels.mjs comparar ALVO bancada/referencia-0741412-queda-pixels.json
+```
+
+Para regravar os hashes de desenho, use `--acao gravar-pixels --alvo 0741412` com a mesma matriz. Na prova do editor, use os caminhos de dois arquivos extraídos com `git archive 0741412` e grave o campo `visual` da saída no JSON de referência. `F16_FOTOS` guarda os PNGs para inspeção. Use o mesmo Chromium e backend para comparar as imagens.

@@ -76,6 +76,36 @@ export async function medir(quadros, aquecer, mover = false) {
   return { cpu, raf };
 }
 
+export async function medirPreparo(quadros, aquecer) {
+  const { liberarDesenho } = await import("./desenho.js");
+  const texturas = [], atlas = [], miniaturas = [];
+  const mini = document.createElement("canvas");
+  mini.width = 256; mini.height = 144;
+  const g = mini.getContext("2d");
+  const pista = teste.pista;
+  for (let i = -aquecer; i < quadros; i++) {
+    await proximoQuadro();
+    const inicio = performance.now();
+    const d = criarDesenho(pista, { ...VISUAL_PADRAO, tema: pista.tema });
+    // Lê um pixel de cada textura para incluir seu custo de rasterização.
+    for (const c of [d.texturaDoChao, d.texturaDoCenario, d.manchasDoChao]) c?.getContext("2d").getImageData(0, 0, 1, 1);
+    const texturasMs = performance.now() - inicio;
+    liberarDesenho(d);
+    mini.width = 256;
+    const inicioMini = performance.now();
+    desenharPistaPequena(g, pista, 256, 144, 6, pista);
+    g.getImageData(0, 0, 256, 144);
+    const miniaturasMs = performance.now() - inicioMini;
+    const zoom = i % 2 ? 0.85 : 1.025;
+    const inicioAtlas = performance.now();
+    teste.cam.zoom = zoom;
+    desenhar(.375, 1800);
+    const atlasMs = performance.now() - inicioAtlas;
+    if (i >= 0) { texturas.push(texturasMs); atlas.push(atlasMs); miniaturas.push(miniaturasMs); }
+  }
+  return { texturas, atlas, miniaturas };
+}
+
 export async function imagem(fracao, agora, dx, dy, zoom, quadros) {
   Object.assign(teste.cam, { x: cam.x + dx, y: cam.y + dy, zoom: cam.zoom * zoom });
   // O orçamento de ladrilhos usa o relógio da máquina. Nas fotos,
