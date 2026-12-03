@@ -41,6 +41,72 @@ O Top 10 aparece nos comentários que explicam esse caminho.
   geometria ainda de pé. Essa vista do editor não recebe `d.queda` e o
   recorte na bancada não anima tremor nem fade.
 
+### Medições no Chromium
+
+Foram 36 corridas no Chromium 157.0.8103.38, com ANGLE/Vulkan e GeForce RTX
+4090 Laptop. A primeira rodada usou a reserva das CPUs 16–17. As duas
+seguintes rodaram em paralelo, uma na CPU 16 e outra na 17, com GPU
+compartilhada. Cada par de controle e queda usou a mesma afinidade.
+O processo Node que dirige a coleta ficou na CPU 18.
+[Dados com afinidade e assinaturas](medicoes-chromium.jsonl).
+
+#### Física
+
+Os tempos estão em ms, exceto a posição do primeiro corte em passos.
+Cada célula é a mediana de três rodadas. O minuto contém 3.600 passos.
+A média do minuto com queda inclui a redução da população viva.
+
+| Pista | Bolinhas | Queda | n | T0 | Pior passo no 1º s | Média/p99/pior do minuto | 1º corte, passo/ms | p99/pior corte |
+|---|---:|---|---:|---:|---:|---|---|---|
+| cima4 | 0 | controle | 3 | 0,00 | 0,90 | 0,07 / 0,80 / 4,00 | — | — |
+| cima4 | 0 | ligada | 3 | 0,00 | 12,60 | 0,29 / 5,30 / 19,30 | 13 / 12,60 | 12,60 / 19,20 |
+| cima4 | 1000 | controle | 3 | 15,40 | 58,20 | 16,93 / 51,70 / 181,20 | — | — |
+| cima4 | 1000 | ligada | 3 | 15,40 | 67,90 | 10,41 / 52,00 / 107,80 | 13 / 17,60 | 17,60 / 21,90 |
+| longa | 0 | controle | 3 | 0,00 | 2,60 | 0,03 / 0,70 / 4,70 | — | — |
+| longa | 0 | ligada | 3 | 0,00 | 21,20 | 0,39 / 10,50 / 23,20 | 18 / 21,20 | 21,20 / 23,20 |
+| longa | 1000 | controle | 3 | 7,10 | 14,90 | 9,04 / 15,20 / 56,00 | — | — |
+| longa | 1000 | ligada | 3 | 11,30 | 30,80 | 5,18 / 19,40 / 31,20 | 18 / 19,70 | 17,50 / 19,70 |
+| diagonal | 0 | controle | 3 | 0,00 | 0,10 | 0,01 / 0,10 / 1,00 | — | — |
+| diagonal | 0 | ligada | 3 | 0,00 | 17,00 | 0,12 / 2,30 / 17,00 | 18 / 17,00 | 12,20 / 17,00 |
+| diagonal | 1000 | controle | 3 | 4,40 | 13,90 | 3,37 / 4,90 / 14,00 | — | — |
+| diagonal | 1000 | ligada | 3 | 4,70 | 17,70 | 2,60 / 8,20 / 20,20 | 18 / 12,50 | 7,90 / 12,50 |
+
+#### Desenho
+
+Cada célula mostra **p50 / p95 / p99 em ms · quadros acima de 16,67 ms**,
+com a mediana das três rodadas. Cada rodada amostra 60 quadros por vista.
+Nessa contagem, o p99 calculado por posto coincide com o maior tempo da
+rodada. Os quadros amostrados do 3D com queda excederam 16,67 ms nas duas
+câmeras das três pistas, nas duas lotações. A conclusão vale para o
+agendador, a cadência e a máquina da bancada.
+
+| Pista | Bolinhas | Vista | Controle | Queda | n controle/queda |
+|---|---:|---|---|---|---:|
+| cima4 | 0 | 3d/toda | 12,10 / 45,60 / 57,80 · 9 | 2294,70 / 3128,60 / 3351,80 · 60 | 3/3 |
+| cima4 | 0 | 3d/segue | 88,30 / 148,40 / 197,00 · 60 | 2142,20 / 2704,20 / 2922,70 · 60 | 3/3 |
+| cima4 | 0 | simples/toda | 20,10 / 23,40 / 46,60 · 54 | 7,30 / 22,70 / 26,30 · 8 | 3/3 |
+| cima4 | 0 | simples/segue | 19,70 / 24,90 / 43,30 · 51 | 6,30 / 23,00 / 30,90 · 7 | 3/3 |
+| cima4 | 1000 | 3d/toda | 34,50 / 72,40 / 87,60 · 56 | 2503,90 / 3381,20 / 4399,10 · 60 | 3/3 |
+| cima4 | 1000 | 3d/segue | 68,60 / 119,30 / 156,40 · 60 | 2294,40 / 3510,00 / 4456,40 · 60 | 3/3 |
+| cima4 | 1000 | simples/toda | 18,80 / 35,70 / 43,10 · 55 | 9,10 / 32,10 / 35,20 · 13 | 3/3 |
+| cima4 | 1000 | simples/segue | 18,70 / 37,00 / 43,50 · 55 | 8,40 / 29,40 / 34,90 · 13 | 3/3 |
+| longa | 0 | 3d/toda | 4,60 / 6,60 / 12,00 · 0 | 2094,30 / 2874,10 / 3476,80 · 60 | 3/3 |
+| longa | 0 | 3d/segue | 84,40 / 126,50 / 140,20 · 60 | 1959,10 / 2660,70 / 2905,00 · 60 | 3/3 |
+| longa | 0 | simples/toda | 56,00 / 62,80 / 85,40 · 60 | 20,90 / 68,00 / 84,00 · 35 | 3/3 |
+| longa | 0 | simples/segue | 55,20 / 60,90 / 71,10 · 60 | 19,60 / 62,00 / 78,20 · 33 | 3/3 |
+| longa | 1000 | 3d/toda | 8,60 / 15,80 / 44,90 · 2 | 1551,20 / 2140,30 / 2263,00 · 60 | 3/3 |
+| longa | 1000 | 3d/segue | 69,60 / 111,00 / 162,50 · 60 | 1394,00 / 1847,30 / 2022,00 · 60 | 3/3 |
+| longa | 1000 | simples/toda | 46,30 / 61,10 / 83,10 · 60 | 14,30 / 54,80 / 71,60 · 28 | 3/3 |
+| longa | 1000 | simples/segue | 45,10 / 62,70 / 77,80 · 60 | 13,80 / 54,50 / 86,20 · 27 | 3/3 |
+| diagonal | 0 | 3d/toda | 3,90 / 7,10 / 9,70 · 0 | 1439,20 / 1861,90 / 2079,00 · 60 | 3/3 |
+| diagonal | 0 | 3d/segue | 29,30 / 56,70 / 84,90 · 58 | 1438,90 / 1957,10 / 2322,90 · 60 | 3/3 |
+| diagonal | 0 | simples/toda | 0,50 / 0,80 / 3,10 · 0 | 0,40 / 1,00 / 5,50 · 0 | 3/3 |
+| diagonal | 0 | simples/segue | 0,40 / 0,80 / 2,60 · 0 | 0,30 / 0,80 / 10,10 · 0 | 3/3 |
+| diagonal | 1000 | 3d/toda | 9,00 / 21,50 / 26,40 · 4 | 1684,20 / 2356,90 / 2682,90 · 60 | 3/3 |
+| diagonal | 1000 | 3d/segue | 30,00 / 61,70 / 72,70 · 58 | 1698,90 / 2361,20 / 2778,80 · 60 | 3/3 |
+| diagonal | 1000 | simples/toda | 0,90 / 1,30 / 2,60 · 0 | 0,70 / 1,90 / 5,30 · 0 | 3/3 |
+| diagonal | 1000 | simples/segue | 0,70 / 0,90 / 2,50 · 0 | 0,60 / 1,80 / 6,20 · 0 | 3/3 |
+
 ### Onde o trabalho se concentra
 
 No início da Maratona vazia, foram perfilados sete quadros com queda. Na
