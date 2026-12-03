@@ -17,6 +17,32 @@ passo completo da corrida. Os números históricos da 1.95 vêm do README
 da F5 no commit `58023c0`, com cinco pares na CPU 22. As diferenças entre
 rodadas incluem a geometria, a carga do surge e a CPU usada.
 
+### Desempenho e determinismo
+
+Cada célula mostra **p50 / p99 em ms na 1.95 → v2.0**. São medianas dos
+percentis calculados por processo. [Dados das 96 corridas](medicoes-v2.jsonl).
+
+| Pista | Bolinhas | 0.14.0 | 0.21.0 estável | 0.21.0 SIMD | 0.21.0 deterministic |
+|---|---:|---|---|---|---|
+| cima1 | 200 | 1,095 / 7,557 → 1,294 / 9,340 | 0,581 / 13,289 → 0,647 / 15,078 | 0,588 / 13,802 → 0,584 / 14,466 | 0,612 / 13,091 → 0,731 / 13,054 |
+| cima1 | 1000 | 6,065 / 13,235 → 7,573 / 19,332 | 3,534 / 7,910 → 3,892 / 11,799 | 3,025 / 6,412 → 3,474 / 12,451 | 3,747 / 8,066 → 4,118 / 11,954 |
+| cima2 | 200 | 1,058 / 1,813 → 1,487 / 2,274 | 0,614 / 2,396 → 0,699 / 1,507 | 0,529 / 2,314 → 0,591 / 1,242 | 0,657 / 2,386 → 0,721 / 1,359 |
+| cima2 | 1000 | 6,193 / 10,513 → 6,882 / 15,289 | 3,530 / 6,562 → 4,401 / 9,087 | 2,996 / 5,074 → 3,436 / 6,412 | 3,895 / 6,714 → 4,593 / 8,238 |
+| cima3 | 200 | 1,358 / 8,709 → 1,390 / 8,276 | 0,734 / 8,420 → 0,838 / 8,605 | 0,677 / 7,740 → 0,800 / 6,840 | 0,812 / 8,797 → 0,894 / 8,179 |
+| cima3 | 1000 | 7,729 / 12,071 → 8,862 / 12,838 | 4,178 / 7,254 → 5,281 / 8,124 | 4,053 / 6,431 → 4,864 / 9,991 | 4,819 / 8,660 → 5,495 / 9,375 |
+| cima4 | 200 | 3,306 / 13,194 → 3,436 / 15,508 | 1,297 / 16,083 → 1,436 / 12,111 | 1,350 / 15,289 → 1,716 / 13,550 | 1,545 / 16,669 → 1,514 / 10,007 |
+| cima4 | 1000 | 16,946 / 23,676 → 16,879 / 25,849 | 8,421 / 12,134 → 9,112 / 13,777 | 7,733 / 12,420 → 9,520 / 16,313 | 9,352 / 13,127 → 9,449 / 20,301 |
+
+Na Maratona com 1.000 bolinhas, a 0.21.0 estável reduziu p50 de 16,879 para
+9,112 ms e p99 de 25,849 para 13,777 ms. No Circuito Espacial com 200, o p99
+subiu nas três variantes 0.21.0, embora o p50 tenha caído.
+
+A 0.14.0 com o editor intacto deu `IGUAL` nos oito casos oficiais do
+conferidor da v2.0. Os builds 0.21.0 repetiram a assinatura final nas três
+rodadas e coincidiram entre si nos oito cenários. As oito assinaturas
+diferiram da 0.14.0. Nenhuma das 96 corridas deixou posições inválidas.
+A troca continua sendo uma medição isolada do motor.
+
 ### Reprodução
 
 ```sh
