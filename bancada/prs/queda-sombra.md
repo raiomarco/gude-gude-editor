@@ -29,14 +29,18 @@ O agendador da R3 é uma **suposição sobre o `corrida.js` fechado**. Os cortes
 
 Em milissegundos, com 3.600 quadros por versão e rodada. P95 e p99 são as medianas por rodada e o pior quadro é o máximo observado. Cada linha usa pares A/B concluídos.
 
+A coleta foi interrompida após 36 das 96 corridas planejadas. A Longa com 1.000 bolinhas e parte das repetições ficaram pendentes. [Tempos de cada quadro nas corridas concluídas](../queda/quadros-sombra.jsonl.gz)
+
 <!-- tabela-tempos:inicio -->
 
 | Pista | Bolinhas | Câmera | Pares | p95 | p99 | Pior quadro |
 |---|---:|---|---:|---:|---:|---:|
 | Maratona | 0 | Toda | 2 | 466,4 → 210,5 | 667,5 → 337,6 | 1.200,5 → 663,7 |
-| Maratona | 0 | Segue | 1 | 573,8 → 341,7 | 740,4 → 689,7 | 1.013,4 → 3.272,1 |
-| Maratona | 1000 | Toda | 1 | 439,5 → 178,4 | 560,9 → 280,0 | 846,8 → 442,5 |
+| Maratona | 0 | Segue | 2 | 500,6 → 245,9 | 623,9 → 466,8 | 1.013,4 → 3.272,1 |
+| Maratona | 1000 | Toda | 2 | 437,2 → 176,9 | 572,0 → 277,6 | 1.037,9 → 442,5 |
 | Maratona | 1000 | Segue | 1 | 423,7 → 156,8 | 556,9 → 262,6 | 884,5 → 477,3 |
+| Longa | 0 | Toda | 1 | 325,0 → 152,1 | 415,6 → 254,1 | 533,7 → 371,9 |
+| Longa | 0 | Segue | 1 | 362,4 → 127,6 | 414,5 → 257,1 | 621,7 → 387,3 |
 | Diagonal | 0 | Toda | 1 | 312,0 → 46,9 | 343,2 → 230,8 | 446,1 → 328,4 |
 | Diagonal | 0 | Segue | 1 | 357,2 → 76,2 | 429,8 → 286,4 | 1.012,2 → 508,2 |
 | Diagonal | 1000 | Toda | 1 | 332,0 → 61,1 | 438,5 → 252,6 | 621,4 → 355,6 |
@@ -71,6 +75,8 @@ taskset -c 18 node bancada/queda/cadencia-sombra.mjs --saida sombra.jsonl --cama
 taskset -c 18 node bancada/queda/cadencia-sombra.mjs --saida pixels.jsonl --prova --dpr 1,2 --bolinhas 1000 --repeticoes 1 --pistas cima1,cima4 --quadros 480
 taskset -c 18 node bancada/queda/cadencia-sombra.mjs --saida pixels.jsonl --prova --dpr 1,2 --bolinhas 1000 --repeticoes 1 --pistas longa,diagonal --quadros 140 --janelas
 ```
+
+Para retomar a matriz, extraia `quadros-sombra.jsonl.gz` para `quadros.jsonl` e acrescente `--retomar` ao primeiro comando.
 
 Para conferir física, rode `bancada/conferir.mjs comparar` com a candidata e as três referências `referencia-6e572f1*.json` de `bancada-2.0`, além de `referencia-6e572f1-queda.json` com o conferidor F21 (`9e2a371`).
 
