@@ -7,7 +7,7 @@ const modulo = (lado, nome) => import("/" + lado + "/" + nome);
 const lerPista = async nome => (await fetch("/pistas/" + nome + ".json")).json();
 
 export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, janelas, navegador, aquecimento,
-  comparar, semQueda, cameraFracionaria, zoomMovel, orcamentoVariavel, trilha }) {
+  comparar, semQueda, cameraFracionaria, zoomMovel, orcamentoVariavel, trilha, visual }) {
   const { F, pista, sim, agenda, preparo } = await prepararQueda(f => modulo("base", f), lerPista, id, n);
   sim.bolinhas.forEach(b => { b.skin = 1 + b.id % 5; });
   const lados = prova ? comparar : [lado];
@@ -21,7 +21,7 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
     canvas.height = altura * dpr;
     canvas.style.cssText = `width:${largura}px;height:${altura}px;display:block`;
     document.body.append(canvas);
-    const d = D.criarDesenho(pista, { tema: pista.tema });
+    const d = D.criarDesenho(pista, { tema: pista.tema, ...visual });
     telas.push({ d, ctx: canvas.getContext("2d"), desenhar: D.desenharQuadro });
   }
   const medirTela = (t, agora, queda, fracao) => {
@@ -76,7 +76,9 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
   F.largar(sim);
   const quadros = [], pixels = [];
   const ler = prova && new OffscreenCanvas(largura * dpr, altura * dpr).getContext("2d", { willReadFrequently: true });
-  const amostra = prova && momentosDaProva(agenda.cortes, limite);
+  const amostra = prova && (semQueda
+    ? new Map([1, 12, 30, 60, 90, limite].filter(passo => passo <= limite).map(passo => [passo, "sem queda"]))
+    : momentosDaProva(agenda.cortes, limite));
   const ultimasJanelas = janelas && new Set([...amostra.keys()].flatMap(passo =>
     Array.from({ length: 4 }, (_, i) => passo - i)));
   const [w, h] = [largura * dpr, altura * dpr];
@@ -119,7 +121,7 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
   }
   const camada = telas[0].d.sombraDaPlataforma.canvas;
   const resultado = { id, n, vista, lado, dpr, limite, preparo, t0, quadros, pixels,
-    ...(prova && { comparar, semQueda, cameraFracionaria, zoomMovel, orcamentoVariavel, ...(trilha && { ordem }) }),
+    ...(prova && { comparar, semQueda, cameraFracionaria, zoomMovel, orcamentoVariavel, visual, ...(trilha && { ordem }) }),
     assinatura: F.assinatura(sim), caidos: [...agenda.caidos], camada: [camada.width, camada.height],
     eventos: { chegadas: sim.chegaram.map(b => [b.id, b.tempo]), quedas: sim.quedas } };
   F.liberar(sim);
