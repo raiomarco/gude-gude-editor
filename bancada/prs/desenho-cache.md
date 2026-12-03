@@ -1,4 +1,14 @@
-# Reutiliza caminhos e imagens no desenho
+# Reaproveita texturas, atlas e miniaturas
+
+## Rodada 4 — v2.7
+
+Base `0741412`. Atualizado no fork em `c772c8a`. O Testar 2D mantém as camadas de chão e paredes e as bolinhas agrupadas por cor da v2.7. O PR reaproveita as texturas entre desenhos, guarda os atlas dos dois últimos níveis de zoom e guarda as miniaturas dos cartões e dos temas.
+
+**A/B.** Na Maratona com 1.000 bolinhas e DPR 1, o preparo 3D repetido passou de 29,11 para 23,32 ms. Alternar os dois níveis de zoom passou de 24,90 para 9,96 ms por quadro. Repintar e ler a mesma miniatura passou de 34,05 para 0,12 ms. São medianas de três pares de tomadas. Na Cima1, foram 10,22 → 7,04 ms, 23,49 → 10,60 ms e 0,90 → 0,13 ms.
+
+**Prova.** 448 quadros no 2D e no 3D e 32 miniaturas com cache frio e quente, idênticos à v2.7 em DPR 1 e 2. As amostras estão em `bancada/provas-0741412/` na branch `bancada-2.7`.
+
+**Reversão.** `git revert c772c8a`.
 
 ## Rodada 3 — v2.5
 

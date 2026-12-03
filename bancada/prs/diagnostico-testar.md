@@ -1,5 +1,11 @@
 # Recupera o Testar quando o canvas ou o 3D falha
 
+## Rodada 4 — v2.7
+
+Revalidado na v2.7. Recomeçar durante a carga iniciou uma simulação em vez de duas. A ausência de WebAssembly evitou a importação do Rapier e uma falha no quadro 3D recuperou o 2D. Os códigos, as montagens e os três PNGs do editor coincidiram.
+
+Dados e comandos em `bancada/provas-0741412/` na branch `bancada-2.7`.
+
 ## Rodada 3 — v2.5
 
 Base `d2f2987`. **Complementar.** Atualizado no fork em `7e14183`.

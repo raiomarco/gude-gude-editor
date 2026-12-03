@@ -1,5 +1,11 @@
 # Reaproveita a rampa quando um bloco cai
 
+## Rodada 4 — v2.7
+
+Base v2.7 sem mudança relevante para este PR. O conferidor reproduziu as assinaturas e o estado da física nos casos de portal, Apocalipse, bumper e caixa e na largada do checkpoint da Maratona.
+
+Dados e comandos em `bancada/provas-0741412/` na branch `bancada-2.7`.
+
 ## Rodada 3 — v2.5
 
 Base `d2f2987`. **Complementar.** Atualizado no fork em `47051c9`.

@@ -1,5 +1,11 @@
 # Reaproveita a montagem ao abrir, gerar e testar uma pista
 
+## Rodada 4 — v2.7
+
+Revalidado na v2.7. Mediana de 16,5 → 9,9 ms para ler e abrir uma pista de 200 peças. Abrir faz uma montagem em vez de duas e Testar reaproveita a montagem. Os códigos, as montagens, os três PNGs e os fluxos coincidiram.
+
+Dados e comandos em `bancada/provas-0741412/` na branch `bancada-2.7`.
+
 ## Rodada 3 — v2.5
 
 Base `d2f2987`. **Complementar.** Atualizado no fork em `93faaa5`.

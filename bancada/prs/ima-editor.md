@@ -1,5 +1,11 @@
 # Reaproveita as pontas dos blocos parados durante o arrasto
 
+## Rodada 4 — v2.7
+
+Revalidado na v2.7. Mediana de 4,71 → 0,16 ms por chamada do ímã com 200 peças. Os códigos, as montagens, os três PNGs do arrasto e os fluxos do editor coincidiram.
+
+Dados e comandos em `bancada/provas-0741412/` na branch `bancada-2.7`.
+
 ## Rodada 3 — v2.5
 
 Base `d2f2987`. **Complementar.** Atualizado no fork em `d099734`.
