@@ -14,6 +14,10 @@ percebido. A bancada mede as pistas e câmeras descritas abaixo.
 Os experimentos da 1.95 ficam em `exp/parede-sem-soluco` (`a764b20`) e
 `exp/mapa-caindo` (`0b22fd2`).
 
+A projeção de progresso pública ordena os checkpoints no Testar. Na v2.0,
+o caminho também segue do portal azul ao trecho de pouso do portal rosa.
+O Top 10 aparece nos comentários que explicam esse caminho.
+
 ### Agendador de laboratório
 
 - **Suposição sobre o jogo fechado.** O primeiro ganhador inicia 60 s de
