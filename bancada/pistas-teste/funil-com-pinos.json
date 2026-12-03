@@ -1,0 +1,10 @@
+{
+  "nome": "Teste do funil com pinos e boca retangular",
+  "modo": "cima",
+  "blocos": [
+    { "id": 1, "tipo": "comeco" },
+    { "id": 2, "tipo": "funil3d", "params": { "mira": 0, "pinos": 3, "saida": 45 } },
+    { "id": 3, "tipo": "reta", "params": { "comprimento": 300 } },
+    { "id": 4, "tipo": "final" }
+  ]
+}
