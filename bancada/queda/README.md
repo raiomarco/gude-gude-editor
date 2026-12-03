@@ -45,6 +45,7 @@ ladrilhos e 277,7 ms na sobreposição de queda e tremor. Seguindo a frente,
 foram 42,5 ms nos ladrilhos e 156,1 ms na sobreposição. As chamadas são
 aninhadas. O perfil cobre parte do quadro (p50 de 2.230,1 ms e 1.973,2 ms
 nessas duas vistas). A contribuição dos demais trechos ficou sem atribuição.
+[Dados do perfil](perfil-desenho.jsonl).
 
 Na física, a implementação pública monta listas de vértices da pista
 inteira no momento de cada corte. Na Maratona, são 3.909.125 entradas
@@ -58,7 +59,7 @@ O conferidor da R2 deu `IGUAL` nos oito casos oficiais, oito extras e dez
 de estresse. O extra Apocalipse exercita a remoção de nove blocos. No
 agendador de bancada, base e candidata bateram nas 3.601 assinaturas por
 pista e na lista ordenada de quedas, chegadas e blocos removidos, com
-1.000 bolinhas na Maratona, na Longa e na Diagonal.
+1.000 bolinhas na Maratona, na Longa e na Diagonal. [Hashes da prova](prova-fisica.json).
 
 ### Candidata de física
 
