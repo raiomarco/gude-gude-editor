@@ -178,7 +178,7 @@ function pontasSoltas(todas) {
 // cortava reto a sombra na divisa entre dois blocos.)
 const ALCANCE_DA_SOMBRA = 48;
 let camadaDasPontas = null;
-function desenharRampa(ctx, pista, indices, pisos) {
+function desenharRampa(ctx, pista, indices, pisos, ladrilho) {
   if (!indices.length) return;
   // PONTA DA PAREDE (28/11, o usuário viu uma "sombra estranha" na entrada
   // das pontes): com a ponta redonda inteira, onde a parede ACABA (o chão
@@ -234,7 +234,7 @@ function desenharRampa(ctx, pista, indices, pisos) {
     if (!porLinha.has(linha)) porLinha.set(linha, []);
     porLinha.get(linha).push(i);
   }
-  const queEsmaecem = [...porLinha].map(([linha, lista]) => [montarGrupos(lista), daPista.pontasDaLinha.get(linha).filter(([, , s0]) =>
+  const queEsmaecem = [...porLinha].map(([linha, lista]) => [lista, montarGrupos(lista), daPista.pontasDaLinha.get(linha).filter(([, , s0]) =>
     lista.some((i) => Math.min(Math.abs(daPista.distancias[i][0] - s0), Math.abs(daPista.distancias[i][1] - s0)) <= PERTO_DA_PONTA))]);
   // a faixa do lado de dentro de uma linha de parede (passa ALCANCE_DA_SOMBRA
   // das pontas, na direção dela)
@@ -344,7 +344,25 @@ function desenharRampa(ctx, pista, indices, pisos) {
     g.restore();
   };
   for (const [lado, linhas, fechada] of emPedacos(grupos)) desenharPedaco(g, lado, linhas, fechada);
-  for (const [gruposDaLinha, soltas] of queEsmaecem) {
+  for (const [indicesDaLinha, gruposDaLinha, soltas] of queEsmaecem) {
+    let x = 0, y = 0, direita = W, baixo = H;
+    if (ladrilho) {
+      // (03/12: cada ponta copiava uma tela inteira no modo "darken".
+      // Fora dos traços a camada é branca, que não escurece nada. Copia
+      // só os pixels dos traços, com a folga das pontas redondas.)
+      let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      for (const i of indicesDaLinha) {
+        const [a, b, c, d] = pista.paredes[i];
+        x1 = Math.min(x1, a, c); y1 = Math.min(y1, b, d);
+        x2 = Math.max(x2, a, c); y2 = Math.max(y2, b, d);
+      }
+      const R = RAMPA_VISUAL.faixa;
+      x = Math.max(0, Math.floor((x1 - R) * T.a + T.e) - 1);
+      y = Math.max(0, Math.floor((y1 - R) * T.d + T.f) - 1);
+      direita = Math.min(W, Math.ceil((x2 + R) * T.a + T.e) + 1);
+      baixo = Math.min(H, Math.ceil((y2 + R) * T.d + T.f) + 1);
+      if (direita <= x || baixo <= y) continue;
+    }
     const h = camadaLimpa();
     for (const [lado, linhas, fechada] of emPedacos(gruposDaLinha)) desenharPedaco(h, lado, linhas, fechada);
     // o degradê: branco (sem sombra) chegando aos poucos até a ponta
@@ -357,7 +375,10 @@ function desenharRampa(ctx, pista, indices, pisos) {
     }
     g.save();
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "darken";
-    g.drawImage(camadaDasPontas, 0, 0);
+    if (ladrilho) {
+      const w = direita - x, altura = baixo - y;
+      g.drawImage(camadaDasPontas, x, y, w, altura, x, y, w, altura);
+    } else g.drawImage(camadaDasPontas, 0, 0);
     g.restore();
   }
   // a camada no chão: só onde há chão COMO ELE APARECE (o polígono + a
@@ -1447,7 +1468,7 @@ function desenharPlataforma(d, ctx, zoom, pula, janela) {
     if (fora || so !== undefined) ctx.restore();
   }
   // A rampa junto das paredes (o chão escurecendo até a parede)
-  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos);
+  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos, !!janela && so === undefined);
   // FUNIL 3D: a bacia afundando, o buraco e a boca da saída
   if (pista.funis && pista.funis.length && !pula.has("piso")) desenharFunis(ctx, d, janela, alto);
   // A chegada (no piso)
