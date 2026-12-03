@@ -11,7 +11,7 @@ function resumo(tempos) {
     max: p(1), acima16: tempos.filter((ms) => ms > 16.67).length };
 }
 
-export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, desenho = true, prova = false, limite = 0 }) {
+export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, prova = false, limite = 0 }, progresso = () => {}) {
   const F = await imp("fisica.js"), B = await imp("blocos.js");
   const R = (await imp("rapier2d-compat-0.14.0.es.js")).default;
   await R.init();
@@ -31,7 +31,7 @@ export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, dese
   if (sim.faltaram) throw Error(`Faltaram ${sim.faltaram} bolinhas`);
   const agenda = agendar(analise, B, F.PASSO), preparo = performance.now() - inicioPreparo;
   const telas = [];
-  if (navegador && desenho) {
+  if (navegador) {
     const D = await imp("desenho.js"), E = await imp("externo.js");
     const { x1, x2, y1, y2 } = pista.caixa, w = 1280, h = 720;
     sim.bolinhas.forEach((b) => { b.skin = 1 + b.id % 5; });
@@ -53,7 +53,7 @@ export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, dese
     }
     for (let i = 0; i < 6; i++) {
       await new Promise(requestAnimationFrame);
-      for (const t of telas) t.desenhar(0, null);
+      for (const t of telas) desenharQuadro(t, prova ? 1_100 + i * 16.67 : 1_100, null, prova);
     }
   }
   F.largar(sim);
@@ -73,16 +73,17 @@ export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, dese
     if (decorrido === 0) partida = depoisCorte - antes;
     if (decorrido > 0) fisica.push(depoisCorte - antes);
     if (prova && decorrido >= 0) estados.push(F.assinatura(sim));
-    if (telas.length && decorrido > 0 && (decorrido - 1) % 30 === 0) {
+    if (telas.length && decorrido > 0 && (decorrido - 1) % 60 === 0) {
       await new Promise(requestAnimationFrame);
       const queda = ligada ? agenda.quadro(sim, decorrido) : null;
       for (const t of telas) {
         const td = performance.now();
-        t.desenhar(k * F.PASSO * 1000, queda);
+        desenharQuadro(t, k * F.PASSO * 1000 + 1_100, queda, prova);
         t.tempos.push(performance.now() - td);
         if (prova) t.pixels.push(hashPixels(t.ctx));
       }
     }
+    if (decorrido > 0 && decorrido % 600 === 0) progresso(decorrido / 60);
   }
   if (!limite && cortes.length !== agenda.cortes.length) throw Error("A agenda não completou os cortes");
   const assinatura = F.assinatura(sim), vivas = sim.bolinhas.filter((b) => b.viva).length;
@@ -90,11 +91,24 @@ export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, dese
     primeiro: resumo(fisica.slice(0, 60)), minuto: resumo(fisica),
     cortes: { total: cortes.length, primeiro: cortes[0], tempos: resumo(cortes.map((c) => c.ms)) },
     desenho: Object.fromEntries(telas.map((t) => [t.modo + "/" + t.vista, resumo(t.tempos)])),
-    assinatura, vivas, ...(prova ? { estados, pixels: telas.map((t) => [t.modo, t.vista, t.pixels]) } : {}),
+    assinatura, vivas, ...(prova ? {
+      estados, pixels: telas.map((t) => [t.modo, t.vista, t.pixels]),
+      eventos: { quedas: sim.quedas, chegadas: sim.chegaram.map((b) => [b.id, b.tempo]) },
+      blocosCaidos: Array.from(agenda.caidos),
+    } : {}),
   };
   F.liberar(sim);
   for (const t of telas) { t.ctx.canvas.width = 1; t.ctx.canvas.remove(); }
   return saida;
+}
+
+function desenharQuadro(tela, agora, queda, prova) {
+  if (!prova) return tela.desenhar(agora - 1_100, queda);
+  // O próprio desenhador consulta o relógio para a cota de ladrilhos.
+  // Para comparar pixels, base e candidata recebem o mesmo relógio.
+  Object.defineProperty(performance, "now", { configurable: true, value: () => agora });
+  try { tela.desenhar(agora - 1_100, queda); }
+  finally { delete performance.now; }
 }
 
 // O editor não expõe d.queda na vista simples. Na bancada ela usa a mesma
