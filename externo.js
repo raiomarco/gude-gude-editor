@@ -480,41 +480,86 @@ function bandeiraNoTeste(cx, cy) {
   for (const b of bandeirasDoTeste(teste.sim)) { const [sx, sy] = naTelaDoTeste(...b.p); if (cx >= sx - 12 && cx <= sx + 70 && cy >= sy - 70 && cy <= sy + 10) return b.qual; }
   return null;
 }
+// (02/12) Guarda os caminhos no mundo: a câmera pode andar à vontade sem
+// remontar ponto por ponto a pista. O chão e o recorte do turbo usam o mesmo caminho.
+const caminhosSimples = new WeakMap();
+const MEIA_SETA_DO_TURBO = 12;
+let pisoSimplesPronto = null;
+function caminhosDaPistaSimples(p) {
+  let c = caminhosSimples.get(p);
+  if (c) return c;
+  const pisos = new Path2D(), paredes = new Path2D(), postes = new Path2D();
+  for (const q of p.pisos) { pisos.moveTo(...q[0]); for (let i = 1; i < q.length; i++) pisos.lineTo(...q[i]); pisos.closePath(); }
+  for (const [x1, y1, x2, y2] of p.paredes) { paredes.moveTo(x1, y1); paredes.lineTo(x2, y2); }
+  for (const [x, y, r] of p.postes) { postes.moveTo(x + r, y); postes.arc(x, y, r, 0, Math.PI * 2); }
+  // (02/12) A caixa cobre a placa e as setas de qualquer fase.
+  const turbos = p.turbos.map((t) => {
+    const [x, y] = t.origem, a = Math.cos(t.angulo), b = Math.sin(t.angulo);
+    const fimX = x + a * t.comprimento, fimY = y + b * t.comprimento;
+    const xs = t.poligono.map((q) => q[0]), ys = t.poligono.map((q) => q[1]);
+    return {
+      t, x1: Math.min(x, fimX, ...xs) - MEIA_SETA_DO_TURBO, x2: Math.max(x, fimX, ...xs) + MEIA_SETA_DO_TURBO,
+      y1: Math.min(y, fimY, ...ys) - MEIA_SETA_DO_TURBO, y2: Math.max(y, fimY, ...ys) + MEIA_SETA_DO_TURBO,
+    };
+  });
+  c = { pisos, paredes, postes, turbos };
+  caminhosSimples.set(p, c);
+  return c;
+}
 // SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
 function desenharSimples(sim, fracao, dpr, agora) {
   const p = teste.pista, paleta = paletaDoTema(p.tema), cam = teste.cam, z = cam.zoom * dpr, w = tela.width, h = tela.height;
+  const caminhos = caminhosDaPistaSimples(p);
+  const dx = w / 2 - cam.x * z, dy = h / 2 - cam.y * z;
+  // (02/12) Em pista grande, guarda o fundo com o piso só quando a câmera
+  // repete o quadro. Mexeu ou mudou o zoom, desenha o chão na posição nova.
+  const cache = pisoSimplesPronto;
+  const guardarPiso = p.pisos.length >= 100 && w * h <= 4_000_000;
+  const mesmoPiso = guardarPiso && cache && cache.p === p && cache.tema === p.tema && cache.ctx === ctx &&
+    cache.w === w && cache.h === h && cache.z === z && cache.dx === dx && cache.dy === dy;
+  const pronto = mesmoPiso && cache.tela;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
-  ctx.fillStyle = css(paleta.terreno); ctx.fillRect(0, 0, w, h);
-  ctx.setTransform(z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z);
+  if (pronto) ctx.drawImage(pronto, 0, 0);
+  else { ctx.fillStyle = css(paleta.terreno); ctx.fillRect(0, 0, w, h); }
+  ctx.setTransform(z, 0, 0, z, dx, dy);
   ctx.lineJoin = "round"; ctx.lineCap = "round";
   ctx.fillStyle = css(paleta.chao); ctx.strokeStyle = css(paleta.chao); ctx.lineWidth = 24;
-  ctx.beginPath();
-  for (const q of p.pisos) { ctx.moveTo(...q[0]); for (let i = 1; i < q.length; i++) ctx.lineTo(...q[i]); ctx.closePath(); }
-  ctx.fill(); ctx.stroke();
+  if (!pronto) {
+    ctx.fill(caminhos.pisos); ctx.stroke(caminhos.pisos);
+    if (mesmoPiso) {
+      const base = document.createElement("canvas");
+      base.width = w; base.height = h;
+      base.getContext("2d").drawImage(ctx.canvas, 0, 0);
+      cache.tela = base;
+    } else {
+      pisoSimplesPronto = guardarPiso ? { p, tema:p.tema, ctx, w, h, z, dx, dy, tela:null } : null;
+    }
+  }
   const segundos = agora / 1000;
-  // (o turbo só aparece onde tem pista: recortado pelo chão — pedido do usuário, 30/11)
-  if (p.turbos.length) { ctx.save(); ctx.beginPath(); for (const q of p.pisos) { ctx.moveTo(...q[0]); for (let i = 1; i < q.length; i++) ctx.lineTo(...q[i]); ctx.closePath(); } ctx.clip(); }
-  for (const t of p.turbos) {
+  // (02/12) Só precisa recortar o chão se alguma placa puder cair na tela.
+  // Com placa na tela, fica o mesmo recorte (o turbo só aparece onde tem pista).
+  const x1 = cam.x - (w / 2 + 2) / z, x2 = cam.x + (w / 2 + 2) / z;
+  const y1 = cam.y - (h / 2 + 2) / z, y2 = cam.y + (h / 2 + 2) / z;
+  let recortou = false;
+  for (const { t, x1: a, x2: b, y1: c, y2: d } of caminhos.turbos) {
+    if (b < x1 || a > x2 || d < y1 || c > y2) continue;
+    if (!recortou) { ctx.save(); ctx.clip(caminhos.pisos); recortou = true; }
     ctx.fillStyle = "rgba(245, 158, 11, 0.40)";
     ctx.beginPath(); t.poligono.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill();
     ctx.save(); ctx.translate(...t.origem); ctx.rotate(t.angulo);
     ctx.fillStyle = "rgba(245, 158, 11, 0.95)";
     const ande = (segundos * 60) % 40;
-    for (let x = 14 + ande - 40; x < t.comprimento - 18; x += 40) { if (x < 6) continue; ctx.beginPath(); ctx.moveTo(x, -12); ctx.lineTo(x + 14, 0); ctx.lineTo(x, 12); ctx.closePath(); ctx.fill(); }
+    for (let x = 14 + ande - 40; x < t.comprimento - 18; x += 40) { if (x < 6) continue; ctx.beginPath(); ctx.moveTo(x, -MEIA_SETA_DO_TURBO); ctx.lineTo(x + 14, 0); ctx.lineTo(x, MEIA_SETA_DO_TURBO); ctx.closePath(); ctx.fill(); }
     ctx.restore();
   }
-  if (p.turbos.length) ctx.restore();
+  if (recortou) ctx.restore();
   ctx.fillStyle = css(paleta.paredeTopo);
   for (const o of p.obstaculos) { ctx.beginPath(); o.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill(); }
   ctx.strokeStyle = css(paleta.paredeTopo); ctx.lineWidth = Math.max(10, 1.5 / cam.zoom);
-  ctx.beginPath();
-  for (const [x1, y1, x2, y2] of p.paredes) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
-  ctx.stroke();
+  ctx.stroke(caminhos.paredes);
   ctx.fillStyle = css(paleta.posteTopo);
-  ctx.beginPath();
-  for (const [x, y, r] of p.postes) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
-  ctx.fill();
+  ctx.fill(caminhos.postes);
   // BUMPER e CAIXA: a caixa só até quebrar; depois, os pedaços (como a física)
   const inteiras = (p.caixas || []).filter((_, i) => !sim.caixas || !sim.caixas[i] || sim.caixas[i].quebrou === null);
   desenharSoltosSimples(ctx, { bumpers: p.bumpers, caixas: inteiras }, paleta, cam.zoom, false);
