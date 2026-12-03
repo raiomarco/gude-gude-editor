@@ -60,6 +60,19 @@ agendador de bancada, base e candidata bateram nas 3.601 assinaturas por
 pista e na lista ordenada de quedas, chegadas e blocos removidos, com
 1.000 bolinhas na Maratona, na Longa e na Diagonal.
 
+### Candidata de física
+
+Tempos em ms. Cada célula mostra a mediana base → candidata em três
+rodadas sem desenho no Node 26.13.1, CPU 18. P99 e pior corte medem a etapa
+de remoção no agendador. A média do minuto inclui o motor inteiro e também
+oscila com a carga do surge. [Dados das 18 corridas](medicoes-cortes-ab.jsonl).
+
+| Pista | Bolinhas | n por variante | 1º corte | p50/p99 dos cortes | Pior corte | Média do minuto |
+|---|---:|---:|---|---|---|---|
+| cima4 | 0 | 3/3 | 11,82 → 5,71 | 1,87 / 11,82 → 0,85 / 3,64 | 24,35 → 5,71 | 0,23 → 0,13 |
+| cima4 | 1000 | 3/3 | 13,75 → 7,14 | 1,96 / 7,37 → 0,79 / 4,10 | 13,75 → 10,08 | 9,89 → 8,10 |
+| longa | 0 | 3/3 | 16,64 → 9,21 | 3,42 / 19,38 → 1,89 / 14,81 | 52,38 → 21,42 | 0,36 → 0,16 |
+
 ### Reprodução
 
 Rode a partir do repositório com Node 26. O argumento `BASE` aponta para uma

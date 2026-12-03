@@ -1,0 +1,29 @@
+[
+  {
+    "pista": "cima4",
+    "bolinhas": 1000,
+    "passo_do_ganhador": 71,
+    "passos_conferidos": 3601,
+    "assinatura_final": "bb6efabf",
+    "sha256_estados_eventos_e_blocos": "d9da64c38c678a3873c27dbb256ea33543392915f30edfa3e5063a4bde51a1ef",
+    "variantes_iguais": true
+  },
+  {
+    "pista": "longa",
+    "bolinhas": 1000,
+    "passo_do_ganhador": 71,
+    "passos_conferidos": 3601,
+    "assinatura_final": "f634fdcf",
+    "sha256_estados_eventos_e_blocos": "a19332192f1365cdcea6d7e00c1126f13e429fdcfa87ea803f4361510d11b195",
+    "variantes_iguais": true
+  },
+  {
+    "pista": "diagonal",
+    "bolinhas": 1000,
+    "passo_do_ganhador": 71,
+    "passos_conferidos": 3601,
+    "assinatura_final": "ab9afffd",
+    "sha256_estados_eventos_e_blocos": "4313f8bcfb1531397617107b72235e5245b29b0075d03974df9c79c0ec40af85",
+    "variantes_iguais": true
+  }
+]
