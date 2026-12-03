@@ -13,6 +13,7 @@ const { values: op } = parseArgs({ options: {
   visual: { type: "string", default: "{}" },
   perfil: { type: "boolean" },
   perfilLadrilhos: { type: "boolean" },
+  perfilRampa: { type: "boolean" },
   semQueda: { type: "boolean" },
   cameraFracionaria: { type: "boolean" },
   zoomMovel: { type: "boolean" },
@@ -33,7 +34,7 @@ const { values: op } = parseArgs({ options: {
   aquecimento: { type: "string", default: "20" },
 } });
 assert(op.saida && process.env.CHROMIUM, "Informe --saida e o CHROMIUM com afinidade das CPUs 16–17.");
-assert(["lotes", "raf"].includes(op.navegador) && [op.perfil, op.perfilLadrilhos, op.prova, op.camada].filter(Boolean).length <= 1);
+assert(["lotes", "raf"].includes(op.navegador) && [op.perfil, op.perfilLadrilhos, op.perfilRampa, op.prova, op.camada].filter(Boolean).length <= 1);
 assert(!(op.janelas || op.trilha || op.orcamentoVariavel) || op.prova, "As janelas, a trilha e o relógio simulado são só para a prova de pixels.");
 assert(!op.prova || op.comparar.split(",").length === 2, "Informe os dois lados da prova em --comparar.");
 assert([op.repeticoes, op.quadros, op.aquecimento, op.daRodada].every(v => /^\d+$/.test(v)) && +op.repeticoes > 0 && +op.quadros > 0);
@@ -57,12 +58,13 @@ async function fonte(caminho) {
   else if (lado === "pistas") texto = await readFile("bancada/pistas-estresse/" + arquivo, "utf8");
   else {
     const ref = arquivo !== "desenho.js" ? "6e572f1" :
-      { base: "6e572f1", sombra: "c6d4a33", candidata: null, ladrilhos: "pr/queda-ladrilhos" }[lado];
+      { base: "6e572f1", sombra: "c6d4a33", candidata: null, f23: "e0cadbd", isolada: "pr/queda-rampa", ladrilhos: "pr/queda-ladrilhos" }[lado];
     assert.notEqual(ref, undefined, lado);
     texto = ref ? git("show", ref + ":" + arquivo) : await readFile(arquivo, "utf8");
     if (arquivo === "desenho.js") {
       if (op.perfil) texto = instrumentar(texto);
-      if (op.perfilLadrilhos) texto = instrumentarLadrilhos(instrumentar(texto));
+      if (op.perfilLadrilhos || op.perfilRampa) texto = instrumentarLadrilhos(instrumentar(texto));
+      if (op.perfilRampa && lado === "f23") texto = instrumentarRampa(texto);
       if (op.trilha) {
         const inicio = "function copiarLadrilho(ctx, t, z) {";
         assert(texto.includes(inicio));
@@ -73,6 +75,45 @@ async function fonte(caminho) {
   }
   fontes.set(caminho, texto);
   return texto;
+}
+
+function instrumentarRampa(texto) {
+  const de = texto.indexOf("function desenharRampa("), ate = texto.indexOf("// ---------- Cores", de);
+  assert(de >= 0 && ate > de);
+  let trecho = texto.slice(de, ate);
+  const trocar = (a, b) => {
+    assert(trecho.includes(a), a);
+    trecho = trecho.replace(a, b);
+  };
+  const medir = (nome, a, b) => {
+    trocar(a, `const t${nome} = performance.now(); ${a}`);
+    trocar(b, `${b} marca("${nome}", t${nome});`);
+  };
+  trocar("if (!indices.length) return;", `if (!indices.length) return;
+  const dados = globalThis.ladrilhoEmGeracao;
+  if (dados) { dados.rampaFina = {}; dados.paredes = indices.length; }
+  const marca = (nome, t) => {
+    if (!dados) return;
+    const s = dados.rampaFina[nome] ||= [0, 0];
+    s[0] += performance.now() - t;
+    s[1]++;
+  };`);
+  medir("PontasDaPista", "const daPista = pontasSoltas(pista.paredes);", "const daPista = pontasSoltas(pista.paredes);");
+  medir("MontarLinhas", "const linhas = linhasDe(paredes).linhas;", "l.fechada = n > 2 && Math.abs(l[0][0] - l[n - 1][0]) < 0.01 && Math.abs(l[0][1] - l[n - 1][1]) < 0.01; }");
+  medir("AgruparELinhas", "const grupos = montarGrupos(indices.filter((i) => !esmaece(i)));", "lista.some((i) => Math.min(Math.abs(daPista.distancias[i][0] - s0), Math.abs(daPista.distancias[i][1] - s0)) <= PERTO_DA_PONTA))]);");
+  medir("RecorteFechado", "if (dentroDaLinha(qx, qy, l))", 'g.clip("evenodd");');
+  trocar("{ g.clip(); return; }", '{ g.clip(); marca("RecorteFechado", tRecorteFechado); return; }');
+  medir("Faixa", "g.beginPath(); for (const l of linhas) faixaDeDentro(g, l, lado);", "faixaDeDentro(g, l, lado);");
+  trocar('marca("Faixa", tFaixa); g.clip();', 'marca("Faixa", tFaixa); const tClip = performance.now(); g.clip(); marca("Clip", tClip);');
+  medir("MontarTraco", "g.beginPath();\n      for (const l of linhas) {", "g.lineWidth = t.largura;");
+  medir("Stroke", 'g.strokeStyle = `rgb(${t.absoluta.map(Math.round).join(", ")})`;', "g.stroke();");
+  medir("LimparPonta", "const h = camadaLimpa();", "const h = camadaLimpa();");
+  medir("Gradiente", "const grad = h.createLinearGradient(", "h.fillStyle = grad;");
+  medir("PintarGradiente", "h.beginPath(); h.arc(x, y, FADE_ANTES", "h.fill();");
+  medir("CopiarPonta", "g.drawImage(telas.pontas, x, y, w, altura, x, y, w, altura);", "g.drawImage(telas.pontas, x, y, w, altura, x, y, w, altura);");
+  medir("MascaraChao", 'm.setTransform(T); encherPiso', "g.drawImage(telas.chao, 0, 0);");
+  medir("CopiarRampa", "ctx.drawImage(telas.rampa, 0, 0);", "ctx.drawImage(telas.rampa, 0, 0);");
+  return texto.slice(0, de) + trecho + texto.slice(ate);
 }
 
 function instrumentarLadrilhos(texto) {
@@ -193,12 +234,12 @@ async function rodar(caso) {
     const resultado = await p.evaluate(async opcoes => {
       const pagina = await import("/bancada/queda/cadencia-sombra-pagina.mjs");
       return opcoes.lado === "camada" ? pagina.rodarCamada(opcoes) : pagina.rodar(opcoes);
-    }, { ...caso, prova: op.prova, janelas: op.janelas, perfil: op.perfil || op.perfilLadrilhos, limite,
+    }, { ...caso, prova: op.prova, janelas: op.janelas, perfil: op.perfil || op.perfilLadrilhos || op.perfilRampa, limite,
       comparar: op.comparar.split(","), semQueda: op.semQueda, cameraFracionaria: op.cameraFracionaria,
       zoomMovel: op.zoomMovel, orcamentoVariavel: op.orcamentoVariavel, trilha: op.trilha,
       navegador: op.navegador, visual: JSON.parse(op.visual), aquecimento: Number(op.aquecimento) });
     await appendFile(op.saida, JSON.stringify({ ...resultado, ...caso, limite, chromium: browser.version(),
-      navegador: op.navegador, cargaAntes, cargaDepois: loadavg() }) + "\n");
+      navegador: op.navegador, semQueda: !!op.semQueda, cargaAntes, cargaDepois: loadavg() }) + "\n");
     console.error(rotulo, "concluiu");
   } finally { await p.close(); }
 }

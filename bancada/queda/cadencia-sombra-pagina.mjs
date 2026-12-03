@@ -82,20 +82,29 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
   const ultimasJanelas = janelas && new Set([...amostra.keys()].flatMap(passo =>
     Array.from({ length: 4 }, (_, i) => passo - i)));
   const [w, h] = [largura * dpr, altura * dpr];
-  let t0 = n ? null : 300;
+  let t0 = n ? null : 300, proximoFoco = 0;
   for (let k = 1; t0 === null || k <= t0 + limite; k++) {
     const inicio = relogio();
     F.passo(sim);
     if (t0 === null && sim.chegaram.length) t0 = sim.passos;
     if (k > 1200 && t0 === null) throw Error("Sem ganhador pelo checkpoint");
     const passo = t0 === null ? -1 : k - t0;
-    const corte = agenda.avancar(sim, F, passo, !semQueda);
+    const avancou = agenda.avancar(sim, F, passo, !semQueda);
+    const corte = avancou && !semQueda;
+    if (avancou) proximoFoco++;
     const msFisica = relogio() - inicio;
     if (passo <= 0 || (ultimasJanelas && !corte && !ultimasJanelas.has(passo))) continue;
     const queda = agenda.quadro(sim, passo);
     if (vista === "segue") {
       const [x, y] = agenda.foco();
       Object.assign(cam, { x, y });
+      if (semQueda && proximoFoco + 1 < agenda.cortes.length) {
+        const inicio = agenda.cortes[proximoFoco - 1]?.fim || 0;
+        const fim = agenda.cortes[proximoFoco].fim;
+        const [a, b] = agenda.cortes[proximoFoco + 1].foco;
+        const t = (passo - inicio) / (fim - inicio);
+        cam.x += (a - x) * t; cam.y += (b - y) * t;
+      }
     }
     if (cameraFracionaria) { cam.x += 0.375; cam.y -= 0.625; }
     if (zoomMovel) cam.zoom = passo % 90 >= 35 && passo % 90 < 60 ? 0.36 : 0.55;
@@ -103,7 +112,7 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
     const fracao = prova && passo % 2 ? 0.375 : 1;
     const tempo = desenhar(k * F.PASSO * 1000, semQueda ? null : queda, fracao, passo);
     if (cameraFracionaria) { cam.x -= 0.375; cam.y += 0.625; }
-    if (!prova) quadros.push({ passo, corte, tremendo: queda.tremendo.length, msFisica, ...tempo });
+    if (!prova) quadros.push({ passo, corte, tremendo: semQueda ? 0 : queda.tremendo.length, msFisica, ...tempo });
     if (amostra?.has(passo)) {
       const [a, b] = telas.map(t => {
         ler.clearRect(0, 0, w, h);
