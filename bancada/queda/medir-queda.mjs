@@ -100,6 +100,7 @@ async function medirPista(id, n, rodada) {
     }
   }
 }
-for (let rodada = 1; rodada <= +repeticoes; rodada++) for (const id of ["cima4", "diagonal", "longa"]) {
+const primeiraRodada = Number(process.env.GUDE_QUEDA_PRIMEIRA_RODADA || 1);
+for (let rodada = primeiraRodada; rodada <= +repeticoes; rodada++) for (const id of ["cima4", "diagonal", "longa"]) {
   for (const n of [0, 1000]) if (incluir.test(`${id}/${n}`)) await medirPista(id, n, rodada);
 }
