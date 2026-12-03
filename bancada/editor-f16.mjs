@@ -87,7 +87,19 @@ async function provarDados() {
     B: await importar(raiz, "blocos.js"), C: await importar(raiz, "codigo.js"),
   })));
   const aritmetico = versoes[0].C.FORMATO_ARITMETICO === 8;
-  if (aritmetico) casos.push(["pecas-v25", JSON.parse(readFileSync(new URL("./pistas-teste/pecas-v25.json", import.meta.url)))]);
+  if (aritmetico) {
+    casos.push(["pecas-v25", JSON.parse(readFileSync(new URL("./pistas-teste/pecas-v25.json", import.meta.url)))]);
+    const codigo = readFileSync(new URL("./pistas-teste/codigo-fora-do-campo.txt", import.meta.url), "utf8");
+    const edicao = versoes.map(({ C }) => {
+      assert.throws(() => C.lerPista(codigo), /tamanho do campo/);
+      const lida = C.lerPista(codigo, { paraEditar: true });
+      assert.equal(lida.grande, true);
+      assert.throws(() => C.codificar(lida.pista, "Bancada"), /tamanho do campo/);
+      return canonico(lida);
+    });
+    for (const texto of edicao) assert.equal(texto, edicao[0]);
+    log({ foraDoCampo: hash(edicao[0]) });
+  }
   for (const [nome, pista] of casos) {
     const codigos = versoes.map(({ C }) => resultado(() => C.codificar(pista, "Bancada")));
     for (const codigo of codigos.slice(1)) assert.deepEqual(codigo, codigos[0], `codificar ${nome}`);
@@ -161,7 +173,7 @@ async function provarNavegador() {
     res.setHeader("Content-Type", ({ ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2" })[ext] || "application/octet-stream");
     const arquivo = path.join(raiz, nome);
     if (nome === "editor.js") {
-      res.end(readFileSync(arquivo, "utf8") + "\nwindow.f16 = { quadro, precisaDesenhar, abrirDefinicao, mostrarLista, areaLivre, paraTela };\n");
+      res.end(readFileSync(arquivo, "utf8") + "\nwindow.f16 = { quadro, precisaDesenhar, abrirDefinicao, mostrarLista, areaLivre, paraTela, alcasAgora, marcar: id => { marcados = new Set([id]); } };\n");
     } else if (nome === "blocos.js" && process.env.F16_SO_FLUXOS) {
       res.end(readFileSync(arquivo, "utf8").replace(
         /^(export function montarPista\(.*?\) \{)$/m, "$1\n  window.f16Montagens = (window.f16Montagens || 0) + 1;"));
@@ -301,7 +313,8 @@ async function fotosDoArrasto(page, cdp, i) {
 }
 
 async function provarFluxos(page) {
-  const prova = await page.evaluate(async () => {
+  const codigoAntigo = readFileSync(new URL("./pistas-teste/codigo-fora-do-campo.txt", import.meta.url), "utf8");
+  const prova = await page.evaluate(async (codigoAntigo) => {
     const { B, C, ed, f16, sintetica } = window;
     const $ = (id) => document.getElementById(id);
     const contagem = (f) => {
@@ -315,6 +328,11 @@ async function provarFluxos(page) {
       document.querySelector(".ext-campo").value = texto;
       return contagem(() => document.querySelector(".ext-abrir button").click());
     };
+    if (C.FORMATO_ARITMETICO === 8) {
+      abrir(codigoAntigo);
+      if ($("ed-construcao").hidden || !ed.analise.erros.some(e => e.campo)) throw new Error("Não abriu a pista antiga fora do campo para edição");
+      f16.mostrarLista();
+    }
     abrir(codigo.slice(0, -1) + (codigo.endsWith("a") ? "b" : "a"));
     const recusa = document.querySelector(".ext-erro").textContent;
     if (!recusa) throw new Error("Aceitou código corrompido");
@@ -327,7 +345,7 @@ async function provarFluxos(page) {
     const testar = contagem(() => $("ed-testar").click());
     if ($("teste-externo").hidden) throw new Error("Não abriu Testar");
     return { estado: { recusa, gerado, pista: window.testeDoEditor.pista }, montagens: { ler, gerar, testar } };
-  });
+  }, codigoAntigo);
   await page.waitForFunction(() => !!window.testeDoEditor.sim, null, { polling: 20 });
   const detalhes = await page.evaluate(() => {
     const { B, ed, f16 } = window;
@@ -387,8 +405,38 @@ async function provarFluxos(page) {
     if (ed.rascunho.blocos.length !== 50) throw new Error("Cancelamento deixou peça na pista");
     return { arrasto, repetiu };
   });
-  return { estado: { ...prova.estado, mudada: detalhes.mudada, imas },
+  const porta = await provarPorta(page);
+  return { estado: { ...prova.estado, mudada: detalhes.mudada, imas, porta },
     montagens: { ...prova.montagens, testeMudado: detalhes.testeMudado, ...extras } };
+}
+
+async function provarPorta(page) {
+  const pontos = await page.evaluate(() => {
+    const { B, C, ed, f16 } = window;
+    if (C.FORMATO_ARITMETICO !== 8) return null;
+    const b = B.blocoNovo("funil3d", 1, -300, -200, 0);
+    f16.abrirDefinicao({ nome: "Alça de saída", tema: "classico", blocos: [b] });
+    f16.marcar(1);
+    Object.assign(ed.cam, { x: 400, y: 0, zoom: 0.28 });
+    f16.quadro(7000);
+    const a = f16.alcasAgora().find(alca => alca.tipo === "porta" && alca.qual === "saida");
+    if (!a) throw new Error("Alça laranja de saída ausente");
+    const saida = B.conexoesDoBloco({ ...b, params: { ...b.params, saida: 45 } }).saida.p;
+    const r = document.getElementById("ed-tela").getBoundingClientRect();
+    const naTela = p => f16.paraTela(...p).map((v, i) => v + (i ? r.top : r.left));
+    const origem = naTela(a.p);
+    if (document.elementFromPoint(...origem)?.id !== "ed-tela") throw new Error(`A alça de saída ficou fora da área interativa: ${origem}`);
+    return [origem, naTela(saida.map((v, i) => v - a.desvio[i]))];
+  });
+  if (!pontos) return null;
+  await page.mouse.move(...pontos[0]);
+  await page.mouse.down();
+  await page.mouse.move(...pontos[1], { steps: 4 });
+  await page.mouse.up();
+  const b = await page.evaluate(() => window.ed.rascunho.blocos[0]);
+  assert.equal(b.params.saida, 45, "A alça laranja deve girar a saída do Funil 3D");
+  assert.deepEqual([b.x, b.y], [-300, -200], "A entrada permanece no lugar ao arrastar a saída");
+  return b;
 }
 
 async function medir(page, args) {
