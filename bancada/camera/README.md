@@ -77,3 +77,5 @@ bancada/camera/carga.sh bancada/camera/medir.mjs \
   --compacta --sequencia --versoes v2=6e572f1,candidata=pr/camera-ladrilhos \
   --pistas cima4 --bolinhas 0 --modos 3d --dpr 1 --queda 0 --roteiros pan,zoom --selecao
 ```
+
+A [F26](resultados/zoom/README.md) reaproveita essas poses para medir a geração de ladrilhos no zoom e comparar os recortes da rampa.

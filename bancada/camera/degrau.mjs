@@ -69,6 +69,9 @@ ${inicioDasPontas}`);
 
 // Variações isoladas de rasterização para medir e comparar com a v2.0.
 export function trocarRaster(fonte, raster) {
+  if (raster === "ladrilho-e-rampa-cpu") {
+    return trocarRaster(trocarRaster(fonte, "ladrilho-cpu"), "rampa-cpu");
+  }
   if (raster === "ladrilho-cpu") {
     return editar(fonte, "ladrilho", "// ---------- QUEDA", s =>
       trocar(s, 'c.getContext("2d")', 'c.getContext("2d", { willReadFrequently: true })'));

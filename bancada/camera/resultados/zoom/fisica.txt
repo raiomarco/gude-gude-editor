@@ -1,0 +1,132 @@
+
+candidata 8aaf6c9e8d7d0f5a791b6556e59c7360be10b18a
+
+bancada/referencia-6e572f1.json
+IGUAL     cima1/200/60s assinatura 84f7e366 (ref 84f7e366)
+IGUAL     cima1/1000/60s assinatura 11e16fac (ref 11e16fac)
+IGUAL     cima2/200/60s assinatura b1f954fe (ref b1f954fe)
+IGUAL     cima2/1000/60s assinatura 996f1945 (ref 996f1945)
+IGUAL     cima3/200/60s assinatura 0c150bce (ref 0c150bce)
+IGUAL     cima3/1000/60s assinatura e1ffe6b9 (ref e1ffe6b9)
+IGUAL     cima4/200/60s assinatura 64aea0a2 (ref 64aea0a2)
+IGUAL     cima4/1000/60s assinatura bc0792d9 (ref bc0792d9)
+OK: tudo idêntico ao original
+
+bancada/referencia-6e572f1-extra.json
+IGUAL     portal-e-encontro/200/25s assinatura e8d73264 (ref e8d73264)
+IGUAL     apocalipse/200/8s assinatura a1f7514e (ref a1f7514e)
+IGUAL     bumper-e-caixa/100/35s assinatura 977cefb5 (ref 977cefb5)
+IGUAL     funil-com-pinos/200/90s assinatura eb4a594e (ref eb4a594e)
+IGUAL     canhoes-cruzados/200/60s assinatura b9899ca2 (ref b9899ca2)
+IGUAL     cima3/200/180s assinatura d554eb4a (ref d554eb4a)
+IGUAL     cima4/200/180s assinatura 7dfd4275 (ref 7dfd4275)
+IGUAL     cima4/30/15s @final assinatura 7371d2bf (ref 7371d2bf)
+OK: tudo idêntico ao original
+
+bancada/referencia-6e572f1-estresse.json
+IGUAL     tudo-caro/200/60s assinatura 9081d4ba (ref 9081d4ba)
+IGUAL     tudo-caro/1000/60s assinatura 14074da7 (ref 14074da7)
+IGUAL     longa/200/60s assinatura 849c81ca (ref 849c81ca)
+IGUAL     longa/1000/60s assinatura 4fe1c6ca (ref 4fe1c6ca)
+IGUAL     diagonal/200/60s assinatura 1e1fd735 (ref 1e1fd735)
+IGUAL     diagonal/1000/60s assinatura 70588332 (ref 70588332)
+IGUAL     roletas/200/60s assinatura 06bae14c (ref 06bae14c)
+IGUAL     roletas/1000/60s assinatura d46de63c (ref d46de63c)
+IGUAL     funis/200/60s assinatura 0735d4a6 (ref 0735d4a6)
+IGUAL     funis/1000/60s assinatura f731ea1d (ref f731ea1d)
+OK: tudo idêntico ao original
+
+bancada/referencia-6e572f1-queda.json
+IGUAL     cima1/200 com queda assinatura 1c52a3bf (ref 1c52a3bf)
+IGUAL     cima1/1000 com queda assinatura fa50816f (ref fa50816f)
+IGUAL     cima2/200 com queda assinatura 37cc8136 (ref 37cc8136)
+IGUAL     cima2/1000 com queda assinatura 2b188566 (ref 2b188566)
+IGUAL     cima3/200 com queda assinatura e7f9103f (ref e7f9103f)
+IGUAL     cima3/1000 com queda assinatura c5f6edef (ref c5f6edef)
+IGUAL     cima4/200 com queda assinatura 8f0e2c16 (ref 8f0e2c16)
+IGUAL     cima4/1000 com queda assinatura 6d0c09c6 (ref 6d0c09c6)
+IGUAL     portal-e-encontro/200 com queda assinatura b62da64d (ref b62da64d)
+IGUAL     portal-e-encontro/1000 com queda assinatura a979aa7d (ref a979aa7d)
+IGUAL     canhoes-cruzados/200 com queda assinatura 1df36ad6 (ref 1df36ad6)
+IGUAL     canhoes-cruzados/1000 com queda assinatura 89dff365 (ref 89dff365)
+IGUAL     funil-com-pinos/200 com queda assinatura 22bd77e1 (ref 22bd77e1)
+IGUAL     funil-com-pinos/1000 com queda assinatura 4964936b (ref 4964936b)
+IGUAL     apocalipse/200 com queda assinatura 39b4d776 (ref 39b4d776)
+IGUAL     apocalipse/1000 com queda assinatura 02648ea6 (ref 02648ea6)
+OK: tudo idêntico ao original
+
+
+Registro F21 da física da queda (cb94c2d), guardado em 4c0ac7b:bancada/queda/prova-f21-ladrilhos.txt
+
+Física
+
+referencia-6e572f1.json
+IGUAL     cima1/200/60s assinatura 84f7e366 (ref 84f7e366)
+IGUAL     cima1/1000/60s assinatura 11e16fac (ref 11e16fac)
+IGUAL     cima2/200/60s assinatura b1f954fe (ref b1f954fe)
+IGUAL     cima2/1000/60s assinatura 996f1945 (ref 996f1945)
+IGUAL     cima3/200/60s assinatura 0c150bce (ref 0c150bce)
+IGUAL     cima3/1000/60s assinatura e1ffe6b9 (ref e1ffe6b9)
+IGUAL     cima4/200/60s assinatura 64aea0a2 (ref 64aea0a2)
+IGUAL     cima4/1000/60s assinatura bc0792d9 (ref bc0792d9)
+OK: tudo idêntico ao original
+
+referencia-6e572f1-extra.json
+IGUAL     portal-e-encontro/200/25s assinatura e8d73264 (ref e8d73264)
+IGUAL     apocalipse/200/8s assinatura a1f7514e (ref a1f7514e)
+IGUAL     bumper-e-caixa/100/35s assinatura 977cefb5 (ref 977cefb5)
+IGUAL     funil-com-pinos/200/90s assinatura eb4a594e (ref eb4a594e)
+IGUAL     canhoes-cruzados/200/60s assinatura b9899ca2 (ref b9899ca2)
+IGUAL     cima3/200/180s assinatura d554eb4a (ref d554eb4a)
+IGUAL     cima4/200/180s assinatura 7dfd4275 (ref 7dfd4275)
+IGUAL     cima4/30/15s @final assinatura 7371d2bf (ref 7371d2bf)
+OK: tudo idêntico ao original
+
+referencia-6e572f1-estresse.json
+IGUAL     tudo-caro/200/60s assinatura 9081d4ba (ref 9081d4ba)
+IGUAL     tudo-caro/1000/60s assinatura 14074da7 (ref 14074da7)
+IGUAL     longa/200/60s assinatura 849c81ca (ref 849c81ca)
+IGUAL     longa/1000/60s assinatura 4fe1c6ca (ref 4fe1c6ca)
+IGUAL     diagonal/200/60s assinatura 1e1fd735 (ref 1e1fd735)
+IGUAL     diagonal/1000/60s assinatura 70588332 (ref 70588332)
+IGUAL     roletas/200/60s assinatura 06bae14c (ref 06bae14c)
+IGUAL     roletas/1000/60s assinatura d46de63c (ref d46de63c)
+IGUAL     funis/200/60s assinatura 0735d4a6 (ref 0735d4a6)
+IGUAL     funis/1000/60s assinatura f731ea1d (ref f731ea1d)
+OK: tudo idêntico ao original
+
+referencia-6e572f1-queda.json
+IGUAL     cima1/200 com queda assinatura 1c52a3bf (ref 1c52a3bf)
+IGUAL     cima1/1000 com queda assinatura fa50816f (ref fa50816f)
+IGUAL     cima2/200 com queda assinatura 37cc8136 (ref 37cc8136)
+IGUAL     cima2/1000 com queda assinatura 2b188566 (ref 2b188566)
+IGUAL     cima3/200 com queda assinatura e7f9103f (ref e7f9103f)
+IGUAL     cima3/1000 com queda assinatura c5f6edef (ref c5f6edef)
+IGUAL     cima4/200 com queda assinatura 8f0e2c16 (ref 8f0e2c16)
+IGUAL     cima4/1000 com queda assinatura 6d0c09c6 (ref 6d0c09c6)
+IGUAL     portal-e-encontro/200 com queda assinatura b62da64d (ref b62da64d)
+IGUAL     portal-e-encontro/1000 com queda assinatura a979aa7d (ref a979aa7d)
+IGUAL     canhoes-cruzados/200 com queda assinatura 1df36ad6 (ref 1df36ad6)
+IGUAL     canhoes-cruzados/1000 com queda assinatura 89dff365 (ref 89dff365)
+IGUAL     funil-com-pinos/200 com queda assinatura 22bd77e1 (ref 22bd77e1)
+IGUAL     funil-com-pinos/1000 com queda assinatura 4964936b (ref 4964936b)
+IGUAL     apocalipse/200 com queda assinatura 39b4d776 (ref 39b4d776)
+IGUAL     apocalipse/1000 com queda assinatura 02648ea6 (ref 02648ea6)
+OK: tudo idêntico ao original
+
+Diferença de módulos JS entre cb94c2d e 0fca443:
+desenho.js
+
+Oito casos oficiais repetidos na combinação (0fca443) na F26
+combinada 0fca4436c059dea4bf4df73ee0a36e440356a413
+
+bancada/referencia-6e572f1.json
+IGUAL     cima1/200/60s assinatura 84f7e366 (ref 84f7e366)
+IGUAL     cima1/1000/60s assinatura 11e16fac (ref 11e16fac)
+IGUAL     cima2/200/60s assinatura b1f954fe (ref b1f954fe)
+IGUAL     cima2/1000/60s assinatura 996f1945 (ref 996f1945)
+IGUAL     cima3/200/60s assinatura 0c150bce (ref 0c150bce)
+IGUAL     cima3/1000/60s assinatura e1ffe6b9 (ref e1ffe6b9)
+IGUAL     cima4/200/60s assinatura 64aea0a2 (ref 64aea0a2)
+IGUAL     cima4/1000/60s assinatura bc0792d9 (ref bc0792d9)
+OK: tudo idêntico ao original

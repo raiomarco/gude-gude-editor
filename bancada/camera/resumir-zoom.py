@@ -14,11 +14,16 @@ def meio_do_gesto(quadros):
             if anterior["fase"] == q["fase"] and q["fase"] not in FASES_PARADAS]
 
 
-def perfil(registros):
+def perfil(registros, so_trocas):
     print("| Pista | DPR | Queda | Versão | Roteiro | Passo | Degrau | Quadro | Novos por degrau | Rampa | Geração | Cópias | Turbos | Atlas | Corte | Expulsos |")
     print("|" + " --- |" * 16)
     for r in registros:
-        q = max(meio_do_gesto(r["quadros"]), key=lambda q: q["ms"])
+        quadros = r["quadros"]
+        if so_trocas:
+            amostras = [b for a, b in zip(quadros, quadros[1:]) if a["nivel"] != b["nivel"]]
+        else:
+            amostras = meio_do_gesto(quadros)
+        q = max(amostras, key=lambda q: q["ms"])
         tempos = defaultdict(float)
         degraus = Counter()
         expulsos = 0
@@ -54,7 +59,8 @@ def matriz(registros):
     versoes = list(dict.fromkeys(r["versao"] for r in registros))
     if any(set(par) != set(versoes) for par in pares.values()):
         raise ValueError("Faltam versões em pelo menos um par")
-    print(f"\n{len(registros)} rodadas e {sum(len(r['quadros']) for r in registros):,} quadros.")
+    total = format(sum(len(r["quadros"]) for r in registros), ",").replace(",", ".")
+    print(f"\n{len(registros)} rodadas e {total} quadros.")
     print("Cada célula traz pico no meio / p95 / p99 em ms · quadros > 16,7 ms. "
           "Os colchetes trazem a faixa dos picos quando há repetição.")
     print("\n| Pista | DPR | Queda | Roteiro | " + " | ".join(versoes) + " |")
@@ -76,9 +82,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arquivos", nargs="+", type=Path)
     parser.add_argument("--perfil", action="store_true")
+    parser.add_argument("--trocas", action="store_true", help="Destaca o maior quadro em que o degrau mudou")
     args = parser.parse_args()
     registros = [r for caminho in args.arquivos for r in ler(caminho) if "quadros" in r]
-    (perfil if args.perfil else matriz)(registros)
+    if args.perfil or args.trocas:
+        perfil(registros, args.trocas)
+    else:
+        matriz(registros)
 
 
 if __name__ == "__main__":
