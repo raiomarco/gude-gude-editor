@@ -37,6 +37,29 @@ Os experimentos da 1.95 ficam em `exp/parede-sem-soluco` (`a764b20`) e
   geometria ainda de pé. Essa vista do editor não recebe `d.queda` e o
   recorte na bancada não anima tremor nem fade.
 
+### Onde o trabalho se concentra
+
+No início da Maratona vazia, foram perfilados sete quadros com queda. Na
+vista da pista toda, a mediana foi de 171,1 ms acumulados em chamadas aos
+ladrilhos e 277,7 ms na sobreposição de queda e tremor. Seguindo a frente,
+foram 42,5 ms nos ladrilhos e 156,1 ms na sobreposição. As chamadas são
+aninhadas. O perfil cobre parte do quadro (p50 de 2.230,1 ms e 1.973,2 ms
+nessas duas vistas). A contribuição dos demais trechos ficou sem atribuição.
+
+Na física, a implementação pública monta listas de vértices da pista
+inteira no momento de cada corte. Na Maratona, são 3.909.125 entradas
+visitadas nessas listas ao longo dos 275 cortes. A candidata pega os
+vértices sob demanda em 14.189 entradas e só insere no conjunto de
+deduplicação as células que vai recalcular. O mesmo recorte na Longa vai
+de 4.609.835 a 23.141 entradas. A varredura que localiza os índices dos
+blocos continua usando a ordem original.
+
+O conferidor da R2 deu `IGUAL` nos oito casos oficiais, oito extras e dez
+de estresse. O extra Apocalipse exercita a remoção de nove blocos. No
+agendador de bancada, base e candidata bateram nas 3.601 assinaturas por
+pista e na lista ordenada de quedas, chegadas e blocos removidos, com
+1.000 bolinhas na Maratona, na Longa e na Diagonal.
+
 ### Reprodução
 
 Rode a partir do repositório com Node 26. O argumento `BASE` aponta para uma
