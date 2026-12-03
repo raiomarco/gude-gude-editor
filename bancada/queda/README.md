@@ -114,8 +114,16 @@ vista da pista toda, a mediana foi de 171,1 ms acumulados em chamadas aos
 ladrilhos e 277,7 ms na sobreposição de queda e tremor. Seguindo a frente,
 foram 42,5 ms nos ladrilhos e 156,1 ms na sobreposição. As chamadas são
 aninhadas. O perfil cobre parte do quadro (p50 de 2.230,1 ms e 1.973,2 ms
-nessas duas vistas). A contribuição dos demais trechos ficou sem atribuição.
+nessas duas vistas).
 [Dados do perfil](perfil-desenho.jsonl).
+
+Numa segunda tomada curta de sete quadros, a cópia da camada de sombra
+do cenário consumiu mediana de 1.559,6 ms na pista toda e 1.405,0 ms
+seguindo a frente. Um recorte experimental no apagamento da sombra
+reduziu essas medianas para 1,5 ms e 1,6 ms. O recorte mudou 5 dos 28
+quadros comparados, inclusive após alinhá-lo aos pixels do Canvas.
+A candidata com igualdade de pixels é o patch de física.
+[Dados do perfil da sombra](perfil-sombra.jsonl).
 
 Na física, a implementação pública monta listas de vértices da pista
 inteira no momento de cada corte. Na Maratona, são 3.909.125 entradas
@@ -160,4 +168,7 @@ traçados Longa e Diagonal de [pistas de estresse](../pistas-estresse/README.md)
 taskset -c 18 node bancada/queda/medir-queda.mjs "$BASE" queda.jsonl chromium 3
 GUDE_QUEDA_COMPARAR="$PWD" taskset -c 18 node bancada/queda/medir-queda.mjs "$BASE" corte-ab.jsonl node 3 'cima4|longa/0'
 GUDE_QUEDA_COMPARAR="$PWD" taskset -c 24-27 node bancada/queda/medir-queda.mjs "$BASE" prova.jsonl prova-node 1 '^cima4/1000$'
+taskset -c 18 node bancada/queda/medir-queda.mjs "$BASE" pixels-base.jsonl prova 1 '^cima4/1000$' 361
+taskset -c 18 node bancada/queda/medir-queda.mjs "$PWD" pixels-candidata.jsonl prova 1 '^cima4/1000$' 361
+jq -s -e '.[0].pixels == .[1].pixels' pixels-base.jsonl pixels-candidata.jsonl
 ```
