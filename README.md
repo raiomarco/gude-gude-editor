@@ -18,7 +18,7 @@ python3 -m http.server 48726 --bind 127.0.0.1
 
 Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_MODULE` para a instalação local de Playwright e passe o endereço acima para `node bancada/pages.mjs`. O teste roda a Maratona com 1.000 bolinhas em simples e 3D, com e sem Worker, e confere a largada e as assinaturas de **Ao vivo** com os dois motores.
 
-`original/` contém o editor de `6e572f1` com o gancho de demo em `externo.js`. `otimizado/` contém o editor otimizado com o mesmo gancho e a coleta de assinaturas dentro do Worker. Os caminhos relativos permitem servir a página sob um subdiretório.
+`original/` contém o editor de `d2f2987` com o gancho de demo em `externo.js`. `otimizado/` contém o editor otimizado com o mesmo gancho e a coleta de assinaturas dentro do Worker. Os caminhos relativos permitem servir a página sob um subdiretório.
 
 ## Integração otimizado — I3
 
@@ -43,3 +43,12 @@ A bancada `bancada/pages.mjs` exercita os dois visuais em medição, com e sem W
 A cópia em `otimizado/` usa o jogo da `otimizado-2.0` em `509e9da`. A integração recorta o apagamento da sombra, acelera a atualização dos ladrilhos, reaproveita a rampa e limita a deduplicação da grade às células recalculadas em cada queda.
 
 O gancho da demo registra as assinaturas nos mesmos passos nos dois motores. O `bancada/README.md` da branch `otimizado-2.0` traz os resultados da queda na Maratona.
+
+## Rodada 3 — v2.5
+
+`original/` usa o commit `d2f2987`. O único arquivo diferente é
+`externo.js`, com o [gancho da demo](bancada/gancho-original-v2.5.diff).
+`otimizado/` usa a integração I4 da branch `otimizado-2.5`, com a coleta de
+assinaturas na principal e no Worker. A base das duas versões inclui o
+formato 8, o corredor de 1 bolinha, o novo nariz da Divisão, o pino liso e
+as quatro faixas de chegada.
