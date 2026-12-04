@@ -1,5 +1,125 @@
 # Pirâmide da pista no Testar 3D
 
+## Spike 4 · pan em 1× e ladrilhos nítidos do centro para fora
+
+O Testar usa 1× CSS no arrasto em DPR 2. A composição volta ao DPR nominal após 120 ms sem mexer na câmera. O zoom e a pinça continuam com a redução do Spike 2 quando as bolinhas têm pelo menos 8 px de diâmetro na tela.
+
+Ao parar, o Testar repinta até um ladrilho nativo por quadro na thread principal, começando pelo mais próximo do centro. A pirâmide cobre a plataforma até todos os ladrilhos visíveis ficarem prontos. A rampa e as duas sombras da imagem nítida continuam na thread principal. O Worker segue montando a pirâmide e antecipando os bitmaps que só entram no gesto.
+
+### O que mostrou o controle de pixels
+
+Cada ladrilho nativo deste spike nasce num Canvas novo com o contexto padrão da v2.7. No diagnóstico da Maratona em DPR 2, os ladrilhos repintados em Canvas novo da referência e do spike deram os mesmos hashes. A tela da v2.7 original usava ladrilhos de Canvas reciclados. Tirar a plataforma zerou as diferenças nas duas poses de zoom do diagnóstico.
+
+Na pose aberta, os ladrilhos `-5|-1|1` e `-5|0|0` divergiram. A investigação do Spike 2 já tinha localizado o primeiro hash diferente na pintura do material do piso. O Spike 3 confirmou que `clearRect` conservava o efeito do reuso e que `reset()` ou reatribuir a largura restaurava o resultado de Canvas novo. A textura de origem tinha o mesmo hash.
+
+### Como foi medido
+
+Roteiros F25 nas duas pistas, com 1.000 bolinhas, viewport CSS de 1.280 × 720, DPR 1 e 2, sem queda. Uma passada por combinação com ordem rotativa entre v2.7 (`0741412`), Spike 2 (`97401ea`), Spike 3 (`f4d4317`) e Spike 4 (`c798a46`).
+
+O Chromium 157 rodou com RTX 4090 Laptop, Canvas acelerado e ANGLE/Vulkan. O navegador e a GPU tiveram afinidade 16–17 e limite de 4 GiB no escopo do systemd, conferidos em `/proc` e no cgroup. O Node rodou na CPU 18.
+
+Pico e p95 medem desenho síncrono nos quadros intermediários do gesto. As pausas incluem as duas pausas internas do zoom, a pausa interna da pinça e os 64 quadros finais. Os intervalos entre RAFs também incluem física, compositor e a entrega de eventos pelo Playwright.
+
+Para os pixels, cada versão usou a mesma pose, semente, relógio lógico e passo de física. A pausa final e a pose próxima duraram 96 quadros. A leitura do PNG foi feita numa superfície separada. O percentual conta qualquer diferença RGBA no quadro inteiro. A coleta de imagens rodou em sessões separadas após a interrupção inicial do processo do benchmark.
+
+### Gestos e pausas
+
+Em DPR 2, os três gestos reduziram pico e p95 frente à v2.7 nas duas pistas. A volta do zoom ficou mais cara que na v2.7. Frente ao Spike 2, a pior pausa do zoom caiu nas duas pistas em DPR 2 e subiu na Longa em DPR 1.
+
+| Pista | DPR | Gesto | v2.7 pico / p95 | Spike 2 pico / p95 | Spike 3 pico / p95 | Spike 4 pico / p95 | Pico nas pausas v2.7 → S2 → S3 → S4 |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| Maratona | 1 | Pan | 34,7 / 30,1 | 26,0 / 22,6 | 23,1 / 20,7 | 40,9 / 24,9 | 25,0 → 22,3 → 19,3 → 37,5 |
+| Maratona | 1 | Zoom | 314,8 / 138,2 | 42,7 / 33,9 | 31,2 / 25,4 | 30,1 / 25,1 | 50,1 → 226,9 → 42,9 → 120,4 |
+| Maratona | 1 | Pinça | 212,0 / 172,4 | 16,1 / 15,6 | 13,8 / 13,4 | 22,1 / 16,5 | 101,9 → 31,5 → 16,6 → 38,7 |
+| Maratona | 2 | Pan | 65,2 / 56,8 | 94,8 / 60,5 | 43,6 / 26,9 | 55,0 / 47,6 | 57,2 → 55,0 → 48,3 → 46,4 |
+| Maratona | 2 | Zoom | 226,2 / 141,7 | 46,4 / 35,7 | 43,4 / 35,5 | 44,0 / 39,8 | 46,4 → 148,9 → 34,2 → 102,9 |
+| Maratona | 2 | Pinça | 168,0 / 99,0 | 25,6 / 24,5 | 26,3 / 24,9 | 27,4 / 27,1 | 74,0 → 21,0 → 21,4 → 24,3 |
+| Longa | 1 | Pan | 22,7 / 14,8 | 20,5 / 18,1 | 20,0 / 19,0 | 23,6 / 14,6 | 15,2 → 25,4 → 15,1 → 19,4 |
+| Longa | 1 | Zoom | 153,1 / 103,8 | 31,8 / 30,2 | 28,1 / 25,3 | 32,9 / 28,1 | 33,9 → 28,4 → 80,7 → 156,3 |
+| Longa | 1 | Pinça | 161,6 / 131,6 | 9,7 / 9,7 | 11,0 / 9,9 | 11,1 / 9,1 | 38,7 → 34,1 → 13,1 → 18,2 |
+| Longa | 2 | Pan | 75,7 / 71,5 | 72,6 / 58,2 | 42,4 / 30,5 | 54,7 / 31,5 | 67,2 → 76,0 → 61,9 → 56,4 |
+| Longa | 2 | Zoom | 551,3 / 292,9 | 51,7 / 42,3 | 47,5 / 42,6 | 49,1 / 43,2 | 118,0 → 164,3 → 58,8 → 129,1 |
+| Longa | 2 | Pinça | 124,8 / 92,8 | 38,6 / 23,1 | 27,9 / 22,8 | 26,8 / 26,6 | 42,4 → 33,0 → 21,7 → 37,9 |
+
+Tempos em ms. Na Longa DPR 1, os dois quadros mais caros da volta do zoom ainda mostravam a pirâmide. Num perfil isolado da Longa DPR 2, a rampa ocupou 40,7 ms de um quadro de 59,2 ms. Fatiar também a rampa por grupos no Canvas principal elevou o pico para 91,4 ms em outro ensaio isolado e estendeu a transição. A versão medida na matriz divide por ladrilho.
+
+### Tempo até sair da prévia depois do último evento
+
+Cada célula indica o primeiro quadro em resolução nominal com todos os ladrilhos nativos, seguido da soma dos intervalos entre RAFs até esse quadro, em ms. Os tempos incluem a cadência da bancada e servem para comparar as três filas da pirâmide. A v2.7 serve de referência para o pico nas pausas da tabela anterior.
+
+| Pista | DPR | Gesto | Spike 2 | Spike 3 | Spike 4 |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Maratona | 1 | Pan | 8 / 350 | 1 / 50 | 8 / 500 |
+| Maratona | 1 | Zoom | 1 / 67 | 2 / 117 | 2 / 100 |
+| Maratona | 1 | Pinça | 8 / 350 | 8 / 283 | 8 / 317 |
+| Maratona | 2 | Pan | 10 / 817 | 25 / 1.600 | 24 / 1.467 |
+| Maratona | 2 | Zoom | 4 / 583 | 11 / 617 | 11 / 767 |
+| Maratona | 2 | Pinça | 8 / 433 | 8 / 350 | 8 / 467 |
+| Longa | 1 | Pan | 8 / 283 | 1 / 50 | 11 / 333 |
+| Longa | 1 | Zoom | 1 / 50 | 2 / 150 | 2 / 200 |
+| Longa | 1 | Pinça | 8 / 200 | 8 / 233 | 8 / 217 |
+| Longa | 2 | Pan | 16 / 1.300 | 37 / 2.533 | 36 / 2.550 |
+| Longa | 2 | Zoom | 6 / 1.016 | 16 / 1.133 | 16 / 1.533 |
+| Longa | 2 | Pinça | 8 / 400 | 8 / 383 | 8 / 417 |
+
+### Memória e montagem
+
+A ordem em cada célula é v2.7 / Spike 2 / Spike 3 / Spike 4. O cache extra mostra o maior volume RGBA observado da fila do Worker. O escopo inclui todos os processos do Chromium e foi amostrado no zoom perto. A leitura de VRAM por processo da GPU registrou 16 MiB nas quatro versões.
+
+| Pista | DPR | Montagem da pirâmide (ms) | Pirâmide (MiB) | Cache extra (MiB) | Escopo (MiB) |
+| --- | ---: | --- | --- | --- | --- |
+| Maratona | 1 | — / 375 / 228 / 264 | — / 2,4 / 2,4 / 2,4 | 0 / 49,5 / 19,6 / 49,5 | 732 / 918 / 674 / 644 |
+| Maratona | 2 | — / 193 / 225 / 203 | — / 2,4 / 2,4 / 2,4 | 0 / 61,9 / 13,4 / 62,9 | 1.191 / 731 / 1.119 / 1.145 |
+| Longa | 1 | — / 594 / 520 / 498 | — / 4,0 / 4,0 / 4,0 | 0 / 49,5 / 24,8 / 49,5 | 1.022 / 808 / 1.003 / 1.126 |
+| Longa | 2 | — / 617 / 630 / 560 | — / 4,0 / 4,0 / 4,0 | 0 / 62,9 / 22,7 / 62,9 | 729 / 767 / 631 / 865 |
+
+Na abertura pela interface, na Longa DPR 2, o maior intervalo de RAF foi de 1.148,6 / 468,5 / 260,5 / 740,2 ms. Do clique até o primeiro quadro nativo foram 1.148,6 / 2.711,2 / 3.041,9 / 3.370,3 ms. A troca para 2D liberou o desenho do Spike 4 e Esc fechou o Testar nas quatro versões.
+
+### Pixels na mesma pose e no mesmo passo
+
+**13/16 capturas paradas idênticas à v2.7 original.** Os três resíduos ficaram na Maratona DPR 2. O maior atingiu 2,193% da tela no zoom perto, com até dois níveis por canal. O pan parado ficou idêntico nas quatro combinações. Nas mesmas capturas, o Spike 2 também fez 13/16 e o Spike 3 fez 2/16 contra a v2.7.
+
+**Controle da origem:** ao trocar apenas o reaproveitamento de Canvas na v2.7 por Canvas novo, os quatro pares parados da Maratona DPR 2 ficaram idênticos ao Spike 4. O controle reutilizou os mesmos PNGs do Spike 4 da matriz.
+
+A tabela compara o Spike 4 com cada referência. As 16 capturas paradas do Spike 4 já tinham retornado aos ladrilhos nativos e ao DPR nominal.
+
+| Pista | DPR | Referência | Pan durante | Pan parado | Zoom meio | Zoom perto | Zoom parado aberto | Zoom parado perto | Pinça durante | Pinça parada |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Maratona | 1 | v2.7 | 0,000% | 0,000% | 20,172% | 49,565% | 0,000% | 0,000% | 12,343% | 0,000% |
+| Maratona | 1 | Spike 2 | 0,000% | 0,000% | 0,161% | 0,000% | 0,000% | 0,000% | 0,045% | 0,000% |
+| Maratona | 1 | Spike 3 | 0,160% | 0,120% | 0,161% | 0,000% | 1,740% | 0,047% | 0,045% | 1,728% |
+| Maratona | 2 | v2.7 | 53,957% | 0,000% | 20,131% | 46,842% | 0,102% | 2,193% | 12,360% | 0,258% |
+| Maratona | 2 | Spike 2 | 42,503% | 0,000% | 0,121% | 0,000% | 0,000% | 0,000% | 0,035% | 0,043% |
+| Maratona | 2 | Spike 3 | 0,000% | 0,074% | 0,121% | 0,000% | 1,013% | 0,024% | 0,035% | 1,011% |
+| Longa | 1 | v2.7 | 0,000% | 0,000% | 24,044% | 23,033% | 0,000% | 0,000% | 23,299% | 0,000% |
+| Longa | 1 | Spike 2 | 0,000% | 0,000% | 0,000% | 0,000% | 0,000% | 0,000% | 0,000% | 0,000% |
+| Longa | 1 | Spike 3 | 23,851% | 0,040% | 0,000% | 0,000% | 2,689% | 0,000% | 0,000% | 2,696% |
+| Longa | 2 | v2.7 | 47,692% | 0,000% | 23,947% | 23,589% | 0,000% | 0,000% | 23,411% | 0,000% |
+| Longa | 2 | Spike 2 | 47,692% | 0,000% | 0,000% | 0,000% | 0,000% | 0,000% | 0,000% | 0,000% |
+| Longa | 2 | Spike 3 | 0,000% | 0,029% | 0,000% | 0,000% | 0,439% | 0,000% | 0,000% | 0,434% |
+
+### Recomendação
+
+Manter na bancada. A proposta de imagem idêntica parada depende de estabilizar o pintor de referência. A volta do zoom ainda teve pico de 156,3 ms na Longa DPR 1. O pan DPR 2 da Longa demorou 36 quadros para completar a imagem nítida na bancada.
+
+O primeiro próximo teste é uma mudança isolada que estabilize a textura dos ladrilhos na v2.7, com prova de pixels em Canvas novo e reutilizado. Para reduzir a pausa, vale medir a antecipação de ladrilhos nativos fora do quadro do gesto ou dividir os ladrilhos de vista geral em peças menores e conferir as junções.
+
+Dados em [tempos e memória](tempos-spike4.jsonl.gz), [poses e capturas](pixels-spike4.jsonl.gz), [diferenças e hashes RGBA](diferencas-spike4.jsonl.gz), [abertura no Testar](abertura-spike4.jsonl.gz) e [diagnóstico e controle com Canvas novo](diagnostico-spike4.jsonl.gz).
+
+### Reproduzir o Spike 4
+
+```sh
+export PLAYWRIGHT_MODULE=/caminho/para/node_modules/playwright
+bancada/spike-zoom/carga.sh --base 0741412 --anterior 97401ea --terceiro f4d4317 --candidato c798a46 --repeticoes 1 --memoria --pausa-tempos 64 > tempos.jsonl
+python3 bancada/spike-zoom/resumir.py tempos.jsonl
+mkdir -p capturas controle
+bancada/spike-zoom/carga.sh --base 0741412 --anterior 97401ea --terceiro f4d4317 --candidato c798a46 --repeticoes 1 --pausa-pixels 96 --imagens capturas > pixels.jsonl
+python3 bancada/spike-zoom/resumir.py pixels.jsonl capturas --jsonl diferencas.jsonl
+bancada/spike-zoom/carga.sh --base 0741412 --base-canvas-novo --candidato c798a46 --pistas cima4 --dpr 2 --repeticoes 1 --pausa-pixels 96 --imagens controle > controle.jsonl
+python3 bancada/spike-zoom/resumir.py controle.jsonl controle
+bancada/spike-zoom/carga.sh --base 0741412 --anterior 97401ea --terceiro f4d4317 --candidato c798a46 --pistas longa --dpr 2 --repeticoes 1 --abertura > abertura.jsonl
+```
+
 ## Spike 2 · aproximação e volta à resolução nativa
 
 O perfil da Longa em DPR 2 colocou o pior quadro da aproximação do Spike 1 em 135,9 ms. Desenhar as bolinhas e seus efeitos custou 103,2 ms, copiar a pirâmide custou 27,3 ms e montar o atlas custou 4,8 ms. O quadro não gerou ladrilhos. Antecipar só a plataforma deixaria a maior parte do custo no mesmo lugar.
