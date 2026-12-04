@@ -889,6 +889,8 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   if (p) {
     const mudouZoom = p.zoomAnterior !== undefined && cam.zoom !== p.zoomAnterior;
     if (mudouZoom) p.zoomEm = agora;
+    else if (p.xAnterior !== undefined && (cam.x !== p.xAnterior || cam.y !== p.yAnterior))
+      p.panEm = agora;
     if (p.xAnterior !== undefined && (mudouZoom || cam.x !== p.xAnterior || cam.y !== p.yAnterior))
       p.movimentoEm = agora;
     p.zoomAnterior = cam.zoom;
@@ -896,11 +898,13 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     p.yAnterior = cam.y;
     p.emMovimento = agora - (p.movimentoEm ?? -Infinity) < ESPERA_DO_ZOOM;
     const diametroNaTela = RAIO * 2 * cam.zoom * dpr;
-    p.aproximado = agora - (p.zoomEm ?? -Infinity) < ESPERA_DO_ZOOM && diametroNaTela >= 8;
+    const zoom = agora - (p.zoomEm ?? -Infinity) < ESPERA_DO_ZOOM;
+    const pan = !zoom && dpr > 1 && agora - (p.panEm ?? -Infinity) < ESPERA_DO_ZOOM;
+    p.aproximado = pan || (zoom && diametroNaTela >= 8);
     if (p.aproximado) {
       atlasDasBolinhas(d, cam.zoom * dpr, true);
       p.atlasDoGesto ??= { atlasPorZoom: new Map(), rasterCpu: true };
-      const escala = Math.min(1, 0.65 / dpr);
+      const escala = Math.min(1, (pan ? 1 : 0.65) / dpr);
       const tela = p.tela ??= document.createElement("canvas");
       const largura = Math.max(1, Math.round(w * escala)), altura = Math.max(1, Math.round(h * escala));
       if (tela.width !== largura || tela.height !== altura) { tela.width = largura; tela.height = altura; }
@@ -922,7 +926,10 @@ function desenharQuadro3d(d, ctx, cam, w, h, dpr, sim, fracao, agora, antesDasBo
   // (as telas dos ladrilhos que saíram no quadro anterior podem ser reaproveitadas agora — ver ladrilho)
   if (d.telasSaindo && d.telasSaindo.length) {
     const livres = d.telasLivres || (d.telasLivres = []);
-    for (const c of d.telasSaindo) { if (livres.length < TELAS_LIVRES) livres.push(c); else { c.width = 0; c.height = 0; } }
+    for (const c of d.telasSaindo) {
+      if (!d.piramide?.niveis && livres.length < TELAS_LIVRES) livres.push(c);
+      else c.width = c.height = 0;
+    }
     d.telasSaindo.length = 0;
   }
   // O cenário (o chão da sala, lá embaixo)
@@ -1691,7 +1698,8 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   // DESEMPENHO (03/12): a tela de um ladrilho que sai (limite) ou é refeito
   // (velho) é REAPROVEITADA, limpa, no próximo — antes cada ladrilho novo
   // criava uma tela de ~1 MB e o navegador parava para limpar as velhas.
-  // O desenho é o mesmo.
+  // O Testar com pirâmide usa um Canvas novo: o material do piso pode
+  // sair até dois níveis diferente num Canvas reaproveitado só com clearRect.
   // (a que sai vai para `telasSaindo` e só é usada de novo no PRÓXIMO quadro:
   // neste, ela ainda pode estar numa lista esperando ser copiada na tela)
   const livres = d.telasLivres || (d.telasLivres = []), saindo = d.telasSaindo || (d.telasSaindo = []);
@@ -1700,10 +1708,13 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   if (t && !(fazer && t.velho)) { m.delete(chave); m.set(chave, t); return t; }   // (o mais usado vai para o fim)
   if (t) { m.delete(chave); saindo.push(t.canvas); }   // (velho e com vez: refeito agora)
   if (!fazer) return null;
-  const c = livres.pop() || document.createElement("canvas");
+  const c = (!d.piramide?.niveis && livres.pop()) || document.createElement("canvas");
   let g;
   if (c && c.width === LADRILHO + 2 * BORDA) { g = c.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); }
-  else { c.width = c.height = LADRILHO + 2 * BORDA; g = c.getContext("2d", { willReadFrequently: true }); }
+  else {
+    c.width = c.height = LADRILHO + 2 * BORDA;
+    g = c.getContext("2d", d.piramide?.niveis ? undefined : { willReadFrequently: true });
+  }
   t = pintarLadrilho(d, g, k, i, j, dpr, chave);
   m.set(chave, t);
   while (m.size > MAXIMO_DE_LADRILHOS) { const k0 = m.keys().next().value, velho = m.get(k0); m.delete(k0); saindo.push(velho.canvas); }
@@ -2053,8 +2064,8 @@ function liberarPiramide(p) {
   p.worker?.terminate();
   for (const { imagem } of p.niveis ?? []) imagem.close();
   for (const t of p.exatos.values()) t.canvas.close();
-  if (p.tela) p.tela.width = 0;
-  for (const t of p.atlasDoGesto?.atlasPorZoom.values() ?? []) t.canvas.width = 0;
+  if (p.tela) p.tela.width = p.tela.height = 0;
+  for (const t of p.atlasDoGesto?.atlasPorZoom.values() ?? []) if (t.canvas) t.canvas.width = t.canvas.height = 0;
 }
 
 // O Worker mantém a geometria e devolve imagens já rasterizadas. A thread
@@ -2197,12 +2208,47 @@ function desenharLadrilhosDoWorker(d, p, ctx, z, zExato, k, vis) {
   else for (const t of prontos) copiarLadrilho(ctx, t, z);
 }
 
+function recuperarLadrilhos(d, p, ctx, z, k, vis) {
+  p.fila = null;
+  p.visAnterior = vis;
+  const [i1, i2, j1, j2] = faixaDosLadrilhos(d.caixaDaPlataforma, vis, k);
+  const W = LADRILHO / 2 ** k;
+  const cx = (vis.x1 + vis.x2) / (2 * W), cy = (vis.y1 + vis.y2) / (2 * W);
+  const prontos = [];
+  let proximo, menor = Infinity, faltam = 0;
+  for (let i = i1; i <= i2; i++) for (let j = j1; j <= j2; j++) {
+    const t = ladrilho(d, k, i, j, p.dpr, false);
+    if (t && !t.velho) { prontos.push(t); continue; }
+    faltam++;
+    const distancia = (i + 0.5 - cx) ** 2 + (j + 0.5 - cy) ** 2;
+    if (distancia < menor) {
+      menor = distancia;
+      proximo = { i, j, posicao: prontos.length };
+    }
+  }
+  // Um ladrilho novo por quadro, do centro para as bordas. A prévia cobre
+  // a plataforma inteira até a troca, sem misturar duas versões do piso.
+  if (proximo) {
+    const { i, j, posicao } = proximo;
+    prontos.splice(posicao, 0, ladrilho(d, k, i, j, p.dpr, true));
+    faltam--;
+  }
+  p.emUso = faltam > 0;
+  if (p.emUso) copiarPiramide(p, ctx, z, vis);
+  else for (const t of prontos) copiarLadrilho(ctx, t, z);
+}
+
 function desenharLadrilhos(d, ctx, z, dpr, vis) {
   const piramide = d.piramide?.niveis && !d.queda && !d.semBlocos?.size ? d.piramide : null;
   const zExato = piramide ? z * piramide.dpr / dpr : z;
   const k = nivelDosLadrilhos(zExato), cp = d.caixaDaPlataforma;
   const faixa = (kk, f = 0) => faixaDosLadrilhos(cp, vis, kk, f);
   d.nivelDosLadrilhos = k;
+  if (piramide) {
+    if (piramide.emMovimento) desenharLadrilhosDoWorker(d, piramide, ctx, z, zExato, k, vis);
+    else recuperarLadrilhos(d, piramide, ctx, z, k, vis);
+    return;
+  }
   // ZOOM MEXENDO (01/12, pedido do usuário: zoom rápido ficava pixelado e
   // travando): enquanto o zoom muda, não se fazem ladrilhos novos do nível
   // da tela (o nível troca a cada poucos quadros e eles nunca ficavam
@@ -2218,11 +2264,6 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
   if (Math.abs(lz - d.zoomDosLadrilhos) > ZOOM_DEVAGAR) { d.zoomDosLadrilhos = lz; d.zoomMarcadoEm = d.zoomMexeuEm = agora; }
   else if (agora - d.zoomMarcadoEm >= ESPERA_DO_ZOOM) { d.zoomDosLadrilhos = lz; d.zoomMarcadoEm = agora; }
   const mexendo = agora - (d.zoomMexeuEm || 0) < ESPERA_DO_ZOOM;
-  if (piramide?.emMovimento) {
-    desenharLadrilhosDoWorker(d, piramide, ctx, z, zExato, k, vis);
-    return;
-  }
-  if (piramide) { piramide.emUso = false; piramide.fila = null; piramide.visAnterior = vis; }
   // (02/12, medido com zoom indo e voltando enquanto os blocos caem: a cota era
   // de cada chamada e a pressa valia com o zoom mexendo — até ~200 ms num quadro.
   // Agora a cota é do quadro inteiro, a pressa só com o zoom parado e nenhum
@@ -2247,12 +2288,6 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
     if (t && !t.velho) prontos.push(t); else { faltam.push(i, j); if (t) velhos.push(t); }
   }
   const faltou = faltam.length > 0;
-  if (faltou && piramide) {
-    copiarPiramide(piramide, ctx, z, vis);
-    piramide.emUso = true;
-    d.novosDoQuadro = novos;
-    return;
-  }
   if (faltou) {
     // No lugar do que falta, o MELHOR QUE JÁ ESTIVER GUARDADO: por baixo o de
     // 2× (senão 4×) menos detalhe; por cima os de 2× MAIS detalhe (do zoom de

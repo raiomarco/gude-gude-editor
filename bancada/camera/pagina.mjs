@@ -65,7 +65,7 @@ export function posicionar(roteiro) {
   return [de, [de[0] - x, de[1] - y]];
 }
 
-export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixels, quedaAcelerada }) {
+export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixels, quedaAcelerada, montaraPiramide }) {
   if (teste.sim) F.liberar(teste.sim);
   D.liberarDesenho?.(desenho);
   const analise = B.montarPista(definicao ?? B.PISTAS_OFICIAIS[pista], { quantas: 1000 });
@@ -89,7 +89,8 @@ export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixe
   tela.height = Math.round(innerHeight * dpr);
   verPistaToda();
   teste.arraste = null;
-  desenho = modo === "3d" ? D.criarDesenho(teste.pista, { ...D.VISUAL_PADRAO, tema: teste.pista.tema }) : null;
+  const adiarPreparo = !!(montaraPiramide && D.rasterizarRampa);
+  desenho = modo === "3d" ? D.criarDesenho(teste.pista, { ...D.VISUAL_PADRAO, tema: teste.pista.tema }, { adiarPreparo }) : null;
   leitura = prova ? new OffscreenCanvas(tela.width, tela.height).getContext("2d", { willReadFrequently: true }) : null;
   quadro = 0;
   anterior = null;
@@ -100,13 +101,20 @@ export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixe
 
 export async function montarPiramide() {
   if (!D.iniciarPiramide) return null;
-  D.iniciarPiramide(desenho, dpr);
+  while (!desenho.ladrilhos && desenho.prepararEtapa) {
+    desenho.prepararEtapa();
+    await proximoQuadro();
+  }
+  D.iniciarPiramide(desenho, dpr, true);
   const limite = relogio() + 60000;
-  while (desenho.piramide?.worker && !desenho.piramide.niveis && relogio() < limite) await proximoQuadro();
+  while (desenho.piramide?.worker && (!desenho.piramide.niveis || desenho.piramide.esperaSombra) && relogio() < limite)
+    await proximoQuadro();
   const p = desenho.piramide;
-  if (!p?.niveis) throw new Error(p?.erro || "A pirâmide não ficou pronta");
+  if (!p?.niveis || p.esperaSombra) throw new Error(p?.erro || "A pirâmide não ficou pronta");
   return {
     montagemMs: p.montagemMs, workerMs: p.workerMs, bytes: p.bytes,
+    sombraProntaMs: p.sombraProntaMs,
+    bytesSombra: p.sombraProntaMs ? desenho.sombraDaPlataforma.canvas.width * desenho.sombraDaPlataforma.canvas.height * 4 : undefined,
     niveis: p.niveis.map(({ imagem, escala }) => [imagem.width, imagem.height, escala]),
   };
 }
@@ -170,7 +178,8 @@ export async function sondaDosPinceis() {
   const resultados = [];
   for (const [k, i, j] of [[-5, -1, 1], [-5, 0, 0], [2, -1, 17], [2, 2, 17]]) {
     const variantes = {};
-    for (const estado of ["novo", "reuso", "limpo", "selo", "reset", "redonda", "sem-filtro", "alto", "escala:-5", "escala:-2", "escala:0", "escala:1", "escala:2"]) {
+    for (const estado of ["novo", "reuso", "limpo", "selo", "reset", "resize", "selo-textura",
+      "redonda", "sem-filtro", "alto", "escala:-5", "escala:-2", "escala:0", "escala:1", "escala:2"]) {
       const g = D.sondaDoPincel(desenho, k, i, j, dpr, estado);
       const { data } = g.getImageData(0, 0, 520, 520);
       variantes[estado] = new Uint8Array(await crypto.subtle.digest("SHA-256", data)).toHex();
@@ -239,9 +248,13 @@ export async function renderizar(fase, entrada, seguir = false) {
     ...(globalThis.perfilDoDesenho ? { perfil: globalThis.perfilDoDesenho } : {}),
     piramide: desenho?.piramide?.emUso || false,
     aproximado: desenho?.piramide?.aproximado || false,
+    nativa: !desenho?.piramide?.emUso && !desenho?.piramide?.aproximado && !desenho?.piramide?.emMovimento,
     exatos: desenho?.piramide?.totalExatos ?? 0,
     bytesExatos: (desenho?.piramide?.exatos?.size ?? 0) * 4 * 520 ** 2,
     picoExatosMs: desenho?.piramide?.picoExatosMs,
+    rampas: desenho?.piramide?.totalRampas,
+    bytesRampas: desenho?.piramide?.rampas ? 4 * 520 ** 2 * [...desenho.piramide.rampas.values()].filter(Boolean).length : undefined,
+    picoRampaMs: desenho?.piramide?.picoRampaMs,
     ...(prova === "hash" ? { pixels: await capturar() } : {
       ms: terminou - iniciouDesenho, fisica: iniciouDesenho - inicio, raf: intervalo, entradaMs,
     }),
