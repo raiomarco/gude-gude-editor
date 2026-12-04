@@ -511,13 +511,12 @@ function desenharQuadroDoTeste(agora) {
     if (teste.modo === "3d") {
       try {
         if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema }, { adiarPreparo: true });
-        iniciarPiramide(teste.desenho, dpr);
-        const piramide = teste.desenho.piramide;
-        if (piramide?.worker && !piramide.niveis) desenharSimples(sim, fracao, dpr, agora);
-        else {
-          if (!teste.desenho.ladrilhos) teste.desenho.preparar();
-          desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
-        }
+        const desenho = teste.desenho;
+        const preparado = !!desenho.ladrilhos || desenho.prepararEtapa();
+        if (preparado) iniciarPiramide(desenho, dpr);
+        const piramide = desenho.piramide;
+        if (!preparado || (piramide?.worker && (!piramide.niveis || piramide.esperaSombra))) desenharSimples(sim, fracao, dpr, agora);
+        else desenharQuadro(desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
       } catch (e) {
         escolherModoDoTeste("simples");
         tela.width = tela.width;   // (limpa o recorte e a pilha do quadro que falhou)
