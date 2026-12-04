@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { execFileSync } from "node:child_process";
 import { once } from "node:events";
 import { readFile, writeFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,11 +17,22 @@ const { values: op } = parseArgs({ options: {
   imagens: { type: "string" },
   memoria: { type: "boolean" },
   controle: { type: "boolean" },
+  base: { type: "string", default: "40fba21" },
+  candidato: { type: "string" },
+  perfil: { type: "boolean" },
+  lados: { type: "string", default: "base,spike" },
+  "verificar-ladrilhos": { type: "boolean" },
+  diagnostico: { type: "boolean" },
+  "hashes-fontes": { type: "boolean" },
+  abertura: { type: "boolean" },
+  rastro: { type: "boolean" },
+  sonda: { type: "boolean" },
 } });
 const raiz = fileURLToPath(new URL("../..", import.meta.url));
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || "playwright");
 const git = (...args) => execFileSync("git", args, { cwd: raiz, maxBuffer: 12e6 });
-const base = git("rev-parse", "40fba21").toString().trim();
+const base = git("rev-parse", op.base).toString().trim();
+const candidato = op.candidato && git("rev-parse", op.candidato).toString().trim();
 const longa = JSON.parse(await readFile(join(raiz, "bancada/pistas-estresse/longa.json")));
 const ponte = await readFile(join(raiz, "bancada/camera/pagina.mjs"));
 const fontes = new Map();
@@ -35,9 +47,121 @@ const servidor = createServer(async (req, res) => {
       if (rota === "/bancada/queda/agendador.mjs") fonte = await readFile(join(raiz, rota.slice(1)));
       else if (nome === "pagina-camera.mjs") fonte = ponte;
       else if (versao === "base" || (versao === "spike" && op.controle)) fonte = git("show", base + ":" + nome);
+      else if (versao === "spike" && candidato) fonte = git("show", candidato + ":" + nome);
       else if (versao === "spike") fonte = await readFile(join(raiz, nome));
       else throw new Error("Versão desconhecida");
-      if (nome === "externo.js") fonte += "\nexport { desenharSimples, verPistaToda };\n";
+      if (nome === "externo.js") fonte += "\nexport { aoTestar, desenharSimples, verPistaToda };\n";
+      if (op.rastro && nome === "desenho.js") {
+        fonte = fonte.toString();
+        const inicio = fonte.indexOf("function desenharPlataforma(");
+        const fim = fonte.indexOf("\n}", inicio);
+        let pintor = fonte.slice(inicio, fim);
+        const etapas = ["// O material do piso", "// As sombras no piso", "// A rampa junto das paredes", "// FUNIL 3D:"];
+        for (const [i, etapa] of etapas.entries()) pintor = pintor.replace(etapa, `rastrear(ctx, ${i}); ${etapa}`);
+        fonte = fonte.slice(0, inicio) + pintor + "\n  rastrear(ctx, 4);" + fonte.slice(fim);
+        fonte += `
+          function rastrear(ctx, etapa) {
+            if (ctx.canvas.width !== 520 || ctx.canvas.height !== 520 || !globalThis.document?.body) return;
+            const T = ctx.getTransform(), S = T.a, i = (4 - T.e) / 512, j = (4 - T.f) / 512;
+            if (!((S === 0.03125 && ((i === 0 && j === 0) || (i === -1 && j === 1))) || (S === 4 && j === 17 && (i === 2 || i === -1)))) return;
+            const pixels = ctx.getImageData(0, 0, 520, 520).data;
+            let hash = 2166136261;
+            for (const byte of pixels) hash = Math.imul(hash ^ byte, 16777619);
+            (globalThis.rastroDosLadrilhos ??= []).push([S, i, j, etapa, hash >>> 0]);
+          }
+        `;
+      }
+      if ((op.diagnostico || op.sonda) && nome === "desenho.js") {
+        fonte = fonte.toString().replace("if (d.direto || pula.size) desenharPlataforma",
+          "if (globalThis.provaSemPlataforma) {} else if (d.direto || pula.size) desenharPlataforma")
+          .replace("function copiarLadrilho(ctx, t, z) {", "function copiarLadrilho(ctx, t, z) { globalThis.provaCopias?.push(t);");
+        fonte = fonte.replace('function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDaRampa) {',
+          'function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDaRampa) { pula = globalThis.provaPulos ?? pula;');
+        fonte += `
+          export function provarCopia(d, S, i, j, dpr, variante) {
+            const copia = { ...d, ladrilhos: new Map(), rampasDosLadrilhos: new Map(), telasLivres: [], telasSaindo: [] };
+            globalThis.provaPulos = variante ? new Set([variante]) : null;
+            try { return ladrilho(copia, Math.log2(S), i, j, dpr, true).canvas; }
+            finally { globalThis.provaPulos = null; }
+          }
+          export function sondaDoPincel(d, k, i, j, dpr, estado) {
+            const c = document.createElement("canvas");
+            c.width = c.height = 520;
+            const g = c.getContext("2d", {willReadFrequently: true});
+            const pintar = () => pintarLadrilho(d, g, k, i, j, dpr);
+            const limpar = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 520, 520); };
+            if (estado === "reuso") { pintar(); limpar(); }
+            if (estado === "limpo") limpar();
+            if (estado === "selo") { g.fillRect(0, 0, 10, 10); limpar(); }
+            if (estado === "reset") { pintar(); g.reset(); }
+            if (estado === "redonda") g.lineCap = "round";
+            if (estado === "sem-filtro") g.imageSmoothingEnabled = false;
+            if (estado === "alto") g.imageSmoothingQuality = "high";
+            if (estado.startsWith("escala:")) {
+              const kk = Number(estado.split(":")[1]), s = 2 ** (kk - k);
+              pintarLadrilho(d, g, kk, Math.floor(i * s), Math.floor(j * s), dpr);
+              limpar();
+            }
+            pintar();
+            return g;
+          }
+        `;
+      }
+      if (op["verificar-ladrilhos"] && versao === "spike" && nome === "desenho.js") {
+        fonte = fonte.toString().replace("p.exatos.set(chave, ladrilho);", `
+          globalThis.provaDosLadrilhos ??= [];
+          if (!globalThis.provaDosLadrilhos.some(a => a.S === ladrilho.S) || globalThis.provaDosLadrilhos.length < 8) {
+            const { S, i, j } = ladrilho;
+            const local = pintarLadrilho(d, new OffscreenCanvas(520, 520).getContext("2d", {willReadFrequently:true}), Math.log2(S), i, j, dpr, chave);
+            const ler = imagem => {
+              const g = new OffscreenCanvas(520, 520).getContext("2d", {willReadFrequently:true});
+              g.drawImage(imagem,0,0); return g.getImageData(0,0,520,520).data;
+            };
+            const a = ler(local.canvas), b = ler(ladrilho.canvas);
+            let canais = 0, maximo = 0;
+            for (let x = 0; x < a.length; x++) {
+              if (a[x] !== b[x]) { canais++; maximo = Math.max(maximo, Math.abs(a[x] - b[x])); }
+            }
+            globalThis.provaDosLadrilhos.push({ chave, S, canais, maximo });
+          }
+          p.exatos.set(chave, ladrilho);
+        `);
+      }
+      if (op.perfil && nome === "desenho.js") {
+        fonte = fonte.toString();
+        const marcos = ["const nitidez =", "const queda = d.queda &&", "if (d.direto || pula.size)",
+          "if (queda) desenharQuedaDosBlocos", "const pulso = 0.6 +", "// FUNIL 3D: quem acabou",
+          "for (const [b, x0, y0, esc, hq] of vivas)", "// QUEM CHEGOU some", "const linear = z <"];
+        const inicio = fonte.indexOf(fonte.includes("function desenharQuadro3d") ?
+          "function desenharQuadro3d" : "export function desenharQuadro");
+        const fim = fonte.indexOf("\n}", inicio);
+        let quadro = fonte.slice(inicio, fim).replace("const { pista, visual: v, paleta: p, L } = d;", `
+          const { pista, visual: v, paleta: p, L } = d;
+          let anterior = performance.now();
+          const marco = nome => {
+            const agora = performance.now();
+            (globalThis.perfilDoDesenho ??= {})[nome] = { ms: agora - anterior };
+            anterior = agora;
+          };`);
+        for (const [i, marco] of marcos.entries()) quadro = quadro.replace(marco, `marco("trecho${i}");\n  ${marco}`);
+        fonte = fonte.slice(0, inicio) + quadro + "\n  marco('fim');" + fonte.slice(fim);
+        fonte += `\nfor (const nome of ["atlasDasBolinhas", "ladrilho", "desenharLadrilhos", "desenharPlataforma", "copiarPiramide"]) {
+          if (eval("typeof " + nome) !== "function") continue;
+          const original = eval(nome);
+          const medir = function (...args) {
+            if (nome === "ladrilho" && !args[5]) return original(...args);
+            const antes = performance.now();
+            try { return original(...args); }
+            finally {
+              const perfil = globalThis.perfilDoDesenho ??= {};
+              const parte = perfil[nome] ??= { ms: 0, chamadas: 0 };
+              parte.ms += performance.now() - antes;
+              parte.chamadas++;
+            }
+          };
+          eval(nome + " = medir");
+        }`;
+      }
       fontes.set(rota, fonte);
     }
     const tipos = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript",
@@ -52,6 +176,7 @@ servidor.listen(0, "127.0.0.1");
 await once(servidor, "listening");
 const url = "http://127.0.0.1:" + servidor.address().port;
 const viewport = { width: 1280, height: 720 };
+const lados = op.lados.split(",");
 const chamar = (p, metodo, ...args) => p.evaluate(([m, a]) => window.bancada[m](...a), [metodo, args]);
 const emitir = r => console.log(JSON.stringify(r));
 
@@ -63,22 +188,65 @@ function memoriaGpu(pid) {
   return leituras.length ? leituras.reduce((total, mib) => total + mib, 0) : null;
 }
 
-async function medir(browser, versao, pista, dpr, repeticao, gpuPid) {
+function conferirEscopo(pid) {
+  const cgroup = readFileSync(`/proc/${pid}/cgroup`, "utf8").trim().split("::")[1];
+  const cpus = readFileSync(`/proc/${pid}/status`, "utf8").match(/^Cpus_allowed_list:\s*(.*)$/m)?.[1];
+  const escopo = join("/sys/fs/cgroup", cgroup);
+  const limite = Number(readFileSync(join(escopo, "memory.max"), "utf8").trim());
+  if (cpus !== "16-17" || limite !== 4 * 1024 ** 3)
+    throw new Error(`Isolamento do Chromium: CPU ${cpus}, limite ${limite}, escopo ${cgroup}`);
+  return { cpus, limite, escopo };
+}
+
+async function medir(browser, versao, pista, dpr, repeticao, gpuPid, escopo) {
   const p = await browser.newPage({ viewport, deviceScaleFactor: dpr, hasTouch: true });
   p.on("pageerror", erro => console.error(erro));
   try {
     const cdp = await p.context().newCDPSession(p);
     await p.route("**/*", r => r.request().url().startsWith(url + "/") ? r.continue() : r.abort());
     await p.goto(`${url}/${versao}/index.html`);
+    if (op.abertura) {
+      await p.evaluate(async ({ pista, definicao }) => {
+        const { aoTestar } = await import("./externo.js");
+        const { PISTAS_OFICIAIS } = await import("./blocos.js");
+        document.querySelector("#teste-quantas").value = 1000;
+        const erro = aoTestar(definicao ?? PISTAS_OFICIAIS[pista], () => {});
+        if (erro) throw new Error(erro);
+      }, { pista, definicao: pista === "longa" ? longa : undefined });
+      await p.waitForFunction(() => window.testeDoEditor.sim?.bolinhas.length === 1000);
+      const abertura = await p.evaluate(async () => {
+        const teste = window.testeDoEditor, quadros = [];
+        const inicio = performance.now();
+        document.querySelector('[data-modo="3d"]').click();
+        let anterior = inicio;
+        for (let i = 0; i < 60; i++) {
+          const ts = await new Promise(requestAnimationFrame);
+          quadros.push({ intervalo: ts - anterior, acumulado: ts - inicio, pronta: !!teste.desenho?.piramide?.niveis });
+          anterior = ts;
+        }
+        return { quadros, modo: teste.modo, erro: !!teste.erro, montagemMs: teste.desenho?.piramide?.montagemMs };
+      });
+      if (abertura.erro || abertura.modo !== "3d") throw new Error("Falha ao abrir o Testar 3D");
+      await p.locator('[data-modo="simples"]').click();
+      const liberada = await p.evaluate(() => !window.testeDoEditor.desenho);
+      await p.keyboard.press("Escape");
+      const fechada = await p.locator("#teste-externo").isHidden();
+      if (!liberada || !fechada) throw new Error("O Testar não liberou o desenho ao fechar");
+      emitir({ versao, pista, dpr, abertura, liberada, fechada });
+      return;
+    }
     await p.evaluate(async () => { window.bancada = await import("./pagina-camera.mjs"); });
     await chamar(p, "preparar", { pista, definicao: pista === "longa" ? longa : undefined,
       bolinhas: 1000, queda: false, modo: "3d", pixels: !!op.imagens });
+    if (op.sonda) { emitir(await chamar(p, "sondaDosPinceis")); return; }
     const memAntes = op.memoria ? memoriaGpu(gpuPid) : null;
+    const memoriaDoEscopo = () => Number(readFileSync(join(escopo, "memory.current"), "utf8").trim());
+    const escopoAntes = op.memoria ? memoriaDoEscopo() : null;
     const piramide = await chamar(p, "montarPiramide");
     if (piramide) emitir({ versao, pista, dpr, repeticao, piramide });
     let memoria;
     if (op.memoria) {
-      memoria = { antes: memAntes, montada: memoriaGpu(gpuPid) };
+      memoria = { antes: memAntes, montada: memoriaGpu(gpuPid), escopoAntes, escopoMontada: memoriaDoEscopo() };
       emitir({ versao, pista, dpr, gpuPid, memoria });
     }
     for (const roteiro of op.roteiros.split(",")) {
@@ -87,17 +255,24 @@ async function medir(browser, versao, pista, dpr, repeticao, gpuPid) {
       inicio.trajeto = await chamar(p, "posicionar", roteiro);
       const preparo = await chamar(p, "repetir", 10, "aquecimento", false);
       inicio.alvo = preparo.at(-1).alvo;
-      const imagem = async fase => {
+      const imagem = async (fase, variante) => {
         if (!op.imagens) return;
-        const png = await chamar(p, "png");
+        const png = await chamar(p, "png", variante);
         await writeFile(join(op.imagens, `${pista}-${dpr}-${versao}-${fase}.png`), Buffer.from(png, "base64"));
       };
       const ultimoPassoPerto = preparo.at(-1).passo +
         Math.max(1, Math.ceil(Math.log(1.1 / inicio.toda[2]) / Math.log(1.15)));
       let perto, meio;
+      const capturas = {}, quadrosPorFase = {};
       const passoMeio = Math.round((preparo.at(-1).passo + ultimoPassoPerto) / 2);
       const comCaptura = async (pg, metodo, ...args) => {
         const r = await chamar(pg, metodo, ...args);
+        const n = quadrosPorFase[r.fase] = (quadrosPorFase[r.fase] ?? 0) + 1;
+        if (op.imagens && ((roteiro === "pan" && r.fase === "pan-lento-ida" && n === 11) ||
+                          (roteiro === "pinca" && r.fase === "pinca-abre" && n === 10))) {
+          capturas[`${roteiro}-durante`] = r;
+          await imagem(`${roteiro}-durante`);
+        }
         if (roteiro === "zoom" && r.fase === "zoom-aproxima") {
           if (op.imagens && r.passo === passoMeio) {
             meio = r;
@@ -108,7 +283,7 @@ async function medir(browser, versao, pista, dpr, repeticao, gpuPid) {
               perto = r;
               await imagem("durante-perto");
             }
-            if (memoria) memoria.perto = memoriaGpu(gpuPid);
+            if (memoria) { memoria.perto = memoriaGpu(gpuPid); memoria.escopoPerto = memoriaDoEscopo(); }
           }
         }
         return r;
@@ -117,13 +292,29 @@ async function medir(browser, versao, pista, dpr, repeticao, gpuPid) {
       const parada = await chamar(p, "repetir", 32, "parada-final", false);
       if (perto) {
         await imagem("parado-aberto");
+        if (op.diagnostico) {
+          for (const variante of ["fresco", "sem-plataforma"]) await imagem(`parado-aberto-${variante}`, variante);
+          emitir({ versao, pista, dpr, fase: "parado-aberto", copias: await chamar(p, "hashesDasCopias") });
+        }
         await chamar(p, "posar", perto.pose);
         const paradaPerto = await chamar(p, "repetir", 40, "parado-perto", false);
         await imagem("parado-perto");
-        emitir({ versao, pista, dpr, capturas: [meio, perto, parada.at(-1), paradaPerto.at(-1)] });
+        if (op.diagnostico) {
+          for (const variante of ["fresco", "sem-plataforma"]) await imagem(`parado-perto-${variante}`, variante);
+          emitir({ versao, pista, dpr, fase: "parado-perto", copias: await chamar(p, "hashesDasCopias") });
+        }
+        Object.assign(capturas, { "durante-meio": meio, "durante-perto": perto,
+          "parado-aberto": parada.at(-1), "parado-perto": paradaPerto.at(-1) });
+      } else if (op.imagens) {
+        capturas[`${roteiro}-parado`] = parada.at(-1);
+        await imagem(`${roteiro}-parado`);
       }
+      if (op.imagens) emitir({ versao, pista, dpr, roteiro, capturas });
       if (memoria) emitir({ versao, pista, dpr, gpuPid, roteiro, memoria });
       emitir({ versao, pista, dpr, roteiro, repeticao, quadros, parada });
+      if (op["hashes-fontes"]) emitir({ versao, pista, dpr, roteiro, fontes: await chamar(p, "hashesDasFontes") });
+      if (op.rastro) emitir({ versao, pista, dpr, roteiro, rastro: await p.evaluate(() => globalThis.rastroDosLadrilhos) });
+      if (op["verificar-ladrilhos"]) emitir({ versao, pista, dpr, roteiro, prova: await p.evaluate(() => globalThis.provaDosLadrilhos) });
     }
   } finally {
     await p.close();
@@ -142,13 +333,15 @@ try {
   const canvas = gpu.featureStatus["2d_canvas"], renderer = gpu.auxAttributes.glRenderer;
   if (canvas !== "enabled" || !renderer?.includes("Vulkan") || renderer.includes("SwiftShader"))
     throw new Error(`Canvas GPU/Vulkan indisponível (${canvas}, ${renderer})`);
-  emitir({ base, viewport, chromium: browser.version(), canvas, renderer, args, imagens: !!op.imagens,
+  const isolamento = ["browser", "GPU"].map(tipo => conferirEscopo(processInfo.find(p => p.type.toLowerCase() === tipo.toLowerCase()).id));
+  emitir({ base, candidato, viewport, chromium: browser.version(), canvas, renderer, args, isolamento, imagens: !!op.imagens,
     controle: !!op.controle });
   let i = 0;
   for (const pista of op.pistas.split(",")) for (const dpr of op.dpr.split(",").map(Number)) {
     for (let repeticao = 1; repeticao <= Number(op.repeticoes); repeticao++) {
       const ordem = i++ % 2 ? ["spike", "base"] : ["base", "spike"];
-      for (const versao of ordem) await medir(browser, versao, pista, dpr, repeticao, gpuPid);
+      for (const versao of ordem.filter(v => lados.includes(v)))
+        await medir(browser, versao, pista, dpr, repeticao, gpuPid, isolamento[0].escopo);
     }
   }
 } finally {

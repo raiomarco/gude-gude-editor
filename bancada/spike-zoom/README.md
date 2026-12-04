@@ -1,5 +1,75 @@
 # Pirâmide da pista no Testar 3D
 
+## Spike 2 · aproximação e volta à resolução nativa
+
+O perfil da Longa em DPR 2 colocou o pior quadro da aproximação do Spike 1 em 135,9 ms. Desenhar as bolinhas e seus efeitos custou 103,2 ms, copiar a pirâmide custou 27,3 ms e montar o atlas custou 4,8 ms. O quadro não gerou ladrilhos. Antecipar só a plataforma deixaria a maior parte do custo no mesmo lugar.
+
+No Spike 2, a plataforma tem uma pirâmide mais leve, montada no Worker. O nível mais alto tem metade da resolução por eixo do Spike 1. A prévia abre mão das sombras internas e da rampa das paredes. O Worker recebe no máximo uma solicitação de ladrilho por vez. A fila leva em conta a área visível e a posição estimada dois quadros à frente, com uma cota por quadro durante o gesto. Nessa fase, os ladrilhos prontos podem substituir a pirâmide. Durante o zoom, a partir de 8 px de diâmetro por bolinha, o quadro é desenhado em 65% da resolução CSS e ampliado. O pan mantém a resolução nativa para as bolinhas. Enquanto a pirâmide é montada, o Testar já desenha em 2D.
+
+Após 120 ms de câmera parada, o desenho volta à resolução nativa e monta os ladrilhos no Canvas principal. O Worker pinta na escala nominal, mas uma prova por ladrilho encontrou até 18 níveis de diferença. Por isso os bitmaps do Worker só entram no caminho aproximado. O atlas nativo conserva o histórico de tamanhos do renderer, com rasterização adiada durante a aproximação.
+
+### Origem do resíduo
+
+Na Maratona DPR 2, trocar de tela para a captura preservou o resíduo. Retirar a plataforma zerou a diferença. Os hashes da textura do piso, da sombra interna, do cenário e da sombra externa coincidiram. Na abertura, as duas versões copiaram os mesmos 15 ladrilhos na mesma escala. Dois diferiram. O primeiro estágio que mudou o hash foi a pintura do material do piso. Pintar esses dois ladrilhos num Canvas novo produziu o mesmo hash nas duas versões. Pintá-los num Canvas que já havia pintado naquela escala reproduziu os hashes divergentes da base. Para os dois ladrilhos próximos inspecionados, reutilizar o Canvas após pintar à escala de 1/32 reproduziu os hashes da base. A diferença depende do histórico de reutilização do Canvas. A paridade com o histórico de rasterização do renderer original segue como critério de promoção do spike.
+
+### Provas do Spike 2
+
+Os tempos usam 1.000 bolinhas, viewport de 1.280 × 720, DPR 1 e 2 e os gestos F25. Chromium 157 com canvas acelerado, ANGLE/Vulkan e RTX 4090 Laptop. A bancada verificou o limite de 4 GiB e a afinidade 16–17 em `/proc` para o processo do navegador e da GPU. O Node fica na CPU 18. Pico e p95 abaixo medem o tempo síncrono de desenho entre os quadros intermediários de cada trecho. O intervalo real entre RAFs e as pausas depois do gesto ficam nos dados brutos. As capturas com o relógio lógico comparam quadros com a mesma pose e o mesmo passo de física. O PNG sai de uma segunda superfície, para que a leitura dos pixels não altere o Canvas do Testar.
+
+A rodada abaixo usa uma tomada por combinação, com o controle do Spike 1 e a versão final do Spike 2 em passadas sucessivas. Na aproximação da Longa em DPR 2, o pico caiu de **133,8 para 38,3 ms** e o p95 de **112,8 para 34,6 ms**. Ao afastar, o pico caiu de 121,8 para 32,5 ms. O retorno à imagem nativa ainda teve um pico de 131,8 ms nas pausas dessa pista. O pan em DPR 2 ficou mais caro nas duas pistas.
+
+| Pista | DPR | Gesto | Spike 1 pico / p95 (ms) | Spike 2 pico / p95 (ms) | Pico nas pausas (ms) |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Maratona | 1 | Pan | 15,7 / 14,5 | 16,9 / 15,7 | 14,0 → 20,0 |
+| Maratona | 1 | Zoom | 21,9 / 15,5 | 21,1 / 16,8 | 15,2 → 123,2 |
+| Maratona | 1 | Pinça | 13,0 / 9,4 | 16,5 / 9,6 | 36,3 → 30,1 |
+| Maratona | 2 | Pan | 45,3 / 38,9 | 78,4 / 59,1 | 49,4 → 44,6 |
+| Maratona | 2 | Zoom | 43,2 / 40,5 | 37,2 / 31,7 | 54,6 → 128,8 |
+| Maratona | 2 | Pinça | 23,1 / 22,2 | 26,1 / 20,8 | 34,5 → 42,8 |
+| Longa | 1 | Pan | 14,4 / 14,4 | 16,4 / 15,9 | 19,6 → 19,6 |
+| Longa | 1 | Zoom | 66,5 / 38,4 | 31,7 / 27,5 | 18,1 → 63,0 |
+| Longa | 1 | Pinça | 9,9 / 9,1 | 8,2 / 7,8 | 29,5 → 27,0 |
+| Longa | 2 | Pan | 40,4 / 36,8 | 66,2 / 48,9 | 62,7 → 55,9 |
+| Longa | 2 | Zoom | 133,8 / 112,8 | 38,3 / 33,9 | 130,6 → 131,8 |
+| Longa | 2 | Pinça | 19,1 / 18,4 | 18,8 / 18,6 | 31,4 → 24,4 |
+
+| Pista | Montagem em DPR 1 / 2, Spike 1 → Spike 2 (ms) | Pirâmide RGBA, Spike 1 → Spike 2 | Memória do escopo durante o zoom próximo, Spike 1 → Spike 2 |
+| --- | --- | --- | --- |
+| Maratona | 1.685 → 180 / 2.036 → 188 | 9,6 → 2,4 MiB | 586 → 772 MiB (DPR 1) · 624 → 739 MiB (DPR 2) |
+| Longa | 1.425 → 419 / 1.437 → 425 | 15,8 → 4,0 MiB | 619 → 729 MiB (DPR 1) · 669 → 802 MiB (DPR 2) |
+
+Além dos níveis da pirâmide, o cache do Worker reteve de 49,5 a 64,0 MiB de bitmaps durante o zoom. A amostragem de VRAM por processo registrou 16 MiB nos dois lados, sem detectar aumento. A memória do escopo contabiliza todo o Chromium, incluindo o processo da GPU. A medição da montagem acima antecede os gestos da bancada.
+
+Na interface do Testar, com a Longa em DPR 2, do clique em 3D até receber a pirâmide foram 3,27 s no Spike 1 e 0,73 s no Spike 2. O maior intervalo de RAF enquanto aguardava caiu de 1.033 para 66,7 ms. Depois de receber a pirâmide, a primeira transição para o desenho nativo ainda teve um intervalo de 399,9 ms. Voltar ao 2D liberou o desenho, e Esc fechou o Testar nas duas tomadas.
+
+| Pista | DPR | Zoom no meio | Zoom perto | Parada aberta | Parada perto | Pinça durante | Pinça parada | Pan durante | Pan parado |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Maratona | 1 | 18,075% | 23,601% | 0% | 0% | 12,337% | 0% | 0% | 0% |
+| Maratona | 2 | 18,060% | 22,231% | 0,188% | 0% | 12,379% | 0,189% | 27,695% | 0% |
+| Longa | 1 | 23,094% | 23,466% | 0% | 0% | 23,299% | 0% | 0% | 0% |
+| Longa | 2 | 22,977% | 23,640% | 0% | 0% | 23,411% | 0% | 0,087% | 0% |
+
+Contra a v2.7 original (`0741412`), **14 de 16 capturas paradas ficaram idênticas**. Nas duas restantes, a pilha já usava os ladrilhos nativos. O máximo foi de 1/2/1/0 em R/G/B/A. O percentual usa todos os pixels da tela, contando qualquer diferença de canal.
+
+O resultado ainda pede uma rodada antes de virar proposta. O próximo passo é tirar a rasterização nativa do caminho síncrono de retorno e fixar o comportamento da textura entre superfícies novas e reutilizadas. A revisão também precisa validar o custo do pan e reduzir a retenção de bitmaps na aproximação.
+
+Dados em [tempos](tempos-spike2.jsonl.gz), [capturas e poses](pixels-spike2.jsonl.gz), [diferenças e hashes RGBA](diferencas-spike2.jsonl.gz), [diagnóstico](diagnostico-spike2.jsonl.gz) e [abertura pela interface](abertura-spike2.jsonl.gz).
+
+```sh
+export PLAYWRIGHT_MODULE=/caminho/para/node_modules/playwright
+bancada/spike-zoom/carga.sh --base afea99d --repeticoes 1 --memoria --lados base > controle-spike2.jsonl
+bancada/spike-zoom/carga.sh --base afea99d --repeticoes 1 --memoria --lados spike > candidato-spike2.jsonl
+cat controle-spike2.jsonl candidato-spike2.jsonl > tempos-spike2.jsonl
+python3 bancada/spike-zoom/resumir.py tempos-spike2.jsonl
+mkdir -p capturas-spike2
+bancada/spike-zoom/carga.sh --base 0741412 --repeticoes 1 --imagens capturas-spike2 > pixels-spike2.jsonl
+python3 bancada/spike-zoom/resumir.py pixels-spike2.jsonl capturas-spike2
+```
+
+Para localizar a diferença dentro do ladrilho, use `--pistas cima4 --dpr 2 --roteiros zoom --repeticoes 1 --imagens capturas-spike2 --diagnostico --rastro` com a base padrão `40fba21`. Para reproduzir só a prova da superfície reutilizada, use `--pistas cima4 --dpr 2 --repeticoes 1 --lados spike --sonda`. As opções `--perfil` e `--abertura` medem, respectivamente, as partes do renderer e a transição do Testar para 3D.
+
+## Spike 1 · registro histórico
+
 Spike local de 04/12/2026 sobre `otimizado-2.7` (`40fba21`). A v2.5 já guardava ladrilhos de longe no carregamento do modo M (`MAXIMO_GUARDADO`), mecanismo mantido na v2.7. O spike reaproveita o pintor da plataforma num Worker e guarda três imagens da pista inteira. A maior tem até 4.096 px por eixo e aproximadamente 6 MP. As outras têm metade e um quarto da resolução em cada eixo.
 
 Durante o movimento da câmera, o Testar usa os ladrilhos nítidos se já cobrem a tela. Se faltar algum, copia da pirâmide a região visível, na escala disponível mais próxima que cubra a resolução da tela, ou na maior escala. Após 120 ms sem movimento, o gerador original volta a preencher o cache. A troca para os ladrilhos acontece assim que todos os visíveis estão prontos. Cenário, sombra externa, bolinhas e elementos animados continuam sendo compostos a cada quadro. Até a montagem acabar, ou se o Worker falhar, vale o desenho original.

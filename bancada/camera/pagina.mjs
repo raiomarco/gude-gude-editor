@@ -102,7 +102,7 @@ export async function montarPiramide() {
   if (!D.iniciarPiramide) return null;
   D.iniciarPiramide(desenho, dpr);
   const limite = relogio() + 60000;
-  while (desenho.piramide?.worker && relogio() < limite) await proximoQuadro();
+  while (desenho.piramide?.worker && !desenho.piramide.niveis && relogio() < limite) await proximoQuadro();
   const p = desenho.piramide;
   if (!p?.niveis) throw new Error(p?.erro || "A pirâmide não ficou pronta");
   return {
@@ -111,7 +111,74 @@ export async function montarPiramide() {
   };
 }
 
-export function png() { return tela.toDataURL("image/png").split(",")[1]; }
+export async function png(variante) {
+  let fonte = tela;
+  if (variante) {
+    fonte = document.createElement("canvas");
+    fonte.width = tela.width;
+    fonte.height = tela.height;
+    globalThis.provaSemPlataforma = variante === "sem-plataforma";
+    try {
+      D.desenharQuadro(desenho, fonte.getContext("2d"), teste.cam, tela.width, tela.height, dpr,
+        teste.sim, 0.375, 1500 + (quadro - 1) * dt);
+    } finally {
+      globalThis.provaSemPlataforma = false;
+    }
+  }
+  leitura.clearRect(0, 0, tela.width, tela.height);
+  leitura.drawImage(fonte, 0, 0);
+  const imagem = await leitura.canvas.convertToBlob();
+  return new Uint8Array(await imagem.arrayBuffer()).toBase64();
+}
+
+export async function hashesDasFontes() {
+  const fontes = { piso: desenho.texturaDoChao, sombras: desenho.sombrasDoPiso.canvas,
+    cenario: desenho.texturaDoCenario, exterior: desenho.sombraDaPlataforma.canvas };
+  const pares = await Promise.all(Object.entries(fontes).map(async ([nome, fonte]) => {
+    const g = new OffscreenCanvas(fonte.width, fonte.height).getContext("2d", { willReadFrequently: true });
+    g.drawImage(fonte, 0, 0);
+    const { data } = g.getImageData(0, 0, fonte.width, fonte.height);
+    return [nome, new Uint8Array(await crypto.subtle.digest("SHA-256", data)).toHex()];
+  }));
+  return Object.fromEntries(pares);
+}
+
+export async function hashesDasCopias() {
+  globalThis.provaCopias = [];
+  await png("fresco");
+  const copias = globalThis.provaCopias;
+  globalThis.provaCopias = null;
+  const g = new OffscreenCanvas(520, 520).getContext("2d", { willReadFrequently: true });
+  const hash = async canvas => {
+    g.clearRect(0, 0, 520, 520);
+    g.drawImage(canvas, 0, 0);
+    const { data } = g.getImageData(0, 0, 520, 520);
+    return new Uint8Array(await crypto.subtle.digest("SHA-256", data)).toHex();
+  };
+  const hashes = [];
+  for (const { canvas, S, i, j } of copias) {
+    const variantes = {};
+    if ((S === 0.03125 && ((i === 0 && j === 0) || (i === -1 && j === 1))) || S === 4) {
+      for (const v of ["", "rampa", "sombras", "textura"]) variantes[v || "normal"] = await hash(D.provarCopia(desenho, S, i, j, dpr, v));
+    }
+    hashes.push([Math.log2(S), i, j, await hash(canvas), variantes]);
+  }
+  return hashes;
+}
+
+export async function sondaDosPinceis() {
+  const resultados = [];
+  for (const [k, i, j] of [[-5, -1, 1], [-5, 0, 0], [2, -1, 17], [2, 2, 17]]) {
+    const variantes = {};
+    for (const estado of ["novo", "reuso", "limpo", "selo", "reset", "redonda", "sem-filtro", "alto", "escala:-5", "escala:-2", "escala:0", "escala:1", "escala:2"]) {
+      const g = D.sondaDoPincel(desenho, k, i, j, dpr, estado);
+      const { data } = g.getImageData(0, 0, 520, 520);
+      variantes[estado] = new Uint8Array(await crypto.subtle.digest("SHA-256", data)).toHex();
+    }
+    resultados.push({ k, i, j, variantes });
+  }
+  return resultados;
+}
 
 export function posar([x, y, zoom]) { Object.assign(teste.cam, { x, y, zoom }); }
 
@@ -143,6 +210,7 @@ export async function renderizar(fase, entrada, seguir = false) {
     Object.assign(teste.cam, { x, y, zoom: 0.55 });
   }
   const iniciouDesenho = relogio();
+  if (globalThis.perfilDoDesenho) globalThis.perfilDoDesenho = {};
   if (prova) {
     // As duas versões passam pelos mesmos lados dos limites de 4 e 8 ms.
     // O instante de entrada do desenho continua avançando exatamente 1/60 s.
@@ -168,7 +236,12 @@ export async function renderizar(fase, entrada, seguir = false) {
   const nivel = desenho?.nivelDosLadrilhos ?? null;
   return {
     fase, passo: sim.passos, pose: pose(), nivel, blocosCaidos: agenda.caidos.size,
+    ...(globalThis.perfilDoDesenho ? { perfil: globalThis.perfilDoDesenho } : {}),
     piramide: desenho?.piramide?.emUso || false,
+    aproximado: desenho?.piramide?.aproximado || false,
+    exatos: desenho?.piramide?.totalExatos ?? 0,
+    bytesExatos: (desenho?.piramide?.exatos?.size ?? 0) * 4 * 520 ** 2,
+    picoExatosMs: desenho?.piramide?.picoExatosMs,
     ...(prova === "hash" ? { pixels: await capturar() } : {
       ms: terminou - iniciouDesenho, fisica: iniciouDesenho - inicio, raf: intervalo, entradaMs,
     }),
@@ -178,6 +251,9 @@ export async function renderizar(fase, entrada, seguir = false) {
 
 export async function repetir(n, fase, seguir) {
   const amostras = [];
-  for (let i = 0; i < n; i++) amostras.push(await renderizar(fase, null, seguir));
+  for (let i = 0; i < n; i++) {
+    if (prova && fase.startsWith("parad")) await proximoQuadro();
+    amostras.push(await renderizar(fase, null, seguir));
+  }
   return amostras;
 }
