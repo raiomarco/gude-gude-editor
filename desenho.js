@@ -868,6 +868,9 @@ export const CENARIO_LISO = { de: 0.45, ate: 0.25 };
 export function liberarDesenho(d) {
   if (!d || d.liberado) return;
   d.liberado = true;
+  d.piramide?.worker?.terminate();
+  for (const { imagem } of d.piramide?.niveis ?? []) imagem.close();
+  d.piramide = null;
   const zerar = (c) => { if (c && c.width !== undefined) { c.width = 0; c.height = 0; } };
   for (const m of [d.ladrilhos, d.ladrilhosFixos, d.atlasPorZoom, d.rampasDosLadrilhos]) if (m) { for (const t of m.values()) zerar(t.canvas); m.clear(); }
   for (const l of [d.telasLivres, d.telasSaindo]) if (l) { for (const c of l) zerar(c); l.length = 0; }
@@ -2002,6 +2005,72 @@ export function guardarPistaToda(d, zooms, dpr) {
   g.getImageData(0, 0, 1, 1);
   return d.ladrilhosFixos.size;
 }
+
+// Spike do Testar: como no modo M, a pista inteira é preparada antes do gesto.
+// Aqui a cobertura temporária ocupa uma pirâmide separada do cache nítido.
+export function iniciarPiramide(d, dpr) {
+  if (d.piramide || !globalThis.Worker || !globalThis.OffscreenCanvas) return;
+  let worker;
+  try {
+    const inicio = performance.now();
+    worker = new Worker(new URL("./piramide-worker.js", import.meta.url), { type: "module" });
+    const p = d.piramide = { worker };
+    worker.onmessage = ({ data }) => {
+      Object.assign(p, data, { montagemMs: performance.now() - inicio, worker: null });
+      worker.terminate();
+    };
+    worker.onerror = (erro) => {
+      p.erro = erro.message;
+      p.worker = null;
+      worker.terminate();
+    };
+    worker.postMessage({ pista: d.pista, visual: d.visual, dpr });
+  } catch (erro) {
+    worker?.terminate();
+    d.piramide = { erro: String(erro) };
+  }
+}
+
+// A maior imagem tem escala de um degrau de ladrilho. As outras têm metade
+// e um quarto dessa resolução. Limita também pistas compridas e diagonais.
+export function montarPiramide(pista, visual, dpr) {
+  const d = criarDesenho(pista, visual), { x1, y1, x2, y2 } = d.caixaDaPlataforma;
+  const dx = x2 - x1, dy = y2 - y1;
+  const limite = Math.min(1, 4096 / Math.max(dx, dy), Math.sqrt(6e6 / (dx * dy)));
+  const S = 2 ** Math.floor(Math.log2(limite));
+  const x = Math.floor(x1 * S) / S, y = Math.floor(y1 * S) / S;
+  const largura = Math.ceil(x2 * S) - x * S, altura = Math.ceil(y2 * S) - y * S;
+  const w = largura / S, h = altura / S;
+  const base = new OffscreenCanvas(largura, altura);
+  const ctx = base.getContext("2d");
+  ctx.setTransform(S, 0, 0, S, -x * S, -y * S);
+  const janela = { x1: x, y1: y, x2: x + w, y2: y + h };
+  desenharPlataforma(d, ctx, S / dpr, NADA, janela);
+  const niveis = [];
+  let bytes = 0;
+  for (const divisor of [4, 2, 1]) {
+    const c = divisor === 1 ? base : new OffscreenCanvas(Math.ceil(largura / divisor), Math.ceil(altura / divisor));
+    if (c !== base) {
+      const g = c.getContext("2d");
+      g.imageSmoothingQuality = "high";
+      g.drawImage(base, 0, 0, c.width, c.height);
+    }
+    bytes += 4 * c.width * c.height;
+    niveis.push({ escala: S / divisor, imagem: c.transferToImageBitmap() });
+  }
+  return { x, y, w, h, niveis, bytes };
+}
+
+function copiarPiramide(p, ctx, z, vis) {
+  const { x, y, w, h, niveis } = p;
+  const { imagem } = niveis.find(n => n.escala >= z) ?? niveis.at(-1);
+  const a = Math.max(x, vis.x1), b = Math.max(y, vis.y1);
+  const largura = Math.min(x + w, vis.x2) - a, altura = Math.min(y + h, vis.y2) - b;
+  if (largura <= 0 || altura <= 0) return;
+  const sx = imagem.width / w, sy = imagem.height / h;
+  ctx.drawImage(imagem, (a - x) * sx, (b - y) * sy, largura * sx, altura * sy, a, b, largura, altura);
+}
+
 function desenharLadrilhos(d, ctx, z, dpr, vis) {
   const k = Math.max(-7, Math.min(4, Math.ceil(Math.log2(z) - 1e-6))), cp = d.caixaDaPlataforma;
   const faixa = (kk, f = 0) => {
@@ -2025,6 +2094,17 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
   if (Math.abs(lz - d.zoomDosLadrilhos) > ZOOM_DEVAGAR) { d.zoomDosLadrilhos = lz; d.zoomMarcadoEm = d.zoomMexeuEm = agora; }
   else if (agora - d.zoomMarcadoEm >= ESPERA_DO_ZOOM) { d.zoomDosLadrilhos = lz; d.zoomMarcadoEm = agora; }
   const mexendo = agora - (d.zoomMexeuEm || 0) < ESPERA_DO_ZOOM;
+  const piramide = d.piramide?.niveis && !d.queda && !d.semBlocos?.size ? d.piramide : null;
+  let emMovimento = mexendo;
+  if (piramide) {
+    const { x1, y1 } = vis;
+    if (piramide.xAnterior !== undefined && (x1 !== piramide.xAnterior || y1 !== piramide.yAnterior))
+      piramide.moveuEm = agora;
+    piramide.xAnterior = x1;
+    piramide.yAnterior = y1;
+    emMovimento ||= agora - (piramide.moveuEm ?? -Infinity) < ESPERA_DO_ZOOM;
+    piramide.emUso = false;
+  }
   // (02/12, medido com zoom indo e voltando enquanto os blocos caem: a cota era
   // de cada chamada e a pressa valia com o zoom mexendo — até ~200 ms num quadro.
   // Agora a cota é do quadro inteiro, a pressa só com o zoom parado e nenhum
@@ -2041,6 +2121,7 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
   if (apocalipse) d.pressaDosLadrilhos = 0;
   if (d.pressaDosLadrilhos > 0 && !mexendo && novos === NOVOS_POR_QUADRO) { d.pressaDosLadrilhos--; novos += 3; }
   if (d.inicioDoQuadro !== undefined && agora - d.inicioDoQuadro > TEMPO_DOS_LADRILHOS) novos = 0;
+  if (piramide && emMovimento) novos = 0;
   const [i1, i2, j1, j2] = faixa(k), prontos = [], faltam = [], velhos = [];
   for (let i = i1; i <= i2; i++) for (let j = j1; j <= j2; j++) {
     let t = ladrilho(d, k, i, j, dpr, false);
@@ -2049,6 +2130,14 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
     if (t && !t.velho) prontos.push(t); else { faltam.push(i, j); if (t) velhos.push(t); }
   }
   const faltou = faltam.length > 0;
+  if (faltou && piramide) {
+    // Uma imagem inteira evita sobrepor duas versões do contorno antialias.
+    // Quando o último ladrilho fica pronto, o quadro volta ao caminho exato.
+    copiarPiramide(piramide, ctx, z, vis);
+    piramide.emUso = true;
+    d.novosDoQuadro = novos;
+    return;
+  }
   if (faltou) {
     // No lugar do que falta, o MELHOR QUE JÁ ESTIVER GUARDADO: por baixo o de
     // 2× (senão 4×) menos detalhe; por cima os de 2× MAIS detalhe (do zoom de

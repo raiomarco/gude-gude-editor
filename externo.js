@@ -24,7 +24,7 @@ import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, l
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
 import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
-import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, iniciarPiramide, liberarDesenho, paletaDoTema } from "./desenho.js";
 import { abrirMotorDoTeste } from "./teste-no-worker.js";
 import { CORES } from "./bolinhas.js";
 // (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
@@ -176,6 +176,7 @@ function aoTestar(def, aoVoltar, montada) {
     teste.pista = analise.pista;
     chaveDaPistaDoTeste = chave;
   }
+  liberarDesenho(teste.desenho);
   teste.def = def; teste.voltar = aoVoltar; teste.desenho = null;
   teste.checkpoints = (Array.isArray(def.checkpoints) ? def.checkpoints : []).filter((q) => Array.isArray(q)).slice(0, 3)
     .sort((a, b) => distanciaNoCaminho(teste.pista, a) - distanciaNoCaminho(teste.pista, b));   // (na ordem da pista)
@@ -296,6 +297,8 @@ function sairDoTeste() {
   cancelAnimationFrame(teste.quadro);
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
   fecharSimulacao();
+  liberarDesenho(teste.desenho);
+  teste.desenho = null;
   situacaoDoTeste("");
   $("teste-externo").hidden = true;
   const voltar = teste.voltar; teste.voltar = null;
@@ -309,6 +312,10 @@ $("teste-largar").addEventListener("click", () => {
 $("teste-recomecar").addEventListener("click", () => recomecar(true));   // (Recomeçar não mexe na câmera)
 $("teste-voltar").addEventListener("click", sairDoTeste);
 function escolherModoDoTeste(modo) {
+  if (modo !== "3d") {
+    liberarDesenho(teste.desenho);
+    teste.desenho = null;
+  }
   teste.modo = modo;
   for (const b of document.querySelectorAll("[data-modo]")) b.classList.toggle("escolhido", b.dataset.modo === modo);
 }
@@ -504,9 +511,9 @@ function desenharQuadroDoTeste(agora) {
     if (teste.modo === "3d") {
       try {
         if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
+        iniciarPiramide(teste.desenho, dpr);
         desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
       } catch (e) {
-        teste.desenho = null;
         escolherModoDoTeste("simples");
         tela.width = tela.width;   // (limpa o recorte e a pilha do quadro que falhou)
         conferirCanvasDoTeste();
