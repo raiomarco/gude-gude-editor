@@ -1,23 +1,41 @@
 # Reaproveita texturas, atlas e miniaturas
 
-## Rodada 4 — v2.7
+## Rodada 4 — v2.7 em janela
 
-Base `0741412`. Atualizado no fork em `c772c8a`. O Testar 2D mantém as camadas de chão e paredes e as bolinhas agrupadas por cor da v2.7. O PR reaproveita as texturas entre desenhos, guarda os atlas dos dois últimos níveis de zoom e guarda as miniaturas dos cartões e dos temas.
+Base `0741412`. A correção `0ec5ed5` reaproveita as texturas e os dois últimos atlas de bolinhas. As miniaturas com pelo menos 1.000 segmentos de parede mantêm o cache. As menores são desenhadas direto.
 
-**Ganha no zoom isolado e na miniatura da Maratona. Perde no zoom do ensaio com leituras e na miniatura da Cima1.** O preparo de texturas melhora nas duas pistas.
-
-| Pista | Preparo com leitura (ms) | Zoom alternado no ensaio com leituras (ms) | Miniatura com leitura (ms) | Zoom isolado, p95 do desenho (ms) |
+| Pista | Preparo com leitura (ms) | Zoom alternado com leituras (ms) | Miniatura com leitura (ms) | Zoom isolado, p95 do desenho (ms) |
 | --- | ---: | ---: | ---: | ---: |
-| Cima1 | 29,31 → 2,06 | 9,77 → 15,75 | 1,92 → 17,43 | 13,6 → 4,7 |
-| Maratona | 31,36 → 24,90 | 10,66 → 15,62 | 46,72 → 2,26 | 20,0 → 11,1 |
+| Cima1 | 50,94 → 29,06 | 16,08 → 8,32 | 3,21 → 3,18 | 14,5 → 4,8 |
+| Maratona | 46,06 → 41,62 | 15,92 → 12,05 | 69,51 → 2,09 | 33,1 → 27,3 |
 
-Medi no surge (i9-13980HX, RTX 4090 Laptop), com Chromium 157.0.8103.38 em ANGLE/Vulkan numa janela X11 (Xvfb), CPUs 4–11 e limite de 4 GiB. A coleta rodou no Node 26.13.1 na CPU 2. Três pares intercalados, com 1.000 bolinhas, 3D, DPR 1 e câmera perto. O ensaio combinado usa 20 amostras e 5 de aquecimento, alternando zoom de 0,85× e 1,025×. As três primeiras colunas de tempo são medianas das médias de cada tomada. O controle só de zoom alterna as mesmas escalas em quadros separados por rAF, sem as leituras de textura e miniatura. Na Maratona, o p95 do intervalo entre quadros nesse controle caiu de 33,3 → 16,7 ms.
+Medição de 05/12/2026 no surge (RTX 4090 Laptop), com Chromium 157.0.8103.38 em ANGLE/Vulkan numa janela X11 (Xvfb), Chromium nas CPUs 4–11 com limite de 4 GiB e Node 26.13.1 na CPU 2. São três pares com ordem alternada, 1.000 bolinhas, 3D, DPR 1, câmera perto, 20 amostras e 5 quadros de aquecimento. As três primeiras colunas são medianas das médias de cada tomada. O zoom alterna entre 0,85× e 1,025×. No isolado, o p95 do intervalo de rAF foi de 33,4 → 16,7 ms na Cima1 e de 50,1 → 50,0 ms na Maratona. A GPU esteve compartilhada com outras frentes e o load de um minuto variou de 25,23 a 32,02. Um dos três pares oscilou na miniatura da Cima1 (2,390 → 3,275 ms) e no p95 do zoom isolado da Maratona (30,1 → 38,9 ms).
 
-O headless da bancada compunha o Canvas 2D em software e mudava o custo de desenhar e ler pixels. Com composição na GPU em janela, o resultado do zoom combinado inverteu nas duas pistas. Os números das versões anteriores abaixo são o histórico headless. O protocolo e as amostras em janela estão em `bancada/janela/` na branch `med/janela`.
+<details>
+<summary>Os três pares, em ms</summary>
 
-**Prova.** 448 quadros no 2D e no 3D e 32 miniaturas com cache frio e quente, idênticos à v2.7 em DPR 1 e 2. Mais 162 quadros com queda coincidiram e o fechamento soltou dois atlas guardados. As amostras estão em `bancada/provas-0741412/` na branch `bancada-2.7`.
+| Pista | Métrica | Par 1 | Par 2 | Par 3 |
+| --- | --- | ---: | ---: | ---: |
+| Cima1 | Preparo com leitura | 57,575 → 32,305 | 50,940 → 27,870 | 40,510 → 29,060 |
+| Cima1 | Zoom alternado com leituras | 19,810 → 8,320 | 16,075 → 8,835 | 13,535 → 6,920 |
+| Cima1 | Miniatura com leitura | 3,210 → 3,180 | 3,350 → 3,120 | 2,390 → 3,275 |
+| Cima1 | Zoom isolado, p95 do desenho | 18,5 → 4,8 | 13,9 → 4,5 | 14,5 → 6,3 |
+| Maratona | Preparo com leitura | 45,595 → 45,425 | 46,060 → 41,620 | 47,505 → 32,255 |
+| Maratona | Zoom alternado com leituras | 16,935 → 14,270 | 15,690 → 12,050 | 15,920 → 8,920 |
+| Maratona | Miniatura com leitura | 69,505 → 2,480 | 66,985 → 2,090 | 70,430 → 1,820 |
+| Maratona | Zoom isolado, p95 do desenho | 30,1 → 38,9 | 33,1 → 27,3 | 39,1 → 25,5 |
 
-**Reversão.** `git revert c772c8a`.
+</details>
+
+**Miniatura.** Em `c772c8a`, desenhar a miniatura cacheada da Cima1 custou 0,25 ms no perfil. A leitura levou 21,57 ms, dos quais 21,11 ms em `ReadbackImagePixels`, com espera pela fila da GPU. A leitura da miniatura era a primeira espera pela GPU depois do preparo, pois as leituras das texturas compartilhadas já ocorriam na CPU. Ao manter as texturas aceleradas, a espera volta para a etapa de leitura de texturas. No cartão visível e com cache frio, copiar a miniatura da Cima1 também custava mais que desenhar direto. No controle sem leitura, a mediana das médias por cartão ficou em 0,200 → 0,215 ms na Cima1. Na Maratona, a primeira cópia acrescentou cerca de 1 ms ao trecho síncrono (15,835 → 16,840 ms), com o p95 de rAF empatado (33,4 → 33,3 ms).
+
+**Zoom com leituras.** As leituras repetidas das texturas do cache disparavam a troca de rasterização para a CPU. No controle que mudou só o contexto das texturas para `willReadFrequently: false`, o quadro combinado passou de 19,64 para 6,60 ms na Cima1 e de 22,40 para 10,58 ms na Maratona. No traço com as duas alterações de contexto, o `ReadbackImagePixels` durante o zoom caiu de 12/12 quadros para 0/12 nas duas pistas. O ensaio combinado continua lendo as mesmas texturas e pixels. [Heurística do Chromium](https://chromium.googlesource.com/chromium/src/+/4cbf20c05b9ce212a82cf766f1958acc62146ac5/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc#502)
+
+**Provas.** 448 quadros 2D e 3D e 162 quadros com queda de blocos reproduziram os pixels da v2.7 em headless. As 32 miniaturas em DPR 1 e 2, com a primeira abertura e a repetição, coincidiram em headless e em janela. As referências de quadros são `bancada/referencia-0741412-desenho.json` e `bancada/referencia-0741412-queda-pixels.json`, na branch `med/janela`.
+
+**Reproduzir.** Use `bancada/desenho.mjs` da branch `med/janela` com `--base 0741412 --alvo 0ec5ed5 --raster gpu --pistas cima1,cima4 --bolinhas 1000 --cameras perto --modos 3d --dpr 1 --quadros 20 --aquecer 5 --repeticoes 3`. As ações são `--acao preparo` e `--acao medir --zoom-alternado`. Os parâmetros do navegador e o ambiente estão em `bancada/janela/medir.sh` e `bancada/janela/chromium.sh`.
+
+**Reversão.** `git revert 0ec5ed5` volta ao cache anterior. As rodadas anteriores abaixo registram as medições em headless.
 
 ## Rodada 3 — v2.5
 

@@ -15,7 +15,9 @@ Refiz com janela no surge (RTX 4090 Laptop). Na Maratona com 1.000 bolinhas em 3
 ## PR 13 · desenho-cache
 
 ```markdown
-Refiz o teste com janela no surge (RTX 4090 Laptop). Na Maratona, com o zoom sozinho, o p95 do desenho caiu de 20,0 pra 11,1 ms. No ensaio que também lê texturas e pixels da miniatura, o quadro do zoom piorou de 10,66 → 15,62 ms. O preparo ficou mais rápido nas duas pistas. A miniatura melhorou na Maratona (46,72 → 2,26 ms) e piorou na Cima1 (1,92 → 17,43 ms). O headless compunha o Canvas 2D em software e dava outro resultado.
+Refiz o teste com janela no surge (RTX 4090 Laptop) após a correção em `0ec5ed5`. As texturas do 3D mantêm a aceleração quando o teste lê seus pixels. Miniaturas pequenas, como a Cima1, voltaram a ser desenhadas direto.
+
+Na Maratona, em três pares intercalados, o p95 do desenho com o zoom sozinho caiu de 33,1 pra 27,3 ms. Com as leituras junto, a média do quadro caiu de 15,92 pra 12,05 ms, e a miniatura, de 69,51 pra 2,09 ms. Na Cima1, o zoom com leituras foi de 16,08 → 8,32 ms e a miniatura ficou na faixa de 3 ms (3,21 → 3,18 ms). O preparo melhorou nas duas pistas. Na primeira abertura de um cartão da Maratona, guardar a cópia custou cerca de 1 ms no trecho síncrono (15,835 → 16,840 ms), com o p95 do intervalo entre quadros na faixa de 33 ms. As imagens bateram pixel a pixel com a v2.7.
 ```
 
 ## PR 17 · worker-testar
