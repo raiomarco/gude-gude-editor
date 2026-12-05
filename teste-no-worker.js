@@ -1,6 +1,9 @@
 // TESTE no worker (03/12): remontar a parte da simulação que o desenho lê.
-// O buffer vai e volta sem cópia. Cada bolinha continua sendo o mesmo
+// O Worker transfere os buffers sem copiar. Cada bolinha continua sendo o mesmo
 // objeto aqui, inclusive a que já cruzou a linha de chegada.
+const JANELA_DE_PASSOS = 8;
+const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino", "choques"];
+
 function aplicarRetrato(sim, m) {
   for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos", "totalDeChoques"]) sim[k] = m[k];
   const { numeros, extras, eventos } = m;
@@ -46,8 +49,7 @@ function aplicarRetrato(sim, m) {
     b.chegada = chegada; b.tempo = tempo; sim.chegaram.push(b);
   }
   for (const id of eventos.sairam || []) sim.sairam.push(sim.bolinhas[id]);
-  if (m.choques) sim.choques = m.choques;
-  for (const k of ["quedas", "mortes"]) {
+  for (const k of LISTAS.slice(2)) {
     if (eventos[k]) sim[k].push(...eventos[k]);
   }
 }
@@ -80,78 +82,106 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
   const estado = sessao ??= abrirSessao();
   const { worker } = estado, rodada = ++estado.rodada;
   const sim = {
-    pista, bolinhas: [], chegaram: [], sairam: [], quedas: [], mortes: [], choques: [],
+    pista, bolinhas: [], ...Object.fromEntries(LISTAS.map(k => [k, []])),
     rotores: (pista.rotores || []).map((r) => ({ ...r })),
     caixas: (pista.caixas || []).map(() => ({ quebrou: null })),
     bumpers: (pista.bumpers || []).map(() => ({ batida: 0 })),
   };
-  let numeros, emVoo = 0, naFila = 0, largarDepois = null, podeMandar = false, abriu = false;
-  let cortes = [];
-  let ultimoPasso = -1, ultimaFracao = 0;
+  const fila = new Map();
+  let revisao = 0, pedidoAte = 0, abriu = false, fechou = false;
+  let faltaPasso, pendente;
   let resolver, rejeitar;
   const pronto = new Promise((ok, falha) => { resolver = ok; rejeitar = falha; });
   const motor = {
-    sim, pronto, largou: false,
-    avancar(passos) {
-      // Se a física atrasou, guarda só mais um lote de até 4. Sem fila
-      // crescendo para sempre nem pulo de número de passo.
-      naFila = Math.min(4, naFila + passos);
-      mandar();
+    sim, pronto,
+    adiantar() {
+      if (sim.largou) pedir(sim.passos + JANELA_DE_PASSOS);
+    },
+    avancar() {
+      const alvo = sim.passos + 1;
+      const m = fila.get(alvo);
+      if (m) {
+        aplicarRetrato(sim, m);
+        fila.delete(alvo);
+        return null;
+      }
+      if (fechou) return Promise.resolve(false);
+      pedir(alvo);
+      return new Promise(ok => { faltaPasso = { alvo, ok }; });
     },
     largar() {
-      if (motor.largou) return;
-      motor.largou = true;
-      largarDepois = naFila;
-      mandar();
+      if (!sim.largou) return mudar("largar");
     },
     derrubarBlocos(ids) {
-      // Executa após os passos que já estavam na fila, no mesmo lote.
-      if (!ids.size) return;
-      cortes.push({ depois: naFila, ids: [...ids] });
-      mandar();
+      if (ids.size) return mudar("corte", [...ids]);
     },
-    fracao(resto, lenta) {
-      // O desenho já usa o passo anterior e o atual do retrato. Dá mais
-      // um passo de folga para ele voltar (a 20%, só 1/5 de passo).
-      const f = Math.max(0, Math.min(1, resto + emVoo + naFila - (lenta ? 0.2 : 1)));
-      ultimaFracao = ultimoPasso === sim.passos ? Math.max(f, ultimaFracao) : f;
-      ultimoPasso = sim.passos;
-      return ultimaFracao;
+    esperarAcao() {
+      return pendente?.pronto;
     },
     fechar() {
       if (estado.atual?.rodada !== rodada) return;
       estado.atual = null;
+      encerrar();
       resolver();
       worker.postMessage({ acao: "liberar", rodada });
     },
   };
-  function mandar() {
-    if (estado.atual?.rodada !== rodada || !podeMandar || (!naFila && largarDepois === null && !cortes.length)) return;
-    podeMandar = false;
-    emVoo = naFila;
-    worker.postMessage({ acao: "avancar", rodada, passos: naFila, largarDepois, numeros, ...(cortes.length && { cortes }) }, [numeros.buffer]);
-    naFila = 0; largarDepois = null;
-    cortes = [];
+  function encerrar() {
+    fechou = true;
+    fila.clear();
+    faltaPasso?.ok(false);
+    pendente?.ok(false);
+  }
+  function pedir(ate) {
+    if (fechou || pendente || ate <= pedidoAte) return;
+    pedidoAte = ate;
+    worker.postMessage({ acao: "produzir", rodada, revisao, ate });
+  }
+  function mudar(acao, ids) {
+    if (fechou) return Promise.resolve(false);
+    if (pendente) return pendente.pronto.then(ok => ok && mudar(acao, ids));
+    if (faltaPasso) throw new Error("A ação deve ficar entre dois quadros do Testar.");
+    fila.clear();
+    pedidoAte = sim.passos;
+    const enviados = Object.fromEntries(LISTAS.map(k => [k, sim[k].length]));
+    pendente = {};
+    pendente.pronto = new Promise(ok => { pendente.ok = ok; });
+    worker.postMessage({ acao, rodada, revisao: ++revisao, passo: sim.passos, ids, enviados });
+    return pendente.pronto;
   }
   function receber(m) {
+    if (m.revisao !== revisao) return;
     if (m.acao === "pronto") {
       if ("gradeDosPisos" in m) estado.grade = m.gradeDosPisos;
       m.gradeDosPisos = estado.grade;
+      aplicarRetrato(sim, m);
+      abriu = true;
+      resolver();
+    } else if (m.acao === "acao") {
+      aplicarRetrato(sim, m);
+      const { ok } = pendente;
+      pendente = null;
+      motor.adiantar();
+      ok(true);
+    } else if (m.acao === "passo") {
+      if (faltaPasso?.alvo === m.passos) {
+        aplicarRetrato(sim, m);
+        const { ok } = faltaPasso;
+        faltaPasso = null;
+        ok(true);
+      } else fila.set(m.passos, m);
     }
-    aplicarRetrato(sim, m);
-    numeros = m.numeros; emVoo = 0; podeMandar = true;
-    if (m.acao === "pronto") { abriu = true; resolver(); }
-    mandar();
   }
   estado.atual = {
     rodada, receber,
     falhou(mensagem) {
+      encerrar();
       if (abriu) aoFalhar();
       else rejeitar(new Error(mensagem));
     },
   };
-  // A mesma pista montada mantém a preparação no Worker. O desenho também
-  // reaproveita a grade recebida no primeiro retrato dessa pista.
+  // A grade da pista montada é imutável na página. Uma queda recebe outra
+  // grade no retrato da ação e não altera a grade de uma rodada nova.
   const mudou = estado.pista !== pista;
   try {
     worker.postMessage({ acao: "criar", rodada, ...(mudou && { pista }), opcoes, enviarGrade: mudou || estado.grade === undefined });

@@ -19,7 +19,7 @@
 // junta ele, o editor e o resto numa pasta pronta para o GitHub.
 
 import "./marca.js";   // (TEM de ser o primeiro: liga o modo externo do editor)
-import { abrirEditor, desenharCanhaoSimples, temMudancaSemCodigo } from "./editor.js";
+import { abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas, temMudancaSemCodigo } from "./editor.js";
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
@@ -156,10 +156,8 @@ let rapierPronto = null;
 const teste = { sim: null, motor: null, vez: 0, pista: null, desenho: null, def: null, voltar: null, modo: "simples", acumulado: 0, ultimo: 0, cam: { x: 0, y: 0, zoom: 0.2 }, arraste: null };
 const tela = $("teste-tela"), ctx = tela.getContext("2d");
 window.testeDoEditor = teste;   // (para conferir nos testes: só leitura)
-// (03/12) Com mil bolinhas na cima1, o 3D passou de 54 a 60 fps.
-// O parâmetro deixa o modo novo disponível para testar no mesmo editor.
+// O Worker continua experimental e usa o mesmo desenho da versão normal.
 const querWorker = new URLSearchParams(location.search).get("worker") === "1" && typeof Worker === "function";
-const largouNoTeste = () => teste.motor ? teste.motor.largou : teste.sim?.largou;
 // CHECKPOINT (01/12, igual ao do programa): com a bandeira do editor, o teste
 // começa nela (30 bolinhas) e as bandeiras Início/Checkpoint, antes de largar,
 // trocam onde começa; o teste roda também sem o Final. Parado até largar (lá não
@@ -280,6 +278,7 @@ function sairDoTeste() {
   teste.rodando = false;
   teste.vez++;
   cancelAnimationFrame(teste.quadro);
+  teste.quadro = teste.quadroPendente = null;
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
   fecharSimulacao();
   situacaoDoTeste("");
@@ -287,10 +286,14 @@ function sairDoTeste() {
   const voltar = teste.voltar; teste.voltar = null;
   if (voltar) voltar();
 }
-$("teste-largar").addEventListener("click", () => {
-  if (!teste.sim || largouNoTeste()) return;
-  if (teste.motor) teste.motor.largar(); else largar(teste.sim);
+$("teste-largar").addEventListener("click", async () => {
+  const { sim, motor, quadroPendente } = teste;
+  if (!sim || sim.largou) return;
   $("teste-largar").disabled = true;
+  if (!motor) { largar(sim); return; }
+  // A largada entra após o quadro que já começou, se ele espera o Worker.
+  if (quadroPendente) await quadroPendente.catch(() => {});  // o quadro já mostrou o erro, se houve
+  if (teste.sim === sim) await motor.largar();
 });
 $("teste-recomecar").addEventListener("click", () => recomecar(true));   // (Recomeçar não mexe na câmera)
 $("teste-voltar").addEventListener("click", sairDoTeste);
@@ -423,10 +426,20 @@ window.addEventListener("keydown", (e) => {
   else if (e.key === "v" || e.key === "V" || e.key === "Home") verPistaToda();
   else if (e.key === "Escape") sairDoTeste();
 });
-function quadro(agora) {
+async function quadro(agora) {
   if (!teste.rodando) return;
-  try { desenharQuadroDoTeste(agora); } catch (e) { mostrarErroDoTeste(e, teste.modo === "3d" ? "desenhar o 3D (volte para o 2D)" : "desenhar a pista"); }
-  if (teste.rodando) teste.quadro = requestAnimationFrame(quadro);
+  const { quadro: id, vez } = teste;
+  try {
+    teste.quadroPendente = desenharQuadroDoTeste(agora);
+    await teste.quadroPendente;
+  } catch (e) {
+    if (vez === teste.vez) mostrarErroDoTeste(e, teste.modo === "3d" ? "desenhar o 3D (volte para o 2D)" : "desenhar a pista");
+  } finally {
+    if (teste.rodando && teste.quadro === id) {
+      teste.quadroPendente = null;
+      teste.quadro = requestAnimationFrame(quadro);
+    }
+  }
 }
 // (SEGURANÇA: se a física ficar MUITO lenta neste navegador — um quadro de
 // mais de 0,5 s ou ~0,15 s em média — o teste PAUSA sozinho, para a página
@@ -438,16 +451,20 @@ function medirLentidao(ms) {
   situacaoDoTeste("A física está muito lenta neste navegador, então o teste pausou.\nDiminua as bolinhas, ou abra o site no Chrome ou no Safari.", false,
     [["Continuar devagar", "player-play", () => { teste.aceitouLento = true; teste.pausouSozinho = false; situacaoDoTeste(""); pausarTeste(false); }], VOLTAR]);
 }
-function desenharQuadroDoTeste(agora) {
+async function desenharQuadroDoTeste(agora) {
   if (!teste.sim) {   // (a física ainda carregando: só a pista, sem bolinhas)
     if (teste.pista) { const dpr = Math.min(2, window.devicePixelRatio || 1); desenharSimples(SIM_VAZIO, 0, dpr, agora); desenharBandeirasDoTeste(SIM_VAZIO, dpr); }
     return;
   }
-  const sim = teste.sim;
+  const { sim, motor, modo } = teste;
+  const cam = motor ? { ...teste.cam } : teste.cam;
+  const { width, height } = tela, dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dt = teste.pausado ? 0 : ((agora - teste.ultimo) / 1000) * (teste.lenta ? 0.2 : 1);
+  const acao = motor?.esperarAcao();
+  if (acao && !await acao) return;
+  if (teste.sim !== sim) return;
   {
     // passo fixo (como na corrida): até 4 passos por quadro
-    // (pausado: não anda; câmera lenta: 20% do tempo, como na corrida)
-    const dt = teste.pausado ? 0 : ((agora - teste.ultimo) / 1000) * (teste.lenta ? 0.2 : 1);
     teste.acumulado = Math.min(teste.acumulado + dt, PASSO * 4);
     teste.ultimo = agora;
     // (TEMPO MÁXIMO DA FÍSICA POR QUADRO, 02/12: num celular fraco cada passo
@@ -455,29 +472,26 @@ function desenharQuadroDoTeste(agora) {
     // nenhum botão respondia. Agora para em ~25 ms: o teste fica em câmera
     // lenta, mas a tela e os botões continuam respondendo. Os passos são os
     // mesmos, só mais devagar.)
-    if (teste.motor) {
-      const passos = Math.floor(teste.acumulado / PASSO);
-      if (passos) {
-        teste.acumulado -= passos * PASSO;
-        if (largouNoTeste() || !noCheckpoint()) teste.motor.avancar(passos);
+    const inicio = performance.now();
+    while (teste.acumulado >= PASSO) {
+      if (sim.largou || !noCheckpoint()) {
+        if (motor) {
+          const espera = motor.avancar();
+          if (espera && !await espera) return;
+        } else passo(sim);
       }
-    } else {
-      const inicio = performance.now();
-      while (teste.acumulado >= PASSO) {
-        if (sim.largou || !noCheckpoint()) passo(sim);
-        teste.acumulado -= PASSO;
-        if (performance.now() - inicio > 25) { teste.acumulado = 0; break; }
-      }
-      medirLentidao(performance.now() - inicio);
+      teste.acumulado -= PASSO;
+      if (performance.now() - inicio > 25) { teste.acumulado = 0; break; }
     }
-    const resto = teste.acumulado / PASSO;
-    const fracao = teste.motor ? teste.motor.fracao(resto, teste.lenta) : resto;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    if (teste.modo === "3d") {
+    motor?.adiantar();
+    medirLentidao(performance.now() - inicio);
+    const fracao = teste.acumulado / PASSO;
+    if (width !== tela.width || height !== tela.height) return;
+    if (modo === "3d") {
       if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
-      desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
-    } else desenharSimples(sim, fracao, dpr, agora);
-    desenharBandeirasDoTeste(sim, dpr);
+      desenharQuadro(teste.desenho, ctx, cam, width, height, dpr, sim, fracao, agora);
+    } else desenharSimples(sim, fracao, dpr, agora, cam);
+    desenharBandeirasDoTeste(sim, dpr, cam);
     // (o placar: só ícone + número; o nome de cada um fica na dica)
     $("teste-chegaram").textContent = sim.chegaram.length;
     $("teste-cairam").textContent = sim.sairam.length;
@@ -490,12 +504,12 @@ function bandeirasDoTeste(sim) {
   const q = teste.pista.porteira, v = teste.pista.vistaDaLargada, inicio = q ? [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2] : v ? [(v.x1 + v.x2) / 2, (v.y1 + v.y2) / 2] : [0, 0];
   return [{ qual: -1, p: inicio, nome: "Início", acesa: teste.comeco < 0 }, ...teste.checkpoints.map((p, i) => ({ qual: i, p, nome: String(i + 1), acesa: teste.comeco === i }))];
 }
-const naTelaDoTeste = (x, y) => [(x - teste.cam.x) * teste.cam.zoom + innerWidth / 2, (y - teste.cam.y) * teste.cam.zoom + innerHeight / 2];
-function desenharBandeirasDoTeste(sim, dpr) {
+const naTelaDoTeste = (x, y, cam = teste.cam) => [(x - cam.x) * cam.zoom + innerWidth / 2, (y - cam.y) * cam.zoom + innerHeight / 2];
+function desenharBandeirasDoTeste(sim, dpr, cam) {
   const lista = bandeirasDoTeste(sim);
   if (!lista.length) return;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  for (const b of lista) { const [sx, sy] = naTelaDoTeste(...b.p); desenharBandeira(ctx, sx, sy, b.acesa ? (b.qual < 0 ? "#22c55e" : "#f59e0b") : "rgba(148, 163, 184, 0.75)", b.nome, b.acesa); }
+  for (const b of lista) { const [sx, sy] = naTelaDoTeste(...b.p, cam); desenharBandeira(ctx, sx, sy, b.acesa ? (b.qual < 0 ? "#22c55e" : "#f59e0b") : "rgba(148, 163, 184, 0.75)", b.nome, b.acesa); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
 function bandeiraNoTeste(cx, cy) {
@@ -503,20 +517,24 @@ function bandeiraNoTeste(cx, cy) {
   return null;
 }
 // SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
-function desenharSimples(sim, fracao, dpr, agora) {
-  const p = teste.pista, paleta = paletaDoTema(p.tema), cam = teste.cam, z = cam.zoom * dpr, w = tela.width, h = tela.height;
+const camadasDoTeste = fazerCamadas();
+function desenharSimples(sim, fracao, dpr, agora, cam = teste.cam) {
+  const p = teste.pista, paleta = paletaDoTema(p.tema), z = cam.zoom * dpr, w = tela.width, h = tela.height;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
   ctx.fillStyle = css(paleta.terreno); ctx.fillRect(0, 0, w, h);
   ctx.setTransform(z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z);
   ctx.lineJoin = "round"; ctx.lineCap = "round";
-  ctx.fillStyle = css(paleta.chao); ctx.strokeStyle = css(paleta.chao); ctx.lineWidth = 24;
-  ctx.beginPath();
-  for (const q of p.pisos) { ctx.moveTo(...q[0]); for (let i = 1; i < q.length; i++) ctx.lineTo(...q[i]); ctx.closePath(); }
-  ctx.fill(); ctx.stroke();
+  // TESTE LEVE (03/12, pedido do usuário: "bem leve para PCs mais fracos"): o chão
+  // e as paredes vêm PRONTOS, como no editor (fazerCamadas/caminhosDaPista em
+  // editor.js) — antes o chão era montado 2 vezes por quadro (pintar e recortar
+  // o turbo) e as paredes pintadas de novo a cada quadro
+  const caminhos = caminhosDaPista(p), camadas = camadasDoTeste(p, paleta, p.tema, cam.zoom, dpr, agora);
+  if (camadas) { ctx.drawImage(camadas.chao, camadas.x, camadas.y, camadas.w, camadas.h); ctx.lineJoin = "round"; ctx.lineCap = "round"; }
+  else desenharChaoDaPista(ctx, caminhos, paleta);
   const segundos = agora / 1000;
   // (o turbo só aparece onde tem pista: recortado pelo chão — pedido do usuário, 30/11)
-  if (p.turbos.length) { ctx.save(); ctx.beginPath(); for (const q of p.pisos) { ctx.moveTo(...q[0]); for (let i = 1; i < q.length; i++) ctx.lineTo(...q[i]); ctx.closePath(); } ctx.clip(); }
+  if (p.turbos.length) { ctx.save(); ctx.clip(caminhos.pisos); }
   for (const t of p.turbos) {
     ctx.fillStyle = "rgba(245, 158, 11, 0.40)";
     ctx.beginPath(); t.poligono.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill();
@@ -527,16 +545,8 @@ function desenharSimples(sim, fracao, dpr, agora) {
     ctx.restore();
   }
   if (p.turbos.length) ctx.restore();
-  ctx.fillStyle = css(paleta.paredeTopo);
-  for (const o of p.obstaculos) { ctx.beginPath(); o.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.fill(); }
-  ctx.strokeStyle = css(paleta.paredeTopo); ctx.lineWidth = Math.max(10, 1.5 / cam.zoom);
-  ctx.beginPath();
-  for (const [x1, y1, x2, y2] of p.paredes) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
-  ctx.stroke();
-  ctx.fillStyle = css(paleta.posteTopo);
-  ctx.beginPath();
-  for (const [x, y, r] of p.postes) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
-  ctx.fill();
+  if (camadas) ctx.drawImage(camadas.paredes, camadas.x, camadas.y, camadas.w, camadas.h);
+  else desenharParedesDaPista(ctx, caminhos, paleta, 1.5 / cam.zoom);
   // BUMPER e CAIXA: a caixa só até quebrar; depois, os pedaços (como a física)
   const inteiras = (p.caixas || []).filter((_, i) => !sim.caixas || !sim.caixas[i] || sim.caixas[i].quebrou === null);
   desenharSoltosSimples(ctx, { bumpers: p.bumpers, caixas: inteiras }, paleta, cam.zoom, false);
@@ -571,14 +581,24 @@ function desenharSimples(sim, fracao, dpr, agora) {
   if (sim.porteira && p.porteira) { ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(p.porteira[0], p.porteira[1]); ctx.lineTo(p.porteira[2], p.porteira[3]); ctx.stroke(); }
   // as bolinhas (só a cor de cada uma); as do CANHÃO, no ar, por cima de
   // tudo, um pouco maiores e com a sombra no chão
-  const voando = [];
+  // (as do chão JUNTAS POR COR: um preenchimento por cor, não um por bolinha —
+  // 03/12, teste leve; quem está no pulinho vem por cima, com a sombra)
+  const voando = [], pulando = [], porCor = new Map();
   for (const b of sim.bolinhas) {
     if (!b.viva || b.tubo) continue;
     const x = b.ax + (b.x - b.ax) * fracao, y = b.ay + (b.y - b.ay) * fracao;
     if (b.voo) { voando.push([b, x, y]); continue; }
     // (o pulinho de quem bateu forte e a parede segurou: sombra no chão, bolinha em cima)
     const hq = b.quique ? alturaDoQuique(sim, b, fracao) * 0.9 : 0;
-    if (hq) { ctx.fillStyle = "rgba(0, 0, 0, 0.25)"; ctx.beginPath(); ctx.arc(x, y, RAIO, 0, Math.PI * 2); ctx.fill(); }
+    if (hq) { pulando.push([b, x, y, hq]); continue; }
+    const cor = CORES[b.skin] || CORES[1];
+    let g = porCor.get(cor);
+    if (!g) porCor.set(cor, (g = new Path2D()));
+    g.moveTo(x + RAIO, y); g.arc(x, y, RAIO, 0, Math.PI * 2);
+  }
+  for (const [cor, g] of porCor) { ctx.fillStyle = cor; ctx.fill(g); }
+  for (const [b, x, y, hq] of pulando) {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.25)"; ctx.beginPath(); ctx.arc(x, y, RAIO, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = CORES[b.skin] || CORES[1];
     ctx.beginPath(); ctx.arc(x, y - hq, RAIO, 0, Math.PI * 2); ctx.fill();
   }

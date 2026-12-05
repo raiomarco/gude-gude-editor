@@ -1,13 +1,13 @@
-// TESTE no worker (03/12): o Rapier e o passo de verdade moram aqui. A página
-// manda quanto tempo cabe no quadro e recebe só o que dá para desenhar.
+// A página escolhe o passo visível. O Worker guarda o mundo real e pode
+// calcular passos futuros entre quadros.
 import { assinatura, criarSimulacao, derrubarBlocos, DURACAO_DO_QUIQUE, largar, liberar, passo } from "./fisica.js";
 
-let sim, pista, rapierPronto, pedido;
-const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0 };
+let sim, pista, rapierPronto, pedido, revisao, acoes;
+const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, saltos: 0, toquesNoPino: 0, choques: 0 };
 
-function retrato(dados, primeiro = false, cortou = false) {
+function retrato(acao, enviarGrade = false, cortou = false) {
   const tamanho = 7 * sim.bolinhas.length + 2 * sim.rotores.length + sim.caixas.length + sim.bumpers.length;
-  const numeros = dados?.length === tamanho ? dados : new Float64Array(tamanho);
+  const numeros = new Float64Array(tamanho);
   const extras = [], eventos = {};
   let i = 0;
   for (const b of sim.bolinhas) {
@@ -51,25 +51,35 @@ function retrato(dados, primeiro = false, cortou = false) {
       pedacos.push({ corpo: corpo ? true : null, forma, x, y, ax, ay, g, inicio, cai, caiu, sumiu });
     }
   }
-  // (03/12) Só os clarões que ainda aparecem precisam atravessar o Worker.
   const { passos, tempo, tempoDaLargada, largou } = sim;
   const totalDeChoques = sim.choques?.length ?? 0;
-  const choques = [];
-  for (let i = totalDeChoques - 1; i >= 0; i--) {
-    const choque = sim.choques[i];
-    if ((passos - choque.passo) / 60 > 0.35) break;
-    choques.push(choque);
-  }
-  choques.reverse();
   const queda = cortou ? {
     blocosCaidos: sim.blocosCaidos,
     pecasCaidas: Object.fromEntries(["rotores", "caixas", "bumpers"].map(k => [k, sim[k].map(p => !!p.caiu)])),
   } : {};
   postMessage({
-    acao: primeiro ? "pronto" : "retrato", rodada: pedido.rodada, passos, tempo, tempoDaLargada, largou, porteira: !!sim.porteira,
-    numeros, extras, eventos, pedacos, choques, totalDeChoques, ...queda,
-    ...((cortou || (primeiro && pedido.enviarGrade !== false)) && { gradeDosPisos: sim.gradeDosPisos }),
+    acao, rodada: pedido.rodada, revisao, passos, tempo, tempoDaLargada, largou, porteira: !!sim.porteira,
+    numeros, extras, eventos, pedacos, totalDeChoques, ...queda,
+    ...(enviarGrade && { gradeDosPisos: sim.gradeDosPisos }),
   }, [numeros.buffer]);
+}
+
+function aplicarAcao(acao) {
+  if (acao.acao === "largar") largar(sim);
+  else derrubarBlocos(sim, new Set(acao.ids));
+}
+
+// Um corte interativo vale na fronteira já mostrada. Se a previsão
+// atravessou essa fronteira, refaz o caminho determinístico até ela.
+function voltarAoPasso(alvo) {
+  const rapier = sim.RAPIER;
+  liberar(sim);
+  sim = criarSimulacao(rapier, pista, pedido.opcoes);
+  let i = 0;
+  for (let n = 0; n <= alvo; n++) {
+    while (acoes[i]?.passo === n) aplicarAcao(acoes[i++]);
+    if (n < alvo) passo(sim);
+  }
 }
 
 self.onmessage = async ({ data: m }) => {
@@ -77,8 +87,6 @@ self.onmessage = async ({ data: m }) => {
     if (m.acao === "criar") {
       pedido = m;
       if (m.pista) pista = m.pista;
-      // Mantém só a pista mais recente. Opções e geometria da mensagem
-      // ficam disponíveis para a criação, mesmo se ela esperar pelo Wasm.
       rapierPronto ??= import("./rapier2d-compat-0.14.0.es.js").then(async ({ default: rapier }) => {
         await rapier.init();
         return rapier;
@@ -87,8 +95,10 @@ self.onmessage = async ({ data: m }) => {
       if (pedido !== m) return;
       if (sim) liberar(sim);
       for (const lista of Object.keys(enviados)) enviados[lista] = 0;
+      revisao = 0;
+      acoes = [];
       sim = criarSimulacao(rapier, pista, m.opcoes);
-      retrato(null, true);
+      retrato("pronto", m.enviarGrade);
       return;
     }
     if (!pedido || m.rodada !== pedido.rodada) return;
@@ -96,17 +106,20 @@ self.onmessage = async ({ data: m }) => {
       pedido = null;
       if (sim) liberar(sim);
       sim = null;
-    } else if (m.acao === "avancar" && sim) {
-      // (a largada entra na fila entre os passos de antes e os de depois)
-      let corte = 0;
-      for (let i = 0; i <= m.passos; i++) {
-        if (i === m.largarDepois) largar(sim);
-        while (m.cortes?.[corte]?.depois === i) {
-          derrubarBlocos(sim, new Set(m.cortes[corte++].ids));
-        }
-        if (i < m.passos) passo(sim);
+    } else if (m.acao === "produzir" && sim && m.revisao === revisao) {
+      while (sim.passos < m.ate) {
+        passo(sim);
+        retrato("passo");
       }
-      retrato(m.numeros, false, corte > 0);
+    } else if ((m.acao === "largar" || m.acao === "corte") && sim) {
+      const cortou = m.acao === "corte";
+      const recuou = sim.passos > m.passo;
+      if (recuou) voltarAoPasso(m.passo);
+      revisao = m.revisao;
+      acoes.push({ acao: m.acao, ids: m.ids, passo: m.passo });
+      aplicarAcao(m);
+      Object.assign(enviados, m.enviados);
+      retrato("acao", m.enviarGrade || cortou || recuou, cortou || recuou);
     } else if (m.acao === "assinatura" && sim) {
       postMessage({ acao: "assinatura", rodada: pedido.rodada, passos: sim.passos, assinatura: assinatura(sim) });
     }
