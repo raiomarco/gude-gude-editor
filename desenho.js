@@ -830,14 +830,6 @@ function topoDoPoste(d, r) {
   return c;
 }
 
-// (02/12) No Chromium, "low" usa amostra bilinear sem mipmap. Se nenhum
-// centro de pixel cai no retângulo, a amostra pega só a borda transparente
-// do adesivo. A folga evita cortar na dúvida de arredondamento da placa.
-const AMOSTRA_LINEAR_DOS_TOPOS = globalThis.navigator?.userAgentData?.brands?.some(({ brand }) => brand === "Chromium");
-function foraDosCentros(inicio, lado, folga) {
-  return Math.ceil(inicio - 0.5 - folga) > Math.floor(inicio + lado - 0.5 + folga);
-}
-
 // ---------- Um quadro ----------
 // ctx: o canvas da tela; cam {x, y, zoom}; w, h: tamanho em px do canvas;
 // sim: a simulação (fisica.js); fracao: entre o último passo e o próximo;
@@ -1099,11 +1091,6 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   // (o topo das paredes e das pedras não é mais desenhado aqui: vai nos
   // ladrilhos, ver desenharTopoDasParedes; o topo dos pinos continua aqui)
   const [qx, qy] = alto(v.poste), folgaDoPoste = 2 / z;
-  const linear = z < 1 / 16 && AMOSTRA_LINEAR_DOS_TOPOS && ctx.imageSmoothingEnabled && ctx.imageSmoothingQuality === "low" &&
-    ctx.globalCompositeOperation === "source-over" && ctx.shadowColor === "rgba(0, 0, 0, 0)" && ctx.filter === "none";
-  const matriz = linear && ctx.getTransform();
-  const escalaDosTopos = matriz && matriz.a === matriz.d && matriz.b === 0 && matriz.c === 0 && matriz.a > 0 ? matriz.a : 0;
-  const folgaDoCentro = escalaDosTopos ? (w + h + Math.abs(matriz.e) + Math.abs(matriz.f)) * 1e-6 + 1 / 256 : 0;
   if ((caidos || tremorDoQuadro) && !d.blocoDoPino) {
     d.blocoDoPino = new Map((pista.postes || []).map((q, i) => [q, pista.blocoDoPoste?.[i]]));
   }
@@ -1117,10 +1104,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     const tr = tremorDoQuadro?.get(bl);
     const cx = x + qx + (tr?.[0] ?? 0), cy = y + qy + (tr?.[1] ?? 0), f = r + 1 + folgaDoPoste;
     if (cx + f < vis.x1 || cx - f > vis.x2 || cy + f < vis.y1 || cy - f > vis.y2) continue;
-    const xp = cx - r - 1, yp = cy - r - 1, lado = (r + 1) * 2, ladoNaTela = lado * escalaDosTopos;
-    if (escalaDosTopos && ladoNaTela < 1 &&
-        (foraDosCentros(xp * escalaDosTopos + matriz.e, ladoNaTela, folgaDoCentro) ||
-         foraDosCentros(yp * escalaDosTopos + matriz.f, ladoNaTela, folgaDoCentro))) continue;
+    const xp = cx - r - 1, yp = cy - r - 1, lado = (r + 1) * 2;
     if (alfa < 1) ctx.globalAlpha = alfa;
     ctx.drawImage(topoDoPoste(d, r), xp, yp, lado, lado);
     if (caidos || tremorDoQuadro) ctx.globalAlpha = 1;
