@@ -13,4 +13,8 @@ O editor é do Felps (upstream FelpsFelpsFelps/gude-gude-editor, só leitura); a
 4. **Ninguém fica ocioso** (ordem permanente do Marco, 04/12/2026, 23h10). Sem trabalho em voo, puxar o próximo item da fila (`bancada/experimentos.md`, seção «Fila») ou um experimento novo e lançar. Esperar decisão do Marco só segura a ENTREGA a terceiros, nunca a bancada. O check-in de hora em hora (vigia agendado) avisa a liderança quando não há frente em voo.
 5. **Roteiro sistemático nunca depende de gesto humano do Marco** (vigia, sincronização com o upstream, rebase, medições: tudo automático).
 
+**Critério para propor ao Felps (decisão do Marco, 04/12/2026 ~23h55):** só sai proposta que NÃO muda o visual — imagem idêntica à versão do Felps o tempo todo, inclusive DURANTE gestos de câmera. «Imagem mais leve durante o gesto» não serve. Spike que muda pixel pode existir na bancada, mas não vira PR.
+
+**Como medir desenho (achado do spike 6b, 05/12):** com janela X11 no Xvfb (`xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp'`, sem `--headless`, GPU confirmada); o headless compõe em software e lê a camada de volta, inflando o custo. Headless só para prova de pixel.
+
 **O que NÃO afrouxa:** segredos; ações irreversíveis; e tudo o que é entregue ou publicado para terceiros (PRs e comentários no repo do Felps, página pública). Para isso continua valendo: física e imagem idênticas à versão do Felps, provas, nada de contato com o Felps sem o Marco, e nunca escrever `#número` em commit ou texto que vá ao GitHub (vira referência visível no repo dele).
