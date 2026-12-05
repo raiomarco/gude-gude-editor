@@ -1,0 +1,10 @@
+[
+  {
+    "base": "0741412",
+    "ids": [{"id": "sombra", "ref": "2e54cea"}, {"id": "rampa", "ref": "c29188f"}],
+    "casos": [
+      {"cena": "a8", "pista": "tudo-caro", "n": 1000, "vista": "toda", "quadros": 18},
+      {"cena": "f35", "pista": "cima4", "n": 1000, "vista": "toda", "quadros": 18}
+    ]
+  }
+]

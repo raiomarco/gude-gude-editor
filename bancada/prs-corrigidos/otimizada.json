@@ -1,0 +1,22 @@
+[
+  {
+    "base": "0741412",
+    "ids": [
+      {"id": "otimizado-2.7", "ref": "96ccda2"},
+      {"id": "imagem-1", "ref": "823448d"},
+      {"id": "imagem-2", "ref": "fix/otimizado-imagem-2"}
+    ],
+    "casos": [{"cena": "f35", "pista": "cima4", "n": 1000, "vista": "toda", "quadros": 24}]
+  },
+  {
+    "base": "0741412",
+    "ids": [
+      {"id": "otimizado-2.7", "ref": "96ccda2"},
+      {"id": "imagem-2", "ref": "fix/otimizado-imagem-2"}
+    ],
+    "casos": [
+      {"cena": "a8", "pista": "tudo-caro", "n": 1000, "vista": "toda", "quadros": 12},
+      {"cena": "f35", "pista": "apocalipse", "n": 200, "vista": "zoom-arrasto", "quadros": 24}
+    ]
+  }
+]

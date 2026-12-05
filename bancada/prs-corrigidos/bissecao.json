@@ -1,0 +1,12 @@
+[
+  {
+    "base": "96ccda2",
+    "ids": [{"id": "atlas", "ref": "5d33b31"}, {"id": "postes", "ref": "9f7345a"}],
+    "casos": [{"cena": "f35", "pista": "cima4", "n": 1000, "vista": "toda", "quadros": 24}]
+  },
+  {
+    "base": "9f7345a",
+    "ids": [{"id": "sombra", "ref": "6667728"}, {"id": "rampa", "ref": "976413b"}],
+    "casos": [{"cena": "f35", "pista": "cima4", "n": 1000, "vista": "toda", "quadros": 24}]
+  }
+]

@@ -1,0 +1,36 @@
+--- cadencia.mjs
++++ cadencia.mjs
+@@ -59,12 +59,12 @@
+   if (fontes.has(caminho)) return fontes.get(caminho);
+   const [, lado, arquivo] = caminho.split("/");
+   let texto;
+-  if (lado === "bancada") texto = await readFile("." + caminho, "utf8");
+-  else if (lado === "pistas") texto = await readFile("bancada/pistas-estresse/" + arquivo, "utf8");
++  if (lado === "bancada") texto = await readFile(process.env.GUDE_F45_APOIO + caminho, "utf8");
++  else if (lado === "pistas") texto = await readFile(process.env.GUDE_F45_APOIO + "/bancada/pistas-estresse/" + arquivo, "utf8");
+   else {
+     const controleDoCanvas = lado === "candidata-canvas-padrao";
+     const ref = (lado === "candidata" || controleDoCanvas) && op.candidata ? op.candidata : arquivo !== "desenho.js" ? op.base :
+-      { base: op.base, sombra: "c6d4a33", candidata: op.candidata ?? null, f23: "e0cadbd", isolada: "pr/queda-rampa", ladrilhos: "pr/queda-ladrilhos",
++      { base: op.base, aa: op.base, "sombra-corrigida": "2e54cea", "rampa-corrigida": "c29188f", sombra: "c6d4a33", candidata: op.candidata ?? null, f23: "e0cadbd", isolada: "pr/queda-rampa", ladrilhos: "pr/queda-ladrilhos",
+         "sombra-v27": "5b96bea", "rampa-v27": "0d429dc" }[lado];
+     assert(!controleDoCanvas || op.candidata, "Informe --candidata para o controle dos canvas dos ladrilhos.");
+     assert.notEqual(ref, undefined, lado);
+@@ -204,6 +204,8 @@
+   const cdp = await browser.newBrowserCDPSession();
+   const { gpu } = await cdp.send("SystemInfo.getInfo");
+   const renderer = gpu.auxAttributes.glRenderer;
++  const memoryMax = execFileSync("systemctl", ["--user", "show", `gude-f45-janela-${process.env.F34_PERFIL}.scope`, "-p", "MemoryMax", "--value"], { encoding: "utf8" }).trim();
++  assert.equal(memoryMax, "4294967296");
+   assert(/Vulkan/i.test(renderer) && !/swiftshader|llvmpipe|software/i.test(renderer), renderer);
+   for (const k of ["2d_canvas", "gpu_compositing", "rasterization"]) assert.equal(gpu.featureStatus[k], "enabled", k);
+   const casos = new RegExp(op.casos);
+@@ -217,7 +219,7 @@
+         if (!casos.test(`${id}/${n}/${vista}`)) continue;
+         for (const dpr of op.dpr.split(",").map(Number)) {
+           const lados = op.prova ? ["ab"] : op.lados.split(",");
+-          if (!(rodada % 2)) lados.reverse();
++          lados.push(...lados.splice(0, (rodada - 1) % lados.length));
+           for (const lado of lados) await rodar({ id, n, vista, dpr, lado, rodada, renderer });
+         }
+       }

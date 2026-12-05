@@ -8,7 +8,13 @@ import { abertos, criarVariantes, git, integracao, otimizada, rascunhos, v27 } f
 import { copiarPixels, gestosDoEditor, instalarRelogio, instrumentar, medirEditor, medirMiniaturas, medirTestar } from './superficies.mjs';
 
 const [etapa, destino, ...filtros] = process.argv.slice(2);
-assert(etapa && destino, 'Uso: executar.sh <bissecao|matriz|historico|otimizada|validar|validar-pr|tempo|extra|telas> <dados.jsonl> [Perfil-DPR ...]');
+assert(etapa && destino, 'Uso: executar.sh <bissecao|matriz|historico|otimizada|validar|validar-pr|tempo|extra|extra-tempo|telas> <dados.jsonl> [Perfil-DPR ...]');
+const cronometrar = etapa === 'tempo' || etapa === 'extra-tempo';
+const rodadas = Number(process.env.F44_RODADAS ?? 5);
+const replays = Number(process.env.F44_REPLAYS ?? 1);
+const taxa = Number(process.env.F44_TAXA ?? 1);
+assert([rodadas, replays, taxa].every(n => Number.isInteger(n) && n > 0));
+const fixOtimizado = process.env.F44_FIX_OPT ?? 'fix/otimizado-imagem';
 const perfis = (filtros.length ? filtros : ['a-1', 'a-2', 'b-1', 'b-2']).map(nome => {
   assert.match(nome, /^(a|ar|b)-[12]$/);
   const [perfil, dpr] = nome.split('-');
@@ -103,7 +109,7 @@ switch (etapa) {
     lotes = [{ base, ids: [registrar(otimizada)], casos: visual }];
     break;
   case 'validar':
-    lotes = [{ base, ids: [registrar('fix-otimizado', 'fix/otimizado-imagem')], casos: f43 }];
+    lotes = [{ base, ids: [registrar('fix-otimizado', fixOtimizado)], casos: f43 }];
     break;
   case 'validar-pr': {
     const nomes = filtrar(['queda-sombra', 'queda-rampa', 'queda-ladrilhos']);
@@ -127,8 +133,8 @@ switch (etapa) {
   }
   case 'telas': {
     const casoTela = (cena, gesto) => ({ cena, gesto, pista: '-', vista: gesto, quadros: 0 });
-    const versoes = { 'revisao-59fd0f2': integracao, 'fix-otimizado': 'fix/otimizado-imagem', [otimizada]: otimizada,
-      'otimizada-com-worker': otimizada, 'fix-otimizada-com-worker': 'fix/otimizado-imagem' };
+    const versoes = { 'revisao-59fd0f2': integracao, 'fix-otimizado': fixOtimizado, [otimizada]: otimizada,
+      'otimizada-com-worker': otimizada, 'fix-otimizada-com-worker': fixOtimizado };
     const porTela = {
       editor: gestosDoEditor,
       miniaturas: { 'desenho-cache': ['cache'], [otimizada]: ['cache'], 'fix-otimizado': ['cache'],
@@ -149,10 +155,12 @@ switch (etapa) {
     }
     break;
   }
-  case 'extra': {
+  case 'extra':
+  case 'extra-tempo': {
     const plano = JSON.parse(readFileSync(process.env.F44_PLANO, 'utf8'));
-    lotes = plano.map(({ base: ref, ids, casos }) => ({
-      base: registrar(ref), ids: ids.map(({ id, ref, desenho }) =>
+    lotes = plano.map(({ base: ref, controle = ref, ids, casos }) => ({
+      base: registrar(ref), aa: cronometrar ? registrar(`${ref}-aa`, controle) : undefined,
+      ids: ids.map(({ id, ref, desenho }) =>
         registrar(id, ref, desenho && { 'desenho.js': readFileSync(desenho, 'utf8') })), casos,
     }));
     break;
@@ -240,7 +248,7 @@ async function comparar(browser, suporte, { base, aa, ids, casos }) {
   const { perfil, dpr } = suporte;
   const w = 1280, h = 720;
   for (const caso of casos) {
-    const pendentes = ids.filter(id => !feitos.has(chave(perfil, dpr, base, etapa === 'tempo' ? '@tempo' : id, caso)));
+    const pendentes = ids.filter(id => !feitos.has(chave(perfil, dpr, base, cronometrar ? '@tempo' : id, caso)));
     if (!pendentes.length) continue;
     const pagina = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
     const erros = [];
@@ -248,7 +256,7 @@ async function comparar(browser, suporte, { base, aa, ids, casos }) {
     try {
       await pagina.route('**/*', r => r.request().url().startsWith(url + '/') ? r.continue() : r.abort());
       await pagina.goto(url);
-      if (etapa === 'tempo') {
+      if (cronometrar) {
         const cdp = await browser.newBrowserCDPSession();
         const { processInfo } = await cdp.send('SystemInfo.getProcessInfo');
         const renderizadores = processInfo.filter(p => p.type === 'renderer');
@@ -259,14 +267,23 @@ async function comparar(browser, suporte, { base, aa, ids, casos }) {
       const fita = await pagina.evaluate(async op => (await import('/apoio/quadros.mjs')).preparar(op), {
         base, ids: aa ? [base, aa, ...pendentes] : [base, ...pendentes], w, h, dpr, flush: aa ? 'pixel' : 'nenhum', ...caso,
       });
-      const meta = { ...suporte, ...caso, base };
+      if (cronometrar && taxa !== 1) {
+        const cdp = await pagina.context().newCDPSession(pagina);
+        await cdp.send('Emulation.setCPUThrottlingRate', { rate: taxa });
+      }
+      const meta = { ...suporte, ...caso, base, ...(cronometrar && { taxa }) };
       anotar({ tipo: 'config', ...meta, fita, inicio: new Date().toISOString() });
-      if (etapa === 'tempo') {
-        for (let rodada = 0; rodada <= 5; rodada++) {
+      if (cronometrar) {
+        for (let rodada = 0; rodada <= rodadas; rodada++) {
           const ordem = [base, aa, ...pendentes];
-          const tomadas = await pagina.evaluate(({ ordem, giro }) => f40Entrelaçar(ordem, giro), { ordem, giro: rodada });
-          if (rodada) anotar({ tipo: 'tomada', ...meta, rodada, ordem, repeticoes: [tomadas], carga: loadavg()[0] });
+          const repeticoes = [];
+          for (let repeticao = 0; repeticao < (rodada ? replays : 1); repeticao++) {
+            repeticoes.push(await pagina.evaluate(({ ordem, giro }) => f40Entrelaçar(ordem, giro),
+              { ordem, giro: rodada + repeticao }));
+          }
+          if (rodada) anotar({ tipo: 'tomada', ...meta, rodada, ordem, repeticoes, carga: loadavg()[0] });
         }
+        assert.deepEqual(erros, []);
         anotar({ tipo: 'tempo', ...meta });
         continue;
       }

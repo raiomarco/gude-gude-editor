@@ -5,11 +5,12 @@ aqui=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$F44_TEMP"/apoio
 F44_TEMP=$(realpath "$F44_TEMP")
 export F44_TEMP
-export F44_SCOPE="gude-f44-chromium-$$"
+frente=${F44_FRENTE:-f44}
+export F44_SCOPE="gude-$frente-chromium-$$"
 fila=~/liderancas/carga.tsv
 (
   flock -x 9
-  printf 'gude\t%s\t%s\tF44 Chromium 4–11, Node 2, PID %s\n' "$F44_SCOPE" "$(date -u -Is)" "$$" >> "$fila"
+  printf 'gude\t%s\t%s\t%s Chromium 4–11, Node 2, PID %s\n' "$F44_SCOPE" "$(date -u -Is)" "${frente^^}" "$$" >> "$fila"
 ) 9>"$fila.lock"
 limpar() {
   (
@@ -28,4 +29,5 @@ chmod +x "$F44_TEMP/chromium.sh"
 git archive 96ccda2 bancada/queda bancada/pistas-teste bancada/pistas-estresse/tudo-caro.json |
   tar -x -C "$F44_TEMP/apoio" --strip-components=1
 
-xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' taskset -c 2 node "$aqui/medir.mjs" "$@"
+TMPDIR="$F44_TEMP" taskset -c 4-11 xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' \
+  taskset -c 2 node "$aqui/medir.mjs" "$@"
