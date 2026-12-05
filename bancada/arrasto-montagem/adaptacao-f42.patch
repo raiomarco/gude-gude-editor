@@ -1,0 +1,320 @@
+--- a/chromium.sh
++++ b/chromium.sh
+@@ -4 +4 @@
+-  taskset -c 20-27 env DBUS_SESSION_BUS_ADDRESS="unix:path=${F42_TEMP:?}/sem-barramento" "${F42_CHROMIUM:?}" "$@"
++  taskset -c "${F49_CPUS:-20-27}" env DBUS_SESSION_BUS_ADDRESS="unix:path=${F42_TEMP:?}/sem-barramento" "${F42_CHROMIUM:?}" "$@"
+--- a/executar.sh
++++ b/executar.sh
+@@ -5 +5 @@
+-chave="gude-f42-$$"
++chave="gude-f49-$$"
+@@ -9 +9 @@
+-  printf 'gude\t%s\t%s\tF42 Chromium 20–27 em software, Node 28, 4 GiB, PID %s\n' "$chave" "$(date -Is)" "$$" >> "$fila"
++  printf 'gude\t%s\t%s\tF49 Chromium 20–27 em software, Node 28, 4 GiB, PID %s\n' "$chave" "$(date -Is)" "$$" >> "$fila"
+@@ -18,0 +19,2 @@
++trap 'exit 130' INT
++trap 'exit 143' TERM
+--- a/medir.mjs
++++ b/medir.mjs
+@@ -2,0 +3 @@
++import { createHash } from 'node:crypto';
+@@ -18 +19 @@
+-const original = '0741412', otimizado = '96ccda2';
++const original = '0741412', otimizado = '8203efb';
+@@ -30,7 +31,31 @@
+-for (const nome of variantes) {
+-  assert.match(nome, /^(conexoes|selecao)-(original|otimizado)$/);
+-  const base = nome.endsWith('-original') ? original : otimizado;
+-  destinos[nome] = join(temp, nome);
+-  await extrair(base, destinos[nome]);
+-  const patch = fileURLToPath(new URL('./prototipos/' + nome + '.patch', import.meta.url));
+-  execFileSync('patch', ['--batch', '--forward', '-p1', '-i', patch], { cwd: destinos[nome] });
++for (const ref of variantes) {
++  assert.match(ref, /^[a-f0-9]{7,40}$/);
++  if (!destinos[ref]) {
++    destinos[ref] = join(temp, ref);
++    await extrair(ref, destinos[ref]);
++  }
++}
++const baseFita = process.env.F42_BASE || otimizado;
++function sondar(fonte) {
++  const etapas = [
++    ['encaixes', '  const { conexoes, ligacoes } = ligarBlocos(blocos, quantas);'],
++    ['geometria', '  for (const b of blocos) {\n    let g;\n    try { g = geometriaDoBloco'],
++    ['paredes', '    const minhasParedes ='],
++    ['geometria', '    for (const [x, y, r] of g.postes)'],
++    ['portais e caminho', '  // PORTAL: cada Azul'],
++    ['avisos', '  const usadas ='],
++    ['encontros', '  { const t0 = performance.now(); pista.paredesTiradas'],
++    ['campo', '  const pontos = pista.blocos.flatMap'],
++    ['cruzamentos', '  // Trechos que se cruzam sem estar encaixados'],
++    ['paredes', '  pista.ladoDasParedes = lados ?'],
++    ['fim da montagem', '  return { ok: erros.length === 0, pista, erros, avisos, ligacoes, cruzados:'],
++  ];
++  const entrada = '  const erros = [], avisos = [];';
++  const inicio = fonte.indexOf(entrada, fonte.indexOf('export function montarPista('));
++  assert(inicio > 0);
++  let montagem = fonte.slice(inicio);
++  for (const [etapa, trecho] of etapas) {
++    assert(montagem.includes(trecho), etapa);
++    montagem = montagem.replace(trecho, '  window.f49Marca(' + JSON.stringify(etapa) + ');\n' + trecho);
++  }
++  return fonte.slice(0, inicio) + '  window.f49Marca("validação", lados);\n' + montagem;
+@@ -47 +72,10 @@
+-    return fonte + '\nwindow.f42Teste = aoTestar;\n';
++    return fonte + '\nwindow.f42Teste = aoTestar; window.f49Teste = teste;\n';
++  }
++  if (nome === 'blocos.js') {
++    if (modo === 'perfil') return sondar(fonte);
++    if (modo === 'prova' && process.env.F49_CUSTO !== 'real') {
++      const duracao = 'pista.msDosEncontros = encontros ? performance.now() - t0 : 0;';
++      assert(fonte.includes(duracao));
++      return fonte.replace(duracao, 'pista.msDosEncontros = encontros ? window.f49CustoEncontros : 0;');
++    }
++    return fonte;
+@@ -49,0 +84,15 @@
++  if (modo === 'perfil') {
++    const i = fonte.indexOf('function reanalisarRapido(');
++    assert(i >= 0);
++    let sufixo = fonte.slice(i);
++    for (const [etapa, trecho] of [
++      ['campo no editor', '  conferirCampo(analise);'],
++      ['choques no ar', '  if (daBiblioteca) porAvisosDeChoque'],
++      ['fim da análise rápida', '  else avisarChoquesNoAr(analise, true);'],
++    ]) {
++      assert(sufixo.includes(trecho), etapa);
++      const linha = '  window.f49Marca(' + JSON.stringify(etapa) + ');';
++      sufixo = sufixo.replace(trecho, etapa.startsWith('fim') ? trecho + '\n' + linha : linha + '\n' + trecho);
++    }
++    fonte = fonte.slice(0, i) + sufixo;
++  }
+@@ -77 +126 @@
+-    abrirDefinicao, paraTela, paraMundo, areaLivre, blocoEm, arraste: () => arraste,
++    abrirDefinicao, paraTela, paraMundo, areaLivre, blocoEm, cabemMais, arraste: () => arraste,
+@@ -98 +147 @@
+-      cache.set(chave, /^(editor|externo)\.js$/.test(nome) ? ganchos(nome, dado.toString()) : dado);
++      cache.set(chave, /^(editor|externo|blocos)\.js$/.test(nome) ? ganchos(nome, dado.toString()) : dado);
+@@ -187 +236,3 @@
+-function instalarEventos({ prova, fita }) {
++function instalarEventos({ prova, fita, custo }) {
++  window.f49Marca = () => {};
++  window.f49CustoEncontros = custo;
+@@ -200 +251 @@
+-  if (fita) {
++  if (fita || custo !== null) {
+@@ -278 +329,2 @@
+-    await c.addInitScript(instalarEventos, { prova: headless });
++    const custo = process.env.F49_CUSTO === 'real' ? null : Number(process.env.F49_CUSTO || 2);
++    await c.addInitScript(instalarEventos, { prova: headless, custo });
+@@ -284 +336 @@
+-    const roteiro = { voltas: 1, ...opcoes, prova: headless, perfil: modo === 'perfil' || modo === 'sonda' };
++    const roteiro = { voltas: 1, ...opcoes, nativo: custo === null, prova: headless, perfil: modo === 'perfil' || modo === 'sonda' };
+@@ -298 +350,7 @@
+-    } else dados = await rodar();
++    } else {
++      dados = await rodar();
++      if (opcoes.fisica) {
++        await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
++        dados.fisica = await p.evaluate(() => window.f49ConferirFisica());
++      }
++    }
+@@ -333,4 +391,3 @@
+-        const base = ref.endsWith('-original') ? original : otimizado;
+-        const opcoes = ref.startsWith('conexoes-')
+-          ? [{ n: 500, gesto: 'camera', perto: true }, { n: 500, gesto: 'zoom', perto: true }, { n: 200, gesto: 'peca', perto: false }]
+-          : [{ n: 200, gesto: 'selecionar', perto: false }, { n: 500, gesto: 'selecionar', perto: false }];
++        const base = baseFita;
++        const opcoes = (process.env.F42_CASOS || 'longe,mista').split(',').map(caso =>
++          ({ n: 200, gesto: 'peca', perto: caso !== 'longe', mistura: caso === 'mista', caso }));
+@@ -345,2 +402,4 @@
+-        const dados = await amostra(browser, ref, { n, gesto, taxa: 4, voltas: 1 });
+-        relatar({ ref, n, gesto, load: loadavg(), ...dados });
++        for (const caso of (process.env.F42_CASOS || 'longe,mista').split(',')) {
++          const dados = await amostra(browser, ref, { n, gesto, taxa: 4, voltas: 2, mistura: caso === 'mista', perto: caso !== 'longe' });
++          relatar({ ref, n, gesto, caso, load: loadavg(), ...dados });
++        }
+@@ -371,2 +430,2 @@
+-        const opcoes = { n, gesto, taxa: 4, perto: caso !== 'longe', mistura: caso === 'mista',
+-          dpr: caso === 'mista' ? 2 : 1, setas: caso === 'mista' };
++        const opcoes = { n, gesto, taxa: process.env.F49_CUSTO === 'real' ? 4 : 1, perto: caso !== 'longe', mistura: caso === 'mista',
++          dpr: Number(process.env.F49_DPR || 1), setas: caso === 'mista', fisica: caso === 'longe' && (process.env.F49_CUSTO || '2') === '2' && Number(process.env.F49_DPR || 1) === 1, caso };
+@@ -377 +436 @@
+-          const divergencias = [];
++          const divergencias = [], hashesA = [], hashesB = [];
+@@ -379,2 +438,12 @@
+-            const x = a.estados[i], y = b.estados[i];
+-            if (JSON.stringify(x) !== JSON.stringify(y)) divergencias.push({ i, quadro: x.nome, pixels: x.hash !== y.hash, estado: x.estado !== y.estado });
++            const x = { ...a.estados[i] }, y = b.estados[i];
++            const { estado: tx, tempoEncontros: mx, ...qx } = x, { estado: ty, tempoEncontros: my, ...qy } = y;
++            const ax = JSON.parse(tx), ay = JSON.parse(ty);
++            try { assert.deepEqual(ay, ax); assert.deepEqual(qy, qx); }
++            catch (erro) {
++              divergencias.push({ i, quadro: x.nome, pixels: x.hash !== y.hash,
++                campos: Object.keys(ax).filter(k => JSON.stringify(ax[k]) !== JSON.stringify(ay[k])),
++                detalhe: erro.message.slice(0, 4000) });
++            }
++            x.estado = createHash('sha256').update(tx).digest('hex');
++            y.estado = createHash('sha256').update(ty).digest('hex');
++            hashesA.push(x); hashesB.push(y);
+@@ -381,0 +451,2 @@
++          try { assert.deepEqual(b.fisica, a.fisica); }
++          catch (erro) { divergencias.push({ fisica: erro.message.slice(0, 4000) }); }
+@@ -383 +454 @@
+-          relatar({ base, ref, caso, n, gesto, quadros: a.estados.length, divergencias, a: a.estados, b: b.estados });
++          relatar({ base, ref, caso, n, gesto, quadros: a.estados.length, dpr: opcoes.dpr, custo: process.env.F49_CUSTO || 2, taxa: opcoes.taxa, divergencias, fisicaA: a.fisica, fisicaB: b.fisica, a: hashesA, b: hashesB });
+--- a/pagina.mjs
++++ b/pagina.mjs
+@@ -20 +20 @@
+-export async function executar({ n, gesto, prova, mistura, perto, voltas, setas, cadencia, perfil, fita }) {
++export async function executar({ n, gesto, prova, mistura, perto, voltas, setas, cadencia, perfil, fita, nativo, fisica, caso }) {
+@@ -31,0 +32,19 @@
++  const etapas = [];
++  if (perfil) {
++    let atual, inicio, total;
++    window.f49Marca = (nome, lados) => {
++      const t = performance.now();
++      if (nome === 'validação') {
++        atual = gestoAtivo && !lados ? {} : null;
++        total = t;
++      } else if (atual && inicio) {
++        atual[inicio.nome] = (atual[inicio.nome] || 0) + t - inicio.t;
++        if (nome === 'fim da análise rápida') {
++          atual.total = t - total;
++          etapas.push(atual);
++          atual = null;
++        }
++      }
++      inicio = { nome, t };
++    };
++  }
+@@ -50,0 +70,34 @@
++  if (mistura && (prova || perfil)) {
++    const azuis = def.blocos.filter(b => b.tipo === 'portal');
++    const rosas = def.blocos.filter(b => b.tipo === 'portal_saida');
++    for (let i = 0; i < azuis.length; i++) {
++      azuis[i].params.canal = azuis[i].params.numero = i + 1;
++      rosas[i].params.canal = i + 1;
++    }
++    for (const rosa of rosas.slice(azuis.length)) {
++      def.blocos[rosa.id - 1] = B.blocoNovo('reta', rosa.id, rosa.x, rosa.y, rosa.params.giro);
++    }
++  }
++  let alvo = null;
++  if (caso === 'encontro' || caso === 'recorte') {
++    // Peça 51 horizontal e 52 vertical. Perto o bastante para abrir e fechar
++    // paredes durante o arrasto, longe das demais peças da malha.
++    def.blocos[50] = B.blocoNovo('reta', 51, 0, 13500, 0);
++    def.blocos[51] = B.blocoNovo('reta', 52, 520, 13400, 90);
++    alvo = 51;
++  } else if (caso === 'choque') {
++    // Arrasta um dos canhões para mostrar e esconder o aviso no próprio quadro.
++    def.blocos[50] = B.blocoNovo('reta', 51, 500, 13580, 0);
++    def.blocos[51] = B.blocoNovo('canhao', 52, 0, 13500, 0);
++    def.blocos[52] = B.blocoNovo('canhao', 53, 550, 12950, 90);
++    alvo = 52;
++  } else if (caso === 'campo') {
++    def.blocos[50] = B.blocoNovo('reta', 51, 15000, 5000, 0);
++    def.blocos[51] = B.blocoNovo('reta', 52, -16000, 5000, 0);
++    alvo = 51;
++  } else if (caso === 'largura') {
++    def.blocos[50] = B.blocoNovo('reta', 51, 0, 13000, 0);
++    def.blocos[51] = B.blocoNovo('reta', 52, 550, 13000, 0);
++    def.blocos[50].params.corredor = 320;
++    alvo = 51;
++  }
+@@ -64,2 +117,3 @@
+-      if (!b.caixa || b.tipo !== 'reta') continue;
+-      const {x1, x2, y1, y2} = b.caixa, wx = (x1 + x2) / 2, wy = (y1 + y2) / 2;
++      if (!b.caixa || (alvo === null ? b.tipo !== 'reta' : b.id !== alvo)) continue;
++      const {x1, x2, y1, y2} = b.caixa;
++      const [wx, wy] = b.tipo === 'canhao' ? [b.entrada.p[0] + 130, b.entrada.p[1]] : [(x1 + x2) / 2, (y1 + y2) / 2];
+@@ -85,0 +140 @@
++    if (prova) exigir(n === C.MAXIMO_DE_BLOCOS && !ed.cabemMais(), "A pista não atingiu o limite público " + editor.rascunho.blocos.length);
+@@ -87,2 +142,3 @@
+-    if (perto) {
+-      const b = editor.analise.pista.blocos[Math.floor(n / 2) + 3];
++    if (caso === 'recorte' && $('ed-ima').checked) $('ed-ima').click();
++    if (perto || alvo !== null) {
++      const b = alvo === null ? editor.analise.pista.blocos[Math.floor(n / 2) + 3] : editor.analise.pista.blocos.find(b => b.id === alvo);
+@@ -123,0 +180,33 @@
++  function gerar() {
++    try { return { texto: C.codificar(editor.rascunho, def.autor) }; }
++    catch (erro) { return { erro: erro.message }; }
++  }
++
++  async function conferirFisica() {
++    const F = await import('./fisica.js');
++    $('ed-testar').click();
++    exigir(!$('teste-externo').hidden, 'Testar bloqueado: ' + JSON.stringify(editor.analise.erros));
++    const teste = window.f49Teste;
++    for (let i = 0; i < 200 && !teste.sim; i++) await new Promise(resolve => setTimeout(resolve, 10));
++    exigir(teste.sim && !teste.erro, 'Simulação não abriu');
++    $('teste-largar').click();
++    const sim = teste.sim;
++    exigir(sim.largou, 'A largada não ocorreu');
++    const estados = [];
++    for (let i = 0; i <= 360; i++) {
++      estados.push({
++        assinatura: F.assinatura(sim),
++        bolinhas: sim.bolinhas.map(b => {
++          if (!b.corpo) return [b.id, b.x, b.y, null];
++          const p = b.corpo.translation(), v = b.corpo.linvel();
++          return [p.x, p.y, v.x, v.y, b.corpo.rotation(), b.corpo.angvel()];
++        })
++      });
++      if (i < 360) F.passo(sim);
++    }
++    return {
++      bolinhas: sim.bolinhas.length, passos: sim.passos, assinatura: estados.at(-1).assinatura,
++      hash: new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(estados)))).toHex()
++    };
++  }
++
+@@ -128,0 +218,2 @@
++    const analise = editor.analise;
++    const { msDosEncontros, ...pista } = analise.pista;
+@@ -130 +221 @@
+-      pista: editor.rascunho?.blocos,
++      rascunho: editor.rascunho,
+@@ -132,3 +223,3 @@
+-      ligacoes: editor.analise?.ligacoes, cruzados: [...(editor.analise?.cruzados || [])],
+-      erros: editor.analise?.erros, codigo: $('codigo-texto').value,
+-      recado: $('ed-recado')?.textContent, nomes: $('nomes-erro').textContent
++      analise: { ...analise, pista: nativo ? pista : { ...pista, msDosEncontros } },
++      codigo: gerar(),
++      interface: ['ed-painel', 'ed-situacao', 'ed-recados'].map(id => $(id)?.textContent),
+@@ -135,0 +227,9 @@
++    const serializado = JSON.stringify(estado, (_, v) => {
++      if (v === undefined) return { tipoF49: 'undefined' };
++      if (v instanceof Set) return { tipoF49: 'Set', valores: [...v] };
++      if (v instanceof Map) return { tipoF49: 'Map', valores: [...v] };
++      if (typeof v === 'number' && (!Number.isFinite(v) || Object.is(v, -0))) {
++        return { tipoF49: 'number', valor: Object.is(v, -0) ? '-0' : String(v) };
++      }
++      return v;
++    });
+@@ -137,5 +237,9 @@
+-    const hashes = Promise.all([
+-      crypto.subtle.digest('SHA-256', pix),
+-      crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(estado))),
+-    ]).then(([imagem, estado]) => ({
+-      nome, hash: new Uint8Array(imagem).toHex(), largura, altura, estado: new Uint8Array(estado).toHex()
++    const p = alvo === null ? null : editor.rascunho.blocos.find(b => b.id === alvo);
++    const sinalDoAlvo = p ? [p.id, p.x, p.y, p.params.giro] : null;
++    const hashes = crypto.subtle.digest('SHA-256', pix).then(imagem => ({
++      nome, hash: new Uint8Array(imagem).toHex(), largura, altura, estado: serializado,
++      sinais: {
++        avisos: analise.avisos.length, recortes: pista.paredesTiradas.length, choques: analise.choques.length,
++        depoisDoChoque: analise.choques.map(q => q.depois), fora: analise.foraDoCampo.size,
++        modoEncontros: msDosEncontros !== 0, alvo: sinalDoAlvo
++      }, tempoEncontros: msDosEncontros
+@@ -176 +280 @@
+-        const destino = gesto === 'selecionar'
++        const destino = caso === 'recorte' ? { x: p.x + (i >= 3 && i <= 10 ? 68 : 12), y: p.y } : caso === 'largura' ? { x: p.x - 29 + 27 * Math.cos(i / 4), y: p.y } : gesto === 'selecionar'
+@@ -212 +316 @@
+-        return { nome, evento: aps - antes, desenho: quadroFita, flush: real() - desenhou };
++        return { nome, evento: aps - antes, desenho: quadroFita, flush: real() - desenhou, total: real() - antes };
+@@ -338 +442,2 @@
+-    return { tempos, quadros, estados: await Promise.all(estados), erros, selecionados: editor.marcados.size };
++    if (fisica) window.f49ConferirFisica = conferirFisica;
++    return { pecas: editor.rascunho.blocos.length, etapas, tempos, quadros, estados: await Promise.all(estados), erros, selecionados: editor.marcados.size };
