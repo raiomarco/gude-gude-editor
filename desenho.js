@@ -2159,7 +2159,9 @@ function completarAtlas(atlas, d, vivas, fracao) {
   };
   // Com o zoom em movimento e poucas bolinhas à vista, monta só as células
   // usadas. As posições, o tamanho e a pintura de cada célula são os mesmos.
-  if (vivas.length < 64 && d.inicioDoQuadro - (d.zoomMexeuEm || 0) < ESPERA_DO_ZOOM) {
+  const zoomMexendo = d.inicioDoQuadro - (d.zoomMexeuEm || 0) < ESPERA_DO_ZOOM;
+  if (vivas.length < 64 && (atlas.sobDemanda || zoomMexendo)) {
+    atlas.sobDemanda = true;
     for (const [b] of vivas) pintar(atlas.linha[b.skin] ?? 0, quadroDaBolinha(anguloDaBolinha(b, fracao, d.visual.giro)));
   } else {
     for (let n = 0; n < adesivos.length; n++) for (let f = 0; f < GIROS; f++) pintar(n, f);
