@@ -970,7 +970,11 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   if (!pula.has("bolinhas") && sim.mortes && sim.mortes.length) desenharMortes(ctx, sim, bx, by, v.giro === "motor", vis, fracao);
   // (o topo das paredes e das pedras não é mais desenhado aqui: vai nos
   // ladrilhos, ver desenharTopoDasParedes; o topo dos pinos continua aqui)
-  const [qx, qy] = alto(v.poste);
+  // DESEMPENHO (05/12): corta o retângulo do topo já deslocado pela altura
+  // e pelo tremor. Deixa 2 px de tela de folga, inclusive quando o topo é miúdo.
+  const [qx, qy] = alto(v.poste), folgaDoTopo = 2 / z;
+  const x1Topo = vis.x1 - folgaDoTopo, y1Topo = vis.y1 - folgaDoTopo;
+  const x2Topo = vis.x2 + folgaDoTopo, y2Topo = vis.y2 + folgaDoTopo;
   if (caidos || tremorDoQuadro) {   // (QUEDA DE BLOCOS: os pinos tremem, somem no fade e saem com o bloco)
     if (!d.blocoDoPino) d.blocoDoPino = new Map((pista.postes || []).map((q, i) => [q, pista.blocoDoPoste ? pista.blocoDoPoste[i] : undefined]));
     for (const q of rec.postes) {
@@ -979,13 +983,17 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       if (caidos && caidos.has(bl)) { alfa = 1 - (queda.agora - (queda.hora.get(bl) ?? -99)) / FADE_DO_BLOCO; if (alfa <= 0) continue; }
       const tr = tremorDoQuadro && tremorDoQuadro.get(bl);
       if (tr) [dx, dy] = tr;
+      const esquerda = x + qx + dx - r - 1, cima = y + qy + dy - r - 1, lado = (r + 1) * 2;
+      if (esquerda > x2Topo || cima > y2Topo || esquerda + lado < x1Topo || cima + lado < y1Topo) continue;
       if (alfa < 1) ctx.globalAlpha = alfa;
-      ctx.drawImage(t, x + qx + dx - r - 1, y + qy + dy - r - 1, (r + 1) * 2, (r + 1) * 2);
+      ctx.drawImage(t, esquerda, cima, lado, lado);
       ctx.globalAlpha = 1;
     }
   } else for (const [x, y, r] of rec.postes) {
     const t = topoDoPoste(d, r);
-    ctx.drawImage(t, x + qx - r - 1, y + qy - r - 1, (r + 1) * 2, (r + 1) * 2);
+    const esquerda = x + qx - r - 1, cima = y + qy - r - 1, lado = (r + 1) * 2;
+    if (esquerda > x2Topo || cima > y2Topo || esquerda + lado < x1Topo || cima + lado < y1Topo) continue;
+    ctx.drawImage(t, esquerda, cima, lado, lado);
   }
   rotores.forEach((r, i) => { if (!r.caiu) comTremor(ctxDoRotor[i], r.bloco, () => desenharRotor(ctxDoRotor[i], r, d, fracao, alto, "topo")); });
   desenharBumpers(ctx, pista, sim, d, alto, agoraNaFisica, vis, "topo");
