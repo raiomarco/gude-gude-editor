@@ -1,0 +1,24 @@
+#!/usr/bin/bash
+set -eu
+nome=${1:?Informe o nome do bloco}
+shift
+fila="$HOME/liderancas/carga.tsv"
+chave="gude-f51-$nome-$$"
+(
+  flock -x 9
+  if [[ $nome = rtx ]] && rg -q gude-f47 "$fila"; then
+    exit 47
+  fi
+  printf 'gude\t%s\t%s\tF51 %s, PID %s\n' "$chave" "$(date -Is)" "$nome" "$$" >> "$fila"
+) 9>"$fila.lock"
+limpar() {
+  (
+    flock -x 9
+    awk -F '\t' -v chave="$chave" '$2 != chave' "$fila" > "$fila.$chave"
+    mv "$fila.$chave" "$fila"
+  ) 9>"$fila.lock"
+}
+trap limpar EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+"$@"

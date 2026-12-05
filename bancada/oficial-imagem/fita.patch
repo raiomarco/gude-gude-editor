@@ -1,0 +1,54 @@
+--- quadros.mjs
++++ quadros.mjs
+@@ -1,2 +1 @@
+-import { prepararQueda } from '/apoio/queda/queda.mjs';
+-import { agendar } from '/apoio/queda/agendador.mjs';
++import { pistaSimples, prepararQueda } from '/apoio/queda/queda.mjs';
+@@ -33 +32 @@
+-    if (cena === 'a8') for (let i = 0; i < (ativa ? 71 : 60); i++) F.passo(sim);
++    if (cena === 'a8') for (let i = 0; i < 71; i++) F.passo(sim);
+@@ -121 +120 @@
+-export async function preparar({ base, ids, pista, n, quadros, w, h, dpr, flush, refazer, cena, vista }) {
++export async function preparar({ base, ids, pista, n, quadros, w, h, dpr, flush, refazer, cena, vista, modo }) {
+@@ -123,0 +123,14 @@
++  const simples = new Map();
++  if (modo === 'simples') {
++    for (const id of ids) {
++      const iframe = document.createElement('iframe');
++      iframe.src = '/' + id + '/index.html';
++      iframe.hidden = true;
++      const pronto = new Promise(resolve => iframe.addEventListener('load', resolve, { once: true }));
++      document.body.append(iframe);
++      await pronto;
++      const criar = iframe.contentWindow.f51CriarSimples;
++      if (typeof criar !== 'function') throw Error('Desenho simples indisponível em ' + id);
++      simples.set(id, criar);
++    }
++  }
+@@ -145 +158,3 @@
+-    const desenho = D.criarDesenho(p, { ...D.VISUAL_PADRAO, tema: p.tema });
++    const desenharSimples = simples.get(id)?.(ctx);
++    const desenho = desenharSimples ? null : D.criarDesenho(p, { ...D.VISUAL_PADRAO, tema: p.tema });
++    let recorte = p, nCaidos = 0;
+@@ -153 +168,8 @@
+-        if (quadro.queda && cena !== 'f40') {
++        const tRecorte = relogio();
++        if (desenharSimples) {
++          const caidos = quadro.queda?.caidos;
++          if ((caidos?.size || 0) !== nCaidos) {
++            nCaidos = caidos?.size || 0;
++            recorte = pistaSimples(p, caidos);
++          }
++        } else if (quadro.queda && cena !== 'f40') {
+@@ -160 +182 @@
+-        if (refazer && [1, 2, 20, 21].includes(i)) {
++        if (desenho && refazer && [1, 2, 20, 21].includes(i)) {
+@@ -163,2 +185,3 @@
+-        const t0 = relogio();
+-        D.desenharQuadro(desenho, ctx, quadro.cam, largura, altura, dpr, sim, .375, quadro.agora);
++        const t0 = desenharSimples ? tRecorte : relogio();
++        if (desenharSimples) desenharSimples(sim, recorte, quadro.cam, dpr, quadro.agora);
++        else D.desenharQuadro(desenho, ctx, quadro.cam, largura, altura, dpr, sim, .375, quadro.agora);
+@@ -178 +201 @@
+-        D.liberarDesenho(desenho);
++        if (desenho) D.liberarDesenho?.(desenho);
