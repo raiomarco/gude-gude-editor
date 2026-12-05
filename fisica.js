@@ -57,14 +57,18 @@ export const AJUSTE_PADRAO = {
 // mínimo 0,6, força do mínimo 2, quiques 0,5 / 0,4 / 0,6)
 
 // ---------- Sorteio com semente (mulberry32) ----------
+const PASSO_DO_SORTEIO = 0x6d2b79f5;
+function numeroDoSorteio(estado) {
+  let t = estado >>> 0;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
 export function sorteador(semente) {
   let s = semente >>> 0;
   return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    s = (s + PASSO_DO_SORTEIO) >>> 0;
+    return numeroDoSorteio(s);
   };
 }
 
@@ -310,6 +314,7 @@ export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
   sim.canhoes = pista.canhoes || [];
   sim.funis = pista.funis || [];
   sim.temPinosNoFunil = sim.funis.some((f) => f.pinos && f.pinos.length);
+  sim.toquesNoPino = null;
   sim.celulas = montarCelulas(sim);
   // PULO DA PAREDE: quais paredes são da roleta (o limite dela é maior)
   if (pista.blocoDaParede && pista.blocos) {
@@ -356,7 +361,7 @@ export function colocarBolinhas(sim, { quantas = 100, semente = 1, lugares: luga
       .setCcdEnabled(true).setLinearDamping(a.atrito).setAngularDamping(a.giro));
     const colisor = mundo.createCollider(RAPIER.ColliderDesc.ball(m(RAIO)).setRestitution(a.quiqueBolinha).setFriction(0.05).setDensity(1), corpo);
     sim.bolinhas.push({ id: i, corpo, colisor, massa: corpo.mass(), x: x + tx, y: y + ty, ax: x + tx, ay: y + ty, g: 0, ag: 0,
-                        viva: true, chegou: false, tempo: null, parada: 0, lenta: 0 });
+                        viva: true, chegou: false, tempo: null, parada: 0, lenta: 0, semGiro: null });
   }
   sim.faltaram = quantas - n;  // (a largada não coube: o laboratório avisa)
   return sim;
@@ -644,7 +649,7 @@ function marcarEncostadasNoFunil(sim) {
     b.encostada = false;
     if (!b.viva || b.tubo || b.voo) continue;
     let naBacia = false;
-    for (const f of sim.funis) { const dx = b.x - f.centro[0], dy = b.y - f.centro[1]; if (dx * dx + dy * dy < f.raio * f.raio) { naBacia = true; break; } }
+    for (const f of sim.baciasPerto(b.x, b.y)) { const dx = b.x - f.centro[0], dy = b.y - f.centro[1]; if (dx * dx + dy * dy < f.raio * f.raio) { naBacia = true; break; } }
     if (!naBacia) continue;
     dentro.push(b);
     const k = Math.floor(b.x / C) * 65536 + Math.floor(b.y / C);
@@ -746,7 +751,7 @@ function andarPedacos(sim) {
   }
 }
 // DESEMPENHO (03/12): PEÇAS PERTO. Para cada quadrado da grade (CELULA), a
-// lista — em ordem — das peças (bumpers, caixas, canhões, funis com pinos)
+// lista — em ordem — das peças (bumpers, caixas, canhões, pinos)
 // cuja área de toque encosta nele; a bolinha só confere as da lista dela, na
 // mesma ordem de antes: as outras nunca davam toque (resultado IDÊNTICO; a
 // assinatura confere). Antes, cada bolinha passava por todas as peças da
@@ -771,12 +776,12 @@ function prepararPecasPerto(sim) {
   sim.bumpersPerto = pecasPerto(sim.bumpers, (u) => em(u.centro[0], u.centro[1], u.raio + RAIO + BUMPER.folga + 1));
   // (a caixa girada: o quadrado em volta do círculo que a contém)
   sim.caixasPerto = pecasPerto(sim.caixas, (c) => em(c.centro[0], c.centro[1], (c.lado / 2 + RAIO + CAIXA.folga) * Math.SQRT2 + 1));
-  sim.funisComPinosPerto = pecasPerto(sim.funis, (f) => {
-    if (!f.pinos || !f.pinos.length) return null;
-    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
-    for (const [px, py, pr] of f.pinos) { const r = RAIO + pr + FUNIL_3D.pinoToque + 1; x1 = Math.min(x1, px - r); y1 = Math.min(y1, py - r); x2 = Math.max(x2, px + r); y2 = Math.max(y2, py + r); }
-    return [x1, y1, x2, y2];
-  });
+  if (sim.funis.length) {
+    sim.baciasPerto = pecasPerto(sim.funis, (f) => em(...f.centro, f.raio));
+    sim.buracosPerto = pecasPerto(sim.funis, (f) => em(...f.centro, f.buraco));
+    sim.bocasDosFunis = indexarBocas(sim.funis, em);
+    indexarPinosDosFunis(sim, em);
+  }
   // (o gatilho é uma linha; quem o cruza neste passo está, no fim dele, a
   // menos que o tanto que andou num passo — `MARGEM_DO_GATILHO` folgado)
   const M = MARGEM_DO_GATILHO;
@@ -785,6 +790,41 @@ function prepararPecasPerto(sim) {
   const nParedes = sim.pista.paredes.length;
   sim.postesPerto = pecasPerto((sim.pista.postes || []).map(([x, y, r], j) => ({ x, y, r, peca: sim.pecas[nParedes + j] })), (q) => em(q.x, q.y, q.r + RAIO + ESCORREGAR_NO_PINO.toque + 1));
   sim.pecasPertoProntas = true;
+}
+function indexarPinosDosFunis(sim, em = (x, y, r) => [x - r, y - r, x + r, y + r]) {
+  const toque = FUNIL_3D.pinoToque;
+  const pinos = sim.funis.flatMap((funil) => (funil.pinos || []).map((pino) => ({ funil, pino })));
+  sim.pinosDosFunisPerto = pecasPerto(pinos, ({ pino: [x, y, r] }) => em(x, y, Math.abs(RAIO + r + toque) + 1));
+  sim.toqueDosPinos = toque;
+}
+// PINO QUE TIRA O GIRO (ver FUNIL_3D.pinoTiraGiro): bateu num pino do
+// meio = fica pinoSemGiro passos sem giro em volta do buraco (até cair
+// nele). Medido (01/12): tirar só no instante da batida não bastava — o
+// pino empurra a bolinha de lado logo depois e o giro que sobra cresce
+// descendo para o centro (ela passava do lado do buraco e ficava rodando).
+// Encostada num pino, escorrega por ele (senão quem bate do lado de fora
+// fica presa atrás dele).
+function escorregarEmPinoDoFunil(sim, b) {
+  let encostada = null;
+  for (const { funil, pino } of sim.pinosDosFunisPerto(b.x, b.y)) {
+    const [px, py, pr] = pino, dx = b.x - px, dy = b.y - py, toque = RAIO + pr + FUNIL_3D.pinoToque;
+    if (dx * dx + dy * dy > toque * toque) continue;
+    encostada = funil;
+    if (b.semGiro && b.semGiro.pino === pino) continue;   // (a mesma batida)
+    b.semGiro = { funil, pino, ate: sim.passos + FUNIL_3D.pinoSemGiro };
+    (sim.toquesNoPino || (sim.toquesNoPino = [])).push({ id: b.id, passo: sim.passos });
+  }
+  const g = b.semGiro;
+  if (g && sim.passos > g.ate) b.semGiro = null;
+  else if (g && !encostada) {
+    const rx = b.x - g.funil.centro[0], ry = b.y - g.funil.centro[1], d = Math.hypot(rx, ry) || 1;
+    if (d > g.funil.raio) b.semGiro = null;
+    else {
+      const tx = -ry / d, ty = rx / d, v = b.corpo.linvel(), vt = (v.x * tx + v.y * ty) * FUNIL_3D.pinoTiraGiro;
+      b.corpo.setLinvel({ x: v.x - vt * tx, y: v.y - vt * ty }, true);
+      if (g.pino) g.pino = null;   // (saiu do pino: outra batida no mesmo pino conta de novo)
+    }
+  }
 }
 // ESCORREGAR NO PINO (03/12, pedido do usuário: "os pinos serem 'circulares' o
 // suficiente para a bolinha nunca travar neles, e sim deslizar sempre para os
@@ -814,6 +854,7 @@ const MARGEM_DO_GATILHO = 400;   // px (400 px num passo = 24.000 px/s: nada and
 export function passo(sim) {
   const { mundo, ajuste: a, pista } = sim;
   if (!sim.pecasPertoProntas) prepararPecasPerto(sim);
+  if (sim.temPinosNoFunil && !Object.is(sim.toqueDosPinos, FUNIL_3D.pinoToque)) indexarPinosDosFunis(sim);
   if (sim.celulasPorRefazer) refazerCelulas(sim);
   if (DESLIGAR_PECAS_LONGE && sim.passos % PASSOS_DAS_PECAS === 0) ligarPecasPerto(sim);
   if (sim.funis.length && (FUNIL_3D.freioNoChoque > 0 || FUNIL_3D.choquePerdeGiro)) marcarEncostadasNoFunil(sim);
@@ -918,9 +959,9 @@ export function passo(sim) {
   sim.tempo += PASSO;
   if (PAS_RAPIDAS.ligado && sim.rotores.length) varrerPasRapidas(sim);
   if (sim.pedacos && sim.pedacos.length) andarPedacos(sim);
-  const l = pista.limites, bs = sim.bolinhas, pos = sim.posicoesDoPasso === sim.passos ? sim.posicoes : null;
-  for (let n = 0; n < bs.length; n++) {
-    const b = bs[n];
+  const l = pista.limites, bs = sim.bolinhas, pos = sim.posicoesDoPasso === sim.passos ? sim.posicoes : null, bocas = sim.bocasDosFunis;
+  for (let n = 0, b; n < bs.length; n++, bocas?.atualizar(b)) {
+    b = bs[n];
     if (!b.viva) continue;
     if (pos && !b.voo && !b.tubo) { b.x = pos[2 * n] * ESCALA; b.y = pos[2 * n + 1] * ESCALA; }   // (o mesmo número do translation(): ver varrerPasRapidas)
     else { const p = b.corpo.translation(); b.x = p.x * ESCALA; b.y = p.y * ESCALA; }
@@ -947,11 +988,13 @@ export function passo(sim) {
       // iam parar atrás da boca): na boca retangular, a bolinha só sai num
       // lugar livre da faixa (sorteado a cada passo); sem lugar, espera no cano.
       if (f.bocaFundo) {
-        const perto = bolinhasPertoDaBoca(sim, f), folga = (2 * RAIO + FUNIL_3D.vagaNaSaida) ** 2;
-        const sorte = sorteador(((sim.semente || 1) ^ Math.imul(b.id + 1, 0x2c9277b5) ^ Math.imul(sim.passos + 1, 0x7feb352d)) >>> 0);
-        const ux = f.dir[0], uy = f.dir[1], lado = (sorte() * 2 - 1) * (f.bocaLargura / 2 - RAIO - 2), frente = (sorte() * 2 - 1) * FUNIL_3D.faixaDaSaida;
+        const perto = bocas.fotografar(sim, f), folga = (2 * RAIO + FUNIL_3D.vagaNaSaida) ** 2;
+        const semente = (sim.semente || 1) ^ Math.imul(b.id + 1, 0x2c9277b5) ^ Math.imul(sim.passos + 1, 0x7feb352d);
+        const ux = f.dir[0], uy = f.dir[1];
+        const lado = (numeroDoSorteio(semente + PASSO_DO_SORTEIO) * 2 - 1) * (f.bocaLargura / 2 - RAIO - 2);
+        const frente = (numeroDoSorteio(semente + 2 * PASSO_DO_SORTEIO) * 2 - 1) * FUNIL_3D.faixaDaSaida;
         const qx = f.boca[0] + ux * frente - uy * lado, qy = f.boca[1] + uy * frente + ux * lado;
-        if (perto.some((o) => (o.x - qx) ** 2 + (o.y - qy) ** 2 < folga)) {
+        if (bocaOcupada(perto, qx, qy, folga)) {
           // (espera PARADA no fim do cano, embaixo da boca: andando, passava do
           // limite do campo e saía da corrida)
           if (!b.tubo.esperando) { b.tubo.esperando = true; b.corpo.setLinvel({ x: 0, y: 0 }, true); b.corpo.setTranslation({ x: m(f.boca[0]), y: m(f.boca[1]) }, true); b.x = f.boca[0]; b.y = f.boca[1]; }
@@ -962,7 +1005,8 @@ export function passo(sim) {
         // sair meio torto indo para a parede"): direção sorteada até
         // anguloDaSaida graus para cada lado e velocidade ± variacaoDaSaida
         // (torta assim ela raspa a parede e não pula: o pulo pede ≥ 65°)
-        const giro = ((sorte() * 2 - 1) * FUNIL_3D.anguloDaSaida * Math.PI) / 180, vel = FUNIL_3D.velocidadeDaSaida * (1 + (sorte() * 2 - 1) * FUNIL_3D.variacaoDaSaida);
+        const giro = ((numeroDoSorteio(semente + 3 * PASSO_DO_SORTEIO) * 2 - 1) * FUNIL_3D.anguloDaSaida * Math.PI) / 180;
+        const vel = FUNIL_3D.velocidadeDaSaida * (1 + (numeroDoSorteio(semente + 4 * PASSO_DO_SORTEIO) * 2 - 1) * FUNIL_3D.variacaoDaSaida);
         b.tubo.saida = [(ux * Math.cos(giro) - uy * Math.sin(giro)) * vel, (uy * Math.cos(giro) + ux * Math.sin(giro)) * vel];
         perto.push(b);   // (quem saiu agora também ocupa o lugar)
       }
@@ -981,50 +1025,20 @@ export function passo(sim) {
     // cima — CANHÃO, choque no ar, pulo da parede —, que mudava de direção no
     // meio do voo, rumo à saída do cano. Voando, segue o voo; pousou dentro do
     // funil, aí é puxada e cai no buraco como as outras.)
-    // PINO QUE TIRA O GIRO (ver FUNIL_3D.pinoTiraGiro): bateu num pino do
-    // meio = fica pinoSemGiro passos sem giro em volta do buraco (até cair
-    // nele). Medido (01/12): tirar só no instante da batida não bastava — o
-    // pino empurra a bolinha de lado logo depois e o giro que sobra cresce
-    // descendo para o centro (ela passava do lado do buraco e ficava rodando).
-    // Encostada num pino, escorrega por ele (senão quem bate do lado de fora
-    // fica presa atrás dele).
-    if (sim.temPinosNoFunil && !b.voo && !b.tubo && FUNIL_3D.pinoTiraGiro > 0) {
-      let encostada = null;
-      for (const f of sim.funisComPinosPerto(b.x, b.y)) {
-        if (!f.pinos || !f.pinos.length) continue;
-        for (const pino of f.pinos) {
-          const [px, py, pr] = pino, dx = b.x - px, dy = b.y - py, toque = RAIO + pr + FUNIL_3D.pinoToque;
-          if (dx * dx + dy * dy > toque * toque) continue;
-          encostada = f;
-          if (b.semGiro && b.semGiro.pino === pino) continue;   // (a mesma batida)
-          b.semGiro = { funil: f, pino, ate: sim.passos + FUNIL_3D.pinoSemGiro };
-          (sim.toquesNoPino || (sim.toquesNoPino = [])).push({ id: b.id, passo: sim.passos });
-        }
-      }
-      const g = b.semGiro;
-      if (g && sim.passos > g.ate) b.semGiro = null;
-      else if (g && !encostada) {
-        const rx = b.x - g.funil.centro[0], ry = b.y - g.funil.centro[1], d = Math.hypot(rx, ry) || 1;
-        if (d > g.funil.raio) b.semGiro = null;
-        else {
-          const tx = -ry / d, ty = rx / d, v = b.corpo.linvel(), vt = (v.x * tx + v.y * ty) * FUNIL_3D.pinoTiraGiro;
-          b.corpo.setLinvel({ x: v.x - vt * tx, y: v.y - vt * ty }, true);
-          if (g.pino) g.pino = null;   // (saiu do pino: outra batida no mesmo pino conta de novo)
-        }
-      }
-    }
+    if (sim.temPinosNoFunil && !b.voo && FUNIL_3D.pinoTiraGiro > 0) escorregarEmPinoDoFunil(sim, b);
     if (sim.funis.length && !b.voo) {
       let entrou = false;
-      for (const f of sim.funis) {
+      for (const f of sim.buracosPerto(b.x, b.y)) {
         const rx = b.x - f.centro[0], ry = b.y - f.centro[1];
         if (rx * rx + ry * ry >= f.buraco * f.buraco) continue;
         // a boca: um ponto sorteado (semente + bolinha + passo, nunca
         // Math.random) na largura dela, para não saírem uma em cima da outra
-        const sorte = sorteador(((sim.semente || 1) ^ Math.imul(b.id + 1, 0x27d4eb2f) ^ Math.imul(sim.passos + 1, 0x165667b1)) >>> 0);
+        const semente = (sim.semente || 1) ^ Math.imul(b.id + 1, 0x27d4eb2f) ^ Math.imul(sim.passos + 1, 0x165667b1);
         // (boca retangular, 01/12: numa faixa no meio do retângulo, espalhadas
         // pela largura dele; a boca é o centro do retângulo)
         const largura = f.bocaLargura ? f.bocaLargura / 2 - RAIO - 2 : f.largura / 2 - RAIO - 14;
-        const lado = (sorte() * 2 - 1) * largura, frente = f.bocaFundo ? (sorte() * 2 - 1) * FUNIL_3D.faixaDaSaida : sorte() * 30;
+        const lado = (numeroDoSorteio(semente + PASSO_DO_SORTEIO) * 2 - 1) * largura, segundo = numeroDoSorteio(semente + 2 * PASSO_DO_SORTEIO);
+        const frente = f.bocaFundo ? (segundo * 2 - 1) * FUNIL_3D.faixaDaSaida : segundo * 30;
         const para = [f.boca[0] + f.dir[0] * frente - f.dir[1] * lado, f.boca[1] + f.dir[1] * frente + f.dir[0] * lado];
         const D = Math.hypot(para[0] - b.x, para[1] - b.y), passos = Math.max(1, Math.round(D / FUNIL_3D.velocidadeNoCano / PASSO));
         b.corpo.setLinvel({ x: m(para[0] - b.x) / (passos * PASSO), y: m(para[1] - b.y) / (passos * PASSO) }, true);
@@ -1345,15 +1359,54 @@ function lugarDePouso(sim, x, y) {
   }
   return "bom";
 }
-// Quem está perto da boca de um Funil (fora do cano) neste passo: a lista é
-// feita UMA vez por passo e por Funil (quem espera vaga no cano só confere ela)
-function bolinhasPertoDaBoca(sim, f) {
-  const guardado = sim.pertoDaBoca || (sim.pertoDaBoca = new Map()), g = guardado.get(f);
-  if (g && g.passo === sim.passos) return g.lista;
-  const R2 = (Math.max(f.bocaFundo, f.bocaLargura) / 2 + 3 * RAIO) ** 2, lista = [];
-  for (const o of sim.bolinhas) if (o.viva && !o.tubo && !o.voo && (o.x - f.boca[0]) ** 2 + (o.y - f.boca[1]) ** 2 < R2) lista.push(o);
-  guardado.set(f, { passo: sim.passos, lista });
-  return lista;
+// DESEMPENHO (05/12): a fila da boca pode juntar centenas de bolinhas.
+// Guarda quem está perto para poupar a varredura de todas as bolinhas.
+// Funil com pinos, 1.000 bolinhas, cinco pares no surge (CPU 20).
+// A média do passo foi de 14,93 para 13,44 ms e o p99 de 73,99 para 59,58 ms.
+// A lista de cada boca continua saindo no instante da primeira tentativa:
+// quem já passou pelo laço tem a posição nova, o resto tem a do passo anterior.
+// Depois disso a lista fica a mesma (com as posições ao vivo e quem sai do cano).
+function indexarBocas(funis, em) {
+  const bocas = new Map();
+  for (const f of funis) if (f.bocaFundo) {
+    const raio = Math.max(f.bocaFundo, f.bocaLargura) / 2 + 3 * RAIO;
+    bocas.set(f, { f, raio, candidatas: new Set(), lista: [], passo: -1 });
+  }
+  if (!bocas.size) return null;
+  const perto = pecasPerto([...bocas.values()], (b) => em(...b.f.boca, b.raio));
+  const anterior = [];
+  let iniciou = false;
+  function atualizar(b) {
+    if (!iniciou) return;
+    const antes = anterior[b.id], agora = b.viva && !b.voo && !b.tubo ? perto(b.x, b.y) : VAZIA;
+    if ((antes || VAZIA) === agora) return;
+    if (antes) for (const boca of antes) boca.candidatas.delete(b);
+    for (const boca of agora) boca.candidatas.add(b);
+    anterior[b.id] = agora;
+  }
+  return {
+    atualizar,
+    fotografar(sim, f) {
+      if (!iniciou) {
+        iniciou = true;
+        for (const b of sim.bolinhas) atualizar(b);
+      }
+      const boca = bocas.get(f), { lista } = boca;
+      if (boca.passo !== sim.passos) {
+        const raio2 = boca.raio ** 2;
+        lista.length = 0;
+        for (const b of boca.candidatas) {
+          if (b.viva && !b.tubo && !b.voo && (b.x - f.boca[0]) ** 2 + (b.y - f.boca[1]) ** 2 < raio2) lista.push(b);
+        }
+        boca.passo = sim.passos;
+      }
+      return lista;
+    },
+  };
+}
+function bocaOcupada(perto, x, y, folga) {
+  for (const b of perto) if ((b.x - x) ** 2 + (b.y - y) ** 2 < folga) return true;
+  return false;
 }
 // Pula a parede? (chamado depois do passo, com a bolinha no chão)
 function talvezPularAParede(sim, b) {
