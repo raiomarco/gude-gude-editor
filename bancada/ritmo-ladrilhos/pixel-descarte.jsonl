@@ -1,0 +1,17 @@
+{"perfil":"pixel","chromium":"159.0.8154.6","canvas":"enabled","raster":"enabled","renderer":"ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.70.6.0)","limite":"4294967296","versoes":["original","original-descarte"],"pistas":["apocalipse","cima4"],"pares":1}
+{"perfil":"pixel","pista":"apocalipse","n":200,"vista":"toda","dpr":1,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"a340d5f2","diferentes":[]}
+{"perfil":"pixel","pista":"apocalipse","n":200,"vista":"toda","dpr":2,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"a340d5f2","diferentes":[]}
+{"perfil":"pixel","pista":"apocalipse","n":200,"vista":"zoom","dpr":1,"par":1,"quadros":45,"tremor":41,"fade":25,"assinatura":"a340d5f2","diferentes":[]}
+{"perfil":"pixel","pista":"apocalipse","n":200,"vista":"zoom","dpr":2,"par":1,"quadros":45,"tremor":41,"fade":25,"assinatura":"a340d5f2","diferentes":[]}
+{"perfil":"pixel","pista":"apocalipse","n":200,"vista":"arrasto","dpr":1,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"a340d5f2","diferentes":[]}
+{"perfil":"pixel","pista":"apocalipse","n":200,"vista":"arrasto","dpr":2,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"a340d5f2","diferentes":[]}
+{"perfil":"pixel","pista":"apocalipse","n":200,"vista":"zoom-arrasto","dpr":1,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"a340d5f2","diferentes":[]}
+{"perfil":"pixel","pista":"apocalipse","n":200,"vista":"zoom-arrasto","dpr":2,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"a340d5f2","diferentes":[]}
+{"perfil":"pixel","pista":"cima4","n":1000,"vista":"toda","dpr":1,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"5143a439","diferentes":[]}
+{"perfil":"pixel","pista":"cima4","n":1000,"vista":"toda","dpr":2,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"5143a439","diferentes":[]}
+{"perfil":"pixel","pista":"cima4","n":1000,"vista":"zoom","dpr":1,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"5143a439","diferentes":[]}
+{"perfil":"pixel","pista":"cima4","n":1000,"vista":"zoom","dpr":2,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"5143a439","diferentes":[]}
+{"perfil":"pixel","pista":"cima4","n":1000,"vista":"arrasto","dpr":1,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"5143a439","diferentes":[]}
+{"perfil":"pixel","pista":"cima4","n":1000,"vista":"arrasto","dpr":2,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"5143a439","diferentes":[]}
+{"perfil":"pixel","pista":"cima4","n":1000,"vista":"zoom-arrasto","dpr":1,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"5143a439","diferentes":[]}
+{"perfil":"pixel","pista":"cima4","n":1000,"vista":"zoom-arrasto","dpr":2,"par":1,"quadros":45,"tremor":41,"fade":34,"assinatura":"5143a439","diferentes":[]}
