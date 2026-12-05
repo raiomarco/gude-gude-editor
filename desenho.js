@@ -361,11 +361,22 @@ function desenharRampa(ctx, pista, indices, pisos, cache, caminho) {
   // A sombra vai numa CAMADA à parte (branca = sem sombra), que depois é
   // multiplicada no chão: assim dá para apagá-la num degradê nas pontas
   const W = ctx.canvas.width, H = ctx.canvas.height, T = ctx.getTransform();
+  const pintar = (rampa) => {
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply";
+    ctx.drawImage(rampa, 0, 0);
+    ctx.restore();
+  };
+  if (cache?.rampaPronta?.selecao === selecao && cache.rampaPronta.caminho === caminho) {
+    pintar(cache.canvas);
+    return;
+  }
   // A foto do bloco usa outras telas para preservar as da rampa dos ladrilhos.
   // Os contextos padrão mantêm as cópias entre a sombra, a rampa e o ladrilho
   // aceleradas no Chromium com janela.
   const telas = telasDaRampa(W, H, !!cache);
-  const g = telas.rampa.getContext("2d");
+  const rampa = cache ? (cache.canvas ||= telas.criar()) : telas.rampa;
+  const g = rampa.getContext("2d");
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalCompositeOperation = "source-over"; g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
   g.setTransform(T);
@@ -410,10 +421,8 @@ function desenharRampa(ctx, pista, indices, pisos, cache, caminho) {
   m.setTransform(T); encherPiso(m, pisos, "#000", caminho);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "destination-in";
   g.drawImage(telas.chao, 0, 0);
-  ctx.save();
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply";
-  ctx.drawImage(telas.rampa, 0, 0);
-  ctx.restore();
+  if (cache) cache.rampaPronta = { selecao, caminho };
+  pintar(rampa);
 }
 
 // ---------- Cores ----------
@@ -1616,7 +1625,11 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   const cacheDaQueda = rampas.get(chave) || {};
   rampas.delete(chave); rampas.set(chave, cacheDaQueda);
   // Guarda a seleção da rampa de até 12 ladrilhos por pista.
-  if (rampas.size > 12) rampas.delete(rampas.keys().next().value);
+  if (rampas.size > 12) {
+    const primeira = rampas.keys().next().value, canvas = rampas.get(primeira).canvas;
+    if (canvas) canvas.width = canvas.height = 0;
+    rampas.delete(primeira);
+  }
   desenharPlataforma(d, g, S / dpr, NADA, { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b }, cacheDaQueda);
   t = { canvas: c, S, W, i, j };
   m.set(chave, t);
