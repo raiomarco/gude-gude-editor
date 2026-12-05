@@ -314,7 +314,7 @@ export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
   sim.canhoes = pista.canhoes || [];
   sim.funis = pista.funis || [];
   sim.temPinosNoFunil = sim.funis.some((f) => f.pinos && f.pinos.length);
-  sim.toquesNoPino = null;
+  if (sim.temPinosNoFunil) sim.toquesNoPino = null;
   sim.celulas = montarCelulas(sim);
   // PULO DA PAREDE: quais paredes são da roleta (o limite dela é maior)
   if (pista.blocoDaParede && pista.blocos) {
@@ -360,8 +360,10 @@ export function colocarBolinhas(sim, { quantas = 100, semente = 1, lugares: luga
     const corpo = mundo.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(m(x + tx), m(y + ty))
       .setCcdEnabled(true).setLinearDamping(a.atrito).setAngularDamping(a.giro));
     const colisor = mundo.createCollider(RAPIER.ColliderDesc.ball(m(RAIO)).setRestitution(a.quiqueBolinha).setFriction(0.05).setDensity(1), corpo);
-    sim.bolinhas.push({ id: i, corpo, colisor, massa: corpo.mass(), x: x + tx, y: y + ty, ax: x + tx, ay: y + ty, g: 0, ag: 0,
-                        viva: true, chegou: false, tempo: null, parada: 0, lenta: 0, semGiro: null });
+    const bolinha = { id: i, corpo, colisor, massa: corpo.mass(), x: x + tx, y: y + ty, ax: x + tx, ay: y + ty, g: 0, ag: 0,
+                      viva: true, chegou: false, tempo: null, parada: 0, lenta: 0 };
+    if (sim.temPinosNoFunil) bolinha.semGiro = null;
+    sim.bolinhas.push(bolinha);
   }
   sim.faltaram = quantas - n;  // (a largada não coube: o laboratório avisa)
   return sim;
@@ -779,8 +781,7 @@ function prepararPecasPerto(sim) {
   if (sim.funis.length) {
     sim.baciasPerto = pecasPerto(sim.funis, (f) => em(...f.centro, f.raio));
     sim.buracosPerto = pecasPerto(sim.funis, (f) => em(...f.centro, f.buraco));
-    sim.bocasDosFunis = indexarBocas(sim.funis, em);
-    indexarPinosDosFunis(sim, em);
+    if (sim.temPinosNoFunil) indexarPinosDosFunis(sim, em);
   }
   // (o gatilho é uma linha; quem o cruza neste passo está, no fim dele, a
   // menos que o tanto que andou num passo — `MARGEM_DO_GATILHO` folgado)
@@ -959,8 +960,10 @@ export function passo(sim) {
   sim.tempo += PASSO;
   if (PAS_RAPIDAS.ligado && sim.rotores.length) varrerPasRapidas(sim);
   if (sim.pedacos && sim.pedacos.length) andarPedacos(sim);
-  const l = pista.limites, bs = sim.bolinhas, pos = sim.posicoesDoPasso === sim.passos ? sim.posicoes : null, bocas = sim.bocasDosFunis;
-  for (let n = 0, b; n < bs.length; n++, bocas?.atualizar(b)) {
+  const l = pista.limites, bs = sim.bolinhas, pos = sim.posicoesDoPasso === sim.passos ? sim.posicoes : null;
+  const canhoesPerto = sim.canhoes.length ? sim.canhoesPerto : null;
+  let atualizarBoca = sim.bocasDosFunis?.atualizar;
+  for (let n = 0, b; n < bs.length; n++, atualizarBoca?.(b)) {
     b = bs[n];
     if (!b.viva) continue;
     if (pos && !b.voo && !b.tubo) { b.x = pos[2 * n] * ESCALA; b.y = pos[2 * n + 1] * ESCALA; }   // (o mesmo número do translation(): ver varrerPasRapidas)
@@ -988,7 +991,11 @@ export function passo(sim) {
       // iam parar atrás da boca): na boca retangular, a bolinha só sai num
       // lugar livre da faixa (sorteado a cada passo); sem lugar, espera no cano.
       if (f.bocaFundo) {
-        const perto = bocas.fotografar(sim, f), folga = (2 * RAIO + FUNIL_3D.vagaNaSaida) ** 2;
+        if (!atualizarBoca) {
+          sim.bocasDosFunis = indexarBocas(sim);
+          atualizarBoca = sim.bocasDosFunis.atualizar;
+        }
+        const perto = sim.bocasDosFunis.fotografar(sim, f), folga = (2 * RAIO + FUNIL_3D.vagaNaSaida) ** 2;
         const semente = (sim.semente || 1) ^ Math.imul(b.id + 1, 0x2c9277b5) ^ Math.imul(sim.passos + 1, 0x7feb352d);
         const ux = f.dir[0], uy = f.dir[1];
         const lado = (numeroDoSorteio(semente + PASSO_DO_SORTEIO) * 2 - 1) * (f.bocaLargura / 2 - RAIO - 2);
@@ -1094,7 +1101,7 @@ export function passo(sim) {
         }
         if (foi) continue;
       }
-      for (const c of sim.canhoesPerto(b.x, b.y)) {
+      if (canhoesPerto) for (const c of canhoesPerto(b.x, b.y)) {
         if (sim.blocosCaidos && sim.blocosCaidos.has(c.bloco)) continue;   // (QUEDA DE BLOCOS; pista.canhoes é da pista: não marcar nele)
         if (cruzou(b.ax, b.ay, b.x, b.y, c.gatilho) === null) continue;
         const v0 = b.corpo.linvel();
@@ -1366,31 +1373,28 @@ function lugarDePouso(sim, x, y) {
 // A lista de cada boca continua saindo no instante da primeira tentativa:
 // quem já passou pelo laço tem a posição nova, o resto tem a do passo anterior.
 // Depois disso a lista fica a mesma (com as posições ao vivo e quem sai do cano).
-function indexarBocas(funis, em) {
+function indexarBocas(sim) {
   const bocas = new Map();
-  for (const f of funis) if (f.bocaFundo) {
+  for (const f of sim.funis) if (f.bocaFundo) {
     const raio = Math.max(f.bocaFundo, f.bocaLargura) / 2 + 3 * RAIO;
     bocas.set(f, { f, raio, candidatas: new Set(), lista: [], passo: -1 });
   }
-  if (!bocas.size) return null;
-  const perto = pecasPerto([...bocas.values()], (b) => em(...b.f.boca, b.raio));
+  const perto = pecasPerto([...bocas.values()], ({ f, raio: r }) => {
+    const [x, y] = f.boca;
+    return [x - r, y - r, x + r, y + r];
+  });
   const anterior = [];
-  let iniciou = false;
   function atualizar(b) {
-    if (!iniciou) return;
     const antes = anterior[b.id], agora = b.viva && !b.voo && !b.tubo ? perto(b.x, b.y) : VAZIA;
     if ((antes || VAZIA) === agora) return;
     if (antes) for (const boca of antes) boca.candidatas.delete(b);
     for (const boca of agora) boca.candidatas.add(b);
     anterior[b.id] = agora;
   }
+  for (const b of sim.bolinhas) atualizar(b);
   return {
     atualizar,
     fotografar(sim, f) {
-      if (!iniciou) {
-        iniciou = true;
-        for (const b of sim.bolinhas) atualizar(b);
-      }
       const boca = bocas.get(f), { lista } = boca;
       if (boca.passo !== sim.passos) {
         const raio2 = boca.raio ** 2;
