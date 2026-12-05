@@ -2189,17 +2189,33 @@ const PIXELS_DOS_TURBOS = 16e6;
 // fica o desenho que já tem, esticado; parado, no máximo TURBOS_POR_QUADRO refeitos
 // por quadro; e cada fase da luz só é feita quando aparece)
 const TURBOS_POR_QUADRO = 3;
+function geometriaDoTurbo(d, t) {
+  const geometrias = d.geometriasDosTurbos ||= new WeakMap();
+  let g = geometrias.get(t);
+  if (g) return g;
+  const [x, y] = t.origem, co = Math.cos(t.angulo), si = Math.sin(t.angulo);
+  const L = t.comprimento, W = t.largura, m = L + W;
+  let bx = Infinity, by = Infinity, ex = -Infinity, ey = -Infinity;
+  for (const [u, v] of [[0, -W / 2], [L, -W / 2], [L, W / 2], [0, W / 2]]) {
+    const px = x + co * u - si * v, py = y + si * u + co * v;
+    bx = Math.min(bx, px); by = Math.min(by, py);
+    ex = Math.max(ex, px); ey = Math.max(ey, py);
+  }
+  const caixa = { x1: x - m - 60, y1: y - m - 60, x2: x + m + 60, y2: y + m + 60 };
+  g = { bx: bx - 4, by: by - 4, ex: ex + 4, ey: ey + 4,
+    pisos: d.pisos.filter((_, i) => {
+      const p = d.caixasDosPisos[i];
+      return perto(caixa, p.x1, p.y1, p.x2, p.y2);
+    }),
+    paredes: (d.pista.paredes || []).filter(([x1, y1, x2, y2]) => perto(caixa, x1, y1, x2, y2)) };
+  geometrias.set(t, g);
+  return g;
+}
 function turboNoChao(ctx, t, agora, d) {
   const T = ctx.getTransform();
   if (Math.abs(T.b) > 1e-6 || Math.abs(T.c) > 1e-6 || !(T.a > 0)) return false;   // (a câmera não gira; se girar, o desenho antigo)
   // a caixa do turbo (o retângulo girado), com uma folga para a sombra da rampa
-  const [x, y] = t.origem, co = Math.cos(t.angulo), si = Math.sin(t.angulo), L = t.comprimento, Wt = t.largura, F = 4;
-  let bx = Infinity, by = Infinity, ex = -Infinity, ey = -Infinity;
-  for (const [u, v] of [[0, -Wt / 2], [L, -Wt / 2], [L, Wt / 2], [0, Wt / 2]]) {
-    const px = x + co * u - si * v, py = y + si * u + co * v;
-    bx = Math.min(bx, px); by = Math.min(by, py); ex = Math.max(ex, px); ey = Math.max(ey, py);
-  }
-  bx -= F; by -= F; ex += F; ey += F;
+  const { bx, by, ex, ey, pisos, paredes } = geometriaDoTurbo(d, t);
   const kz = Math.round(Math.log(T.a) / Math.log(DEGRAU_DO_ZOOM_DO_TURBO));
   const esc = Math.min(Math.pow(DEGRAU_DO_ZOOM_DO_TURBO, kz), MAIOR_TELA_DO_TURBO / Math.max(ex - bx, ey - by));
   const Wc = Math.max(1, Math.ceil((ex - bx) * esc)), Hc = Math.max(1, Math.ceil((ey - by) * esc));
@@ -2226,35 +2242,33 @@ function turboNoChao(ctx, t, agora, d) {
     const c = document.createElement("canvas"); c.width = e.Wc; c.height = e.Hc;
     const g = c.getContext("2d");
     g.setTransform(e.esc, 0, 0, e.esc, -e.bx * e.esc, -e.by * e.esc);
-    pintarTurboNoChao(g, t, d, f);
+    pintarTurboNoChao(g, t, d, f, pisos, paredes);
     e.fases[f] = c;
   }
   ctx.drawImage(e.fases[f], e.bx, e.by, e.Wc / e.esc, e.Hc / e.esc);
   return true;
 }
 // (o desenho do turbo no chão, numa tela já com a transformação do mundo)
-function pintarTurboNoChao(g, t, d, fase) {
-  const [x, y] = t.origem, m = t.comprimento + t.largura;
-  const caixa = { x1: x - m - 60, y1: y - m - 60, x2: x + m + 60, y2: y + m + 60 };
+function pintarTurboNoChao(g, t, d, fase, pisos, paredes) {
   // 1) o turbo, recortado pelo chão
   g.save();
-  caminhoDosPisos(g, d.pisos.filter((_, i) => perto(caixa, d.caixasDosPisos[i].x1, d.caixasDosPisos[i].y1, d.caixasDosPisos[i].x2, d.caixasDosPisos[i].y2)));
+  caminhoDosPisos(g, pisos);
   g.clip();
   desenharUmTurbo(g, t, 0, fase);
   g.restore();
-  const paredes = (d.pista.paredes || []).filter(([a1, b1, a2, b2]) => perto(caixa, a1, b1, a2, b2));
   if (paredes.length) {
     g.lineCap = "round"; g.lineJoin = "round";
+    caminhoDasParedes(g, paredes);
     // 2) a sombra da rampa por cima (só onde já tem turbo: "source-atop")
     g.globalCompositeOperation = "source-atop";
     for (const tr of TRACOS_DA_RAMPA) {
       const escuro = 1 - (tr.cor[0] + tr.cor[1] + tr.cor[2]) / 765;
       if (escuro <= 0.002) continue;
-      caminhoDasParedes(g, paredes); g.lineWidth = tr.largura; g.strokeStyle = `rgba(0, 0, 0, ${escuro.toFixed(3)})`; g.stroke();
+      g.lineWidth = tr.largura; g.strokeStyle = `rgba(0, 0, 0, ${escuro.toFixed(3)})`; g.stroke();
     }
     // 3) as paredes apagadas (o turbo não sobe nelas)
     g.globalCompositeOperation = "destination-out";
-    caminhoDasParedes(g, paredes); g.lineWidth = (d.visual.larguraParede || 18) + 1; g.strokeStyle = "#000"; g.stroke();
+    g.lineWidth = (d.visual.larguraParede || 18) + 1; g.strokeStyle = "#000"; g.stroke();
     g.globalCompositeOperation = "source-over";
   }
 }
