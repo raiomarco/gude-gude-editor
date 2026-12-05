@@ -31,7 +31,7 @@
 // tabelas dele, e o leitor do 1 fica aqui para sempre. Peça nova = entra no
 // fim de TIPOS_1 (e em PARAMETROS_1), sem mexer nas que já existem.
 
-import { BLOCOS, DISTANCIA_DA_JUNTA, caixaDaPonta, gradeEspacial, TAMANHO_DO_CAMPO, conexoesDoBloco, conectados, emSequencia, encadear, encaixar, montarPista, normalizarGiro, parametrosDoBloco } from "./blocos.js";
+import { BLOCOS, TAMANHO_DO_CAMPO, conexoesDoBloco, conectados, emSequencia, encadear, encaixar, montarPista, normalizarGiro, parametrosDoBloco } from "./blocos.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 
 // FORMATO 2 (01/12, pinos no meio do Funil): as mesmas tabelas do 1 + a barra
@@ -250,35 +250,6 @@ function lerParametros(l, tipo, pular, tabela) {
 }
 
 // ---------- Pista → código ----------
-// 02/12: cada bloco que vai para o código oferece encaixes a quem ficou de
-// fora. Vale o PRIMEIRO vizinho que foi escrito, e nele, entrada antes de
-// saída, depois a ordem das pontas. A grade só acha os candidatos.
-function indiceDosEncaixes(con) {
-  const entradas = gradeEspacial(16), saidas = gradeEspacial(16);
-  con.forEach((c, i) => {
-    for (const k of c.entradas) entradas.inserir(caixaDaPonta(k.p), i);
-    for (const k of c.saidas) saidas.inserir(caixaDaPonta(k.p), i);
-  });
-  const encaixes = new Map();
-  const registrar = (j, o, posto) => {
-    const c = con[j], perto = new Set();
-    for (const k of c.saidas) for (const i of entradas.buscar(caixaDaPonta(k.p, DISTANCIA_DA_JUNTA))) perto.add(i);
-    for (const k of c.entradas) for (const i of saidas.buscar(caixaDaPonta(k.p, DISTANCIA_DA_JUNTA))) perto.add(i);
-    for (const i of perto) {
-      if (posto.has(i) || encaixes.has(i)) continue;
-      function achar(minhas, deles, modo) {
-        return minhas.some((k, meu) => deles.some((s, dele) => {
-          if (!conectados(k, s)) return false;
-          encaixes.set(i, { i, o, modo, meu, dele });
-          return true;
-        }));
-      }
-      achar(con[i].entradas, c.saidas, "entrada") || achar(con[i].saidas, c.entradas, "saida");
-    }
-  };
-  return { encaixes, registrar };
-}
-
 // pista: {nome, tema, blocos}; autor: texto. Devolve o código (texto).
 // opcoes.so = "antigo" (formatos 1–4), "curto" (formato 5/6/7) ou "aritmetico" (formato 8): só para os testes; sem isso, o mais curto
 export function codificar(pista, autor, opcoes = {}) {
@@ -314,11 +285,18 @@ export function codificar(pista, autor, opcoes = {}) {
 // já foi. curto (formato 5): quando nenhum encaixa, vai o mais PERTO da última
 // peça solta (as soltas guardam só a distância até a anterior)
 function ordemDosBlocos(blocos, con, curto) {
-  const lista = [], posto = new Set(), { encaixes, registrar } = indiceDosEncaixes(con);
+  const lista = [], posto = new Set();
   let ultimo = [0, 0];
   while (lista.length < blocos.length) {
-    const i = blocos.findIndex((_, k) => !posto.has(k) && encaixes.has(k));
-    let achou = i < 0 ? null : encaixes.get(i);
+    let achou = null;
+    for (let i = 0; i < blocos.length && !achou; i++) {
+      if (posto.has(i)) continue;
+      for (let o = 0; o < lista.length && !achou; o++) {
+        const j = lista[o].i;
+        con[i].entradas.forEach((k, meu) => con[j].saidas.forEach((s, dele) => { if (!achou && conectados(k, s)) achou = { i, o, modo: "entrada", meu, dele }; }));
+        con[i].saidas.forEach((k, meu) => con[j].entradas.forEach((s, dele) => { if (!achou && conectados(k, s)) achou = { i, o, modo: "saida", meu, dele }; }));
+      }
+    }
     if (!achou && curto && lista.length) {
       let m = Infinity, q = -1;
       blocos.forEach((b, k) => { if (posto.has(k)) return; const d = Math.hypot(b.x - ultimo[0], b.y - ultimo[1]); if (d < m) { m = d; q = k; } });
@@ -327,7 +305,6 @@ function ordemDosBlocos(blocos, con, curto) {
     if (!achou) achou = { i: blocos.findIndex((_, k) => !posto.has(k)), solto: true };
     if (achou.solto && Number.isInteger(blocos[achou.i].x) && Number.isInteger(blocos[achou.i].y)) ultimo = [blocos[achou.i].x, blocos[achou.i].y];
     lista.push(achou); posto.add(achou.i);
-    if (lista.length < blocos.length) registrar(achou.i, lista.length - 1, posto);
   }
   return lista;
 }

@@ -27,7 +27,7 @@ for (const tipo of Object.keys(eventos)) {
 document.getElementById("teste-externo").hidden = false;
 await R.init();
 
-let agenda, caiu, modo, prova, quadro, anterior, lider, desenho, leitura, eventoAnterior;
+let agenda, caiu, modo, prova, quadro, anterior, lider, desenho, leitura, eventoAnterior, semRaf;
 const centro = b => b.caminho[Math.floor(b.caminho.length / 2)] ?? b.fim.p;
 const pose = () => [teste.cam.x, teste.cam.y, teste.cam.zoom];
 const projetar = ([x, y]) => [
@@ -49,7 +49,7 @@ export function enquadramento() {
 }
 
 export function posicionar(roteiro) {
-  if (roteiro === "pan") {
+  if (roteiro === "pan" || roteiro === "toda") {
     const b = teste.sim.bolinhas.find(b => b.id === lider && b.viva);
     const [x, y] = b ? [b.x, b.y] : centro(teste.pista.blocos[0]);
     Object.assign(teste.cam, { x, y, zoom: 0.40 });
@@ -65,7 +65,7 @@ export function posicionar(roteiro) {
   return [de, [de[0] - x, de[1] - y]];
 }
 
-export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixels, quedaAcelerada, montaraPiramide }) {
+export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixels, quedaAcelerada, montaraPiramide, semRafNaPausa }) {
   if (teste.sim) F.liberar(teste.sim);
   D.liberarDesenho?.(desenho);
   const analise = B.montarPista(definicao ?? B.PISTAS_OFICIAIS[pista], { quantas: 1000 });
@@ -78,6 +78,7 @@ export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixe
   caiu = queda;
   modo = visual;
   prova = pixels;
+  semRaf = semRafNaPausa;
   // O primeiro corte cai durante o gesto. O intervalo representa um minuto
   // de queda, como na bancada M2, ou a janela intensiva da prova de corte.
   const blocos = Math.max(1, teste.pista.blocos.length - 1);
@@ -116,6 +117,23 @@ export async function montarPiramide() {
     sombraProntaMs: p.sombraProntaMs,
     bytesSombra: p.sombraProntaMs ? desenho.sombraDaPlataforma.canvas.width * desenho.sombraDaPlataforma.canvas.height * 4 : undefined,
     niveis: p.niveis.map(({ imagem, escala }) => [imagem.width, imagem.height, escala]),
+  };
+}
+
+export function bytesDoDesenho() {
+  const bytes = c => c ? c.width * c.height * 4 : 0;
+  const d = desenho, p = d?.piramide;
+  return {
+    tela: bytes(tela),
+    telaDoGesto: bytes(p?.tela),
+    piramide: p?.bytes ?? 0,
+    preparo: bytes(p?.trabalho?.t.canvas) +
+      Object.values(p?.telasDaRampa ?? {}).reduce((b, c) => b + bytes(c), 0),
+    ladrilhos: [d?.ladrilhos, d?.ladrilhosFixos, p?.exatos].reduce(
+      (soma, mapa) => soma + [...(mapa?.values() ?? [])].reduce((b, t) => b + bytes(t.canvas), 0), 0),
+    telasLivres: [...(d?.telasLivres ?? []), ...(d?.telasSaindo ?? [])].reduce((b, c) => b + bytes(c), 0),
+    atlas: bytes(d?.atlas?.canvas) + bytes(p?.atlasDoGesto?.atlas?.canvas),
+    sombras: bytes(d?.sombrasDoPiso?.canvas) + bytes(d?.sombraDaPlataforma?.canvas) + bytes(d?.sombraDeContato?.canvas),
   };
 }
 
@@ -265,7 +283,7 @@ export async function renderizar(fase, entrada, seguir = false) {
 export async function repetir(n, fase, seguir) {
   const amostras = [];
   for (let i = 0; i < n; i++) {
-    if (prova && fase.startsWith("parad")) await proximoQuadro();
+    if (prova && !semRaf && fase.startsWith("parad")) await proximoQuadro();
     amostras.push(await renderizar(fase, null, seguir));
   }
   return amostras;

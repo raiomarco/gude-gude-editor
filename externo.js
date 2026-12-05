@@ -22,10 +22,9 @@ import "./marca.js";   // (TEM de ser o primeiro: liga o modo externo do editor)
 import { abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas, temMudancaSemCodigo } from "./editor.js";
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
-import { chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
+import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
 import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
 import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, iniciarPiramide, liberarDesenho, paletaDoTema } from "./desenho.js";
-import { abrirMotorDoTeste } from "./teste-no-worker.js";
 import { CORES } from "./bolinhas.js";
 // (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
 let RAPIER = null;
@@ -59,8 +58,8 @@ function mostrarInicio(caixa, { nova, abrir }) {
   abrirB.addEventListener("click", () => {
     erro.textContent = "";
     try {
-      const { pista, analise } = lerPista(campo.value, { paraEditar: true });
-      abrir(pista, { chave: chaveDaMontagem(pista), analise });
+      const { pista } = lerPista(campo.value, { paraEditar: true });   // (03/12: maior que o campo abre; ajeitar para gerar o código)
+      abrir(pista);
     } catch (e) {
       erro.textContent = e instanceof ErroDeCodigo ? e.message : "Esse código não abriu.";
     }
@@ -153,46 +152,29 @@ $("nomes-voltar").addEventListener("click", () => { $("nomes-externo").hidden = 
 
 // ---------- TESTE (física de verdade; SIMPLES ou 3D) ----------
 let rapierPronto = null;
-const teste = { sim: null, motor: null, vez: 0, pista: null, desenho: null, def: null, voltar: null, modo: "simples", acumulado: 0, ultimo: 0, cam: { x: 0, y: 0, zoom: 0.2 }, arraste: null };
-const tela = $("teste-tela");
-let ctx = tela.getContext("2d");
+const teste = { sim: null, pista: null, desenho: null, def: null, voltar: null, modo: "simples", acumulado: 0, ultimo: 0, cam: { x: 0, y: 0, zoom: 0.2 }, arraste: null };
+const tela = $("teste-tela"), ctx = tela.getContext("2d");
 window.testeDoEditor = teste;   // (para conferir nos testes: só leitura)
-const querWorker = new URLSearchParams(location.search).get("worker") === "1" && typeof Worker === "function";
-const largouNoTeste = () => teste.motor ? teste.motor.largou : teste.sim?.largou;
 // CHECKPOINT (01/12, igual ao do programa): com a bandeira do editor, o teste
 // começa nela (30 bolinhas) e as bandeiras Início/Checkpoint, antes de largar,
 // trocam onde começa; o teste roda também sem o Final. Parado até largar (lá não
 // há porteira segurando).
 const BOLINHAS_NO_CHECKPOINT = 30;
 const noCheckpoint = () => teste.comeco >= 0 && !!(teste.checkpoints || [])[teste.comeco];   // (comeco: -1 = Início; 0, 1, 2 = o checkpoint)
-let chaveDaPistaDoTeste = null;
-function aoTestar(def, aoVoltar, montada) {
-  if (typeof globalThis.WebAssembly?.instantiate !== "function")
-    return "O navegador está sem WebAssembly. Para testar, abra o editor no Chrome ou no Safari.";
-  const chave = chaveDaMontagem(def);
-  if (chave === null || chave !== chaveDaPistaDoTeste) {
-    const analise = chave !== null && montada?.chave === chave ? montada.analise : montarPista(def, { quantas: 1000 });
-    if (!podeTestar(analise)) return (analise.erros.find((e) => !e.semFinal) || analise.erros[0] || { texto: "A pista tem um problema." }).texto;
-    teste.pista = analise.pista;
-    chaveDaPistaDoTeste = chave;
-  }
-  liberarDesenho(teste.desenho);
-  teste.def = def; teste.voltar = aoVoltar; teste.desenho = null;
+function aoTestar(def, aoVoltar) {
+  const analise = montarPista(def, { quantas: 1000 });
+  if (!podeTestar(analise)) return (analise.erros.find((e) => !e.semFinal) || analise.erros[0] || { texto: "A pista tem um problema." }).texto;
+  descartarDesenhoDoTeste();
+  teste.def = def; teste.pista = analise.pista; teste.voltar = aoVoltar;
   teste.checkpoints = (Array.isArray(def.checkpoints) ? def.checkpoints : []).filter((q) => Array.isArray(q)).slice(0, 3)
-    .sort((a, b) => distanciaNoCaminho(teste.pista, a) - distanciaNoCaminho(teste.pista, b));   // (na ordem da pista)
+    .sort((a, b) => distanciaNoCaminho(analise.pista, a) - distanciaNoCaminho(analise.pista, b));   // (na ordem da pista)
   teste.comeco = teste.checkpoints.length ? 0 : -1;
   teste.aceitouLento = false;   // (cada teste novo confere a lentidão de novo)
   $("teste-externo").hidden = false;
   $("teste-nome").textContent = `TESTE · ${def.nome || "Pista sem nome"}`;
-  try {
-    ctx = tela.getContext("2d");
-    ajustarTela();
-    posicionarAvisosDoTeste();
-    verPistaToda();
-  } catch (e) {
-    mostrarErroDoTeste(e, "preparar a tela");
-    return null;
-  }
+  ajustarTela();
+  posicionarAvisosDoTeste();
+  verPistaToda();
   recomecar();
   return null;
 }
@@ -224,113 +206,71 @@ function mostrarErroDoTeste(e, onde) {
   console.error("TESTE:", e);
 }
 const SIM_VAZIO = { bolinhas: [], pedacos: [], rotores: [], caixas: null, porteira: false, passos: 0, largou: false, chegaram: [], sairam: [], tempo: 0 };
-function fecharSimulacao() {
-  const { sim, motor } = teste;
-  teste.sim = teste.motor = null;
-  if (motor) motor.fechar();
-  else if (sim) liberar(sim);
-}
-async function recomecar(manterCamera = false, semente = 100000000 + Math.floor(Math.random() * 4194967295)) {
-  const vez = ++teste.vez;
-  try { conferirCanvasDoTeste(); }
-  catch (e) { teste.erro = false; mostrarErroDoTeste(e, "preparar a tela"); return; }
+async function recomecar(manterCamera = false) {
   teste.erro = false; teste.lentidao = 0;
   if (teste.pausouSozinho) { teste.pausouSozinho = false; pausarTeste(false); }   // (a pausa da lentidão não fica para o próximo teste)
-  try { fecharSimulacao(); }
-  catch (e) { mostrarErroDoTeste(e, "encerrar a simulação anterior"); return; }
-  $("teste-largar").disabled = true;
-  if (!teste.rodando) { teste.rodando = true; teste.quadro = requestAnimationFrame(quadro); }
-  situacaoDoTeste("Carregando a física…");
-  try { await montarSimulacaoDoTeste(manterCamera, semente, vez); }
-  catch (e) { if (vez === teste.vez) mostrarErroDoTeste(e, "montar a pista"); }
+  if (!RAPIER) $("teste-largar").disabled = true;   // (até a física chegar)
+  if (!teste.rodando) { teste.rodando = true; requestAnimationFrame(quadro); }   // (a pista já aparece enquanto a física carrega)
+  if (!RAPIER) {
+    situacaoDoTeste("Carregando a física…");
+    rapierPronto = rapierPronto || import("./rapier2d-compat-0.14.0.es.js").then((m) => m.default.init().then(() => { RAPIER = m.default; }));
+    try { await rapierPronto; }
+    catch (e) { rapierPronto = null; mostrarErroDoTeste(e, "carregar a física"); return; }   // (o próximo Recomeçar tenta de novo)
+    if ($("teste-externo").hidden) return;   // (saiu do teste enquanto carregava)
+  }
+  situacaoDoTeste("");
+  try { montarSimulacaoDoTeste(manterCamera); }
+  catch (e) { mostrarErroDoTeste(e, "montar a pista"); }
 }
-async function montarSimulacaoDoTeste(manterCamera, semente, vez) {
+function montarSimulacaoDoTeste(manterCamera) {
+  if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   if (!noCheckpoint() && $("teste-quantas").disabled) { $("teste-quantas").disabled = false; $("teste-quantas").value = $("teste-quantas").dataset.antes || 200; }   // (voltou para o Início: o número de antes)
   const quantas = noCheckpoint() ? BOLINHAS_NO_CHECKPOINT : Math.max(10, Math.min(1000, Math.round(Number($("teste-quantas").value) || 200)));
   const campo = $("teste-quantas");
   if (noCheckpoint()) { if (!campo.disabled) campo.dataset.antes = campo.value; campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true; }
   else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
+  const semente = 100000000 + Math.floor(Math.random() * 4194967295);
   const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
-  const opcoes = { quantas, semente, lugares };
-  let sim;
-  if (querWorker && !teste.workerIndisponivel) {
-    try {
-      const motor = abrirMotorDoTeste(teste.pista, opcoes, () => {
-        if (vez !== teste.vez) return;
-        teste.workerIndisponivel = true;
-        recomecar(true, semente);
-      });
-      teste.motor = motor;
-      await motor.pronto;
-      if (vez !== teste.vez) return;
-      sim = motor.sim;
-    } catch (e) {
-      if (vez !== teste.vez) return;
-      fecharSimulacao();
-      teste.workerIndisponivel = true;
-    }
-  }
-  if (!sim) {
-    if (!RAPIER) {
-      rapierPronto ??= import("./rapier2d-compat-0.14.0.es.js")
-        .then(async ({ default: rapier }) => { await rapier.init(); RAPIER = rapier; })
-        .catch((e) => { rapierPronto = null; throw e; });
-      try { await rapierPronto; }
-      catch (e) { if (vez === teste.vez) mostrarErroDoTeste(e, "carregar a física"); return; }
-      if (vez !== teste.vez) return;
-    }
-    sim = criarSimulacao(RAPIER, teste.pista, opcoes);
-    sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });
-  }
+  const sim = criarSimulacao(RAPIER, teste.pista, { quantas, semente, lugares });
   if (lugares && lugares.length && !manterCamera) {   // (a câmera nas bolinhas do checkpoint)
     const xs = lugares.map((q) => q[0]), ys = lugares.map((q) => q[1]), topo = $("teste-barra").getBoundingClientRect().bottom + 10;
     teste.cam.zoom = Math.min(innerWidth / (Math.max(...xs) - Math.min(...xs) + 1200), (innerHeight - topo) / (Math.max(...ys) - Math.min(...ys) + 1200));
     teste.cam.x = (Math.min(...xs) + Math.max(...xs)) / 2; teste.cam.y = (Math.min(...ys) + Math.max(...ys)) / 2 - (topo / 2) / teste.cam.zoom;
   }
-  situacaoDoTeste("");
+  sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
   $("teste-largar").disabled = false;
 }
-function sairDoTeste() {
-  teste.rodando = false;
-  teste.vez++;
-  cancelAnimationFrame(teste.quadro);
-  const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
-  fecharSimulacao();
+function descartarDesenhoDoTeste() {
   liberarDesenho(teste.desenho);
   teste.desenho = null;
+}
+function sairDoTeste() {
+  descartarDesenhoDoTeste();
+  teste.rodando = false;
+  const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
+  if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   situacaoDoTeste("");
   $("teste-externo").hidden = true;
   const voltar = teste.voltar; teste.voltar = null;
   if (voltar) voltar();
 }
-$("teste-largar").addEventListener("click", () => {
-  if (!teste.sim || largouNoTeste()) return;
-  if (teste.motor) teste.motor.largar(); else largar(teste.sim);
-  $("teste-largar").disabled = true;
-});
+$("teste-largar").addEventListener("click", () => { if (teste.sim && !teste.sim.largou) { largar(teste.sim); $("teste-largar").disabled = true; } });
 $("teste-recomecar").addEventListener("click", () => recomecar(true));   // (Recomeçar não mexe na câmera)
 $("teste-voltar").addEventListener("click", sairDoTeste);
-function escolherModoDoTeste(modo) {
-  if (modo !== "3d") {
-    liberarDesenho(teste.desenho);
-    teste.desenho = null;
-  }
-  teste.modo = modo;
-  for (const b of document.querySelectorAll("[data-modo]")) b.classList.toggle("escolhido", b.dataset.modo === modo);
-}
 for (const b of document.querySelectorAll("[data-modo]")) {
   b.addEventListener("click", () => {
-    escolherModoDoTeste(b.dataset.modo);
+    teste.modo = b.dataset.modo;
+    if (teste.modo !== "3d") descartarDesenhoDoTeste();
     if (teste.sim && teste.erro) { teste.erro = false; situacaoDoTeste(""); }   // (trocou o visual: tenta desenhar de novo)
+    for (const x of document.querySelectorAll("[data-modo]")) x.classList.toggle("escolhido", x === b);
     if (teste.modo === "3d") mostrarAviso3d(); else esconderAviso3d();
   });
 }
 // O aviso do 3D: aparece ao escolher o 3D, fecha no X ou sozinho em 30 s
 let tempoDoAviso3d = 0;
-function mostrarAviso3d(texto = "O 3D pode ficar pesado. Se travar, volte para o 2D.") {
+function mostrarAviso3d() {
   const aviso = $("teste-aviso-3d");
-  aviso.querySelector("span").textContent = texto;
   aviso.style.top = ($("teste-barra").getBoundingClientRect().bottom + 10) + "px";   // (logo abaixo da barra, que no celular tem 2 linhas)
   aviso.hidden = false;
   posicionarAvisosDoTeste();
@@ -340,19 +280,11 @@ function mostrarAviso3d(texto = "O 3D pode ficar pesado. Se travar, volte para o
 function esconderAviso3d() { clearTimeout(tempoDoAviso3d); $("teste-aviso-3d").hidden = true; posicionarAvisosDoTeste(); }
 $("teste-aviso-fechar").addEventListener("click", esconderAviso3d);
 // a câmera: arrastar move, a rodinha aproxima, V mostra a pista toda
-function conferirCanvasDoTeste() {
-  if (!ctx || ctx.isContextLost?.()) throw new Error("O Canvas 2D da tela do teste está indisponível.");
-}
 function ajustarTela() {
-  conferirCanvasDoTeste();
   const dpr = Math.min(2, window.devicePixelRatio || 1);   // (no máximo 2x: desempenho no celular)
   tela.width = Math.max(1, Math.round(innerWidth * dpr)); tela.height = Math.max(1, Math.round(innerHeight * dpr));
 }
-window.addEventListener("resize", () => {
-  if ($("teste-externo").hidden) return;
-  try { ajustarTela(); posicionarAvisosDoTeste(); }
-  catch (e) { mostrarErroDoTeste(e, "redimensionar a tela"); }
-});
+window.addEventListener("resize", () => { if (!$("teste-externo").hidden) { ajustarTela(); posicionarAvisosDoTeste(); } });
 // (o ZOOM tem um limite para longe: metade do que mostra a pista toda — antes dava
 // para afastar sem fim e a pista sumia; pedido do usuário, 30/11)
 function zoomDaPistaToda() {
@@ -458,10 +390,8 @@ window.addEventListener("keydown", (e) => {
 });
 function quadro(agora) {
   if (!teste.rodando) return;
-  try {
-    if (!teste.erro) { conferirCanvasDoTeste(); desenharQuadroDoTeste(agora); }
-  } catch (e) { mostrarErroDoTeste(e, "desenhar a pista"); }
-  if (teste.rodando) teste.quadro = requestAnimationFrame(quadro);
+  try { desenharQuadroDoTeste(agora); } catch (e) { mostrarErroDoTeste(e, teste.modo === "3d" ? "desenhar o 3D (volte para o 2D)" : "desenhar a pista"); }
+  requestAnimationFrame(quadro);
 }
 // (SEGURANÇA: se a física ficar MUITO lenta neste navegador — um quadro de
 // mais de 0,5 s ou ~0,15 s em média — o teste PAUSA sozinho, para a página
@@ -490,43 +420,24 @@ function desenharQuadroDoTeste(agora) {
     // nenhum botão respondia. Agora para em ~25 ms: o teste fica em câmera
     // lenta, mas a tela e os botões continuam respondendo. Os passos são os
     // mesmos, só mais devagar.)
-    if (teste.motor) {
-      const passos = Math.floor(teste.acumulado / PASSO);
-      if (passos) {
-        teste.acumulado -= passos * PASSO;
-        if (largouNoTeste() || !noCheckpoint()) teste.motor.avancar(passos);
-      }
-    } else {
-      const inicio = performance.now();
-      while (teste.acumulado >= PASSO) {
-        if (sim.largou || !noCheckpoint()) passo(sim);
-        teste.acumulado -= PASSO;
-        if (performance.now() - inicio > 25) { teste.acumulado = 0; break; }
-      }
-      medirLentidao(performance.now() - inicio);
+    const inicio = performance.now();
+    while (teste.acumulado >= PASSO) {
+      if (sim.largou || !noCheckpoint()) passo(sim);
+      teste.acumulado -= PASSO;
+      if (performance.now() - inicio > 25) { teste.acumulado = 0; break; }
     }
-    const resto = teste.acumulado / PASSO;
-    const fracao = teste.motor ? teste.motor.fracao(resto, teste.lenta) : resto;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    medirLentidao(performance.now() - inicio);
+    const fracao = teste.acumulado / PASSO, dpr = Math.min(2, window.devicePixelRatio || 1);
     if (teste.modo === "3d") {
-      try {
-        if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema }, { adiarPreparo: true });
-        iniciarPiramide(teste.desenho, dpr);
-        const piramide = teste.desenho.piramide;
-        if (piramide?.worker && !piramide.niveis) desenharSimples(sim, fracao, dpr, agora);
-        else {
-          if (!teste.desenho.ladrilhos) teste.desenho.preparar();
-          desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
-        }
-      } catch (e) {
-        escolherModoDoTeste("simples");
-        tela.width = tela.width;   // (limpa o recorte e a pilha do quadro que falhou)
-        conferirCanvasDoTeste();
-        mostrarAviso3d(`Continuando em 2D. O teste não conseguiu desenhar em 3D: ${motivoDoErro(e)}`);
-        console.error("TESTE 3D:", e);
+      if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema }, { adiarPreparo: true });
+      const d = teste.desenho;
+      iniciarPiramide(d, dpr);
+      if (d.piramide?.worker && !d.piramide.niveis) desenharSimples(sim, fracao, dpr, agora);
+      else {
+        if (!d.ladrilhos) d.preparar();
+        desenharQuadro(d, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
       }
-    }
-    if (teste.modo === "simples") desenharSimples(sim, fracao, dpr, agora);
+    } else desenharSimples(sim, fracao, dpr, agora);
     desenharBandeirasDoTeste(sim, dpr);
     // (o placar: só ícone + número; o nome de cada um fica na dica)
     $("teste-chegaram").textContent = sim.chegaram.length;

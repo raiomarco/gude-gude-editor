@@ -1,6 +1,6 @@
 export const ROTEIROS = ["pan", "zoom", "pinca", "vai-volta", "toda", "frente"];
 
-export async function executar(pagina, cdp, roteiro, inicial, chamar, compacta) {
+export async function executar(pagina, cdp, roteiro, inicial, chamar, compacta, depoisDaPausa) {
   const mouse = pagina.mouse;
   const quadros = [];
   const registrar = async (fase, entrada) => {
@@ -10,6 +10,7 @@ export async function executar(pagina, cdp, roteiro, inicial, chamar, compacta) 
   };
   const parar = async (n, fase, seguir = false) => {
     quadros.push(...await chamar(pagina, "repetir", n, fase, seguir));
+    await depoisDaPausa?.(fase, quadros.at(-1));
   };
   const arrastar = async (de, ate, n, fase) => {
     await mouse.move(...de);
@@ -79,6 +80,10 @@ export async function executar(pagina, cdp, roteiro, inicial, chamar, compacta) 
         await parar(9, "vai-volta-parada");
       }
     }
+  } else if (roteiro === "toda" && compacta) {
+    await pagina.keyboard.press("Home");
+    await registrar("toda-enquadrar");
+    await parar(32, "toda");
   } else {
     await pagina.keyboard.press("Home");
     await parar(32, roteiro, roteiro === "frente");

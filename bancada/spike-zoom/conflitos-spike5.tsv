@@ -1,0 +1,27 @@
+PR	branch	SHA	status do merge-tree	conflito
+3	pr/queda-sombra	5b96bea2a72d17b71aafbdb0487953fdbb9a7e7c	0	—
+3	pr/queda-sombra	7051bde29c0f41ccf7deb9f534225265b948aaf3	0	—
+4	pr/codificar	54b7fcb068a1b59828a6550f063dc27166c088e0	0	—
+4	pr/codificar	163a3d0708e3b84ec80aba04a6d8e1df04b8a572	0	—
+5	pr/portais	71a8c36de7978512aa0457109e1e72fe67d03503	0	—
+5	pr/portais	966c28f7ef614d5aa478620cc051dde2804ef846	0	—
+7	pr/leituras-rapier	4bb3dbb456bb71ba8a5726be49f7b000a301d9b6	0	—
+7	pr/leituras-rapier	3e908831a0a4b0969523d48f99e5c2891e14c208	0	—
+8	pr/grade-fina	4ca51159122d8e6664ec4ceefe5945649ac361b7	0	—
+8	pr/grade-fina	df9080107b82e182fc40aca2e77ba9a895caf81d	0	—
+9	pr/preparar-pista	150ec5e7073a0f0c24f0c8cc50185dbb708c4218	0	—
+9	pr/preparar-pista	73bbd85a172710256c3738f6415149850a8ad409	0	—
+10	pr/ima-editor	036f20ced78d417543b409fe5558b9ca376c1cd4	0	—
+10	pr/ima-editor	d099734095afe130092f48ff6e79df065b17969e	0	—
+11	pr/montagem-editor	8b4d51371f2c0e9576fc8cf891e81d59dd24a08d	0	—
+11	pr/montagem-editor	a422b5fe9602fcb0565bfc64110146c690103e86	0	—
+12	pr/queda-rampa	0d429dc15cd268b31bfb1e2790edb3693458d93a	1	CONFLICT (content): Merge conflict in desenho.js
+12	pr/queda-rampa	47051c9236da1c9b855c5d7e190c5fc2fa2df398	1	CONFLICT (content): Merge conflict in desenho.js
+13	pr/desenho-cache	c772c8a96efdc3fb638ed3a90e32cd58e3fa46f0	1	CONFLICT (content): Merge conflict in desenho.js
+13	pr/desenho-cache	c772c8a96efdc3fb638ed3a90e32cd58e3fa46f0	1	CONFLICT (content): Merge conflict in desenho.js
+14	pr/reuso-editor	234fb0b937dfeaa62a0b02de14659c9e9a044984	1	CONFLICT (content): Merge conflict in externo.js
+14	pr/reuso-editor	93faaa56a8c6d6e32d1021c52c5a99c604955a3c	1	CONFLICT (content): Merge conflict in externo.js
+16	pr/diagnostico-testar	628d4e027e73488044ca3b495f6f588e928c2b52	1	CONFLICT (content): Merge conflict in externo.js
+16	pr/diagnostico-testar	7e14183e28515c9a4fe1dd7051522ab324236ea6	1	CONFLICT (content): Merge conflict in externo.js
+17	pr/worker-testar	5047756bb6745d6462a1dfe66353c96dc11bd259	1	CONFLICT (content): Merge conflict in externo.js
+17	pr/worker-testar	1edac0c17e4404bc5fa09c58087cd1e6f13514d8	1	CONFLICT (content): Merge conflict in externo.js

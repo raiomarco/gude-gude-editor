@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { execFileSync } from "node:child_process";
 import { once } from "node:events";
 import { readFile, writeFile } from "node:fs/promises";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,9 +15,11 @@ const { values: op } = parseArgs({ options: {
   repeticoes: { type: "string", default: "2" },
   roteiros: { type: "string", default: "pan,zoom,pinca" },
   imagens: { type: "string" },
+  "pixels-sem-raf": { type: "boolean" },
   "pausa-pixels": { type: "string", default: "32" },
   "pausa-tempos": { type: "string", default: "32" },
   memoria: { type: "boolean" },
+  queda: { type: "string", default: "nao" },
   controle: { type: "boolean" },
   base: { type: "string", default: "40fba21" },
   candidato: { type: "string" },
@@ -36,6 +38,8 @@ const { values: op } = parseArgs({ options: {
 } });
 const raiz = fileURLToPath(new URL("../..", import.meta.url));
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || "playwright");
+const quedas = op.queda.split(",");
+if (quedas.some(q => q !== "sim" && q !== "nao")) throw new Error("--queda aceita sim,nao");
 const git = (...args) => execFileSync("git", args, { cwd: raiz, maxBuffer: 12e6 });
 const base = git("rev-parse", op.base).toString().trim();
 const candidato = op.candidato && git("rev-parse", op.candidato).toString().trim();
@@ -175,7 +179,7 @@ const servidor = createServer(async (req, res) => {
           };`);
         for (const [i, marco] of marcos.entries()) quadro = quadro.replace(marco, `marco("trecho${i}");\n  ${marco}`);
         fonte = fonte.slice(0, inicio) + quadro + "\n  marco('fim');" + fonte.slice(fim);
-        fonte += `\nfor (const nome of ["preparar", "atlasDasBolinhas", "ladrilho", "desenharLadrilhos", "desenharPlataforma", "desenharRampa", "copiarPiramide"]) {
+        fonte += `\nfor (const nome of ["preparar", "atlasDasBolinhas", "ladrilho", "avancarLadrilho", "desenharLadrilhos", "desenharPlataforma", "desenharRampa", "copiarPiramide"]) {
           if (eval("typeof " + nome) !== "function") continue;
           const original = eval(nome);
           const medir = function (...args) {
@@ -210,6 +214,8 @@ const lados = op.lados?.split(",") ?? ["base", ...(anterior ? ["anterior"] : [])
   ...(terceiro ? ["terceiro"] : []), "spike"];
 const chamar = (p, metodo, ...args) => p.evaluate(([m, a]) => window.bancada[m](...a), [metodo, args]);
 const emitir = r => console.log(JSON.stringify(r));
+const carga = () => readFileSync("/proc/loadavg", "utf8").trim().split(" ").slice(0, 3).map(Number);
+const cpusDoProcesso = pid => readFileSync(`/proc/${pid}/status`, "utf8").match(/^Cpus_allowed_list:\s*(.*)$/m)?.[1];
 
 function memoriaGpu(pid) {
   const leituras = execFileSync("nvidia-smi", ["pmon", "-s", "m", "-c", "1"], { encoding: "utf8" })
@@ -221,7 +227,7 @@ function memoriaGpu(pid) {
 
 function conferirEscopo(pid) {
   const cgroup = readFileSync(`/proc/${pid}/cgroup`, "utf8").trim().split("::")[1];
-  const cpus = readFileSync(`/proc/${pid}/status`, "utf8").match(/^Cpus_allowed_list:\s*(.*)$/m)?.[1];
+  const cpus = cpusDoProcesso(pid);
   const escopo = join("/sys/fs/cgroup", cgroup);
   const limite = Number(readFileSync(join(escopo, "memory.max"), "utf8").trim());
   if (cpus !== "16-17" || limite !== 4 * 1024 ** 3)
@@ -229,7 +235,49 @@ function conferirEscopo(pid) {
   return { cpus, limite, escopo };
 }
 
-async function medir(browser, versao, pista, dpr, repeticao, gpuPid, escopo) {
+async function medirMemoria(p, cdp, gpuPid, escopo, quadro) {
+  const lerEscopo = nome => readFileSync(join(escopo, nome), "utf8").trim();
+  const procs = pasta => [
+    ...readFileSync(join(pasta, "cgroup.procs"), "utf8").trim().split(/\s+/).filter(Boolean),
+    ...readdirSync(pasta, { withFileTypes: true }).filter(e => e.isDirectory()).flatMap(e => procs(join(pasta, e.name))),
+  ];
+  const processos = [];
+  const pids = [...new Set(procs(escopo))];
+  for (const pid of pids) {
+    try {
+      const dados = readFileSync(`/proc/${pid}/smaps_rollup`, "utf8");
+      const ler = campo => 1024 * Number(dados.match(new RegExp(`^${campo}:[ \\t]+(\\d+) kB$`, "m"))?.[1]);
+      if (!Number.isFinite(ler("Pss"))) throw new Error(`PSS indisponível no PID ${pid}`);
+      processos.push({ pid: Number(pid), rss: ler("Rss"), pss: ler("Pss") });
+    } catch (erro) {
+      if (erro.code !== "ENOENT" && erro.code !== "ESRCH") throw erro;
+    }
+  }
+  const heap = await cdp.send("Runtime.getHeapUsage");
+  const dom = await cdp.send("Memory.getDOMCounters");
+  const ua = await p.evaluate(async () => {
+    if (!performance.measureUserAgentSpecificMemory) return { disponivel: false, isolada: crossOriginIsolated };
+    try {
+      const total = await Promise.race([performance.measureUserAgentSpecificMemory(),
+        new Promise(resolve => setTimeout(() => resolve(null), 500))]);
+      return { disponivel: true, bytes: total?.bytes ?? null };
+    } catch (erro) { return { disponivel: true, erro: String(erro) }; }
+  });
+  return {
+    passo: quadro.passo, pose: quadro.pose, nativa: quadro.nativa,
+    processos, pidsEncerrados: pids.length - processos.length,
+    rss: processos.reduce((total, proc) => total + proc.rss, 0),
+    pss: processos.reduce((total, proc) => total + proc.pss, 0),
+    heap, dom, ua, vramMiB: memoriaGpu(gpuPid), rgba: await chamar(p, "bytesDoDesenho"),
+    current: Number(lerEscopo("memory.current")), peak: Number(lerEscopo("memory.peak")),
+    eventos: Object.fromEntries(lerEscopo("memory.events").split("\n").map(linha => {
+      const [nome, valor] = linha.split(" ");
+      return [nome, Number(valor)];
+    })),
+  };
+}
+
+async function medir(browser, versao, pista, dpr, queda, repeticao, gpuPid, escopo) {
   const p = await browser.newPage({ viewport, deviceScaleFactor: dpr, hasTouch: true });
   p.on("pageerror", erro => console.error(erro));
   try {
@@ -275,19 +323,14 @@ async function medir(browser, versao, pista, dpr, repeticao, gpuPid, escopo) {
     }
     await p.evaluate(async () => { window.bancada = await import("./pagina-camera.mjs"); });
     await chamar(p, "preparar", { pista, definicao: pista === "longa" ? longa : undefined,
-      bolinhas: 1000, queda: false, modo: "3d", pixels: !!op.imagens, montaraPiramide: !op.sonda });
+      bolinhas: 1000, queda, modo: "3d", pixels: !!op.imagens, semRafNaPausa: op["pixels-sem-raf"],
+      montaraPiramide: !op.sonda && !queda });
     if (op.sonda) { emitir(await chamar(p, "sondaDosPinceis")); return; }
-    const memAntes = op.memoria ? memoriaGpu(gpuPid) : null;
-    const memoriaDoEscopo = () => Number(readFileSync(join(escopo, "memory.current"), "utf8").trim());
-    const escopoAntes = op.memoria ? memoriaDoEscopo() : null;
-    const piramide = await chamar(p, "montarPiramide");
+    const piramide = queda ? null : await chamar(p, "montarPiramide");
     if (piramide) emitir({ versao, pista, dpr, repeticao, piramide });
-    let memoria;
-    if (op.memoria) {
-      memoria = { antes: memAntes, montada: memoriaGpu(gpuPid), escopoAntes, escopoMontada: memoriaDoEscopo() };
-      emitir({ versao, pista, dpr, gpuPid, memoria });
-    }
     for (const roteiro of op.roteiros.split(",")) {
+      const loadInicio = carga();
+      if (op.memoria && roteiro !== "zoom") throw new Error("--memoria usa --roteiros zoom");
       await p.keyboard.press("Home");
       const inicio = await chamar(p, "enquadramento");
       inicio.trajeto = await chamar(p, "posicionar", roteiro);
@@ -296,18 +339,20 @@ async function medir(browser, versao, pista, dpr, repeticao, gpuPid, escopo) {
       const imagem = async (fase, variante) => {
         if (!op.imagens) return;
         const png = await chamar(p, "png", variante);
-        await writeFile(join(op.imagens, `${pista}-${dpr}-${versao}-${fase}.png`), Buffer.from(png, "base64"));
+        await writeFile(join(op.imagens, `${pista}-${dpr}${queda ? "-queda" : ""}-${versao}-${fase}.png`), Buffer.from(png, "base64"));
       };
       const ultimoPassoPerto = preparo.at(-1).passo +
         Math.max(1, Math.ceil(Math.log(1.1 / inicio.toda[2]) / Math.log(1.15)));
-      let perto, meio;
+      let perto, meio, memoriaPerto;
       const capturas = {}, quadrosPorFase = {};
       const passoMeio = Math.round((preparo.at(-1).passo + ultimoPassoPerto) / 2);
       const comCaptura = async (pg, metodo, ...args) => {
         const r = await chamar(pg, metodo, ...args);
         const n = quadrosPorFase[r.fase] = (quadrosPorFase[r.fase] ?? 0) + 1;
         if (op.imagens && ((roteiro === "pan" && r.fase === "pan-lento-ida" && n === 11) ||
-                          (roteiro === "pinca" && r.fase === "pinca-abre" && n === 10))) {
+                          (roteiro === "pinca" && r.fase === "pinca-abre" && n === 10) ||
+                          (roteiro === "vai-volta" && r.fase === "vai-volta-longe" && n === 7) ||
+                          (roteiro === "toda" && r.fase === "toda-enquadrar"))) {
           capturas[`${roteiro}-durante`] = r;
           await imagem(`${roteiro}-durante`);
         }
@@ -321,12 +366,14 @@ async function medir(browser, versao, pista, dpr, repeticao, gpuPid, escopo) {
               perto = r;
               await imagem("durante-perto");
             }
-            if (memoria) { memoria.perto = memoriaGpu(gpuPid); memoria.escopoPerto = memoriaDoEscopo(); }
           }
         }
         return r;
       };
-      const quadros = await executar(p, cdp, roteiro, inicio, comCaptura, true);
+      const depoisDaPausa = async (fase, quadro) => {
+        if (op.memoria && fase === "zoom-perto") memoriaPerto = await medirMemoria(p, cdp, gpuPid, escopo, quadro);
+      };
+      const quadros = await executar(p, cdp, roteiro, inicio, comCaptura, true, depoisDaPausa);
       const pausa = Number(op.imagens ? op["pausa-pixels"] : op["pausa-tempos"]);
       const parada = await chamar(p, "repetir", pausa, "parada-final", false);
       if (perto) {
@@ -348,9 +395,10 @@ async function medir(browser, versao, pista, dpr, repeticao, gpuPid, escopo) {
         capturas[`${roteiro}-parado`] = parada.at(-1);
         await imagem(`${roteiro}-parado`);
       }
-      if (op.imagens) emitir({ versao, pista, dpr, roteiro, capturas });
-      if (memoria) emitir({ versao, pista, dpr, gpuPid, roteiro, memoria });
-      emitir({ versao, pista, dpr, roteiro, repeticao, quadros, parada });
+      if (op.imagens) emitir({ versao, pista, dpr, queda, roteiro, capturas });
+      if (op.memoria) emitir({ versao, pista, dpr, queda, repeticao, roteiro,
+        memoria: { perto: memoriaPerto, longe: await medirMemoria(p, cdp, gpuPid, escopo, parada.at(-1)) } });
+      emitir({ versao, pista, dpr, queda, roteiro, repeticao, quadros, parada, loadInicio, load: carga() });
       if (op["hashes-fontes"]) emitir({ versao, pista, dpr, roteiro, fontes: await chamar(p, "hashesDasFontes") });
       if (op.rastro) emitir({ versao, pista, dpr, roteiro, rastro: await p.evaluate(() => globalThis.rastroDosLadrilhos) });
       if (op["historico-telas"]) emitir({ versao, pista, dpr, roteiro,
@@ -362,31 +410,45 @@ async function medir(browser, versao, pista, dpr, repeticao, gpuPid, escopo) {
   }
 }
 
-let browser;
-try {
+async function abrirNavegador() {
   const args = ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"];
-  browser = await chromium.launch({ executablePath: join(raiz, "bancada/camera/chromium.sh"), args });
-  const cdp = await browser.newBrowserCDPSession();
-  const { gpu } = await cdp.send("SystemInfo.getInfo");
-  const { processInfo } = await cdp.send("SystemInfo.getProcessInfo");
-  const gpuPid = processInfo.find(p => /gpu/i.test(p.type))?.id;
-  await cdp.detach();
-  const canvas = gpu.featureStatus["2d_canvas"], renderer = gpu.auxAttributes.glRenderer;
-  if (canvas !== "enabled" || !renderer?.includes("Vulkan") || renderer.includes("SwiftShader"))
-    throw new Error(`Canvas GPU/Vulkan indisponível (${canvas}, ${renderer})`);
-  const isolamento = ["browser", "GPU"].map(tipo => conferirEscopo(processInfo.find(p => p.type.toLowerCase() === tipo.toLowerCase()).id));
-  emitir({ base, anterior, terceiro, candidato, viewport, chromium: browser.version(), canvas, renderer, args, isolamento, imagens: !!op.imagens,
-    controle: !!op.controle, baseCanvasNovo: !!op["base-canvas-novo"] });
+  const browser = await chromium.launch({ executablePath: join(raiz, "bancada/camera/chromium.sh"), args });
+  try {
+    const cdp = await browser.newBrowserCDPSession();
+    const { gpu } = await cdp.send("SystemInfo.getInfo");
+    const { processInfo } = await cdp.send("SystemInfo.getProcessInfo");
+    const gpuPid = processInfo.find(p => /gpu/i.test(p.type))?.id;
+    await cdp.detach();
+    const canvas = gpu.featureStatus["2d_canvas"], renderer = gpu.auxAttributes.glRenderer;
+    if (canvas !== "enabled" || !renderer?.includes("Vulkan") || renderer.includes("SwiftShader"))
+      throw new Error(`Canvas GPU/Vulkan indisponível (${canvas}, ${renderer})`);
+    const isolamento = ["browser", "GPU"].map(tipo => conferirEscopo(processInfo.find(p => p.type.toLowerCase() === tipo.toLowerCase()).id));
+    emitir({ base, anterior, terceiro, candidato, viewport, chromium: browser.version(), canvas, renderer, args, isolamento, imagens: !!op.imagens,
+      controle: !!op.controle, baseCanvasNovo: !!op["base-canvas-novo"], node: process.version, cpuNode: cpusDoProcesso(process.pid),
+      load: carga() });
+    return { browser, gpuPid, escopo: isolamento[0].escopo };
+  } catch (erro) {
+    await browser.close();
+    throw erro;
+  }
+}
+
+let sessao;
+try {
+  if (!op.memoria) sessao = await abrirNavegador();
   let i = 0;
-  for (const pista of op.pistas.split(",")) for (const dpr of op.dpr.split(",").map(Number)) {
+  for (const pista of op.pistas.split(",")) for (const dpr of op.dpr.split(",").map(Number)) for (const queda of quedas) {
     for (let repeticao = 1; repeticao <= Number(op.repeticoes); repeticao++) {
       const giro = i++ % lados.length;
       const ordem = [...lados.slice(giro), ...lados.slice(0, giro)];
-      for (const versao of ordem)
-        await medir(browser, versao, pista, dpr, repeticao, gpuPid, isolamento[0].escopo);
+      for (const versao of ordem) {
+        const { browser, gpuPid, escopo } = sessao ?? await abrirNavegador();
+        try { await medir(browser, versao, pista, dpr, queda === "sim", repeticao, gpuPid, escopo); }
+        finally { if (!sessao) await browser.close(); }
+      }
     }
   }
 } finally {
-  await browser?.close();
+  await sessao?.browser.close();
   servidor.close();
 }
