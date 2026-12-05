@@ -1,21 +1,29 @@
-# F39 — perfil da física com 1.000 bolinhas: interrompido
+# F39 — física com 1.000 bolinhas: medições em andamento
 
-Em 05/12/2026, no surge, a investigação foi preparada na branch `spike/fisica-1000`, a partir de `bancada-2.7` (`d7d9966bf1c1d4be82e0c22a36b85a57cd9715df`). A implementação que precisa ser perfilada é `otimizado-2.7` (`96ccda2b07b0453b460d6f181342a78843195f74`), não a física desta branch de bancada.
+Em 05/12/2026, no surge, a bancada parte de `bancada-2.7` (`d7d9966`); as tomadas usam a física de `otimizado-2.7` (`96ccda2`), Node v26.13.1 e 1.000 bolinhas. As três pistas foram simuladas por 1.200 passos (20 s). Cada tomada foi fixada à CPU 14 em unidade systemd. Antes dela, `mpstat -P 14,15 1 1` registrou as ocupações: acima de 30% espera 30 s e tenta novamente, até cinco repetições; depois mede e marca ruído. O executável `mpstat` veio do pacote CachyOS `sysstat` 12.8.0-1.1, extraído em diretório temporário sem instalação; seu SHA-256 conferiu com o banco local do pacman. As amostras e resultados estão em [perfis.jsonl](perfis.jsonl).
 
-## Impedimento de medição
+## Perfil do passo
 
-Uma amostra dos contadores de `/proc/stat`, ao longo de três segundos, registrou **22,1% de ocupação na CPU 14 e 10,1% na CPU 15**. Os processos presentes incluem serviços e trabalhos alheios; não foi alterada a afinidade deles. A tarefa exige CPU 14 exclusiva para a tomada e CPU 15, sua irmã SMT, ociosa. Não foi iniciada nenhuma série nem registrada carga, pois essas condições não foram verificadas. Uma amostra pontual não identifica o dono de toda a ocupação nem prova que ela persistirá.
+Amostras exclusivas de `--cpu-prof` sob a pilha de `passo`, desconsiderando criação e inicialização. O tempo rotulado WASM inclui as chamadas ao solver e outras operações Rapier; a cola JS contabiliza apenas amostras atribuídas ao arquivo JavaScript do Rapier. Isso **não mede diretamente toda a travessia JS↔WASM**: custo de transição pode aparecer em funções WASM, JS ou runtime. O otimizador pode incorporar funções JS umas nas outras. Perfis completos e resumidor estão em [perfis](perfis/) e [resumir-perfil.mjs](resumir-perfil.mjs).
 
-## Evidência anterior, não resultado da F39
+| Pista | WASM (% das amostras do passo) | Cola JS Rapier (% das amostras) |
+|---|---:|---:|
+| Maratona | 78,5 | 1,2 |
+| Grande Prêmio | 78,8 | 1,6 |
+| Funis | 63,6 | 1,9 |
 
-O histórico local `spike/passo-wasm`, commit consultável pelo Git, relata para a base `40fba21` 43 referências idênticas com o laço de forças portado ao WASM, e p50 do laço de forças de 0,658 para 0,308 ms na Maratona com 1.000 bolinhas. É uma medida de outra base, em outra CPU e com outra metodologia; não representa a divisão percentual solicitada nesta frente. O mesmo histórico relata regressão na pista Diagonal e necessidade de antecipar preparo das tabelas. O código reconstruído do Rapier e a portabilidade não foram revalidados aqui.
+Uma segunda execução de cada pista temporizou as fases do mesmo passo, em tempo decorrido; ela introduz chamadas de relógio e as porcentagens não são intercambiáveis com as amostras acima. A assinatura final coincidiu com a execução sem instrumentação nas três pistas, mas isso não substitui a prova completa de estados.
 
-## Retomada
+| Pista | Preparação | Forças | Chamada do solver Rapier | Auxiliares, pás e pedaços | Pós-passo e elementos | Choques no ar e limpeza |
+|---|---:|---:|---:|---:|---:|---:|
+| Maratona | 0,9% | 11,1% | 73,2% | 3,1% | 11,4% | 0,2% |
+| Grande Prêmio | 0,2% | 13,7% | 74,7% | 1,2% | 10,2% | <0,1% |
+| Funis | 1,1% | 8,5% | 53,1% | <0,1% | 37,3% | <0,1% |
 
-1. Confirmar CPU 15 ociosa e disponibilidade da CPU 14 junto à liderança, sem perturbar processos de outras frentes.
-2. Registrar a carga no arquivo compartilhado sob o lock indicado e rodar as séries longas em unidade `systemd-run --user --unit=gude-f39-… --collect -p CPUAffinity=14`, removendo somente a própria linha ao fim. Registrar cada tomada em disco.
-3. Perfilar `96ccda2` com `--cpu-prof` e instrumentação por fase nas três pistas pedidas; separar WASM, fronteira JS/WASM, forças e elementos JS, contatos e queda. Documentar sobreposição e limites de atribuição dos temporizadores.
-4. Examinar as branches de física já abertas antes de escolher candidatos inéditos; construir dois protótipos e conferir as quatro pistas oficiais com 200 e 1.000 bolinhas, estresse e queda contra referências da mesma base.
-5. Medir cinco tomadas A/B intercaladas e controle A/A, preservando assinaturas e resultados brutos. Criar branch `pr/<nome>` sobre `0741412` apenas para melhoria acima do ruído e com física idêntica.
+O processamento de contatos do Rapier está dentro da chamada do solver; a instrumentação não o separa dos demais cálculos internos. A fase final mede choques no ar e limpeza de registros, não todos os contatos do motor. Nenhum dos três perfis aciona a derrubada programada de blocos; a medida específica de queda e sua validação ainda estão pendentes.
 
-Nenhum percentual de custo, protótipo, prova de identidade, resultado A/B ou rascunho de PR foi produzido nesta interrupção.
+## Hipóteses em teste
+
+O perfil mostrou `indiceDaCelula` em 2,6%–3,0% das amostras do passo nas três pistas e `empurraoDasParedes` em 1,6%–2,8% nas duas oficiais. Dois protótipos, gerados por [prototipos.mjs](prototipos.mjs) em cópias descartáveis da base, testam respectivamente o reaproveitamento da última consulta ao bloco da grade e o pré-cálculo de `dx`, `dy` e comprimento quadrado de cada parede. Esses percentuais **não são ganhos esperados**: incluem trabalho que as mudanças não eliminam. O perfil Funis também mostra tempo no pós-passo, mas as frentes já abertas de funis não foram repetidas.
+
+A matriz A/A/B/C usa cinco rodadas por pista com ordem giratória. Na CPU 14, um dos quatro pares A/A completos da Maratona variou 28,2%, acima do limite de 15%; a série foi interrompida e preservada em [tomadas-cpu14.jsonl](tomadas-cpu14.jsonl), sem concluir ganho. Foi iniciada uma repetição integral na CPU E 18, escolhida entre as CPUs 16–19 após amostra pontual. Cada tomada verifica as CPUs 14, 15 e 18; os dados vão para [tomadas.jsonl](tomadas.jsonl). Faltam completar a nova matriz, calcular o ruído, concluir as quatro referências de física para ambos e medir a queda. Nenhum ganho nem rascunho de PR foi declarado até aqui.
