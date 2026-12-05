@@ -1,0 +1,96 @@
+--- a/desenho.js
++++ b/desenho.js
+@@ -178,7 +178,25 @@
+ // cortava reto a sombra na divisa entre dois blocos.)
+ const ALCANCE_DA_SOMBRA = 48;
+ let camadaDasPontas = null;
+-function desenharRampa(ctx, pista, indices, pisos) {
++function liberarMascaras(mascaras) {
++  for (const { mascara } of mascaras.values()) {
++    if (mascara) mascara.canvas.width = mascara.canvas.height = 0;
++  }
++  mascaras.clear();
++}
++function mascaraDaRampa(cache, pisos, W, H, T, temporaria) {
++  const anterior = cache?.mascara;
++  if (anterior && anterior.pisos.length === pisos.length &&
++      anterior.pisos.every((p, i) => p === pisos[i])) return anterior.canvas;
++  const canvas = cache ? camadaBranca(anterior?.canvas, W, H) : temporaria;
++  const m = canvas.getContext("2d");
++  m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H);
++  m.setTransform(T); encherPiso(m, pisos, "#000");
++  if (cache) cache.mascara = { canvas, pisos };
++  return canvas;
++}
++
++function desenharRampa(ctx, pista, indices, pisos, cache) {
+   if (!indices.length) return;
+   // PONTA DA PAREDE (28/11, o usuário viu uma "sombra estranha" na entrada
+   // das pontes): com a ponta redonda inteira, onde a parede ACABA (o chão
+@@ -365,11 +383,9 @@
+   // branco da camada apareceria; e recortar só pelo polígono cortava a sombra
+   // na fresta entre dois blocos colados (a ponte colada na Divisão, 29–30/11)
+   camadaDoChao = camadaBranca(camadaDoChao, W, H);
+-  const m = camadaDoChao.getContext("2d");
+-  m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H);
+-  m.setTransform(T); encherPiso(m, pisos, "#000");
++  const mascara = mascaraDaRampa(cache, pisos, W, H, T, camadaDoChao);
+   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "destination-in";
+-  g.drawImage(camadaDoChao, 0, 0);
++  g.drawImage(mascara, 0, 0);
+   ctx.save();
+   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply";
+   ctx.drawImage(camadaDaRampa, 0, 0);
+@@ -675,6 +691,8 @@
+   // onde há plataforma (com a lateral e a beirada): fora disso, ladrilho vazio
+   const folga = v.plataforma * (1 + v.lateral + v.camera) + BEIRADA + ESPESSURA + 60;
+   d.caixaDaPlataforma = { x1: pista.caixa.x1 - folga, y1: pista.caixa.y1 - folga, x2: pista.caixa.x2 + folga, y2: pista.caixa.y2 + folga };
++  if (d.mascarasDosLadrilhos) liberarMascaras(d.mascarasDosLadrilhos);
++  d.mascarasDosLadrilhos = new Map();
+   d.ladrilhos = new Map();
+   d.atlas = null;
+   // O topo de um pino (feito uma vez por tamanho)
+@@ -748,6 +766,7 @@
+ export function liberarDesenho(d) {
+   if (!d || d.liberado) return;
+   d.liberado = true;
++  liberarMascaras(d.mascarasDosLadrilhos);
+   const zerar = (c) => { if (c && c.width !== undefined) { c.width = 0; c.height = 0; } };
+   for (const m of [d.ladrilhos, d.ladrilhosFixos]) if (m) { for (const t of m.values()) zerar(t.canvas); m.clear(); }
+   for (const l of [d.telasLivres, d.telasSaindo]) if (l) { for (const c of l) zerar(c); l.length = 0; }
+@@ -1378,7 +1397,7 @@
+     }
+   }
+ }
+-function desenharPlataforma(d, ctx, zoom, pula, janela) {
++function desenharPlataforma(d, ctx, zoom, pula, janela, cache) {
+   const { pista, visual: v, paleta: p } = d;
+   const vx = -v.lateral, vy = -v.camera, alto = (h2) => [vx * h2, vy * h2];
+   const [cx, cy] = alto(-v.plataforma);
+@@ -1423,7 +1442,7 @@
+     if (fora || so !== undefined) ctx.restore();
+   }
+   // A rampa junto das paredes (o chão escurecendo até a parede)
+-  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos);
++  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos, cache);
+   // FUNIL 3D: a bacia afundando, o buraco e a boca da saída
+   if (pista.funis && pista.funis.length && !pula.has("piso")) desenharFunis(ctx, d, janela, alto);
+   // A chegada (no piso)
+@@ -1487,7 +1506,16 @@
+   else { c = document.createElement("canvas"); c.width = c.height = LADRILHO + 2 * BORDA; g = c.getContext("2d"); }
+   g.setTransform(S, 0, 0, S, BORDA - i * LADRILHO, BORDA - j * LADRILHO);
+   const b = BORDA / S;
+-  desenharPlataforma(d, g, S / dpr, NADA, { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b });
++  const mascaras = d.mascarasDosLadrilhos;
++  const cache = mascaras.get(chave) || {};
++  mascaras.delete(chave); mascaras.set(chave, cache);
++  if (mascaras.size > 12) {
++    const antiga = mascaras.keys().next().value;
++    const canvas = mascaras.get(antiga).mascara?.canvas;
++    if (canvas) canvas.width = canvas.height = 0;
++    mascaras.delete(antiga);
++  }
++  desenharPlataforma(d, g, S / dpr, NADA, { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b }, cache);
+   t = { canvas: c, S, W, i, j };
+   m.set(chave, t);
+   while (m.size > MAXIMO_DE_LADRILHOS) { const k0 = m.keys().next().value, velho = m.get(k0); m.delete(k0); saindo.push(velho.canvas); }

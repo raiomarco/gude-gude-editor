@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
@@ -24,15 +25,33 @@ const servidor = createServer(async (req, res) => {
 servidor.listen(0, '127.0.0.1');
 await once(servidor, 'listening');
 const url = `http://127.0.0.1:${servidor.address().port}`;
-const args = ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-rasterization'];
+const gpuReal = process.env.F38_PIXEL_GPU === '1';
+const perfil = gpuReal ? 'pixel-gpu' : 'pixel';
+const args = gpuReal
+  ? ['--enable-gpu', '--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan,VulkanFromANGLE', '--disable-vulkan-surface']
+  : ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-rasterization'];
 let browser, divergencias = 0;
 try {
   browser = await chromium.launch({ executablePath: join(temp, 'bancada/pc-fraco/chromium.sh'), headless: true, args,
-    env: { ...process.env, F34_BIN: bin, F34_CPUS: '4-11', F34_PERFIL: 'pixel' } });
+    env: { ...process.env, F34_BIN: bin, F34_CPUS: '4-11', F34_PERFIL: perfil } });
   const cdp = await browser.newBrowserCDPSession();
   const { gpu } = await cdp.send('SystemInfo.getInfo');
-  assert.equal(gpu.featureStatus['2d_canvas'], 'disabled_software');
-  console.log(JSON.stringify({ chromium: browser.version(), canvas: gpu.featureStatus['2d_canvas'], renderer: gpu.auxAttributes.glRenderer }));
+  const canvas = gpu.featureStatus['2d_canvas'];
+  const raster = gpu.featureStatus.rasterization;
+  const renderer = gpu.auxAttributes.glRenderer;
+  if (gpuReal) {
+    assert.equal(canvas, 'enabled');
+    assert.equal(raster, 'enabled');
+    assert.match(renderer, /NVIDIA/);
+  } else {
+    assert.equal(canvas, 'disabled_software');
+    assert.equal(raster, 'disabled_software');
+  }
+  const prefixo = process.env.F38_ESCOPO;
+  const memoryMax = prefixo && execFileSync('systemctl', ['--user', 'show', `${prefixo}-${perfil}.scope`,
+    '-p', 'MemoryMax', '--value'], { encoding: 'utf8' }).trim();
+  if (prefixo) assert.equal(memoryMax, '4294967296');
+  console.log(JSON.stringify({ chromium: browser.version(), canvas, raster, renderer, memoryMax }));
   const [base, candidata, pistas = 'cima1,cima4', contagens = '200,1000', dprs = '1,2'] = process.argv.slice(2);
   for (const pista of pistas.split(',')) for (const n of contagens.split(',').map(Number)) for (const dpr of dprs.split(',').map(Number)) {
     const p = await browser.newPage();
@@ -42,7 +61,7 @@ try {
     try {
       await p.goto(url);
       for (const queda of [false, true]) {
-        const resultado = await p.evaluate(async ({ base, candidata, pista, n, dpr, queda, opaco }) => {
+        const resultado = await p.evaluate(async ({ base, candidata, pista, n, dpr, queda, opaco, refazer }) => {
           const { prepararQueda } = await import('/apoio/queda/queda.mjs');
           const { agendar } = await import('/apoio/queda/agendador.mjs');
           const B = await import(`/${base}/blocos.js`);
@@ -85,6 +104,9 @@ try {
                 const rgbs = [];
                 for (const {d, ctx, copia, desenho} of caixas) {
                   desenho.queda = ag;
+                  if (refazer && [3, 4, 41, 42].includes(i)) {
+                    for (const ladrilho of desenho.ladrilhos.values()) ladrilho.velho = true;
+                  }
                   Object.defineProperty(performance, 'now', { configurable: true, value: () => agora });
                   try { d.desenharQuadro(desenho, ctx, cam, largura, altura, dpr, sim, .375, agora); }
                   finally { delete performance.now; }
@@ -107,7 +129,8 @@ try {
             F.liberar(sim);
             for (const {d, ctx, desenho} of caixas) { d.liberarDesenho(desenho); ctx.canvas.width = 0; }
           }
-        }, { base, candidata, pista, n, dpr, queda, opaco: process.env.F37_ALPHA_OPACO === '1' });
+        }, { base, candidata, pista, n, dpr, queda,
+          opaco: process.env.F37_ALPHA_OPACO === '1', refazer: process.env.F38_REFAZER === '1' });
         if (queda) assert(resultado.tremor && resultado.cortes && resultado.fade);
         divergencias += resultado.diferentes;
         console.log(JSON.stringify(resultado));

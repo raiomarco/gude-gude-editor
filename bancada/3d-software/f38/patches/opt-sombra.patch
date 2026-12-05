@@ -1,0 +1,47 @@
+--- a/desenho.js
++++ b/desenho.js
+@@ -732,7 +732,18 @@
+   return { canvas: c, x0, y0, w, h };
+ }
+ // As camadas paradas (feitas uma vez por pista/ajuste): sombras borradas
++// Mantém uma imagem imutável por versão, usando o canvas original para os cortes.
++function imagemDaSombra(camada) {
++  if (!camada.imagem && typeof OffscreenCanvas !== "undefined" &&
++      typeof OffscreenCanvas.prototype.transferToImageBitmap === "function") {
++    const copia = new OffscreenCanvas(camada.canvas.width, camada.canvas.height);
++    copia.getContext("2d").drawImage(camada.canvas, 0, 0);
++    camada.imagem = copia.transferToImageBitmap();
++  }
++  return camada.imagem || camada.canvas;
++}
+ function preparar(d) {
++  d.sombraDaPlataforma?.imagem?.close();
+   const { pista, visual: v } = d, p = paletaDoTema(v.tema), k = v.camera;
+   const L = [Math.cos((v.luz * Math.PI) / 180), Math.sin((v.luz * Math.PI) / 180)];
+   d.paleta = p; d.L = L;
+@@ -878,6 +889,7 @@
+ export function liberarDesenho(d) {
+   if (!d || d.liberado) return;
+   d.liberado = true;
++  d.sombraDaPlataforma?.imagem?.close();
+   const zerar = (c) => { if (c && c.width !== undefined) { c.width = 0; c.height = 0; } };
+   for (const m of [d.ladrilhos, d.ladrilhosFixos, d.atlasPorZoom, d.rampasDosLadrilhos]) if (m) { for (const t of m.values()) zerar(t.canvas); m.clear(); }
+   for (const l of [d.telasLivres, d.telasSaindo]) if (l) { for (const c of l) zerar(c); l.length = 0; }
+@@ -934,7 +946,7 @@
+   // (o bloco sai dos ladrilhos na hora; a FOTO dele, tirada antes, faz o fade por cima)
+   if (queda && queda.caidos) for (const id of queda.caidos) if (!d.semBlocos || !d.semBlocos.has(id)) tirarBlocoDoDesenho(d, id, z, dpr, vis, queda.agora - (queda.hora.get(id) ?? -99) < FADE_DO_BLOCO);
+   const sp = d.sombraDaPlataforma;
+-  if (!pula.has("sombraPlataforma")) ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);
++  if (!pula.has("sombraPlataforma")) ctx.drawImage(imagemDaSombra(sp), sp.x0, sp.y0, sp.w, sp.h);
+   // Quem caiu: desce para o cenário (atrás da plataforma) e some
+   desenharQuedas(d, ctx, sim, alto, false, fracao);
+   // A PLATAFORMA (lateral, piso, material, sombras no piso, chegada e as
+@@ -1794,6 +1806,8 @@
+   }
+   const sp = d.sombraDaPlataforma, P = d.pista;
+   if (sp && P.blocoDoPiso) {
++    sp.imagem?.close();
++    sp.imagem = null;
+     const g = sp.canvas.getContext("2d"), s = sp.canvas.width / sp.w, L = d.L;
+     const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera;
+     const raio = 8 + v.plataforma * 0.35;

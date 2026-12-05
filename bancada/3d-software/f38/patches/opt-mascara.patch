@@ -1,0 +1,75 @@
+--- a/desenho.js
++++ b/desenho.js
+@@ -394,6 +394,27 @@
+   return { refazer, atuais };
+ }
+
++function liberarMascaraDaRampa(cache) {
++  const canvas = cache.mascara?.canvas;
++  if (canvas) canvas.width = canvas.height = 0;
++}
++function criarTelaDaMascara(W, H) {
++  const c = document.createElement("canvas");
++  c.width = W; c.height = H;
++  return c;
++}
++function mascaraDaRampa(cache, pisos, W, H, T, temporaria) {
++  const anterior = cache?.mascara;
++  if (anterior && anterior.pisos.length === pisos.length &&
++      anterior.pisos.every((p, i) => p === pisos[i])) return anterior.canvas;
++  const canvas = cache ? (anterior?.canvas || criarTelaDaMascara(W, H)) : temporaria;
++  const m = canvas.getContext("2d");
++  m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H);
++  m.setTransform(T); encherPiso(m, pisos, "#000", cache?.piso.caminho);
++  if (cache) cache.mascara = { canvas, pisos };
++  return canvas;
++}
++
+ function desenharRampa(ctx, pista, indices, pisos, ladrilho, cache) {
+   if (!indices.length) return;
+   let selecao = cache?.selecao;
+@@ -479,11 +500,9 @@
+   // BEIRADA, igual a encherPiso). Fora do chão o ladrilho é transparente e o
+   // branco da camada apareceria; e recortar só pelo polígono cortava a sombra
+   // na fresta entre dois blocos colados (a ponte colada na Divisão, 29–30/11)
+-  const m = telas.chao.getContext("2d");
+-  m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H);
+-  m.setTransform(T); encherPiso(m, pisos, "#000", cache?.piso.caminho);
++  const mascara = mascaraDaRampa(cache, pisos, W, H, T, telas.chao);
+   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "destination-in";
+-  g.drawImage(telas.chao, 0, 0);
++  g.drawImage(mascara, 0, 0);
+   ctx.save();
+   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply";
+   ctx.drawImage(telas.rampa, 0, 0);
+@@ -809,6 +828,9 @@
+   const folga = v.plataforma * (1 + v.lateral + v.camera) + BEIRADA + ESPESSURA + 60;
+   d.caixaDaPlataforma = { x1: pista.caixa.x1 - folga, y1: pista.caixa.y1 - folga, x2: pista.caixa.x2 + folga, y2: pista.caixa.y2 + folga };
+   d.ladrilhos = new Map();
++  if (d.rampasDosLadrilhos) {
++    for (const cache of d.rampasDosLadrilhos.values()) liberarMascaraDaRampa(cache);
++  }
+   d.rampasDosLadrilhos = new Map();
+   d.atlas = null;
+   d.atlasPorZoom = new Map();
+@@ -879,6 +901,7 @@
+   if (!d || d.liberado) return;
+   d.liberado = true;
+   const zerar = (c) => { if (c && c.width !== undefined) { c.width = 0; c.height = 0; } };
++  for (const cache of d.rampasDosLadrilhos.values()) liberarMascaraDaRampa(cache);
+   for (const m of [d.ladrilhos, d.ladrilhosFixos, d.atlasPorZoom, d.rampasDosLadrilhos]) if (m) { for (const t of m.values()) zerar(t.canvas); m.clear(); }
+   for (const l of [d.telasLivres, d.telasSaindo]) if (l) { for (const c of l) zerar(c); l.length = 0; }
+   for (const camada of [d.sombraDaPlataforma, d.sombrasDoPiso, d.sombraDeContato, d.atlas]) if (camada) zerar(camada.canvas);
+@@ -1695,7 +1718,11 @@
+   const cacheDaRampa = rampas.get(chave) || { gradientes: new WeakMap() };
+   rampas.delete(chave); rampas.set(chave, cacheDaRampa);
+   // As telas da rampa ocupam até 12 ladrilhos de memória por pista.
+-  if (rampas.size > 12) rampas.delete(rampas.keys().next().value);
++  if (rampas.size > 12) {
++    const antiga = rampas.keys().next().value;
++    liberarMascaraDaRampa(rampas.get(antiga));
++    rampas.delete(antiga);
++  }
+   desenharPlataforma(d, g, S / dpr, NADA, { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b }, cacheDaRampa);
+   t = { canvas: c, S, W, i, j };
+   m.set(chave, t);

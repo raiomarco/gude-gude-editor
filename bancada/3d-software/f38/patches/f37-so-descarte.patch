@@ -1,0 +1,14 @@
+--- a/desenho.js
++++ b/desenho.js
+@@ -1775,11 +1775,6 @@
+     const c = Math.min(lado, Math.ceil((recorte.x2 - x) * t.S) + 4);
+     const d = Math.min(lado, Math.ceil((recorte.y2 - y) * t.S) + 4);
+     if (a >= c || b >= d) return;
+-    if (a || b || c !== lado || d !== lado) {
+-      ctx.drawImage(t.canvas, origem + a, origem + b, c - a, d - b,
+-        x + a / t.S, y + b / t.S, (c - a) / t.S, (d - b) / t.S);
+-      return;
+-    }
+   }
+   ctx.drawImage(t.canvas, origem, origem, lado, lado, x, y, t.W + 2 * u, t.W + 2 * u);
+ }
