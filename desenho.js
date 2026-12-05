@@ -1024,7 +1024,8 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   for (const v of voando) if (vaoCair.has(v[0])) desenharVoando(v[0], v[1], v[2], true);
   let atlas;
   if (camada) {
-    camada.iniciar(cam, z);
+    // O WebGL cobre só as instâncias. O primeiro plano 2D cobre a tela toda.
+    camada.iniciar(cam, z, true, true);
     // No zoom em que o Canvas 2D usa os adesivos diretamente, o spike amplia um atlas de 2×.
     atlas = atlasDasBolinhas(d, Math.min(z, 2));
     camada.prepararAtlas(atlas, sc.canvas, brilhoDeSub);

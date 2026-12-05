@@ -6,6 +6,7 @@ layout(location=2) in vec4 tinta;
 layout(location=3) in vec3 efeito;
 uniform vec2 tela;
 uniform vec3 camera;
+uniform vec2 deslocamento;
 out vec2 ponto;
 flat out vec4 recorte;
 flat out vec4 cor;
@@ -17,7 +18,7 @@ void main() {
   vec2 meia = quadro.zw;
   if (tipo == 0.0) meia += vec2(0.71 / camera.z);
   if (tipo == 1.0) meia *= max(1.0, efeito.y);
-  vec2 px = (quadro.xy - camera.xy + canto * meia) * camera.z;
+  vec2 px = (quadro.xy - camera.xy + canto * meia) * camera.z + deslocamento;
   gl_Position = vec4(px * vec2(2.0, -2.0) / tela, 0.0, 1.0);
   ponto = canto * meia / quadro.zw;
   recorte = amostra;
@@ -57,6 +58,9 @@ void main() {
 }`;
 
 const CAMPOS = 15;
+// Mantém a resolução nativa e deixa uma margem para o grupo se mover sem
+// realocar o backbuffer a cada quadro.
+const PASSO_DO_RECORTE = 64;
 const RGB = new Map();
 function rgb(css) {
   let cores = RGB.get(css);
@@ -89,6 +93,7 @@ export function criarCamadaDasBolinhas(tela) {
   if (!gl.getProgramParameter(programa, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(programa));
   gl.useProgram(programa);
   const uTela = gl.getUniformLocation(programa, "tela"), uCam = gl.getUniformLocation(programa, "camera");
+  const uDeslocamento = gl.getUniformLocation(programa, "deslocamento");
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   for (const [i, campos, inicio] of [[0, 4, 0], [1, 4, 4], [2, 4, 8], [3, 3, 12]]) {
     gl.enableVertexAttribArray(i);
@@ -112,6 +117,8 @@ export function criarCamadaDasBolinhas(tela) {
   });
   let dados = new Float32Array(1024 * CAMPOS), usados = 0, capacidadeGpu = 0;
   let atlas = null;
+  let camera, escala, recortar, recorte;
+  let xMin, yMin, xMax, yMax;
   function textura(i, fonte) {
     if (texturas[i] === fonte) return;
     texturas[i] = fonte;
@@ -120,6 +127,13 @@ export function criarCamadaDasBolinhas(tela) {
   }
 
   function instancia(x, y, w, h, u0, v0, u1, v1, r, g, b, alfa, tipo, tamanhoHalo = 0, alfaHalo = 0) {
+    if (recortar) {
+      const halo = Math.max(1, tamanhoHalo);
+      xMin = Math.min(xMin, x - w * halo);
+      xMax = Math.max(xMax, x + w * halo);
+      yMin = Math.min(yMin, y - h * halo);
+      yMax = Math.max(yMax, y + h * halo);
+    }
     if (usados === dados.length) {
       const maior = new Float32Array(dados.length * 2);
       maior.set(dados);
@@ -131,24 +145,62 @@ export function criarCamadaDasBolinhas(tela) {
     dados[usados++] = tipo; dados[usados++] = tamanhoHalo; dados[usados++] = alfaHalo;
   }
 
+  function prepararSuperficie() {
+    const { width: w, height: h } = tela;
+    let x = 0, y = 0, direita = w, baixo = h;
+    if (recortar) {
+      // Inclui a margem da rasterização e quantiza em pixels físicos inteiros.
+      const esquerda = Math.max(0, (xMin - camera.x) * escala + w / 2 - 2);
+      const topo = Math.max(0, (yMin - camera.y) * escala + h / 2 - 2);
+      const fimX = Math.min(w, (xMax - camera.x) * escala + w / 2 + 2);
+      const fimY = Math.min(h, (yMax - camera.y) * escala + h / 2 + 2);
+      if (esquerda >= fimX || topo >= fimY) return false;
+      const passo = PASSO_DO_RECORTE;
+      x = Math.max(0, (Math.floor(esquerda / passo) - 1) * passo);
+      y = Math.max(0, (Math.floor(topo / passo) - 1) * passo);
+      direita = Math.min(w, (Math.ceil(fimX / passo) + 1) * passo);
+      baixo = Math.min(h, (Math.ceil(fimY / passo) + 1) * passo);
+      if (recorte?.w === w && recorte.h === h &&
+          recorte.x <= esquerda && recorte.y <= topo && recorte.direita >= fimX && recorte.baixo >= fimY &&
+          recorte.direita - recorte.x <= direita - x + 2 * passo &&
+          recorte.baixo - recorte.y <= baixo - y + 2 * passo) {
+        ({ x, y, direita, baixo } = recorte);
+      }
+    }
+    const largura = direita - x, altura = baixo - y;
+    if (canvas.width !== largura) canvas.width = largura;
+    if (canvas.height !== altura) canvas.height = altura;
+    if (!recorte || recorte.w !== w || recorte.h !== h || recorte.x !== x || recorte.y !== y ||
+        recorte.direita !== direita || recorte.baixo !== baixo) {
+      Object.assign(canvas.style, {
+        left: `${100 * x / w}%`, top: `${100 * y / h}%`,
+        width: `${100 * largura / w}%`, height: `${100 * altura / h}%`,
+      });
+      recorte = { w, h, x, y, direita, baixo };
+    }
+    gl.viewport(0, 0, largura, altura);
+    gl.uniform2f(uTela, largura, altura);
+    gl.uniform3f(uCam, camera.x, camera.y, escala);
+    gl.uniform2f(uDeslocamento, w / 2 - x - largura / 2, h / 2 - y - altura / 2);
+    return true;
+  }
+
   tela.after(canvas, frente);
   return {
     canvas, gl, primeiroPlano,
     ocultar() { canvas.hidden = frente.hidden = true; },
-    iniciar(cam, z, usarFrente = true) {
+    iniciar(cam, z, usarFrente = true, recortarWebGL = false) {
       usados = 0;
+      camera = cam;
+      escala = z;
+      recortar = recortarWebGL;
+      xMin = yMin = Infinity;
+      xMax = yMax = -Infinity;
       const { width: w, height: h } = tela;
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = frente.width = w;
-        canvas.height = frente.height = h;
-      }
-      canvas.hidden = false;
       frente.hidden = !usarFrente;
-      gl.viewport(0, 0, w, h);
-      gl.uniform2f(uTela, w, h);
-      gl.uniform3f(uCam, cam.x, cam.y, z);
-      gl.clear(gl.COLOR_BUFFER_BIT);
       if (usarFrente) {
+        if (frente.width !== w) frente.width = w;
+        if (frente.height !== h) frente.height = h;
         primeiroPlano.setTransform(1, 0, 0, 1, 0, 0);
         primeiroPlano.clearRect(0, 0, w, h);
       }
@@ -173,7 +225,10 @@ export function criarCamadaDasBolinhas(tela) {
         0, 0, 0, alfa, 1, raioHalo / meia, alfaHalo);
     },
     desenhar() {
-      if (!usados) return;
+      const visivel = usados > 0 && prepararSuperficie();
+      canvas.hidden = !visivel;
+      if (!visivel) return;
+      gl.clear(gl.COLOR_BUFFER_BIT);
       if (capacidadeGpu !== dados.byteLength) {
         capacidadeGpu = dados.byteLength;
         gl.bufferData(gl.ARRAY_BUFFER, capacidadeGpu, gl.DYNAMIC_DRAW);

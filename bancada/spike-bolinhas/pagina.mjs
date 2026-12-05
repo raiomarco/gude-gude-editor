@@ -81,13 +81,15 @@ export async function fotoOclusao(quadros) {
   await raf();
 }
 
-export async function medir(quadros, aquecer) {
+export async function medir(quadros, aquecer, trace = false) {
   const custos = [], bolinhas = [], cadencia = [];
   let anterior = await raf();
   for (let i = -aquecer; i < quadros; i++) {
     medirBolinhas = null;
     const inicio = performance.now();
+    if (trace) performance.mark(`gude:inicio:${i}`);
     desenharVistaDoTeste(teste.sim, 0.375, dpr, 2500 + i * (1000 / 60));
+    if (trace) performance.mark(`gude:fim:${i}`);
     const fim = performance.now();
     const seguinte = await raf();
     if (i >= 0) {
@@ -98,13 +100,14 @@ export async function medir(quadros, aquecer) {
     }
     anterior = seguinte;
   }
+  if (trace) performance.mark("gude:ultimo-raf");
   desenharVistaDoTeste(teste.sim, 0.375, dpr, 2500);
   await raf();
   await raf();
   return { custos, cpuBolinhas: bolinhas, cadencia };
 }
 
-export async function medirGpu() {
+export async function medirGpu(quadros = 25) {
   const amostras = [], fila = [];
   let extensao, contexto;
   window.sondarGpuDasBolinhas = gl => {
@@ -116,9 +119,9 @@ export async function medirGpu() {
     return () => { gl.endQuery(extensao.TIME_ELAPSED_EXT); fila.push(query); };
   };
   try {
-    for (let i = 0; i < 25 || (fila.length && i < 40); i++) {
+    for (let i = 0; i < quadros || (fila.length && i < quadros + 15); i++) {
       await raf();
-      if (i < 25) desenharVistaDoTeste(teste.sim, 0.375, dpr, 2500 + i * 1000 / 60);
+      if (i < quadros) desenharVistaDoTeste(teste.sim, 0.375, dpr, 2500 + i * 1000 / 60);
       if (!extensao) return [];
       while (fila.length && contexto.getQueryParameter(fila[0], contexto.QUERY_RESULT_AVAILABLE)) {
         const query = fila.shift();
