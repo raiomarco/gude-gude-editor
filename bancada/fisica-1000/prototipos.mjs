@@ -1,14 +1,14 @@
 // Gerar variantes em cópias descartáveis de 96ccda2, sem alterar a base.
 import fs from 'node:fs';
-const [base, trig, paredes] = process.argv.slice(2);
-if (!base || !trig || !paredes) throw Error('Informe base, trig e paredes');
+const [base, grade, paredes] = process.argv.slice(2);
+if (!base || !grade || !paredes) throw Error('Informe base, grade e paredes');
 const original=fs.readFileSync(`${base}/fisica.js`,'utf8');
 function sub(s,a,b) { if(!s.includes(a)) throw Error(`Trecho ausente: ${a}`); return s.replace(a,b); }
 let s=sub(original, '  const base = c.blocos.get(Math.floor(iy / LADO_DO_BLOCO) * c.colunas + Math.floor(ix / LADO_DO_BLOCO));', `  const chave = Math.floor(iy / LADO_DO_BLOCO) * c.colunas + Math.floor(ix / LADO_DO_BLOCO);
   let base;
   if (c.ultimaChave === chave) base = c.ultimaBase;
   else { base = c.blocos.get(chave); c.ultimaChave = chave; c.ultimaBase = base; }`);
-fs.writeFileSync(`${trig}/fisica.js`,s);
+fs.writeFileSync(`${grade}/fisica.js`,s);
 s=sub(original,'    pontasDasParedes: pontasDasParedes(pista.paredes),','    pontasDasParedes: pontasDasParedes(pista.paredes), geometriaDasParedes: geometriaDasParedes(pista.paredes),');
 s=sub(s,'gradeDasParedes: p.gradeDasParedes, pontasDasParedes: p.pontasDasParedes, ladoDasParedes: p.ladoDasParedes,','gradeDasParedes: p.gradeDasParedes, pontasDasParedes: p.pontasDasParedes, geometriaDasParedes: p.geometriaDasParedes, ladoDasParedes: p.ladoDasParedes,');
 s=sub(s,'let ACHADOS = new Float64Array(4 * 64);', `function geometriaDasParedes(paredes) {

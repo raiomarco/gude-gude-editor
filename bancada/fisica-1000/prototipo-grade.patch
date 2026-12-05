@@ -1,0 +1,14 @@
+--- a/fisica.js
++++ b/fisica.js
+@@ -314,7 +314,10 @@
+ }
+ function indiceDaCelula(c, i, j) {
+   const ix = i + c.dx, iy = j + c.dy;
+-  const base = c.blocos.get(Math.floor(iy / LADO_DO_BLOCO) * c.colunas + Math.floor(ix / LADO_DO_BLOCO));
++  const chave = Math.floor(iy / LADO_DO_BLOCO) * c.colunas + Math.floor(ix / LADO_DO_BLOCO);
++  let base;
++  if (c.ultimaChave === chave) base = c.ultimaBase;
++  else { base = c.blocos.get(chave); c.ultimaChave = chave; c.ultimaBase = base; }
+   return base === undefined ? -1 : base + (iy % LADO_DO_BLOCO) * LADO_DO_BLOCO + (ix % LADO_DO_BLOCO);
+ }
+ const CELULAS_POR_PASSO = 250;   // (~1 ms; o Começo grande = ~30 passos)

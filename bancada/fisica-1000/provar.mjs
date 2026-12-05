@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
 const [base,...versoes]=process.argv.slice(2); if(!base||!versoes.length) throw Error('Informe base e versões');
 const dir=new URL('./',import.meta.url).pathname;
-versoes.push('/tmp/gude-f39-instrumentado');
 let falhas = 0;
 for(const versao of versoes) for(const sufixo of ['', '-extra','-estresse','-queda']) {
  const referencia=`${base}/bancada/referencia-d2f2987${sufixo}.json`;

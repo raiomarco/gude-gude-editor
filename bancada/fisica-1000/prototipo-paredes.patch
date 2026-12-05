@@ -1,0 +1,49 @@
+--- a/fisica.js
++++ b/fisica.js
+@@ -434,7 +434,7 @@
+   dados.preparo = {
+     grade, gradeDosPisos, gradeDosTurbos, gradeDosPortais: montarGradeDosPortais(pista.portais), celulas: montarCelulas({ pista, grade, gradeDosPisos }),
+     gradeDasParedes: montarGradeDasParedes(pista.paredes), faixaDaRampa: RAMPA.faixa,
+-    pontasDasParedes: pontasDasParedes(pista.paredes),
++    pontasDasParedes: pontasDasParedes(pista.paredes), geometriaDasParedes: geometriaDasParedes(pista.paredes),
+     narizes: (pista.zonas || []).filter((z) => z.nariz).map((z) => z.nariz.p),
+     // 1/−1 = rampa só desse lado, 0 = dos dois, 2 = nenhum
+     ladoDasParedes: Int8Array.from(pista.ladoDasParedes || pista.paredes.map(() => 0)),
+@@ -450,7 +450,7 @@
+   const sim = { RAPIER, mundo, pista, ajuste: a, semente: null, passos: 0, tempo: 0, largou: false, tempoDaLargada: null,
+                 bolinhas: [], chegaram: [], sairam: [], quedas: [], porteira: null, pecas: [],
+                 gradeDosPortais: p.gradeDosPortais, grade: p.grade, gradeDosPisos: p.gradeDosPisos, gradeDosTurbos: p.gradeDosTurbos,
+-                gradeDasParedes: p.gradeDasParedes, pontasDasParedes: p.pontasDasParedes, ladoDasParedes: p.ladoDasParedes,
++                gradeDasParedes: p.gradeDasParedes, pontasDasParedes: p.pontasDasParedes, geometriaDasParedes: p.geometriaDasParedes, ladoDasParedes: p.ladoDasParedes,
+                 narizes: p.narizes, celulas: p.celulas, paredeDaRoleta: p.paredeDaRoleta, canhoes: p.canhoes, funis: p.funis, temPinosNoFunil: p.temPinosNoFunil };
+   // Cada mundo põe as peças na MESMA ordem de antes (até os handles importam).
+   // Paredes: cápsulas (pontas redondas: sem quina na emenda) e postes: círculos
+@@ -792,6 +792,11 @@
+   paredes.forEach(([x1, y1, x2, y2], i) => { a[i * 4] = x1; a[i * 4 + 1] = y1; a[i * 4 + 2] = x2; a[i * 4 + 3] = y2; });
+   return a;
+ }
++function geometriaDasParedes(paredes) {
++  const a = new Float64Array(paredes.length * 3);
++  paredes.forEach(([x1, y1, x2, y2], i) => { const dx = x2 - x1, dy = y2 - y1; a[i * 3] = dx; a[i * 3 + 1] = dy; a[i * 3 + 2] = dx * dx + dy * dy || 1; });
++  return a;
++}
+ let ACHADOS = new Float64Array(4 * 64);
+ const EMPURRAO = [0, 0, Infinity];
+ // TRILHO (03/12, pedido do usuário: no corredor de 1 bolinha "as bolinhas
+@@ -814,14 +819,14 @@
+ function empurraoDasParedes(sim, x, y) {
+   const lista = sim.gradeDasParedes.get(Math.floor(x / CELULA_DAS_PAREDES) * 65536 + Math.floor(y / CELULA_DAS_PAREDES));
+   if (!lista) return null;
+-  const P = sim.pontasDasParedes, L = sim.ladoDasParedes, alcance = CONTATO + RAMPA.faixa;
++  const P = sim.pontasDasParedes, G = sim.geometriaDasParedes, L = sim.ladoDasParedes, alcance = CONTATO + RAMPA.faixa;
+   if (ACHADOS.length < lista.length * 4) ACHADOS = new Float64Array(lista.length * 4);
+   let f1 = 0, x1 = 0, y1 = 0, f2 = 0, x2 = 0, y2 = 0, n3 = 0, d1 = 0;
+   for (let q = 0; q < lista.length; q++) {
+     const i = lista[q] * 4, ax = P[i], ay = P[i + 1], bx = P[i + 2], by = P[i + 3];
+     // (longe da caixa do pedacinho: longe dele — o teste de baixo daria "continue")
+     if (x < (ax < bx ? ax : bx) - alcance || x > (ax > bx ? ax : bx) + alcance || y < (ay < by ? ay : by) - alcance || y > (ay > by ? ay : by) + alcance) continue;
+-    const dx = bx - ax, dy = by - ay, n = dx * dx + dy * dy || 1;
++    const j = lista[q] * 3, dx = G[j], dy = G[j + 1], n = G[j + 2];
+     const lado = L[lista[q]];
+     if (lado === 2) continue;   // (sem chão de verdade junto dela: sem rampa)
+     if (lado !== 0 && (dx * (y - ay) - dy * (x - ax)) * lado <= 0) continue;   // (do outro lado: sem rampa)
