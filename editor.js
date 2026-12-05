@@ -2851,9 +2851,9 @@ const caminhosGuardados = new WeakMap();
 function porPiso(caminho, q) {
   let a = 0;
   for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]);
-  const r = a < 0 ? [...q].reverse() : q;
-  caminho.moveTo(...r[0]);
-  for (let i = 1; i < r.length; i++) caminho.lineTo(...r[i]);
+  const invertido = a < 0, inicio = invertido ? q.length - 1 : 0, passo = invertido ? -1 : 1;
+  caminho.moveTo(q[inicio][0], q[inicio][1]);
+  for (let i = inicio + passo; i >= 0 && i < q.length; i += passo) caminho.lineTo(q[i][0], q[i][1]);
   caminho.closePath();
 }
 function porParede(caminho, [x1, y1, x2, y2]) {
@@ -2891,9 +2891,9 @@ export function caminhosDaPista(p) {
 function caminhoComCortes(pecas, donos, inserir) {
   const folhas = [], porDono = new Map(), vazio = new Path2D();
   for (let i = 0; i < pecas.length;) {
-    const dono = donos[i], original = new Path2D();
-    do { inserir(original, pecas[i++]); } while (i < pecas.length && donos[i] === dono);
-    const folha = { original, caminho: original, pai: null };
+    const de = i, dono = donos[i];
+    do { i++; } while (i < pecas.length && donos[i] === dono);
+    const folha = { de, ate: i, original: null, caminho: null, pai: null };
     if (!porDono.has(dono)) porDono.set(dono, []);
     porDono.get(dono).push(folha);
     folhas.push(folha);
@@ -2912,6 +2912,15 @@ function caminhoComCortes(pecas, donos, inserir) {
   const raiz = folhas.length ? montar(0, folhas.length, null) : null;
   function juntar(no) {
     if (no.caminho) return no.caminho;
+    // A primeira montagem já conhece o corte. As folhas caídas só ganham
+    // Path2D se voltarem e nenhum antepassado é montado duas vezes no corte.
+    if (!no.esquerda) {
+      if (!no.original) {
+        no.original = new Path2D();
+        for (let i = no.de; i < no.ate; i++) inserir(no.original, pecas[i]);
+      }
+      return no.caminho = no.original;
+    }
     const esquerda = juntar(no.esquerda), direita = juntar(no.direita);
     if (esquerda === vazio) return no.caminho = direita;
     if (direita === vazio) return no.caminho = esquerda;
@@ -2919,7 +2928,6 @@ function caminhoComCortes(pecas, donos, inserir) {
     caminho.addPath(direita);
     return no.caminho = caminho;
   }
-  if (raiz) juntar(raiz);
   return (caiu, voltou) => {
     function trocar(dono, retirar) {
       for (const folha of porDono.get(dono) || []) {
