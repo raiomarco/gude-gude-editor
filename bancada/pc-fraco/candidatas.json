@@ -1,0 +1,160 @@
+[
+  {
+    "id": "editor-setas",
+    "ref": "12f8857",
+    "casos": [
+      "setas"
+    ]
+  },
+  {
+    "id": "testar-ciclo",
+    "ref": "e09c23c",
+    "casos": [
+      "ciclo/cima4/1000/3d"
+    ]
+  },
+  {
+    "id": "funis-js",
+    "ref": "3cdfa50",
+    "casos": [
+      "funis/cima4/1000/simples"
+    ]
+  },
+  {
+    "id": "canhoes-fora",
+    "ref": "fb3eb13",
+    "casos": [
+      "perto/cima4/1000/3d"
+    ]
+  },
+  {
+    "id": "caminhos-simples-queda",
+    "ref": "b9a55de",
+    "casos": [
+      "queda/cima4/1000/simples"
+    ]
+  },
+  {
+    "id": "fases-dos-turbos",
+    "ref": "5334890",
+    "casos": [
+      "queda/cima4/1000/3d"
+    ]
+  },
+  {
+    "id": "queda-sombra",
+    "ref": "5b96bea",
+    "casos": [
+      "queda/cima4/1000/3d"
+    ]
+  },
+  {
+    "id": "codificar",
+    "ref": "54b7fcb",
+    "casos": [
+      "editor"
+    ]
+  },
+  {
+    "id": "pas-rapidas",
+    "ref": "104d7ba",
+    "casos": [
+      "nativo/cima4/1000/simples"
+    ],
+    "sobre": "0741412",
+    "arquivos": [
+      "fisica.js"
+    ]
+  },
+  {
+    "id": "leituras-rapier",
+    "ref": "4bb3dbb",
+    "casos": [
+      "nativo/cima4/1000/simples"
+    ]
+  },
+  {
+    "id": "grade-fina",
+    "ref": "4ca5115",
+    "casos": [
+      "abrir/cima4/1000/simples"
+    ]
+  },
+  {
+    "id": "preparar-pista",
+    "ref": "150ec5e",
+    "casos": [
+      "quente/cima4/1000/simples"
+    ]
+  },
+  {
+    "id": "ima-editor",
+    "ref": "036f20c",
+    "casos": [
+      "editor"
+    ]
+  },
+  {
+    "id": "montagem-editor",
+    "ref": "8b4d513",
+    "casos": [
+      "editor"
+    ]
+  },
+  {
+    "id": "queda-rampa",
+    "ref": "0d429dc",
+    "casos": [
+      "queda/cima4/1000/3d"
+    ]
+  },
+  {
+    "id": "desenho-cache",
+    "ref": "0ec5ed5",
+    "casos": [
+      "nativo/cima4/1000/3d"
+    ]
+  },
+  {
+    "id": "reuso-editor",
+    "ref": "234fb0b",
+    "casos": [
+      "editor",
+      "abrir/cima1/1000/simples"
+    ]
+  },
+  {
+    "id": "queda-ladrilhos",
+    "ref": "00f64b7",
+    "casos": [
+      "queda/cima4/1000/3d"
+    ],
+    "sobre": "0741412",
+    "arquivos": [
+      "desenho.js"
+    ]
+  },
+  {
+    "id": "diagnostico-testar",
+    "ref": "628d4e0",
+    "casos": [
+      "abrir/cima1/1000/simples"
+    ]
+  },
+  {
+    "id": "worker-testar",
+    "ref": "5047756",
+    "casos": [
+      "nativo/cima4/1000/simples",
+      "nativo/cima4/1000/3d"
+    ],
+    "worker": true
+  },
+  {
+    "id": "queda-piso",
+    "ref": "94d51fd",
+    "casos": [
+      "queda/cima4/1000/3d"
+    ]
+  }
+]
