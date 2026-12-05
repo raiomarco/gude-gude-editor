@@ -27,6 +27,21 @@ def comparar(tomadas, metrica):
         rodada.sort(key=lambda t: t["posicao"])
         if [t["id"] for t in rodada] != ordem or ordem[0] != ordem[-1] or ordem[0] != "base":
             raise ValueError("Ordem inesperada na rodada")
+        if metrica == "porQuadro":
+            if not rodada[0].get("entrelaçar"):
+                continue
+            inicio = rodada[0]["quadrosMs"]
+            fim = rodada[-1]["quadrosMs"]
+            bases.extend([len(inicio) * median(inicio), len(fim) * median(fim)])
+            for tomada in rodada[1:-1]:
+                relativos = [
+                    100 * (1 - 2 * ms / (a + b))
+                    for ms, a, b in zip(tomada["quadrosMs"], inicio, fim, strict=True)
+                    if a + b > 0
+                ]
+                if relativos:
+                    deltas[tomada["id"]].append(median(relativos))
+            continue
         if any(t[metrica] is None for t in rodada):
             continue
         inicial, final = rodada[0][metrica], rodada[-1][metrica]
@@ -34,7 +49,8 @@ def comparar(tomadas, metrica):
         for tomada in rodada[1:-1]:
             posicao = 0.5 if tomada.get("entrelaçar") else tomada["posicao"] / (len(ordem) - 1)
             controle = inicial + (final - inicial) * posicao
-            deltas[tomada["id"]].append(100 * (1 - tomada[metrica] / controle))
+            if controle > 0:
+                deltas[tomada["id"]].append(100 * (1 - tomada[metrica] / controle))
     return bases, deltas
 
 
@@ -45,7 +61,7 @@ def pct(valor, sinal=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arquivos", type=Path, nargs="+")
-    parser.add_argument("--metrica", choices=("paredeMs", "emitirMs", "flushMs", "cpuMs"), default="paredeMs")
+    parser.add_argument("--metrica", choices=("paredeMs", "emitirMs", "flushMs", "cpuMs", "porQuadro"), default="paredeMs")
     args = parser.parse_args()
     grupos = defaultdict(list)
     configs = {}
@@ -62,7 +78,7 @@ def main():
     print("| " + " | ".join(["---"] * len(cabecalho)) + " |")
     for chave, tomadas in sorted(grupos.items()):
         bases, ds = comparar(tomadas, args.metrica)
-        if not bases:
+        if not bases or not ds["aa"]:
             continue
         ruido = [abs(d) for d in ds["aa"]]
         celulas = [

@@ -28,16 +28,23 @@ const n = Number(process.env.F40_BOLINHAS || 1000);
 const rodadaInicial = Number(process.env.F40_RODADA || 1);
 const cpuRenderizador = process.env.F40_CPU_RENDERIZADOR;
 const entrelaçar = process.env.F40_PAREAMENTO === 'quadro';
+const replays = Number(process.env.F40_REPLAYS || 1);
 const w = Number(process.env.F40_LARGURA || 1280), h = Number(process.env.F40_ALTURA || 720);
-for (const valor of [pares, quadros, n, rodadaInicial, w, h]) {
+for (const valor of [pares, quadros, n, rodadaInicial, w, h, replays]) {
   assert(Number.isSafeInteger(valor) && valor > 0, 'A configuração numérica deve usar inteiros positivos');
 }
 assert(['pixel', 'nenhum'].includes(flush), 'F40_FLUSH deve ser pixel ou nenhum');
 assert(!cpuRenderizador || /^(?:[4-9]|1[01])$/.test(cpuRenderizador), 'CPU do renderizador fora de 4–11');
 assert(!entrelaçar || candidatas.length <= 1, 'Pareamento por quadro aceita até uma candidata');
+assert(entrelaçar || replays === 1, 'F40_REPLAYS requer pareamento por quadro');
 const ids = ['base', 'aa', ...candidatas];
 const base = process.env.F40_BASE;
 const emitir = x => console.log(JSON.stringify({ base, modo, perfil, ...x }));
+const mediana = valores => {
+  const ordem = valores.toSorted((a, b) => a - b);
+  const centro = Math.floor(ordem.length / 2);
+  return (ordem[centro] + ordem[Math.floor((ordem.length - 1) / 2)]) / 2;
+};
 
 const servidor = createServer((req, res) => {
   const nome = new URL(req.url, 'http://localhost').pathname;
@@ -104,7 +111,7 @@ try {
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const threadTicks = await cdp.send('Performance.enable', { timeDomain: 'threadTicks' }).then(() => true, () => false);
   emitir({ tipo: 'config', chromium: browser.version(), node: process.version, canvas, raster, renderer, memoryMax,
-    cpu: '4-11', cpuRenderizador, entrelaçar, taxa: 4, threadTicks, pista, n, w, h, quadros, flush, refazer, fita,
+    cpu: '4-11', cpuRenderizador, entrelaçar, replays, taxa: 4, threadTicks, pista, n, w, h, quadros, flush, refazer, fita,
     inicio: new Date().toISOString() });
   for (const id of ids) {
     await p.evaluate(id => { f40Criar(id); f40Fila(); f40Liberar(); }, id);
@@ -112,13 +119,25 @@ try {
   for (let rodada = rodadaInicial; rodada < rodadaInicial + pares; rodada++) {
     if (entrelaçar) {
       const ordem = ['base', 'aa', ...candidatas, 'base'];
-      await cdp.send('HeapProfiler.collectGarbage');
       const inicio = process.hrtime.bigint();
-      const resultados = await p.evaluate(({ ordem, rodada }) => f40Entrelaçar(ordem, rodada), { ordem, rodada });
+      const resultados = [];
+      for (let repeticao = 0; repeticao < replays; repeticao++) {
+        await cdp.send('HeapProfiler.collectGarbage');
+        const tomadas = await p.evaluate(({ ordem, giro }) => f40Entrelaçar(ordem, giro),
+          { ordem, giro: rodada + repeticao });
+        resultados.push(tomadas);
+        emitir({ tipo: 'repeticao', rodada, repeticao: repeticao + 1, ordem, tomadas, carga: loadavg()[0] });
+      }
       assert.deepEqual(erros, []);
       const loteMs = Number(process.hrtime.bigint() - inicio) / 1e6;
-      for (const [posicao, tempos] of resultados.entries()) {
-        emitir({ tipo: 'tomada', rodada, id: ordem[posicao], posicao, ordem, entrelaçar, ...tempos, loteMs, cpuMs: null, carga: loadavg()[0] });
+      for (const [posicao, id] of ordem.entries()) {
+        const amostras = resultados.map(resultado => resultado[posicao]);
+        const quadrosMs = amostras[0].quadrosMs.map((_, i) => mediana(amostras.map(tempos => tempos.quadrosMs[i])));
+        const paredeMs = quadrosMs.reduce((soma, ms) => soma + ms, 0);
+        const emitirMs = mediana(amostras.map(tempos => tempos.emitirMs));
+        const flushMs = mediana(amostras.map(tempos => tempos.flushMs));
+        emitir({ tipo: 'tomada', rodada, id, posicao, ordem, entrelaçar, emitirMs, flushMs, paredeMs, quadrosMs, amostras,
+          loteMs, cpuMs: null, carga: loadavg()[0] });
       }
       continue;
     }

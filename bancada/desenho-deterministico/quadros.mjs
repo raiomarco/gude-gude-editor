@@ -118,11 +118,12 @@ export async function preparar({ base, ids, pista, n, quadros, w, h, flush, refa
   const ctx = criarTela();
   const pixel = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
 
-  function criarTomada(id, ctx) {
+  function criarTomada(id, ctx, guardarQuadros = false) {
     const D = modulos.get(id);
     const { canvas } = ctx;
     const desenho = D.criarDesenho(p, { ...D.VISUAL_PADRAO, tema: p.tema });
     const reproduzir = criarReprodutor(p, n);
+    const quadrosMs = [];
     let emitirMs = 0, flushMs = 0;
     return {
       desenhar(i, quadro) {
@@ -141,8 +142,9 @@ export async function preparar({ base, ids, pista, n, quadros, w, h, flush, refa
         const t2 = relogio();
         emitirMs += t1 - t0;
         flushMs += t2 - t1;
+        if (guardarQuadros) quadrosMs.push(t2 - t0);
       },
-      tempos: () => ({ emitirMs, flushMs, paredeMs: emitirMs + flushMs }),
+      tempos: () => ({ emitirMs, flushMs, paredeMs: emitirMs + flushMs, ...(guardarQuadros && { quadrosMs }) }),
       liberar() {
         D.liberarDesenho(desenho);
         ctx.reset();
@@ -178,7 +180,7 @@ export async function preparar({ base, ids, pista, n, quadros, w, h, flush, refa
   };
   window.f40Entrelaçar = (ids, rodada) => {
     const telas = ids.map(() => criarTela(true));
-    const tomadas = ids.map((id, i) => criarTomada(id, telas[i]));
+    const tomadas = ids.map((id, i) => criarTomada(id, telas[i], true));
     try {
       return reproduzirQuadros(tomadas, rodada);
     } finally {
