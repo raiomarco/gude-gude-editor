@@ -13,7 +13,7 @@ if [[ $modo != provas ]]; then
 fi
 if [[ $modo == tempo ]]; then exit; fi
 "$executar" validar "$F45_TEMP/otimizada-rgba.jsonl" a-1 a-2 b-1 b-2
-F44_ALVOS=fix-otimizado,fix-otimizado-com-worker \
+F44_ALVOS=fix-otimizado,fix-otimizada-com-worker \
   "$executar" telas "$F45_TEMP/otimizada-telas.jsonl" a-1 a-2 b-1 b-2
 python3 -I - "$F45_TEMP/otimizada-rgba.jsonl" "$F45_TEMP/otimizada-telas.jsonl" <<'PY'
 import json
