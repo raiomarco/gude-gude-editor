@@ -707,8 +707,8 @@ const NADA = new Set();
 // (com MARGEM_DO_RECORTE de folga, mais que a altura e a espessura de tudo):
 // o que fica de fora não aparece na tela, então o quadro sai igual.
 const RECORTE = 1024, MARGEM_DO_RECORTE = 500;
-// Roleta e canhão deixam o pincel configurado (ponta, espessura, cor...) para
-// o que vem depois, então o que fica fora da tela passa pelo MESMO código num
+// A roleta deixa o pincel configurado (ponta, espessura, cor...) para
+// o que vem depois, então a que fica fora da tela passa pelo MESMO código num
 // "pincel cego": as configurações valem, mas nada é pintado — assim o
 // desenho seguinte sai exatamente como antes do recorte.
 const SO_PINTA = new Set(["fill", "stroke", "fillRect", "strokeRect", "clearRect", "drawImage", "fillText", "strokeText", "putImageData", "clip",
@@ -826,7 +826,10 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     if (tremorDoQuadro) for (const t of pista.turbos) if (tremorDoQuadro.has(t.bloco) && !(caidos && caidos.has(t.bloco))) comTremor(ctx, t.bloco, () => desenharTurbos(ctx, [t], agora, vis, d));
   }
   for (const c of pista.canhoes || []) {
-    if (caidos && caidos.has(c.bloco)) continue; const L = c.velocidade * 30 * c.duracao; desenharPouso(d, rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400) ? ctx : pincelCego(ctx), c); }
+    if (caidos && caidos.has(c.bloco)) continue;
+    const L = c.velocidade * 30 * c.duracao;
+    if (rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400)) desenharPouso(d, ctx, c);
+  }
   // PORTAL: o lado de trás do portão azul e a sombra do rosa (embaixo das bolinhas)
   if (pista.portais && pista.portais.length) desenharPortais(ctx, d, alto, agora, vis, "atras", caidos, queda, cam.zoom);
   if (antesDasBolinhas) { ctx.save(); antesDasBolinhas(ctx); ctx.restore(); }
@@ -1017,10 +1020,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   // menos de CANHAO_SEM_2X canhões na tela — hoje 0 = nunca
   canhoesNaTela = (pista.canhoes || []).filter((c) => rec.perto(c.de[0], c.de[1], 500)).length;
   for (const c of [...(pista.canhoes || [])].sort((p1, p2) => profundidade(p1) - profundidade(p2))) {
-    let disparo = Infinity;
-    // (o clarão é só do canhão que atirou: antes todos piscavam juntos — visto pelo usuário, 30/11)
-    for (const [b] of voando) if (b.voo.canhao === c) disparo = Math.min(disparo, sim.passos + fracao - b.voo.inicio);
-    const pincel = rec.perto(c.de[0], c.de[1], 500) ? ctx : pincelCego(ctx);
+    const naTela = rec.perto(c.de[0], c.de[1], 500);
     // (QUEDA DE BLOCOS: treme com o bloco; caído, some em FADE_DO_CANHAO s)
     let sumindo = 1;
     if (caidos && caidos.has(c.bloco)) {
@@ -1028,9 +1028,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       if (sumindo <= 0) continue;
     }
     const tremor = tremorDoQuadro && tremorDoQuadro.get(c.bloco);
-    pincel.save();
-    if (tremor) pincel.translate(tremor[0], tremor[1]);
-    if (sumindo < 1) pincel.globalAlpha = sumindo;
+    ctx.save();
+    if (tremor) ctx.translate(tremor[0], tremor[1]);
+    if (sumindo < 1) ctx.globalAlpha = sumindo;
     // (a bolinha dele que ainda não saiu para o lado da câmera fica atrás do
     // corpo: de costas = todas, pois vão para longe; de frente = só as que
     // ainda estão dentro do cano, antes da boca)
@@ -1038,6 +1038,13 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     const boca = c.de[0] * lx + c.de[1] * ly, fundo = (c.de[0] - c.dir[0] * 200) * lx + (c.de[1] - c.dir[1] * 200) * ly;
     const limite = Math.max(boca, fundo);
     for (const v of voando) if (v[0].voo.canhao === c && v[1] * lx + v[2] * ly <= limite) { desenharVoando(...v); jaDesenhadas.add(v[0]); }
+    // DESEMPENHO (05/12): a bolinha pode estar na tela com o canhão de fora.
+    // Mantém o tremor e a ordem dela. O restore guarda o pincel do quadro,
+    // então de fora o corpo e o clarão podem pular todo o trabalho.
+    if (!naTela) { ctx.restore(); continue; }
+    let disparo = Infinity;
+    // (o clarão é só do canhão que atirou: antes todos piscavam juntos — visto pelo usuário, 30/11)
+    for (const [b] of voando) if (b.voo.canhao === c) disparo = Math.min(disparo, sim.passos + fracao - b.voo.inicio);
     // (as bolinhas da esteira que estão ENTRANDO: o canhão as desenha de novo
     // dentro da abertura — pedido do usuário, 30/11: pareciam passar por baixo)
     const dentro = (g, ok) => {
@@ -1052,10 +1059,10 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       g.globalAlpha = 1;
     };
     if (deCostas) {
-      desenharCanhao(pincel, c, d, alto, disparo, "clarao");
-      desenharCanhao(pincel, c, d, alto, disparo, "corpo", false, dentro);
-    } else desenharCanhao(pincel, c, d, alto, disparo, null, false, dentro);
-    pincel.restore();
+      desenharCanhao(ctx, c, d, alto, disparo, "clarao");
+      desenharCanhao(ctx, c, d, alto, disparo, "corpo", false, dentro);
+    } else desenharCanhao(ctx, c, d, alto, disparo, null, false, dentro);
+    ctx.restore();
   }
   // CHOQUE NO AR: o pulso leve onde a destacada pousou (0,5 s)
   {
