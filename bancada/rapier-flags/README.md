@@ -33,7 +33,50 @@ Em 05/12/2026 no surge (Core i9-13980HX), Node 26.13.1 e V8 14.6.202.34, com o c
 
 A tabela usa a mediana das cinco médias em ms/passo. O ganho pareado é a mediana de `100 × (1 − B / média(A, AA))`. A/A usa a mediana e o máximo de `abs(100 × (AA/A − 1))`. As tomadas usam a assinatura rápida da F39 (`b84dcec1`, `872cf73c` e `71a79a48`). A prova independente usa o conferidor e os mesmos quatro arquivos `referencia-d2f2987*.json` da F39, com 8 casos oficiais, 9 extras, 10 de estresse e 16 de queda. Ela compara os checkpoints intermediários, a assinatura final, os contadores e os registros da queda. Os grupos rodam nas CPUs 20–23 com `nice`.
 
-<!-- RESULTADOS -->
+## Resultados na otimizado-2.7
+
+Cada célula mostra ms/passo e, entre parênteses, o ganho mediano contra
+os controles do mesmo bloco. A linha do publicado agrega 40 tomadas por
+pista. As demais linhas mostram cinco tomadas por pista, com os dois
+controles de compilação explícitos repetindo o binário da recompilação.
+
+| Variante | Prova | Maratona | Grande Prêmio | Funis |
+| --- | --- | --- | --- | --- |
+| Publicado (A/AA) | 43/43 | 10,549 | 8,479 | 10,629 |
+| Recompilado, `-O4 --dce` | 43/43 | 11,834 (+4,4%) | 9,912 (−4,6%) | 12,069 (+2,9%) |
+| `opt-level=3` explícito | 43/43 | 11,834 (+4,4%) | 9,912 (−4,6%) | 12,069 (+2,9%) |
+| `codegen-units=1` explícito | 43/43 | 11,834 (+4,4%) | 9,912 (−4,6%) | 12,069 (+2,9%) |
+| `-O3 --dce` | 43/43 | 13,472 (+1,1%) | 10,425 (−8,0%) | 11,929 (−7,0%) |
+| `-O3 --dce --converge` | 43/43 | 9,687 (+9,1%) | 9,899 (+8,9%) | 10,025 (+7,4%) |
+| `-O4 --dce --converge` | 43/43 | 10,503 (+1,5%) | 8,547 (+7,4%) | 11,570 (+4,1%) |
+| `panic=abort` | 43/43 | 11,918 (−0,4%) | 8,562 (+7,1%) | 10,704 (+1,0%) |
+| `lto=fat` | 43/43 | 9,013 (−3,5%) | 8,095 (−5,7%) | 9,708 (+6,0%) |
+| `bulk-memory` | 43/43 | 9,625 (−1,1%) | 6,994 (+4,0%) | 10,301 (+17,6%) |
+| `nontrapping-fptoint` | 43/43 | 10,758 (−7,5%) | 7,306 (+7,2%) | 8,962 (+9,5%) |
+| As quatro features WASM | 43/43 | 9,239 (−6,8%) | 7,297 (+3,1%) | 10,160 (+3,2%) |
+
+A/A em diferenças percentuais absolutas (mediana / máximo). O controle
+dedicado faz tomadas consecutivas. Nos demais blocos a segunda tomada do
+publicado vem depois dos candidatos.
+
+| Série A/A | Maratona | Grande Prêmio | Funis |
+| --- | --- | --- | --- |
+| aa.jsonl | 10,4% / 25,0% | 5,5% / 8,7% | 2,9% / 9,7% |
+| tomadas-1.jsonl | 7,3% / 16,7% | 5,4% / 38,8% | 6,1% / 18,1% |
+| tomadas-2.jsonl | 7,9% / 35,0% | 18,5% / 49,3% | 8,5% / 37,7% |
+| tomadas-3.jsonl | 6,3% / 22,5% | 4,0% / 24,4% | 5,5% / 17,6% |
+| Total | 7,2% / 35,0% | 7,8% / 49,3% | 5,5% / 37,7% |
+
+Houve 65 amostras com mais de 30% de ocupação prévia da CPU entre as 255
+tomadas da matriz e do A/A dedicado. Todas as tomadas entraram nos cálculos.
+Para indicar candidato à repetição, comparei o ganho mediano com o A/A
+mediano da mesma série e procurei pelo menos quatro pares favoráveis em
+uma pista. A repetição na v2.7 pura serve para distinguir um ganho
+reproduzível de um resultado da carga compartilhada.
+
+[Controle A/A](aa.jsonl) · [Série 1](tomadas-1.jsonl) ·
+[Série 2](tomadas-2.jsonl) · [Série 3](tomadas-3.jsonl) ·
+[Resumidor](resumir.mjs) · [Conferência de física](provar.mjs)
 
 ## Repetição com a v2.7 pura
 
@@ -50,7 +93,11 @@ Por isso ele foi testado outra vez sobre `0741412`, trocando só o base64.
 
 Os ganhos da Maratona e de Funis ficaram dentro do A/A da repetição.
 O Grande Prêmio ficou mais lento nos cinco pares. O candidato foi
-descartado para o rascunho. [45 tomadas na v2.7](tomadas-v27.jsonl)
+descartado para o rascunho. Na mesma base, ele também passou nos 43 casos. [45 tomadas na v2.7](tomadas-v27.jsonl) · [Prova na v2.7](provas-v27.jsonl)
+
+No terceiro painel, `bulk-memory` ganhou em quatro pares de Funis (mediana de 17,6%, A/A de 5,5%). `nontrapping-fptoint` ganhou em quatro pares tanto de Funis (9,5%, A/A de 5,5%) como do Grande Prêmio (7,2%, A/A de 4,0%). Os dois foram incluídos em um mesmo painel de confirmação sobre `0741412`. [Tomadas do piloto de confirmação](tomadas-v27-piloto.jsonl)
+
+<!-- CONFIRMACAO -->
 
 ## Reproduzir
 
