@@ -48,10 +48,11 @@ const portais = [];
 for (let i = 0; i < (sim.portadas?.length ?? 0); i += 3) {
   portais.push(sim.portadas.slice(i, i + 3)); // [bolinha, passo, bloco azul]
 }
+const chegadas = sim.chegaram.map(b => [b.id, b.tempo]).sort((a, b) => a[1] - b[1]);
 console.log(JSON.stringify({
   pista: id, variante, modo, bolinhas: quantas, passos: sim.passos, limite,
   cortes: agenda ? [...agenda.caidos] : [],
-  chegadas: sim.chegaram.map(b => [b.id, b.tempo]), saidas: sim.sairam.map(b => b.id),
+  chegadas, saidas: sim.sairam.map(b => b.id),
   quedas: sim.quedas.map(({ id, passo }) => [id, passo]), portais, assinatura: F.assinatura(sim),
 }));
 F.liberar(sim);
