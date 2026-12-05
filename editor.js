@@ -2848,27 +2848,121 @@ function conferirCampo(an) {
 //      tela, é barato). A ordem do desenho continua a mesma (chão, destaques,
 //      turbos, paredes...).
 const caminhosGuardados = new WeakMap();
+function porPiso(caminho, q) {
+  let a = 0;
+  for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]);
+  const r = a < 0 ? [...q].reverse() : q;
+  caminho.moveTo(...r[0]);
+  for (let i = 1; i < r.length; i++) caminho.lineTo(...r[i]);
+  caminho.closePath();
+}
+function porParede(caminho, [x1, y1, x2, y2]) {
+  caminho.moveTo(x1, y1); caminho.lineTo(x2, y2);
+}
+function porPoste(caminho, [x, y, r]) {
+  caminho.moveTo(x + r, y); caminho.arc(x, y, r, 0, Math.PI * 2);
+}
+function caminhoDoObstaculo(o) {
+  const caminho = new Path2D();
+  o.forEach((q, i) => (i ? caminho.lineTo(...q) : caminho.moveTo(...q)));
+  caminho.closePath();
+  return caminho;
+}
 export function caminhosDaPista(p) {
   let c = caminhosGuardados.get(p);
   if (c) return c;
   const pisos = new Path2D();
   // (todos no MESMO sentido — 02/12, ENCONTRO DE PISTAS: pisos de sentidos
   // contrários se sobrepondo se anulavam no preenchimento e ficava um buraco)
-  for (const q of p.pisos) {
-    let a = 0;
-    for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]);
-    const r = a < 0 ? [...q].reverse() : q;
-    pisos.moveTo(...r[0]); for (let i = 1; i < r.length; i++) pisos.lineTo(...r[i]); pisos.closePath();
-  }
+  for (const q of p.pisos) porPiso(pisos, q);
   // (os obstáculos, cada um no seu caminho, como antes: um preenchimento por obstáculo)
-  const obstaculos = p.obstaculos.map((o) => { const g = new Path2D(); o.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); g.closePath(); return g; });
+  const obstaculos = p.obstaculos.map(caminhoDoObstaculo);
   const paredes = new Path2D();
-  for (const [x1, y1, x2, y2] of p.paredes) { paredes.moveTo(x1, y1); paredes.lineTo(x2, y2); }
+  for (const parede of p.paredes) porParede(paredes, parede);
   const postes = new Path2D();
-  for (const [x, y, r] of p.postes) { postes.moveTo(x + r, y); postes.arc(x, y, r, 0, Math.PI * 2); }
+  for (const poste of p.postes) porPoste(postes, poste);
   c = { pisos, obstaculos, paredes, postes };
   caminhosGuardados.set(p, c);
   return c;
+}
+// Cada folha guarda um trecho consecutivo do mesmo bloco. Ao cair um
+// bloco, só os antepassados desses trechos precisam juntar caminhos de novo.
+// A ordem dos subcaminhos e os preenchimentos continuam os mesmos.
+function caminhoComCortes(pecas, donos, inserir) {
+  const folhas = [], porDono = new Map(), vazio = new Path2D();
+  for (let i = 0; i < pecas.length;) {
+    const dono = donos[i], original = new Path2D();
+    do { inserir(original, pecas[i++]); } while (i < pecas.length && donos[i] === dono);
+    const folha = { original, caminho: original, pai: null };
+    if (!porDono.has(dono)) porDono.set(dono, []);
+    porDono.get(dono).push(folha);
+    folhas.push(folha);
+  }
+  function montar(de, ate, pai) {
+    if (ate - de === 1) {
+      folhas[de].pai = pai;
+      return folhas[de];
+    }
+    const no = { pai, caminho: null };
+    const meio = (de + ate) >>> 1;
+    no.esquerda = montar(de, meio, no);
+    no.direita = montar(meio, ate, no);
+    return no;
+  }
+  const raiz = folhas.length ? montar(0, folhas.length, null) : null;
+  function juntar(no) {
+    if (no.caminho) return no.caminho;
+    const esquerda = juntar(no.esquerda), direita = juntar(no.direita);
+    if (esquerda === vazio) return no.caminho = direita;
+    if (direita === vazio) return no.caminho = esquerda;
+    const caminho = new Path2D(esquerda);
+    caminho.addPath(direita);
+    return no.caminho = caminho;
+  }
+  if (raiz) juntar(raiz);
+  return (caiu, voltou) => {
+    function trocar(dono, retirar) {
+      for (const folha of porDono.get(dono) || []) {
+        folha.caminho = retirar ? vazio : folha.original;
+        for (let no = folha.pai; no && no.caminho; no = no.pai) no.caminho = null;
+      }
+    }
+    for (const id of caiu) trocar(id, true);
+    for (const id of voltou) trocar(id, false);
+    return raiz ? juntar(raiz) : vazio;
+  };
+}
+
+export function prepararRecorteDoSimples(pista) {
+  const tipos = [
+    ["pisos", "blocoDoPiso", porPiso],
+    ["paredes", "blocoDaParede", porParede],
+    ["postes", "blocoDoPoste", porPoste],
+  ].map(([tipo, dono, inserir]) => ({ tipo, dono, caminho: caminhoComCortes(pista[tipo], pista[dono], inserir) }));
+  const obstaculos = pista.obstaculos.map(caminhoDoObstaculo);
+  let anteriores = new Set(), atual = pista;
+  return (caidos) => {
+    if (!caidos) caidos = new Set();
+    const caiu = [...caidos].filter(id => !anteriores.has(id));
+    const voltou = [...anteriores].filter(id => !caidos.has(id));
+    if (!caiu.length && !voltou.length) return atual;
+    anteriores = new Set(caidos);
+    // A camada precisa ver uma pista nova a cada corte. Assim mantém a
+    // espera e o limite de tamanho usados no desenho sem recorte.
+    const recorte = { ...pista }, caminhos = {};
+    for (const { tipo, dono, caminho } of tipos) {
+      recorte[tipo] = pista[tipo].filter((_, i) => !caidos.has(pista[dono][i]));
+      caminhos[tipo] = caminho(caiu, voltou);
+    }
+    recorte.obstaculos = pista.obstaculos.filter((_, i) => !caidos.has(pista.blocoDoObstaculo[i]));
+    caminhos.obstaculos = obstaculos.filter((_, i) => !caidos.has(pista.blocoDoObstaculo[i]));
+    for (const tipo of ["turbos", "portais", "saidasDePortal", "bumpers", "caixas", "funis", "canhoes"]) {
+      recorte[tipo] = pista[tipo].filter(p => !caidos.has(p.bloco));
+    }
+    if (!caidos.size) return atual = pista;
+    caminhosGuardados.set(recorte, caminhos);
+    return atual = recorte;
+  };
 }
 export function desenharChaoDaPista(g, c, paleta) {
   g.lineJoin = "round"; g.lineCap = "round";
