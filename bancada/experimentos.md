@@ -75,3 +75,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 26. (feito, F48: sem ganho; preço estrutural) Recuperar o custo da otimizado corrigida (postes subpixel +24%, rampa +19% na Cima4 DPR 1) com RGBA idêntico na RTX e em software.
 27. (feito, F49: cache no arrasto, ganho moderado; falta RTX) Arrasto de peça no editor em PC fraco (~23 FPS; montagem 43–45% do JS): montagem incremental com análise, avisos, código e RGBA idênticos.
 28. (feito, F50/F50b: publicado na otimizado e na página) F50: prova RTX de `fix/otimizado-arrasto` (e do rascunho `pr/editor-cache-arrasto`) e integração na otimizado-2.7 e na página; puxar quando a F47 liberar a GPU.
+29. (em voo, F51) Medição oficial nova da otimizado-2.7 com imagem idêntica (c346370) contra a v2.7: física, desenho do Testar (surge, A, B), editor; tabela para o Felps.
