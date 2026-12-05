@@ -2985,6 +2985,60 @@ export function fazerCamadas() {
 const camadasDoEditor = fazerCamadas();
 // Uma nova análise reinicia a espera da camada, mesmo com a geometria reaproveitada.
 const camadasDaPista = (p, paleta, agora) => camadasDoEditor(p, paleta, rascunho.tema, cam.zoom, dpr, agora, analise);
+const marcasDeConexao = new WeakMap();
+function marcasDaPista(analise) {
+  const guardadas = marcasDeConexao.get(analise);
+  if (guardadas) return guardadas;
+  const ocupadas = new Set();
+  for (const [a, b, i, j] of analise.ligacoes || []) {
+    ocupadas.add(`${a}:s${i}`);
+    ocupadas.add(`${b}:e${j}`);
+  }
+  const marcas = [];
+  function guardar(pontas, id, saida) {
+    const cor = saida ? "#fb923c" : "#6ee7a8";
+    for (const [i, ponta] of pontas.entries()) {
+      if (!ponta) continue;
+      const ligada = ocupadas.has(`${id}:${saida ? "s" : "e"}${i}`);
+      const [x, y] = ponta.p;
+      if (ligada) {
+        if (saida) marcas.push({ x, y, ponto: true });
+        continue;
+      }
+      const seno = Math.sin(ponta.t), cosseno = Math.cos(ponta.t);
+      marcas.push({ x, y, ponto: false, seno, cosseno, metade: ponta.W / 2, cor });
+    }
+  }
+  for (const b of analise.pista.blocos) {
+    guardar(b.entradas, b.id, false);
+    guardar(b.saidas, b.id, true);
+  }
+  marcasDeConexao.set(analise, marcas);
+  return marcas;
+}
+function desenharConexoes(ctx, analise, zoom, dpr, w, h, origemX, origemY) {
+  const z = zoom * dpr, r = 9 / zoom, linha = Math.max(5, 3 / zoom);
+  // A margem inclui raio da marca, ponta da seta, ponta redonda do traço
+  // e uma folga de antialiasing. Na borda, o Canvas faz o corte de sempre.
+  const x1 = -origemX / z, y1 = -origemY / z, x2 = (w - origemX) / z, y2 = (h - origemY) / z;
+  const folga = 2 / z;
+  for (const marca of marcasDaPista(analise)) {
+    const { x, y } = marca;
+    const margem = (marca.ponto ? r * 0.45 : Math.max(marca.metade + linha / 2, r * 2.2)) + folga;
+    if (x + margem < x1 || x - margem > x2 || y + margem < y1 || y - margem > y2) continue;
+    if (marca.ponto) {
+      ctx.fillStyle = "rgba(110, 231, 168, 0.8)";
+      ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, Math.PI * 2); ctx.fill();
+      continue;
+    }
+    const { seno, cosseno, metade, cor } = marca, nx = -seno, ny = cosseno;
+    ctx.strokeStyle = cor; ctx.lineWidth = linha;
+    ctx.beginPath(); ctx.moveTo(x + nx * metade, y + ny * metade); ctx.lineTo(x - nx * metade, y - ny * metade); ctx.stroke();
+    ctx.fillStyle = cor;
+    ctx.beginPath(); ctx.moveTo(x + cosseno * r * 2.2, y + seno * r * 2.2);
+    ctx.lineTo(x + nx * r, y + ny * r); ctx.lineTo(x - nx * r, y - ny * r); ctx.closePath(); ctx.fill();
+  }
+}
 function quadro(agora = performance.now()) {
   if (!aberto || !rascunho || $("ed-construcao").hidden || $("editor").hidden) return;
   andarComAsTeclas(agora);
@@ -3104,22 +3158,7 @@ function quadro(agora = performance.now()) {
     if (p.porteira) { ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = Math.max(12, minimo * 2); ctx.beginPath(); ctx.moveTo(p.porteira[0], p.porteira[1]); ctx.lineTo(p.porteira[2], p.porteira[3]); ctx.stroke(); }
     // As conexões: soltas bem à vista (entrada verde, saída laranja, com a
     // direção); encaixadas, um pontinho
-    const ocupadas = new Set();
-    for (const [a, b, i, j] of analise.ligacoes || []) { ocupadas.add(`${a}:s${i}`); ocupadas.add(`${b}:e${j}`); }
-    const r = 9 / cam.zoom;
-    for (const b of p.blocos) {
-      const todas = [...b.entradas.map((k, j) => [k, `${b.id}:e${j}`, "#6ee7a8"]), ...b.saidas.map((k, i) => [k, `${b.id}:s${i}`, "#fb923c"])];
-      for (const [k, chave, cor] of todas) {
-        if (!k) continue;
-        const [x, y] = k.p;
-        if (ocupadas.has(chave)) { if (chave.includes(":s")) { ctx.fillStyle = "rgba(110, 231, 168, 0.8)"; ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, Math.PI * 2); ctx.fill(); } continue; }
-        const nx = -Math.sin(k.t), ny = Math.cos(k.t), m = k.W / 2;
-        ctx.strokeStyle = cor; ctx.lineWidth = Math.max(5, 3 / cam.zoom);
-        ctx.beginPath(); ctx.moveTo(x + nx * m, y + ny * m); ctx.lineTo(x - nx * m, y - ny * m); ctx.stroke();
-        ctx.fillStyle = cor;
-        ctx.beginPath(); ctx.moveTo(x + Math.cos(k.t) * r * 2.2, y + Math.sin(k.t) * r * 2.2); ctx.lineTo(x + nx * r, y + ny * r); ctx.lineTo(x - nx * r, y - ny * r); ctx.closePath(); ctx.fill();
-      }
-    }
+    desenharConexoes(ctx, analise, cam.zoom, dpr, w, h, w / 2 - cam.x * z, h / 2 - cam.y * z);
     if (setas.length) {
       // (de longe, uma seta a cada 2, 4, 8... pontos da grade, e maior: sempre
       // ~30 px na tela entre elas — antes a pista toda virava uma mancha amarela)
