@@ -1,0 +1,69 @@
+--- a/desenho.js
++++ b/desenho.js
+@@ -1971,16 +1971,37 @@
+     ctx.clip(f.comLado, "nonzero");
+     pintarCenario(d, ctx, alto, caixa);
+     ctx.translate(ox, oy);
+-    desenharLadrilhos(d, ctx, z, dpr, caixa);
++    const margem = 3 / z;
++    const recorte = {
++      x1: Math.max(vis.x1, f.caixa.x1) - ox - margem,
++      y1: Math.max(vis.y1, f.caixa.y1) - oy - margem,
++      x2: Math.min(vis.x2, f.caixa.x2) - ox + margem,
++      y2: Math.min(vis.y2, f.caixa.y2) - oy + margem,
++    };
++    desenharLadrilhos(d, ctx, z, dpr, caixa, recorte);
+     ctx.fillStyle = `rgba(239, 68, 68, ${(0.2 + 0.5 * forca).toFixed(3)})`;
+     ctx.fill(f.comLado);   // (o topo e a base/lateral ficam vermelhos juntos)
+     ctx.restore();
+   }
+ }
+-function copiarLadrilho(ctx, t, z) {
+-  // passa 1 px da tela de cada lado (a borda tem o desenho de verdade): sem fresta entre ladrilhos
++function copiarLadrilho(ctx, t, z, recorte) {
++  // Mantém a borda original nas emendas e guarda margem para a amostragem.
+   const e = Math.min(BORDA, t.S / z), u = e / t.S;
+-  ctx.drawImage(t.canvas, BORDA - e, BORDA - e, LADRILHO + 2 * e, LADRILHO + 2 * e, t.i * t.W - u, t.j * t.W - u, t.W + 2 * u, t.W + 2 * u);
++  const x = t.i * t.W - u, y = t.j * t.W - u;
++  const lado = LADRILHO + 2 * e, origem = BORDA - e;
++  if (recorte) {
++    const a = Math.max(0, Math.floor((recorte.x1 - x) * t.S) - 4);
++    const b = Math.max(0, Math.floor((recorte.y1 - y) * t.S) - 4);
++    const c = Math.min(lado, Math.ceil((recorte.x2 - x) * t.S) + 4);
++    const d = Math.min(lado, Math.ceil((recorte.y2 - y) * t.S) + 4);
++    if (a >= c || b >= d) return;
++    if (a || b || c !== lado || d !== lado) {
++      ctx.drawImage(t.canvas, origem + a, origem + b, c - a, d - b,
++        x + a / t.S, y + b / t.S, (c - a) / t.S, (d - b) / t.S);
++      return;
++    }
++  }
++  ctx.drawImage(t.canvas, origem, origem, lado, lado, x, y, t.W + 2 * u, t.W + 2 * u);
+ }
+ // A PISTA TODA GUARDADA (03/12, pedido do usuário: no modo M, a troca para a
+ // cena da pista toda travava 100–220 ms a cada ~17 s numa pista de 199 blocos —
+@@ -2025,7 +2046,7 @@
+   g.getImageData(0, 0, 1, 1);
+   return d.ladrilhosFixos.size;
+ }
+-function desenharLadrilhos(d, ctx, z, dpr, vis) {
++function desenharLadrilhos(d, ctx, z, dpr, vis, recorte) {
+   const k = Math.max(-7, Math.min(4, Math.ceil(Math.log2(z) - 1e-6))), cp = d.caixaDaPlataforma;
+   const faixa = (kk, f = 0) => {
+     const W = LADRILHO / 2 ** kk;
+@@ -2101,11 +2122,11 @@
+     }
+     // o de menos detalhe primeiro (4×, depois 2×), os mais nítidos por cima;
+     // os velhos embaixo de tudo (só aparecem onde nada novo cobriu)
+-    for (const t of velhos) copiarLadrilho(ctx, t, z);
+-    for (const t of [...porBaixo.values()].sort((a, b) => a.S - b.S)) copiarLadrilho(ctx, t, z);
+-    for (const t of porCima.values()) copiarLadrilho(ctx, t, z);
++    for (const t of velhos) copiarLadrilho(ctx, t, z, recorte);
++    for (const t of [...porBaixo.values()].sort((a, b) => a.S - b.S)) copiarLadrilho(ctx, t, z, recorte);
++    for (const t of porCima.values()) copiarLadrilho(ctx, t, z, recorte);
+   }
+-  for (const t of prontos) copiarLadrilho(ctx, t, z);
++  for (const t of prontos) copiarLadrilho(ctx, t, z, recorte);
+   // adianta os vizinhos
+   if (novos > 0 && !faltou && !mexendo) {
+     const [r1, r2, s1, s2] = faixa(k, 1);

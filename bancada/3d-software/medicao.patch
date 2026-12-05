@@ -1,0 +1,169 @@
+--- a/bancada/pc-fraco/rodar.mjs
++++ b/bancada/pc-fraco/rodar.mjs
+@@ -1,3 +1,5 @@
++import { instrumentar as partes } from './partes.mjs';
++import { writeFile } from 'node:fs/promises';
+ import assert from 'node:assert/strict';
+ import { spawnSync } from 'node:child_process';
+ import { readFile, stat } from 'node:fs/promises';
+@@ -27,27 +29,23 @@
+
+ function instrumentar(nome, fonte) {
+   if (nome === 'desenho.js') {
+-    if (!process.env.F34_ETAPAS) return fonte;
+-    fonte = substituir(fonte, /  const queda = d\.queda/, '  let f34Marca = performance.now();\n  const f34Blocos = d.semBlocos?.size || 0;\n$&');
+-    fonte = substituir(fonte, /  const sp = d\.sombraDaPlataforma;/, '  const f34Sombra = performance.now();\n  if ((d.semBlocos?.size || 0) > f34Blocos) window.f34Etapa?.("corte e foto", f34Sombra - f34Marca);\n$&');
+-    fonte = substituir(fonte, /  if \(!pula\.has\("sombraPlataforma"\)\) ctx\.drawImage[^\n]*/, '$&\n  window.f34Etapa?.("cópia da sombra", performance.now() - f34Sombra);');
+-    fonte = substituir(fonte, /  if \(d\.direto \|\| pula\.size\)/, '  const f34Ladrilhos = performance.now();\n$&');
+-    fonte = substituir(fonte, /  if \(queda\) desenharQuedaDosBlocos[^\n]*/, '  const f34Fade = performance.now();\n  window.f34Etapa?.("ladrilhos", f34Fade - f34Ladrilhos);\n$&\n  window.f34Etapa?.("tremor e fade", performance.now() - f34Fade);\n  window.f34Etapa?.("piso e queda", performance.now() - f34Marca);');
+-    fonte = substituir(fonte, /  const vivas = \[\]/, '  f34Marca = performance.now();\n$&');
+-    fonte = substituir(fonte, /  \/\/ QUEM CHEGOU some/, '  window.f34Etapa?.("bolinhas e sombras", performance.now() - f34Marca);\n$&');
+-    fonte = substituir(fonte, /  const \[qx, qy\] = alto\(v.poste\)/, '  f34Marca = performance.now();\n$&');
+-    return substituir(fonte, /  rotores\.forEach\(.*?"topo"/, '  window.f34Etapa?.("topos dos postes", performance.now() - f34Marca);\n$&');
++    return process.env.F37_TRACE ? partes(nome, fonte) : fonte;
+   }
+   if (nome === 'editor.js') {
+     fonte = substituir(fonte, /(  posicionarOpcoesAoLado\(\);\n  const segundos = agora)/, '  window.f34Editor?.push(agora);\n$1');
+     return fonte + '\nwindow.f34Ed = { abrirDefinicao, paraTela, areaLivre, blocoEm, arraste: () => arraste };\n';
+   }
+   if (nome !== 'externo.js') return fonte;
++  if (process.env.F37_TRACE) {
++    fonte = substituir(fonte, /function desenharQuadroDoTeste\(agora\) \{/, '$&\n  if (window.f34Quadros) console.timeStamp("f37-inicio");');
++    fonte = substituir(fonte, /(    (?:const fracao = teste\.acumulado|const resto = teste\.acumulado))/, '    if (window.f34Quadros) console.timeStamp("f37-desenho");\n$1');
++    fonte = substituir(fonte, /    desenharBandeirasDoTeste\(sim, dpr\);/, '$&\n    if (window.f34Quadros) console.timeStamp("f37-fim");');
++  }
+   fonte = substituir(fonte, /function desenharQuadroDoTeste\(agora\) \{/, '$&\n  const f34Inicio = performance.now();');
+   fonte = substituir(fonte, /if \(sim\.largou \|\| !noCheckpoint\(\)\) passo\(sim\);/, 'if (sim.largou || !noCheckpoint()) { passo(sim); window.f34Passo?.(sim); }');
+   fonte = substituir(fonte, /(    (?:const fracao = teste\.acumulado|const resto = teste\.acumulado))/, '    const f34DepoisFisica = performance.now();\n$1');
+   fonte = substituir(fonte, /(        |      )(desenharQuadro\(teste\.desenho, ctx, teste\.cam)/, '$1if (window.f34Queda) teste.desenho.queda = window.f34Queda(teste.sim);\n$1$2');
+-  fonte = substituir(fonte, /    desenharBandeirasDoTeste\(sim, dpr\);/, '$&\n    window.f34Quadros?.push([agora, f34DepoisFisica - f34Inicio, performance.now() - f34DepoisFisica, sim.passos]);');
++  fonte = substituir(fonte, /    desenharBandeirasDoTeste\(sim, dpr\);/, '$&\n    window.f34Quadros?.push([agora, f34DepoisFisica - f34Inicio, performance.now() - f34DepoisFisica, sim.passos, window.a7Partes?.fechar()]);');
+   if (!fonte.includes('function pistaDoSimples')) {
+     fonte = substituir(fonte, 'const p = teste.pista, paleta =', 'const p = window.f34Recorte?.(teste.pista, sim.blocosCaidos) || teste.pista, paleta =');
+   }
+@@ -221,6 +219,7 @@
+
+ async function medirCorrida(p) {
+   const r = await p.evaluate(async ({ duracao, etapas }) => {
++    window.a7Partes?.fechar();
+     window.f34Quadros = [];
+     const tempos = {};
+     if (etapas) window.f34Etapa = (nome, ms) => (tempos[nome] ||= []).push(ms);
+@@ -261,6 +260,7 @@
+     ritmo: r.passos * (1000 / 60) / r.ms, p95: p95(intervalos(tempos)),
+     fisicaP95: p95(quadros.map(q => q[1])), desenhoP95: p95(quadros.map(q => q[2])),
+     maiorIntervalo: Math.max(...intervalos(tempos)),
++    ...(process.env.F37_TRACE && { bruto: quadros }),
+     ...(Object.keys(fases).length && { etapasP95: Object.fromEntries(Object.entries(fases).map(([fase, tempos]) => [fase, p95(tempos)])) }) };
+ }
+
+@@ -347,6 +347,28 @@
+   return { blocos: fixture.blocos, ...resultados };
+ }
+
++async function coletarTrace(cdp, nome, medir) {
++  const fim = new Promise(resolve => cdp.once('Tracing.tracingComplete', resolve));
++  await cdp.send('Tracing.start', { transferMode: 'ReturnAsStream', traceConfig: {
++    includedCategories: ['devtools.timeline', 'blink', 'blink.user_timing', 'cc', 'viz', 'gpu',
++      'benchmark', 'disabled-by-default-skia', 'disabled-by-default-devtools.timeline.frame'],
++  } });
++  try { return await medir(); }
++  finally {
++    await cdp.send('Tracing.end');
++    const { stream } = await fim;
++    const dados = [];
++    let eof = false;
++    while (!eof) {
++      const parte = await cdp.send('IO.read', { handle: stream });
++      dados.push(Buffer.from(parte.data, parte.base64Encoded ? 'base64' : 'utf8'));
++      eof = parte.eof;
++    }
++    await cdp.send('IO.close', { handle: stream });
++    await writeFile(join(process.env.F37_SAIDA || temp, nome), Buffer.concat(dados));
++  }
++}
++
+ async function medir(browser, perfil, taxa, par, rodada, alvo, ordem, registrar = emitir) {
+   for (const caso of par.casos) {
+     const [tipo, pista, nTexto, modo] = caso.split('/');
+@@ -438,7 +460,9 @@
+           await cdp.send('Emulation.setCPUThrottlingRate', { rate: taxa });
+         }
+         if (process.env.F34_DEBUG) console.error('medir', base, abrir);
+-        const medida = await medirCorrida(p);
++        const medida = process.env.F37_TRACE
++          ? await coletarTrace(cdp, `trace-${caso.replaceAll('/', '-')}.json`, () => medirCorrida(p))
++          : await medirCorrida(p);
+         assert.equal(medida.modoReal, modo);
+         if (tipo === 'queda') assert(medida.cortes.length > 0, 'Nenhum corte observado');
+         if (par.worker && alvo !== 'original') assert(abrir?.worker, 'Candidata caiu para a thread principal');
+@@ -493,9 +517,10 @@
+       const canvas = gpu.featureStatus['2d_canvas'];
+       const raster = gpu.featureStatus.rasterization;
+       assert(gpuReal ? canvas === 'enabled' && /NVIDIA/i.test(renderer) : canvas !== 'enabled' && raster !== 'enabled', JSON.stringify({ canvas, raster, renderer }));
+-      const unidade = spawnSync('systemctl', ['--user', 'show', `gude-f34-${perfil}.scope`, '-p', 'MemoryMax', '-p', 'MainPID', '-p', 'ControlGroup'], { encoding: 'utf8' });
++      const unidade = spawnSync('systemctl', ['--user', 'show', `gude-f37-${perfil}.scope`, '-p', 'MemoryMax', '-p', 'MainPID', '-p', 'ControlGroup'], { encoding: 'utf8' });
+       emitir({ perfil, taxa, cpus, canvas, raster, renderer, chromium: browser.version(), node: process.version, scope: unidade.stdout.trim(), inicio: new Date().toISOString(), duracao, rodadaInicial, repeticoes });
+       if (process.env.F34_CONTROLE_COMUM) await medirCandidatas(browser, perfil, taxa);
++      else if (process.env.F37_TRACE) await medir(browser, perfil, taxa, alvos[0], 1, 'original', 'perfil');
+       else for (const par of alvos) {
+         for (let rodada = rodadaInicial; rodada < rodadaInicial + repeticoes; rodada++) {
+           const ordem = rodada % 2 ? ['original', 'candidata'] : ['candidata', 'original'];
+--- a/bancada/pc-fraco/executar.sh
++++ b/bancada/pc-fraco/executar.sh
+@@ -2,10 +2,10 @@
+ set -eu
+ : "${F34_TEMP:?Informe o diretório temporário preparado para a F34}"
+ fila="$HOME/liderancas/carga.tsv"
+-chave="gude-f34-$$"
++chave="gude-f37-$$"
+ (
+   flock -x 9
+-  printf 'gude\t%s\t%s\tF34 Chromium janela 4 GiB, PID %s\n' "$chave" "$(date -Is)" "$$" >> "$fila"
++  printf 'gude\t%s\t%s\tF37 Chromium janela 4 GiB, PID %s\n' "$chave" "$(date -Is)" "$$" >> "$fila"
+ ) 9>"$fila.lock"
+ limpar() {
+   (
+--- a/bancada/pc-fraco/chromium.sh
++++ b/bancada/pc-fraco/chromium.sh
+@@ -1,3 +1,3 @@
+ #!/usr/bin/bash
+-exec systemd-run --user --scope --quiet --unit="gude-f34-${F34_PERFIL}" -p MemoryMax=4G -- \
++exec systemd-run --user --scope --quiet --unit="gude-f37-${F34_PERFIL}" -p MemoryMax=4G -- \
+   taskset -c "$F34_CPUS" env DBUS_SESSION_BUS_ADDRESS="unix:path=$F34_TEMP/sem-barramento" "$F34_BIN" "$@"
+--- a/bancada/pc-fraco/partes.mjs
++++ b/bancada/pc-fraco/partes.mjs
+@@ -73,6 +73,7 @@
+   ["const sc = d.sombraDeContato", "efeitos"],
+   ["for (const [bs, x, y, esc] of vivas)", "sombraContato"],
+   ["const pulso =", "bolinhas"],
++  ["for (const [b, x0, y0, esc, hq] of vivas)", "spritesBolinhas"],
+   ["if (!pula.has(\"bolinhas\") && sim.chegaram", "efeitos"],
+   ["const [qx, qy] = alto(v.poste)", "postesTopos"],
+   ["const [lx, ly] = alto(-1)", "canhoes"],
+@@ -116,10 +117,23 @@
+     fonte = fonte.replace("if (!embaixo && filhos < 4) {", '$&\n        a7p.contar("fallback4x");');
+     fonte = funcao(fonte, "tirarBlocoDoDesenho", "queda", [["const sp = d.sombraDaPlataforma", "sombraApagar"]]);
+     for (const [f, categoria] of [
+-      ["copiarLadrilho", "ladrilhos"], ["desenharRampa", "rampa"], ["atlasDasBolinhas", "atlas"],
++      ["copiarLadrilho", "copiarLadrilho"], ["atlasDasBolinhas", "atlas"],
+       ["desenharPortais", "portais"], ["desenharRotor", "efeitos"],
+-      ["fotoDoBloco", "fotoQueda"], ["desenharQuedaDosBlocos", "queda"],
++      ["fotoDoBloco", "fotoQueda"], ["desenharLadrilhos", "desenharLadrilhos"],
++      ["desenharTurbos", "desenharTurbos"], ["desenharQuedas", "desenharQuedas"], ["sombraVermelha", "sombraVermelha"],
++      ["desenharCanhao", "desenharCanhao"], ["pintarCenario", "pintarCenario"],
+     ]) fonte = funcao(fonte, f, categoria);
++    fonte = funcao(fonte, "desenharRampa", "rampaTracos", [
++      ["// a camada no chão", "rampaMascaraEMultiply"],
++    ]);
++    fonte = funcao(fonte, "desenharQuedaDosBlocos", "quedaCaidos", [
++      ["  if (algum) {", "quedaMioloContorno"],
++      ["  for (const [foto, e] of sumindo)", "quedaCopiasFade"],
++      ["for (const { id, forca } of queda.tremendo)", "tremor"],
++      ["  ctx.drawImage(sv.canvas", "tremorCopiaSombra"],
++      ["  const caixa =", "tremorClip"],
++      ["  ctx.fillStyle = `rgba(239, 68, 68, ${(0.2", "tremorPreenchimento"],
++    ]);
+   }
+   if (nome === "externo.js") {
+     if (fonte.includes("function pistaDoSimples(")) fonte = funcao(fonte, "pistaDoSimples", "caminhos");
