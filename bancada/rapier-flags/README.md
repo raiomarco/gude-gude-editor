@@ -1,0 +1,89 @@
+# F41 — flags de compilação do Rapier 0.14
+
+## De onde veio o WASM
+
+O blob embutido na v2.7 (`0741412`) e na `otimizado-2.7` (`96ccda2`) é igual ao do pacote npm `@dimforge/rapier2d-compat@0.14.0`, tanto ao WASM avulso como ao embutido no JS. A tag corresponde ao commit `112f688a019ba556f67b033e135153aabc10be06`. O lock fixa Rapier 2D 0.22.0, Parry 2D 0.17.0, nalgebra 0.33.0 e wasm-bindgen 0.2.92. O Rapier 2D ativa `enhanced-determinism`, `wasm-bindgen`, `serde-serialize` e `debug-render`. [Pacote npm](https://www.npmjs.com/package/@dimforge/rapier2d-compat/v/0.14.0) · [Cargo.lock](https://github.com/dimforge/rapier.js/blob/v0.14.0/Cargo.lock) · [Manifesto 2D](https://github.com/dimforge/rapier.js/blob/v0.14.0/rapier2d/Cargo.toml)
+
+O release do Cargo usa `opt-level=3` por padrão. O manifesto fixa `debug=false` e `codegen-units=1`, com LTO entre crates desligado. No Rust 1.79, `wasm32-unknown-unknown` já usa `panic=abort` no alvo. O wasm-pack 0.12.1 chama o wasm-bindgen com `--target web --typescript` e depois `wasm-opt -O4 --dce`. O npm do workspace fixa Binaryen 112, e o download automático do wasm-pack trouxe Binaryen 111 neste ensaio. Os dois produziram o mesmo binário local, então o blob publicado não permite distinguir essas duas versões do Binaryen. [Perfil da tag](https://github.com/dimforge/rapier.js/blob/v0.14.0/Cargo.toml) · [Padrões do Cargo](https://doc.rust-lang.org/cargo/reference/profiles.html#release) · [Alvo Rust 1.79](https://github.com/rust-lang/rust/blob/1.79.0/compiler/rustc_target/src/spec/base/wasm.rs) · [Pós-processamento do wasm-pack](https://github.com/rustwasm/wasm-pack/blob/v0.12.1/src/wasm_opt.rs)
+
+A seção `producers` identifica Rust `1.79.0 (129f3b996 2024-06-10)` e wasm-bindgen `0.2.92 (2a4a49362)`. A seção `target_features` lista `mutable-globals` e `sign-ext`. O WABT contou 1.804 `global.set` e 29 extensões de sinal. O binário tem 1.547 funções definidas, 22 imports e 434 exports. Os caminhos de erro da publicação são do macOS. A recompilação de controle no surge tem os mesmos imports, exports e assinaturas WASM, com mais 489 bytes. A receita manual e o fluxo do wasm-pack coincidiram byte a byte no Linux. Explicitar `opt-level=3` e `codegen-units=1` em builds separados produziu o mesmo SHA-256 do controle recompilado. Esses dois casos usam as mesmas provas e medições.
+
+## O que muda em cada build
+
+| Opção | Efeito e relação com a física |
+|---|---|
+| `opt-level=3` e `codegen-units=1` | São os valores do controle recompilado. A primeira opção seleciona o nível de otimização escalar. A segunda dá ao LLVM uma unidade por crate, sem alterar a semântica das operações de ponto flutuante. |
+| `lto="fat"` | O LLVM pode incorporar código e remover chamadas entre crates. A aritmética escalar mantém as mesmas regras de arredondamento. |
+| `panic="abort"` | Explicita o comportamento do alvo Rust em caso de pânico. O caminho normal do passo usa a mesma aritmética. |
+| Binaryen `-O3/-O4 --dce`, com e sem `--converge` | O nível muda a sequência de passes. `--converge` repete a otimização enquanto o tamanho diminui. Os passes rodam sem `--fast-math`, mantendo as regras de ponto flutuante do WASM. |
+| `bulk-memory` | Permite copiar ou preencher memória em bloco. A troca ocorre na movimentação de bytes. |
+| `nontrapping-fptoint` | Usa conversões saturantes para os casts que já têm essa semântica no Rust, inclusive NaN virando zero e valores fora do intervalo chegando a um limite. Isso muda a instrução de conversão para inteiro e mantém o resultado do cast. |
+| `sign-ext` e `mutable-globals` | Extensão de sinal de inteiros e atualização de globais usadas, por exemplo, no ponteiro de pilha. Ambos já habilitados no oficial e explicitados no build `features`, junto de `bulk-memory` e `nontrapping-fptoint`. |
+
+Os builds mantêm o código-fonte, o lock e `enhanced-determinism`. Nenhum habilita SIMD, relaxed SIMD, fast-math, contração em FMA ou reassociação de somas. A validação do WABT foi feita com SIMD desabilitado. A prova do jogo cobre a trajetória observável e os contadores nos cenários da F39. [Binaryen 112](https://github.com/WebAssembly/binaryen/blob/version_112/src/passes/pass.cpp) · [Conversões saturantes do WebAssembly](https://github.com/WebAssembly/nontrapping-float-to-int-conversions/blob/master/proposals/nontrapping-float-to-int-conversion/Overview.md) · [Casts numéricos em Rust](https://doc.rust-lang.org/reference/expressions/operator-expr.html#numeric-cast)
+
+O build `bulk` emitiu 265 `memory.copy` e 121 `memory.fill`. O build
+`nontrap` emitiu 31 conversões `trunc_sat`, e `features` combina os dois
+conjuntos. A lista de imports e exports e os tipos das funções coincidiram
+nos 12 binários, contando os dois controles duplicados. [Inspeção e SHA-256](binarios.jsonl)
+
+## Como a bancada foi rodada
+
+Em 05/12/2026 no surge (Core i9-13980HX), Node 26.13.1 e V8 14.6.202.34, com o código de `96ccda2` e só o base64 trocado por variante. O controle A/A usa o blob publicado nos dois processos. Cada A/B tem cinco tomadas de 600 passos por pista, sempre com 1.000 bolinhas, passo fixo de 1/60 s e processo novo. A e AA abrem e fecham cada bloco de até quatro variantes. A pista e a posição das variantes giram entre as rodadas. A unidade systemd fixa a CPU E 18, sem SMT. A ocupação da CPU nos 250 ms antes da tomada vem de `/proc/stat` e é registrada mesmo acima de 30%.
+
+A tabela usa a mediana das cinco médias em ms/passo. O ganho pareado é a mediana de `100 × (1 − B / média(A, AA))`. A/A usa a mediana e o máximo de `abs(100 × (AA/A − 1))`. As tomadas usam a assinatura rápida da F39 (`b84dcec1`, `872cf73c` e `71a79a48`). A prova independente usa o conferidor e os mesmos quatro arquivos `referencia-d2f2987*.json` da F39, com 8 casos oficiais, 9 extras, 10 de estresse e 16 de queda. Ela compara os checkpoints intermediários, a assinatura final, os contadores e os registros da queda. Os grupos rodam nas CPUs 20–23 com `nice`.
+
+<!-- RESULTADOS -->
+
+## Reproduzir
+
+A partir da raiz do editor, em Bash. O caminho da raiz temporária entra nas mensagens de erro do WASM. Use o caminho da tomada, `/tmp/gude-f41.SvdmEq`, para tentar repetir os SHA-256. O build baixa ferramentas e dependências de Rapier.js, npm e crates.io.
+
+```bash
+set -euo pipefail
+raiz=$(mktemp -d /tmp/gude-f41.XXXXXX)
+mkdir "$raiz/node" "$raiz/npm"
+curl -fsSL https://registry.npmjs.org/node-linux-x64/-/node-linux-x64-16.17.0.tgz \
+  | tar -xz --strip-components=1 -C "$raiz/node"
+curl -fsSL https://registry.npmjs.org/npm/-/npm-8.15.0.tgz \
+  | tar -xz --strip-components=1 -C "$raiz/npm"
+ln -s "$raiz/npm/bin/npm-cli.js" "$raiz/node/bin/npm"
+RUSTUP_HOME="$raiz/rustup" CARGO_HOME="$raiz/cargo" \
+  rustup toolchain install 1.79.0 --profile minimal --target wasm32-unknown-unknown --no-self-update
+git clone -b v0.14.0 --depth 1 https://github.com/dimforge/rapier.js.git "$raiz/rapier.js"
+PATH="$raiz/node/bin:$PATH" npm --prefix "$raiz/rapier.js" ci \
+  --cache "$raiz/npm-cache" --no-audit --no-fund
+taskset -c 20-23 nice -n 10 bash bancada/rapier-flags/compilar.sh "$raiz"
+```
+
+Para selecionar só um build, passe seu nome depois de `"$raiz"` no último comando. A receita valida que `recompilado` coincide com o fluxo da tag. Para inspecionar o WASM original e os resultados, use WABT 1.0.37 com `wasm-objdump -x`, `wasm-opcodecnt` e `wasm-validate --disable-simd`.
+
+Para reproduzir a primeira série, extraia o editor de `96ccda2` e troque o
+base64 só nas cópias de teste. Use o lock de `~/liderancas/carga.tsv.lock` para
+registrar os builds, as provas e as medições no surge.
+
+```bash
+editor="$PWD"
+arvores="$raiz/arvores"
+mkdir -p "$arvores/A"
+git archive 96ccda2 | tar -x -C "$arvores/A"
+for nome in recompilado O3; do
+  mkdir "$arvores/$nome"
+  cp "$arvores/A/"*.js "$arvores/$nome/"
+  node bancada/rapier-flags/embutir.mjs \
+    "$arvores/A/rapier2d-compat-0.14.0.es.js" "$raiz/wasm/$nome.wasm" \
+    "$arvores/$nome/rapier2d-compat-0.14.0.es.js"
+done
+
+systemd-run --user --unit=gude-f41-provas-repeticao --collect \
+  -p CPUAffinity=20 -p Nice=10 -p WorkingDirectory="$editor" \
+  node bancada/rapier-flags/provar.mjs "$arvores" "$raiz/provas-repeticao.jsonl" A recompilado O3
+systemd-run --user --unit=gude-f41-medicao-repeticao --collect \
+  -p CPUAffinity=18 -p WorkingDirectory="$editor" \
+  node bancada/rapier-flags/medir.mjs "$arvores" "$raiz/tomadas-repeticao.jsonl" recompilado O3
+node bancada/rapier-flags/resumir.mjs "$raiz/tomadas-repeticao.jsonl"
+```
+
+Sem nomes de variantes, `medir.mjs` roda só A/A. Use um JSONL vazio para
+cada repetição. O resumidor lê a série quando as 60 tomadas dessa rodada
+estiverem gravadas.
