@@ -10,7 +10,7 @@ A referência visual e física é a v2.7 (`0741412`). A comparação de tempo us
 
 **Pontas da rampa.** A v2.7 desenha os traços sobre branco. Para cada linha selecionada que esmaece, reinicia uma camada branca inteira, desenha os traços em `darken`, passa um gradiente branco `source-over` e copia a camada inteira para a rampa em `darken`. Em seguida, recorta pelo piso com `destination-in` e aplica a rampa no ladrilho com `multiply`. A otimizada antiga recortava a cópia da ponta e atualizava regiões de uma rampa anterior. A F44 isolou diferenças com a cópia recortada e com a atualização parcial. `976413b` restaurou a composição inteira a partir da seleção das paredes. A F45 mediu **+19,1%** em RTX/DPR 1 e **+6,9%** em DPR 2. O `8203efb` já reutiliza os caminhos e conserva a camada mesmo quando uma ponta selecionada vem sem traços.
 
-Fontes locais: `0d13bae:bancada/imagem-gpu/README.md` (F44) e `8dc8a6a:bancada/prs-corrigidos/README.md` (F45). Na soma das três cenas da F45, `8203efb` custou 32,2% a mais em DPR 1 e 7,9% a mais em DPR 2 que `96ccda2`.
+As fontes locais são `0d13bae:bancada/imagem-gpu/README.md` (F44) e `8dc8a6a:bancada/prs-corrigidos/README.md` (F45). Na soma das três cenas da F45, `8203efb` custou 32,2% a mais em DPR 1 e 7,9% a mais em DPR 2 que `96ccda2`.
 
 ## Experimentos
 
@@ -51,11 +51,13 @@ Na Maratona inteira, os três protótipos medidos ficaram dentro do A/A. Valores
 
 A troca de camadas por branco com teste de caixa deu +0,1% (DPR 1) e −1,3% (DPR 2). Reutilizar os comandos estáticos dos postes deu +1,2% e −0,1%. Ambos preservaram os hashes RGBA nos 56 quadros das sondas curtas por DPR. A troca por branco foi acionada em 7 camadas de Tudo Caro em DPR 1 e 10 em DPR 2, com zero acionamentos na Maratona curta.
 
+Em outra série de cinco rodadas em DPR 1, guardar os `CanvasGradient` deu +0,7% e guardar o adesivo já resolvido por poste e evitar a escrita redundante em `globalAlpha` deu +1,1%. O A/A foi 6,0%. As duas sondas passaram com 0/50 quadros diferentes por DPR, incluindo a Maratona com redesenho forçado.
+
 ## Reprodução
 
 O [pacote de evidências](evidencias.tar.gz) contém os hashes por quadro, as rodadas de tempo, a prova física, as sondas e o código para reconstruir a bancada sobre os objetos Git locais. `dados/variantes.sha256` identifica os módulos usados nas sondas. A prova em software usou o mesmo módulo `desenho.js` de `c8ab109` byte a byte.
 
-A partir do checkout local do fork, com Chromium e `playwright-core` disponíveis:
+A partir do checkout local do fork, com Chromium e `playwright-core` disponíveis.
 
 ```bash
 pasta_f48=$(mktemp -d /tmp/gude-f48-repro.XXXXXX)
