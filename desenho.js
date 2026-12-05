@@ -1022,10 +1022,18 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     for (const b of destaques) d.soltas.get(b).mostrado = true;
   }
   for (const v of voando) if (vaoCair.has(v[0])) desenharVoando(v[0], v[1], v[2], true);
+  // O recorte grosso preserva voos e efeitos. Aqui só descartamos imagens
+  // individuais inteiramente fora da tela, com dois pixels físicos de folga.
+  const recortar = z > 0 && ctx.globalCompositeOperation === "source-over" &&
+    ctx.shadowColor === "rgba(0, 0, 0, 0)" && ctx.filter === "none";
+  const margem = 2 / z;
+  const xMin = vis.x1 - margem, yMin = vis.y1 - margem;
+  const xMax = vis.x2 + margem, yMax = vis.y2 + margem;
   for (const [bs, x, y, esc] of vivas) {
     if (d.voltando.has(bs.id)) continue;   // (reaparecendo: sem a sombra até voltar)
-    if (esc === 1) ctx.drawImage(sc.canvas, x + sc.x0, y + sc.y0, sc.w, sc.h);
-    else ctx.drawImage(sc.canvas, x + sc.x0 * esc, y + sc.y0 * esc, sc.w * esc, sc.h * esc);
+    const sx = x + sc.x0 * esc, sy = y + sc.y0 * esc, sw = sc.w * esc, sh = sc.h * esc;
+    if (recortar && esc > 0 && (sx > xMax || sy > yMax || sx + sw < xMin || sy + sh < yMin)) continue;
+    ctx.drawImage(sc.canvas, sx, sy, sw, sh);
   }
   const pulso = 0.6 + 0.4 * Math.sin(agora / 250), [bx, by] = alto(RAIO);
   const atlas = d.direto ? null : atlasDasBolinhas(d, z);
@@ -1050,6 +1058,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     }
     return false;
   };
+  const raioDoCorpo = atlas ? atlas.meio : RAIO * (v.giro === "motor" ? Math.SQRT2 : 1);
+  // Enquanto nada mais mexe no alfa, os corpos opacos podem manter o mesmo valor.
+  let alfaDoCorpo;
   for (const [b, x0, y0, esc, hq] of vivas) {
     if (portas.length && entrandoNoCanhao(x0, y0)) continue;
     // (hq: o pulinho de quem bateu forte e a parede segurou; a sombra fica no chão)
@@ -1057,13 +1068,17 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     const x = x0 + bx * esc + qx, y = y0 + by * esc + qy, R = RAIO * esc;
     let volta = 1;   // (CHOQUE NO AR: previu cair e ficou — reaparece aos poucos)
     if (d.voltando.has(b.id)) { volta = Math.max(0, (agoraF - d.voltando.get(b.id) - 10) / 18); if (volta >= 1) { d.voltando.delete(b.id); volta = 1; } else if (volta <= 0) continue; }
+    if (recortar && esc > 0) {
+      const alcance = (b.skin === 5 ? Math.max(raioDoCorpo, RAIO * RAIO_DO_BRILHO) : raioDoCorpo) * esc;
+      if (x - alcance > xMax || x + alcance < xMin || y - alcance > yMax || y + alcance < yMin) continue;
+    }
     if (b.skin === 5) {   // (o brilho da skin 5, piscando; na cor do dono — ver pintarBrilhoDeSub)
       const r = R * RAIO_DO_BRILHO;
       ctx.globalAlpha = pulso * volta;
       ctx.drawImage(brilhoDeSub, x - r, y - r, r * 2, r * 2);
-      ctx.globalAlpha = 1;
+      alfaDoCorpo = undefined;
     }
-    ctx.globalAlpha = volta;
+    if (alfaDoCorpo !== volta) ctx.globalAlpha = alfaDoCorpo = volta;
     let a = 0;
     if (v.giro === "motor") {
       let dg = b.g - b.ag;
@@ -1085,7 +1100,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     } else ctx.drawImage(adesivo, x - R, y - R, R * 2, R * 2);
     ctx.drawImage(luzDaBolinha, x - R, y - R, R * 2, R * 2);
   }
-  ctx.globalAlpha = 1;
+  if (alfaDoCorpo !== 1) ctx.globalAlpha = 1;
   // QUEM CHEGOU some num "fade out" rápido (pedido do usuário, 28/11), andando
   // mais um pouco na direção em que vinha
   if (!pula.has("bolinhas") && sim.chegaram && sim.chegaram.length) desenharChegadas(ctx, sim, bx, by, v.giro === "motor", fracao);
