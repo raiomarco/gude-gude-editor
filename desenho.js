@@ -2144,7 +2144,7 @@ function anguloDaBolinha(b, fracao, giro) {
   return b.ag + dg * fracao;
 }
 const quadroDaBolinha = a => ((Math.round((a / (2 * Math.PI)) * GIROS) % GIROS) + GIROS) % GIROS;
-function completarAtlas(atlas, d, vivas, fracao) {
+function completarAtlas(atlas, d, vivas, fracao, completo = false) {
   const { canvas, adesivos, pintados, colunas, linhas, s, r } = atlas;
   const g = canvas.getContext("2d");
   const pintar = (n, f) => {
@@ -2160,7 +2160,7 @@ function completarAtlas(atlas, d, vivas, fracao) {
   // Com o zoom em movimento e poucas bolinhas à vista, monta só as células
   // usadas. As posições, o tamanho e a pintura de cada célula são os mesmos.
   const zoomMexendo = d.inicioDoQuadro - (d.zoomMexeuEm || 0) < ESPERA_DO_ZOOM;
-  if (vivas.length < 64 && (atlas.sobDemanda || zoomMexendo)) {
+  if (!completo && vivas.length < 64 && (atlas.sobDemanda || zoomMexendo)) {
     atlas.sobDemanda = true;
     for (const [b] of vivas) pintar(atlas.linha[b.skin] ?? 0, quadroDaBolinha(anguloDaBolinha(b, fracao, d.visual.giro)));
   } else {
@@ -2180,7 +2180,7 @@ function atlasDasBolinhas(d, z, vivas, fracao) {
   if (!d.skinsDoAtlas || adesivos.some((a, i) => a !== d.skinsDoAtlas[i])) guardados.clear();
   d.skinsDoAtlas = adesivos;
   const pronto = guardados.get(z);
-  if (pronto && pronto.chave === chave) {
+  if (pronto && pronto.chave === chave && !pronto.sobDemanda) {
     guardados.delete(z); guardados.set(z, pronto);
     d.atlas = pronto;
     return pronto.pintados ? completarAtlas(pronto, d, vivas, fracao) : pronto;
@@ -2193,7 +2193,9 @@ function atlasDasBolinhas(d, z, vivas, fracao) {
   SKINS_DO_ATLAS.forEach((skin, n) => { linha[skin] = n; });
   d.atlas = { chave, canvas: c, s, colunas, linhas, linha, r, adesivos, pintados: new Uint8Array(adesivos.length * GIROS),
     lado: s / z, meio: s / z / 2 };
-  completarAtlas(d.atlas, d, vivas, fracao);
+  // Ao voltar a esse zoom, recria por inteiro como a v2.7. Um atlas que
+  // recebeu células em quadros diferentes não serve como fonte nessa troca.
+  completarAtlas(d.atlas, d, vivas, fracao, pronto?.sobDemanda);
   guardados.delete(z); guardados.set(z, d.atlas);
   if (guardados.size > LIMITE_DE_ATLAS) guardados.delete(guardados.keys().next().value);
   return d.atlas;
