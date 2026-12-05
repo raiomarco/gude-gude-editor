@@ -13,12 +13,16 @@ import { parseArgs } from "node:util";
 const { values: op, positionals: repos } = parseArgs({ allowPositionals: true, options: {
   pixels: { type: "boolean" }, ciclos: { type: "string", default: "30" },
   "so-carga": { type: "boolean" }, "so-diagnostico": { type: "boolean" },
-  "pixels-gpu": { type: "boolean" },
+  "pixels-gpu": { type: "boolean" }, "pixels-sem-lcd": { type: "boolean" },
+  "pixels-canvas": { type: "boolean" }, "so-ciclos": { type: "boolean" },
+  pistas: { type: "string", default: "maratona,longa" },
   repetir: { type: "string", default: "1" }, dpr: { type: "string", default: "1" },
   png: { type: "string" },
 } });
 assert.ok(repos.length && (!op.pixels || repos.length === 2), "Informe as árvores locais a comparar.");
 const raizes = repos.map(dir => resolve(dir));
+const pistas = op.pistas.split(",");
+assert.ok(pistas.every(pista => ["maratona", "longa"].includes(pista)));
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || "playwright");
 const longa = JSON.parse(await readFile(new URL("../pistas-estresse/longa.json", import.meta.url), "utf8"));
 const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2" };
@@ -36,6 +40,9 @@ const servidor = createServer(async (req, res) => {
       dados = dados.toString().replace("TAMANHO_DO_CAMPO,", "TAMANHO_DO_CAMPO as TAMANHO_DO_CAMPO_REAL,");
       dados = 'const TAMANHO_DO_CAMPO = location.search.includes("maratona") ? 64000 : TAMANHO_DO_CAMPO_REAL;\n' + dados
         + "\nwindow.abrirPistaDaBancada = abrirDefinicao;\n";
+    }
+    if (op.pixels && arquivo.endsWith("/externo.js")) {
+      dados = dados.toString().replace("function quadro(agora) {", "function quadro(agora) { sonda.agoraDoQuadro = agora;");
     }
     res.writeHead(200, { "Content-Type": mime[extname(arquivo)] || "application/octet-stream" }).end(dados);
   } catch { res.writeHead(404).end(); }
@@ -148,6 +155,7 @@ async function navegador() {
   const args = ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan,VulkanFromANGLE",
     "--disable-vulkan-surface", "--ozone-platform=x11", "--disable-background-timer-throttling"];
   if (op.pixels && !op["pixels-gpu"]) args.push("--disable-accelerated-2d-canvas");
+  if (op.pixels && op["pixels-sem-lcd"]) args.push("--disable-lcd-text");
   return chromium.launch({
     executablePath: fileURLToPath(new URL("./chromium.sh", import.meta.url)),
     headless: !!op.pixels,
@@ -319,18 +327,23 @@ async function fotos(browser, lado, pista) {
       viuPedido();
       return segura.then(() => rota.continue());
     });
-    const hash = {}, estados = {};
+    const hash = {}, hashCanvas = {}, estados = {};
     const tirar = async nome => {
       const png = await page.screenshot();
       hash[nome] = createHash("sha256").update(png).digest("hex");
       estados[nome] = await page.evaluate(() => ({
         passos: testeDoEditor.sim?.passos ?? null,
+        agora: sonda.agoraDoQuadro ?? null,
         erro: !!testeDoEditor.erro,
         canvas: !!testeDoEditor.desenho,
         ladrilhos: testeDoEditor.desenho?.ladrilhos.size ?? 0,
         aviso: !document.querySelector("#teste-externo").hidden && !document.querySelector("#teste-aviso-3d").hidden,
       }));
       if (op.png) await writeFile(resolve(op.png, `${lado}-${pista}-${nome}.png`), png);
+      if (op["pixels-canvas"] && nome !== "editor") {
+        const dados = await page.evaluate(() => document.querySelector("#teste-tela").toDataURL());
+        hashCanvas[nome] = createHash("sha256").update(dados).digest("hex");
+      }
       if (nome.includes("3d") || nome.includes("vencido")) {
         assert.equal(estados[nome].canvas && !estados[nome].erro, true, nome);
         assert.equal(estados[nome].passos, 0, nome);
@@ -362,7 +375,7 @@ async function fotos(browser, lado, pista) {
     await acao(page, "#ed-testar");
     await page.clock.runFor(112);
     await tirar("reentrada-aviso-vencido");
-    return { hash, estados };
+    return { hash, estados, ...(op["pixels-canvas"] ? { hashCanvas } : {}) };
   } finally { liberar(); await page?.close(); }
 }
 
@@ -415,6 +428,7 @@ async function diagnosticar(lado, caso) {
         modo: testeDoEditor.modo, erro: !!testeDoEditor.erro,
         aviso: document.querySelector("#teste-aviso-3d").hidden ? "" : document.querySelector("#teste-aviso-3d").innerText,
         editor: !document.querySelector("#editor").hidden,
+        recado: document.querySelector("#ed-recados").lastElementChild?.textContent || "",
       };
     });
     const antes = await ler();
@@ -437,7 +451,7 @@ try {
     const browser = await navegador();
     let iguais = true;
     try {
-      for (const pista of ["maratona", "longa"]) {
+      for (const pista of pistas) {
         const antes = await fotos(browser, 0, pista), depois = await fotos(browser, 1, pista);
         const coincidencias = Object.keys(antes.hash).filter(k => antes.hash[k] === depois.hash[k]);
         emitir({ pista, dpr: Number(op.dpr), antes, depois, iguais: coincidencias });
@@ -458,14 +472,16 @@ try {
       for (let i = 1; i <= Number(op.repetir); i++) {
         const lados = [...raizes.keys()];
         if (i % 2 === 0) lados.reverse();
-        for (const pista of ["maratona", "longa"]) for (const lado of lados) await medir(lado, pista, i);
+        for (const pista of pistas) for (const lado of lados) await medir(lado, pista, i);
       }
     }
-    for (const lado of raizes.keys()) {
-      await cargaFria(lado, false);
-      await cargaFria(lado, true);
-      await cargaFria(lado, false, true);
-      await sairDuranteInstanciacao(lado);
+    if (!op["so-ciclos"]) {
+      for (const lado of raizes.keys()) {
+        await cargaFria(lado, false);
+        await cargaFria(lado, true);
+        await cargaFria(lado, false, true);
+        await sairDuranteInstanciacao(lado);
+      }
     }
   }
 } finally { servidor.close(); }
