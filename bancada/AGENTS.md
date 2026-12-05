@@ -17,6 +17,12 @@ O editor é do Felps (upstream FelpsFelpsFelps/gude-gude-editor, só leitura); a
 
 **Como medir desenho (achado do spike 6b, 05/12):** com janela X11 no Xvfb (`xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp'`, sem `--headless`, GPU confirmada); o headless compõe em software e lê a camada de volta, inflando o custo. Headless só para prova de pixel.
 
+**Prova de imagem na GPU e com relógio (F44 e F50, 05/12):**
+- A prova de pixel vale com o canvas acelerado (RTX) e em software, nos DPRs 1 e 2. Só headless em software não basta, porque deixou passar 4 PRs que mudavam a imagem.
+- Critério: zero diferença RGBA no mesmo perfil, depois de um A/A estável da v2.7.
+- A v2.7 decide caminhos pelo tempo medido. Por exemplo, os encontros pegam um atalho no arrasto quando passam de 8 ms. Com relógio real, ela diverge até dela mesma.
+- Nesses pontos, a prova fixa o custo interno (2 ms e 9 ms, para cobrir os dois ramos) nas duas versões. A diferença sob relógio real não reprova sozinha.
+
 **Série longa roda como unidade systemd (05/12, depois do T3 5766):** medição que passa de alguns minutos vai em `systemd-run --user --unit=gude-<frente>-<o-quê> --collect …`, gravando em disco a cada tomada, e não como processo solto do turno. Processo solto morre quando o turno ou o CLI sai, e foi isso que interrompeu a F36. Navegador continua com `systemd-run --user --scope -p MemoryMax=4G`; se a unidade falhar, `systemctl --user reset-failed`.
 
 **PR fechado sai da thread (regra do Marco, 05/12/2026 ~03h40; padrões §4f):** quando o vigia avisar que um PR nosso foi mergeado ou fechado, conferir no GitHub (readback) e desvincular da thread da liderança com `unlink_pull_requests` (`states: ["merged","closed"]`). Issue vinculada sai quando a frente fecha.
