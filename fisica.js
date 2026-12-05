@@ -323,9 +323,14 @@ function refazerCelulas(sim) {
   const ate = Math.min(fila.length, (sim.celulasFeitas || 0) + CELULAS_POR_PASSO);
   for (let n = sim.celulasFeitas || 0; n < ate; n++) {
     const k = fila[n], i = k % c.nx, j = Math.floor(k / c.nx);
-    c.valores[indiceDaCelula(c, i, j)] = refazerCelula(sim, c, i, j);
+    atualizarCelula(sim, c, indiceDaCelula(c, i, j), refazerCelula(sim, c, i, j));
   }
   if (ate >= fila.length) { sim.celulasPorRefazer = null; sim.celulasFeitas = 0; } else sim.celulasFeitas = ate;
+}
+function atualizarCelula(sim, c, indice, valor) {
+  if (c.valores[indice] === valor) return;
+  c.valores[indice] = valor;
+  sim.forcasWasm?.celulasAlteradas.push(indice, valor);
 }
 function celula(c, x, y) {
   const i = Math.floor((x - c.x1) / LADO), j = Math.floor((y - c.y1) / LADO);
@@ -769,6 +774,7 @@ export function gradeDeParedes(paredes, folga, lado, passoDaChave) {
   if (!faixas.size) return grade;
   const resolvidas = new Map();
   return {
+    partes: { grade, faixas },
     get(chave) {
       const pronta = resolvidas.get(chave);
       if (pronta) return pronta;
@@ -1032,7 +1038,9 @@ function pecasPerto(lista, caixa) {
         l.push(peca);
       }
   });
-  return (x, y) => g.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA)) || VAZIA;
+  const consultar = (x, y) => g.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA)) || VAZIA;
+  consultar.grade = g;
+  return consultar;
 }
 function prepararPecasPerto(sim) {
   const em = (cx, cy, r) => [cx - r, cy - r, cx + r, cy + r];
@@ -1051,7 +1059,7 @@ function prepararPecasPerto(sim) {
   sim.canhoesPerto = pecasPerto(sim.canhoes, (c) => { const [x1, y1, x2, y2] = c.gatilho; return [Math.min(x1, x2) - M, Math.min(y1, y2) - M, Math.max(x1, x2) + M, Math.max(y1, y2) + M]; });
   // os pinos (Salão, amortecedores, pinos do Funil): para o ESCORREGAR_NO_PINO
   const nParedes = sim.pista.paredes.length;
-  sim.postesPerto = pecasPerto((sim.pista.postes || []).map(([x, y, r], j) => ({ x, y, r, peca: sim.pecas[nParedes + j] })), (q) => em(q.x, q.y, q.r + RAIO + ESCORREGAR_NO_PINO.toque + 1));
+  sim.postesPerto = pecasPerto((sim.pista.postes || []).map(([x, y, r], j) => ({ x, y, r, i: j, peca: sim.pecas[nParedes + j] })), (q) => em(q.x, q.y, q.r + RAIO + ESCORREGAR_NO_PINO.toque + 1));
   sim.pecasPertoProntas = true;
 }
 // ESCORREGAR NO PINO (03/12, pedido do usuário: "os pinos serem 'circulares' o
@@ -1087,14 +1095,8 @@ function velocidadeEm(corpo, alvo) {
 function posicaoEm(corpo, alvo) {
   return corpo.posicaoEm?.(alvo) ?? corpo.translation();
 }
-export function passo(sim) {
-  const { mundo, ajuste: a, pista } = sim;
-  const leitura = sim.leituraDoPasso ??= { x: 0, y: 0 };
-  if (!sim.pecasPertoProntas) prepararPecasPerto(sim);
-  if (sim.celulasPorRefazer) refazerCelulas(sim);
-  if (DESLIGAR_PECAS_LONGE && sim.passos % PASSOS_DAS_PECAS === 0) ligarPecasPerto(sim);
-  if (sim.funis.length && (FUNIL_3D.freioNoChoque > 0 || FUNIL_3D.choquePerdeGiro)) marcarEncostadasNoFunil(sim);
-  for (const r of sim.rotores) { if (r.caiu) continue; r.anterior = r.angulo; r.angulo = r.omega * (sim.passos + 1) * PASSO; r.corpo.setNextKinematicRotation(r.angulo); }
+function forcasEmJS(sim, leitura) {
+  const { ajuste: a, pista } = sim;
   // (02/12) A roleta pode virar a direção aqui. Reaproveita um objeto
   // entre as bolinhas e deixa a direção pública do editor independente.
   const direcao = { zona: null, ux: 0, uy: 0, r: 0 };
@@ -1168,7 +1170,8 @@ export function passo(sim) {
       const v = v0 || velocidadeEm(b.corpo, leitura), frente = v.x * d.ux + v.y * d.uy, lx = v.x - frente * d.ux, ly = v.y - frente * d.uy;
       const c = ((1 - fatorDeLado) * a.atrito - freio) * PASSO * b.massa;
       ex += lx * c; ey += ly * c;
-    }    b.corpo.applyImpulse({ x: d.ux * k + ex, y: d.uy * k + ey }, true);
+    }
+    b.corpo.applyImpulse({ x: d.ux * k + ex, y: d.uy * k + ey }, true);
     // Anti-travamento: devagar no sentido da zona? Primeiro um empurrão a mais
     // para a frente; se continuar devagar por meio segundo (encostada atrás de
     // um pino ou de outra bolinha), o empurrão vira ~70° para um lado, para ela
@@ -1188,6 +1191,133 @@ export function passo(sim) {
       } else b.lenta = 0;
     }
   }
+}
+
+const CAMPOS_DA_BOLINHA_WASM = 8;
+const TIPOS_DE_ZONA_WASM = { arco: 1, roleta: 2, funil3d: 3, saida: 4 };
+
+// A ordem destas tabelas é a que RawForcasDaPista::new lê. Os índices e
+// as listas de cada célula conservam a ordem da pista original.
+function forcasDaPista(sim) {
+  const { pista, celulas } = sim;
+  const dados = [];
+  const poligono = (p) => {
+    dados.push(p.length);
+    for (const [x, y] of p) dados.push(x, y);
+  };
+  const grade = (mapa, gravar) => {
+    dados.push(mapa?.size ?? 0);
+    if (mapa) for (const [chave, valor] of mapa) { dados.push(chave); gravar(valor); }
+  };
+  const lista = (valores) => dados.push(valores.length, ...valores);
+  const ponto = ([x, y] = [0, 0]) => dados.push(x, y);
+
+  dados.push(pista.zonas?.length ?? 0);
+  for (const z of pista.zonas ?? []) {
+    poligono(z.poligono);
+    dados.push(TIPOS_DE_ZONA_WASM[z.tipo] ?? 0);
+    ponto(z.dir); ponto(z.centro); ponto(z.alvo);
+    dados.push(z.sentido ?? 0, z.raio ?? 0, z.buraco ?? 0, z.descida || 0, z.minimo !== false, !!z.nariz);
+    if (z.nariz) { ponto(z.nariz.p); ponto(z.nariz.u); ponto(z.nariz.n); }
+  }
+  dados.push(pista.turbos?.length ?? 0);
+  for (const t of pista.turbos ?? []) {
+    poligono(t.poligono);
+    ponto(t.dir);
+    dados.push(t.forca);
+  }
+  dados.push(pista.paredes.length);
+  for (let i = 0; i < pista.paredes.length; i++) {
+    const [ax, ay, bx, by] = pista.paredes[i];
+    dados.push(ax, ay, bx, by, sim.ladoDasParedes[i]);
+  }
+  dados.push(pista.postes?.length ?? 0);
+  for (const [x, y, r] of pista.postes ?? []) dados.push(x, y, r);
+  grade(sim.grade, lista);
+  grade(sim.gradeDosTurbos, lista);
+  const partes = sim.gradeDasParedes.partes;
+  grade(partes?.grade ?? sim.gradeDasParedes, lista);
+  grade(partes?.faixas, (faixas) => dados.push(faixas.length / 3, ...faixas));
+  grade(sim.postesPerto.grade, (postes) => lista(postes.map((p) => p.i)));
+  dados.push(!!celulas);
+  if (celulas) {
+    dados.push(celulas.x1, celulas.y1, celulas.nx, celulas.ny, celulas.dx, celulas.dy, celulas.colunas);
+    grade(celulas.blocos, (base) => dados.push(base));
+  }
+  return new sim.RAPIER.ForcasDaPista(Float64Array.from(dados), celulas?.valores ?? new Uint32Array());
+}
+
+function prepararForcasWasm(sim) {
+  return sim.forcasWasm ??= {
+    pista: forcasDaPista(sim), ajustes: new Float64Array(27), capacidade: 0, celulasAlteradas: [],
+  };
+}
+
+function forcasEmWasm(sim) {
+  const { RAPIER, bolinhas, ajuste: a } = sim;
+  if (!RAPIER.ForcasDaPista || !FUNIL_POCO.poco || FUNIL_POCO.expoente !== 2) return false;
+  if (!bolinhas.length) return true;
+  const estado = prepararForcasWasm(sim);
+  if (estado.celulasAlteradas.length) {
+    estado.pista.atualizarCelulas(Uint32Array.from(estado.celulasAlteradas));
+    estado.celulasAlteradas.length = 0;
+  }
+  if (estado.capacidade < bolinhas.length) {
+    estado.capacidade = bolinhas.length;
+    estado.indices = new Uint32Array(estado.capacidade);
+    estado.ptr = estado.pista.reservarBolinhas(estado.capacidade);
+    estado.dados = null;
+  }
+  const vista = () => new Float64Array(RAPIER.gudeMemoria(), estado.ptr, estado.capacidade * CAMPOS_DA_BOLINHA_WASM);
+  if (!estado.dados?.length) estado.dados = vista();
+  let entradas = estado.dados;
+  let n = 0;
+  for (let i = 0; i < bolinhas.length; i++) {
+    const b = bolinhas[i];
+    if (!b.viva) continue;
+    b.ax = b.x; b.ay = b.y; b.ag = b.g;
+    if (b.voo || b.tubo) continue;
+    estado.indices[n] = i;
+    const k = n++ * CAMPOS_DA_BOLINHA_WASM;
+    entradas[k] = b.corpo.handle;
+    entradas[k + 1] = b.x;
+    entradas[k + 2] = b.y;
+    entradas[k + 3] = b.massa;
+    entradas[k + 4] = b.id;
+    entradas[k + 5] = b.encostada ? -b.parada : b.parada;
+    entradas[k + 6] = b.lenta;
+    entradas[k + 7] = b.naRoleta ?? NaN;
+  }
+  if (!n) return true;
+  const P = FUNIL_POCO, F = FUNIL_3D, N = NARIZ_DA_DIVISAO, R = RAMPA, T = TRILHO;
+  estado.ajustes.set([
+    a.inclinacao, a.atrito, a.minimo, a.forcaDoMinimo, Math.cos(DESVIO), Math.sin(DESVIO), sim.largou, SALTO_DA_PAREDE.ligado,
+    ESCORREGAR_NO_PINO.ligado ? ESCORREGAR_NO_PINO.espera : Infinity, ESCORREGAR_NO_PINO.forca, ESCORREGAR_NO_PINO.toque,
+    ROLETA_PUXA_PARA_A_SAIDA, SEGUNDOS_DA_ROLETA / PASSO, ATRITO_DE_LADO.fator,
+    P.forcaNaBorda, P.maximo, P.giroNoPoco, F.choquePerdeGiro, F.freioNoChoque,
+    N.ligado ? N.alcance : 0, N.forca, R.ligada, R.faixa, R.forca, T.ligado ? T.largura : -Infinity, T.freio, T.paralelas,
+  ]);
+  estado.pista.passoDasForcas(sim.mundo.bodies.raw, n, sim.passos, estado.ajustes);
+  if (!entradas.length) entradas = estado.dados = vista();  // memória do WASM pode crescer
+  for (let i = 0; i < n; i++) {
+    const k = i * CAMPOS_DA_BOLINHA_WASM, b = bolinhas[estado.indices[i]];
+    if (SALTO_DA_PAREDE.ligado) { b.vx0 = entradas[k + 4]; b.vy0 = entradas[k + 5]; }
+    b.lenta = entradas[k + 6];
+    const roleta = entradas[k + 7];
+    if (!Number.isNaN(roleta)) b.naRoleta = roleta;
+  }
+  return true;
+}
+
+export function passo(sim) {
+  const { mundo, ajuste: a, pista } = sim;
+  const leitura = sim.leituraDoPasso ??= { x: 0, y: 0 };
+  if (!sim.pecasPertoProntas) prepararPecasPerto(sim);
+  if (sim.celulasPorRefazer) refazerCelulas(sim);
+  if (DESLIGAR_PECAS_LONGE && sim.passos % PASSOS_DAS_PECAS === 0) ligarPecasPerto(sim);
+  if (sim.funis.length && (FUNIL_3D.freioNoChoque > 0 || FUNIL_3D.choquePerdeGiro)) marcarEncostadasNoFunil(sim);
+  for (const r of sim.rotores) { if (r.caiu) continue; r.anterior = r.angulo; r.angulo = r.omega * (sim.passos + 1) * PASSO; r.corpo.setNextKinematicRotation(r.angulo); }
+  if (!forcasEmWasm(sim)) forcasEmJS(sim, leitura);
   // DESEMPENHO (28/11, medido numa pista de 30 min: ~1,6 ms por passo): o
   // world.step() do Rapier também atualiza o "query pipeline" (as consultas de
   // raio/ponto), passando por TODAS as peças da pista — a corrida não usa
@@ -1812,6 +1942,10 @@ function tirarDaGrade(grade, forma, indices, folga, C) {
 }
 export function derrubarBlocos(sim, ids) {
   const P = sim.pista, cai = (id) => ids.has(id);
+  if (sim.RAPIER.ForcasDaPista && !sim.forcasWasm) {
+    if (!sim.pecasPertoProntas) prepararPecasPerto(sim);
+    prepararForcasWasm(sim);
+  }
   if (!sim.blocosCaidos) {
     sim.blocosCaidos = new Set();
     // A preparação serve a várias corridas. Só esta simulação perde os blocos.
@@ -1839,7 +1973,10 @@ export function derrubarBlocos(sim, ids) {
   const desligar = (p) => { if (p && !p.caida) { p.caida = true; p.colisor.setEnabled(false); } };
   for (const i of paredes) desligar(sim.pecas[i]);
   const nParedes = P.paredes.length, nPostes = (P.postes || []).length;
-  (P.blocoDoPoste || []).forEach((id, j) => { if (cai(id)) desligar(sim.pecas[nParedes + j]); });
+  const postes = indices(P.blocoDoPoste || [], (id) => id);
+  for (const j of postes) desligar(sim.pecas[nParedes + j]);
+  sim.forcasWasm?.pista.retirarPecas(Uint32Array.from(zonas), Uint32Array.from(turbos),
+    Uint32Array.from(paredes), Uint32Array.from(postes));
   sim.bumpers.forEach((u, k) => { if (cai(u.bloco) && !u.caiu) { u.caiu = true; desligar(sim.pecas[nParedes + nPostes + k]); } });
   for (const c of sim.caixas) if (cai(c.bloco) && !c.caiu) { c.caiu = true; if (c.quebrou === null && c.colisor) c.colisor.setEnabled(false); }
   for (const r of sim.rotores) if (cai(r.bloco) && !r.caiu) { r.caiu = true; r.corpo.setEnabled(false); }
@@ -1868,7 +2005,7 @@ export function derrubarBlocos(sim, ids) {
         if (!(valor & 1) && !dele.has((valor >>> 1) - 1)) continue;
         if (vista.has(k)) continue;
         vista.add(k);
-        c.valores[k] = 0;
+        atualizarCelula(sim, c, k, 0);
         (sim.celulasPorRefazer || (sim.celulasPorRefazer = [])).push(j * c.nx + i);
       }
     }
@@ -1912,6 +2049,8 @@ export function assinatura(sim) {
 }
 
 export function liberar(sim) {
+  sim.forcasWasm?.pista.free();
+  sim.forcasWasm = null;
   if (sim.mundo) sim.mundo.free();
   sim.mundo = null;
 }
