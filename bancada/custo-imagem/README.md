@@ -1,6 +1,6 @@
-# F48 · Quanto custa preservar os topos dos postes e a rampa
+# F48 · O cache da rampa preservou os pixels e ficou dentro do A/A
 
-Em software, o cache passou em RGBA e ficou dentro do A/A. A série RTX aguarda a liberação da F47.
+O protótipo teve 0/464 quadros RGBA diferentes e física igual. Na Maratona inteira, o efeito contra `8203efb` ficou dentro do A/A nos quatro perfis.
 
 A referência visual e física é a v2.7 (`0741412`). A comparação de tempo usa a `otimizado-2.7` corrigida (`8203efb`) e a v2.7. `96ccda2` identifica a época em que a otimizada ainda mudava pixels.
 
@@ -22,15 +22,15 @@ As fontes locais são `0d13bae:bancada/imagem-gpu/README.md` (F44) e `8dc8a6a:ba
 
 Cima4 é o identificador da pista oficial **Maratona** em `0741412`. Há dois roteiros para ela, um de pista inteira e outro com zoom e arrasto, e um roteiro independente para Tudo Caro. A fita vem da bancada determinística da F40/F43, com as mesmas poses, relógio e transformação para todas as versões. A prova inclui quadros de aquecimento, câmera parada, zoom, arrasto, tremor, cortes de blocos e fade.
 
-O navegador é o Chromium 159.0.8154.6 em X11, em um escopo de 4 GiB. O CDP confere Canvas 2D, rasterização e GPU de cada perfil. A leitura RGBA usa uma segunda superfície por cópia 1:1 e SHA-256 por quadro. O teste físico abre simulações independentes com a mesma semente, compara posições, velocidades, eventos, checkpoints de 30 passos e assinatura final.
+O navegador é o Chromium 159.0.8154.6 em X11, em um escopo de 4 GiB. O perfil acelerado usou a RTX 4090 Laptop, driver NVIDIA 620.70.6 e ANGLE Vulkan 1.4.357. O CDP confere Canvas 2D, rasterização e GPU de cada perfil. A leitura RGBA usa uma segunda superfície por cópia 1:1 e SHA-256 por quadro. O teste físico abre simulações independentes com a mesma semente, compara posições, velocidades, eventos, checkpoints de 30 passos e assinatura final.
 
 A bancada alterna a ordem de duas instâncias independentes de `8203efb`, v2.7 e as sondas. Fixa o relógio orçamentário do desenhador e mede o desenho mais a leitura síncrona de um pixel. O tempo é a mediana de cinco totais pareados. A/A é a maior diferença relativa entre as duas instâncias de `8203efb` no total de uma rodada. A prova de pixels e a medição são tomadas separadas.
 
 ## A composição dos topos muda pixels mesmo sem sobreposição
 
-No software, dois preenchimentos idênticos sobre o pixel (10, 10) deram alfa **197**. Um único `fill()` com os dois subpaths deu **133**. O `fill` rasteriza a cobertura do caminho uma vez. Os preenchimentos separados acumulam alfa.
+No software, dois preenchimentos idênticos sobre o pixel (10, 10) deram alfa **197**. Um único `fill()` com os dois subpaths deu **133**. O `fill` rasteriza a cobertura do caminho uma vez. Os preenchimentos separados acumulam alfa. Na RTX, o mesmo teste deu 185 e 127, respectivamente.
 
-A pré-composição em uma camada transparente mudou **1.116 pixels em DPR 1** e **4.548 em DPR 2** na sonda com sobreposição. Na sonda com destinos disjuntos, ainda mudou **221** e **907** pixels. O resultado é compatível com a quantização do raster intermediário antes da composição final. No editor 3D, a variante que efetivamente ativou a camada na Maratona divergiu em todos os quadros das duas sondas em software/DPR 1, **26/26** na Maratona e **24/24** em Tudo Caro. A variante restrita a todos os postes subpixel ficou inativa nessa amostra, então a igualdade dela ali não valida o cache.
+A pré-composição em uma camada transparente mudou **1.116 pixels em DPR 1** e **4.548 em DPR 2** na sonda com sobreposição. Na sonda com destinos disjuntos, ainda mudou **221** e **907** pixels. O resultado é compatível com a quantização do raster intermediário antes da composição final. No editor 3D, a variante que efetivamente ativou a camada na Maratona divergiu em todos os quadros das duas sondas em software/DPR 1, **26/26** na Maratona e **24/24** em Tudo Caro. A variante restrita a todos os postes subpixel ficou inativa nessa amostra, então a igualdade dela ali não valida o cache. Na RTX a sobreposição mudou 628 pixels em DPR 1 e 2.603 em DPR 2. A sonda isolada sem centro deu zero diferença, enquanto a F44 mediu 20/20 quadros divergentes ao aplicar essa regra aos postes de Tudo Caro na RTX.
 
 ## A física coincidiu em simulações independentes
 
@@ -53,6 +53,25 @@ A troca de camadas por branco com teste de caixa deu +0,1% (DPR 1) e −1,3% (DP
 
 Em outra série de cinco rodadas em DPR 1, guardar os `CanvasGradient` deu +0,7% e guardar o adesivo já resolvido por poste e evitar a escrita redundante em `globalAlpha` deu +1,1%. O A/A foi 6,0%. As duas sondas passaram com 0/50 quadros diferentes por DPR, incluindo a Maratona com redesenho forçado.
 
+## Resultado na RTX
+
+A prova repetiu os mesmos 116 quadros por DPR. O A/A em outro processo repetiu os primeiros 12 quadros sem diferença em cada DPR. Os redesenhos forçados exercitaram 17 acertos em DPR 1 e 10 em DPR 2, com 0/26 quadros diferentes por DPR. O controle A/A, a `8203efb` e o `c8ab109` deram 0/116 em cada perfil. As tentativas interrompidas pela retomada da F47 foram descartadas. A primeira fita completa e a série retomada usaram a RTX sem outra tomada de GPU da F47.
+
+| DPR | v2.7 | `8203efb` | Cache da rampa | Ganho vs. `8203efb` | Ganho vs. v2.7 | A/A |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 76,84 | 67,22 | 70,29 | −0,7% | +8,7% | 9,9% |
+| 2 | 49,94 | 47,94 | 46,25 | +0,7% | +9,1% | 3,8% |
+
+O cache venceu 2/5 rodadas em DPR 1 e 3/5 em DPR 2. O delta contra v2.7 inclui o trabalho que já estava em `8203efb`. As diferenças de tempo valem dentro de cada perfil.
+
+As alternativas também ficaram dentro do A/A na Maratona inteira. Reusar os adesivos por poste deu +2,5% em DPR 1 e +0,6% em DPR 2. Guardar os gradientes deu 0,0% e +0,4%. Trocar as camadas pelas caixas deu −2,6% e −0,2% na Maratona, onde a sonda curta não acionou a troca. O A/A dessa série foi 7,4% e 11,5%. Os gradientes e os adesivos passaram com 0/50 diferenças por DPR nas sondas.
+
+Em Tudo Caro, onde a caixa branca foi acionada, a série separada em RTX/DPR 1 deu +1,8% em 3/5 rodadas, com A/A de 16,4%. Foram 20 quadros medidos com 1.000 bolinhas, zoom, arrasto e cortes.
+
+## Destino do protótipo
+
+A evidência sustenta manter os protótipos em `spike/custo-imagem`. O cache inteiro traz o custo de memória e os mecanismos de chave e seleção do fork, que precisariam ser portados junto para `0741412`. Guardar os gradientes ou os adesivos cabe em uma alteração pequena sobre a v2.7. O ganho medido dessas alterações ficou dentro do A/A, então elas ficam como sondas no pacote de evidências.
+
 ## Reprodução
 
 O [pacote de evidências](evidencias.tar.gz) contém os hashes por quadro, as rodadas de tempo, a prova física, as sondas e o código para reconstruir a bancada sobre os objetos Git locais. `dados/variantes.sha256` identifica os módulos usados nas sondas. A prova em software usou o mesmo módulo `desenho.js` de `c8ab109` byte a byte.
@@ -70,7 +89,7 @@ systemd-run --user --unit=gude-f48-repro-software --collect --working-directory=
   "$pasta_f48/series.sh" software
 
 systemd-run --user --unit=gude-f48-repro-rtx --collect --working-directory="$PWD" \
-  --setenv=F48_UNIDADE_RTX=gude-f48-repro-rtx.service "$pasta_f48/series.sh" rtx
+  "$pasta_f48/series.sh" rtx
 ```
 
 A série em software usa CPUs 20–27 e fixa o renderizador na CPU 24 para tempo. A série RTX usa 4–11 e fixa na CPU 8. O Node usa a CPU 28. Os scripts de conferência física usam os mesmos módulos e sementes em simulações separadas.
