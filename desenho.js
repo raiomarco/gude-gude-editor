@@ -1038,7 +1038,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     else ctx.drawImage(sc.canvas, x + sc.x0 * esc, y + sc.y0 * esc, sc.w * esc, sc.h * esc);
   }
   const pulso = 0.6 + 0.4 * Math.sin(agora / 250), [bx, by] = alto(RAIO);
-  const atlas = d.direto ? null : atlasDasBolinhas(d, z, vivas, fracao);
+  const atlas = d.direto ? null : atlasDasBolinhas(d, z);
   // FUNIL 3D: quem acabou de chegar no buraco afunda nele e some
   for (const b of caindoNoBuraco) {
     const f = b.tubo.funil, t = Math.min(1, (sim.passos + fracao - b.tubo.inicio) / 16), [hx, hy] = alto(-14 * t);
@@ -2144,58 +2144,39 @@ function anguloDaBolinha(b, fracao, giro) {
   return b.ag + dg * fracao;
 }
 const quadroDaBolinha = a => ((Math.round((a / (2 * Math.PI)) * GIROS) % GIROS) + GIROS) % GIROS;
-function completarAtlas(atlas, d, vivas, fracao, completo = false) {
-  const { canvas, adesivos, pintados, colunas, linhas, s, r } = atlas;
-  const g = canvas.getContext("2d");
-  const pintar = (n, f) => {
-    const i = n * GIROS + f;
-    if (pintados[i]) return;
-    const cx = (f % colunas) * s + s / 2, cy = (n * linhas + Math.floor(f / colunas)) * s + s / 2;
-    g.setTransform(1, 0, 0, 1, cx, cy); g.rotate((f / GIROS) * Math.PI * 2);
-    g.drawImage(adesivos[n], -r, -r, r * 2, r * 2);
-    g.setTransform(1, 0, 0, 1, cx, cy);
-    g.drawImage(luzDaBolinha, -r, -r, r * 2, r * 2);
-    pintados[i] = 1;
-  };
-  // Com o zoom em movimento e poucas bolinhas à vista, monta só as células
-  // usadas. As posições, o tamanho e a pintura de cada célula são os mesmos.
-  const zoomMexendo = d.inicioDoQuadro - (d.zoomMexeuEm || 0) < ESPERA_DO_ZOOM;
-  if (!completo && vivas.length < 64 && (atlas.sobDemanda || zoomMexendo)) {
-    atlas.sobDemanda = true;
-    for (const [b] of vivas) pintar(atlas.linha[b.skin] ?? 0, quadroDaBolinha(anguloDaBolinha(b, fracao, d.visual.giro)));
-  } else {
-    for (let n = 0; n < adesivos.length; n++) for (let f = 0; f < GIROS; f++) pintar(n, f);
-    atlas.pintados = null;
-  }
-  return atlas;
-}
-function atlasDasBolinhas(d, z, vivas, fracao) {
+function atlasDasBolinhas(d, z) {
   const s = Math.ceil(RAIO * 2 * z) + 2;
   if (s > 48) return null;
   const chave = `${s}|${Object.keys(adesivosDeImagem).sort().join(",")}`;
-  if (d.atlas && d.atlas.chave === chave) return d.atlas.pintados ? completarAtlas(d.atlas, d, vivas, fracao) : d.atlas;
+  if (d.atlas && d.atlas.chave === chave) return d.atlas;
   // (02/12) Se volta ao zoom anterior, usa o mesmo atlas. O tamanho
   // arredondado só vale para o atlas ativo: a imagem e a posição usam o z exato.
   const adesivos = SKINS_DO_ATLAS.map(adesivoDaSkin), guardados = d.atlasPorZoom;
   if (!d.skinsDoAtlas || adesivos.some((a, i) => a !== d.skinsDoAtlas[i])) guardados.clear();
   d.skinsDoAtlas = adesivos;
   const pronto = guardados.get(z);
-  if (pronto && pronto.chave === chave && !pronto.sobDemanda) {
+  if (pronto && pronto.chave === chave) {
     guardados.delete(z); guardados.set(z, pronto);
-    d.atlas = pronto;
-    return pronto.pintados ? completarAtlas(pronto, d, vivas, fracao) : pronto;
+    return d.atlas = pronto;
   }
+  // Pinta todas as células na ordem da v2.7, inclusive durante o zoom.
   const colunas = 16, linhas = GIROS / colunas, r = RAIO * z;
   const c = document.createElement("canvas");
   c.width = colunas * s; c.height = linhas * s * adesivos.length;
-  c.getContext("2d").imageSmoothingQuality = "high";
+  const g = c.getContext("2d");
+  g.imageSmoothingQuality = "high";
   const linha = {};
-  SKINS_DO_ATLAS.forEach((skin, n) => { linha[skin] = n; });
-  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, r, adesivos, pintados: new Uint8Array(adesivos.length * GIROS),
-    lado: s / z, meio: s / z / 2 };
-  // Ao voltar a esse zoom, recria por inteiro como a v2.7. Um atlas que
-  // recebeu células em quadros diferentes não serve como fonte nessa troca.
-  completarAtlas(d.atlas, d, vivas, fracao, pronto?.sobDemanda);
+  adesivos.forEach((adesivo, n) => {
+    linha[SKINS_DO_ATLAS[n]] = n;
+    for (let f = 0; f < GIROS; f++) {
+      const cx = (f % colunas) * s + s / 2, cy = (n * linhas + Math.floor(f / colunas)) * s + s / 2;
+      g.setTransform(1, 0, 0, 1, cx, cy); g.rotate((f / GIROS) * Math.PI * 2);
+      g.drawImage(adesivo, -r, -r, r * 2, r * 2);
+      g.setTransform(1, 0, 0, 1, cx, cy);
+      g.drawImage(luzDaBolinha, -r, -r, r * 2, r * 2);
+    }
+  });
+  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, lado: s / z, meio: s / z / 2 };
   guardados.delete(z); guardados.set(z, d.atlas);
   if (guardados.size > LIMITE_DE_ATLAS) guardados.delete(guardados.keys().next().value);
   return d.atlas;
