@@ -709,10 +709,14 @@ export const caixaDaPonta = ([x, y], margem = 0) => ({ x1: x - margem, y1: y - m
 
 // As LIGAÇÕES: uma saída exatamente numa entrada de outro bloco
 // ([quem sai, quem entra, saída, entrada]).
-export function ligarBlocos(blocos, quantas = 1000) {
+export function ligarBlocos(blocos, quantas = 1000, cacheDoArrasto = null) {
   const conexoes = new Map();
   for (const b of blocos) {
-    try { conexoes.set(b.id, conexoesDoBloco(b, quantas)); } catch (erro) { /* (o erro aparece na montagem) */ }
+    try {
+      const guardada = cacheDoArrasto && atualizarFormaGuardada(cacheDoArrasto, b, quantas);
+      const c = guardada ? (guardada.conexoes ??= conexoesDoBloco(b, quantas)) : conexoesDoBloco(b, quantas);
+      conexoes.set(b.id, c);
+    } catch (erro) { /* (o erro aparece na montagem) */ }
   }
   return { conexoes, ligacoes: ligarPontas(blocos, conexoes) };
 }
@@ -771,15 +775,27 @@ export function chaveDaMontagem({ nome, tema, blocos }) {
   return exata ? chave : null;
 }
 
-// O cache pertence a um gesto. O ímã pode ajustar uma reta parada, e
-// uma junta nova pode mudar a largura de entrada de outra peça parada.
-function formaDaMontagem(b, quantas, largura, guardadas) {
-  const anterior = guardadas?.get(b);
-  const params = b.params || {};
-  if (anterior && anterior.tipo === b.tipo && Object.is(anterior.x, b.x) && Object.is(anterior.y, b.y)
-      && Object.is(anterior.largura, largura) && anterior.quantas === quantas
-      && anterior.params.length === Object.keys(params).length
-      && anterior.params.every(([k, v]) => Object.is(params[k], v))) return anterior.forma;
+// O ímã também pode esticar uma reta parada. A foto guarda os parâmetros
+// simples do editor junto com a posição, para invalidar pontas e formas.
+function atualizarFormaGuardada(cache, b, quantas) {
+  const anterior = cache.get(b), params = b.params || {};
+  if (anterior && anterior.tipo === b.tipo && anterior.id === b.id && Object.is(anterior.x, b.x)
+      && Object.is(anterior.y, b.y) && anterior.quantas === quantas) {
+    let chaves = 0, iguais = true;
+    for (const k of Object.keys(params)) {
+      chaves++;
+      if (!Object.is(anterior.params[k], params[k])) { iguais = false; break; }
+    }
+    if (iguais && chaves === anterior.chaves) return anterior;
+  }
+  const entrada = { id: b.id, tipo: b.tipo, x: b.x, y: b.y, quantas, params: { ...params }, chaves: Object.keys(params).length, conexoes: null, forma: null, largura: undefined };
+  cache.set(b, entrada);
+  return entrada;
+}
+
+function formaDaMontagem(b, quantas, largura, guardada) {
+  // Uma nova junta pode mudar a largura de entrada de uma peça parada.
+  if (guardada?.forma && Object.is(guardada.largura, largura)) return guardada.forma;
   const g = geometriaDoBloco(b.tipo, b.params, quantas, largura);
   const T = transformacao(b), P = T.ponto, D = T.dir;
   const zonas = [], poligonos = new Map();
@@ -797,7 +813,7 @@ function formaDaMontagem(b, quantas, largura, guardadas) {
   const meusPisos = g.pisos.map((q) => poligonos.get(q) || q.map(P));
   const minhasParedes = g.paredes.map(([x1, y1, x2, y2]) => [...P([x1, y1]), ...P([x2, y2])]);
   const forma = { g, T, zonas, pisos: meusPisos, paredes: minhasParedes, caminho: g.caminho.map(P) };
-  if (guardadas) guardadas.set(b, { tipo: b.tipo, x: b.x, y: b.y, largura, quantas, params: Object.entries(params), forma });
+  if (guardada) { guardada.forma = forma; guardada.largura = largura; }
   return forma;
 }
 
@@ -825,12 +841,12 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   const pista = { nome: (definicao && definicao.nome) || "Pista", tema: (definicao && definicao.tema) || TEMA_DE_CIMA, modo: "cima",
                   paredes: [], ladoDasParedes: [], blocoDaParede: [], blocoDoPiso: [], blocoDoPoste: [], blocoDoObstaculo: [], postes: [], zonas: [], pisos: [], obstaculos: [], turbos: [], rotores: [], canhoes: [], funis: [], bumpers: [], caixas: [], arco: null, blocos: [], caminho: [], portais: [], saidasDePortal: [] };
   const info = new Map(), chaoDosBlocos = new Map();
-  const { conexoes, ligacoes } = ligarBlocos(blocos, quantas);
+  const { conexoes, ligacoes } = ligarBlocos(blocos, quantas, cacheDoArrasto);
   // a largura de quem chega na 1ª entrada (para o funil da transição)
   const larguraQueChega = largurasDasLigacoes(conexoes, ligacoes);
   for (const b of blocos) {
     let preparado;
-    try { preparado = formaDaMontagem(b, quantas, larguraQueChega.get(b.id), cacheDoArrasto); }
+    try { preparado = formaDaMontagem(b, quantas, larguraQueChega.get(b.id), cacheDoArrasto?.get(b)); }
     catch (erro) { erros.push({ texto: `Não consegui montar ${nomeDoBloco(b.tipo)}.`, bloco: b.id }); continue; }
     const { g } = preparado;
     const { T, zonas, pisos, paredes, caminho } = preparado;
