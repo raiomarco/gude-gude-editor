@@ -66,3 +66,13 @@ A cópia de `otimizado/` inclui a correção da queda de
 `otimizado-2.7` em `5a789e8`. A bancada `bancada/pages.mjs` passou em janela
 X11 no subcaminho local `/gude-gude-editor/`, nos quatro ensaios de medição e
 nas duas largadas ao vivo.
+
+## F31 — desenho em janela
+
+A cópia em `otimizado/` usa o desenho de `8078318`, com os caminhos
+incrementais do simples, o reaproveitamento de piso e rampa nos ladrilhos,
+a geometria compartilhada entre fases dos turbos e o atlas sob demanda no
+zoom. O gancho da demonstração continua coletando assinaturas nos dois motores.
+
+A bancada `bancada/pages.mjs` passou em janela X11 no subcaminho local
+`/gude-gude-editor/`, nos quatro ensaios de medição e nas duas largadas ao vivo.
