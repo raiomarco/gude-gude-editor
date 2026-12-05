@@ -1,0 +1,46 @@
+--- a/bancada/janela/d2/medir.mjs
++++ b/bancada/janela/d2/medir.mjs
+@@ -22 +22 @@
+-  alvo: { type: "string" }, perfil: { type: "boolean" }, vivo: { type: "boolean" }, prova: { type: "boolean" }, eventos: { type: "boolean" },
++  base: { type: "string", default: "0741412" }, alvo: { type: "string" }, perfil: { type: "boolean" }, vivo: { type: "boolean" }, prova: { type: "boolean" }, eventos: { type: "boolean" },
+@@ -32 +32 @@
+-const revisoes = { base: "0741412", ...(op.antiga && { antiga: op.antiga }), alvo: op.alvo };
++const revisoes = { base: op.base, ...(op.antiga && { antiga: op.antiga }), alvo: op.alvo };
+--- a/bancada/janela/d2/pagina.mjs
++++ b/bancada/janela/d2/pagina.mjs
+@@ -114,0 +115 @@
++  const aquecimento = window.a7Partes && [];
+@@ -117,0 +119 @@
++    const inicio = aquecimento && performance.now();
+@@ -118,0 +121 @@
++    if (aquecimento) aquecimento.push(performance.now() - inicio);
+@@ -123 +126 @@
+-  return { assinatura, passos: sim.passos, pose, poseToda, dpr: devicePixelRatio,
++  return { assinatura, passos: sim.passos, pose, poseToda, dpr: devicePixelRatio, ...(aquecimento && { aquecimento }),
+@@ -136,0 +140 @@
++  const movimentos = [...cortes, ...cortes.slice(0, -1).reverse(), new Set()];
+@@ -155 +159 @@
+-    for (const [i, caidos] of cortes.entries()) {
++    for (const [i, caidos] of movimentos.entries()) {
+@@ -157 +161 @@
+-      const completo = comandos(pistaSimples(pista, caidos));
++      const completo = comandos(pistaSimples({ ...pista }, caidos));
+@@ -162 +166 @@
+-    return cortes.length;
++    return movimentos.length;
+@@ -217,0 +222,5 @@
++    if (partes && teste.desenho?.turbosGuardados) {
++      const cache = [...teste.desenho.turbosGuardados.values()];
++      partes.cacheTurbos = { entradas: cache.length, fases: cache.reduce((n, e) => n + e.fases.filter(Boolean).length, 0),
++        pixelsReservados: teste.desenho.pixelsDosTurbos, pixels: cache.reduce((n, e) => n + e.Wc * e.Hc * e.fases.filter(Boolean).length, 0) };
++    }
+--- a/bancada/janela/d2/partes.mjs
++++ b/bancada/janela/d2/partes.mjs
+@@ -113,0 +114 @@
++    fonte = fonte.replace("if (!atual || atual.width !== W || atual.height !== H) {", '$& a7p.contar("telasDaRampaNovas");');
+@@ -114,0 +116,3 @@
++    if (fonte.includes("function caminhosDoTurbo(")) fonte = funcao(fonte, "caminhosDoTurbo", "turboCaminhos");
++    if (fonte.includes("function recorteDoTurbo(")) fonte = funcao(fonte, "recorteDoTurbo", "turboRecorte");
++    if (fonte.includes("function geometriaDoTurbo(")) fonte = funcao(fonte, "geometriaDoTurbo", "turboGeometria");
+@@ -132,0 +137 @@
++    if (fonte.includes("function caminhoComCortes(")) fonte = funcao(fonte, "caminhoComCortes", "caminhosMontar");
