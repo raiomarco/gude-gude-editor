@@ -1,5 +1,10 @@
 # F41 — flags de compilação do Rapier 0.14
 
+O rascunho local `pr/rapier-otimizado` (`8e1dbe2`) usa
+`nontrapping-fptoint`. Em Funis com 1.000 bolinhas, o ganho mediano foi
+de 9,5% na `otimizado-2.7` e 10,0% na v2.7 pura. As duas bases
+passaram nos 43 casos de física.
+
 ## De onde veio o WASM
 
 O blob embutido na v2.7 (`0741412`) e na `otimizado-2.7` (`96ccda2`) é igual ao do pacote npm `@dimforge/rapier2d-compat@0.14.0`, tanto ao WASM avulso como ao embutido no JS. A tag corresponde ao commit `112f688a019ba556f67b033e135153aabc10be06`. O lock fixa Rapier 2D 0.22.0, Parry 2D 0.17.0, nalgebra 0.33.0 e wasm-bindgen 0.2.92. O Rapier 2D ativa `enhanced-determinism`, `wasm-bindgen`, `serde-serialize` e `debug-render`. [Pacote npm](https://www.npmjs.com/package/@dimforge/rapier2d-compat/v/0.14.0) · [Cargo.lock](https://github.com/dimforge/rapier.js/blob/v0.14.0/Cargo.lock) · [Manifesto 2D](https://github.com/dimforge/rapier.js/blob/v0.14.0/rapier2d/Cargo.toml)
@@ -97,7 +102,30 @@ descartado para o rascunho. Na mesma base, ele também passou nos 43 casos. [45 
 
 No terceiro painel, `bulk-memory` ganhou em quatro pares de Funis (mediana de 17,6%, A/A de 5,5%). `nontrapping-fptoint` ganhou em quatro pares tanto de Funis (9,5%, A/A de 5,5%) como do Grande Prêmio (7,2%, A/A de 4,0%). Os dois foram incluídos em um mesmo painel de confirmação sobre `0741412`. [Tomadas do piloto de confirmação](tomadas-v27-piloto.jsonl)
 
-<!-- CONFIRMACAO -->
+| Pista | A / AA (ms/passo) | `nontrap` (ms/passo · ganho) | `bulk` (ms/passo · ganho) | A/A mediano / máximo |
+|---|---:|---:|---:|---:|
+| Maratona | 11,715 / 13,766 | 15,585 · −7,5% | 11,598 · +12,3% | 17,5% / 30,2% |
+| Grande Prêmio | 11,051 / 11,916 | 11,016 · +0,0% | 13,703 · −12,5% | 10,3% / 62,7% |
+| Funis | 15,339 / 15,324 | 13,068 · +10,0% | 15,332 · +13,3% | 5,4% / 24,2% |
+
+Na v2.7 pura, `nontrap` ganhou nos cinco pares de Funis. Em Maratona, a
+piora mediana de 7,5% apareceu nas duas bases, com três pares negativos
+em cada uma. O A/A foi de 6,3% na série da otimizada e 17,5% na v2.7.
+O Grande Prêmio ficou em +0,004% na v2.7, dentro do A/A de 10,3%.
+`bulk` ganhou três pares em Funis e perdeu quatro no Grande Prêmio,
+onde a piora mediana de 12,5% passou o A/A de 10,3%. A confirmação
+registrou ocupação acima de 30% antes de 35 das 60 tomadas.
+[Painel na v2.7 pura](tomadas-v27-features.jsonl)
+
+`nontrap` e `bulk` passaram em 43/43 sobre a v2.7 pura e repetiram os
+mesmos SHA-256 em uma segunda compilação. O commit
+`8e1dbe2886a96a301350810561d86a5589e3ace8` tem pai `0741412` e
+altera só o bloco base64 de `rapier2d-compat-0.14.0.es.js`. Autor e
+committer são Marco Antonio Leal Lobão <marco.lobao@raio.tech>. O
+binário tem SHA-256
+`2107a025f101447d02f67cd83c1f71d3a1baec314b34235c37bcf27233224e71`.
+[Prova de nontrap na v2.7](provas-v27-nontrap.jsonl) ·
+[Prova de bulk na v2.7](provas-v27-bulk.jsonl)
 
 ## Reproduzir
 
