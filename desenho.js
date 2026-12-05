@@ -400,14 +400,14 @@ function desenharRampa(ctx, pista, indices, pisos, ladrilho, cache) {
   // A sombra vai numa CAMADA à parte (branca = sem sombra), que depois é
   // multiplicada no chão: assim dá para apagá-la num degradê nas pontas
   const W = ctx.canvas.width, H = ctx.canvas.height, T = ctx.getTransform();
-  // (03/12: a foto do bloco podia jogar fora as telas dos ladrilhos a cada
-  // corte. As cópias entre as telas pequenas da rampa ficam na CPU.)
+  // A foto do bloco usa outras telas para preservar as da rampa dos ladrilhos.
+  // Os contextos padrão mantêm as cópias entre a sombra, a rampa e o ladrilho
+  // aceleradas no Chromium com janela.
   const telas = telasDaRampa(W, H, ladrilho);
-  const leitura = { willReadFrequently: ladrilho };
   const usarCache = cache && normal.length + pontas.length >= 24;
   if (cache && !usarCache) { cache.faixas = null; cache.canvas = null; }
   if (usarCache) cache.canvas ||= telas.criar();
-  const g = telas.rampa.getContext("2d", leitura);
+  const g = telas.rampa.getContext("2d");
   const { refazer, atuais } = usarCache ? atualizarRampaDoLadrilho(cache, normal, pontas, T, W, H)
     : { refazer: [0, 0, W, H] };
   if (refazer) {
@@ -422,7 +422,7 @@ function desenharRampa(ctx, pista, indices, pisos, ladrilho, cache) {
     // "darken" — o degradê não apaga a sombra das paredes vizinhas.
     const camadaLimpa = () => {
       telas.pontas ||= telas.criar();
-      const h = telas.pontas.getContext("2d", leitura);
+      const h = telas.pontas.getContext("2d");
       h.setTransform(1, 0, 0, 1, 0, 0); h.globalCompositeOperation = "source-over"; h.fillStyle = "#ffffff"; h.fillRect(0, 0, W, H);
       h.setTransform(T);
       h.lineCap = "round"; h.lineJoin = "round";
@@ -463,7 +463,7 @@ function desenharRampa(ctx, pista, indices, pisos, ladrilho, cache) {
       // Um clip extra aqui muda o antialias dos traços no Chromium. Faz
       // os traços na tela inteira e leva só o que mudou para a guardada.
       const [x, y, direita, baixo] = refazer, w = direita - x, h = baixo - y;
-      cache.canvas.getContext("2d", leitura).drawImage(telas.rampa, x, y, w, h, x, y, w, h);
+      cache.canvas.getContext("2d").drawImage(telas.rampa, x, y, w, h, x, y, w, h);
     }
   }
   if (usarCache) {
@@ -474,7 +474,7 @@ function desenharRampa(ctx, pista, indices, pisos, ladrilho, cache) {
   // BEIRADA, igual a encherPiso). Fora do chão o ladrilho é transparente e o
   // branco da camada apareceria; e recortar só pelo polígono cortava a sombra
   // na fresta entre dois blocos colados (a ponte colada na Divisão, 29–30/11)
-  const m = telas.chao.getContext("2d", leitura);
+  const m = telas.chao.getContext("2d");
   m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H);
   m.setTransform(T); encherPiso(m, pisos, "#000");
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "destination-in";
@@ -1665,7 +1665,7 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   const S = 2 ** k, W = LADRILHO / S;
   let c = livres.pop(), g;
   if (c && c.width === LADRILHO + 2 * BORDA) { g = c.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); }
-  else { c = document.createElement("canvas"); c.width = c.height = LADRILHO + 2 * BORDA; g = c.getContext("2d", { willReadFrequently: true }); }
+  else { c = document.createElement("canvas"); c.width = c.height = LADRILHO + 2 * BORDA; g = c.getContext("2d"); }
   g.setTransform(S, 0, 0, S, BORDA - i * LADRILHO, BORDA - j * LADRILHO);
   const b = BORDA / S;
   const rampas = d.rampasDosLadrilhos;

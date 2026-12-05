@@ -63,3 +63,54 @@ As 12 branches passaram nos 16 casos de física com queda. A comparação visual
 | `pr/preparar-pista` | 162 de 162 quadros. |
 | `pr/reuso-editor` | 162 de 162 quadros. |
 | `pr/worker-testar` | Módulos da captura direta idênticos aos de `6e572f1`. Com o Worker, 84 de 84 quadros após `1b29632`. |
+
+## v2.7 — contexto do ladrilho e da rampa em janela
+
+O canvas do ladrilho e os da rampa usavam `willReadFrequently` na integração
+`40fba21`, embora a geração dos ladrilhos só desenhe nessas telas. O
+perfil da M3 em `med/janela:bancada/janela/README.md`
+localizou o custo na cópia da sombra do piso para o ladrilho e, depois de trocar
+só esse contexto, na rampa. A correção usa o contexto 2D padrão também na
+máscara do chão, nas pontas e no cache da rampa. O PR 15 (`queda-ladrilhos`)
+usa os mesmos contextos que forçam desenho em software. O PR 12
+(`queda-rampa`) já usa o padrão.
+
+Em 05/12/2026, o surge rodou Chromium 157.0.8103.38 em janela X11 no Xvfb
+(2.800 × 1.800 × 24), ANGLE/Vulkan na RTX 4090 Laptop, CPUs 4–11 e escopo
+systemd de 4 GiB. Node 26.13.1 na CPU 2. Os testes dividiram a GPU com outros
+ensaios. O load de um minuto foi de 15,32 a 32,42 nas tomadas em lotes.
+
+O medidor de `med/janela` rodou a Maratona 3D com 1.000 bolinhas, 1.280 × 720,
+DPR 1 e zoom de 0,55× seguindo a frente. Foram 20 quadros de aquecimento e 180
+após o primeiro ganhador, com a ordem dos três lados girando a cada rodada.
+Cada versão usou sua física. As tomadas registraram o primeiro ganhador no
+passo 71, os mesmos 13 cortes e a assinatura `e5e38cd7`.
+
+| Vista | Medida | v2.7 (`0741412`) | Otimizado anterior (`40fba21`) | Corrigido |
+| --- | --- | ---: | ---: | ---: |
+| Pista toda | P95 do desenho em lotes (ms) | **54,0** | **36,2** | **32,7** |
+| Segue a frente | P95 do desenho em lotes (ms) | **7,3** | **26,8** | **3,6** |
+| Segue a frente | P95 do desenho, um quadro por rAF (ms) | 7,2 | 29,1 | 4,4 |
+| Segue a frente | P95 do intervalo entre rAFs (ms) | 16,8 | 50,0 | 16,8 |
+
+Cada célula é a mediana de três tomadas. Em lotes e seguindo a frente, o
+corrigido ganhou dos dois controles nos três pares. Na pista toda, ganhou da v2.7 nos três
+pares e do otimizado anterior em dois. Os p95 por rodada, na ordem da tabela,
+foram 70,4 / 47,2 / 34,9, 54,0 / 36,2 / 32,7 e 40,1 / 29,6 / 32,0 ms com a
+pista toda. Seguindo a frente foram 13,1 / 32,1 / 3,6, 6,7 / 26,8 / 4,8 e
+7,3 / 23,1 / 3,5 ms.
+
+No controle com espera por rAF, o desenho e o intervalo entre quadros melhoraram
+nos três pares contra o otimizado anterior. O intervalo mediano empatou com
+a v2.7, com piora no terceiro par (33,4 → 49,9 ms).
+
+O Chromium headless reproduziu os 162 quadros RGBA da referência da v2.7,
+com tremor, fade, desaparecimento e as duas vistas. O conferidor de
+`bancada-2.7` reproduziu 16 cenários com queda e oito corridas de 60 segundos
+nas quatro pistas oficiais. As referências foram geradas a partir de
+`0741412`, com 200 e 1.000 bolinhas. Os resumos de física, as grades e os
+estados de desenho bateram.
+
+A comparação direta na Maratona reproduziu também os 128 quadros RGBA
+amostrados pelo roteiro acima, com 32 capturas por combinação de vista e DPR
+(1 e 2). O ensaio headless comparou o tampão de pixels e o hash de cada lado.
