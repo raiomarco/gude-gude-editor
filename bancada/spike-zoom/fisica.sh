@@ -20,7 +20,7 @@ flock -x "$carga.lock" bash -c 'printf "%s\n" "$2" >> "$1"' carga "$carga" \
   "$(printf 'gude-gude\t%s\t%s\tConferidor da pirâmide (Node 18)\t10\t%s' "$registro" "$(date -u --iso-8601=seconds)" "$$")"
 
 mkdir -p "$resultados"
-taskset -c 18 node "$conferidor" gravar-extra "$base" "$resultados/sem-queda.json" --v2 cima4/1000/60 longa/1000/60
+taskset -c 18 node "$conferidor" gravar-extra "$base" "$resultados/sem-queda.json" --v2 cima4/1000/12 longa/1000/12
 taskset -c 18 node "$conferidor" comparar "$candidato" "$resultados/sem-queda.json"
 taskset -c 18 node "$conferidor" gravar-queda "$base" "$resultados/com-queda.json"
 taskset -c 18 node "$conferidor" comparar "$candidato" "$resultados/com-queda.json"

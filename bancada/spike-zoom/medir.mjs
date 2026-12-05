@@ -398,7 +398,8 @@ async function medir(browser, versao, pista, dpr, queda, repeticao, gpuPid, esco
       if (op.imagens) emitir({ versao, pista, dpr, queda, roteiro, capturas });
       if (op.memoria) emitir({ versao, pista, dpr, queda, repeticao, roteiro,
         memoria: { perto: memoriaPerto, longe: await medirMemoria(p, cdp, gpuPid, escopo, parada.at(-1)) } });
-      emitir({ versao, pista, dpr, queda, roteiro, repeticao, quadros, parada, loadInicio, load: carga() });
+      const assinatura = await chamar(p, "assinaturaDaFisica");
+      emitir({ versao, pista, dpr, queda, roteiro, repeticao, quadros, parada, assinatura, loadInicio, load: carga() });
       if (op["hashes-fontes"]) emitir({ versao, pista, dpr, roteiro, fontes: await chamar(p, "hashesDasFontes") });
       if (op.rastro) emitir({ versao, pista, dpr, roteiro, rastro: await p.evaluate(() => globalThis.rastroDosLadrilhos) });
       if (op["historico-telas"]) emitir({ versao, pista, dpr, roteiro,

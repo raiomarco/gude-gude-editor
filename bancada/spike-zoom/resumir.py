@@ -47,6 +47,8 @@ def resumir(registros):
             referencia = lados[versoes[0], repeticao]
             if poses(r) != poses(referencia):
                 raise ValueError(f"Poses diferentes em {pista} DPR {dpr} {gesto}")
+            if r.get("assinatura") != referencia.get("assinatura"):
+                raise ValueError(f"Assinaturas da física diferentes em {pista} DPR {dpr} {gesto}")
             dados[versao].extend(q["ms"] for p, q in zip(r["quadros"], r["quadros"][1:])
                                  if p["fase"] == q["fase"] and q.get("entradaMs") is not None
                                  and q["fase"] not in FASES_PARADAS)

@@ -1,5 +1,11 @@
 # Pirâmide da pista no Testar 3D
 
+## Spike 5 · recuperação em etapas no renderer da v2.7
+
+O rascunho local usa apenas as mudanças da pirâmide sobre a v2.7. Em DPR 1, as bolinhas continuam na resolução nativa durante o zoom. No retorno, a rampa de cada ladrilho é retomada em etapas na thread principal. A prévia cobre as regiões ainda sem ladrilho e o arrasto pode adiantar uma etapa enquanto o nível fica estável.
+
+A [descrição do rascunho](../prs/zoom-piramide.md) reúne os perfis, a comparação de memória, os testes e os conflitos com os outros PRs.
+
 ## Spike 4 · pan em 1× e ladrilhos nítidos do centro para fora
 
 O Testar usa 1× CSS no arrasto em DPR 2. A composição volta ao DPR nominal após 120 ms sem mexer na câmera. O zoom e a pinça continuam com a redução do Spike 2 quando as bolinhas têm pelo menos 8 px de diâmetro na tela.
