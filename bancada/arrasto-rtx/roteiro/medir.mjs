@@ -35,6 +35,13 @@ for (const ref of variantes) {
     await extrair(ref, destinos[ref]);
   }
 }
+if (process.env.F50_PAGINA) {
+  const pagina = join(temp, 'pagina');
+  await extrair(process.env.F50_PAGINA, pagina);
+  destinos.pagina = pagina;
+  destinos[original] = join(pagina, 'original');
+  destinos[variantes[0]] = join(pagina, 'otimizado');
+}
 const baseFita = process.env.F42_BASE || otimizado;
 function sondar(fonte) {
   const etapas = [
@@ -138,13 +145,18 @@ const servidor = createServer(async (req, res) => {
       return res.setHeader('Content-Type', 'text/html').end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>F42</title><body></body></html>');
     }
     const [, id, ...partes] = new URL(req.url, 'http://localhost').pathname.split('/');
-    const nome = partes.join('/');
+    const nome = partes.join('/') + (partes.at(-1) === '' ? 'index.html' : '');
     const base = destinos[id];
     if (!base || !nome || !/^[\w./-]+$/.test(nome) || partes.includes('..')) return res.writeHead(404).end();
     const chave = id + '/' + nome;
     if (!cache.has(chave)) {
       const dado = await readFile(join(base, nome));
-      cache.set(chave, /^(editor|externo|blocos)\.js$/.test(nome) ? ganchos(nome, dado.toString()) : dado);
+      let conteudo = /^(editor|externo|blocos)\.js$/.test(nome) ? ganchos(nome, dado.toString()) : dado;
+      if (id === 'pagina' && /^(original|otimizado)\/externo\.js$/.test(nome)) {
+        conteudo = dado.toString().replace('inicioDaDemo = demo && performance.now()', 'inicioDaDemo = 0')
+          .replace('demo.quadro(sim, performance.now() - inicioDaDemo)', 'demo.quadro(sim, 0)');
+      }
+      cache.set(chave, conteudo);
     }
     const tipo = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', woff2: 'font/woff2' };
     res.setHeader('Content-Type', tipo[nome.split('.').at(-1)] || 'application/octet-stream').end(cache.get(chave));
@@ -369,7 +381,7 @@ try {
   const browser = await chromium.launch({
     executablePath: fileURLToPath(new URL('./chromium.sh', import.meta.url)),
     headless: false,
-    args: ['--enable-gpu', '--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan,VulkanFromANGLE', '--disable-vulkan-surface',
+    args: [...(process.env.F50_SOFTWARE ? ['--disable-gpu'] : ['--enable-gpu', '--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan,VulkanFromANGLE', '--disable-vulkan-surface']),
       '--disable-dev-shm-usage', '--ozone-platform=x11', '--window-size=1366,800'],
     env: {
       ...process.env,
@@ -381,12 +393,32 @@ try {
     const { gpu } = await cdp.send('SystemInfo.getInfo');
     const { '2d_canvas': canvas, rasterization: raster } = gpu.featureStatus;
     const renderer = gpu.auxAttributes.glRenderer;
-    assert.equal(canvas, 'enabled');
-    assert.match(renderer, /vulkan.*(?:nvidia|rtx)/i);
-    assert.doesNotMatch(renderer, /swiftshader|llvmpipe/i);
+    if (process.env.F50_SOFTWARE) assert.notEqual(canvas, 'enabled');
+    else {
+      assert.equal(canvas, 'enabled');
+      assert.match(renderer, /vulkan.*(?:nvidia|rtx)/i);
+      assert.doesNotMatch(renderer, /swiftshader|llvmpipe/i);
+    }
     const scope = execFileSync('systemctl', ['--user', 'show', process.env.F42_SCOPE + '.scope', '-p', 'MemoryMax', '-p', 'ControlGroup'], { encoding: 'utf8' });
     assert.match(scope, /MemoryMax=4294967296/);
     relatar({ modo, canvas, raster, renderer, chromium: browser.version(), node: process.version, scope, load: loadavg() });
+    if (process.env.F50_PAGINA && process.env.F49_CUSTO === '2') {
+      const contexto = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: Number(process.env.F49_DPR || 1) });
+      try {
+        const pagina = await contexto.newPage(), erros = [];
+        pagina.on('pageerror', e => erros.push(e.message));
+        await contexto.route('**/*', rota => new URL(rota.request().url()).origin === origem ? rota.continue() : rota.abort());
+        await pagina.goto(origem + '/pagina/index.html');
+        await pagina.locator('#bolinhas').selectOption('200');
+        await pagina.locator('#ensaio').selectOption('vivo');
+        await pagina.waitForFunction(() => !document.querySelector('#largar').disabled, null, { timeout: 60000 });
+        assert.equal(await pagina.locator('iframe').count(), 2);
+        await pagina.locator('#largar').click();
+        await pagina.waitForFunction(() => /Assinaturas iguais no passo (?:60|[1-9]\\d{2,})\./.test(document.querySelector('#comparacao').textContent), null, { timeout: 60000 });
+        assert.deepEqual(erros, []);
+        relatar({ paginaAoVivo: await pagina.locator('#comparacao').innerText(), dpr: Number(process.env.F49_DPR || 1) });
+      } finally { await contexto.close(); }
+    }
     if (modo === 'fita') {
       const taxas = (process.env.F42_TAXAS || '4,6').split(',').map(Number);
       for (const taxa of taxas) for (const ref of variantes) {
@@ -430,7 +462,7 @@ try {
         const faltando = variantes.filter(ref => !feitas.has(chave(ref, caso, n, gesto)));
         if (!faltando.length) continue;
         const opcoes = { n, gesto, taxa: process.env.F49_CUSTO === 'real' ? 4 : 1, perto: caso !== 'longe', mistura: caso === 'mista',
-          dpr: Number(process.env.F49_DPR || 1), setas: caso === 'mista', fisica: caso === 'longe' && (process.env.F49_CUSTO || '2') === '2' && Number(process.env.F49_DPR || 1) === 1, caso };
+          dpr: Number(process.env.F49_DPR || 1), setas: caso === 'mista', fisica: caso === 'longe' && gesto === 'peca' && (process.env.F49_CUSTO || '2') === '2', caso };
         const a = await amostra(browser, base, opcoes);
         for (const ref of faltando) {
           const b = await amostra(browser, ref, opcoes);

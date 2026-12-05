@@ -193,6 +193,7 @@ export async function executar({ n, gesto, prova, mistura, perto, voltas, setas,
     $('teste-largar').click();
     const sim = teste.sim;
     exigir(sim.largou, 'A largada não ocorreu');
+    teste.pausado = true;
     const estados = [];
     for (let i = 0; i <= 360; i++) {
       estados.push({
@@ -205,8 +206,15 @@ export async function executar({ n, gesto, prova, mistura, perto, voltas, setas,
       });
       if (i < 360) F.passo(sim);
     }
+    window.f42Passo();
+    const telaTeste = $('teste-tela'), copia = document.createElement('canvas');
+    copia.width = telaTeste.width; copia.height = telaTeste.height;
+    const ctx = copia.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(telaTeste, 0, 0);
+    const rgba = ctx.getImageData(0, 0, copia.width, copia.height).data;
     return {
       bolinhas: sim.bolinhas.length, passos: sim.passos, assinatura: estados.at(-1).assinatura,
+      tela: [copia.width, copia.height], rgba: new Uint8Array(await crypto.subtle.digest('SHA-256', rgba)).toHex(),
       hash: new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(estados)))).toHex()
     };
   }
@@ -351,8 +359,8 @@ export async function executar({ n, gesto, prova, mistura, perto, voltas, setas,
     await aguardar(3);
   }
   await capturar('antes');
-  window.f42Inicio = () => performance.mark('f42-inicio');
-  window.f42Fim = () => performance.mark('f42-fim');
+  window.f42Inicio = prova ? () => {} : () => performance.mark('f42-inicio');
+  window.f42Fim = prova ? () => {} : () => performance.mark('f42-fim');
   window.f42Rodar = async () => {
     if (maratona) {
       window.f42Inicio();
