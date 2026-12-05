@@ -1,0 +1,21 @@
+--- a/cadencia.mjs
++++ b/cadencia.mjs
+@@ -35,0 +36 @@
++  juntos: { type: "string" },
+@@ -62,2 +63,2 @@
+-  if (lado === "bancada") texto = await readFile("." + caminho, "utf8");
+-  else if (lado === "pistas") texto = await readFile("bancada/pistas-estresse/" + arquivo, "utf8");
++  if (lado === "bancada") texto = await readFile(process.env.GUDE_BANCADA + caminho, "utf8");
++  else if (lado === "pistas") texto = await readFile(process.env.GUDE_BANCADA + "/bancada/pistas-estresse/" + arquivo, "utf8");
+@@ -68 +69 @@
+-        "sombra-v27": "5b96bea", "rampa-v27": "0d429dc" }[lado];
++        "sombra-v27": "5b96bea", "rampa-v27": "47051c9", juntos: op.juntos }[lado];
+@@ -210,2 +211,2 @@
+-  for (let rodada = Number(op.daRodada); rodada < Number(op.daRodada) + Number(op.repeticoes); rodada++) {
+-    for (const id of op.pistas.split(",")) {
++  for (const id of op.pistas.split(",")) {
++    for (let rodada = Number(op.daRodada); rodada < Number(op.daRodada) + Number(op.repeticoes); rodada++) {
+@@ -220 +221,2 @@
+-          if (!(rodada % 2)) lados.reverse();
++          if (rodada % 3 === 2) lados.reverse();
++          if (rodada % 3 === 0 && lados.length === 4) lados.push(...lados.splice(0, 2));
