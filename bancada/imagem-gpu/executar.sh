@@ -29,5 +29,5 @@ chmod +x "$F44_TEMP/chromium.sh"
 git archive 96ccda2 bancada/queda bancada/pistas-teste bancada/pistas-estresse/tudo-caro.json |
   tar -x -C "$F44_TEMP/apoio" --strip-components=1
 
-TMPDIR="$F44_TEMP" taskset -c 4-11 xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' \
+TMPDIR="$F44_TEMP" taskset -c "${F44_CPUS:-4-11}" xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' \
   taskset -c 2 node "$aqui/medir.mjs" "$@"

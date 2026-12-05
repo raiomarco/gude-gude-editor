@@ -6,8 +6,12 @@ export F44_FRENTE=f45 F44_FIX_OPT
 F44_FIX_OPT=$(git rev-parse --verify fix/otimizado-imagem-2^{commit})
 export F44_TEMP="$F45_TEMP/validacao"
 executar="$aqui/../imagem-gpu/executar.sh"
-F44_PLANO="$aqui/otimizada.json" F44_REPLAYS=2 \
-  "$executar" extra-tempo "$F45_TEMP/otimizada.jsonl" a-1 a-2
+modo=${1:-todos}
+if [[ $modo != provas ]]; then
+  F44_PLANO="$aqui/otimizada.json" F44_REPLAYS=2 \
+    "$executar" extra-tempo "$F45_TEMP/otimizada.jsonl" a-1 a-2
+fi
+if [[ $modo == tempo ]]; then exit; fi
 "$executar" validar "$F45_TEMP/otimizada-rgba.jsonl" a-1 a-2 b-1 b-2
 F44_ALVOS=fix-otimizado,fix-otimizado-com-worker \
   "$executar" telas "$F45_TEMP/otimizada-telas.jsonl" a-1 a-2 b-1 b-2

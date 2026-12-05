@@ -12,6 +12,7 @@ const urlBase = '/gude-gude-editor/';
 const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 const temporario = process.env.F45_TEMP;
 const nome = process.env.F45_SCOPE;
+const cpus = process.env.F45_CHROMIUM_CPUS ?? '4-11';
 const bin = process.env.F34_CHROMIUM ?? join(homedir(), '.cache/ms-playwright/chromium-1255/chrome-linux64/chrome');
 const playwright = process.env.PLAYWRIGHT_CORE ?? join(homedir(),
   '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs');
@@ -85,7 +86,7 @@ try {
       : ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-rasterization'];
     const navegador = await chromium.launch({ executablePath: join(temporario, 'chromium.sh'), headless: false,
       args: [...flags, '--ozone-platform=x11', '--window-size=1366,850'],
-      env: { ...process.env, F34_BIN: bin, F34_CPUS: '4-11', F34_TEMP: temporario, F34_PERFIL: id } });
+      env: { ...process.env, F34_BIN: bin, F34_CPUS: cpus, F34_TEMP: temporario, F34_PERFIL: id } });
     try {
       const cdp = await navegador.newBrowserCDPSession();
       const { gpu: { featureStatus, auxAttributes } } = await cdp.send('SystemInfo.getInfo');
@@ -138,7 +139,7 @@ try {
           assert.deepEqual(erros, []);
         } finally {
           appendFileSync(saida, JSON.stringify({ ref, perfil, dpr, canvas, raster, renderer, chromium: navegador.version(),
-            memoryMax, pista, modo, erros, tomadas }) + '\n');
+            memoryMax, cpus, pista, modo, erros, tomadas }) + '\n');
           await pagina.close();
         }
         assert.equal(tomadas.length, 16);
@@ -151,7 +152,7 @@ try {
     writeFileSync(arquivo, execFileSync('git', ['show', `${ref}:bancada/pages.mjs`]));
     const { stdout } = await promisify(execFile)(process.execPath, [arquivo, url], { env: {
       ...process.env, PLAYWRIGHT_MODULE: join(playwright, '..'), CHROMIUM: join(temporario, 'chromium.sh'),
-      CHROMIUM_GPU: 'vulkan', GUDE_JANELA: '1', F34_BIN: bin, F34_CPUS: '4-11', F34_PERFIL: 'smoke', F34_TEMP: temporario,
+      CHROMIUM_GPU: 'vulkan', GUDE_JANELA: '1', F34_BIN: bin, F34_CPUS: cpus, F34_PERFIL: 'smoke', F34_TEMP: temporario,
     } });
     writeFileSync(join(temporario, 'pages-smoke.jsonl'), stdout);
   }

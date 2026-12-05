@@ -14,6 +14,8 @@ const rodadas = Number(process.env.F44_RODADAS ?? 5);
 const replays = Number(process.env.F44_REPLAYS ?? 1);
 const taxa = Number(process.env.F44_TAXA ?? 1);
 assert([rodadas, replays, taxa].every(n => Number.isInteger(n) && n > 0));
+const cpus = process.env.F44_CPUS ?? '4-11';
+const cpuRenderizador = process.env.F44_CPU_RENDERIZADOR ?? '8';
 const fixOtimizado = process.env.F44_FIX_OPT ?? 'fix/otimizado-imagem';
 const perfis = (filtros.length ? filtros : ['a-1', 'a-2', 'b-1', 'b-2']).map(nome => {
   assert.match(nome, /^(a|ar|b)-[12]$/);
@@ -261,7 +263,7 @@ async function comparar(browser, suporte, { base, aa, ids, casos }) {
         const { processInfo } = await cdp.send('SystemInfo.getProcessInfo');
         const renderizadores = processInfo.filter(p => p.type === 'renderer');
         assert(renderizadores.length);
-        for (const { id } of renderizadores) execFileSync('taskset', ['-pc', '8', String(id)]);
+        for (const { id } of renderizadores) execFileSync('taskset', ['-pc', cpuRenderizador, String(id)]);
         await cdp.detach();
       }
       const fita = await pagina.evaluate(async op => (await import('/apoio/quadros.mjs')).preparar(op), {
@@ -316,7 +318,7 @@ try {
     const escopo = `${process.env.F44_SCOPE}-dpr${dpr}`;
     const browser = await chromium.launch({
       executablePath: join(temp, 'chromium.sh'), headless: false, args,
-      env: { ...process.env, F44_SCOPE: escopo, F34_BIN: bin, F34_CPUS: '4-11', F34_PERFIL: perfil, F34_TEMP: temp },
+      env: { ...process.env, F44_SCOPE: escopo, F34_BIN: bin, F34_CPUS: cpus, F34_PERFIL: perfil, F34_TEMP: temp },
     });
     try {
       const cdp = await browser.newBrowserCDPSession();
@@ -329,7 +331,8 @@ try {
       const memoryMax = execFileSync('systemctl', ['--user', 'show', `${escopo}-${perfil}.scope`,
         '-p', 'MemoryMax', '--value'], { encoding: 'utf8' }).trim();
       assert.equal(memoryMax, '4294967296');
-      const suporte = { perfil, dpr, canvas, raster, renderer, chromium: browser.version(), memoryMax };
+      const suporte = { perfil, dpr, canvas, raster, renderer, chromium: browser.version(), memoryMax, cpus,
+        ...(cronometrar && { cpuRenderizador }) };
       for (const lote of lotes) await (etapa === 'telas' ? compararTelas : comparar)(browser, suporte, lote);
     } finally {
       await browser.close();

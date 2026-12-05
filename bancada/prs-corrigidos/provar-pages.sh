@@ -18,5 +18,5 @@ limpar() { flock -x "$fila.lock" sed -i "/^gude[[:space:]]$F45_SCOPE[[:space:]]/
 trap limpar EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-TMPDIR="$F45_TEMP" taskset -c 4-11 xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' taskset -c 2 node "$aqui/pages-rgba.mjs" \
+TMPDIR="$F45_TEMP" taskset -c "${F45_CHROMIUM_CPUS:-4-11}" xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' taskset -c 2 node "$aqui/pages-rgba.mjs" \
   "$(git rev-parse --verify "$ref^{commit}")" "$F45_TEMP/pages.jsonl" "$@"
