@@ -855,7 +855,20 @@ $("ed-situacao").addEventListener("click", () => { const c = $("ed-lista-situaca
 
 // ---------- Mexer nos blocos ----------
 const blocoPorId = (id) => rascunho.blocos.find((b) => b.id === id);
-const infoDe = (id) => (analise && analise.pista ? analise.pista.blocos.find((b) => b.id === id) : null);
+// Cada montagem entrega uma lista nova. O índice serve a todos os
+// quadros dessa análise e mantém a primeira ocorrência, como a busca anterior.
+const blocosIndexados = new WeakMap();
+function infoDe(id) {
+  const blocos = analise?.pista?.blocos;
+  if (!blocos) return null;
+  let porId = blocosIndexados.get(blocos);
+  if (!porId) {
+    porId = new Map();
+    for (const b of blocos) if (!porId.has(b.id)) porId.set(b.id, b);
+    blocosIndexados.set(blocos, porId);
+  }
+  return porId.get(id);
+}
 // Os encaixes de agora: [quem sai, quem entra, saída, entrada] (a DIVISÃO
 // tem 2 saídas e a JUNÇÃO 2 entradas)
 function mapaDeEncaixes() { return [...((analise && analise.ligacoes) || [])]; }
@@ -3124,7 +3137,7 @@ function quadro(agora = performance.now()) {
     else desenharChaoDaPista(ctx, caminhosDaPista(p), paleta);
     if (p.vistaDaLargada) { /* (a caixa da largada já é piso) */ }
     const destacar = (id, cor, linha) => {
-      const b = p.blocos.find((x) => x.id === id);
+      const b = infoDe(id);
       if (!b) return;
       // (todos os pedaços no MESMO sentido: pedaços em sentidos opostos se
       // anulavam no preenchimento e só parte do bloco ficava pintada — visto na
