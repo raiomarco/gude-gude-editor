@@ -2,6 +2,12 @@
 
 ## Rodada 4 — v2.7
 
+**Empate prático nas duas vistas.** Na pista toda, o p95 do desenho foi de 61,0 → 59,4 ms. Seguindo a frente, 15,0 → 10,9 ms. Nas duas vistas, houve pares em que o PR ganhou e pares em que perdeu.
+
+Medi no surge (i9-13980HX, RTX 4090 Laptop), com Chromium 157.0.8103.38 em ANGLE/Vulkan numa janela X11 (Xvfb), CPUs 4–11 e limite de 4 GiB. A coleta rodou no Node 26.13.1 na CPU 2. Três pares intercalados de v2.7 (`0741412`) → PR 3 isolado na Maratona, 1.000 bolinhas, 3D, 1.280 × 720, DPR 1. Um desenho por passo em lotes, 180 quadros após o primeiro ganhador e 20 de aquecimento. A câmera que segue a frente usa zoom de 0,55×. Os cortes vêm do agendador da bancada.
+
+No headless da bancada, o Chromium compunha o Canvas 2D em software. Isso mudava o custo do desenho e inflava os tempos da queda. Na janela, a composição passou pela GPU. A mesma rodada headless tinha dado 548,3 → 175,9 ms na pista toda e 496,4 → 121,4 ms seguindo a frente. Os números das versões anteriores abaixo são o histórico headless. O protocolo e as amostras em janela estão em `bancada/janela/` na branch `med/janela`.
+
 Base v2.7 sem mudança relevante para este PR. O conferidor reproduziu as assinaturas e o estado da física nos casos de portal, Apocalipse, bumper e caixa e na largada do checkpoint da Maratona.
 
 Dados e comandos em `bancada/provas-0741412/` na branch `bancada-2.7`.
@@ -34,7 +40,7 @@ Candidata local **`c6d4a33`**, um commit em cima da v2.0 (`6e572f1`). O recorte 
 
 ## O que trava
 
-O apagamento combina `destination-out` e `filter: blur()` no canvas da sombra do cenário. O Chromium grava os comandos rapidamente e paga pela camada filtrada quando a copia para a tela. O Blink usa os limites do clipe para registrar a área alterada quando há filtro. [Código do Chromium](https://chromium.googlesource.com/chromium/src/+/8e12d2c62671c1c8a4002dff6a6e7fdbd1f3a97d/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.h#570)
+O apagamento combina `destination-out` e `filter: blur()` no canvas da sombra do cenário. O Chromium grava os comandos rapidamente e paga pela camada filtrada quando a copia para a tela. O Blink usa os limites do clipe para registrar a área alterada quando há filtro. [Código do Chromium](https://chromium.googlesource.com/chromium/src/+/8e12d2c62671c1c8a4002dff6a6e7fdbd1f3a97d/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.h)
 
 O recorte termina depois do bloco, com folga para o traço mais grosso e o borrado. Os limites usam coordenadas inteiras do canvas. Os ensaios com recorte justo e margens de 3σ, 6σ e 12σ mudaram os mesmos pixels de alfa na Maratona. Fixar apenas o eixo X ainda mudou 16 pixels no corte do passo 209. Fixar os dois eixos na origem da camada preservou todos os pixels nessas amostras.
 

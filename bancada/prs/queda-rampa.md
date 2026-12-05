@@ -2,6 +2,12 @@
 
 ## Rodada 4 — v2.7
 
+**Ganha na pista toda e empata seguindo a frente.** Na pista toda, o p95 do desenho caiu de 61,0 → 43,9 ms (28%) e melhorou nos três pares. Seguindo a frente, foi de 15,0 → 14,6 ms, com pares em direções diferentes.
+
+Medi no surge (i9-13980HX, RTX 4090 Laptop), com Chromium 157.0.8103.38 em ANGLE/Vulkan numa janela X11 (Xvfb), CPUs 4–11 e limite de 4 GiB. A coleta rodou no Node 26.13.1 na CPU 2. Três pares intercalados de v2.7 (`0741412`) → PR 12 isolado na Maratona, 1.000 bolinhas, 3D, 1.280 × 720, DPR 1. Um desenho por passo em lotes, 180 quadros após o primeiro ganhador e 20 de aquecimento. A câmera que segue a frente usa zoom de 0,55×. Os cortes vêm do agendador da bancada.
+
+No headless da bancada, o Chromium compunha o Canvas 2D em software. Isso mudava o custo do desenho e inflava os tempos da queda. Na janela, a composição passou pela GPU. A mesma rodada headless tinha dado 548,3 → 532,9 ms na pista toda e 496,4 → 461,2 ms seguindo a frente. Os números das versões anteriores abaixo são o histórico headless. O protocolo e as amostras em janela estão em `bancada/janela/` na branch `med/janela`.
+
 Base v2.7 sem mudança relevante para este PR. O conferidor reproduziu as assinaturas e o estado da física nos casos de portal, Apocalipse, bumper e caixa e na largada do checkpoint da Maratona.
 
 Dados e comandos em `bancada/provas-0741412/` na branch `bancada-2.7`.
