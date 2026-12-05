@@ -17,4 +17,6 @@ O editor é do Felps (upstream FelpsFelpsFelps/gude-gude-editor, só leitura); a
 
 **Como medir desenho (achado do spike 6b, 05/12):** com janela X11 no Xvfb (`xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp'`, sem `--headless`, GPU confirmada); o headless compõe em software e lê a camada de volta, inflando o custo. Headless só para prova de pixel.
 
+**PR fechado sai da thread (regra do Marco, 05/12/2026 ~03h40; padrões §4f):** quando o vigia avisar que um PR nosso foi mergeado ou fechado, conferir no GitHub (readback) e desvincular da thread da liderança com `unlink_pull_requests` (`states: ["merged","closed"]`). Issue vinculada sai quando a frente fecha.
+
 **O que NÃO afrouxa:** segredos; ações irreversíveis; e tudo o que é entregue ou publicado para terceiros (PRs e comentários no repo do Felps, página pública). Para isso continua valendo: física e imagem idênticas à versão do Felps, provas, nada de contato com o Felps sem o Marco, e nunca escrever `#número` em commit ou texto que vá ao GitHub (vira referência visível no repo dele).
