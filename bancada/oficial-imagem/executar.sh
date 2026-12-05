@@ -22,10 +22,12 @@ esac
 : "${F34_TEMP:?Informe a pasta preparada}"
 perfil=${2:?Informe surge, a ou b}
 case "$perfil" in
-  b) cpus=20-27; cpu_node=28; bloco="software-$1" ;;
-  a|surge) cpus=4-11; cpu_node=2; bloco=rtx ;;
+  b) cpus=20-27; cpu_node=28; bloco="software-$1"; display=251 ;;
+  surge) cpus=4-11; cpu_node=2; bloco=rtx; display=253 ;;
+  a) cpus=4-11; cpu_node=2; bloco=rtx; display=255 ;;
   *) exit 2 ;;
 esac
+if [[ $1 = janela ]]; then display=$((display + 1)); fi
 export F34_WRAPPER="$aqui/chromium.sh" TMPDIR="$F34_TEMP"
-exec "$aqui/carga.sh" "$bloco" taskset -c "$cpus" xvfb-run -a -n "${F51_DISPLAY:-251}" -s '-screen 0 2800x1800x24 -nolisten tcp' \
+exec "$aqui/carga.sh" "$bloco" taskset -c "$cpus" xvfb-run -a -n "${F51_DISPLAY:-$display}" -s '-screen 0 2800x1800x24 -nolisten tcp' \
   taskset -c "$cpu_node" node "$roteiro" "$perfil" "${3:-$F34_TEMP/plano.json}"
