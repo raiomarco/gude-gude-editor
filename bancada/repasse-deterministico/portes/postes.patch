@@ -1,0 +1,36 @@
+--- a/desenho.js
++++ b/desenho.js
+@@ -971,21 +971,27 @@
+   // (o topo das paredes e das pedras não é mais desenhado aqui: vai nos
+   // ladrilhos, ver desenharTopoDasParedes; o topo dos pinos continua aqui)
+   const [qx, qy] = alto(v.poste);
++  let toposDaVista = d.toposDaVista;
++  if (!toposDaVista || toposDaVista.postes !== rec.postes || toposDaVista.qx !== qx || toposDaVista.qy !== qy) {
++    const topos = rec.postes.map(([x, y, r]) => [x + qx, y + qy, (r + 1) * 2]);
++    toposDaVista = d.toposDaVista = { postes: rec.postes, qx, qy, topos };
++  }
+   if (caidos || tremorDoQuadro) {   // (QUEDA DE BLOCOS: os pinos tremem, somem no fade e saem com o bloco)
+     if (!d.blocoDoPino) d.blocoDoPino = new Map((pista.postes || []).map((q, i) => [q, pista.blocoDoPoste ? pista.blocoDoPoste[i] : undefined]));
+-    for (const q of rec.postes) {
+-      const [x, y, r] = q, bl = d.blocoDoPino.get(q), t = topoDoPoste(d, r);
++    for (const [i, q] of rec.postes.entries()) {
++      const [x, y, lado] = toposDaVista.topos[i], r = q[2], bl = d.blocoDoPino.get(q), t = topoDoPoste(d, r);
+       let alfa = 1, dx = 0, dy = 0;
+       if (caidos && caidos.has(bl)) { alfa = 1 - (queda.agora - (queda.hora.get(bl) ?? -99)) / FADE_DO_BLOCO; if (alfa <= 0) continue; }
+       const tr = tremorDoQuadro && tremorDoQuadro.get(bl);
+       if (tr) [dx, dy] = tr;
+       if (alfa < 1) ctx.globalAlpha = alfa;
+-      ctx.drawImage(t, x + qx + dx - r - 1, y + qy + dy - r - 1, (r + 1) * 2, (r + 1) * 2);
+-      ctx.globalAlpha = 1;
++      ctx.drawImage(t, x + dx - r - 1, y + dy - r - 1, lado, lado);
++      if (alfa < 1) ctx.globalAlpha = 1;
+     }
+-  } else for (const [x, y, r] of rec.postes) {
++  } else for (const [i, [, , r]] of rec.postes.entries()) {
++    const [x, y, lado] = toposDaVista.topos[i];
+     const t = topoDoPoste(d, r);
+-    ctx.drawImage(t, x + qx - r - 1, y + qy - r - 1, (r + 1) * 2, (r + 1) * 2);
++    ctx.drawImage(t, x - r - 1, y - r - 1, lado, lado);
+   }
+   rotores.forEach((r, i) => { if (!r.caiu) comTremor(ctxDoRotor[i], r.bloco, () => desenharRotor(ctxDoRotor[i], r, d, fracao, alto, "topo")); });
+   desenharBumpers(ctx, pista, sim, d, alto, agoraNaFisica, vis, "topo");

@@ -7,39 +7,48 @@ function retratoBolinha({ corpo, colisor, ...b }) {
   return { ...b, velocidade: b.voo?.livre ? corpo.linvel() : null };
 }
 
-async function gravar(base, pista, n, quadros, w, h) {
+async function gravar(base, pista, n, quadros, w, h, cena, vista) {
   const importar = f => import(`/${base}/${f}`);
-  const ler = f => fetch(`/apoio/pistas-teste/${f}.json`).then(r => r.json());
-  const { pista: p, sim, F } = await prepararQueda(importar, ler, pista, n);
-  const B = await importar('blocos.js');
-  const agenda = agendar({ ...B.montarPista(B.PISTAS_OFICIAIS[pista]), pista: p }, B, F.PASSO,
-    { primeiraQueda: 12, intervalo: 24 });
+  const ler = f => fetch(`/apoio/${f === 'tudo-caro' ? 'pistas-estresse' : 'pistas-teste'}/${f}.json`).then(r => r.json());
+  const roteiro = {
+    f40: { primeiraQueda: 12, intervalo: 24, passosPorQuadro: 2, aquecimento: 0 },
+    a8: { primeiraQueda: 5, intervalo: 8, passosPorQuadro: 1, aquecimento: 12 },
+    f35: { primeiraQueda: 8, intervalo: 10, passosPorQuadro: 1, aquecimento: 4 },
+  }[cena];
+  const { passosPorQuadro, aquecimento } = roteiro;
+  const { pista: p, sim, F, agenda } = await prepararQueda(importar, ler, pista, n, roteiro);
+  const ativa = !vista.endsWith('-normal');
+  const toda = vista.startsWith('toda');
   const { x1, y1, x2, y2 } = p.caixa;
   const zoomToda = Math.min(w / (x2 - x1 + 200), h / (y2 - y1 + 200));
   const camToda = { x: (x1 + x2) / 2, y: (y1 + y2) / 2, zoom: zoomToda };
   const [x, y] = agenda.cortes[0].foco;
   const eventos = new WeakMap();
   let proximoEvento = 0;
-  let grade = structuredClone(sim.gradeDosPisos);
   const fita = [];
-  const cobertura = { cortes: 0, tremor: 0, fade: 0, parado: 0, zoom: 0, arrasto: 0 };
+  const cobertura = { cortes: 0, tremor: 0, fade: 0, parado: 0, zoom: 0, arrasto: 0, aquecimento, indicesCortes: [] };
   F.largar(sim);
   sim.bolinhas.forEach((b, i) => { b.skin = 1 + i % 5; });
   try {
-    for (let i = 0; i < quadros; i++) {
+    if (cena === 'a8') for (let i = 0; i < (ativa ? 71 : 60); i++) F.passo(sim);
+    let grade = structuredClone(sim.gradeDosPisos);
+    for (let i = -aquecimento; i < quadros; i++) {
       let corte = false;
-      for (let j = 0; j < 2; j++) {
+      for (let j = 0; i >= 0 && j < passosPorQuadro; j++) {
         F.passo(sim);
-        if (agenda.avancar(sim, F, sim.passos, true)) corte = true;
+        if (ativa && agenda.avancar(sim, F, i * passosPorQuadro + j + 1, true)) corte = true;
       }
       if (corte) grade = structuredClone(sim.gradeDosPisos);
-      const ag = agenda.quadro(sim, sim.passos);
-      const queda = { ...ag, caidos: new Set(ag.caidos), hora: new Map(ag.hora) };
-      const fase = i < 3 || i >= 20 ? 'parado' : i < 10 ? 'zoom' : 'arrasto';
-      cobertura[fase]++;
-      cobertura.cortes += Number(corte);
-      cobertura.tremor += Number(ag.tremendo.length > 0);
-      cobertura.fade += Number([...ag.hora.values()].some(hora => ag.agora - hora < .25));
+      const ag = ativa && i >= 0 ? agenda.quadro(sim, (i + 1) * passosPorQuadro) : null;
+      const queda = ag && { ...ag, caidos: new Set(ag.caidos), hora: new Map(ag.hora) };
+      const fase = vista === 'roteiro' ? i < 3 || i >= 20 ? 'parado' : i < 10 ? 'zoom' : 'arrasto' : null;
+      if (i >= 0) {
+        cobertura[fase ?? (toda ? 'parado' : vista.includes('arrasto') ? 'arrasto' : 'zoom')]++;
+        cobertura.cortes += Number(corte);
+        if (corte) cobertura.indicesCortes.push(i);
+        cobertura.tremor += Number(ag?.tremendo.length > 0);
+        cobertura.fade += Number(ag && [...ag.hora.values()].some(hora => ag.agora - hora < .25));
+      }
       const fatorZoom = i < 3 || i >= 20 ? 1 : i < 10 ? 1.12 ** Math.min(i - 2, 11 - i) : 1.12;
       let cam = { ...camToda, zoom: zoomToda * fatorZoom };
       if (fase === 'arrasto') {
@@ -47,6 +56,13 @@ async function gravar(base, pista, n, quadros, w, h) {
         cam = { x: camToda.x + (x - camToda.x) * t + 11.137 * t,
           y: camToda.y + (y - camToda.y) * t - 4.873 * t,
           zoom: cam.zoom + (.38 - cam.zoom) * t * t };
+      }
+      if (toda) cam = camToda;
+      if (fase === null && !toda) {
+        const t = Math.max(0, i + 1);
+        const anda = vista.includes('arrasto'), aproxima = vista.includes('zoom');
+        cam = { x: x + (anda ? t * 29.375 : 0.137), y: y + (anda ? t * 8.625 : -0.315),
+          zoom: aproxima ? 0.3 + 0.22 * (1 + Math.sin(t / 4.6)) : 0.473 };
       }
       const { passos, bolinhas, chegaram, mortes, quedas, choques, pedacos, rotores, caixas, bumpers, porteira } = sim;
       const estado = structuredClone({
@@ -63,7 +79,8 @@ async function gravar(base, pista, n, quadros, w, h) {
       for (const b of estado.bolinhas) {
         if (b.voo?.canhao) b.voo.canhao = bolinhas[b.id].voo.canhao;
       }
-      fita.push({ cam, queda, estado, grade, agora: 1800 + i * 2 * (1000 / 60) });
+      const passoRelogio = cena === 'f40' ? i * passosPorQuadro : i + aquecimento;
+      fita.push({ cam, queda, estado, grade, aquecendo: i < 0, agora: 1800 + passoRelogio * (1000 / 60) });
     }
     return { p, fita, cobertura, assinatura: F.assinatura(sim) };
   } finally {
@@ -101,13 +118,17 @@ function criarReprodutor(p, n) {
   };
 }
 
-export async function preparar({ base, ids, pista, n, quadros, w, h, flush, refazer }) {
-  const { p, fita, cobertura, assinatura } = await gravar(base, pista, n, quadros, w, h);
+export async function preparar({ base, ids, pista, n, quadros, w, h, dpr, flush, refazer, cena, vista }) {
+  const { p, fita, cobertura, assinatura } = await gravar(base, pista, n, quadros, w, h, cena, vista);
   const modulos = new Map(await Promise.all(ids.map(async id => [id, await import(`/${id}/desenho.js`)])));
+  const largura = w * dpr, altura = h * dpr;
+  document.body.style.margin = 0;
   const criarTela = (sobrepor = false) => {
     const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
+    canvas.width = largura;
+    canvas.height = altura;
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
     if (sobrepor) {
       canvas.style.position = 'absolute';
       canvas.style.inset = '0';
@@ -123,23 +144,31 @@ export async function preparar({ base, ids, pista, n, quadros, w, h, flush, refa
     const { canvas } = ctx;
     const desenho = D.criarDesenho(p, { ...D.VISUAL_PADRAO, tema: p.tema });
     const reproduzir = criarReprodutor(p, n);
+    const caidos = new Set(), hora = new Map();
     const quadrosMs = [];
     let emitirMs = 0, flushMs = 0;
     return {
       desenhar(i, quadro) {
         const sim = reproduzir(quadro);
-        desenho.queda = quadro.queda;
+        if (quadro.queda && cena !== 'f40') {
+          for (const id of quadro.queda.caidos) {
+            caidos.add(id);
+            hora.set(id, quadro.queda.hora.get(id));
+          }
+          desenho.queda = { ...quadro.queda, caidos, hora };
+        } else desenho.queda = quadro.queda;
         if (refazer && [1, 2, 20, 21].includes(i)) {
           for (const ladrilho of desenho.ladrilhos.values()) ladrilho.velho = true;
         }
         const t0 = relogio();
-        D.desenharQuadro(desenho, ctx, quadro.cam, w, h, 1, sim, .375, quadro.agora);
+        D.desenharQuadro(desenho, ctx, quadro.cam, largura, altura, dpr, sim, .375, quadro.agora);
         const t1 = relogio();
         if (flush === 'pixel') {
-          pixel.drawImage(canvas, w >> 1, h >> 1, 1, 1, 0, 0, 1, 1);
+          pixel.drawImage(canvas, largura >> 1, altura >> 1, 1, 1, 0, 0, 1, 1);
           pixel.getImageData(0, 0, 1, 1);
         }
         const t2 = relogio();
+        if (quadro.aquecendo) return;
         emitirMs += t1 - t0;
         flushMs += t2 - t1;
         if (guardarQuadros) quadrosMs.push(t2 - t0);
@@ -186,6 +215,24 @@ export async function preparar({ base, ids, pista, n, quadros, w, h, flush, refa
     } finally {
       for (const tomada of tomadas) tomada.liberar();
       for (const tela of telas) { tela.canvas.width = 0; tela.canvas.remove(); }
+    }
+  };
+  window.f40Prova = async id => {
+    const tomada = criarTomada(id, ctx);
+    const leitura = new OffscreenCanvas(largura, altura).getContext('2d', { willReadFrequently: true });
+    const hashes = [];
+    try {
+      for (const [i, quadro] of fita.entries()) {
+        Object.defineProperty(performance, 'now', { configurable: true, value: () => quadro.agora });
+        try { tomada.desenhar(i, quadro); } finally { delete performance.now; }
+        leitura.globalCompositeOperation = 'copy';
+        leitura.drawImage(ctx.canvas, 0, 0);
+        const rgba = leitura.getImageData(0, 0, largura, altura).data;
+        hashes.push(new Uint8Array(await crypto.subtle.digest('SHA-256', rgba)).toHex());
+      }
+      return hashes;
+    } finally {
+      tomada.liberar();
     }
   };
   return { cobertura, assinatura };

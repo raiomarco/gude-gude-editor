@@ -1,0 +1,82 @@
+--- a/desenho.js
++++ b/desenho.js
+@@ -602,6 +602,7 @@
+   const { pista, visual: v } = d, p = paletaDoTema(v.tema), k = v.camera;
+   const L = [Math.cos((v.luz * Math.PI) / 180), Math.sin((v.luz * Math.PI) / 180)];
+   d.paleta = p; d.L = L;
++  d.fatiasDosCanhoes = null;
+   d.texturaDoChao = textura(v.chao, p);
+   d.texturaDoCenario = texturaDoChaoDoTema(v.tema) || texturaDoCenario(v.cenario);
+   d.manchasDoChao = manchasDoChaoDoTema(v.tema);
+@@ -2664,34 +2665,60 @@
+   // recuada no alto e as quinas de cima chanfradas (corte octogonal)
+   // a BASE (a mesma de antes — pedido do usuário, 30/11: "pode usar a base atual,
+   // só mudar o canhão"): carreta baixa e traseira de parede a parede com a porta
+-  const carreta = (g) => { g.beginPath(); g.moveTo(XB - 10, P.meio[0] + cobre); g.lineTo(6, P.boca[0] + cobre); g.lineTo(6, -P.boca[1] - cobre); g.lineTo(XB - 10, -P.meio[1] - cobre); g.closePath(); };
++  const carreta = (g) => { g.moveTo(XB - 10, P.meio[0] + cobre); g.lineTo(6, P.boca[0] + cobre); g.lineTo(6, -P.boca[1] - cobre); g.lineTo(XB - 10, -P.meio[1] - cobre); g.closePath(); };
+   const traseira = (g, h) => {
+     const RR = 20, dz = Math.max(0, h - (Hb - RR)), chanfro = RR - Math.sqrt(Math.max(0, RR * RR - dz * dz));
+     const fe = P.fundo[0] + cobre - chanfro, fd = P.fundo[1] + cobre - chanfro, me = P.meio[0] + cobre - chanfro, md = P.meio[1] + cobre - chanfro;
+-    g.beginPath(); g.moveTo(XT + chanfro * 0.6, fe); g.lineTo(XB - chanfro * 0.6, me); g.lineTo(XB - chanfro * 0.6, -md); g.lineTo(XT + chanfro * 0.6, -fd); g.closePath();
++    g.moveTo(XT + chanfro * 0.6, fe); g.lineTo(XB - chanfro * 0.6, me); g.lineTo(XB - chanfro * 0.6, -md); g.lineTo(XT + chanfro * 0.6, -fd); g.closePath();
+   };
+   const HL = 70, CL = 18, WL = 72, XL = -150;
+   const frenteDaTorre = (h) => 2 - 12 * (h / HL);
+   const torre = (g, h) => {
+     const ch = Math.max(0, h - (HL - CL)), w = WL - ch, xr = XL + 56 * (h / HL) + ch * 0.4, xf = frenteDaTorre(h) - ch * 0.4;
+-    g.beginPath(); g.roundRect(xr, -w, xf - xr, 2 * w, 4);
++    g.roundRect(xr, -w, xf - xr, 2 * w, 4);
+   };
+   // DE LONGE, MENOS CAMADAS (30/11, pedido do usuário): o passo das fatias cresce
+   // quando o canhão fica pequeno na tela (até 8 px); é decidido a cada quadro, então
+   // ao aproximar ele volta inteiro no quadro seguinte (nada fica guardado)
+   const escala = ctx.getTransform ? Math.hypot(ctx.getTransform().a, ctx.getTransform().b) : 1;
+   const passoH = escala >= 0.8 ? 1 : escala >= 0.4 ? 2 : escala >= 0.2 ? 4 : 8;
+-  const alturas = new Set([Hb, HL - CL, HL]);
+-  for (let h = 0; h <= HL; h += passoH) alturas.add(h);
++  const corpos = d.fatiasDosCanhoes ||= new WeakMap();
++  let corpo = corpos.get(c);
++  if (!corpo) {
++    const caminhoDaCarreta = new Path2D();
++    carreta(caminhoDaCarreta);
++    corpo = { caminhoDaCarreta, fatias: new Map(), alturas: new Map() };
++    corpos.set(c, corpo);
++  }
++  let alturas = corpo.alturas.get(passoH);
++  if (!alturas) {
++    const distintas = new Set([Hb, HL - CL, HL]);
++    for (let h = 0; h <= HL; h += passoH) distintas.add(h);
++    alturas = [...distintas].sort((x, y) => x - y);
++    corpo.alturas.set(passoH, alturas);
++  }
+   if (deFrente) encaixes();
+-  for (const h of [...alturas].sort((x, y) => x - y)) {
++  for (const h of alturas) {
++    let fatia = corpo.fatias.get(h);
++    if (!fatia) {
++      const caminhoDaTorre = new Path2D(), caminhoDaTraseira = new Path2D();
++      torre(caminhoDaTorre, h);
++      if (h <= Hb) traseira(caminhoDaTraseira, h);
++      fatia = {
++        caminhoDaTorre, caminhoDaTraseira,
++        corDaCarreta: h <= Hc ? escuro(0.35 + (h / Hc) * 0.4) : null,
++        corDaTraseira: h <= Hb ? metal(h / Hb) : null,
++        corDaTorre: css(misturar(misturar(ferroBaixo, ferroAlto, 0.2 + 0.8 * (h / HL)), BRANCO, 0.04)),
++      };
++      corpo.fatias.set(h, fatia);
++    }
+     const [ox, oy] = alto(h);
+     em(ox, oy, () => {
+-      if (h <= Hc) { ctx.fillStyle = escuro(0.35 + (h / Hc) * 0.4); carreta(ctx); ctx.fill(); }
+-      if (h <= Hb) { ctx.fillStyle = metal(h / Hb); traseira(ctx, h); ctx.fill(); }
+-      ctx.fillStyle = css(misturar(misturar(ferroBaixo, ferroAlto, 0.2 + 0.8 * (h / HL)), BRANCO, 0.04)); torre(ctx, h); ctx.fill();
+-      if (h === HL - CL) { ctx.strokeStyle = fio(0.25); ctx.lineWidth = 1.6; ctx.stroke(); }
+-      if (h === HL) { ctx.strokeStyle = fio(0.45); ctx.lineWidth = 1.4; ctx.stroke(); }
++      if (fatia.corDaCarreta) { ctx.fillStyle = fatia.corDaCarreta; ctx.fill(corpo.caminhoDaCarreta); }
++      if (fatia.corDaTraseira) { ctx.fillStyle = fatia.corDaTraseira; ctx.fill(fatia.caminhoDaTraseira); }
++      ctx.fillStyle = fatia.corDaTorre; ctx.fill(fatia.caminhoDaTorre);
++      if (h === HL - CL) { ctx.strokeStyle = fio(0.25); ctx.lineWidth = 1.6; ctx.stroke(fatia.caminhoDaTorre); }
++      if (h === HL) { ctx.strokeStyle = fio(0.45); ctx.lineWidth = 1.4; ctx.stroke(fatia.caminhoDaTorre); }
+     });
+   }
+   const plano = (cx, cy, ex, ey, fx, fy) => { ctx.save(); ctx.transform(ex, ey, fx, fy, cx, cy); };

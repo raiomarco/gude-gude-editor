@@ -1,0 +1,154 @@
+--- a/bancada/editor-fraco/chromium.sh
++++ b/bancada/editor-fraco/chromium.sh
+@@ -1,4 +1,4 @@
+ #!/usr/bin/bash
+ set -eu
+ exec systemd-run --user --scope --quiet --unit="${F42_SCOPE:?}" -p MemoryMax=4G -- \
+-  taskset -c 20-27 env DBUS_SESSION_BUS_ADDRESS="unix:path=${F42_TEMP:?}/sem-barramento" "${F42_CHROMIUM:?}" "$@"
++  taskset -c 4-11 env DBUS_SESSION_BUS_ADDRESS="unix:path=${F42_TEMP:?}/sem-barramento" "${F42_CHROMIUM:?}" "$@"
+--- a/bancada/editor-fraco/executar.sh
++++ b/bancada/editor-fraco/executar.sh
+@@ -2,11 +2,11 @@
+ set -eu
+ : "${F42_TEMP:?Informe o diretório temporário da medição}"
+ fila="$HOME/liderancas/carga.tsv"
+-chave="gude-f42-$$"
++chave="gude-f43-editor-$$"
+ export F42_SCOPE="$chave-chromium"
+ (
+   flock -x 9
+-  printf 'gude\t%s\t%s\tF42 Chromium 20–27 em software, Node 28, 4 GiB, PID %s\n' "$chave" "$(date -Is)" "$$" >> "$fila"
++  printf 'gude\t%s\t%s\tF43 Chromium 4–11, Node 2, 4 GiB, PID %s\n' "$chave" "$(date -Is)" "$$" >> "$fila"
+ ) 9>"$fila.lock"
+ limpar() {
+   (
+@@ -17,8 +17,6 @@
+ }
+ trap limpar EXIT
+ export TMPDIR="$F42_TEMP"
+-if [[ $1 == prova ]]; then
+-  taskset -c 28 node "$(dirname "$0")/medir.mjs" "$@"
+-else
+-  taskset -c 28 xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' node "$(dirname "$0")/medir.mjs" "$@"
+-fi
++trap 'exit 130' INT
++trap 'exit 143' TERM
++xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' taskset -c 2 node "$(dirname "$0")/medir.mjs" "$@"
+--- a/bancada/editor-fraco/medir.mjs
++++ b/bancada/editor-fraco/medir.mjs
+@@ -11,7 +11,14 @@
+ const [modo, arquivo, ...variantes] = process.argv.slice(2);
+ const temp = process.env.F42_TEMP;
+ assert(temp && arquivo && ['perfil', 'prova', 'pares', 'sonda', 'fita'].includes(modo));
+-const headless = modo === 'prova';
++const headless = false;
++const prova = modo === 'prova';
++const gpuReal = process.env.F43_PERFIL !== 'b';
++const dpr = Number(process.env.F43_DPR || 1);
++const taxa = Number(process.env.F43_TAXA || 4);
++const rendererArgs = gpuReal
++  ? ['--enable-gpu', '--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan,VulkanFromANGLE', '--disable-vulkan-surface']
++  : ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-rasterization'];
+ const relatar = dados => appendFileSync(arquivo, JSON.stringify(dados) + '\n');
+ const playwright = process.env.PLAYWRIGHT_CORE || join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs');
+ const { chromium } = await import(playwright);
+@@ -211,7 +218,7 @@
+ }
+
+ async function medirFita(browser, sistema, base, ref, opcoes) {
+-  const c = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
++  const c = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: opcoes.dpr });
+   try {
+     const p = await c.newPage();
+     const erros = [];
+@@ -234,7 +241,7 @@
+     const { processInfo } = await sistema.send('SystemInfo.getProcessInfo');
+     const renderizadores = processInfo.filter(processo => processo.type === 'renderer');
+     assert(renderizadores.length, 'Renderizador ausente');
+-    for (const { id } of renderizadores) execFileSync('taskset', ['-pc', '20', String(id)]);
++    for (const { id } of renderizadores) execFileSync('taskset', ['-pc', process.env.F43_CPU_RENDERIZADOR || '6', String(id)]);
+     await cdp.send('Emulation.setCPUThrottlingRate', { rate: opcoes.taxa });
+     for (const frame of p.frames().slice(1)) {
+       await frame.evaluate(() => document.fonts.ready.then(() => !!window.f42Ed));
+@@ -258,7 +265,9 @@
+       const amostras = [];
+       for (let repeticao = 0; repeticao < 3; repeticao++) {
+         await cdp.send('HeapProfiler.collectGarbage');
+-        amostras.push(await replay(rodada + repeticao));
++        const quadros = await replay(rodada + repeticao);
++        amostras.push(quadros);
++        relatar({ tipo: 'repeticao', base, ref, ...opcoes, rodada, repeticao: repeticao + 1, load: loadavg(), quadros });
+       }
+       assert.deepEqual(erros, []);
+       relatar({ base, ref, ...opcoes, rodada, load: loadavg(), amostras });
+@@ -275,13 +284,13 @@
+     const erros = [];
+     p.on('pageerror', e => erros.push(e.message));
+     await c.route('**/*', rota => new URL(rota.request().url()).origin === origem ? rota.continue() : rota.abort());
+-    await c.addInitScript(instalarEventos, { prova: headless });
++    await c.addInitScript(instalarEventos, { prova });
+     await p.goto(origem + '/' + ref + '/index.html');
+     const cdp = await c.newCDPSession(p);
+     await cdp.send('Emulation.setCPUThrottlingRate', { rate: opcoes.taxa });
+     await p.evaluate(() => document.fonts.ready.then(() => !!window.f42Ed));
+     // Os imports do roteiro seguem a base do documento servido.
+-    const roteiro = { voltas: 1, ...opcoes, prova: headless, perfil: modo === 'perfil' || modo === 'sonda' };
++    const roteiro = { voltas: 1, ...opcoes, prova, perfil: modo === 'perfil' || modo === 'sonda' };
+     await p.evaluate(`const preparar = ${preparar.toString()}; (${executar.toString()})(${JSON.stringify(roteiro)})`);
+     const rodar = () => p.evaluate(() => window.f42Rodar());
+     let dados;
+@@ -311,7 +320,7 @@
+   const browser = await chromium.launch({
+     executablePath: fileURLToPath(new URL('./chromium.sh', import.meta.url)),
+     headless,
+-    args: ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-rasterization',
++    args: [...rendererArgs,
+       '--disable-dev-shm-usage', '--ozone-platform=' + (headless ? 'headless' : 'x11'), '--window-size=1366,800'],
+     env: {
+       ...process.env,
+@@ -322,11 +331,13 @@
+     const cdp = await browser.newBrowserCDPSession();
+     const { gpu } = await cdp.send('SystemInfo.getInfo');
+     const { '2d_canvas': canvas, rasterization: raster } = gpu.featureStatus;
+-    assert.equal(canvas, 'disabled_software');
+-    assert.equal(raster, 'disabled_software');
++    assert.equal(canvas, gpuReal ? 'enabled' : 'disabled_software');
++    assert.equal(raster, gpuReal ? 'enabled' : 'disabled_software');
++    const renderer = gpu.auxAttributes.glRenderer;
++    assert.match(renderer, gpuReal ? /NVIDIA/i : /SwiftShader/i);
+     const scope = execFileSync('systemctl', ['--user', 'show', process.env.F42_SCOPE + '.scope', '-p', 'MemoryMax', '-p', 'ControlGroup'], { encoding: 'utf8' });
+     assert.match(scope, /MemoryMax=4294967296/);
+-    relatar({ modo, canvas, raster, chromium: browser.version(), node: process.version, scope, load: loadavg() });
++    relatar({ modo, taxa, dpr, canvas, raster, renderer, chromium: browser.version(), node: process.version, scope, load: loadavg() });
+     if (modo === 'fita') {
+       const taxas = (process.env.F42_TAXAS || '4,6').split(',').map(Number);
+       for (const taxa of taxas) for (const ref of variantes) {
+@@ -335,7 +346,7 @@
+           ? [{ n: 500, gesto: 'camera', perto: true }, { n: 500, gesto: 'zoom', perto: true }, { n: 200, gesto: 'peca', perto: false }]
+           : [{ n: 200, gesto: 'selecionar', perto: false }, { n: 500, gesto: 'selecionar', perto: false }];
+         for (const caso of opcoes.filter(c => numeros.includes(c.n) && gestoFiltro.includes(c.gesto))) {
+-          await medirFita(browser, cdp, base, ref, { ...caso, taxa });
++          await medirFita(browser, cdp, base, ref, { ...caso, taxa, dpr });
+         }
+       }
+     } else if (modo === 'perfil' || modo === 'sonda') {
+@@ -368,8 +379,8 @@
+         if (n === 500 && gesto === 'colar' || caso !== 'longe' && ['gerar', 'colar'].includes(gesto)) continue;
+         const faltando = variantes.filter(ref => !feitas.has(chave(ref, caso, n, gesto)));
+         if (!faltando.length) continue;
+-        const opcoes = { n, gesto, taxa: 4, perto: caso !== 'longe', mistura: caso === 'mista',
+-          dpr: caso === 'mista' ? 2 : 1, setas: caso === 'mista' };
++        const opcoes = { n, gesto, taxa, perto: caso !== 'longe', mistura: caso === 'mista',
++          dpr, setas: caso === 'mista' };
+         const a = await amostra(browser, base, opcoes);
+         for (const ref of faltando) {
+           const b = await amostra(browser, ref, opcoes);
+@@ -380,7 +391,7 @@
+             if (JSON.stringify(x) !== JSON.stringify(y)) divergencias.push({ i, quadro: x.nome, pixels: x.hash !== y.hash, estado: x.estado !== y.estado });
+           }
+           falhas += divergencias.length;
+-          relatar({ base, ref, caso, n, gesto, quadros: a.estados.length, divergencias, a: a.estados, b: b.estados });
++          relatar({ base, ref, caso, n, gesto, dpr, taxa, quadros: a.estados.length, divergencias, a: a.estados, b: b.estados });
+         }
+       }
+       if (falhas) process.exitCode = 2;

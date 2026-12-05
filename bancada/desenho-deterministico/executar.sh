@@ -8,11 +8,12 @@ if [[ -e "$F40_TEMP/versoes/base" ]]; then
   printf 'Use um diretório temporário novo: %s\n' "$F40_TEMP" >&2
   exit 2
 fi
-chave="gude-f40-$1-$$"
+frente=${F40_FRENTE:-f40}
+chave="gude-$frente-$1-$$"
 fila=~/liderancas/carga.tsv
 (
   flock -x 9
-  printf 'gude\t%s\t%s\tF40 Chromium 4–11, Node 2, PID %s\n' "$chave" "$(date -u -Is)" "$$" >> "$fila"
+  printf 'gude\t%s\t%s\t%s Chromium 4–11, Node 2, PID %s\n' "$chave" "$(date -u -Is)" "${frente^^}" "$$" >> "$fila"
 ) 9>"$fila.lock"
 limpar() {
   (
@@ -29,7 +30,7 @@ git show 4a8b7bd:bancada/pc-fraco/chromium.sh |
   sed "s/gude-f34-/${chave}-/" > "$F40_TEMP/bancada/pc-fraco/chromium.sh"
 chmod +x "$F40_TEMP/bancada/pc-fraco/chromium.sh"
 cp "$aqui/quadros.mjs" "$F40_TEMP/bancada/quadros.mjs"
-git archive 96ccda2 bancada/queda bancada/pistas-teste | tar -x -C "$F40_TEMP"
+git archive 96ccda2 bancada/queda bancada/pistas-teste bancada/pistas-estresse/tudo-caro.json | tar -x -C "$F40_TEMP"
 
 base=$1
 modo=$2

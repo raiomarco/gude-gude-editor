@@ -30,12 +30,19 @@ const cpuRenderizador = process.env.F40_CPU_RENDERIZADOR;
 const entrelaçar = process.env.F40_PAREAMENTO === 'quadro';
 const replays = Number(process.env.F40_REPLAYS || 1);
 const w = Number(process.env.F40_LARGURA || 1280), h = Number(process.env.F40_ALTURA || 720);
-for (const valor of [pares, quadros, n, rodadaInicial, w, h, replays]) {
+const dpr = Number(process.env.F40_DPR || 1);
+const taxa = Number(process.env.F40_TAXA || 4);
+const cena = process.env.F40_CENA || 'f40';
+const vista = process.env.F40_VISTA || 'roteiro';
+const prova = process.env.F40_PROVA === '1';
+const casosProva = JSON.parse(process.env.F40_CASOS_PROVA || '[]');
+const controles = Number(process.env.F40_CONTROLES || 3);
+for (const valor of [pares, quadros, n, rodadaInicial, w, h, replays, dpr, taxa, controles]) {
   assert(Number.isSafeInteger(valor) && valor > 0, 'A configuração numérica deve usar inteiros positivos');
 }
 assert(['pixel', 'nenhum'].includes(flush), 'F40_FLUSH deve ser pixel ou nenhum');
 assert(!cpuRenderizador || /^(?:[4-9]|1[01])$/.test(cpuRenderizador), 'CPU do renderizador fora de 4–11');
-assert(!entrelaçar || candidatas.length <= 1, 'Pareamento por quadro aceita até uma candidata');
+assert([2, 3].includes(controles), 'Use duas ou três cópias do controle');
 assert(entrelaçar || replays === 1, 'F40_REPLAYS requer pareamento por quadro');
 const ids = ['base', 'aa', ...candidatas];
 const base = process.env.F40_BASE;
@@ -92,14 +99,12 @@ try {
   const scope = `${process.env.F40_SCOPE}-${perfil}.scope`;
   const memoryMax = execFileSync('systemctl', ['--user', 'show', scope, '-p', 'MemoryMax', '--value'], { encoding: 'utf8' }).trim();
   assert.equal(memoryMax, '4294967296');
-  const p = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  const p = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
   const erros = [];
   p.on('pageerror', e => erros.push(e.message));
   await p.route('**/*', r => r.request().url().startsWith(url + '/') ? r.continue() : r.abort());
-  await p.goto(url);
   const cdp = await p.context().newCDPSession(p);
-  const fita = await p.evaluate(async op => (await import('/apoio/quadros.mjs')).preparar(op),
-    { base: 'base', ids, pista, n, quadros, w, h, flush, refazer });
+  await p.goto(url);
   if (cpuRenderizador) {
     const { processInfo } = await sistema.send('SystemInfo.getProcessInfo');
     const renderizadores = processInfo.filter(processo => processo.type === 'renderer');
@@ -108,17 +113,42 @@ try {
       execFileSync('taskset', ['-pc', cpuRenderizador, String(id)]);
     }
   }
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const threadTicks = await cdp.send('Performance.enable', { timeDomain: 'threadTicks' }).then(() => true, () => false);
-  emitir({ tipo: 'config', chromium: browser.version(), node: process.version, canvas, raster, renderer, memoryMax,
-    cpu: '4-11', cpuRenderizador, entrelaçar, replays, taxa: 4, threadTicks, pista, n, w, h, quadros, flush, refazer, fita,
-    inicio: new Date().toISOString() });
+  const casos = prova && casosProva.length ? casosProva : [{ pista, n, vista }];
+  for (const [i, caso] of casos.entries()) {
+    if (i) await p.reload();
+    const fita = await p.evaluate(async op => (await import('/apoio/quadros.mjs')).preparar(op),
+      { base: 'base', ids, quadros, w, h, dpr, flush, refazer, cena, ...caso });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: taxa });
+    emitir({ tipo: 'config', chromium: browser.version(), node: process.version, canvas, raster, renderer, memoryMax,
+      cpu: '4-11', cpuRenderizador, entrelaçar, replays, taxa, threadTicks, w, h, dpr, cena, quadros, flush, refazer, fita,
+      ...caso, inicio: new Date().toISOString() });
+    if (prova) {
+      const original = await p.evaluate(() => f40Prova('base'));
+      for (const id of ['aa', ...candidatas]) {
+        const hashes = await p.evaluate(id => f40Prova(id), id);
+        const diferentes = original.flatMap((hash, i) => hash === hashes[i] ? [] : [i]);
+        assert.deepEqual(erros, []);
+        if (id === 'aa') assert.deepEqual(diferentes, [], 'O controle A/A divergiu em RGBA');
+        emitir({ tipo: 'prova', id, cena, dpr, ...caso, quadros: hashes.length, diferentes, original, hashes });
+      }
+    } else {
+      await medirTomadas(p, cdp, erros, threadTicks);
+    }
+  }
+} finally {
+  await browser?.close();
+  servidor.close();
+}
+
+async function medirTomadas(p, cdp, erros, threadTicks) {
   for (const id of ids) {
     await p.evaluate(id => { f40Criar(id); f40Fila(); f40Liberar(); }, id);
   }
   for (let rodada = rodadaInicial; rodada < rodadaInicial + pares; rodada++) {
     if (entrelaçar) {
-      const ordem = ['base', 'aa', ...candidatas, 'base'];
+      const ordem = ['base', 'aa', ...candidatas];
+      if (controles === 3) ordem.push('base');
       const inicio = process.hrtime.bigint();
       const resultados = [];
       for (let repeticao = 0; repeticao < replays; repeticao++) {
@@ -165,7 +195,4 @@ try {
       emitir({ tipo: 'tomada', rodada, id, posicao, ordem, ...tempos, loteMs, cpuMs: cpu1 - cpu0, cpuOcupada, carga: loadavg()[0] });
     }
   }
-} finally {
-  await browser?.close();
-  servidor.close();
 }
