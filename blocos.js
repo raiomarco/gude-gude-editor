@@ -672,6 +672,39 @@ export function encadear(blocos, quantas = 1000) {
 }
 export const emSequencia = (blocos) => blocos.length > 0 && blocos.every((b) => !b.params || !Number.isFinite(Number(b.params.giro)));
 
+// 02/12: as pontas e as caixas só precisam olhar o que cai nas mesmas células.
+// Caixa enorme ou fora do campo vai à parte, sem encher a grade de quadrados.
+function gradeEspacial(tamanho) {
+  const celulas = new Map(), todos = [], grandes = [];
+  function faixa({ x1, y1, x2, y2 }) {
+    const a = Math.floor(x1 / tamanho), b = Math.floor(y1 / tamanho);
+    const c = Math.floor(x2 / tamanho), d = Math.floor(y2 / tamanho);
+    if (![a, b, c, d].every(Number.isSafeInteger) || c < a || d < b || (c - a + 1) * (d - b + 1) > 64) return null;
+    return [a, b, c, d];
+  }
+  function percorrer([a, b, c, d], visitar) {
+    for (let x = a; x <= c; x++) for (let y = b; y <= d; y++) visitar(`${x},${y}`);
+  }
+  return {
+    inserir(caixa, item) {
+      todos.push(item);
+      const f = faixa(caixa);
+      if (!f) { grandes.push(item); return; }
+      percorrer(f, (chave) => {
+        const lista = celulas.get(chave);
+        if (lista) lista.push(item); else celulas.set(chave, [item]);
+      });
+    },
+    buscar(caixa) {
+      const f = faixa(caixa);
+      if (!f) return new Set(todos);
+      const candidatos = new Set(grandes);
+      percorrer(f, (chave) => { for (const item of celulas.get(chave) || []) candidatos.add(item); });
+      return candidatos;
+    },
+  };
+}
+
 // ---------- Montar uma pista (a corrida, o editor e as oficiais) ----------
 // definicao: {nome, tema, blocos}; quantas: o tamanho da caixa da largada (o
 // limite de bolinhas do programa). Devolve {ok, pista, erros, avisos, ligacoes}
@@ -682,7 +715,7 @@ export const emSequencia = (blocos) => blocos.length > 0 && blocos.every((b) => 
 // ao soltar, ele monta de novo completo. Física, 3D e corrida: sempre completo.
 // campo: o tamanho máximo da pista (px; o editor e a leitura dos códigos usam
 // TAMANHO_DO_CAMPO — 02/12, pedido do usuário). Sem ele (as oficiais), não confere.
-export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true } = {}) {
+export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true, cacheCruzados } = {}) {
   const erros = [], avisos = [];
   let blocos = Array.isArray(definicao && definicao.blocos) ? definicao.blocos.filter((b) => b && typeof b === "object") : [];
   for (const b of blocos) if (!BLOCOS[b.tipo]) erros.push({ texto: `Bloco desconhecido: ${b.tipo}.`, bloco: b.id });
@@ -730,7 +763,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
     const meusPisos = g.pisos.map((q) => q.map(P));
     for (const q of meusPisos) { pista.pisos.push(q); pista.blocoDoPiso.push(b.id); }
     const minhasParedes = g.paredes.map(([x1, y1, x2, y2]) => [...P([x1, y1]), ...P([x2, y2])]);
-    chaoDosBlocos.set(b.id, { pisos: meusPisos, miolos: contornosFechados(minhasParedes) });
+    if (lados) chaoDosBlocos.set(b.id, { pisos: meusPisos, miolos: contornosFechados(minhasParedes) });
     for (const w of minhasParedes) { pista.paredes.push(w); pista.blocoDaParede.push(b.id); }
     for (const [x, y, r] of g.postes) { pista.postes.push([...P([x, y]), r]); pista.blocoDoPoste.push(b.id); }
     for (const o of g.obstaculos) { pista.obstaculos.push(o.map(P)); pista.blocoDoObstaculo.push(b.id); }
@@ -814,8 +847,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   }
   // (encontros: false = sem abrir — o editor, arrastando, quando a conta é pesada; ver reanalisarRapido)
   { const t0 = performance.now(); pista.paredesTiradas = encontros ? abrirEncontros(pista) : []; pista.msDosEncontros = encontros ? performance.now() - t0 : 0; }
-  const pontos = pista.blocos.flatMap((b) => b.formas.flat()).concat(pista.paredes.flatMap(([a, b, c, d]) => [[a, b], [c, d]]));
-  pista.caixa = pontos.length ? caixaDe(pontos) : { x1: -500, y1: -300, x2: 500, y2: 300 };
+  pista.caixa = caixaDaPista(pista);
   if (campo && (pista.caixa.x2 - pista.caixa.x1 > campo || pista.caixa.y2 - pista.caixa.y1 > campo)) {
     const f = (v) => Math.round(v).toLocaleString("pt-BR");
     erros.push({ texto: `A pista passou do tamanho do campo (${f(campo)} × ${f(campo)}): ela tem ${f(pista.caixa.x2 - pista.caixa.x1)} × ${f(pista.caixa.y2 - pista.caixa.y1)}.`, campo: true });
@@ -823,21 +855,33 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   pista.limites = { x1: pista.caixa.x1 - 400, y1: pista.caixa.y1 - 400, x2: pista.caixa.x2 + 400, y2: pista.caixa.y2 + 400 };
   // Trechos que se cruzam sem estar encaixados (ainda não há pontes)
   const ligados = new Set(ligacoes.map(([a, b]) => `${a}-${b}`));
-  for (let i = 0; i < pista.blocos.length; i++) for (let j = i + 1; j < pista.blocos.length; j++) {
-    const a = pista.blocos[i], b = pista.blocos[j];
-    if (BLOCOS[a.tipo].solto || BLOCOS[b.tipo].solto || ligados.has(`${a.id}-${b.id}`) || ligados.has(`${b.id}-${a.id}`)) continue;
-    // (ENCONTRO DE PISTAS, 02/12, pedido do usuário: duas peças de pista uma
-    // dentro da outra não são mais erro — as paredes que entraram uma na outra
-    // saem, ver abrirEncontros; com as especiais continua sendo erro)
-    if (BLOCOS_DO_ENCONTRO.has(a.tipo) && BLOCOS_DO_ENCONTRO.has(b.tipo)) continue;
-    const p = a.caixa, q = b.caixa;
-    if (p.x2 < q.x1 || q.x2 < p.x1 || p.y2 < q.y1 || q.y2 < p.y1) continue;
-    // (pedido do usuário, 28/11: bloco dentro de outro é ERRO — não corre nem
-    // salva, e o editor pinta os dois de vermelho; só valerá com pontes/subsolo)
-    if (formasSeTocam(pista, a, b)) {
-      erros.push({ texto: `${nomeDoBloco(a.tipo)} e ${nomeDoBloco(b.tipo)} estão um dentro do outro: afaste (ainda não há pontes).`, bloco: b.id, cruza: [a.id, b.id] });
-      pista.cruzados = pista.cruzados || new Set();
-      pista.cruzados.add(a.id); pista.cruzados.add(b.id);
+  const dadosDosCruzados = prepararCruzados(pista, cacheCruzados);
+  const gradeDosBlocos = gradeEspacial(512), gradeDasEspeciais = gradeEspacial(512);
+  pista.blocos.forEach((b, i) => {
+    if (BLOCOS[b.tipo].solto) return;
+    gradeDosBlocos.inserir(b.caixa, i);
+    if (!BLOCOS_DO_ENCONTRO.has(b.tipo)) gradeDasEspeciais.inserir(b.caixa, i);
+  });
+  for (let i = 0; i < pista.blocos.length; i++) {
+    const a = pista.blocos[i], p = a.caixa;
+    if (BLOCOS[a.tipo].solto) continue;
+    // 05/12: pistas só dão erro com especiais. A grade tira os pares
+    // distantes e a ordem dos erros continua sendo a ordem dos blocos.
+    const grade = BLOCOS_DO_ENCONTRO.has(a.tipo) ? gradeDasEspeciais : gradeDosBlocos;
+    const candidatos = [...grade.buscar(p)].filter((j) => j > i).sort((j, k) => j - k);
+    for (const j of candidatos) {
+      const b = pista.blocos[j], q = b.caixa;
+      if (p.x2 < q.x1 || q.x2 < p.x1 || p.y2 < q.y1 || q.y2 < p.y1 || ligados.has(`${a.id}-${b.id}`) || ligados.has(`${b.id}-${a.id}`)) continue;
+      // (pedido do usuário, 28/11: bloco dentro de outro é ERRO — não corre nem
+      // salva, e o editor pinta os dois de vermelho; só valerá com pontes/subsolo)
+      const u = dadosDosCruzados(a), v = dadosDosCruzados(b);
+      let toca = u.pares.get(v);
+      if (toca === undefined) { toca = formasSeTocam(u.zonas, v.zonas); u.pares.set(v, toca); }
+      if (toca) {
+        erros.push({ texto: `${nomeDoBloco(a.tipo)} e ${nomeDoBloco(b.tipo)} estão um dentro do outro: afaste (ainda não há pontes).`, bloco: b.id, cruza: [a.id, b.id] });
+        pista.cruzados = pista.cruzados || new Set();
+        pista.cruzados.add(a.id); pista.cruzados.add(b.id);
+      }
     }
   }
   pista.ladoDasParedes = lados ? ladosDasParedes(pista.paredes, pista.blocoDaParede, chaoDosBlocos) : null;
@@ -959,6 +1003,23 @@ function caixaDe(pontos) {
   for (const [x, y] of pontos) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); }
   return { x1, y1, x2, y2 };
 }
+// 05/12: os blocos já têm caixa. Soma as pontas das paredes que ficaram
+// sem juntar milhares de pontos temporários a cada montagem.
+function caixaDaPista(pista) {
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity, temPontos = false;
+  for (const b of pista.blocos) {
+    if (!b.formas.some(f => f.length)) continue;
+    temPontos = true;
+    const c = b.caixa;
+    x1 = Math.min(x1, c.x1); y1 = Math.min(y1, c.y1);
+    x2 = Math.max(x2, c.x2); y2 = Math.max(y2, c.y2);
+  }
+  for (const [ax, ay, bx, by] of pista.paredes) {
+    x1 = Math.min(x1, ax, bx); y1 = Math.min(y1, ay, by);
+    x2 = Math.max(x2, ax, bx); y2 = Math.max(y2, ay, by);
+  }
+  return temPontos || pista.paredes.length ? { x1, y1, x2, y2 } : { x1: -500, y1: -300, x2: 500, y2: 300 };
+}
 // RAMPA SÓ DO LADO DE DENTRO DO BLOCO (30/11, decisão do usuário: "a parede
 // da pista de baixo não teria rampa para a pista do lado"). Para cada parede:
 // de que lado fica o chão do PRÓPRIO bloco dela? 1 = à esquerda (andando de
@@ -1028,17 +1089,48 @@ export function dentroDoPoligono(x, y, p) {
   }
   return d;
 }
-function formasSeTocam(pista, a, b) {
-  // (os polígonos um pouco encolhidos: encostar na emenda não conta)
-  const meio = (poly) => { const c = poly.reduce((s, v) => [s[0] + v[0], s[1] + v[1]], [0, 0]).map((v) => v / poly.length); return poly.map((v) => [v[0] + (c[0] - v[0]) * 0.06, v[1] + (c[1] - v[1]) * 0.06]); };
+// (os polígonos um pouco encolhidos: encostar na emenda não conta)
+function encolherZona(poly) {
+  const c = poly.reduce((s, v) => [s[0] + v[0], s[1] + v[1]], [0, 0]).map((v) => v / poly.length);
+  const pontos = poly.map((v) => [v[0] + (c[0] - v[0]) * 0.06, v[1] + (c[1] - v[1]) * 0.06]);
+  return { pontos, caixa: caixaDe(pontos) };
+}
+// 05/12: a peça parada conserva os contornos e o resultado dos pares
+// parados. Compara o chão montado (um encaixe pode mudar a largura vizinha).
+function prepararCruzados(pista, cache) {
+  const anteriores = cache?.blocos, atuais = new Map();
+  if (cache) cache.blocos = atuais;
+  const dados = new Map();
+  return (b) => {
+    let registro = dados.get(b);
+    if (registro) return registro;
+    const [inicio, fim] = b.zonas;
+    const zonas = pista.zonas.slice(inicio, fim).filter(z => !z.soForca);
+    const velho = anteriores?.get(b.id);
+    const mesmas = velho && velho.zonas.length === zonas.length && zonas.every(({ poligono }, i) => {
+      const q = velho.zonas[i].poligono;
+      return poligono.length === q.length && poligono.every(([x, y], j) => Object.is(x, q[j][0]) && Object.is(y, q[j][1]));
+    });
+    registro = mesmas ? velho : { zonas: zonas.map(({ poligono }) => ({ poligono })), pares: new WeakMap() };
+    dados.set(b, registro);
+    atuais.set(b.id, registro);
+    return registro;
+  };
+}
+function formasSeTocam(zonasA, zonasB) {
   const cruza = (p1, p2, q1, q2) => {
     const d = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
     const d1 = d(q1, q2, p1), d2 = d(q1, q2, p2), d3 = d(p1, p2, q1), d4 = d(p1, p2, q2);
     return d1 * d2 < 0 && d3 * d4 < 0;
   };
-  for (let i = a.zonas[0]; i < a.zonas[1]; i++) for (let j = b.zonas[0]; j < b.zonas[1]; j++) {
-    if (pista.zonas[i].soForca || pista.zonas[j].soForca) continue;
-    const p = meio(pista.zonas[i].poligono), q = meio(pista.zonas[j].poligono);
+  for (const a of zonasA) for (const b of zonasB) {
+    // 02/12: num zigue-zague as caixas dos blocos se cruzam mesmo quando
+    // as curvas estão longe. Só confere as pontas e bordas das curvas perto.
+    const u = a.encolhida ??= encolherZona(a.poligono);
+    const v = b.encolhida ??= encolherZona(b.poligono);
+    const c = u.caixa, d = v.caixa;
+    if (c.x2 < d.x1 || d.x2 < c.x1 || c.y2 < d.y1 || d.y2 < c.y1) continue;
+    const p = u.pontos, q = v.pontos;
     let toca = p.some(([x, y]) => dentroDoPoligono(x, y, q)) || q.some(([x, y]) => dentroDoPoligono(x, y, p));
     // (um atravessando o outro, sem ponta dentro: as bordas se cruzam)
     for (let k = 0; !toca && k < p.length; k++) for (let m = 0; !toca && m < q.length; m++) if (cruza(p[k], p[(k + 1) % p.length], q[m], q[(m + 1) % q.length])) toca = true;
@@ -1047,7 +1139,7 @@ function formasSeTocam(pista, a, b) {
     // de largura = 1,5 px de folga) e um código da 2.0 com 4 px de encosto
     // deixava de abrir. Só é erro se um entra MAIS de FOLGA_DO_ENCOSTO no
     // outro (medido no polígono inteiro, sem encolher). Só tira erro, nunca põe.
-    if (toca && fundoDoEncontro(pista.zonas[i].poligono, pista.zonas[j].poligono) > FOLGA_DO_ENCOSTO) return true;
+    if (toca && fundoDoEncontro(a.convexo ??= contornoConvexo(a.poligono), b.convexo ??= contornoConvexo(b.poligono)) > FOLGA_DO_ENCOSTO) return true;
   }
   return false;
 }
@@ -1064,8 +1156,7 @@ function contornoConvexo(pontos) {
   for (let k = p.length - 1; k >= 0; k--) { const v = p[k]; while (cima.length >= 2 && giro(cima[cima.length - 2], cima[cima.length - 1], v) <= 0) cima.pop(); cima.push(v); }
   return baixo.slice(0, -1).concat(cima.slice(0, -1));
 }
-function fundoDoEncontro(pp, qq) {
-  const p = contornoConvexo(pp), q = contornoConvexo(qq);
+function fundoDoEncontro(p, q) {
   let menor = Infinity;
   for (const poli of [p, q]) for (let k = 0; k < poli.length; k++) {
     const a = poli[k], b = poli[(k + 1) % poli.length], ex = b[0] - a[0], ey = b[1] - a[1], n = Math.hypot(ex, ey);

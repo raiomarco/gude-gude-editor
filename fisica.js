@@ -102,13 +102,36 @@ function montarGrade(zonas, folga = 0, CELULA = CELULA_PADRAO) {
 // (o editor: as setas do "Sentido da pista" usam a MESMA regra da física —
 // a mesma zona vence onde duas se cruzam, roleta gira, funil 3D vai para o
 // buraco, salão vai para a saída. Só leitura: não muda a física)
-export function direcoesDaPista(pista) {
+export function direcoesDaPista(pista, cache) {
   const sim = { pista, grade: montarGrade(pista.zonas || []) };
-  return (x, y) => direcaoNoPonto(sim, x, y);
+  return cache ? direcoesGuardadas(sim, cache) : (x, y) => direcaoNoPonto(sim, x, y);
+}
+// 05/12: no editor, o mesmo ponto continua com a mesma direção enquanto a
+// célula tiver as mesmas zonas, na mesma ordem. Guarda só a última montagem.
+function direcoesGuardadas(sim, cache) {
+  const anterior = cache.celulas, atual = cache.celulas = new Map();
+  return (x, y, chave) => {
+    const celula = chaveDaZona(x, y);
+    let registro = atual.get(celula);
+    if (!registro) {
+      const zonas = (sim.grade.get(celula) || []).map(i => sim.pista.zonas[i]);
+      const velha = anterior?.get(celula);
+      registro = velha && zonas.length === velha.zonas.length && zonas.every((z, i) => z === velha.zonas[i])
+        ? velha : { zonas, pontos: new Map() };
+      atual.set(celula, registro);
+    }
+    let ponto = registro.pontos.get(chave);
+    if (!ponto || !Object.is(x, ponto.x) || !Object.is(y, ponto.y)) {
+      ponto = { x, y, direcao: direcaoNoPonto(sim, x, y) };
+      registro.pontos.set(chave, ponto);
+    }
+    return ponto.direcao;
+  };
 }
 // A direção da força no ponto (ou null fora de qualquer zona) e a zona
+const chaveDaZona = (x, y) => Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA);
 export function direcaoNoPonto(sim, x, y) {
-  const lista = sim.grade.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA));
+  const lista = sim.grade.get(chaveDaZona(x, y));
   if (!lista) return null;
   let achada = null;
   for (let n = lista.length - 1; n >= 0 && !achada; n--) {  // a última da lista vale

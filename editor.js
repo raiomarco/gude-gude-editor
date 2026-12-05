@@ -83,6 +83,7 @@ let rascunho = null;            // {id, nome, tema, blocos} (+ comunidade, autor
 let travada = false;
 let salvoComo = "";
 let analise = null;             // montarPista(rascunho)
+const cacheCruzados = {};
 let marcados = new Set();       // ids dos blocos escolhidos
 let copiados = null;
 let proximoId = 1;
@@ -634,6 +635,7 @@ function refazer() {
 
 // Confere e monta a pista de novo (depois de qualquer mudança)
 function reanalisar() {
+  cacheCruzados.blocos = null;
   arrumarPortais();
   anotarMudanca();
   analise = montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO });   // (campo: 02/12, o limite do campo)
@@ -2323,7 +2325,7 @@ $("ed-grupo-toque").addEventListener("click", () => { grupoNoToque = !grupoNoToq
 // foi leve — com dezenas de peças umas por cima das outras ela passa de 8 ms e
 // o arrasto ficaria lento; ao soltar, reanalisar() abre tudo)
 let msDosEncontros = 0;
-function reanalisarRapido() { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true); }
+function reanalisarRapido() { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8, cacheCruzados }); if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true); }
 // (arrasto de bloco/alça: a pista é montada no máximo uma vez por quadro, no
 // começo do quadro; ao soltar, reanalisar() monta completa e anota no histórico)
 let montagemPendente = false;
@@ -2754,20 +2756,54 @@ function setasDoPulo(pulo) {
   setasGuardadas = { de: setas, pulo, lista };
   return lista;
 }
+const mesmoPontoDaSeta = (a, b) => a === b || !!(a && b && Object.is(a[0], b[0]) && Object.is(a[1], b[1]));
+const mesmaZonaDaSeta = (a, b) => a.tipo === b.tipo && Object.is(a.sentido, b.sentido) &&
+  mesmoPontoDaSeta(a.dir, b.dir) && mesmoPontoDaSeta(a.centro, b.centro) && mesmoPontoDaSeta(a.alvo, b.alvo) &&
+  a.poligono.length === b.poligono.length && a.poligono.every((p, i) => mesmoPontoDaSeta(p, b.poligono[i]));
+function pontosDasSetas(poligono) {
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  for (const [x, y] of poligono) {
+    x1 = Math.min(x1, x); y1 = Math.min(y1, y);
+    x2 = Math.max(x2, x); y2 = Math.max(y2, y);
+  }
+  const e = 110, pontos = [];
+  for (let x = Math.ceil(x1 / e) * e; x <= x2; x += e) for (let y = Math.ceil(y1 / e) * e; y <= y2; y += e) {
+    if (dentroDoPoligono(x, y, poligono)) pontos.push([x, y, x + "," + y]);
+  }
+  return pontos;
+}
+let zonasDasSetas = new Map();
+const cacheDasDirecoes = {};
 function prepararSetas() {
   setas = [];
-  if (!$("ed-setas").checked || !analise || !analise.pista) return;
-  // (30/11: a direção vem da MESMA regra da física — antes a roleta, o funil
-  // 3D e a saída do salão mostravam uma direção fixa errada, e onde duas zonas
-  // se cruzavam saíam duas setas no mesmo ponto)
-  const e = 110, direcao = direcoesDaPista(analise.pista), vistos = new Set();
-  analise.pista.zonas.forEach((z, iz) => {
-    const xs = z.poligono.map((q) => q[0]), ys = z.poligono.map((q) => q[1]);
-    for (let x = Math.ceil(Math.min(...xs) / e) * e; x <= Math.max(...xs); x += e) for (let y = Math.ceil(Math.min(...ys) / e) * e; y <= Math.max(...ys); y += e) {
-      const chave = x + "," + y;
-      if (vistos.has(chave) || !dentroDoPoligono(x, y, z.poligono)) continue;
+  if (!$("ed-setas").checked || !analise || !analise.pista) {
+    zonasDasSetas.clear();
+    cacheDasDirecoes.celulas = null;
+    return;
+  }
+  // 05/12: só refaz a grade de 110 px da zona que mudou de forma. Onde
+  // zonas se cruzam, a primeira ainda põe a seta e a física dá a direção.
+  // Com 200 peças e as setas ligadas, o arrasto foi de 21,6 para 33,8 quadros/s.
+  const pista = analise.pista, anteriores = zonasDasSetas, zonas = [], listas = [];
+  zonasDasSetas = new Map();
+  for (const b of pista.blocos) {
+    const velhas = anteriores.get(b.id), novas = [];
+    const [inicio, fim] = b.zonas;
+    for (let i = inicio; i < fim; i++) {
+      const z = pista.zonas[i], velha = velhas?.[i - inicio];
+      const zona = velha && mesmaZonaDaSeta(z, velha.zona) ? velha : { zona: z, pontos: pontosDasSetas(z.poligono) };
+      novas.push(zona);
+      zonas.push(zona.zona);
+      listas.push(zona.pontos);
+    }
+    zonasDasSetas.set(b.id, novas);
+  }
+  const direcao = direcoesDaPista({ zonas }, cacheDasDirecoes), vistos = new Set();
+  listas.forEach((pontos, iz) => {
+    for (const [x, y, chave] of pontos) {
+      if (vistos.has(chave)) continue;
       vistos.add(chave);
-      const d = direcao(x, y);
+      const d = direcao(x, y, chave);
       if (d && Number.isFinite(d.ux) && Number.isFinite(d.uy)) setas.push([x, y, d.ux, d.uy, false, iz]);
     }
   });
