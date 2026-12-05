@@ -70,3 +70,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 24. (feito, F46: Worker idêntico em software; falta RTX) Worker do Testar com quadros idênticos à v2.7 (o PR 17 muda 56/96 quadros): física adiantada em buffer no Worker, desenho com o mesmo estado e interpolação do síncrono.
 25. (em voo, F47) Prova RTX (DPR 1 e 2) do Worker idêntico e dos rascunhos do editor (conexões visíveis, índice de seleção), depois da F45 liberar a GPU.
 26. (feito, F48: sem ganho; preço estrutural) Recuperar o custo da otimizado corrigida (postes subpixel +24%, rampa +19% na Cima4 DPR 1) com RGBA idêntico na RTX e em software.
+27. (em voo, F49) Arrasto de peça no editor em PC fraco (~23 FPS; montagem 43–45% do JS): montagem incremental com análise, avisos, código e RGBA idênticos.
