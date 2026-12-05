@@ -68,3 +68,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 23. (feito, F45: fechar PRs 3 e 12; página corrigida publicada) Medir na bancada determinística e com janela o ganho que sobra nos PRs 3 e 12 corrigidos e o custo da fix/otimizado-imagem (Cima4 +46%), cortar esse custo com imagem idêntica e preparar a página lado a lado corrigida.
 24. (feito, F46: Worker idêntico em software; falta RTX) Worker do Testar com quadros idênticos à v2.7 (o PR 17 muda 56/96 quadros): física adiantada em buffer no Worker, desenho com o mesmo estado e interpolação do síncrono.
 25. (em voo, F47) Prova RTX (DPR 1 e 2) do Worker idêntico e dos rascunhos do editor (conexões visíveis, índice de seleção), depois da F45 liberar a GPU.
+26. (em voo, F48) Recuperar o custo da otimizado corrigida (postes subpixel +24%, rampa +19% na Cima4 DPR 1) com RGBA idêntico na RTX e em software.
