@@ -1108,23 +1108,35 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   if ((caidos || tremorDoQuadro) && !d.blocoDoPino) {
     d.blocoDoPino = new Map((pista.postes || []).map((q, i) => [q, pista.blocoDoPoste?.[i]]));
   }
-  for (const q of rec.postes) {
-    const [x, y, r] = q, bl = d.blocoDoPino?.get(q);
+  const prepararTopo = ([x, y, r], tr) => {
+    const cx = x + qx + (tr?.[0] ?? 0), cy = y + qy + (tr?.[1] ?? 0), f = r + 1 + folgaDoPoste;
+    if (cx + f < vis.x1 || cx - f > vis.x2 || cy + f < vis.y1 || cy - f > vis.y2) return null;
+    const xp = cx - r - 1, yp = cy - r - 1, lado = (r + 1) * 2, ladoNaTela = lado * escalaDosTopos;
+    if (escalaDosTopos && ladoNaTela < 1 &&
+        (foraDosCentros(xp * escalaDosTopos + matriz.e, ladoNaTela, folgaDoCentro) ||
+         foraDosCentros(yp * escalaDosTopos + matriz.f, ladoNaTela, folgaDoCentro))) return null;
+    return [xp, yp, lado];
+  };
+  const poseDosTopos = [cam.x, cam.y, z, w, h, qx, qy, escalaDosTopos, matriz?.e, matriz?.f];
+  let toposDaVista = d.toposDaVista;
+  if (!toposDaVista || toposDaVista.postes !== rec.postes || !mesmasPecas(toposDaVista.pose, poseDosTopos)) {
+    toposDaVista = { postes: rec.postes, pose: poseDosTopos, topos: rec.postes.map(q => [q, prepararTopo(q)]) };
+    d.toposDaVista = toposDaVista;
+  }
+  for (const [q, parado] of toposDaVista.topos) {
+    const r = q[2], bl = d.blocoDoPino?.get(q);
     let alfa = 1;
     if (caidos?.has(bl)) {
       alfa = 1 - (queda.agora - (queda.hora.get(bl) ?? -99)) / FADE_DO_BLOCO;
       if (alfa <= 0) continue;
     }
     const tr = tremorDoQuadro?.get(bl);
-    const cx = x + qx + (tr?.[0] ?? 0), cy = y + qy + (tr?.[1] ?? 0), f = r + 1 + folgaDoPoste;
-    if (cx + f < vis.x1 || cx - f > vis.x2 || cy + f < vis.y1 || cy - f > vis.y2) continue;
-    const xp = cx - r - 1, yp = cy - r - 1, lado = (r + 1) * 2, ladoNaTela = lado * escalaDosTopos;
-    if (escalaDosTopos && ladoNaTela < 1 &&
-        (foraDosCentros(xp * escalaDosTopos + matriz.e, ladoNaTela, folgaDoCentro) ||
-         foraDosCentros(yp * escalaDosTopos + matriz.f, ladoNaTela, folgaDoCentro))) continue;
+    const topo = tr ? prepararTopo(q, tr) : parado;
+    if (!topo) continue;
+    const [xp, yp, lado] = topo;
     if (alfa < 1) ctx.globalAlpha = alfa;
     ctx.drawImage(topoDoPoste(d, r), xp, yp, lado, lado);
-    if (caidos || tremorDoQuadro) ctx.globalAlpha = 1;
+    if (alfa < 1) ctx.globalAlpha = 1;
   }
   rotores.forEach((r, i) => { if (!r.caiu) comTremor(ctx, r.bloco, () => desenharRotor(ctx, r, d, fracao, alto, "topo", rotorNaTela[i])); });
   desenharBumpers(ctx, pista, sim, d, alto, agoraNaFisica, vis, "topo");
@@ -1716,19 +1728,36 @@ function formasDoBloco(d, id) {
   if (f) return f;
   const P = d.pista, chao = new Path2D(), paredes = new Path2D(), pols = [];
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity, algum = false;
-  (P.pisos || []).forEach((q, i) => {
-    if (P.blocoDoPiso[i] !== id) return;
+  const pecas = d.pecasDaQueda ||= {
+    pisos: indicesPorBloco(P.pisos, P.blocoDoPiso),
+    paredes: indicesPorBloco(P.paredes, P.blocoDaParede),
+  };
+  for (const i of pecas.pisos.get(id) || []) {
+    const q = P.pisos[i];
     algum = true; pols.push(q);
     chao.moveTo(q[0][0], q[0][1]); for (let k = 1; k < q.length; k++) chao.lineTo(q[k][0], q[k][1]); chao.closePath();
     for (const [x, y] of q) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); }
-  });
-  (P.paredes || []).forEach(([a, b, c, e], i) => { if (P.blocoDaParede[i] === id) { paredes.moveTo(a, b); paredes.lineTo(c, e); } });
+  }
+  for (const i of pecas.paredes.get(id) || []) {
+    const [a, b, c, e] = P.paredes[i];
+    paredes.moveTo(a, b); paredes.lineTo(c, e);
+  }
   // (com a lateral da plataforma: o chão "varrido" até o cenário lá embaixo)
   const v = d.visual, dx = v.lateral * v.plataforma, dy = v.camera * v.plataforma, comLado = new Path2D();
   for (const t of [0, 0.34, 0.67, 1]) comLado.addPath(chao, new DOMMatrix().translate(dx * t, dy * t));
   f = algum ? { chao, comLado, paredes, pols, caixa: { x1: x1 - 40, y1: y1 - 40, x2: x2 + dx + 40, y2: y2 + dy + 40 } } : null;
   d.formasDosBlocos.set(id, f);
   return f;
+}
+function indicesPorBloco(pecas, donos) {
+  const porBloco = new Map();
+  for (let i = 0; i < (pecas?.length || 0); i++) {
+    const id = donos[i];
+    const indices = porBloco.get(id);
+    if (indices) indices.push(i);
+    else porBloco.set(id, [i]);
+  }
+  return porBloco;
 }
 function pintarCenario(d, ctx, alto, vis) {
   const [cx, cy] = alto(-d.visual.plataforma);
@@ -1815,7 +1844,7 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
     g.translate(ox, oy);
     // (com uma borda grossa: o borrado da sombra vai além do chão, e apagar só o
     // chão borrado deixava um resto na beirada)
-    const doBloco = d.pisos.filter((_, i) => P.blocoDoPiso[i] === id);
+    const doBloco = d.pecasDaQueda.pisos.get(id).map(i => d.pisos[i]);
     encherPiso(g, doBloco, "#000");
     caminhoDosPisos(g, doBloco); g.lineJoin = "round"; g.lineWidth = raio * 3; g.strokeStyle = "#000"; g.stroke();
     g.restore();
