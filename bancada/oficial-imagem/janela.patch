@@ -18,35 +18,39 @@
 @@ -43 +47 @@
 -    return fonte + '\nwindow.f34Ed = { abrirDefinicao, paraTela, areaLivre, blocoEm, arraste: () => arraste };\n';
 +    return fonte + '\nwindow.f34Ed = { abrirDefinicao, paraTela, areaLivre, blocoEm, arraste: () => arraste, camera: () => [cam.x, cam.y, cam.zoom] };\n';
-@@ -57,2 +61,2 @@
+@@ -51,3 +54,0 @@
+-  if (!fonte.includes('function pistaDoSimples')) {
+-    fonte = substituir(fonte, 'const p = teste.pista, paleta =', 'const p = window.f34Recorte?.(teste.pista, sim.blocosCaidos) || teste.pista, paleta =');
+-  }
+@@ -57,2 +58,2 @@
 -const arquivosPorVersao = new Map([['apoio', join(raiz, 'bancada')],
 -  ...['original', ...alvos.map(alvo => alvo.id)].map(id => [id, join(temp, 'versoes', id)])]);
 +const arquivosPorVersao = new Map([['apoio', join(temp, 'bancada')],
 +  ...['original', 'aa', 'otimizado'].map(id => [id, join(temp, id === 'otimizado' ? id : 'v27')])]);
-@@ -99,2 +103,2 @@
+@@ -99,2 +100,2 @@
 -async function pagina(browser, taxa, id, worker) {
 -  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
 +async function pagina(browser, taxa, id, dpr) {
 +  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: dpr });
-@@ -109 +113 @@
+@@ -109 +110 @@
 -  await p.goto(`${origem}/${id}/index.html${worker ? '?worker=1' : ''}`);
 +  await p.goto(`${origem}/${id}/index.html`);
-@@ -112 +116 @@
+@@ -112 +113 @@
 -  await p.evaluate(async () => {
 +  await p.evaluate(async dpr => {
-@@ -115,2 +119,2 @@
+@@ -115,2 +116,2 @@
 -    if (devicePixelRatio !== 1 || document.visibilityState !== 'visible') throw Error('Janela ou DPR incorretos');
 -  });
 +    if (devicePixelRatio !== dpr || document.visibilityState !== 'visible') throw Error('Janela ou DPR incorretos');
 +  }, dpr);
-@@ -147,2 +151,4 @@
+@@ -147,2 +148,4 @@
 -      t.pausado = true;
 -      return { pronto: performance.now() - t0, bolinhas: t.sim.bolinhas.length, worker: !!t.motor };
 +      const pronto = performance.now() - t0;
 +      botao.click();
 +      if (!t.sim.largou) throw Error('Largar não acionou a simulação');
 +      return { pronto, ateLargar: performance.now() - t0, bolinhas: t.sim.bolinhas.length };
-@@ -155,9 +160,0 @@
+@@ -155,9 +157,0 @@
 -async function liberarLargada(p, modo) {
 -  await p.evaluate(modo => {
 -    document.querySelector(`[data-modo="${modo}"]`).click();
@@ -56,32 +60,47 @@
 -  }, modo);
 -}
 -
-@@ -170 +167 @@
+@@ -170 +164 @@
 -    const ler = nome => fetch(`/apoio/pistas-teste/${nome}.json`).then(r => r.json());
 +    const ler = nome => fetch(`/apoio/${nome === 'tudo-caro' ? 'pistas-estresse' : 'pistas-teste'}/${nome}.json`).then(r => r.json());
-@@ -172 +169 @@
+@@ -172 +166 @@
 -    const analise = B.montarPista(B.PISTAS_OFICIAIS[pista], { quantas: 1000 });
 +    const analise = B.montarPista(B.PISTAS_OFICIAIS[pista] || await fetch('/apoio/pistas-estresse/tudo-caro.json').then(r => r.json()), { quantas: 1000 });
-@@ -245,2 +242,2 @@
+@@ -198,14 +191,0 @@
+-    let ultimo, recorte;
+-    window.f34Recorte = comQueda ? (p, caidos) => {
+-      if (!caidos?.size) return p;
+-      if (ultimo === caidos.size) return recorte;
+-      ultimo = caidos.size;
+-      recorte = { ...p };
+-      for (const [tipo, dono] of [['pisos','blocoDoPiso'], ['paredes','blocoDaParede'], ['obstaculos','blocoDoObstaculo'], ['postes','blocoDoPoste']]) {
+-        recorte[tipo] = p[tipo].filter((_, i) => !caidos.has(p[dono][i]));
+-      }
+-      for (const tipo of ['turbos','portais','saidasDePortal','bumpers','caixas','funis','canhoes']) {
+-        recorte[tipo] = p[tipo].filter(peca => !caidos.has(peca.bloco));
+-      }
+-      return recorte;
+-    } : null;
+@@ -245,2 +225,2 @@
 -    const limite = t0 + Math.max(10000, duracao);
 -    while (window.f34Quadros.length < 2 && performance.now() < limite) {
 +    const limite = t0 + Math.max(window.f34Passo ? 40000 : 10000, duracao);
 +    while ((window.f34Quadros.length < 8 || (window.f34Cortes && window.f34Passo && window.f34Cortes.length < 2)) && performance.now() < limite) {
-@@ -260 +257 @@
+@@ -260 +240 @@
 -  return { ...resto, quadros: quadros.length, fps: 1000 * quadros.length / r.ms,
 +  return { ...resto, amostras: quadros, quadros: quadros.length, fps: 1000 * quadros.length / r.ms,
-@@ -267,2 +264,2 @@
+@@ -267,2 +247,2 @@
 -async function medirEditor(p, setas) {
 -  const fixture = await p.evaluate(async setas => {
 +async function medirEditor(p) {
 +  const escolherPeca = () => p.evaluate(async () => {
-@@ -272,2 +268,0 @@
+@@ -272,2 +251,0 @@
 -    const toggle = document.querySelector('#ed-setas');
 -    if (setas !== toggle.checked) toggle.click();
-@@ -287 +282 @@
+@@ -287 +265 @@
 -  }, setas);
 +  });
-@@ -289,3 +284,5 @@
+@@ -289,3 +267,5 @@
 -  for (const gesto of ['arrasto', 'zoom']) {
 -    const arrasto = gesto === 'arrasto';
 -    if (arrasto) {
@@ -90,24 +109,24 @@
 +    const botao = camera ? 'right' : 'left';
 +    const fixture = await escolherPeca();
 +    if (arrasto || camera) {
-@@ -293,3 +290,3 @@
+@@ -293,3 +273,3 @@
 -      await p.keyboard.down('Shift');
 -      await p.mouse.down();
 -      assert.equal(await p.evaluate(() => f34Ed.arraste()?.tipo), 'mover');
 +      if (arrasto) await p.keyboard.down('Shift');
 +      await p.mouse.down({ button: botao });
 +      assert.equal(await p.evaluate(() => f34Ed.arraste()?.tipo), camera ? 'camera' : 'mover');
-@@ -297 +294 @@
+@@ -297 +277 @@
 -    const r = await p.evaluate(async ({ x, y, id, arrasto, duracao }) => {
 +    const r = await p.evaluate(async ({ x, y, id, arrasto, camera, duracao }) => {
-@@ -300,0 +298 @@
+@@ -300,0 +281 @@
 +      const [cx, cy, zoom] = f34Ed.camera();
-@@ -306,2 +304,2 @@
+@@ -306,2 +287,2 @@
 -        if (arrasto) {
 -          tela.dispatchEvent(new PointerEvent('pointermove', { pointerId: 1, pointerType: 'mouse', buttons: 1, shiftKey: true, bubbles: true,
 +        if (arrasto || camera) {
 +          tela.dispatchEvent(new PointerEvent('pointermove', { pointerId: 1, pointerType: 'mouse', buttons: camera ? 2 : 1, shiftKey: arrasto, bubbles: true,
-@@ -309,2 +307,5 @@
+@@ -309,2 +290,5 @@
 -          moveu ||= antes[0] !== b().x || antes[1] !== b().y;
 -        } else tela.dispatchEvent(new WheelEvent('wheel', { deltaY: k % 10 < 5 ? 90 : -90, clientX: x, clientY: y, cancelable: true }));
 +          moveu ||= camera ? cx !== f34Ed.camera()[0] || cy !== f34Ed.camera()[1] : antes[0] !== b().x || antes[1] !== b().y;
@@ -115,7 +134,7 @@
 +          tela.dispatchEvent(new WheelEvent('wheel', { deltaY: k % 10 < 5 ? 90 : -90, clientX: x, clientY: y, cancelable: true }));
 +          moveu ||= zoom !== f34Ed.camera()[2];
 +        }
-@@ -317,6 +318,4 @@
+@@ -317,6 +301,4 @@
 -    }, { ...fixture, arrasto, duracao: Math.min(duracao, 1800) });
 -    if (arrasto) {
 -      await p.mouse.up();
@@ -126,13 +145,13 @@
 +    if (arrasto || camera) await p.mouse.up({ button: botao });
 +    if (arrasto) await p.keyboard.up('Shift');
 +    assert(r.moveu, `Sem mudança observada no gesto ${gesto}`);
-@@ -325 +324 @@
+@@ -325 +307 @@
 -    resultados[gesto] = { ...resto, quadros: quadros.length, fps: quadros.length * 1000 / r.ms, p95: p95(intervalos(quadros)) };
 +    resultados[gesto] = { ...resto, amostras: quadros, quadros: quadros.length, fps: quadros.length * 1000 / r.ms, p95: p95(intervalos(quadros)) };
-@@ -347,106 +346 @@
+@@ -347 +329 @@
 -  return { blocos: fixture.blocos, ...resultados };
--}
--
++  return { blocos: 200, ...resultados };
+@@ -350,124 +332,25 @@
 -async function medir(browser, perfil, taxa, par, rodada, alvo, ordem, registrar = emitir) {
 -  for (const caso of par.casos) {
 -    const [tipo, pista, nTexto, modo] = caso.split('/');
@@ -236,8 +255,8 @@
 -      await context.close();
 -    }
 -  }
-+  return { blocos: 200, ...resultados };
-@@ -455,19 +349,25 @@
+-}
+-
 -async function medirCandidatas(browser, perfil, taxa) {
 -  const casos = new Map();
 -  for (const par of alvos) for (const caso of par.casos) {
@@ -282,26 +301,26 @@
 +      assert(corrida.quadros >= 3, 'Menos de três quadros');
 +      if (tipo === 'queda') assert(corrida.cortes.length >= 2, 'Menos de dois cortes');
 +      medida = { sintese, ...corrida };
-@@ -474,0 +375,6 @@
+@@ -474,0 +358,6 @@
 +    assert.deepEqual(erros, []);
 +    emitir({ ...base, ...medida });
 +  } catch (erro) {
 +    emitir({ ...base, falha: erro.stack });
 +  } finally {
 +    await context.close();
-@@ -488 +394 @@
+@@ -488 +377 @@
 -      env: { ...process.env, F34_BIN: chromiumPath, F34_CPUS: cpus, F34_PERFIL: perfil } });
 +      env: { ...process.env, F51_SCOPE: `gude-f51-janela-${perfil}`, F34_BIN: chromiumPath, F34_CPUS: cpus } });
-@@ -496 +402 @@
+@@ -496 +385 @@
 -      const unidade = spawnSync('systemctl', ['--user', 'show', `gude-f34-${perfil}.scope`, '-p', 'MemoryMax', '-p', 'MainPID', '-p', 'ControlGroup'], { encoding: 'utf8' });
 +      const unidade = spawnSync('systemctl', ['--user', 'show', `gude-f51-janela-${perfil}.scope`, '-p', 'MemoryMax', '-p', 'MainPID', '-p', 'ControlGroup'], { encoding: 'utf8' });
-@@ -498,2 +404,3 @@
+@@ -498,2 +387,3 @@
 -      if (process.env.F34_CONTROLE_COMUM) await medirCandidatas(browser, perfil, taxa);
 -      else for (const par of alvos) {
 +      assert.match(unidade.stdout, /MemoryMax=4294967296/);
 +      for (const { caso, perfis } of alvos) {
 +        if (perfis && !perfis.includes(perfil)) continue;
-@@ -501,2 +408,2 @@
+@@ -501,2 +391,2 @@
 -          const ordem = rodada % 2 ? ['original', 'candidata'] : ['candidata', 'original'];
 -          for (const lado of ordem) await medir(browser, perfil, taxa, par, rodada, lado, ordem.join('/'));
 +          const ordem = ordens[(rodada - 1) % ordens.length];

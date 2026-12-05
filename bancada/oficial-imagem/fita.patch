@@ -1,9 +1,7 @@
 --- quadros.mjs
 +++ quadros.mjs
-@@ -1,2 +1 @@
--import { prepararQueda } from '/apoio/queda/queda.mjs';
+@@ -2 +1,0 @@
 -import { agendar } from '/apoio/queda/agendador.mjs';
-+import { pistaSimples, prepararQueda } from '/apoio/queda/queda.mjs';
 @@ -33 +32 @@
 -    if (cena === 'a8') for (let i = 0; i < (ativa ? 71 : 60); i++) F.passo(sim);
 +    if (cena === 'a8') for (let i = 0; i < 71; i++) F.passo(sim);
@@ -25,30 +23,22 @@
 +      simples.set(id, criar);
 +    }
 +  }
-@@ -145 +158,3 @@
+@@ -145 +158,2 @@
 -    const desenho = D.criarDesenho(p, { ...D.VISUAL_PADRAO, tema: p.tema });
 +    const desenharSimples = simples.get(id)?.(ctx);
 +    const desenho = desenharSimples ? null : D.criarDesenho(p, { ...D.VISUAL_PADRAO, tema: p.tema });
-+    let recorte = p, nCaidos = 0;
-@@ -153 +168,8 @@
+@@ -153 +167 @@
 -        if (quadro.queda && cena !== 'f40') {
-+        const tRecorte = relogio();
-+        if (desenharSimples) {
-+          const caidos = quadro.queda?.caidos;
-+          if ((caidos?.size || 0) !== nCaidos) {
-+            nCaidos = caidos?.size || 0;
-+            recorte = pistaSimples(p, caidos);
-+          }
-+        } else if (quadro.queda && cena !== 'f40') {
-@@ -160 +182 @@
++        if (desenho && quadro.queda && cena !== 'f40') {
+@@ -159,2 +173,2 @@
+-        } else desenho.queda = quadro.queda;
 -        if (refazer && [1, 2, 20, 21].includes(i)) {
++        } else if (desenho) desenho.queda = quadro.queda;
 +        if (desenho && refazer && [1, 2, 20, 21].includes(i)) {
-@@ -163,2 +185,3 @@
--        const t0 = relogio();
+@@ -164 +178,2 @@
 -        D.desenharQuadro(desenho, ctx, quadro.cam, largura, altura, dpr, sim, .375, quadro.agora);
-+        const t0 = desenharSimples ? tRecorte : relogio();
-+        if (desenharSimples) desenharSimples(sim, recorte, quadro.cam, dpr, quadro.agora);
++        if (desenharSimples) desenharSimples(sim, p, quadro.cam, dpr, quadro.agora);
 +        else D.desenharQuadro(desenho, ctx, quadro.cam, largura, altura, dpr, sim, .375, quadro.agora);
-@@ -178 +201 @@
+@@ -178 +193 @@
 -        D.liberarDesenho(desenho);
 +        if (desenho) D.liberarDesenho?.(desenho);
