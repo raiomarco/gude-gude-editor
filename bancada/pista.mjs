@@ -13,10 +13,14 @@ export function definicaoDaPista(blocos, id) {
     : JSON.parse(readFileSync(new URL(`${pasta}/${id}.json`, import.meta.url), "utf8"));
 }
 
-export function montarPistaDaBancada(blocos, id) {
+export function analisarPistaDaBancada(blocos, id) {
   const analise = blocos.montarPista(definicaoDaPista(blocos, id), { quantas: 1000 });
   if (!analise.ok) {
     throw new Error(`${id}: ${analise.erros.map((erro) => erro.texto).join(" ")}`);
   }
-  return analise.pista;
+  return analise;
+}
+
+export function montarPistaDaBancada(blocos, id) {
+  return analisarPistaDaBancada(blocos, id).pista;
 }
