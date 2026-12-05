@@ -2959,16 +2959,16 @@ const LADO_DA_CAMADA = 2048, ESPERA_DA_CAMADA = 150;
 // (uma "fábrica" de camadas: cada tela tem a sua — o editor e o TESTE 2D do
 // editor público, que importa daqui; 03/12)
 export function fazerCamadas() {
-  let feita = null, vista = { p: null, desde: 0 };
-  return (p, paleta, tema, zoom, dpr, agora) => {
-    if (vista.p !== p) vista = { p, desde: agora };
+  let feita = null, vista = { identidade: null, desde: 0 };
+  return (p, paleta, tema, zoom, dpr, agora, identidade = p) => {
+    if (vista.identidade !== identidade) vista = { identidade, desde: agora };
     const cx = p.caixa;
     if (!cx || !p.blocos || !p.blocos.length) return null;
     const escala = Math.pow(2, Math.ceil(Math.log2(zoom * dpr)));
     const margem = 60, x = cx.x1 - margem, y = cx.y1 - margem, w = cx.x2 - cx.x1 + margem * 2, h = cx.y2 - cx.y1 + margem * 2;
     const W = Math.ceil(w * escala), H = Math.ceil(h * escala);
     if (W > LADO_DA_CAMADA || H > LADO_DA_CAMADA || W < 1 || H < 1) return null;
-    if (feita && feita.p === p && feita.tema === tema && feita.escala === escala) return feita;
+    if (feita && feita.identidade === identidade && feita.tema === tema && feita.escala === escala) return feita;
     if (agora - vista.desde < ESPERA_DA_CAMADA) return null;   // (a pista acabou de mudar: desenha direto)
     const fazer = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"); g.setTransform(escala, 0, 0, escala, -x * escala, -y * escala); return [c, g]; };
     const [chao, gc] = fazer(), [paredes, gp] = fazer();
@@ -2978,12 +2978,13 @@ export function fazerCamadas() {
     // perto, 1,5 px na tela, como no desenho direto)
     desenharParedesDaPista(gp, caminhos, paleta, 1.5 / (escala / dpr / Math.SQRT2));
     if (feita) { feita.chao.width = feita.paredes.width = 0; }   // (libera a memória da anterior)
-    feita = { p, tema, escala, chao, paredes, x, y, w, h };
+    feita = { identidade, tema, escala, chao, paredes, x, y, w, h };
     return feita;
   };
 }
 const camadasDoEditor = fazerCamadas();
-const camadasDaPista = (p, paleta, agora) => camadasDoEditor(p, paleta, rascunho.tema, cam.zoom, dpr, agora);
+// Uma nova análise reinicia a espera da camada, mesmo com a geometria reaproveitada.
+const camadasDaPista = (p, paleta, agora) => camadasDoEditor(p, paleta, rascunho.tema, cam.zoom, dpr, agora, analise);
 function quadro(agora = performance.now()) {
   if (!aberto || !rascunho || $("ed-construcao").hidden || $("editor").hidden) return;
   andarComAsTeclas(agora);
