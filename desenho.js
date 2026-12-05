@@ -333,7 +333,7 @@ function selecionarRampa(pista, indices) {
   }
   const montar = ({ trechos }) => trechos.flatMap(({ de, ate }) => grupoDaRampa(rampa, paredes, de, ate));
   const pontas = [];
-  for (const [linha, grupo] of porLinha) if (grupo.trechos.length) {
+  for (const [linha, grupo] of porLinha) {
     const todas = rampa.daPista.pontasDaLinha.get(linha);
     const soltas = todas.filter(ponta => grupo.pontas.has(ponta));
     pontas.push({ pedacos: montar(grupo), soltas });
