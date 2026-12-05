@@ -275,11 +275,9 @@ function desenharRampa(ctx, pista, indices, pisos, ladrilho) {
   // A sombra vai numa CAMADA à parte (branca = sem sombra), que depois é
   // multiplicada no chão: assim dá para apagá-la num degradê nas pontas
   const W = ctx.canvas.width, H = ctx.canvas.height, T = ctx.getTransform();
-  // (03/12: a foto do bloco podia jogar fora as telas dos ladrilhos a cada
-  // corte. As cópias entre as telas pequenas da rampa ficam na CPU.)
+  // A foto do bloco usa outras telas, sem mudar a rasterização dos ladrilhos.
   const telas = telasDaRampa(W, H, ladrilho);
-  const leitura = { willReadFrequently: ladrilho };
-  const g = telas.rampa.getContext("2d", leitura);
+  const g = telas.rampa.getContext("2d");
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
   g.setTransform(T);
   g.lineCap = "round"; g.lineJoin = "round";
@@ -323,7 +321,7 @@ function desenharRampa(ctx, pista, indices, pisos, ladrilho) {
   // "darken" — o degradê não apaga a sombra das paredes vizinhas.
   const camadaLimpa = () => {
     telas.pontas ||= telas.criar();
-    const h = telas.pontas.getContext("2d", leitura);
+    const h = telas.pontas.getContext("2d");
     h.setTransform(1, 0, 0, 1, 0, 0); h.globalCompositeOperation = "source-over"; h.fillStyle = "#ffffff"; h.fillRect(0, 0, W, H);
     h.setTransform(T);
     h.lineCap = "round"; h.lineJoin = "round";
@@ -395,7 +393,7 @@ function desenharRampa(ctx, pista, indices, pisos, ladrilho) {
   // BEIRADA, igual a encherPiso). Fora do chão o ladrilho é transparente e o
   // branco da camada apareceria; e recortar só pelo polígono cortava a sombra
   // na fresta entre dois blocos colados (a ponte colada na Divisão, 29–30/11)
-  const m = telas.chao.getContext("2d", leitura);
+  const m = telas.chao.getContext("2d");
   m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H);
   m.setTransform(T); encherPiso(m, pisos, "#000");
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "destination-in";
@@ -1522,10 +1520,7 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   const S = 2 ** k, W = LADRILHO / S;
   const c = document.createElement("canvas");
   c.width = c.height = LADRILHO + 2 * BORDA;
-  // (03/12: na Maratona inteira, refazer o ladrilho custava ~100 ms, ~82
-  // deles na rampa. Com o recorte das pontas e as telas pequenas na CPU,
-  // ficou ~84 ms, ~66 na rampa, nos primeiros 240 quadros da queda.)
-  const g = c.getContext("2d", { willReadFrequently: true });
+  const g = c.getContext("2d");
   g.setTransform(S, 0, 0, S, BORDA - i * LADRILHO, BORDA - j * LADRILHO);
   const b = BORDA / S;
   desenharPlataforma(d, g, S / dpr, NADA, { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b });
