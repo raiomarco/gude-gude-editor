@@ -744,16 +744,24 @@ function preparar(d) {
 }
 function topoDoPoste(d, r) {
   const chave = Math.round(r);
-  if (d.topos.has(chave)) return d.topos.get(chave);
-  const p = d.paleta, T = Math.ceil(r * 2 + 4) * 4, c = document.createElement("canvas");
-  c.width = c.height = T;
-  const g = c.getContext("2d"), R = T / 2 - 2;
+  const pronto = d.topos.get(chave);
+  if (pronto) return pronto;
+  const p = d.paleta, T = Math.ceil(r * 2 + 4) * 4;
+  let c = typeof OffscreenCanvas === "function" ? new OffscreenCanvas(T, T) : null;
+  let g = c?.getContext("2d");
+  if (!g) {
+    c = document.createElement("canvas"); c.width = c.height = T;
+    g = c.getContext("2d");
+  }
+  const R = T / 2 - 2;
   const grad = g.createRadialGradient(T * 0.38, T * 0.36, 1, T / 2, T / 2, R);
   grad.addColorStop(0, css(misturar(p.posteTopo, BRANCO, 0.35))); grad.addColorStop(0.7, css(p.posteTopo)); grad.addColorStop(1, css(misturar(p.posteTopo, PRETO, 0.25)));
   g.fillStyle = grad; g.beginPath(); g.arc(T / 2, T / 2, R, 0, Math.PI * 2); g.fill();
   g.strokeStyle = css(p.posteMeio, 0.8); g.lineWidth = T * 0.06; g.beginPath(); g.arc(T / 2, T / 2, R * 0.62, 0, Math.PI * 2); g.stroke();
-  d.topos.set(chave, c);
-  return c;
+  // O topo pronto é imutável. O quadro conserva todos os drawImage.
+  const topo = c.transferToImageBitmap?.() ?? c;
+  d.topos.set(chave, topo);
+  return topo;
 }
 
 // ---------- Um quadro ----------
@@ -801,7 +809,10 @@ export function liberarDesenho(d) {
   for (const l of [d.telasLivres, d.telasSaindo]) if (l) { for (const c of l) zerar(c); l.length = 0; }
   for (const camada of [d.sombraDaPlataforma, d.sombrasDoPiso, d.sombraDeContato, d.atlas]) if (camada) zerar(camada.canvas);
   if (d.fotos) { for (const f of d.fotos.values()) zerar(f && f.canvas); d.fotos.clear(); }
-  if (d.topos) { for (const c of d.topos.values()) zerar(c); d.topos.clear(); }
+  if (d.topos) {
+    for (const topo of d.topos.values()) { if (topo.close) topo.close(); else zerar(topo); }
+    d.topos.clear();
+  }
 }
 export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antesDasBolinhas = null) {
   const { pista, visual: v, paleta: p, L } = d;
