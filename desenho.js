@@ -1107,23 +1107,35 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   if ((caidos || tremorDoQuadro) && !d.blocoDoPino) {
     d.blocoDoPino = new Map((pista.postes || []).map((q, i) => [q, pista.blocoDoPoste?.[i]]));
   }
-  for (const q of rec.postes) {
-    const [x, y, r] = q, bl = d.blocoDoPino?.get(q);
+  const prepararTopo = ([x, y, r], tr) => {
+    const cx = x + qx + (tr?.[0] ?? 0), cy = y + qy + (tr?.[1] ?? 0), f = r + 1 + folgaDoPoste;
+    if (cx + f < vis.x1 || cx - f > vis.x2 || cy + f < vis.y1 || cy - f > vis.y2) return null;
+    const xp = cx - r - 1, yp = cy - r - 1, lado = (r + 1) * 2, ladoNaTela = lado * escalaDosTopos;
+    if (escalaDosTopos && ladoNaTela < 1 &&
+        (foraDosCentros(xp * escalaDosTopos + matriz.e, ladoNaTela, folgaDoCentro) ||
+         foraDosCentros(yp * escalaDosTopos + matriz.f, ladoNaTela, folgaDoCentro))) return null;
+    return [xp, yp, lado];
+  };
+  const poseDosTopos = [cam.x, cam.y, z, w, h, qx, qy, escalaDosTopos, matriz?.e, matriz?.f];
+  let toposDaVista = d.toposDaVista;
+  if (!toposDaVista || toposDaVista.postes !== rec.postes || !mesmasPecas(toposDaVista.pose, poseDosTopos)) {
+    toposDaVista = { postes: rec.postes, pose: poseDosTopos, topos: rec.postes.map(q => [q, prepararTopo(q)]) };
+    d.toposDaVista = toposDaVista;
+  }
+  for (const [q, parado] of toposDaVista.topos) {
+    const r = q[2], bl = d.blocoDoPino?.get(q);
     let alfa = 1;
     if (caidos?.has(bl)) {
       alfa = 1 - (queda.agora - (queda.hora.get(bl) ?? -99)) / FADE_DO_BLOCO;
       if (alfa <= 0) continue;
     }
     const tr = tremorDoQuadro?.get(bl);
-    const cx = x + qx + (tr?.[0] ?? 0), cy = y + qy + (tr?.[1] ?? 0), f = r + 1 + folgaDoPoste;
-    if (cx + f < vis.x1 || cx - f > vis.x2 || cy + f < vis.y1 || cy - f > vis.y2) continue;
-    const xp = cx - r - 1, yp = cy - r - 1, lado = (r + 1) * 2, ladoNaTela = lado * escalaDosTopos;
-    if (escalaDosTopos && ladoNaTela < 1 &&
-        (foraDosCentros(xp * escalaDosTopos + matriz.e, ladoNaTela, folgaDoCentro) ||
-         foraDosCentros(yp * escalaDosTopos + matriz.f, ladoNaTela, folgaDoCentro))) continue;
+    const topo = tr ? prepararTopo(q, tr) : parado;
+    if (!topo) continue;
+    const [xp, yp, lado] = topo;
     if (alfa < 1) ctx.globalAlpha = alfa;
     ctx.drawImage(topoDoPoste(d, r), xp, yp, lado, lado);
-    if (caidos || tremorDoQuadro) ctx.globalAlpha = 1;
+    if (alfa < 1) ctx.globalAlpha = 1;
   }
   rotores.forEach((r, i) => { if (!r.caiu) comTremor(ctx, r.bloco, () => desenharRotor(ctx, r, d, fracao, alto, "topo", rotorNaTela[i])); });
   desenharBumpers(ctx, pista, sim, d, alto, agoraNaFisica, vis, "topo");
