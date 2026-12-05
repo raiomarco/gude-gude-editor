@@ -28,6 +28,7 @@ document.getElementById("teste-externo").hidden = false;
 await R.init();
 
 let agenda, caiu, modo, prova, quadro, anterior, lider, desenho, leitura, eventoAnterior, semRaf;
+let compararGestos;
 const centro = b => b.caminho[Math.floor(b.caminho.length / 2)] ?? b.fim.p;
 const pose = () => [teste.cam.x, teste.cam.y, teste.cam.zoom];
 const projetar = ([x, y]) => [
@@ -65,7 +66,8 @@ export function posicionar(roteiro) {
   return [de, [de[0] - x, de[1] - y]];
 }
 
-export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixels, quedaAcelerada, montaraPiramide, semRafNaPausa }) {
+export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixels, quedaAcelerada,
+  montaraPiramide, semRafNaPausa, hashGestos }) {
   if (teste.sim) F.liberar(teste.sim);
   D.liberarDesenho?.(desenho);
   const analise = B.montarPista(definicao ?? B.PISTAS_OFICIAIS[pista], { quantas: 1000 });
@@ -79,6 +81,7 @@ export function preparar({ pista, definicao, bolinhas, queda, modo: visual, pixe
   modo = visual;
   prova = pixels;
   semRaf = semRafNaPausa;
+  compararGestos = hashGestos;
   // O primeiro corte cai durante o gesto. O intervalo representa um minuto
   // de queda, como na bancada M2, ou a janela intensiva da prova de corte.
   const blocos = Math.max(1, teste.pista.blocos.length - 1);
@@ -265,12 +268,15 @@ export async function renderizar(fase, entrada, seguir = false) {
   const terminou = relogio(), intervalo = anterior === null ? null : raf - anterior;
   anterior = raf;
   const nivel = desenho?.nivelDosLadrilhos ?? null;
+  const gesto = fase !== "aquecimento" && !["zoom-perto", "zoom-aberto", "pinca-parada", "parada-final"].includes(fase);
+  const pixelsDoGesto = compararGestos && gesto ? await capturar() : undefined;
   return {
     fase, passo: sim.passos, pose: pose(), nivel, blocosCaidos: agenda.caidos.size,
     ...(globalThis.perfilDoDesenho ? { perfil: globalThis.perfilDoDesenho } : {}),
     piramide: desenho?.piramide?.emUso || false,
     aproximado: desenho?.piramide?.aproximado || false,
     nativa: !desenho?.piramide?.emUso && !desenho?.piramide?.aproximado && !desenho?.piramide?.emMovimento,
+    pixelsDoGesto,
     exatos: desenho?.piramide?.totalExatos ?? 0,
     bytesExatos: (desenho?.piramide?.exatos?.size ?? 0) * 4 * 520 ** 2,
     picoExatosMs: desenho?.piramide?.picoExatosMs,

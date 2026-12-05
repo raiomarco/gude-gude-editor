@@ -136,10 +136,49 @@ def resumir_memoria(registros):
             print(f"| {nome} | {dpr} | {'sim' if queda else 'não'} | {pose} | {pares} |")
 
 
+def resumir_hashes(registros):
+    casos = defaultdict(dict)
+    for r in registros:
+        if "quadros" in r:
+            casos[r["pista"], r["dpr"], r["queda"], r["roteiro"], r["repeticao"]][r["versao"]] = r
+
+    lados = [v for v in ("anterior", "terceiro", "spike") if any(v in vs for vs in casos.values())]
+    titulos = {"anterior": "Esticada", "terceiro": "Outra candidata", "spike": "Candidata"}
+    colunas = ["Pista", "DPR", "Queda", "Gesto", "Tomada", "Quadros"] + [titulos[v] for v in lados]
+    print("| " + " | ".join(colunas) + " |")
+    print("|" + " --- |" * len(colunas))
+    totais = defaultdict(lambda: [0, 0])
+    for (pista, dpr, queda, gesto, repeticao), versoes in casos.items():
+        def quadros(versao):
+            return [q for q in versoes[versao]["quadros"] if "pixelsDoGesto" in q]
+
+        a = quadros("base")
+        if not a:
+            raise ValueError(f"Faltam hashes na referência de {pista}/{dpr}/{gesto}")
+        mesma_pose = lambda q: (q["fase"], q["passo"], q["pose"], q["blocosCaidos"])
+        resultados = []
+        for v in lados:
+            b = quadros(v)
+            if [mesma_pose(q) for q in a] != [mesma_pose(q) for q in b]:
+                raise ValueError(f"Quadros diferentes em {pista}/{dpr}/{gesto}, repetição {repeticao}, lado {v}")
+            if versoes["base"].get("assinatura") != versoes[v].get("assinatura"):
+                raise ValueError(f"Física diferente em {pista}/{dpr}/{gesto}, lado {v}")
+            iguais = sum(q["pixelsDoGesto"] == r["pixelsDoGesto"] for q, r in zip(a, b))
+            totais[v][0] += iguais
+            totais[v][1] += len(a)
+            resultados.append(f"{iguais}/{len(a)}")
+        prefixo = [pista, dpr, "sim" if queda else "não", gesto, repeticao, len(a)]
+        print("| " + " | ".join(map(str, prefixo + resultados)) + " |")
+    print()
+    print(" · ".join(f"{titulos[v]} {i}/{n}" for v, (i, n) in totais.items()))
+
+
 if __name__ == "__main__":
     registros = ler(sys.argv[1])
     if sys.argv[2:] == ["--memoria"]:
         resumir_memoria(registros)
+    elif sys.argv[2:] == ["--hash-gestos"]:
+        resumir_hashes(registros)
     elif len(sys.argv) >= 3:
         if len(sys.argv) == 5 and sys.argv[3] == "--jsonl":
             with open(sys.argv[4], "w", encoding="utf-8") as razao:

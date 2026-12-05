@@ -24,7 +24,7 @@ import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, l
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
 import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
-import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, iniciarPiramide, liberarDesenho, paletaDoTema } from "./desenho.js";
+import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { CORES } from "./bolinhas.js";
 // (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
 let RAPIER = null;
@@ -164,8 +164,7 @@ const noCheckpoint = () => teste.comeco >= 0 && !!(teste.checkpoints || [])[test
 function aoTestar(def, aoVoltar) {
   const analise = montarPista(def, { quantas: 1000 });
   if (!podeTestar(analise)) return (analise.erros.find((e) => !e.semFinal) || analise.erros[0] || { texto: "A pista tem um problema." }).texto;
-  descartarDesenhoDoTeste();
-  teste.def = def; teste.pista = analise.pista; teste.voltar = aoVoltar;
+  teste.def = def; teste.pista = analise.pista; teste.voltar = aoVoltar; teste.desenho = null;
   teste.checkpoints = (Array.isArray(def.checkpoints) ? def.checkpoints : []).filter((q) => Array.isArray(q)).slice(0, 3)
     .sort((a, b) => distanciaNoCaminho(analise.pista, a) - distanciaNoCaminho(analise.pista, b));   // (na ordem da pista)
   teste.comeco = teste.checkpoints.length ? 0 : -1;
@@ -241,12 +240,7 @@ function montarSimulacaoDoTeste(manterCamera) {
   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
   $("teste-largar").disabled = false;
 }
-function descartarDesenhoDoTeste() {
-  liberarDesenho(teste.desenho);
-  teste.desenho = null;
-}
 function sairDoTeste() {
-  descartarDesenhoDoTeste();
   teste.rodando = false;
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
@@ -261,7 +255,6 @@ $("teste-voltar").addEventListener("click", sairDoTeste);
 for (const b of document.querySelectorAll("[data-modo]")) {
   b.addEventListener("click", () => {
     teste.modo = b.dataset.modo;
-    if (teste.modo !== "3d") descartarDesenhoDoTeste();
     if (teste.sim && teste.erro) { teste.erro = false; situacaoDoTeste(""); }   // (trocou o visual: tenta desenhar de novo)
     for (const x of document.querySelectorAll("[data-modo]")) x.classList.toggle("escolhido", x === b);
     if (teste.modo === "3d") mostrarAviso3d(); else esconderAviso3d();
@@ -429,14 +422,8 @@ function desenharQuadroDoTeste(agora) {
     medirLentidao(performance.now() - inicio);
     const fracao = teste.acumulado / PASSO, dpr = Math.min(2, window.devicePixelRatio || 1);
     if (teste.modo === "3d") {
-      if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema }, { adiarPreparo: true });
-      const d = teste.desenho;
-      iniciarPiramide(d, dpr);
-      if (d.piramide?.worker && !d.piramide.niveis) desenharSimples(sim, fracao, dpr, agora);
-      else {
-        if (!d.ladrilhos) d.preparar();
-        desenharQuadro(d, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
-      }
+      if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
+      desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
     } else desenharSimples(sim, fracao, dpr, agora);
     desenharBandeirasDoTeste(sim, dpr);
     // (o placar: só ícone + número; o nome de cada um fica na dica)

@@ -4,7 +4,7 @@
 
 O rascunho local usa apenas as mudanças da pirâmide sobre a v2.7. Em DPR 1, as bolinhas continuam na resolução nativa durante o zoom. No retorno, a rampa de cada ladrilho é retomada em etapas na thread principal. A prévia cobre as regiões ainda sem ladrilho e o arrasto pode adiantar uma etapa enquanto o nível fica estável.
 
-A [descrição do rascunho](../prs/zoom-piramide.md) reúne os perfis, a comparação de memória, os testes e os conflitos com os outros PRs.
+O [recibo da variante esticada](esticada-spike5.md) reúne os perfis e a comparação de memória. A decisão repassada às 23h55 de 04/12 exige paridade visual também durante o gesto. A variante esticada ficou na bancada.
 
 ## Spike 4 · pan em 1× e ladrilhos nítidos do centro para fora
 

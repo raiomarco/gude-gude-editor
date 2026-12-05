@@ -15,6 +15,8 @@ const { values: op } = parseArgs({ options: {
   repeticoes: { type: "string", default: "2" },
   roteiros: { type: "string", default: "pan,zoom,pinca" },
   imagens: { type: "string" },
+  "hash-gestos": { type: "boolean" },
+  "janela-x11": { type: "boolean" },
   "pixels-sem-raf": { type: "boolean" },
   "pausa-pixels": { type: "string", default: "32" },
   "pausa-tempos": { type: "string", default: "32" },
@@ -323,7 +325,8 @@ async function medir(browser, versao, pista, dpr, queda, repeticao, gpuPid, esco
     }
     await p.evaluate(async () => { window.bancada = await import("./pagina-camera.mjs"); });
     await chamar(p, "preparar", { pista, definicao: pista === "longa" ? longa : undefined,
-      bolinhas: 1000, queda, modo: "3d", pixels: !!op.imagens, semRafNaPausa: op["pixels-sem-raf"],
+      bolinhas: 1000, queda, modo: "3d", pixels: op["hash-gestos"] ? "variavel" : !!op.imagens,
+      hashGestos: op["hash-gestos"], semRafNaPausa: op["pixels-sem-raf"],
       montaraPiramide: !op.sonda && !queda });
     if (op.sonda) { emitir(await chamar(p, "sondaDosPinceis")); return; }
     const piramide = queda ? null : await chamar(p, "montarPiramide");
@@ -374,7 +377,7 @@ async function medir(browser, versao, pista, dpr, queda, repeticao, gpuPid, esco
         if (op.memoria && fase === "zoom-perto") memoriaPerto = await medirMemoria(p, cdp, gpuPid, escopo, quadro);
       };
       const quadros = await executar(p, cdp, roteiro, inicio, comCaptura, true, depoisDaPausa);
-      const pausa = Number(op.imagens ? op["pausa-pixels"] : op["pausa-tempos"]);
+      const pausa = Number(op.imagens || op["hash-gestos"] ? op["pausa-pixels"] : op["pausa-tempos"]);
       const parada = await chamar(p, "repetir", pausa, "parada-final", false);
       if (perto) {
         await imagem("parado-aberto");
@@ -412,8 +415,11 @@ async function medir(browser, versao, pista, dpr, queda, repeticao, gpuPid, esco
 }
 
 async function abrirNavegador() {
-  const args = ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"];
-  const browser = await chromium.launch({ executablePath: join(raiz, "bancada/camera/chromium.sh"), args });
+  const janela = op["janela-x11"];
+  const args = ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan",
+    janela ? "--enable-features=Vulkan,VulkanFromANGLE" : "--enable-features=Vulkan", "--disable-vulkan-surface"];
+  if (janela) args.push("--ozone-platform=x11");
+  const browser = await chromium.launch({ executablePath: join(raiz, "bancada/camera/chromium.sh"), headless: !janela, args });
   try {
     const cdp = await browser.newBrowserCDPSession();
     const { gpu } = await cdp.send("SystemInfo.getInfo");
@@ -426,7 +432,7 @@ async function abrirNavegador() {
     const isolamento = ["browser", "GPU"].map(tipo => conferirEscopo(processInfo.find(p => p.type.toLowerCase() === tipo.toLowerCase()).id));
     emitir({ base, anterior, terceiro, candidato, viewport, chromium: browser.version(), canvas, renderer, args, isolamento, imagens: !!op.imagens,
       controle: !!op.controle, baseCanvasNovo: !!op["base-canvas-novo"], node: process.version, cpuNode: cpusDoProcesso(process.pid),
-      load: carga() });
+      janelaX11: !!janela, hashGestos: !!op["hash-gestos"], load: carga() });
     return { browser, gpuPid, escopo: isolamento[0].escopo };
   } catch (erro) {
     await browser.close();
