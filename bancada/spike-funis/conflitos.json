@@ -1,0 +1,151 @@
+[
+  {
+    "refs": [
+      "refs/heads/pr/camera-ladrilhos",
+      "refs/remotes/origin/pr/camera-ladrilhos"
+    ],
+    "sha": "919989a700ad04ba3a4fc2192c830381446367fa",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/codificar",
+      "refs/remotes/origin/pr/codificar"
+    ],
+    "sha": "163a3d0708e3b84ec80aba04a6d8e1df04b8a572",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/desenho-cache",
+      "refs/remotes/origin/pr/desenho-cache"
+    ],
+    "sha": "c772c8a96efdc3fb638ed3a90e32cd58e3fa46f0",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/diagnostico-testar",
+      "refs/remotes/origin/pr/diagnostico-testar"
+    ],
+    "sha": "7e14183e28515c9a4fe1dd7051522ab324236ea6",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/editor-setas",
+      "refs/remotes/origin/pr/editor-setas"
+    ],
+    "sha": "12f88579d4ae0a340a79b1bd312b3a2d8b824c66",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/grade-fina",
+      "refs/remotes/origin/pr/grade-fina"
+    ],
+    "sha": "df9080107b82e182fc40aca2e77ba9a895caf81d",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/ima-editor",
+      "refs/remotes/origin/pr/ima-editor"
+    ],
+    "sha": "d099734095afe130092f48ff6e79df065b17969e",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/leituras-rapier",
+      "refs/remotes/origin/pr/leituras-rapier"
+    ],
+    "sha": "3e908831a0a4b0969523d48f99e5c2891e14c208",
+    "arquivos": [
+      "rapier2d-compat-0.14.0.es.js"
+    ]
+  },
+  {
+    "refs": [
+      "refs/heads/pr/montagem-editor",
+      "refs/remotes/origin/pr/montagem-editor"
+    ],
+    "sha": "a422b5fe9602fcb0565bfc64110146c690103e86",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/pas-rapidas",
+      "refs/remotes/origin/pr/pas-rapidas"
+    ],
+    "sha": "e1b018cdef5e61f3cfd697b801fd4ce222dc1c20",
+    "arquivos": [
+      "fisica.js"
+    ]
+  },
+  {
+    "refs": [
+      "refs/heads/pr/portais",
+      "refs/remotes/origin/pr/portais"
+    ],
+    "sha": "966c28f7ef614d5aa478620cc051dde2804ef846",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/preparar-pista",
+      "refs/remotes/origin/pr/preparar-pista"
+    ],
+    "sha": "73bbd85a172710256c3738f6415149850a8ad409",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/queda-ladrilhos",
+      "refs/remotes/origin/pr/queda-ladrilhos"
+    ],
+    "sha": "48597e85f43da891716b3c777ae5e103b73efa3e",
+    "arquivos": [
+      "desenho.js"
+    ]
+  },
+  {
+    "refs": [
+      "refs/heads/pr/queda-rampa",
+      "refs/remotes/origin/pr/queda-rampa"
+    ],
+    "sha": "47051c9236da1c9b855c5d7e190c5fc2fa2df398",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/queda-sombra",
+      "refs/remotes/origin/pr/queda-sombra"
+    ],
+    "sha": "7051bde29c0f41ccf7deb9f534225265b948aaf3",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/reuso-editor",
+      "refs/remotes/origin/pr/reuso-editor"
+    ],
+    "sha": "93faaa56a8c6d6e32d1021c52c5a99c604955a3c",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/worker-testar",
+      "refs/remotes/origin/pr/worker-testar"
+    ],
+    "sha": "1edac0c17e4404bc5fa09c58087cd1e6f13514d8",
+    "arquivos": []
+  },
+  {
+    "refs": [
+      "refs/heads/pr/zoom-piramide"
+    ],
+    "sha": "7e6369a8eb3df499538baf7ecc4e951c4aaf5289",
+    "arquivos": []
+  }
+]

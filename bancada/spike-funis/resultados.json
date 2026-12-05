@@ -1,0 +1,4322 @@
+{
+  "data": "05/12/2026",
+  "maquina": "surge",
+  "cpu": 20,
+  "node": "26.13.1",
+  "semente": 123456789,
+  "base": "40fba21a71bf6023a144a3a6938f09a077a18446",
+  "base_v27": "0741412b3718c35160bdf19aa8605f431ff12896",
+  "proposta_v27": "938af14e80c35180e0357de03477ac61c5ad2443",
+  "perfis": {
+    "funis": {
+      "amostra_ms": 32326,
+      "pipeline_inclusivo_pct": 65.59,
+      "grupos_pct": {
+        "WASM do Rapier": 67.69,
+        "JS da física": 30.09,
+        "Cola JS do Rapier": 1.68,
+        "GC": 0.54
+      },
+      "proprio_pct": [
+        [
+          "passo fisica.js:1090",
+          22.15
+        ],
+        [
+          "wasm-function[24] 00414d16:1",
+          18.64
+        ],
+        [
+          "wasm-function[149] 00414d16:1",
+          10.48
+        ],
+        [
+          "wasm-function[230] 00414d16:1",
+          4.96
+        ],
+        [
+          "wasm-function[90] 00414d16:1",
+          4.81
+        ],
+        [
+          "wasm-function[507] 00414d16:1",
+          4.54
+        ],
+        [
+          "wasm-function[25] 00414d16:1",
+          3.66
+        ],
+        [
+          "wasm-function[22] 00414d16:1",
+          2.67
+        ],
+        [
+          "wasm-function[113] 00414d16:1",
+          2.58
+        ],
+        [
+          "wasm-function[430] 00414d16:1",
+          1.89
+        ],
+        [
+          "wasm-function[116] 00414d16:1",
+          1.83
+        ],
+        [
+          "indiceDaCelula fisica.js:315",
+          1.38
+        ],
+        [
+          "wasm-function[175] 00414d16:1",
+          1.13
+        ],
+        [
+          "get fisica.js:772",
+          1.11
+        ],
+        [
+          "wasm-function[326] 00414d16:1",
+          1.09
+        ],
+        [
+          "wasm-function[156] 00414d16:1",
+          0.89
+        ],
+        [
+          "wasm-function[1528] 00414d16:1",
+          0.87
+        ],
+        [
+          "ligarPecasPerto fisica.js:556",
+          0.85
+        ],
+        [
+          "wasm-function[23] 00414d16:1",
+          0.78
+        ],
+        [
+          "empurraoDasParedes fisica.js:814",
+          0.7
+        ],
+        [
+          "(anônima) fisica.js:1035",
+          0.67
+        ],
+        [
+          "celula fisica.js:330",
+          0.64
+        ],
+        [
+          "wasm-function[126] 00414d16:1",
+          0.57
+        ],
+        [
+          "wasm-function[752] 00414d16:1",
+          0.55
+        ],
+        [
+          "(garbage collector) (nativo):0",
+          0.54
+        ]
+      ],
+      "inclusivo_pct": [
+        [
+          "(root) (nativo):0",
+          100
+        ],
+        [
+          "passo fisica.js:1090",
+          99.46
+        ],
+        [
+          "(anônima) bench.mjs:1",
+          99.46
+        ],
+        [
+          "step rapier2d-compat-0.14.0.es.js:1",
+          65.59
+        ],
+        [
+          "wasm-function[342] 00414d16:1",
+          65.48
+        ],
+        [
+          "wasm-function[24] 00414d16:1",
+          65.33
+        ],
+        [
+          "js-to-wasm:iiiiiiiiiii: (nativo):0",
+          38.31
+        ],
+        [
+          "js-to-wasm (nativo):0",
+          27.2
+        ],
+        [
+          "wasm-function[507] 00414d16:1",
+          26.44
+        ],
+        [
+          "wasm-function[149] 00414d16:1",
+          10.52
+        ],
+        [
+          "wasm-function[22] 00414d16:1",
+          6.6
+        ],
+        [
+          "wasm-function[230] 00414d16:1",
+          4.96
+        ],
+        [
+          "wasm-function[25] 00414d16:1",
+          4.87
+        ],
+        [
+          "wasm-function[90] 00414d16:1",
+          4.83
+        ],
+        [
+          "wasm-function[113] 00414d16:1",
+          2.58
+        ],
+        [
+          "celula fisica.js:330",
+          2.02
+        ],
+        [
+          "wasm-function[430] 00414d16:1",
+          1.89
+        ],
+        [
+          "wasm-function[97] 00414d16:1",
+          1.89
+        ],
+        [
+          "wasm-function[116] 00414d16:1",
+          1.83
+        ],
+        [
+          "wasm-function[41] 00414d16:1",
+          1.69
+        ],
+        [
+          "wasm-function[23] 00414d16:1",
+          1.49
+        ],
+        [
+          "indiceDaCelula fisica.js:315",
+          1.38
+        ],
+        [
+          "velocidadeEm fisica.js:1084",
+          1.37
+        ],
+        [
+          "empurraoDasParedes fisica.js:814",
+          1.35
+        ],
+        [
+          "wasm-function[126] 00414d16:1",
+          1.28
+        ]
+      ],
+      "fisica_proprio_pct": [
+        [
+          "passo fisica.js:1090",
+          22.15
+        ],
+        [
+          "indiceDaCelula fisica.js:315",
+          1.38
+        ],
+        [
+          "get fisica.js:772",
+          1.11
+        ],
+        [
+          "ligarPecasPerto fisica.js:556",
+          0.85
+        ],
+        [
+          "empurraoDasParedes fisica.js:814",
+          0.7
+        ],
+        [
+          "(anônima) fisica.js:1035",
+          0.67
+        ],
+        [
+          "celula fisica.js:330",
+          0.64
+        ],
+        [
+          "posicaoEm fisica.js:1087",
+          0.54
+        ],
+        [
+          "paredeEncostada fisica.js:1607",
+          0.38
+        ],
+        [
+          "talvezPularAParede fisica.js:1657",
+          0.34
+        ],
+        [
+          "direcaoDaZona fisica.js:143",
+          0.33
+        ],
+        [
+          "bolinhasPertoDaBoca fisica.js:1648",
+          0.23
+        ],
+        [
+          "velocidadeEm fisica.js:1084",
+          0.19
+        ],
+        [
+          "dentroDoPoligono fisica.js:78",
+          0.19
+        ],
+        [
+          "cruzou fisica.js:692",
+          0.14
+        ],
+        [
+          "emCimaDoPiso fisica.js:182",
+          0.09
+        ],
+        [
+          "(anônima) fisica.js:1235",
+          0.07
+        ],
+        [
+          "zonaNoPonto fisica.js:122",
+          0.04
+        ],
+        [
+          "(anônima) fisica.js:62",
+          0.03
+        ],
+        [
+          "(anônima) fisica.js:1025",
+          0.01
+        ],
+        [
+          "prepararPecasPerto fisica.js:1037",
+          0
+        ],
+        [
+          "chaveDoQuadrado fisica.js:550",
+          0
+        ],
+        [
+          "sorteador fisica.js:60",
+          0
+        ],
+        [
+          "(anônima) fisica.js:1054",
+          0
+        ]
+      ]
+    },
+    "funil-com-pinos": {
+      "amostra_ms": 22431,
+      "pipeline_inclusivo_pct": 74.2,
+      "grupos_pct": {
+        "WASM do Rapier": 75.7,
+        "JS da física": 21.86,
+        "Cola JS do Rapier": 1.72,
+        "GC": 0.72
+      },
+      "proprio_pct": [
+        [
+          "wasm-function[149] 00414d16:1",
+          17.68
+        ],
+        [
+          "passo fisica.js:1090",
+          16.47
+        ],
+        [
+          "wasm-function[24] 00414d16:1",
+          11.03
+        ],
+        [
+          "wasm-function[90] 00414d16:1",
+          10.18
+        ],
+        [
+          "wasm-function[230] 00414d16:1",
+          8.7
+        ],
+        [
+          "wasm-function[507] 00414d16:1",
+          6.81
+        ],
+        [
+          "wasm-function[25] 00414d16:1",
+          2.78
+        ],
+        [
+          "wasm-function[22] 00414d16:1",
+          2.67
+        ],
+        [
+          "wasm-function[113] 00414d16:1",
+          2.58
+        ],
+        [
+          "wasm-function[116] 00414d16:1",
+          1.94
+        ],
+        [
+          "wasm-function[430] 00414d16:1",
+          1.52
+        ],
+        [
+          "wasm-function[175] 00414d16:1",
+          1.32
+        ],
+        [
+          "empurraoDasParedes fisica.js:814",
+          0.99
+        ],
+        [
+          "get fisica.js:772",
+          0.87
+        ],
+        [
+          "wasm-function[326] 00414d16:1",
+          0.83
+        ],
+        [
+          "(garbage collector) (nativo):0",
+          0.72
+        ],
+        [
+          "indiceDaCelula fisica.js:315",
+          0.62
+        ],
+        [
+          "wasm-function[156] 00414d16:1",
+          0.6
+        ],
+        [
+          "wasm-function[23] 00414d16:1",
+          0.57
+        ],
+        [
+          "wasm-function[161] 00414d16:1",
+          0.54
+        ],
+        [
+          "wasm-function[42] 00414d16:1",
+          0.47
+        ],
+        [
+          "paredeEncostada fisica.js:1607",
+          0.41
+        ],
+        [
+          "celula fisica.js:330",
+          0.41
+        ],
+        [
+          "wasm-function[126] 00414d16:1",
+          0.39
+        ],
+        [
+          "wasm-function[1528] 00414d16:1",
+          0.37
+        ]
+      ],
+      "inclusivo_pct": [
+        [
+          "(root) (nativo):0",
+          100
+        ],
+        [
+          "passo fisica.js:1090",
+          99.28
+        ],
+        [
+          "(anônima) bench.mjs:1",
+          99.28
+        ],
+        [
+          "step rapier2d-compat-0.14.0.es.js:1",
+          74.2
+        ],
+        [
+          "wasm-function[342] 00414d16:1",
+          74.07
+        ],
+        [
+          "wasm-function[24] 00414d16:1",
+          73.93
+        ],
+        [
+          "js-to-wasm (nativo):0",
+          60.63
+        ],
+        [
+          "wasm-function[507] 00414d16:1",
+          41.05
+        ],
+        [
+          "wasm-function[149] 00414d16:1",
+          17.72
+        ],
+        [
+          "js-to-wasm:iiiiiiiiiii: (nativo):0",
+          13.52
+        ],
+        [
+          "wasm-function[90] 00414d16:1",
+          10.21
+        ],
+        [
+          "wasm-function[230] 00414d16:1",
+          8.7
+        ],
+        [
+          "wasm-function[22] 00414d16:1",
+          6.32
+        ],
+        [
+          "wasm-function[25] 00414d16:1",
+          4.1
+        ],
+        [
+          "wasm-function[113] 00414d16:1",
+          2.58
+        ],
+        [
+          "wasm-function[41] 00414d16:1",
+          2.23
+        ],
+        [
+          "wasm-function[116] 00414d16:1",
+          1.94
+        ],
+        [
+          "wasm-function[23] 00414d16:1",
+          1.87
+        ],
+        [
+          "empurraoDasParedes fisica.js:814",
+          1.54
+        ],
+        [
+          "wasm-function[97] 00414d16:1",
+          1.54
+        ],
+        [
+          "wasm-function[430] 00414d16:1",
+          1.52
+        ],
+        [
+          "wasm-function[175] 00414d16:1",
+          1.44
+        ],
+        [
+          "talvezPularAParede fisica.js:1657",
+          1.11
+        ],
+        [
+          "applyImpulse rapier2d-compat-0.14.0.es.js:1",
+          1.09
+        ],
+        [
+          "wasm-function[126] 00414d16:1",
+          1.05
+        ]
+      ],
+      "fisica_proprio_pct": [
+        [
+          "passo fisica.js:1090",
+          16.47
+        ],
+        [
+          "empurraoDasParedes fisica.js:814",
+          0.99
+        ],
+        [
+          "get fisica.js:772",
+          0.87
+        ],
+        [
+          "indiceDaCelula fisica.js:315",
+          0.62
+        ],
+        [
+          "paredeEncostada fisica.js:1607",
+          0.41
+        ],
+        [
+          "celula fisica.js:330",
+          0.41
+        ],
+        [
+          "talvezPularAParede fisica.js:1657",
+          0.34
+        ],
+        [
+          "(anônima) fisica.js:1035",
+          0.34
+        ],
+        [
+          "bolinhasPertoDaBoca fisica.js:1648",
+          0.26
+        ],
+        [
+          "direcaoDaZona fisica.js:143",
+          0.25
+        ],
+        [
+          "(anônima) fisica.js:1235",
+          0.22
+        ],
+        [
+          "dentroDoPoligono fisica.js:78",
+          0.17
+        ],
+        [
+          "cruzou fisica.js:692",
+          0.1
+        ],
+        [
+          "ligarPecasPerto fisica.js:556",
+          0.1
+        ],
+        [
+          "posicaoEm fisica.js:1087",
+          0.07
+        ],
+        [
+          "(anônima) fisica.js:62",
+          0.07
+        ],
+        [
+          "zonaNoPonto fisica.js:122",
+          0.06
+        ],
+        [
+          "emCimaDoPiso fisica.js:182",
+          0.05
+        ],
+        [
+          "velocidadeEm fisica.js:1084",
+          0.04
+        ],
+        [
+          "lugarDePouso fisica.js:1631",
+          0.02
+        ],
+        [
+          "distanciaAoSegmento fisica.js:168",
+          0.01
+        ],
+        [
+          "sorteador fisica.js:60",
+          0.01
+        ],
+        [
+          "tirar fisica.js:1886",
+          0
+        ],
+        [
+          "chaveDoQuadrado fisica.js:550",
+          0
+        ]
+      ]
+    }
+  },
+  "picos_v20": {
+    "assinatura": "031e8125",
+    "linhasDoPasso": [
+      [
+        875,
+        29537
+      ],
+      [
+        874,
+        5694
+      ],
+      [
+        873,
+        4080
+      ],
+      [
+        898,
+        3216
+      ],
+      [
+        876,
+        2339
+      ],
+      [
+        899,
+        1117
+      ],
+      [
+        872,
+        989
+      ],
+      [
+        897,
+        543
+      ],
+      [
+        880,
+        207
+      ],
+      [
+        1017,
+        198
+      ],
+      [
+        805,
+        170
+      ],
+      [
+        806,
+        157
+      ],
+      [
+        1024,
+        138
+      ],
+      [
+        725,
+        127
+      ],
+      [
+        829,
+        123
+      ]
+    ],
+    "picos": [
+      {
+        "passo": 1460,
+        "inicio": 120450.784437,
+        "fim": 121540.386939,
+        "ms": 1089.6025020000088,
+        "cpu": 824.045,
+        "tempoRapier": 36.622606999997515,
+        "cpuRapier": 34.038,
+        "noCano": 431,
+        "esperando": 397,
+        "tentativas": 398,
+        "gc_ms": 14.288360834121704,
+        "folhas_ms": {
+          "passo fisica.js:715": 909.2180000000418,
+          "(anônima) sondar.mjs:1": 106.40399999999995,
+          "(program) :0": 19.525000000000006,
+          "wasm-function[90] 00414d16:1": 16.086,
+          "(garbage collector) :0": 15.318999999999999,
+          "wasm-function[24] 00414d16:1": 6.378
+        }
+      },
+      {
+        "passo": 781,
+        "inicio": 81442.463173,
+        "fim": 82269.573408,
+        "ms": 827.1102350000001,
+        "cpu": 693.75,
+        "tempoRapier": 7.545105999990483,
+        "cpuRapier": 7.23,
+        "noCano": 0,
+        "esperando": 0,
+        "tentativas": 0,
+        "gc_ms": 0.9800319671630859,
+        "folhas_ms": {
+          "passo fisica.js:715": 744.2590000000035,
+          "(anônima) sondar.mjs:1": 42.634000000000015,
+          "(program) :0": 14.717000000000002,
+          "(garbage collector) :0": 7.425,
+          "ligarPecasPerto fisica.js:371": 4.463,
+          "wasm-function[116] 00414d16:1": 3.1959999999999997
+        }
+      },
+      {
+        "passo": 749,
+        "inicio": 78978.074428,
+        "fim": 79719.670132,
+        "ms": 741.5957039999921,
+        "cpu": 644.867,
+        "tempoRapier": 7.503500999999233,
+        "cpuRapier": 7.312,
+        "noCano": 1,
+        "esperando": 0,
+        "tentativas": 0,
+        "gc_ms": 3.2341928482055664,
+        "folhas_ms": {
+          "passo fisica.js:715": 660.4029999999718,
+          "(anônima) sondar.mjs:1": 49.96100000000002,
+          "paredeEncostada fisica.js:1151": 10.121,
+          "(program) :0": 5.071000000000001,
+          "(garbage collector) :0": 4.784000000000001,
+          "wasm-function[24] 00414d16:1": 2.1180000000000003
+        }
+      },
+      {
+        "passo": 1584,
+        "inicio": 135414.655724,
+        "fim": 135809.989595,
+        "ms": 395.3338709999807,
+        "cpu": 76.39,
+        "tempoRapier": 172.1559159999888,
+        "cpuRapier": 26.057,
+        "noCano": 314,
+        "esperando": 308,
+        "tentativas": 308,
+        "gc_ms": 2.54667592048645,
+        "folhas_ms": {
+          "passo fisica.js:715": 175.30700000000002,
+          "wasm-function[230] 00414d16:1": 138.64799999999997,
+          "(anônima) sondar.mjs:1": 39.285,
+          "wasm-function[24] 00414d16:1": 13.402000000000001,
+          "wasm-function[149] 00414d16:1": 10.554,
+          "(garbage collector) :0": 5.237
+        }
+      },
+      {
+        "passo": 1622,
+        "inicio": 140877.72119,
+        "fim": 141272.678116,
+        "ms": 394.9569259999844,
+        "cpu": 114.037,
+        "tempoRapier": 206.45215000002645,
+        "cpuRapier": 35.971,
+        "noCano": 291,
+        "esperando": 271,
+        "tentativas": 271,
+        "gc_ms": 3.579852342605591,
+        "folhas_ms": {
+          "passo fisica.js:715": 121.97499999999998,
+          "wasm-function[230] 00414d16:1": 78.601,
+          "wasm-function[24] 00414d16:1": 63.06400000000001,
+          "rbApplyImpulse rapier2d-compat-0.14.0.es.js:1": 21.438,
+          "(anônima) sondar.mjs:1": 15.734,
+          "wasm-function[22] 00414d16:1": 13.566
+        }
+      },
+      {
+        "passo": 1480,
+        "inicio": 124218.018627,
+        "fim": 124604.893408,
+        "ms": 386.8747810000059,
+        "cpu": 103.176,
+        "tempoRapier": 293.4287639999966,
+        "cpuRapier": 70.565,
+        "noCano": 412,
+        "esperando": 391,
+        "tentativas": 391,
+        "gc_ms": 0.5570859909057617,
+        "folhas_ms": {
+          "wasm-function[90] 00414d16:1": 179.77700000000002,
+          "(anônima) sondar.mjs:1": 64.87800000000001,
+          "wasm-function[25] 00414d16:1": 62.334,
+          "wasm-function[149] 00414d16:1": 27.679,
+          "passo fisica.js:715": 24.271999999999995,
+          "wasm-function[230] 00414d16:1": 9.586
+        }
+      },
+      {
+        "passo": 1470,
+        "inicio": 122891.759469,
+        "fim": 123251.913734,
+        "ms": 360.15426500000467,
+        "cpu": 128.162,
+        "tempoRapier": 268.5813579999958,
+        "cpuRapier": 66.207,
+        "noCano": 420,
+        "esperando": 396,
+        "tentativas": 396,
+        "gc_ms": 2.893800973892212,
+        "folhas_ms": {
+          "wasm-function[149] 00414d16:1": 170.21199999999996,
+          "passo fisica.js:715": 58.833000000000006,
+          "wasm-function[230] 00414d16:1": 56.909,
+          "wasm-function[24] 00414d16:1": 22.284000000000002,
+          "wasm-function[507] 00414d16:1": 11.718,
+          "wasm-function[714] 00414d16:1": 6.906
+        }
+      },
+      {
+        "passo": 1,
+        "inicio": 40682.491733,
+        "fim": 41040.125716,
+        "ms": 357.6339829999997,
+        "cpu": 102.655,
+        "tempoRapier": 202.29596899999888,
+        "cpuRapier": 33.883,
+        "noCano": 0,
+        "esperando": 0,
+        "tentativas": 0,
+        "gc_ms": 5.11630392074585,
+        "folhas_ms": {
+          "passo fisica.js:715": 87.21699999999997,
+          "wasm-function[24] 00414d16:1": 76.55099999999999,
+          "wasm-function[25] 00414d16:1": 30.794,
+          "wasm-function[91] 00414d16:1": 24.889,
+          "(anônima) sondar.mjs:1": 19.705000000000002,
+          "wasm-function[116] 00414d16:1": 17.601000000000003
+        }
+      },
+      {
+        "passo": 1446,
+        "inicio": 118763.911693,
+        "fim": 119090.464695,
+        "ms": 326.55300200000056,
+        "cpu": 88.012,
+        "tempoRapier": 260.44618600000103,
+        "cpuRapier": 51.328,
+        "noCano": 445,
+        "esperando": 400,
+        "tentativas": 400,
+        "gc_ms": 1.5743680000305176,
+        "folhas_ms": {
+          "wasm-function[90] 00414d16:1": 149.65699999999995,
+          "wasm-function[230] 00414d16:1": 59.91500000000002,
+          "passo fisica.js:715": 36.623000000000005,
+          "wasm-function[25] 00414d16:1": 21.465,
+          "wasm-function[507] 00414d16:1": 15.574,
+          "wasm-function[24] 00414d16:1": 5.381
+        }
+      },
+      {
+        "passo": 1497,
+        "inicio": 126477.268797,
+        "fim": 126790.861977,
+        "ms": 313.5931799999962,
+        "cpu": 114.413,
+        "tempoRapier": 214.24609600000258,
+        "cpuRapier": 49.52,
+        "noCano": 397,
+        "esperando": 384,
+        "tentativas": 384,
+        "gc_ms": 2.612924098968506,
+        "folhas_ms": {
+          "wasm-function[230] 00414d16:1": 112.66299999999998,
+          "passo fisica.js:715": 63.074999999999974,
+          "wasm-function[24] 00414d16:1": 34.68,
+          "wasm-function[90] 00414d16:1": 27.130999999999997,
+          "wasm-function[149] 00414d16:1": 14.9,
+          "empurraoDasParedes fisica.js:516": 13.86
+        }
+      }
+    ]
+  },
+  "sondas": {
+    "funis.base": {
+      "pista": "funis",
+      "assinatura": "1099f3c9",
+      "pinosIdentificados": 558,
+      "passos": 1800,
+      "medias": {
+        "ms": 17.553656414444458,
+        "cpu": 14.302197222222222,
+        "tempoRapier": 10.721051078888904,
+        "cpuRapier": 8.870666666666667,
+        "noCano": 147.91055555555556,
+        "esperando": 105.75111111111111,
+        "tentativas": 106.34
+      },
+      "picoDeParede": {
+        "passo": 1,
+        "inicio": 1353.48445,
+        "fim": 1605.401759,
+        "ms": 251.91730900000016,
+        "cpu": 60.885,
+        "tempoRapier": 157.139316,
+        "cpuRapier": 24.208,
+        "noCano": 0,
+        "esperando": 0,
+        "tentativas": 0
+      },
+      "picoCPU": {
+        "passo": 1540,
+        "inicio": 26786.530793,
+        "fim": 26896.841985,
+        "ms": 110.31119199999739,
+        "cpu": 100.831,
+        "tempoRapier": 22.738765999998577,
+        "cpuRapier": 22.743,
+        "noCano": 372,
+        "esperando": 366,
+        "tentativas": 367
+      },
+      "contatos": []
+    },
+    "funis.sem-colisor": {
+      "pista": "funis",
+      "assinatura": "92a5c412",
+      "pinosIdentificados": 558,
+      "passos": 1800,
+      "medias": {
+        "ms": 13.256056483333332,
+        "cpu": 10.147585,
+        "tempoRapier": 6.792939993333348,
+        "cpuRapier": 5.324432222222222,
+        "noCano": 153.48388888888888,
+        "esperando": 110.97944444444444,
+        "tentativas": 111.57666666666667
+      },
+      "picoDeParede": {
+        "passo": 1,
+        "inicio": 1371.788674,
+        "fim": 1559.234002,
+        "ms": 187.44532800000002,
+        "cpu": 46.139,
+        "tempoRapier": 117.4266419999999,
+        "cpuRapier": 19.705,
+        "noCano": 0,
+        "esperando": 0,
+        "tentativas": 0
+      },
+      "picoCPU": {
+        "passo": 1675,
+        "inicio": 23679.33632,
+        "fim": 23781.610302,
+        "ms": 102.27398200000243,
+        "cpu": 84.946,
+        "tempoRapier": 5.319929000001139,
+        "cpuRapier": 5.36,
+        "noCano": 283,
+        "esperando": 251,
+        "tentativas": 252
+      },
+      "contatos": []
+    },
+    "funis.sem-corpo": {
+      "pista": "funis",
+      "assinatura": "780b9dac",
+      "pinosIdentificados": 558,
+      "passos": 1800,
+      "medias": {
+        "ms": 13.69350495777776,
+        "cpu": 10.26429888888889,
+        "tempoRapier": 6.749761971111132,
+        "cpuRapier": 5.262404444444444,
+        "noCano": 150.88944444444445,
+        "esperando": 109.21111111111111,
+        "tentativas": 109.79333333333334
+      },
+      "picoDeParede": {
+        "passo": 1,
+        "inicio": 1108.269902,
+        "fim": 1272.799275,
+        "ms": 164.52937300000008,
+        "cpu": 40.068,
+        "tempoRapier": 109.25432999999998,
+        "cpuRapier": 18.585,
+        "noCano": 0,
+        "esperando": 0,
+        "tentativas": 0
+      },
+      "picoCPU": {
+        "passo": 1454,
+        "inicio": 19672.20265,
+        "fim": 19742.531343,
+        "ms": 70.32869299999948,
+        "cpu": 69.623,
+        "tempoRapier": 3.252128999996785,
+        "cpuRapier": 2.987,
+        "noCano": 462,
+        "esperando": 416,
+        "tentativas": 416
+      },
+      "contatos": []
+    },
+    "funis.js": {
+      "pista": "funis",
+      "assinatura": "1099f3c9",
+      "pinosIdentificados": 558,
+      "passos": 1800,
+      "medias": {
+        "ms": 24.855942286111038,
+        "cpu": 17.57216888888889,
+        "tempoRapier": 19.52735717444448,
+        "cpuRapier": 14.40436,
+        "noCano": 147.91055555555556,
+        "esperando": 105.75111111111111,
+        "tentativas": 106.34
+      },
+      "picoDeParede": {
+        "passo": 1050,
+        "inicio": 24475.938904,
+        "fim": 24838.848847,
+        "ms": 362.9099430000024,
+        "cpu": 13.964,
+        "tempoRapier": 296.90368899999885,
+        "cpuRapier": 9.72,
+        "noCano": 159,
+        "esperando": 27,
+        "tentativas": 30
+      },
+      "picoCPU": {
+        "passo": 1430,
+        "inicio": 36104.75319,
+        "fim": 36206.402019,
+        "ms": 101.64882899999793,
+        "cpu": 86.29,
+        "tempoRapier": 99.26128800000151,
+        "cpuRapier": 84.824,
+        "noCano": 470,
+        "esperando": 414,
+        "tentativas": 416
+      },
+      "contatos": []
+    },
+    "funis.filtro": {
+      "pista": "funis",
+      "assinatura": "1099f3c9",
+      "pinosIdentificados": 558,
+      "passos": 1800,
+      "medias": {
+        "ms": 33.47666915666674,
+        "cpu": 22.765850555555556,
+        "tempoRapier": 21.03616510944442,
+        "cpuRapier": 14.756126666666665,
+        "noCano": 147.91055555555556,
+        "esperando": 105.75111111111111,
+        "tentativas": 106.34
+      },
+      "picoDeParede": {
+        "passo": 1247,
+        "inicio": 31957.237649,
+        "fim": 32243.617755,
+        "ms": 286.3801060000005,
+        "cpu": 30.435,
+        "tempoRapier": 173.38331800000014,
+        "cpuRapier": 17.608,
+        "noCano": 363,
+        "esperando": 215,
+        "tentativas": 216
+      },
+      "picoCPU": {
+        "passo": 1454,
+        "inicio": 43920.190449,
+        "fim": 44083.008228,
+        "ms": 162.81777899999724,
+        "cpu": 151.75,
+        "tempoRapier": 44.33299800000532,
+        "cpuRapier": 42.1,
+        "noCano": 455,
+        "esperando": 422,
+        "tentativas": 424
+      },
+      "contatos": []
+    },
+    "funil-com-pinos.base": {
+      "pista": "funil-com-pinos",
+      "assinatura": "794b61f4",
+      "pinosIdentificados": 3,
+      "passos": 1800,
+      "medias": {
+        "ms": 18.54261906277784,
+        "cpu": 12.176261666666667,
+        "tempoRapier": 14.502996434999961,
+        "cpuRapier": 9.934156111111111,
+        "noCano": 152.15444444444444,
+        "esperando": 114.26333333333334,
+        "tentativas": 114.80777777777777
+      },
+      "picoDeParede": {
+        "passo": 539,
+        "inicio": 10882.089468,
+        "fim": 11187.591908,
+        "ms": 305.5024400000002,
+        "cpu": 12.896,
+        "tempoRapier": 286.9471909999993,
+        "cpuRapier": 8.696,
+        "noCano": 97,
+        "esperando": 6,
+        "tentativas": 6
+      },
+      "picoCPU": {
+        "passo": 1189,
+        "inicio": 31710.043774,
+        "fim": 31871.17154,
+        "ms": 161.1277659999978,
+        "cpu": 99.688,
+        "tempoRapier": 17.179564999998547,
+        "cpuRapier": 10.717,
+        "noCano": 242,
+        "esperando": 242,
+        "tentativas": 242
+      },
+      "contatos": []
+    },
+    "funil-com-pinos.sem-colisor": {
+      "pista": "funil-com-pinos",
+      "assinatura": "0dfcb93f",
+      "pinosIdentificados": 3,
+      "passos": 1800,
+      "medias": {
+        "ms": 7.879492058333319,
+        "cpu": 5.22080111111111,
+        "tempoRapier": 4.577158755000003,
+        "cpuRapier": 3.095727777777778,
+        "noCano": 158.45388888888888,
+        "esperando": 120.54277777777777,
+        "tentativas": 121.08722222222222
+      },
+      "picoDeParede": {
+        "passo": 1,
+        "inicio": 426.008109,
+        "fim": 669.377415,
+        "ms": 243.36930600000005,
+        "cpu": 45.895,
+        "tempoRapier": 165.91175099999998,
+        "cpuRapier": 29.1,
+        "noCano": 0,
+        "esperando": 0,
+        "tentativas": 0
+      },
+      "picoCPU": {
+        "passo": 493,
+        "inicio": 9189.022295,
+        "fim": 9291.947195,
+        "ms": 102.92489999999998,
+        "cpu": 94.825,
+        "tempoRapier": 9.16835600000013,
+        "cpuRapier": 7.34,
+        "noCano": 66,
+        "esperando": 3,
+        "tentativas": 5
+      },
+      "contatos": []
+    },
+    "funil-com-pinos.sem-corpo": {
+      "pista": "funil-com-pinos",
+      "assinatura": "47cc44b8",
+      "pinosIdentificados": 3,
+      "passos": 1800,
+      "medias": {
+        "ms": 7.306542291111091,
+        "cpu": 4.764416111111111,
+        "tempoRapier": 4.653450838333325,
+        "cpuRapier": 3.212918888888889,
+        "noCano": 151.85555555555555,
+        "esperando": 113.95611111111111,
+        "tentativas": 114.50055555555555
+      },
+      "picoDeParede": {
+        "passo": 353,
+        "inicio": 6889.857851,
+        "fim": 7084.018925,
+        "ms": 194.16107400000055,
+        "cpu": 22.893,
+        "tempoRapier": 97.63000200000079,
+        "cpuRapier": 13.247,
+        "noCano": 20,
+        "esperando": 0,
+        "tentativas": 0
+      },
+      "picoCPU": {
+        "passo": 1,
+        "inicio": 402.962702,
+        "fim": 578.618254,
+        "ms": 175.655552,
+        "cpu": 34.835,
+        "tempoRapier": 147.652266,
+        "cpuRapier": 21.99,
+        "noCano": 0,
+        "esperando": 0,
+        "tentativas": 0
+      },
+      "contatos": []
+    },
+    "funil-com-pinos.js": {
+      "pista": "funil-com-pinos",
+      "assinatura": "794b61f4",
+      "pinosIdentificados": 3,
+      "passos": 1800,
+      "medias": {
+        "ms": 16.454683305555573,
+        "cpu": 11.982189444444444,
+        "tempoRapier": 13.066843487777753,
+        "cpuRapier": 10.065875,
+        "noCano": 152.15444444444444,
+        "esperando": 114.26333333333334,
+        "tentativas": 114.80777777777777
+      },
+      "picoDeParede": {
+        "passo": 366,
+        "inicio": 6788.230875,
+        "fim": 7080.855341,
+        "ms": 292.6244660000002,
+        "cpu": 21.593,
+        "tempoRapier": 174.36101400000007,
+        "cpuRapier": 12.772,
+        "noCano": 20,
+        "esperando": 1,
+        "tentativas": 2
+      },
+      "picoCPU": {
+        "passo": 956,
+        "inicio": 20229.158687,
+        "fim": 20365.624195,
+        "ms": 136.46550800000114,
+        "cpu": 109.258,
+        "tempoRapier": 134.1923050000005,
+        "cpuRapier": 107.548,
+        "noCano": 478,
+        "esperando": 458,
+        "tentativas": 458
+      },
+      "contatos": []
+    },
+    "funil-com-pinos.filtro": {
+      "pista": "funil-com-pinos",
+      "assinatura": "794b61f4",
+      "pinosIdentificados": 3,
+      "passos": 1800,
+      "medias": {
+        "ms": 17.892566581111108,
+        "cpu": 12.715432777777776,
+        "tempoRapier": 13.473919552222284,
+        "cpuRapier": 10.308455555555556,
+        "noCano": 152.15444444444444,
+        "esperando": 114.26333333333334,
+        "tentativas": 114.80777777777777
+      },
+      "picoDeParede": {
+        "passo": 1189,
+        "inicio": 30858.260867,
+        "fim": 31145.791726,
+        "ms": 287.5308589999986,
+        "cpu": 104.827,
+        "tempoRapier": 39.88221500000145,
+        "cpuRapier": 9.855,
+        "noCano": 242,
+        "esperando": 242,
+        "tentativas": 242
+      },
+      "picoCPU": {
+        "passo": 1188,
+        "inicio": 30663.63571,
+        "fim": 30858.091369,
+        "ms": 194.45565900000292,
+        "cpu": 104.96,
+        "tempoRapier": 34.003130000000965,
+        "cpuRapier": 17.422,
+        "noCano": 243,
+        "esperando": 243,
+        "tentativas": 243
+      },
+      "contatos": []
+    },
+    "funis.contatos": {
+      "pista": "funis",
+      "assinatura": "1099f3c9",
+      "pinosIdentificados": 558,
+      "passos": 1800,
+      "medias": {
+        "ms": 27.6513326850001,
+        "cpu": 20.545548333333333,
+        "tempoRapier": 17.936473755555546,
+        "cpuRapier": 13.72276277777778,
+        "noCano": 147.91055555555556,
+        "esperando": 105.75111111111111,
+        "tentativas": 106.34
+      },
+      "picoDeParede": {
+        "passo": 1,
+        "inicio": 1742.679141,
+        "fim": 2020.989617,
+        "ms": 278.3104759999999,
+        "cpu": 67.083,
+        "tempoRapier": 171.32592799999998,
+        "cpuRapier": 27.686,
+        "noCano": 0,
+        "esperando": 0,
+        "tentativas": 0,
+        "contatos": {
+          "pares": 0,
+          "paresCano": 0,
+          "paresEntreTubos": 0,
+          "paresPinos": 0,
+          "paresCanoInspecionados": 0,
+          "contatosCano": 0,
+          "contatosPinos": 0
+        }
+      },
+      "picoCPU": {
+        "passo": 1683,
+        "inicio": 48537.333316,
+        "fim": 48680.274823,
+        "ms": 142.94150700000318,
+        "cpu": 140.56,
+        "tempoRapier": 19.87370400000509,
+        "cpuRapier": 18.479,
+        "noCano": 259,
+        "esperando": 231,
+        "tentativas": 231
+      },
+      "contatos": [
+        {
+          "passo": 1,
+          "inicio": 1742.679141,
+          "fim": 2020.989617,
+          "ms": 278.3104759999999,
+          "cpu": 67.083,
+          "tempoRapier": 171.32592799999998,
+          "cpuRapier": 27.686,
+          "noCano": 0,
+          "esperando": 0,
+          "tentativas": 0,
+          "contatos": {
+            "pares": 0,
+            "paresCano": 0,
+            "paresEntreTubos": 0,
+            "paresPinos": 0,
+            "paresCanoInspecionados": 0,
+            "contatosCano": 0,
+            "contatosPinos": 0
+          }
+        },
+        {
+          "passo": 1466,
+          "inicio": 37922.039028,
+          "fim": 37954.537008,
+          "ms": 32.4979800000001,
+          "cpu": 32.465,
+          "tempoRapier": 26.802757999997993,
+          "cpuRapier": 26.499,
+          "noCano": 446,
+          "esperando": 420,
+          "tentativas": 420,
+          "contatos": {
+            "pares": 89604,
+            "paresCano": 88842,
+            "paresEntreTubos": 87993,
+            "paresPinos": 1,
+            "paresCanoInspecionados": 64,
+            "contatosCano": 0,
+            "contatosPinos": 1
+          }
+        },
+        {
+          "passo": 1532,
+          "inicio": 41376.860729,
+          "fim": 41425.599297,
+          "ms": 48.73856800000067,
+          "cpu": 41.89,
+          "tempoRapier": 41.20124399999622,
+          "cpuRapier": 33.903,
+          "noCano": 382,
+          "esperando": 376,
+          "tentativas": 376,
+          "contatos": {
+            "pares": 72051,
+            "paresCano": 71253,
+            "paresEntreTubos": 70500,
+            "paresPinos": 0,
+            "paresCanoInspecionados": 64,
+            "contatosCano": 0,
+            "contatosPinos": 0
+          }
+        },
+        {
+          "passo": 1540,
+          "inicio": 42247.958657,
+          "fim": 42302.769832,
+          "ms": 54.81117499999527,
+          "cpu": 51.217,
+          "tempoRapier": 44.770501000006334,
+          "cpuRapier": 43.552,
+          "noCano": 372,
+          "esperando": 366,
+          "tentativas": 367,
+          "contatos": {
+            "pares": 68693,
+            "paresCano": 67898,
+            "paresEntreTubos": 67161,
+            "paresPinos": 1,
+            "paresCanoInspecionados": 64,
+            "contatosCano": 0,
+            "contatosPinos": 1
+          }
+        }
+      ]
+    },
+    "funil-com-pinos.contatos": {
+      "pista": "funil-com-pinos",
+      "assinatura": "794b61f4",
+      "pinosIdentificados": 3,
+      "passos": 1800,
+      "medias": {
+        "ms": 16.40694667277778,
+        "cpu": 12.71830777777778,
+        "tempoRapier": 12.859573729999967,
+        "cpuRapier": 10.367312222222223,
+        "noCano": 152.15444444444444,
+        "esperando": 114.26333333333334,
+        "tentativas": 114.80777777777777
+      },
+      "picoDeParede": {
+        "passo": 980,
+        "inicio": 22698.327684,
+        "fim": 22959.92995,
+        "ms": 261.6022660000017,
+        "cpu": 84.311,
+        "tempoRapier": 257.5592209999995,
+        "cpuRapier": 82.133,
+        "noCano": 454,
+        "esperando": 450,
+        "tentativas": 450
+      },
+      "picoCPU": {
+        "passo": 947,
+        "inicio": 20700.239028,
+        "fim": 20828.681894,
+        "ms": 128.44286600000123,
+        "cpu": 115.736,
+        "tempoRapier": 126.863014999999,
+        "cpuRapier": 113.584,
+        "noCano": 489,
+        "esperando": 456,
+        "tentativas": 457
+      },
+      "contatos": [
+        {
+          "passo": 1,
+          "inicio": 476.907065,
+          "fim": 713.792531,
+          "ms": 236.88546600000006,
+          "cpu": 48.588,
+          "tempoRapier": 196.723481,
+          "cpuRapier": 28.822,
+          "noCano": 0,
+          "esperando": 0,
+          "tentativas": 0,
+          "contatos": {
+            "pares": 2268,
+            "paresCano": 0,
+            "paresEntreTubos": 0,
+            "paresPinos": 0,
+            "paresCanoInspecionados": 0,
+            "contatosCano": 0,
+            "contatosPinos": 0
+          }
+        },
+        {
+          "passo": 600,
+          "inicio": 10686.107133,
+          "fim": 10695.105489,
+          "ms": 8.998356000000058,
+          "cpu": 8.835,
+          "tempoRapier": 5.918904000000111,
+          "cpuRapier": 6.266,
+          "noCano": 176,
+          "esperando": 39,
+          "tentativas": 40,
+          "contatos": {
+            "pares": 2475,
+            "paresCano": 1304,
+            "paresEntreTubos": 991,
+            "paresPinos": 5,
+            "paresCanoInspecionados": 64,
+            "contatosCano": 0,
+            "contatosPinos": 1
+          }
+        },
+        {
+          "passo": 900,
+          "inicio": 17985.575342,
+          "fim": 18017.958928,
+          "ms": 32.38358599999992,
+          "cpu": 31.061,
+          "tempoRapier": 30.26703599999746,
+          "cpuRapier": 29.746,
+          "noCano": 528,
+          "esperando": 409,
+          "tentativas": 413,
+          "contatos": {
+            "pares": 86766,
+            "paresCano": 86574,
+            "paresEntreTubos": 84885,
+            "paresPinos": 0,
+            "paresCanoInspecionados": 64,
+            "contatosCano": 0,
+            "contatosPinos": 0
+          }
+        },
+        {
+          "passo": 1189,
+          "inicio": 28726.019145,
+          "fim": 28810.177718,
+          "ms": 84.15857300000062,
+          "cpu": 82.896,
+          "tempoRapier": 5.965561000000889,
+          "cpuRapier": 5.896,
+          "noCano": 242,
+          "esperando": 242,
+          "tentativas": 242,
+          "contatos": {
+            "pares": 30070,
+            "paresCano": 29887,
+            "paresEntreTubos": 29161,
+            "paresPinos": 0,
+            "paresCanoInspecionados": 64,
+            "contatosCano": 0,
+            "contatosPinos": 0
+          }
+        }
+      ]
+    }
+  },
+  "a_b_integrado": [
+    {
+      "pista": "funis",
+      "n": 200,
+      "a": [
+        {
+          "pista": "funis",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 8258,
+          "ms_passo_med": 4.588,
+          "p50": 3.058,
+          "p95": 12.632,
+          "p99": 23.226,
+          "max": 120.82,
+          "acima_16ms": 48,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "07a0021d",
+          "ms_criar": 732.8,
+          "rss_criacao_mib": 239.8,
+          "rss_pico_processo_mib": 291.5,
+          "quedas": 0,
+          "vivas": 200,
+          "maior_deslocamento_px_passo": 94.7
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 10731,
+          "ms_passo_med": 5.962,
+          "p50": 3.943,
+          "p95": 15.569,
+          "p99": 30.154,
+          "max": 113.35,
+          "acima_16ms": 74,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "07a0021d",
+          "ms_criar": 782.6,
+          "rss_criacao_mib": 237.1,
+          "rss_pico_processo_mib": 297.8,
+          "quedas": 0,
+          "vivas": 200,
+          "maior_deslocamento_px_passo": 94.7
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 10745,
+          "ms_passo_med": 5.969,
+          "p50": 3.489,
+          "p95": 16.385,
+          "p99": 32.808,
+          "max": 157.5,
+          "acima_16ms": 84,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "07a0021d",
+          "ms_criar": 829.1,
+          "rss_criacao_mib": 243.8,
+          "rss_pico_processo_mib": 289.1,
+          "quedas": 0,
+          "vivas": 200,
+          "maior_deslocamento_px_passo": 94.7
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 7937,
+          "ms_passo_med": 4.409,
+          "p50": 2.493,
+          "p95": 13.2,
+          "p99": 24.641,
+          "max": 111.12,
+          "acima_16ms": 49,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "07a0021d",
+          "ms_criar": 664,
+          "rss_criacao_mib": 237.5,
+          "rss_pico_processo_mib": 294.7,
+          "quedas": 0,
+          "vivas": 200,
+          "maior_deslocamento_px_passo": 94.7
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 7252,
+          "ms_passo_med": 4.029,
+          "p50": 2.91,
+          "p95": 10.869,
+          "p99": 19.678,
+          "max": 87.23,
+          "acima_16ms": 26,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "07a0021d",
+          "ms_criar": 640.9,
+          "rss_criacao_mib": 237.2,
+          "rss_pico_processo_mib": 292.9,
+          "quedas": 0,
+          "vivas": 200,
+          "maior_deslocamento_px_passo": 94.7
+        }
+      ],
+      "b": [
+        {
+          "pista": "funis",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 3989,
+          "ms_passo_med": 2.216,
+          "p50": 1.528,
+          "p95": 5.497,
+          "p99": 10.203,
+          "max": 82.34,
+          "acima_16ms": 3,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "07a0021d",
+          "ms_criar": 657.8,
+          "rss_criacao_mib": 239.3,
+          "rss_pico_processo_mib": 282.8,
+          "quedas": 0,
+          "vivas": 200,
+          "maior_deslocamento_px_passo": 94.7
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 4580,
+          "ms_passo_med": 2.545,
+          "p50": 1.91,
+          "p95": 6.076,
+          "p99": 10.43,
+          "max": 108.13,
+          "acima_16ms": 4,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "07a0021d",
+          "ms_criar": 816.1,
+          "rss_criacao_mib": 237.9,
+          "rss_pico_processo_mib": 280.1,
+          "quedas": 0,
+          "vivas": 200,
+          "maior_deslocamento_px_passo": 94.7
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 4528,
+          "ms_passo_med": 2.515,
+          "p50": 1.805,
+          "p95": 6.094,
+          "p99": 10.627,
+          "max": 84.19,
+          "acima_16ms": 3,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "07a0021d",
+          "ms_criar": 731,
+          "rss_criacao_mib": 239.9,
+          "rss_pico_processo_mib": 283.6,
+          "quedas": 0,
+          "vivas": 200,
+          "maior_deslocamento_px_passo": 94.7
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 3526,
+          "ms_passo_med": 1.959,
+          "p50": 1.375,
+          "p95": 4.911,
+          "p99": 8.919,
+          "max": 84.78,
+          "acima_16ms": 2,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "07a0021d",
+          "ms_criar": 582.7,
+          "rss_criacao_mib": 235.1,
+          "rss_pico_processo_mib": 281.8,
+          "quedas": 0,
+          "vivas": 200,
+          "maior_deslocamento_px_passo": 94.7
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 3657,
+          "ms_passo_med": 2.032,
+          "p50": 1.382,
+          "p95": 5.238,
+          "p99": 9.341,
+          "max": 89.93,
+          "acima_16ms": 2,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "07a0021d",
+          "ms_criar": 697.4,
+          "rss_criacao_mib": 234.4,
+          "rss_pico_processo_mib": 281.2,
+          "quedas": 0,
+          "vivas": 200,
+          "maior_deslocamento_px_passo": 94.7
+        }
+      ],
+      "cargas": [
+        [
+          [
+            14.09,
+            21.51,
+            26.46
+          ],
+          [
+            14.49,
+            21.47,
+            26.42
+          ]
+        ],
+        [
+          [
+            13.82,
+            20.99,
+            26.18
+          ],
+          [
+            14.24,
+            21.19,
+            26.27
+          ]
+        ],
+        [
+          [
+            15.93,
+            21.22,
+            26.2
+          ],
+          [
+            16.33,
+            21.06,
+            26.07
+          ]
+        ],
+        [
+          [
+            14.96,
+            20.61,
+            25.87
+          ],
+          [
+            15.82,
+            20.87,
+            25.98
+          ]
+        ],
+        [
+          [
+            15.04,
+            20.53,
+            25.81
+          ],
+          [
+            14.33,
+            20.2,
+            25.65
+          ]
+        ]
+      ]
+    },
+    {
+      "pista": "funis",
+      "n": 1000,
+      "a": [
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 45119,
+          "ms_passo_med": 25.066,
+          "p50": 18.238,
+          "p95": 56.806,
+          "p99": 107.832,
+          "max": 229.82,
+          "acima_16ms": 1035,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 1024.6,
+          "rss_criacao_mib": 238.9,
+          "rss_pico_processo_mib": 308.3,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 35855,
+          "ms_passo_med": 19.92,
+          "p50": 14.15,
+          "p95": 44.015,
+          "p99": 78.006,
+          "max": 173.28,
+          "acima_16ms": 693,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 800.9,
+          "rss_criacao_mib": 240.2,
+          "rss_pico_processo_mib": 316.9,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 34338,
+          "ms_passo_med": 19.076,
+          "p50": 14.271,
+          "p95": 42.154,
+          "p99": 69.931,
+          "max": 179.61,
+          "acima_16ms": 688,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 774.4,
+          "rss_criacao_mib": 239.8,
+          "rss_pico_processo_mib": 307.4,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 31497,
+          "ms_passo_med": 17.498,
+          "p50": 12.83,
+          "p95": 38.824,
+          "p99": 70.362,
+          "max": 141.08,
+          "acima_16ms": 601,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 842.3,
+          "rss_criacao_mib": 240.4,
+          "rss_pico_processo_mib": 320.1,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 32765,
+          "ms_passo_med": 18.203,
+          "p50": 12.329,
+          "p95": 44.981,
+          "p99": 84.589,
+          "max": 166.35,
+          "acima_16ms": 630,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 790.8,
+          "rss_criacao_mib": 239.8,
+          "rss_pico_processo_mib": 325.9,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        }
+      ],
+      "b": [
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 24276,
+          "ms_passo_med": 13.486,
+          "p50": 10.219,
+          "p95": 30.251,
+          "p99": 50.009,
+          "max": 137.54,
+          "acima_16ms": 394,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 801.1,
+          "rss_criacao_mib": 240,
+          "rss_pico_processo_mib": 301.4,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 23297,
+          "ms_passo_med": 12.943,
+          "p50": 10.254,
+          "p95": 25.94,
+          "p99": 48.856,
+          "max": 153.49,
+          "acima_16ms": 360,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 751.7,
+          "rss_criacao_mib": 240.8,
+          "rss_pico_processo_mib": 303.1,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 21684,
+          "ms_passo_med": 12.046,
+          "p50": 9.293,
+          "p95": 25.596,
+          "p99": 41.292,
+          "max": 134.27,
+          "acima_16ms": 319,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 860.1,
+          "rss_criacao_mib": 237.6,
+          "rss_pico_processo_mib": 305.3,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 21937,
+          "ms_passo_med": 12.187,
+          "p50": 9.813,
+          "p95": 25.023,
+          "p99": 37.687,
+          "max": 120.8,
+          "acima_16ms": 306,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 723.1,
+          "rss_criacao_mib": 239.5,
+          "rss_pico_processo_mib": 303.9,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        },
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 21752,
+          "ms_passo_med": 12.084,
+          "p50": 10.017,
+          "p95": 24.228,
+          "p99": 36.535,
+          "max": 135.58,
+          "acima_16ms": 292,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 872,
+          "rss_criacao_mib": 241.5,
+          "rss_pico_processo_mib": 302.4,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        }
+      ],
+      "cargas": [
+        [
+          [
+            25.56,
+            30.14,
+            29.95
+          ],
+          [
+            27.24,
+            30.14,
+            29.97
+          ]
+        ],
+        [
+          [
+            22.65,
+            28.45,
+            29.4
+          ],
+          [
+            24.16,
+            29.2,
+            29.67
+          ]
+        ],
+        [
+          [
+            20.28,
+            27.18,
+            28.94
+          ],
+          [
+            18.34,
+            25.94,
+            28.46
+          ]
+        ],
+        [
+          [
+            17.25,
+            24.57,
+            27.87
+          ],
+          [
+            17.13,
+            25.05,
+            28.09
+          ]
+        ],
+        [
+          [
+            14.83,
+            23.2,
+            27.29
+          ],
+          [
+            15.41,
+            22.37,
+            26.86
+          ]
+        ]
+      ]
+    },
+    {
+      "pista": "funil-com-pinos",
+      "n": 200,
+      "a": [
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 2552,
+          "ms_passo_med": 1.418,
+          "p50": 0.426,
+          "p95": 5.727,
+          "p99": 11.104,
+          "max": 58.28,
+          "acima_16ms": 6,
+          "chegaram": 200,
+          "sairam": 0,
+          "assinatura": "c9161b33"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 2522,
+          "ms_passo_med": 1.401,
+          "p50": 0.445,
+          "p95": 5.734,
+          "p99": 12.843,
+          "max": 77.74,
+          "acima_16ms": 4,
+          "chegaram": 200,
+          "sairam": 0,
+          "assinatura": "c9161b33"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 2743,
+          "ms_passo_med": 1.524,
+          "p50": 0.512,
+          "p95": 6.38,
+          "p99": 11.803,
+          "max": 50.05,
+          "acima_16ms": 9,
+          "chegaram": 200,
+          "sairam": 0,
+          "assinatura": "c9161b33"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 2844,
+          "ms_passo_med": 1.58,
+          "p50": 0.439,
+          "p95": 6.53,
+          "p99": 12.58,
+          "max": 53.08,
+          "acima_16ms": 5,
+          "chegaram": 200,
+          "sairam": 0,
+          "assinatura": "c9161b33"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 2834,
+          "ms_passo_med": 1.575,
+          "p50": 0.628,
+          "p95": 6.805,
+          "p99": 13.212,
+          "max": 44.31,
+          "acima_16ms": 10,
+          "chegaram": 200,
+          "sairam": 0,
+          "assinatura": "c9161b33"
+        }
+      ],
+      "b": [
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 2077,
+          "ms_passo_med": 1.154,
+          "p50": 0.317,
+          "p95": 4.894,
+          "p99": 10.366,
+          "max": 50.41,
+          "acima_16ms": 7,
+          "chegaram": 200,
+          "sairam": 0,
+          "assinatura": "c9161b33"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 2315,
+          "ms_passo_med": 1.286,
+          "p50": 0.412,
+          "p95": 5.391,
+          "p99": 10.751,
+          "max": 47.03,
+          "acima_16ms": 2,
+          "chegaram": 200,
+          "sairam": 0,
+          "assinatura": "c9161b33"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 3757,
+          "ms_passo_med": 2.087,
+          "p50": 0.447,
+          "p95": 8.332,
+          "p99": 21.327,
+          "max": 101.79,
+          "acima_16ms": 27,
+          "chegaram": 200,
+          "sairam": 0,
+          "assinatura": "c9161b33"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 3205,
+          "ms_passo_med": 1.781,
+          "p50": 0.384,
+          "p95": 7.081,
+          "p99": 15.376,
+          "max": 108.98,
+          "acima_16ms": 14,
+          "chegaram": 200,
+          "sairam": 0,
+          "assinatura": "c9161b33"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 200,
+          "passos": 1800,
+          "ms_total": 2381,
+          "ms_passo_med": 1.323,
+          "p50": 0.374,
+          "p95": 5.385,
+          "p99": 11.054,
+          "max": 59.67,
+          "acima_16ms": 8,
+          "chegaram": 200,
+          "sairam": 0,
+          "assinatura": "c9161b33"
+        }
+      ],
+      "cargas": [
+        [
+          [
+            22.77,
+            30.32,
+            30
+          ],
+          [
+            21.91,
+            30.01,
+            29.91
+          ]
+        ],
+        [
+          [
+            21.92,
+            29.88,
+            29.86
+          ],
+          [
+            21.92,
+            29.88,
+            29.86
+          ]
+        ],
+        [
+          [
+            21.92,
+            29.75,
+            29.82
+          ],
+          [
+            21.92,
+            29.75,
+            29.82
+          ]
+        ],
+        [
+          [
+            26.26,
+            30.43,
+            30.04
+          ],
+          [
+            24.97,
+            30.25,
+            29.98
+          ]
+        ],
+        [
+          [
+            25.52,
+            30.21,
+            29.97
+          ],
+          [
+            25.52,
+            30.21,
+            29.97
+          ]
+        ]
+      ]
+    },
+    {
+      "pista": "funil-com-pinos",
+      "n": 1000,
+      "a": [
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 25648,
+          "ms_passo_med": 14.249,
+          "p50": 10.055,
+          "p95": 44.325,
+          "p99": 73.816,
+          "max": 153.14,
+          "acima_16ms": 547,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 31236,
+          "ms_passo_med": 17.353,
+          "p50": 10.763,
+          "p95": 57.565,
+          "p99": 105.772,
+          "max": 285.74,
+          "acima_16ms": 609,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 22286,
+          "ms_passo_med": 12.381,
+          "p50": 9.32,
+          "p95": 37.84,
+          "p99": 59.466,
+          "max": 141.74,
+          "acima_16ms": 461,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 17660,
+          "ms_passo_med": 9.811,
+          "p50": 8,
+          "p95": 29.786,
+          "p99": 51.101,
+          "max": 145.12,
+          "acima_16ms": 301,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 19989,
+          "ms_passo_med": 11.105,
+          "p50": 7.779,
+          "p95": 36.781,
+          "p99": 57.922,
+          "max": 163.76,
+          "acima_16ms": 401,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        }
+      ],
+      "b": [
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 18064,
+          "ms_passo_med": 10.036,
+          "p50": 7.528,
+          "p95": 31.272,
+          "p99": 49.413,
+          "max": 161.47,
+          "acima_16ms": 329,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 24810,
+          "ms_passo_med": 13.783,
+          "p50": 10.646,
+          "p95": 42.12,
+          "p99": 74.846,
+          "max": 167.64,
+          "acima_16ms": 514,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 19830,
+          "ms_passo_med": 11.017,
+          "p50": 7.264,
+          "p95": 36.115,
+          "p99": 70.824,
+          "max": 315.36,
+          "acima_16ms": 334,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 18997,
+          "ms_passo_med": 10.554,
+          "p50": 7.147,
+          "p95": 36.234,
+          "p99": 74.811,
+          "max": 138.49,
+          "acima_16ms": 319,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        },
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 14742,
+          "ms_passo_med": 8.19,
+          "p50": 7.205,
+          "p95": 23.924,
+          "p99": 39.754,
+          "max": 124.66,
+          "acima_16ms": 201,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        }
+      ],
+      "cargas": [
+        [
+          [
+            37.82,
+            36.02,
+            31.21
+          ],
+          [
+            35.64,
+            35.69,
+            31.23
+          ]
+        ],
+        [
+          [
+            30.18,
+            34.19,
+            30.93
+          ],
+          [
+            31.34,
+            34.72,
+            31.01
+          ]
+        ],
+        [
+          [
+            30.56,
+            33.85,
+            30.92
+          ],
+          [
+            29.33,
+            33.35,
+            30.83
+          ]
+        ],
+        [
+          [
+            26.74,
+            32.24,
+            30.57
+          ],
+          [
+            29.4,
+            33.09,
+            30.8
+          ]
+        ],
+        [
+          [
+            26.04,
+            31.8,
+            30.45
+          ],
+          [
+            23.55,
+            30.85,
+            30.17
+          ]
+        ]
+      ]
+    },
+    {
+      "pista": "cima4",
+      "n": 200,
+      "a": [
+        {
+          "pista": "cima4",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2082,
+          "ms_passo_med": 2.891,
+          "p50": 1.795,
+          "p95": 8.429,
+          "p99": 14.659,
+          "max": 107.98,
+          "acima_16ms": 3,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4400bf37"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 1980,
+          "ms_passo_med": 2.75,
+          "p50": 1.788,
+          "p95": 6.627,
+          "p99": 15.653,
+          "max": 108,
+          "acima_16ms": 7,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4400bf37"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2018,
+          "ms_passo_med": 2.803,
+          "p50": 1.691,
+          "p95": 7.701,
+          "p99": 13.975,
+          "max": 96.44,
+          "acima_16ms": 5,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4400bf37"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2272,
+          "ms_passo_med": 3.156,
+          "p50": 1.769,
+          "p95": 8.433,
+          "p99": 18.886,
+          "max": 196.51,
+          "acima_16ms": 8,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4400bf37"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2611,
+          "ms_passo_med": 3.627,
+          "p50": 2.073,
+          "p95": 9.857,
+          "p99": 23.791,
+          "max": 91.44,
+          "acima_16ms": 15,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4400bf37"
+        }
+      ],
+      "b": [
+        {
+          "pista": "cima4",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2114,
+          "ms_passo_med": 2.936,
+          "p50": 1.917,
+          "p95": 7.208,
+          "p99": 12.1,
+          "max": 129.39,
+          "acima_16ms": 4,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4400bf37"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 1876,
+          "ms_passo_med": 2.605,
+          "p50": 1.635,
+          "p95": 7.646,
+          "p99": 14.907,
+          "max": 87.22,
+          "acima_16ms": 7,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4400bf37"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 1937,
+          "ms_passo_med": 2.69,
+          "p50": 1.876,
+          "p95": 6.703,
+          "p99": 14.728,
+          "max": 67.6,
+          "acima_16ms": 4,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4400bf37"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2277,
+          "ms_passo_med": 3.162,
+          "p50": 1.812,
+          "p95": 8.101,
+          "p99": 18.391,
+          "max": 98.23,
+          "acima_16ms": 9,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4400bf37"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2288,
+          "ms_passo_med": 3.177,
+          "p50": 1.943,
+          "p95": 8.199,
+          "p99": 16.487,
+          "max": 133.89,
+          "acima_16ms": 7,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4400bf37"
+        }
+      ],
+      "cargas": [
+        [
+          [
+            14.66,
+            18.44,
+            24.47
+          ],
+          [
+            14.29,
+            18.3,
+            24.4
+          ]
+        ],
+        [
+          [
+            14.34,
+            18.25,
+            24.35
+          ],
+          [
+            14.29,
+            18.3,
+            24.4
+          ]
+        ],
+        [
+          [
+            14.34,
+            18.25,
+            24.35
+          ],
+          [
+            14.16,
+            18.14,
+            24.28
+          ]
+        ],
+        [
+          [
+            13.82,
+            18.01,
+            24.2
+          ],
+          [
+            13.82,
+            18.01,
+            24.2
+          ]
+        ],
+        [
+          [
+            15.12,
+            18.21,
+            24.23
+          ],
+          [
+            17.91,
+            18.74,
+            24.37
+          ]
+        ]
+      ]
+    },
+    {
+      "pista": "cima4",
+      "n": 1000,
+      "a": [
+        {
+          "pista": "cima4",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 6655,
+          "ms_passo_med": 9.244,
+          "p50": 7.835,
+          "p95": 16.074,
+          "p99": 49.377,
+          "max": 164.94,
+          "acima_16ms": 34,
+          "chegaram": 0,
+          "sairam": 1,
+          "assinatura": "773446e1"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 8747,
+          "ms_passo_med": 12.148,
+          "p50": 10.735,
+          "p95": 24.552,
+          "p99": 40.88,
+          "max": 179.05,
+          "acima_16ms": 65,
+          "chegaram": 0,
+          "sairam": 1,
+          "assinatura": "773446e1"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 8930,
+          "ms_passo_med": 12.403,
+          "p50": 10.559,
+          "p95": 24.815,
+          "p99": 45.096,
+          "max": 187.44,
+          "acima_16ms": 68,
+          "chegaram": 0,
+          "sairam": 1,
+          "assinatura": "773446e1"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 7921,
+          "ms_passo_med": 11.001,
+          "p50": 9.182,
+          "p95": 21.869,
+          "p99": 42.204,
+          "max": 150.74,
+          "acima_16ms": 65,
+          "chegaram": 0,
+          "sairam": 1,
+          "assinatura": "773446e1"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 7914,
+          "ms_passo_med": 10.992,
+          "p50": 9.239,
+          "p95": 22.389,
+          "p99": 43.415,
+          "max": 157.74,
+          "acima_16ms": 54,
+          "chegaram": 0,
+          "sairam": 1,
+          "assinatura": "773446e1"
+        }
+      ],
+      "b": [
+        {
+          "pista": "cima4",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 6474,
+          "ms_passo_med": 8.991,
+          "p50": 8.199,
+          "p95": 16.309,
+          "p99": 23.734,
+          "max": 128.69,
+          "acima_16ms": 34,
+          "chegaram": 0,
+          "sairam": 1,
+          "assinatura": "773446e1"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 7674,
+          "ms_passo_med": 10.659,
+          "p50": 9.604,
+          "p95": 19.096,
+          "p99": 30.623,
+          "max": 145.26,
+          "acima_16ms": 49,
+          "chegaram": 0,
+          "sairam": 1,
+          "assinatura": "773446e1"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 7648,
+          "ms_passo_med": 10.622,
+          "p50": 9.719,
+          "p95": 19.8,
+          "p99": 32.527,
+          "max": 145.87,
+          "acima_16ms": 47,
+          "chegaram": 0,
+          "sairam": 1,
+          "assinatura": "773446e1"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 7333,
+          "ms_passo_med": 10.185,
+          "p50": 8.711,
+          "p95": 21.673,
+          "p99": 30.174,
+          "max": 154.77,
+          "acima_16ms": 54,
+          "chegaram": 0,
+          "sairam": 1,
+          "assinatura": "773446e1"
+        },
+        {
+          "pista": "cima4",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 9209,
+          "ms_passo_med": 12.791,
+          "p50": 9.256,
+          "p95": 23.917,
+          "p99": 38.463,
+          "max": 481.68,
+          "acima_16ms": 104,
+          "chegaram": 0,
+          "sairam": 1,
+          "assinatura": "773446e1"
+        }
+      ],
+      "cargas": [
+        [
+          [
+            14.47,
+            20.13,
+            25.6
+          ],
+          [
+            13.47,
+            19.73,
+            25.41
+          ]
+        ],
+        [
+          [
+            12.6,
+            19.22,
+            25.15
+          ],
+          [
+            12.87,
+            19.5,
+            25.3
+          ]
+        ],
+        [
+          [
+            12.73,
+            19.03,
+            25.02
+          ],
+          [
+            13.89,
+            19.08,
+            24.98
+          ]
+        ],
+        [
+          [
+            12.96,
+            18.62,
+            24.73
+          ],
+          [
+            13.14,
+            18.75,
+            24.8
+          ]
+        ],
+        [
+          [
+            12.88,
+            18.42,
+            24.6
+          ],
+          [
+            12.2,
+            18.09,
+            24.43
+          ]
+        ]
+      ]
+    },
+    {
+      "pista": "cima1",
+      "n": 200,
+      "a": [
+        {
+          "pista": "cima1",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 1947,
+          "ms_passo_med": 2.704,
+          "p50": 1.548,
+          "p95": 8.43,
+          "p99": 12.901,
+          "max": 45.03,
+          "acima_16ms": 4,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4163af40"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2239,
+          "ms_passo_med": 3.11,
+          "p50": 1.607,
+          "p95": 8.222,
+          "p99": 21.209,
+          "max": 48.17,
+          "acima_16ms": 12,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4163af40"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2513,
+          "ms_passo_med": 3.49,
+          "p50": 1.709,
+          "p95": 8.551,
+          "p99": 19.75,
+          "max": 245.78,
+          "acima_16ms": 8,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4163af40"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 1988,
+          "ms_passo_med": 2.761,
+          "p50": 1.778,
+          "p95": 7.468,
+          "p99": 11.194,
+          "max": 54.82,
+          "acima_16ms": 3,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4163af40"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 1972,
+          "ms_passo_med": 2.739,
+          "p50": 1.646,
+          "p95": 7.261,
+          "p99": 13.633,
+          "max": 56.74,
+          "acima_16ms": 6,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4163af40"
+        }
+      ],
+      "b": [
+        {
+          "pista": "cima1",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 3084,
+          "ms_passo_med": 4.284,
+          "p50": 2.487,
+          "p95": 12.987,
+          "p99": 27.744,
+          "max": 107.53,
+          "acima_16ms": 22,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4163af40"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2536,
+          "ms_passo_med": 3.523,
+          "p50": 2.171,
+          "p95": 8.762,
+          "p99": 18.744,
+          "max": 95.27,
+          "acima_16ms": 9,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4163af40"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2251,
+          "ms_passo_med": 3.127,
+          "p50": 1.833,
+          "p95": 8.752,
+          "p99": 14.914,
+          "max": 45.03,
+          "acima_16ms": 4,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4163af40"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 2041,
+          "ms_passo_med": 2.835,
+          "p50": 1.723,
+          "p95": 6.715,
+          "p99": 11.232,
+          "max": 105.81,
+          "acima_16ms": 4,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4163af40"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 200,
+          "passos": 720,
+          "ms_total": 1874,
+          "ms_passo_med": 2.602,
+          "p50": 1.481,
+          "p95": 7.506,
+          "p99": 11.9,
+          "max": 39.8,
+          "acima_16ms": 5,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "4163af40"
+        }
+      ],
+      "cargas": [
+        [
+          [
+            19.77,
+            18.85,
+            23.92
+          ],
+          [
+            19.63,
+            18.83,
+            23.89
+          ]
+        ],
+        [
+          [
+            23.98,
+            19.75,
+            24.16
+          ],
+          [
+            23.98,
+            19.75,
+            24.16
+          ]
+        ],
+        [
+          [
+            23.58,
+            19.74,
+            24.13
+          ],
+          [
+            23.58,
+            19.74,
+            24.13
+          ]
+        ],
+        [
+          [
+            23.54,
+            19.79,
+            24.13
+          ],
+          [
+            23.54,
+            19.79,
+            24.13
+          ]
+        ],
+        [
+          [
+            22.85,
+            19.71,
+            24.08
+          ],
+          [
+            22.85,
+            19.71,
+            24.08
+          ]
+        ]
+      ]
+    },
+    {
+      "pista": "cima1",
+      "n": 1000,
+      "a": [
+        {
+          "pista": "cima1",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 6666,
+          "ms_passo_med": 9.259,
+          "p50": 7.596,
+          "p95": 20.357,
+          "p99": 33.258,
+          "max": 115.01,
+          "acima_16ms": 78,
+          "chegaram": 0,
+          "sairam": 42,
+          "assinatura": "485ca7cc"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 7110,
+          "ms_passo_med": 9.875,
+          "p50": 8.514,
+          "p95": 22.734,
+          "p99": 28.156,
+          "max": 121.59,
+          "acima_16ms": 78,
+          "chegaram": 0,
+          "sairam": 42,
+          "assinatura": "485ca7cc"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 7780,
+          "ms_passo_med": 10.805,
+          "p50": 8.952,
+          "p95": 23.177,
+          "p99": 28.62,
+          "max": 87.13,
+          "acima_16ms": 94,
+          "chegaram": 0,
+          "sairam": 42,
+          "assinatura": "485ca7cc"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 8852,
+          "ms_passo_med": 12.295,
+          "p50": 9.486,
+          "p95": 26.835,
+          "p99": 42.247,
+          "max": 125.24,
+          "acima_16ms": 126,
+          "chegaram": 0,
+          "sairam": 42,
+          "assinatura": "485ca7cc"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 7385,
+          "ms_passo_med": 10.257,
+          "p50": 8.473,
+          "p95": 22.724,
+          "p99": 34.893,
+          "max": 117.45,
+          "acima_16ms": 81,
+          "chegaram": 0,
+          "sairam": 42,
+          "assinatura": "485ca7cc"
+        }
+      ],
+      "b": [
+        {
+          "pista": "cima1",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 6991,
+          "ms_passo_med": 9.71,
+          "p50": 8.082,
+          "p95": 20.962,
+          "p99": 28.585,
+          "max": 110.89,
+          "acima_16ms": 74,
+          "chegaram": 0,
+          "sairam": 42,
+          "assinatura": "485ca7cc"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 6883,
+          "ms_passo_med": 9.56,
+          "p50": 7.666,
+          "p95": 21.289,
+          "p99": 31.742,
+          "max": 134.99,
+          "acima_16ms": 79,
+          "chegaram": 0,
+          "sairam": 42,
+          "assinatura": "485ca7cc"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 7161,
+          "ms_passo_med": 9.946,
+          "p50": 8.546,
+          "p95": 21.189,
+          "p99": 29.019,
+          "max": 110.75,
+          "acima_16ms": 82,
+          "chegaram": 0,
+          "sairam": 42,
+          "assinatura": "485ca7cc"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 9283,
+          "ms_passo_med": 12.893,
+          "p50": 9.155,
+          "p95": 27.172,
+          "p99": 45.163,
+          "max": 537.7,
+          "acima_16ms": 107,
+          "chegaram": 0,
+          "sairam": 42,
+          "assinatura": "485ca7cc"
+        },
+        {
+          "pista": "cima1",
+          "bolinhas": 1000,
+          "passos": 720,
+          "ms_total": 7403,
+          "ms_passo_med": 10.282,
+          "p50": 9.175,
+          "p95": 21.859,
+          "p99": 28.635,
+          "max": 95.94,
+          "acima_16ms": 77,
+          "chegaram": 0,
+          "sairam": 42,
+          "assinatura": "485ca7cc"
+        }
+      ],
+      "cargas": [
+        [
+          [
+            17.91,
+            18.74,
+            24.37
+          ],
+          [
+            17.44,
+            18.61,
+            24.27
+          ]
+        ],
+        [
+          [
+            16.57,
+            18.35,
+            24.09
+          ],
+          [
+            16.92,
+            18.48,
+            24.2
+          ]
+        ],
+        [
+          [
+            16.12,
+            18.23,
+            24.02
+          ],
+          [
+            15.78,
+            18.09,
+            23.92
+          ]
+        ],
+        [
+          [
+            15.62,
+            17.94,
+            23.77
+          ],
+          [
+            15.16,
+            17.92,
+            23.83
+          ]
+        ],
+        [
+          [
+            20.57,
+            18.94,
+            24.04
+          ],
+          [
+            19.84,
+            18.84,
+            23.95
+          ]
+        ]
+      ]
+    }
+  ],
+  "a_b_v27_pura": [
+    {
+      "pista": "funil-com-pinos",
+      "n": 1000,
+      "a": [
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 34405,
+          "ms_passo_med": 19.114,
+          "p50": 9.336,
+          "p95": 81.845,
+          "p99": 197.361,
+          "max": 464.87,
+          "acima_16ms": 396,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        }
+      ],
+      "b": [
+        {
+          "pista": "funil-com-pinos",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 30353,
+          "ms_passo_med": 16.863,
+          "p50": 12.715,
+          "p95": 49.964,
+          "p99": 104.466,
+          "max": 431.45,
+          "acima_16ms": 609,
+          "chegaram": 981,
+          "sairam": 19,
+          "assinatura": "794b61f4"
+        }
+      ],
+      "cargas": [
+        [
+          [
+            22.14,
+            19.62,
+            24.02
+          ],
+          [
+            26.85,
+            21,
+            24.32
+          ]
+        ]
+      ]
+    },
+    {
+      "pista": "funis",
+      "n": 1000,
+      "a": [
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 51312,
+          "ms_passo_med": 28.507,
+          "p50": 19.874,
+          "p95": 63.474,
+          "p99": 119.551,
+          "max": 276.78,
+          "acima_16ms": 1304,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 29937.3,
+          "rss_criacao_mib": 251.2,
+          "rss_pico_processo_mib": 313.9,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        }
+      ],
+      "b": [
+        {
+          "pista": "funis",
+          "bolinhas": 1000,
+          "passos": 1800,
+          "ms_total": 35741,
+          "ms_passo_med": 19.856,
+          "p50": 15.447,
+          "p95": 41.971,
+          "p99": 63.185,
+          "max": 213.25,
+          "acima_16ms": 740,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "1099f3c9",
+          "ms_criar": 30549.2,
+          "rss_criacao_mib": 258.4,
+          "rss_pico_processo_mib": 304.3,
+          "quedas": 0,
+          "vivas": 1000,
+          "maior_deslocamento_px_passo": 84.3
+        }
+      ],
+      "cargas": [
+        [
+          [
+            30.12,
+            22.49,
+            24.72
+          ],
+          [
+            26.08,
+            22.92,
+            24.68
+          ]
+        ]
+      ]
+    }
+  ],
+  "provas": {
+    "pares": {
+      "fisica": [
+        "IGUAL     cima1/200/60s assinatura 8560450a (ref 8560450a)",
+        "IGUAL     cima1/1000/60s assinatura c3b497fc (ref c3b497fc)",
+        "IGUAL     cima2/200/60s assinatura dae89ebe (ref dae89ebe)",
+        "IGUAL     cima2/1000/60s assinatura a81190f0 (ref a81190f0)",
+        "IGUAL     cima3/200/60s assinatura d30d8e63 (ref d30d8e63)",
+        "IGUAL     cima3/1000/60s assinatura 4e4e8cc3 (ref 4e4e8cc3)",
+        "IGUAL     cima4/200/60s assinatura f2a77bc2 (ref f2a77bc2)",
+        "IGUAL     cima4/1000/60s assinatura 9012c589 (ref 9012c589)",
+        "OK: tudo idêntico ao original"
+      ],
+      "extra": [
+        "IGUAL     portal-e-encontro/200/25s assinatura e8d73264 (ref e8d73264)",
+        "IGUAL     apocalipse/200/8s assinatura a1f7514e (ref a1f7514e)",
+        "IGUAL     bumper-e-caixa/100/35s assinatura 977cefb5 (ref 977cefb5)",
+        "IGUAL     funil-com-pinos/200/90s assinatura 2c29643a (ref 2c29643a)",
+        "IGUAL     canhoes-cruzados/200/60s assinatura c90fc3b6 (ref c90fc3b6)",
+        "IGUAL     cima3/200/180s assinatura abb55498 (ref abb55498)",
+        "IGUAL     cima4/200/180s assinatura f7bb0f30 (ref f7bb0f30)",
+        "IGUAL     cima4/30/15s @final assinatura 7371d2bf (ref 7371d2bf)",
+        "IGUAL     pecas-v25/200/90s assinatura 9d2c6f98 (ref 9d2c6f98)",
+        "OK: tudo idêntico ao original"
+      ],
+      "estresse": [
+        "IGUAL     tudo-caro/200/60s assinatura 21a106b9 (ref 21a106b9)",
+        "IGUAL     tudo-caro/1000/60s assinatura f4d4273e (ref f4d4273e)",
+        "IGUAL     longa/200/60s assinatura 849c81ca (ref 849c81ca)",
+        "IGUAL     longa/1000/60s assinatura 4fe1c6ca (ref 4fe1c6ca)",
+        "IGUAL     diagonal/200/60s assinatura 1e1fd735 (ref 1e1fd735)",
+        "IGUAL     diagonal/1000/60s assinatura 70588332 (ref 70588332)",
+        "IGUAL     roletas/200/60s assinatura 06bae14c (ref 06bae14c)",
+        "IGUAL     roletas/1000/60s assinatura d46de63c (ref d46de63c)",
+        "IGUAL     funis/200/60s assinatura 8a965e35 (ref 8a965e35)",
+        "IGUAL     funis/1000/60s assinatura 65e8534d (ref 65e8534d)",
+        "OK: tudo idêntico ao original"
+      ],
+      "queda": [
+        "IGUAL     cima1/200 com queda assinatura 1c52a3bf (ref 1c52a3bf)",
+        "IGUAL     cima1/1000 com queda assinatura fa50816f (ref fa50816f)",
+        "IGUAL     cima2/200 com queda assinatura 37cc8136 (ref 37cc8136)",
+        "IGUAL     cima2/1000 com queda assinatura 2b188566 (ref 2b188566)",
+        "IGUAL     cima3/200 com queda assinatura e7f9103f (ref e7f9103f)",
+        "IGUAL     cima3/1000 com queda assinatura c5f6edef (ref c5f6edef)",
+        "IGUAL     cima4/200 com queda assinatura 8f0e2c16 (ref 8f0e2c16)",
+        "IGUAL     cima4/1000 com queda assinatura 6d0c09c6 (ref 6d0c09c6)",
+        "IGUAL     portal-e-encontro/200 com queda assinatura b62da64d (ref b62da64d)",
+        "IGUAL     portal-e-encontro/1000 com queda assinatura a979aa7d (ref a979aa7d)",
+        "IGUAL     canhoes-cruzados/200 com queda assinatura 1df36ad6 (ref 1df36ad6)",
+        "IGUAL     canhoes-cruzados/1000 com queda assinatura 89dff365 (ref 89dff365)",
+        "IGUAL     funil-com-pinos/200 com queda assinatura 22bd77e1 (ref 22bd77e1)",
+        "IGUAL     funil-com-pinos/1000 com queda assinatura 4964936b (ref 4964936b)",
+        "IGUAL     apocalipse/200 com queda assinatura 39b4d776 (ref 39b4d776)",
+        "IGUAL     apocalipse/1000 com queda assinatura 02648ea6 (ref 02648ea6)",
+        "OK: tudo idêntico ao original"
+      ]
+    },
+    "pr": {
+      "fisica": [
+        "IGUAL     cima1/200/60s assinatura 8560450a (ref 8560450a)",
+        "IGUAL     cima1/1000/60s assinatura c3b497fc (ref c3b497fc)",
+        "IGUAL     cima2/200/60s assinatura dae89ebe (ref dae89ebe)",
+        "IGUAL     cima2/1000/60s assinatura a81190f0 (ref a81190f0)",
+        "IGUAL     cima3/200/60s assinatura d30d8e63 (ref d30d8e63)",
+        "IGUAL     cima3/1000/60s assinatura 4e4e8cc3 (ref 4e4e8cc3)",
+        "IGUAL     cima4/200/60s assinatura f2a77bc2 (ref f2a77bc2)",
+        "IGUAL     cima4/1000/60s assinatura 9012c589 (ref 9012c589)",
+        "OK: tudo idêntico ao original"
+      ],
+      "extra": [
+        "IGUAL     portal-e-encontro/200/25s assinatura e8d73264 (ref e8d73264)",
+        "IGUAL     apocalipse/200/8s assinatura a1f7514e (ref a1f7514e)",
+        "IGUAL     bumper-e-caixa/100/35s assinatura 977cefb5 (ref 977cefb5)",
+        "IGUAL     funil-com-pinos/200/90s assinatura 2c29643a (ref 2c29643a)",
+        "IGUAL     canhoes-cruzados/200/60s assinatura c90fc3b6 (ref c90fc3b6)",
+        "IGUAL     cima3/200/180s assinatura abb55498 (ref abb55498)",
+        "IGUAL     cima4/200/180s assinatura f7bb0f30 (ref f7bb0f30)",
+        "IGUAL     cima4/30/15s @final assinatura 7371d2bf (ref 7371d2bf)",
+        "IGUAL     pecas-v25/200/90s assinatura 9d2c6f98 (ref 9d2c6f98)",
+        "OK: tudo idêntico ao original"
+      ],
+      "estresse": [
+        "IGUAL     tudo-caro/200/60s assinatura 21a106b9 (ref 21a106b9)",
+        "IGUAL     tudo-caro/1000/60s assinatura f4d4273e (ref f4d4273e)",
+        "IGUAL     longa/200/60s assinatura 849c81ca (ref 849c81ca)",
+        "IGUAL     longa/1000/60s assinatura 4fe1c6ca (ref 4fe1c6ca)",
+        "IGUAL     diagonal/200/60s assinatura 1e1fd735 (ref 1e1fd735)",
+        "IGUAL     diagonal/1000/60s assinatura 70588332 (ref 70588332)",
+        "IGUAL     roletas/200/60s assinatura 06bae14c (ref 06bae14c)",
+        "IGUAL     roletas/1000/60s assinatura d46de63c (ref d46de63c)",
+        "IGUAL     funis/200/60s assinatura 8a965e35 (ref 8a965e35)",
+        "IGUAL     funis/1000/60s assinatura 65e8534d (ref 65e8534d)",
+        "OK: tudo idêntico ao original"
+      ],
+      "queda": [
+        "IGUAL     cima1/200 com queda assinatura 1c52a3bf (ref 1c52a3bf)",
+        "IGUAL     cima1/1000 com queda assinatura fa50816f (ref fa50816f)",
+        "IGUAL     cima2/200 com queda assinatura 37cc8136 (ref 37cc8136)",
+        "IGUAL     cima2/1000 com queda assinatura 2b188566 (ref 2b188566)",
+        "IGUAL     cima3/200 com queda assinatura e7f9103f (ref e7f9103f)",
+        "IGUAL     cima3/1000 com queda assinatura c5f6edef (ref c5f6edef)",
+        "IGUAL     cima4/200 com queda assinatura 8f0e2c16 (ref 8f0e2c16)",
+        "IGUAL     cima4/1000 com queda assinatura 6d0c09c6 (ref 6d0c09c6)",
+        "IGUAL     portal-e-encontro/200 com queda assinatura b62da64d (ref b62da64d)",
+        "IGUAL     portal-e-encontro/1000 com queda assinatura a979aa7d (ref a979aa7d)",
+        "IGUAL     canhoes-cruzados/200 com queda assinatura 1df36ad6 (ref 1df36ad6)",
+        "IGUAL     canhoes-cruzados/1000 com queda assinatura 89dff365 (ref 89dff365)",
+        "IGUAL     funil-com-pinos/200 com queda assinatura 22bd77e1 (ref 22bd77e1)",
+        "IGUAL     funil-com-pinos/1000 com queda assinatura 4964936b (ref 4964936b)",
+        "IGUAL     apocalipse/200 com queda assinatura 39b4d776 (ref 39b4d776)",
+        "IGUAL     apocalipse/1000 com queda assinatura 02648ea6 (ref 02648ea6)",
+        "OK: tudo idêntico ao original"
+      ]
+    }
+  },
+  "snapshots": {
+    "funis": [
+      "IGUAL funis passo 1: 2958ac854a58a4c61cad0cbdf24893eada76ba9a458ceab54c41f4f3dd2fc3bb",
+      "IGUAL funis passo 600: 14469c22b78b147779ee9737807910c6d25ecd5b2663ab9d1f52b85072561d27",
+      "IGUAL funis passo 900: 049a84a4c30ea3d9f2cee078d02822ae16041fe6f3ef1dd8d8a89b0c0df24fc7",
+      "IGUAL funis passo 1200: 122446a3d8072b576523350cd6f0841c13eca21d6619634f73e05aa72df74aaf",
+      "IGUAL funis passo 1466: 3fab314f9c0a78be90640d419e450d2fe6a591b8754c6f0566aed81e92f1d095",
+      "IGUAL funis passo 1532: 75cd65e297a4aef9cae7124b40e69d3ec9876bd32776111f7d324af8251c126c",
+      "IGUAL funis passo 1800: adf22c64f4c14e1f76f8543d8c8547b93b358dabd15703e36d882e92beada4eb"
+    ],
+    "funil-com-pinos": [
+      "IGUAL funil-com-pinos passo 1: 7b5da3d136c1f1415b7f60d8dcf014acefd9aef4744803e6f11e3635726f7233",
+      "IGUAL funil-com-pinos passo 600: 642bfcecd37ac7ff3e5c87bd4fcb59b7464fe84054b4d47e9c38fa2cd545a7cf",
+      "IGUAL funil-com-pinos passo 900: e6b93e383d26ffc3ed430bb44c2f2eb9d78139bc1e7df665b5289acc14309adc",
+      "IGUAL funil-com-pinos passo 1200: 90bbee1fe7b28af716b61eac430435756169fce022cc976637d5c287acbc94fa",
+      "IGUAL funil-com-pinos passo 1466: 14702139450eadf5e05605253f71f7781b57d2565ac133aedc384d3659ab1a79",
+      "IGUAL funil-com-pinos passo 1532: 989bc07c1b4091d84fe42bec8a21ad2734ef2071a51ad0ae330ec10429446c30",
+      "IGUAL funil-com-pinos passo 1800: c504610297535acfdc0bba456414720533f40ef7bb7ab973b5a7530f8d9dd6f0"
+    ]
+  },
+  "pixels": {
+    "integrado": [
+      {
+        "raster": "software",
+        "chromium": "157.0.8103.38",
+        "canvas": "disabled_software",
+        "rasterizacao": "disabled_software",
+        "chromeGpu": [
+          "Canvas: Software only. Hardware acceleration disabled",
+          "Rasterization: Software only. Hardware acceleration disabled"
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+        "versoes": {
+          "antes": "40fba21a71bf6023a144a3a6938f09a077a18446",
+          "depois": "."
+        }
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": 1237.7105000000001,
+          "y": -2458.160741885626,
+          "zoom": 0.02342505430847212
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": 1237.7105000000001,
+          "y": -2458.160741885626,
+          "zoom": 0.02342505430847212
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": -9628.063659667969,
+          "y": -14325.543823242188,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": -9628.063659667969,
+          "y": -14325.543823242188,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 946.2563965656752,
+          "y": 783.9834108600363,
+          "zoom": 0.17644314630900515
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 946.2563965656752,
+          "y": 783.9834108600363,
+          "zoom": 0.17644314630900515
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 2370.341262817383,
+          "y": 1937.6154327392578,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 2370.341262817383,
+          "y": 1937.6154327392578,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": 1237.7105000000001,
+          "y": -2458.160741885626,
+          "zoom": 0.02342505430847212
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": 1237.7105000000001,
+          "y": -2458.160741885626,
+          "zoom": 0.02342505430847212
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": -9628.063659667969,
+          "y": -14325.543823242188,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": -9628.063659667969,
+          "y": -14325.543823242188,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 946.2563965656752,
+          "y": 783.9834108600363,
+          "zoom": 0.17644314630900515
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 946.2563965656752,
+          "y": 783.9834108600363,
+          "zoom": 0.17644314630900515
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 2370.341262817383,
+          "y": 1937.6154327392578,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 2370.341262817383,
+          "y": 1937.6154327392578,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      }
+    ],
+    "proposta_v27": [
+      {
+        "raster": "software",
+        "chromium": "157.0.8103.38",
+        "canvas": "disabled_software",
+        "rasterizacao": "disabled_software",
+        "chromeGpu": [
+          "Canvas: Software only. Hardware acceleration disabled",
+          "Rasterization: Software only. Hardware acceleration disabled"
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+        "versoes": {
+          "antes": "0741412b3718c35160bdf19aa8605f431ff12896",
+          "depois": "2e522f3e26a6160ba0b0c47d28a8ef609fc75b32"
+        }
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": 1237.7105000000001,
+          "y": -2458.160741885626,
+          "zoom": 0.02342505430847212
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": 1237.7105000000001,
+          "y": -2458.160741885626,
+          "zoom": 0.02342505430847212
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": -9628.063659667969,
+          "y": -14325.543823242188,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": -9628.063659667969,
+          "y": -14325.543823242188,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 946.2563965656752,
+          "y": 783.9834108600363,
+          "zoom": 0.17644314630900515
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 946.2563965656752,
+          "y": 783.9834108600363,
+          "zoom": 0.17644314630900515
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 2370.341262817383,
+          "y": 1937.6154327392578,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 1,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 2370.341262817383,
+          "y": 1937.6154327392578,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": 1237.7105000000001,
+          "y": -2458.160741885626,
+          "zoom": 0.02342505430847212
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": 1237.7105000000001,
+          "y": -2458.160741885626,
+          "zoom": 0.02342505430847212
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": -9628.063659667969,
+          "y": -14325.543823242188,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funis",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "bef009db",
+        "vivas": 1000,
+        "pose": {
+          "x": -9628.063659667969,
+          "y": -14325.543823242188,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 946.2563965656752,
+          "y": 783.9834108600363,
+          "zoom": 0.17644314630900515
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "toda",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 946.2563965656752,
+          "y": 783.9834108600363,
+          "zoom": 0.17644314630900515
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "simples",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 2370.341262817383,
+          "y": 1937.6154327392578,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      },
+      {
+        "raster": "software",
+        "dpr": 2,
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "camera": "perto",
+        "modo": "3d",
+        "passos": 900,
+        "assinatura": "1250f4f1",
+        "vivas": 654,
+        "pose": {
+          "x": 2370.341262817383,
+          "y": 1937.6154327392578,
+          "zoom": 0.9
+        },
+        "imagens": 7,
+        "diferencas": []
+      }
+    ]
+  }
+}

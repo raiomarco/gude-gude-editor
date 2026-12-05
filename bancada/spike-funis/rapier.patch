@@ -1,0 +1,174 @@
+--- a/src/geometry/contact_pair.rs
++++ b/src/geometry/contact_pair.rs
+@@ -129,0 +130,4 @@
++    // Only a cache of a fully cleared pair. A change to either collider's
++    // groups invalidates it before computing contacts.
++    #[cfg_attr(feature = "serde-serialize", serde(skip))]
++    pub(crate) filtered_by_groups: bool,
+@@ -140,0 +145 @@
++            filtered_by_groups: false,
+--- a/src/geometry/narrow_phase.rs
++++ b/src/geometry/narrow_phase.rs
+@@ -434,0 +435,9 @@
++                    if co.changes.contains(ColliderChanges::GROUPS) {
++                        for (_, _, _, pair) in self
++                            .contact_graph
++                            .interactions_with_mut(gid.contact_graph_index)
++                        {
++                            pair.filtered_by_groups = false;
++                        }
++                    }
++
+@@ -808,0 +818,3 @@
++            if pair.filtered_by_groups {
++                return;
++            }
+@@ -818,0 +831,7 @@
++                }
++
++                // Filter based on collision groups.
++                if !co1.flags.collision_groups.test(co2.flags.collision_groups) {
++                    pair.clear();
++                    pair.filtered_by_groups = true;
++                    break 'emit_events;
+@@ -870,6 +888,0 @@
+-                    pair.clear();
+-                    break 'emit_events;
+-                }
+-
+-                // Filter based on collision groups.
+-                if !co1.flags.collision_groups.test(co2.flags.collision_groups) {
+--- a/src/data/graph.rs
++++ b/src/data/graph.rs
+@@ -132,0 +133,2 @@
++    #[cfg_attr(feature = "serde-serialize", serde(skip))]
++    previous_edges: Vec<[EdgeIndex; 2]>,
+@@ -162,0 +165 @@
++            previous_edges: Vec::new(),
+@@ -220,0 +224 @@
++        self.restore_previous_edges();
+@@ -240,0 +245,6 @@
++        for k in 0..2 {
++            if edge.next[k] != EdgeIndex::end() {
++                self.previous_edges[edge.next[k].index()][k] = edge_idx;
++            }
++        }
++        self.previous_edges.push([EdgeIndex::end(); 2]);
+@@ -309,19 +319,10 @@
+-    /// For edge `e` with endpoints `edge_node`, replace links to it,
+-    /// with links to `edge_next`.
+-    fn change_edge_links(
+-        &mut self,
+-        edge_node: [NodeIndex; 2],
+-        e: EdgeIndex,
+-        edge_next: [EdgeIndex; 2],
+-    ) {
+-        for &d in &DIRECTIONS {
+-            let k = d as usize;
+-            let node = match self.nodes.get_mut(edge_node[k].index()) {
+-                Some(r) => r,
+-                None => {
+-                    debug_assert!(
+-                        false,
+-                        "Edge's endpoint dir={:?} index={:?} not found",
+-                        d, edge_node[k]
+-                    );
+-                    return;
++    // Bincode snapshots contain the original graph; reconstruct links once.
++    fn restore_previous_edges(&mut self) {
++        if self.previous_edges.len() == self.edges.len() {
++            return;
++        }
++        self.previous_edges.resize(self.edges.len(), [EdgeIndex::end(); 2]);
++        for (index, edge) in self.edges.iter().enumerate() {
++            for k in 0..2 {
++                if edge.next[k] != EdgeIndex::end() {
++                    self.previous_edges[edge.next[k].index()][k] = EdgeIndex::new(index as u32);
+@@ -329,12 +330,36 @@
+-            };
+-            let fst = node.next[k];
+-            if fst == e {
+-                //println!("Updating first edge 0 for node {}, set to {}", edge_node[0], edge_next[0]);
+-                node.next[k] = edge_next[k];
+-            } else {
+-                let mut edges = edges_walker_mut(&mut self.edges, fst, d);
+-                while let Some(curedge) = edges.next_edge() {
+-                    if curedge.next[k] == e {
+-                        curedge.next[k] = edge_next[k];
+-                        break; // the edge can only be present once in the list.
+-                    }
++            }
++        }
++    }
++
++    fn ligar_proxima(&mut self, node: NodeIndex, dir: usize, prev: EdgeIndex, next: EdgeIndex) {
++        if prev == EdgeIndex::end() {
++            self.nodes[node.index()].next[dir] = next;
++        } else {
++            self.edges[prev.index()].next[dir] = next;
++        }
++        if next != EdgeIndex::end() {
++            self.previous_edges[next.index()][dir] = prev;
++        }
++    }
++
++    /// Remove an edge and return its edge weight, or `None` if it didn't exist.
++    ///
++    /// If swapped in, the last edge takes index `e`.
++    pub fn remove_edge(&mut self, e: EdgeIndex) -> Option<E> {
++        let (node, next) = self.edges.get(e.index()).map(|edge| (edge.node, edge.next))?;
++        self.restore_previous_edges();
++        let prev = self.previous_edges[e.index()];
++        for k in 0..2 {
++            self.ligar_proxima(node[k], k, prev[k], next[k]);
++        }
++
++        // Preserve the structure, indices and edges' iteration order.
++        self.previous_edges.swap_remove(e.index());
++        let edge = self.edges.swap_remove(e.index());
++        if let Some(swap) = self.edges.get(e.index()) {
++            let (node, next) = (swap.node, swap.next);
++            let prev = self.previous_edges[e.index()];
++            for k in 0..2 {
++                self.ligar_proxima(node[k], k, prev[k], e);
++                if next[k] != EdgeIndex::end() {
++                    self.previous_edges[next[k].index()][k] = e;
+@@ -344,38 +368,0 @@
+-    }
+-
+-    /// Remove an edge and return its edge weight, or `None` if it didn't exist.
+-    ///
+-    /// Apart from `e`, this invalidates the last edge index in the graph
+-    /// (that edge will adopt the removed edge index).
+-    ///
+-    /// Computes in **O(e')** time, where **e'** is the size of four particular edge lists, for
+-    /// the vertices of `e` and the vertices of another affected edge.
+-    pub fn remove_edge(&mut self, e: EdgeIndex) -> Option<E> {
+-        // every edge is part of two lists,
+-        // outgoing and incoming edges.
+-        // Remove it from both
+-        let (edge_node, edge_next) = match self.edges.get(e.index()) {
+-            None => return None,
+-            Some(x) => (x.node, x.next),
+-        };
+-        // Remove the edge from its in and out lists by replacing it with
+-        // a link to the next in the list.
+-        self.change_edge_links(edge_node, e, edge_next);
+-        self.remove_edge_adjust_indices(e)
+-    }
+-
+-    fn remove_edge_adjust_indices(&mut self, e: EdgeIndex) -> Option<E> {
+-        // swap_remove the edge -- only the removed edge
+-        // and the edge swapped into place are affected and need updating
+-        // indices.
+-        let edge = self.edges.swap_remove(e.index());
+-        let swap = match self.edges.get(e.index()) {
+-            // no element needed to be swapped.
+-            None => return Some(edge.weight),
+-            Some(ed) => ed.node,
+-        };
+-        let swapped_e = EdgeIndex::new(self.edges.len() as u32);
+-
+-        // Update the edge lists by replacing links to the old index by references to the new
+-        // edge index.
+-        self.change_edge_links(swap, swapped_e, [e, e]);
