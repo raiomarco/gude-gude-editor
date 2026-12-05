@@ -35,6 +35,23 @@ A tabela usa a mediana das cinco médias em ms/passo. O ganho pareado é a media
 
 <!-- RESULTADOS -->
 
+## Repetição com a v2.7 pura
+
+O candidato `-O3 --dce --converge` passou 43/43 na `otimizado-2.7` e
+ganhou em quatro de cinco pares na Maratona, com mediana de 9,1% e A/A de
+7,9%. Em Funis, ganhou nos cinco pares, com mediana de 7,4% e A/A de 8,5%.
+Por isso ele foi testado outra vez sobre `0741412`, trocando só o base64.
+
+| Pista | A / AA (ms/passo) | Candidato (ms/passo) | Ganho pareado | A/A mediano / máximo |
+|---|---:|---:|---:|---:|
+| Maratona | 13,398 / 14,555 | 12,968 | +7,2% | 10,2% / 19,3% |
+| Grande Prêmio | 10,215 / 11,440 | 13,316 | −15,3% | 13,8% / 28,0% |
+| Funis | 13,056 / 15,193 | 12,952 | +8,3% | 16,4% / 29,7% |
+
+Os ganhos da Maratona e de Funis ficaram dentro do A/A da repetição.
+O Grande Prêmio ficou mais lento nos cinco pares. O candidato foi
+descartado para o rascunho. [45 tomadas na v2.7](tomadas-v27.jsonl)
+
 ## Reproduzir
 
 A partir da raiz do editor, em Bash. O caminho da raiz temporária entra nas mensagens de erro do WASM. Use o caminho da tomada, `/tmp/gude-f41.SvdmEq`, para tentar repetir os SHA-256. O build baixa ferramentas e dependências de Rapier.js, npm e crates.io.
