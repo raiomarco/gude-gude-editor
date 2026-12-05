@@ -37,7 +37,7 @@ const { values: op } = parseArgs({ options: {
   guardada: { type: "boolean" },
   aquecimento: { type: "string", default: "20" },
 } });
-assert(op.saida && process.env.CHROMIUM, "Informe --saida e o CHROMIUM com afinidade das CPUs 16–17.");
+assert(op.saida && process.env.CHROMIUM, "Informe --saida e o CHROMIUM da bancada.");
 assert(["lotes", "raf"].includes(op.navegador) && [op.perfil, op.perfilLadrilhos, op.perfilRampa, op.prova, op.camada].filter(Boolean).length <= 1);
 assert(!(op.janelas || op.trilha || op.orcamentoVariavel) || op.prova, "As janelas, a trilha e o relógio simulado são só para a prova de pixels.");
 assert(!op.prova || op.comparar.split(",").length === 2, "Informe os dois lados da prova em --comparar.");
@@ -62,11 +62,15 @@ async function fonte(caminho) {
   if (lado === "bancada") texto = await readFile("." + caminho, "utf8");
   else if (lado === "pistas") texto = await readFile("bancada/pistas-estresse/" + arquivo, "utf8");
   else {
-    const ref = lado === "candidata" && op.candidata ? op.candidata : arquivo !== "desenho.js" ? op.base :
-      { base: op.base, sombra: "c6d4a33", candidata: op.candidata ?? null, f23: "e0cadbd", isolada: "pr/queda-rampa", ladrilhos: "pr/queda-ladrilhos" }[lado];
+    const controleDoCanvas = lado === "candidata-canvas-padrao";
+    const ref = (lado === "candidata" || controleDoCanvas) && op.candidata ? op.candidata : arquivo !== "desenho.js" ? op.base :
+      { base: op.base, sombra: "c6d4a33", candidata: op.candidata ?? null, f23: "e0cadbd", isolada: "pr/queda-rampa", ladrilhos: "pr/queda-ladrilhos",
+        "sombra-v27": "5b96bea", "rampa-v27": "0d429dc" }[lado];
+    assert(!controleDoCanvas || op.candidata, "Informe --candidata para o controle dos canvas dos ladrilhos.");
     assert.notEqual(ref, undefined, lado);
     texto = ref ? git("show", ref + ":" + arquivo) : await readFile(arquivo, "utf8");
     if (arquivo === "desenho.js") {
+      if (controleDoCanvas) texto = usarContextoPadraoNosLadrilhos(texto);
       if (op.perfil) texto = instrumentar(texto);
       if (op.perfilLadrilhos || op.perfilRampa) texto = instrumentarLadrilhos(instrumentar(texto));
       if (op.perfilRampa && lado === "f23") texto = instrumentarRampa(texto);
@@ -80,6 +84,15 @@ async function fonte(caminho) {
   }
   fontes.set(caminho, texto);
   return texto;
+}
+
+function usarContextoPadraoNosLadrilhos(texto) {
+  const inicio = texto.indexOf("function ladrilho(");
+  const fim = texto.indexOf("\n}", inicio);
+  const trecho = texto.slice(inicio, fim);
+  const contexto = 'g = c.getContext("2d", { willReadFrequently: true });';
+  assert(inicio >= 0 && fim > inicio && trecho.includes(contexto), "O pintor precisa usar canvas de ladrilho em software.");
+  return texto.slice(0, inicio) + trecho.replace(contexto, 'g = c.getContext("2d");') + texto.slice(fim);
 }
 
 function instrumentarRampa(texto) {
@@ -169,7 +182,9 @@ function instrumentar(texto) {
     "if (queda) desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, cam.zoom);", "sobreposicao");
   trecho("d.fotos.set(id, fotoDoBloco(d, id, f, z, dpr, vis));",
     "d.fotos.set(id, fotoDoBloco(d, id, f, z, dpr, vis));", "foto");
-  trocar("  if (t) m.delete(chave);", "  const tVelhoF22 = t?.velho && performance.now();\n  if (t) m.delete(chave);");
+  const removerVelho = texto.includes("  if (t) m.delete(chave);") ? "  if (t) m.delete(chave);" :
+    "  if (t) { m.delete(chave); saindo.push(t.canvas); }";
+  trocar(removerVelho, "  const tVelhoF22 = t?.velho && performance.now();\n" + removerVelho);
   trocar("  m.set(chave, t);\n  while (m.size", '  if (tVelhoF22) globalThis.somarF22("refazerVelhos", tVelhoF22);\n  m.set(chave, t);\n  while (m.size');
   trocar("  // os que tremem (cada vez mais:", "  const tTremorF22 = performance.now();\n  // os que tremem (cada vez mais:");
   trocar('\n}\nfunction copiarLadrilho', '\n  globalThis.somarF22("tremor", tTremorF22);\n}\nfunction copiarLadrilho');
@@ -181,8 +196,10 @@ function instrumentar(texto) {
   return texto;
 }
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, headless: true,
-  args: ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"] });
+const janela = process.env.GUDE_JANELA === "1";
+const args = ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan,VulkanFromANGLE", "--disable-vulkan-surface"];
+if (janela) args.push("--ozone-platform=x11", "--window-size=2600,1550");
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, headless: !janela, args });
 try {
   const cdp = await browser.newBrowserCDPSession();
   const { gpu } = await cdp.send("SystemInfo.getInfo");

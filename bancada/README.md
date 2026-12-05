@@ -13,6 +13,16 @@ Cada linha sai em JSON: ms por passo (média, p50, p95, p99, máx), passos acima
 
 Perfil de CPU: `node --cpu-prof --cpu-prof-dir=prof bancada/bench.mjs . cima4 1000 20 && node bancada/top.mjs` (rodar de dentro da pasta onde está `prof/`).
 
+## Como medir desenho
+
+Meça desenho com o Chromium em janela X11 sob `xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp'`. Use `GUDE_JANELA=1` nos roteiros de desenho, queda e Worker. A opção abre o Chromium sem `--headless` e com `--ozone-platform=x11`. Para ativar a GPU, use `--enable-gpu --use-gl=angle --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE --disable-vulkan-surface`.
+
+No surge, use `bancada/janela/chromium.sh` como executável do Chromium. O wrapper roda o navegador nas CPUs 4–11 em um scope systemd de 4 GiB. Rode o Node na CPU 2 e registre a carga em `~/liderancas/carga.tsv` sob o lock `~/liderancas/carga.tsv.lock`.
+
+Antes da coleta, confirme no CDP a RTX 4090 via ANGLE/Vulkan e os recursos `2d_canvas`, `rasterization` e `gpu_compositing` habilitados. No trace da cena, procure `RasterDecoderImpl::DoRasterCHROMIUM` e `SkiaRenderer::SwapBuffers`. A contagem de `SoftwareRenderer::DoDrawQuad` precisa ser zero. `SystemInfo.getInfo` pode indicar `gpu_compositing: enabled` também no headless, mesmo quando a saída compõe em software.
+
+Use headless só para provas de pixel. Os ensaios históricos de desenho abaixo usaram headless. A [rechecagem M3](janela/README.md) registra o controle histórico em headless e os resultados em janela.
+
 ## Linha de base oficial (surge, 02/12/2026)
 
 Intel Core i9-13980HX, Node v26.13.1 e motor do commit `c0bf620`. Foram cinco processos, cada um com as quatro pistas × 200/1000 bolinhas, 60 s de corrida (3.600 passos) e semente 123456789.
@@ -185,9 +195,10 @@ por pista. Load de 1/5/15 min 1,57–1,94 / 2,36–2,56 / 2,68–2,77.
 
 ### Navegador com GPU
 
-Chromium 157.0.8103.38 nas CPUs 12–15, em escopo systemd com MemoryMax de
-4 GiB. CDP confirmou Canvas 2D, rasterização e composição acelerados
-na RTX 4090 Laptop, com ANGLE/Vulkan. Viewport 1.280 × 720, pista toda,
+Chromium headless 157.0.8103.38 nas CPUs 12–15, em escopo systemd com
+MemoryMax de 4 GiB. O CDP informou os recursos de GPU habilitados na RTX
+4090 Laptop, com ANGLE/Vulkan. O trace da M3 verificou composição em software
+nesse modo de saída. Viewport 1.280 × 720, pista toda,
 DPR 1 e 2, 2 s de aquecimento e 8 s de coleta. Cinco rodadas alternadas
 por caso, com medianas na sequência v2.0 → otimizado → otimizado com Worker.
 Load de 1/5/15 min 0,92–5,46 / 1,60–3,27 / 1,90–2,91. A coleta de DPR 2 começou após a

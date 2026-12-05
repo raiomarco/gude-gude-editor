@@ -8,7 +8,7 @@ const lerPista = async nome => (await fetch("/pistas/" + nome + ".json")).json()
 
 export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, janelas, navegador, aquecimento,
   comparar, semQueda, cameraFracionaria, zoomMovel, orcamentoVariavel, trilha, visual, guardada, fisicaDaCandidata }) {
-  const ladoDaFisica = fisicaDaCandidata && lado === "candidata" ? lado : "base";
+  const ladoDaFisica = fisicaDaCandidata && (lado === "candidata" || lado === "candidata-canvas-padrao") ? lado : "base";
   const { F, pista, sim, agenda, preparo } = await prepararQueda(f => modulo(ladoDaFisica, f), lerPista, id, n);
   sim.bolinhas.forEach(b => { b.skin = 1 + b.id % 5; });
   const lados = prova ? comparar : [lado];
@@ -84,7 +84,7 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
   const ultimasJanelas = janelas && new Set([...amostra.keys()].flatMap(passo =>
     Array.from({ length: 4 }, (_, i) => passo - i)));
   const [w, h] = [largura * dpr, altura * dpr];
-  let t0 = n ? null : 300, proximoFoco = 0;
+  let t0 = n ? null : 300, proximoFoco = 0, ultimoRaf;
   for (let k = 1; t0 === null || k <= t0 + limite; k++) {
     const inicio = relogio();
     F.passo(sim);
@@ -110,11 +110,17 @@ export async function rodar({ id, n, vista, dpr, lado, limite, perfil, prova, ja
     }
     if (cameraFracionaria) { cam.x += 0.375; cam.y -= 0.625; }
     if (zoomMovel) cam.zoom = passo % 90 >= 35 && passo % 90 < 60 ? 0.36 : 0.55;
-    if (navegador === "raf") await new Promise(requestAnimationFrame);
+    let intervaloRaf;
+    if (navegador === "raf") {
+      const raf = await new Promise(requestAnimationFrame);
+      if (ultimoRaf !== undefined) intervaloRaf = raf - ultimoRaf;
+      ultimoRaf = raf;
+    }
     const fracao = prova && passo % 2 ? 0.375 : 1;
     const tempo = desenhar(k * F.PASSO * 1000, semQueda ? null : queda, fracao, passo);
     if (cameraFracionaria) { cam.x -= 0.375; cam.y += 0.625; }
-    if (!prova) quadros.push({ passo, corte, tremendo: semQueda ? 0 : queda.tremendo.length, msFisica, ...tempo });
+    if (!prova) quadros.push({ passo, corte, tremendo: semQueda ? 0 : queda.tremendo.length, msFisica, ...tempo,
+      ...(intervaloRaf !== undefined && { intervaloRaf }) });
     if (amostra?.has(passo)) {
       const [a, b] = telas.map(t => {
         ler.clearRect(0, 0, w, h);

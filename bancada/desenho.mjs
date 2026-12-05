@@ -21,6 +21,7 @@ const { values: op } = parseArgs({ options: {
   modos: { type: "string", default: "simples,3d" },
   "so-alvo": { type: "boolean" },
   mover: { type: "boolean" },
+  "zoom-alternado": { type: "boolean" },
   quadros: { type: "string", default: "300" },
   aquecer: { type: "string", default: "45" },
   passos: { type: "string", default: "180" },
@@ -31,6 +32,7 @@ const { values: op } = parseArgs({ options: {
 }});
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");
+const janela = process.env.GUDE_JANELA === "1";
 const fontes = new Map();
 const versoes = { antes: op.base, depois: op.alvo };
 for (const [lado, ref] of Object.entries(versoes)) {
@@ -44,6 +46,9 @@ if (["pixels", "miniaturas"].includes(op.acao) && op["so-alvo"]) throw new Error
 if (fotos && op.acao !== "pixels" && !op.referencia) throw new Error("Informe o arquivo com --referencia.");
 if (op.acao === "fontes" && op.modos !== "3d") throw new Error("Use --modos 3d para medir as fontes de drawImage.");
 if (!menu("raster").every(r => r === "gpu" || r === "software")) throw new Error("Use --raster gpu,software.");
+if (op["zoom-alternado"] && (op.acao !== "medir" || op.modos !== "3d")) {
+  throw new Error("Use --zoom-alternado com --acao medir --modos 3d.");
+}
 const quadros = Number(op.quadros), aquecer = Number(op.aquecer), passos = Number(op.passos), repeticoes = Number(op.repeticoes);
 if (![quadros, aquecer, passos, repeticoes].every(Number.isSafeInteger) || quadros < 1 || aquecer < 0 || passos < 0 || repeticoes < 1) {
   throw new Error("O número de quadros deve ser positivo. Aquecimento e passos podem ser zero.");
@@ -188,9 +193,10 @@ try {
   if (op.saida) await mkdir(op.saida, { recursive: true });
   for (const raster of menu("raster")) {
     const args = raster === "gpu"
-      ? ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"]
+      ? ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan,VulkanFromANGLE", "--disable-vulkan-surface"]
       : ["--disable-gpu", "--disable-accelerated-2d-canvas", "--disable-gpu-rasterization"];
-    const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", args });
+    if (janela) args.push("--ozone-platform=x11", "--window-size=2600,1550");
+    const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", headless: !janela, args });
     try {
       emitir({ raster, chromium: browser.version(), ...await rasterizacao(browser, raster), versoes });
       for (const dpr of menu("dpr").map(Number)) {
@@ -240,7 +246,7 @@ try {
                   await chamar(p, "medir", 0, aquecer, op.mover);
                   r = await perfilar(p, id + "-" + lado);
                 } else {
-                  const amostras = await chamar(p, "medir", quadros, aquecer, op.mover);
+                  const amostras = await chamar(p, "medir", quadros, aquecer, op.mover, op["zoom-alternado"]);
                   r = { cpu: resumo(amostras.cpu), raf: resumo(amostras.raf) };
                 }
                 emitir({ raster, dpr, lado, rodada, ...caso, ...s, ...r, cargaAntes, cargaDepois: loadavg() });

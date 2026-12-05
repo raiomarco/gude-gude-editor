@@ -13,15 +13,20 @@ if (!original || !atual || !["tudo", "prova", "quadros", "falhas"].includes(modo
 }
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+const janela = process.env.GUDE_JANELA === "1";
 const args = process.env.CHROMIUM_GPU === "vulkan" ? [
-  "--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface",
+  "--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan,VulkanFromANGLE", "--disable-vulkan-surface",
 ] : [];
-const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", args });
+if (janela) args.push("--ozone-platform=x11", "--window-size=2600,1550");
+const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", headless: !janela, args });
 const semente = 123456789, pistas = ["cima1", "cima4"], quantidades = [200, 1000];
 const pistasAB = process.env.PISTAS_AB_WORKER?.split(",") ?? pistas;
 const quantidadesAB = process.env.QUANTIDADES_AB_WORKER?.split(",").map(Number) ?? quantidades;
+const visuaisAB = process.env.VISUAIS_AB_WORKER?.split(",") ?? ["simples", "3d"];
+assert(visuaisAB.every(visual => ["simples", "3d"].includes(visual)), "Visual do Testar desconhecido");
 
 async function medir(pista, quantas, visual, versao, worker, rodada) {
+  const inicio = new Date().toISOString();
   const pagina = await navegador.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: Number(dpr) });
   try {
     await pagina.addInitScript((s) => {
@@ -136,7 +141,7 @@ async function medir(pista, quantas, visual, versao, worker, rodada) {
         (!window.testeDoEditor.motor || window.testeDoEditor.motor !== window.motorAntesDeRecomecar)));
       assert.deepEqual(erros, []);
     }
-    return { pista, quantas, visual, dpr: Number(dpr), versao, worker, rodada, carga, criarMs, recriarMs, duracao,
+    return { pista, quantas, visual, dpr: Number(dpr), versao, worker, rodada, inicio, fim: new Date().toISOString(), carga, criarMs, recriarMs, duracao,
       quadros: medidos.length, fps: medidos.length / duracao,
       intervalo: resumir(intervalos), trabalho: resumir(medidos.map(q => q.ms)), intervalosDe25: intervalos.filter(ms => ms >= 25).length, passos,
       tempoReal: passos / (60 * duracao) * 100 };
@@ -330,7 +335,7 @@ try {
   const versoes = [["original", false], ["otimizado", false], ["otimizado", true]];
   const ordens = [[0, 1, 2], [2, 1, 0], [1, 2, 0], [0, 2, 1], [2, 0, 1], [1, 0, 2]];
   if (modo === "quadros" || modo === "tudo") for (const pista of pistasAB) for (const quantas of quantidadesAB) {
-    for (const visual of ["simples", "3d"]) for (let rodada = 1; rodada <= Number(repeticoes); rodada++) {
+    for (const visual of visuaisAB) for (let rodada = 1; rodada <= Number(repeticoes); rodada++) {
       for (const i of ordens[(rodada - 1) % ordens.length]) {
         const [versao, worker] = versoes[i];
         console.log(JSON.stringify(await medir(pista, quantas, visual, versao, worker, rodada)));

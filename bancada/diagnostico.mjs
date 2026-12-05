@@ -5,9 +5,12 @@ import { createRequire } from "node:module";
 const urls = process.argv.slice(2);
 assert.equal(urls.length, 2);
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || "playwright");
+const janela = process.env.GUDE_JANELA === "1";
+const args = ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan,VulkanFromANGLE", "--disable-vulkan-surface"];
+if (janela) args.push("--ozone-platform=x11", "--window-size=2600,1550");
 const navegador = await chromium.launch({
   executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
-  args: ["--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"],
+  headless: !janela, args,
 });
 const casos = {
   "sem-wasm": () => { delete globalThis.WebAssembly; },

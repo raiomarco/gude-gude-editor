@@ -60,12 +60,15 @@ export async function miniaturas() {
   return amostras;
 }
 
-export async function medir(quadros, aquecer, mover = false) {
+const zoomDoAtlas = i => i % 2 ? 0.85 : 1.025;
+
+export async function medir(quadros, aquecer, mover = false, zoomAlternado = false) {
   const cpu = [], raf = [];
   let anterior = await proximoQuadro();
   for (let i = -aquecer; i < quadros; i++) {
     const agora = 1050 + i * (1000 / 60);
     if (mover) teste.cam.x = cam.x + 35 * Math.sin(i / 20);
+    if (zoomAlternado) teste.cam.zoom = zoomDoAtlas(i);
     const inicio = performance.now();
     desenhar(0.375, agora);
     const fim = performance.now();
@@ -96,9 +99,8 @@ export async function medirPreparo(quadros, aquecer) {
     desenharPistaPequena(g, pista, 256, 144, 6, pista);
     g.getImageData(0, 0, 256, 144);
     const miniaturasMs = performance.now() - inicioMini;
-    const zoom = i % 2 ? 0.85 : 1.025;
     const inicioAtlas = performance.now();
-    teste.cam.zoom = zoom;
+    teste.cam.zoom = zoomDoAtlas(i);
     desenhar(.375, 1800);
     const atlasMs = performance.now() - inicioAtlas;
     if (i >= 0) { texturas.push(texturasMs); atlas.push(atlasMs); miniaturas.push(miniaturasMs); }
