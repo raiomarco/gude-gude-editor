@@ -216,7 +216,7 @@ export function assinaturaDaFisica() {
   return F.assinatura(teste.sim);
 }
 
-async function capturar() {
+export async function capturar() {
   leitura.clearRect(0, 0, tela.width, tela.height);
   leitura.drawImage(tela, 0, 0);
   const { data } = leitura.getImageData(0, 0, tela.width, tela.height);

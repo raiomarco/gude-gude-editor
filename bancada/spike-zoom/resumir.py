@@ -148,6 +148,7 @@ def resumir_hashes(registros):
     print("| " + " | ".join(colunas) + " |")
     print("|" + " --- |" * len(colunas))
     totais = defaultdict(lambda: [0, 0])
+    parados = defaultdict(lambda: [0, 0])
     for (pista, dpr, queda, gesto, repeticao), versoes in casos.items():
         def quadros(versao):
             return [q for q in versoes[versao]["quadros"] if "pixelsDoGesto" in q]
@@ -167,10 +168,21 @@ def resumir_hashes(registros):
             totais[v][0] += iguais
             totais[v][1] += len(a)
             resultados.append(f"{iguais}/{len(a)}")
+            def quadros_parados(lado):
+                r = versoes[lado]
+                return [q for q in r["quadros"] + r["parada"] if "pixelsParado" in q]
+            paradas = [quadros_parados(lado) for lado in ("base", v)]
+            if list(map(mesma_pose, paradas[0])) != list(map(mesma_pose, paradas[1])):
+                raise ValueError(f"Poses paradas diferentes em {pista}/{dpr}/{gesto}, lado {v}")
+            for a_parada, b_parada in zip(*paradas):
+                parados[v][0] += a_parada["pixelsParado"] == b_parada["pixelsParado"]
+                parados[v][1] += 1
         prefixo = [pista, dpr, "sim" if queda else "não", gesto, repeticao, len(a)]
         print("| " + " | ".join(map(str, prefixo + resultados)) + " |")
     print()
     print(" · ".join(f"{titulos[v]} {i}/{n}" for v, (i, n) in totais.items()))
+    if parados:
+        print("Parado · " + " · ".join(f"{titulos[v]} {i}/{n}" for v, (i, n) in parados.items()))
 
 
 if __name__ == "__main__":

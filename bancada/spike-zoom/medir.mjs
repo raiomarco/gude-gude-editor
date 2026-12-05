@@ -375,10 +375,13 @@ async function medir(browser, versao, pista, dpr, queda, repeticao, gpuPid, esco
       };
       const depoisDaPausa = async (fase, quadro) => {
         if (op.memoria && fase === "zoom-perto") memoriaPerto = await medirMemoria(p, cdp, gpuPid, escopo, quadro);
+        if (op["hash-gestos"] && ["zoom-perto", "zoom-aberto", "pinca-parada"].includes(fase))
+          quadro.pixelsParado = await chamar(p, "capturar");
       };
       const quadros = await executar(p, cdp, roteiro, inicio, comCaptura, true, depoisDaPausa);
       const pausa = Number(op.imagens || op["hash-gestos"] ? op["pausa-pixels"] : op["pausa-tempos"]);
       const parada = await chamar(p, "repetir", pausa, "parada-final", false);
+      if (op["hash-gestos"]) parada.at(-1).pixelsParado = await chamar(p, "capturar");
       if (perto) {
         await imagem("parado-aberto");
         if (op.diagnostico) {
