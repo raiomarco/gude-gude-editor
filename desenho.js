@@ -765,7 +765,7 @@ export function liberarDesenho(d) {
     for (const { fases } of d.turbosGuardados.values()) for (const fase of fases) zerar(fase);
     d.turbosGuardados.clear();
   }
-  d.caminhosDosTurbos = null;
+  d.recortesDosTurbos = null;
 }
 export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antesDasBolinhas = null) {
   const { pista, visual: v, paleta: p, L } = d;
@@ -1981,15 +1981,11 @@ function caminhoArredondado(ctx, x, y, w, h, r) {
 let TELA_DO_TURBO = null;
 function desenharTurbos(ctx, lista, agora, vis, d) {
   if (d) d.quadroDosTurbos = (d.quadroDosTurbos || 0) + 1;
-  const T = lista.length && d?.pisos && ctx.canvas && ctx.getTransform && ctx.getTransform();
-  // A câmera não gira. Quando há giro, fica o desenho sem o recorte.
-  const degrau = T && Math.abs(T.b) <= 1e-6 && Math.abs(T.c) <= 1e-6 && T.a > 0
-    ? Math.round(Math.log(T.a) / Math.log(DEGRAU_DO_ZOOM_DO_TURBO)) : null;
   for (const t of lista) {
     const [x, y] = t.origem, m = t.comprimento + t.largura;
     if (x + m < vis.x1 || x - m > vis.x2 || y + m < vis.y1 || y - m > vis.y2) continue;
-    if (degrau === null) desenharUmTurbo(ctx, t, agora);
-    else turboNoChao(ctx, t, agora, d, degrau);
+    if (d?.pisos && ctx.canvas && ctx.getTransform && turboNoChao(ctx, t, agora, d)) continue;
+    desenharUmTurbo(ctx, t, agora);
   }
 }
 // O TURBO NO CHÃO, GUARDADO (01/12, pedido do usuário: era o pior jeito — cada
@@ -2017,34 +2013,26 @@ function limitesDoTurbo(t) {
   }
   return { bx: bx - 4, by: by - 4, ex: ex + 4, ey: ey + 4 };
 }
-function caminhosDoTurbo(d, t) {
-  // O recorte e o contorno ficam no mundo. As fases e os degraus do zoom
-  // pintam os mesmos caminhos na escala dos respectivos canvases.
-  const caminhos = d.caminhosDosTurbos ||= new WeakMap();
-  let c = caminhos.get(t);
+function recorteDoTurbo(d, t) {
+  // As fases partem das mesmas peças, na ordem em que aparecem na pista.
+  const recortes = d.recortesDosTurbos ||= new WeakMap();
+  let c = recortes.get(t);
   if (c) return c;
   const [x, y] = t.origem, m = t.comprimento + t.largura;
   const caixa = { x1: x - m - 60, y1: y - m - 60, x2: x + m + 60, y2: y + m + 60 };
-  const pisos = new Path2D();
-  for (let i = 0; i < d.pisos.length; i++) {
-    const { x1, y1, x2, y2 } = d.caixasDosPisos[i];
-    if (!perto(caixa, x1, y1, x2, y2)) continue;
-    const p = d.pisos[i];
-    pisos.moveTo(p[0][0], p[0][1]);
-    for (let j = 1; j < p.length; j++) pisos.lineTo(p[j][0], p[j][1]);
-    pisos.closePath();
-  }
-  let paredes = null;
-  for (const [x1, y1, x2, y2] of d.pista.paredes || []) {
-    if (!perto(caixa, x1, y1, x2, y2)) continue;
-    paredes ||= new Path2D();
-    paredes.moveTo(x1, y1); paredes.lineTo(x2, y2);
-  }
+  const pisos = d.pisos.filter((_, i) => {
+    const p = d.caixasDosPisos[i];
+    return perto(caixa, p.x1, p.y1, p.x2, p.y2);
+  });
+  const paredes = (d.pista.paredes || []).filter(([x1, y1, x2, y2]) => perto(caixa, x1, y1, x2, y2));
   c = { pisos, paredes };
-  caminhos.set(t, c);
+  recortes.set(t, c);
   return c;
 }
-function turboNoChao(ctx, t, agora, d, kz) {
+function turboNoChao(ctx, t, agora, d) {
+  const T = ctx.getTransform();
+  if (Math.abs(T.b) > 1e-6 || Math.abs(T.c) > 1e-6 || !(T.a > 0)) return false;   // (a câmera não gira; se girar, o desenho antigo)
+  const kz = Math.round(Math.log(T.a) / Math.log(DEGRAU_DO_ZOOM_DO_TURBO));
   if (!d.turbosGuardados) { d.turbosGuardados = new Map(); d.pixelsDosTurbos = 0; }
   let e = d.turbosGuardados.get(t);
   if (d.quadroDosFeitos !== d.inicioDoQuadro) { d.quadroDosFeitos = d.inicioDoQuadro; d.turbosFeitos = 0; }
@@ -2072,30 +2060,33 @@ function turboNoChao(ctx, t, agora, d, kz) {
     const c = document.createElement("canvas"); c.width = e.Wc; c.height = e.Hc;
     const g = c.getContext("2d");
     g.setTransform(e.esc, 0, 0, e.esc, -e.bx * e.esc, -e.by * e.esc);
-    pintarTurboNoChao(g, t, d, f, caminhosDoTurbo(d, t));
+    pintarTurboNoChao(g, t, d, f, recorteDoTurbo(d, t));
     e.fases[f] = c;
   }
   ctx.drawImage(e.fases[f], e.bx, e.by, e.Wc / e.esc, e.Hc / e.esc);
+  return true;
 }
 // (o desenho do turbo no chão, numa tela já com a transformação do mundo)
 function pintarTurboNoChao(g, t, d, fase, { pisos, paredes }) {
   // 1) o turbo, recortado pelo chão
   g.save();
-  g.clip(pisos);
+  caminhoDosPisos(g, pisos);
+  g.clip();
   desenharUmTurbo(g, t, 0, fase);
   g.restore();
-  if (paredes) {
+  if (paredes.length) {
     g.lineCap = "round"; g.lineJoin = "round";
+    caminhoDasParedes(g, paredes);
     // 2) a sombra da rampa por cima (só onde já tem turbo: "source-atop")
     g.globalCompositeOperation = "source-atop";
     for (const tr of TRACOS_DA_RAMPA) {
       const escuro = 1 - (tr.cor[0] + tr.cor[1] + tr.cor[2]) / 765;
       if (escuro <= 0.002) continue;
-      g.lineWidth = tr.largura; g.strokeStyle = `rgba(0, 0, 0, ${escuro.toFixed(3)})`; g.stroke(paredes);
+      g.lineWidth = tr.largura; g.strokeStyle = `rgba(0, 0, 0, ${escuro.toFixed(3)})`; g.stroke();
     }
     // 3) as paredes apagadas (o turbo não sobe nelas)
     g.globalCompositeOperation = "destination-out";
-    g.lineWidth = (d.visual.larguraParede || 18) + 1; g.strokeStyle = "#000"; g.stroke(paredes);
+    g.lineWidth = (d.visual.larguraParede || 18) + 1; g.strokeStyle = "#000"; g.stroke();
     g.globalCompositeOperation = "source-over";
   }
 }
