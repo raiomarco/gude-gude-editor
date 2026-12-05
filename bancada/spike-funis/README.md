@@ -1,5 +1,7 @@
 # Spike 10 · Funis com pinos
 
+O [Spike 10b](partes.md) mede os dois cortes deste rascunho separadamente, na v2.7 pura.
+
 O custo que sobrou na v2.7 otimizada vem principalmente dos pares que o Rapier guarda para a fila na boca. Várias centenas de bolinhas ficam na mesma posição, com grupo de colisão zero. O Rapier registra os pares cujas caixas se encostam, rejeita o contato pelo grupo e conserva os pares para o próximo passo.
 
 ## Perfil no surge, 1.000 bolinhas
@@ -79,7 +81,7 @@ As duas variantes de desligamento chamam `setEnabled(false)` no colisor ou no co
 
 Funis baixou a média em todos os dez pares, com ganho mediano por par de 55,6% em 200 e 35,0% em 1.000. Funil com pinos baixou a média em quatro de cinco pares com 1.000 e em três de cinco pares com 200. A cauda do Funil com pinos ficou mista, com p99 maior em 1.000. Cima1 com 200 subiu na média mediana, e o ganho mediano por par foi −2,7%. Nos controles de 1.000 apareceram máximos isolados de 481,68 ms na Maratona e 537,70 ms na Cima1 na candidata. As tomadas individuais e as cargas estão em [resultados.json](resultados.json).
 
-Em Funis com 1.000, o pico mediano de RSS do processo foi de 316,9 → 303,1 MiB. A tomada de confirmação com a v2.7 pura está no [rascunho local](../prs/funis.md).
+Em Funis com 1.000, o pico mediano de RSS do processo foi de 316,9 → 303,1 MiB. O [recibo](resultados.json) guarda a tomada de confirmação do rascunho original sobre a v2.7 pura em `a_b_v27_pura`.
 
 ## Provas
 

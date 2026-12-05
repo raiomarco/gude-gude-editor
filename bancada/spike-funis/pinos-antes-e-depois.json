@@ -1,0 +1,230 @@
+{
+  "host": "surge",
+  "node": "v26.13.1",
+  "cpu": 20,
+  "segundos": 30,
+  "semente": 123456789,
+  "base": "938af14e80c35180e0357de03477ac61c5ad2443",
+  "candidata_js": "65054efa4398b9f2a1261e0e97f9dd5e5bbbc04e",
+  "candidata_rapier": "1de6b571b3bcbdcd62802ffe710889ff9e270a18",
+  "tomadas": {
+    "pista": "funil-com-pinos",
+    "n": 1000,
+    "a": [
+      {
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "passos": 1800,
+        "ms_total": 21301,
+        "ms_passo_med": 11.834,
+        "p50": 9.378,
+        "p95": 29.016,
+        "p99": 107.375,
+        "max": 381.5,
+        "acima_16ms": 271,
+        "chegaram": 981,
+        "sairam": 19,
+        "assinatura": "794b61f4"
+      },
+      {
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "passos": 1800,
+        "ms_total": 23764,
+        "ms_passo_med": 13.202,
+        "p50": 11.844,
+        "p95": 35.14,
+        "p99": 60.893,
+        "max": 153.93,
+        "acima_16ms": 498,
+        "chegaram": 981,
+        "sairam": 19,
+        "assinatura": "794b61f4"
+      },
+      {
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "passos": 1800,
+        "ms_total": 21640,
+        "ms_passo_med": 12.022,
+        "p50": 10.797,
+        "p95": 34.105,
+        "p99": 53.565,
+        "max": 202.44,
+        "acima_16ms": 457,
+        "chegaram": 981,
+        "sairam": 19,
+        "assinatura": "794b61f4"
+      },
+      {
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "passos": 1800,
+        "ms_total": 17245,
+        "ms_passo_med": 9.58,
+        "p50": 8.832,
+        "p95": 26.715,
+        "p99": 41.311,
+        "max": 122.91,
+        "acima_16ms": 268,
+        "chegaram": 981,
+        "sairam": 19,
+        "assinatura": "794b61f4"
+      },
+      {
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "passos": 1800,
+        "ms_total": 17838,
+        "ms_passo_med": 9.91,
+        "p50": 9.063,
+        "p95": 28.141,
+        "p99": 44.941,
+        "max": 134.5,
+        "acima_16ms": 313,
+        "chegaram": 981,
+        "sairam": 19,
+        "assinatura": "794b61f4"
+      }
+    ],
+    "b": [
+      {
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "passos": 1800,
+        "ms_total": 21783,
+        "ms_passo_med": 12.102,
+        "p50": 9.646,
+        "p95": 40.349,
+        "p99": 80.331,
+        "max": 170.64,
+        "acima_16ms": 343,
+        "chegaram": 981,
+        "sairam": 19,
+        "assinatura": "794b61f4"
+      },
+      {
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "passos": 1800,
+        "ms_total": 20675,
+        "ms_passo_med": 11.486,
+        "p50": 10.163,
+        "p95": 32.783,
+        "p99": 56.428,
+        "max": 199.37,
+        "acima_16ms": 345,
+        "chegaram": 981,
+        "sairam": 19,
+        "assinatura": "794b61f4"
+      },
+      {
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "passos": 1800,
+        "ms_total": 19368,
+        "ms_passo_med": 10.76,
+        "p50": 8.982,
+        "p95": 30.16,
+        "p99": 50.391,
+        "max": 316.81,
+        "acima_16ms": 338,
+        "chegaram": 981,
+        "sairam": 19,
+        "assinatura": "794b61f4"
+      },
+      {
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "passos": 1800,
+        "ms_total": 14942,
+        "ms_passo_med": 8.301,
+        "p50": 7.411,
+        "p95": 23.562,
+        "p99": 36.778,
+        "max": 137.7,
+        "acima_16ms": 205,
+        "chegaram": 981,
+        "sairam": 19,
+        "assinatura": "794b61f4"
+      },
+      {
+        "pista": "funil-com-pinos",
+        "bolinhas": 1000,
+        "passos": 1800,
+        "ms_total": 15305,
+        "ms_passo_med": 8.503,
+        "p50": 7.474,
+        "p95": 22.876,
+        "p99": 35.324,
+        "max": 175.42,
+        "acima_16ms": 198,
+        "chegaram": 981,
+        "sairam": 19,
+        "assinatura": "794b61f4"
+      }
+    ],
+    "cargas": [
+      [
+        [
+          17.5,
+          21.11,
+          20.97
+        ],
+        [
+          17.94,
+          20.98,
+          20.93
+        ]
+      ],
+      [
+        [
+          21.2,
+          21.49,
+          21.11
+        ],
+        [
+          22.07,
+          21.66,
+          21.15
+        ]
+      ],
+      [
+        [
+          30.2,
+          23.45,
+          21.76
+        ],
+        [
+          29.58,
+          23.83,
+          21.92
+        ]
+      ],
+      [
+        [
+          25.27,
+          23.43,
+          21.86
+        ],
+        [
+          27.74,
+          23.78,
+          21.95
+        ]
+      ],
+      [
+        [
+          22.72,
+          22.96,
+          21.74
+        ],
+        [
+          20.77,
+          22.52,
+          21.62
+        ]
+      ]
+    ]
+  }
+}

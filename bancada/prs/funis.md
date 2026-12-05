@@ -1,36 +1,23 @@
-# Poupa o trabalho no cano dos funis
+# Parte 2 · Poupa pares sem contato com o Rapier recompilado (opcional)
 
-Quando a boca enche, centenas de bolinhas ficam no mesmo lugar embaixo dela. Seus colisores continuam no Rapier com grupo zero. O motor guarda os pares e já recusa o contato pelo grupo. A mudança evita repetir esse cálculo até um dos grupos mudar e usa os elos do grafo para remover pares diretamente, mantendo a ordem de resolução da v2.7.
+Quando a boca enche, centenas de bolinhas ficam no mesmo lugar embaixo dela. Seus colisores continuam no Rapier com grupo zero. O motor guarda os pares e já recusa o contato pelo grupo.
 
-O funil guarda os pinos, o buraco e as vizinhas da boca por célula. A boca confere a fila no mesmo instante e sorteia a mesma posição e saída de antes.
+O Rapier pode reaproveitar essa decisão até um dos grupos mudar. O patch também usa os elos anteriores do grafo para remover pares diretamente, com as mesmas arestas e ordem de resolução.
 
 ## Rascunho local
 
-- Branch `pr/funis`, commit `938af14e80c35180e0357de03477ac61c5ad2443`.
-- Um commit sobre `0741412b3718c35160bdf19aa8605f431ff12896`, autor Marco Antonio Leal Lobão.
-- A física reproduziu as 43 referências de `bancada-2.7`, incluindo extras, estresse e queda. A variante integrada reproduziu 14 snapshots do Rapier em dois mapas congestionados. As duas variantes reproduziram 112 quadros cada, com câmera de perto e pista toda, incluindo deslocamento e zoom.
+`pr/funis-rapier` (`1de6b571b3bcbdcd62802ffe710889ff9e270a18`) tem um commit sobre a v2.7 (`0741412`), independente da [parte JS](funis-js.md). O commit inclui o patch Rust, a licença e o WASM recompilado no pacote `rapier2d-compat-0.14.0.es.js`.
 
-## Medições
+Os 22 imports e 434 exports do WASM coincidem com os do original. A receita fixa a versão do Rapier e a toolchain. Cada atualização do pacote exige reaplicar o patch, recompilar e conferir a ABI e a física. [Receita e comandos](../spike-funis/README.md#reprodução)
 
-Cinco pares na base otimizada, CPU 20 do surge, 30 s de corrida e 1.000 bolinhas. Funis passou de 19,08 para 12,19 ms/passo, com 688 → 319 passos acima de 16,7 ms. Funil com pinos passou de 12,38 para 10,55 ms/passo, com 461 → 329 passos acima do limite e p99 de 59,47 → 70,82 ms.
+Com 1.000 bolinhas, o Rapier sozinho ficou praticamente empatado em Funis e reduziu a média por passo em 6,8% no Funil com pinos, na mediana por par contra a v2.7. Com o JS aplicado, acrescentou 6,1% no Funil com pinos. [Matriz completa](../spike-funis/partes.md)
 
-A tomada de confirmação abaixo é um par separado sobre a v2.7 pura, com 1.000 bolinhas. Tempos em ms.
+## Provas na v2.7
 
-| Pista | Média | p95 | p99 | Pico | Passos > 16,7 ms |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Funis | 28,51 → 19,86 | 63,47 → 41,97 | 119,55 → 63,19 | 276,78 → 213,25 | 1.304 → 740 |
-| Funil com pinos | 19,11 → 16,86 | 81,84 → 49,96 | 197,36 → 104,47 | 464,87 → 431,45 | 396 → 609 |
+O Rapier sozinho e junto com o JS reproduziram as 43 referências e os 14 snapshots do Rapier, incluindo a boca cheia. A comparação de pixels desta revisão ficou pendente por causa da reserva da GPU. [Provas e tomadas](../spike-funis/partes.md)
 
-A [receita do spike](../spike-funis/README.md) lista os comandos e as referências. Código dos instrumentos em [conferir.mjs](../conferir.mjs), [ab.mjs](../ab.mjs), [sondar.mjs](../spike-funis/sondar.mjs), [snapshots.mjs](../spike-funis/snapshots.mjs) e [compilar-rapier.sh](../spike-funis/compilar-rapier.sh).
+## Encaixe com os PRs
 
-## Encaixe com as outras branches locais
+`pr/leituras-rapier` altera o mesmo arquivo do Rapier. O empacotador pode trocar o WASM na cola daquela branch, conferindo a ABI. O merge textual com `pr/pas-rapidas` e `pr/queda-ladrilhos` mantém os conflitos que já existiam com a v2.7. [Recibo por head](../spike-funis/encaixes-partes.json)
 
-Conferi 18 heads distintos com `git merge-tree`, incluindo os heads do fork já disponíveis localmente.
-
-| Branch | Arquivo | Resultado |
-| --- | --- | --- |
-| `pr/leituras-rapier` | `rapier2d-compat-0.14.0.es.js` | Conflito novo. O blob muda no mesmo arquivo em que entram os getters. O empacotador permite trocar só o WASM na cola daquela branch. |
-| `pr/pas-rapidas` | `fisica.js` | Conflito já presente ao simular merge da própria v2.7 com essa branch. A candidata sobre a otimizada já exercita os dois caminhos juntos. |
-| `pr/queda-ladrilhos` | `desenho.js` | Conflito já presente com a v2.7. O commit de funis preserva esse arquivo. |
-
-Os outros 15 heads passaram no merge simulado. Os heads conferidos estão no [recibo de conflitos](../spike-funis/conflitos.json).
+O [rascunho original](../spike-funis/README.md) (`pr/funis`, `938af14`) preserva a primeira medição das duas mudanças juntas.

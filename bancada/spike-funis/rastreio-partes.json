@@ -1,0 +1,576 @@
+{
+  "pista": "funil-com-pinos",
+  "n": 1000,
+  "passos": 1800,
+  "cpu": "24-27",
+  "node": "26.13.1",
+  "flags": [
+    "--trace-deopt",
+    "--trace-opt",
+    "--trace-file-names"
+  ],
+  "nota": "Uma corrida com rastreio por versão. A amostra serve para localizar bailouts, não integra o A/B de tempos.",
+  "versoes": {
+    "antigo": {
+      "assinatura": "794b61f4",
+      "funcoes": {
+        "passo": {
+          "bailouts": 42,
+          "pontos": [
+            {
+              "offset": 156,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for call",
+              "n": 1,
+              "linha": 829,
+              "instrucao": "44 52 ff 1c 00 Mod.Wide r167, FBV[28]"
+            },
+            {
+              "offset": 1676,
+              "tier": "TURBOFAN_JS",
+              "motivo": "(unknown)",
+              "n": 1,
+              "linha": 852,
+              "instrucao": "69 4a ff 49 ff 03 00 d1 00 CallUndefinedReceiver.Wide r175, r176-r178, FBV[209]"
+            },
+            {
+              "offset": 1676,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for call",
+              "n": 1,
+              "linha": 852,
+              "instrucao": "69 4a ff 49 ff 03 00 d1 00 CallUndefinedReceiver.Wide r175, r176-r178, FBV[209]"
+            },
+            {
+              "offset": 1785,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 858,
+              "instrucao": "81 3d dd       GetNamedProperty r120, [61:\"zona\"], FBV[221]"
+            },
+            {
+              "offset": 2819,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 872,
+              "instrucao": "42 4a ff 45 01 Mul.Wide r175, FBV[325]"
+            },
+            {
+              "offset": 3636,
+              "tier": "TURBOFAN_JS",
+              "motivo": "Insufficient type feedback for generic named access",
+              "n": 1,
+              "linha": 889,
+              "instrucao": "33 4a ff 29 00 8f 01 GetNamedProperty.Wide r175, [41:\"ligado\"], FBV[399]"
+            },
+            {
+              "offset": 5271,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 918,
+              "instrucao": "39 85 ff 7e 00 f5 01 SetNamedProperty.Wide r116, [126:\"lenta\"], FBV[501]"
+            },
+            {
+              "offset": 5770,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 2,
+              "linha": 933,
+              "instrucao": "33 f2 ff 0f 00 57 02 GetNamedProperty.Wide r7, [15:\"length\"], FBV[599]"
+            },
+            {
+              "offset": 6036,
+              "tier": "TURBOFAN_JS",
+              "motivo": "not a Smi",
+              "n": 1,
+              "linha": 938,
+              "instrucao": "39 e8 ff 24 00 7e 02 SetNamedProperty.Wide r17, [36:\"g\"], FBV[638]"
+            },
+            {
+              "offset": 6134,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for binary operation",
+              "n": 1,
+              "linha": 941,
+              "instrucao": "03 42 d9       GetNamedProperty a0, [66:\"largou\"], FBV[217]"
+            },
+            {
+              "offset": 6134,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 2,
+              "linha": 941,
+              "instrucao": "03 42 d9       GetNamedProperty a0, [66:\"largou\"], FBV[217]"
+            },
+            {
+              "offset": 6134,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 2,
+              "linha": 941,
+              "instrucao": "03 42 d9       GetNamedProperty a0, [66:\"largou\"], FBV[217]"
+            },
+            {
+              "offset": 6584,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for generic named access",
+              "n": 1,
+              "linha": 955,
+              "instrucao": "33 52 ff af 00 b5 02 GetNamedProperty.Wide r167, [175:\"funil\"], FBV[693]"
+            },
+            {
+              "offset": 9056,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 2,
+              "linha": 989,
+              "instrucao": "03 0c 1d       GetNamedProperty a0, [12:\"passos\"], FBV[29]"
+            },
+            {
+              "offset": 9079,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1005,
+              "instrucao": "03 04 0a       GetNamedProperty a0, [4:\"temPinosNoFunil\"], FBV[10]"
+            },
+            {
+              "offset": 9085,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 2,
+              "linha": 1005,
+              "instrucao": "33 e8 ff 26 00 5d 02 GetNamedProperty.Wide r17, [38:\"voo\"], FBV[605]"
+            },
+            {
+              "offset": 9180,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1007,
+              "instrucao": "bf 50 ff ab 03 ad 03 GetIterator.Wide r169, FBV[939], FBV[941]"
+            },
+            {
+              "offset": 9840,
+              "tier": "MAGLEV",
+              "motivo": "wrong instance type",
+              "n": 1,
+              "linha": 1011,
+              "instrucao": "33 4a ff d6 00 d9 03 GetNamedProperty.Wide r175, [214:\"pino\"], FBV[985]"
+            },
+            {
+              "offset": 9864,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for object literal",
+              "n": 1,
+              "linha": 1012,
+              "instrucao": "87 d8 00 db 03 29 CreateObjectLiteral.Wide [216:0x152d654ffe79 <ObjectBoilerplateDescription[6]>], FBV[987], #29"
+            },
+            {
+              "offset": 9936,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1012,
+              "instrucao": "39 e8 ff d7 00 e5 03 SetNamedProperty.Wide r17, [215:\"semGiro\"], FBV[997]"
+            },
+            {
+              "offset": 9936,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1012,
+              "instrucao": "39 e8 ff d7 00 e5 03 SetNamedProperty.Wide r17, [215:\"semGiro\"], FBV[997]"
+            },
+            {
+              "offset": 10556,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for object literal",
+              "n": 1,
+              "linha": 1022,
+              "instrucao": "87 e0 00 1d 04 29 CreateObjectLiteral.Wide [224:0x152d654fff09 <ObjectBoilerplateDescription[4]>], FBV[1053], #29"
+            },
+            {
+              "offset": 10754,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1029,
+              "instrucao": "bf 50 ff 32 04 34 04 GetIterator.Wide r169, FBV[1074], FBV[1076]"
+            },
+            {
+              "offset": 11008,
+              "tier": "TURBOFAN_JS",
+              "motivo": "Insufficient type feedback for generic named access",
+              "n": 1,
+              "linha": 1034,
+              "instrucao": "33 03 00 b4 00 c2 02 GetNamedProperty.Wide a0, [180:\"semente\"], FBV[706]"
+            },
+            {
+              "offset": 12254,
+              "tier": "MAGLEV",
+              "motivo": "(unknown)",
+              "n": 1,
+              "linha": 1045,
+              "instrucao": "39 e8 ff 27 00 a3 03 SetNamedProperty.Wide r17, [39:\"tubo\"], FBV[931]"
+            },
+            {
+              "offset": 12254,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1045,
+              "instrucao": "39 e8 ff 27 00 a3 03 SetNamedProperty.Wide r17, [39:\"tubo\"], FBV[931]"
+            },
+            {
+              "offset": 12415,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1053,
+              "instrucao": "33 52 ff f5 00 ce 04 GetNamedProperty.Wide r167, [245:\"livre\"], FBV[1230]"
+            },
+            {
+              "offset": 12964,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1067,
+              "instrucao": "33 e8 ff cf 00 9b 03 GetNamedProperty.Wide r17, [207:\"colisor\"], FBV[923]"
+            },
+            {
+              "offset": 18307,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for call",
+              "n": 1,
+              "linha": 1158,
+              "instrucao": "69 52 ff 51 ff 03 00 df 06 CallUndefinedReceiver.Wide r167, r168-r170, FBV[1759]"
+            },
+            {
+              "offset": 18627,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for generic named access",
+              "n": 1,
+              "linha": 1164,
+              "instrucao": "77 51 ff 00 00 TestLessThan.Wide r168, EmbeddedFeedback[0x0]"
+            },
+            {
+              "offset": 18627,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1164,
+              "instrucao": "77 51 ff 00 00 TestLessThan.Wide r168, EmbeddedFeedback[0x0]"
+            },
+            {
+              "offset": 18627,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 2,
+              "linha": 1164,
+              "instrucao": "77 51 ff 00 00 TestLessThan.Wide r168, EmbeddedFeedback[0x0]"
+            },
+            {
+              "offset": 18705,
+              "tier": "MAGLEV",
+              "motivo": "(unknown)",
+              "n": 1,
+              "linha": 1165,
+              "instrucao": "6c 52 ff 03 00 e8 ff 01 07 CallUndefinedReceiver2.Wide r167, a0, r17, FBV[1793]"
+            },
+            {
+              "offset": 18762,
+              "tier": "MAGLEV",
+              "motivo": "prepare for on stack replacement (OSR)",
+              "n": 3,
+              "linha": 933,
+              "instrucao": "95 c1 32 00 00 08 07 JumpLoop.Wide [12993], [0], FBV[1800] (0x3feba777b0ea @ 5770)"
+            }
+          ]
+        }
+      }
+    },
+    "ambos": {
+      "assinatura": "794b61f4",
+      "funcoes": {
+        "passo": {
+          "bailouts": 33,
+          "pontos": [
+            {
+              "offset": 156,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for call",
+              "n": 1,
+              "linha": 859,
+              "instrucao": "44 66 ff 1c 00 Mod.Wide r147, FBV[28]"
+            },
+            {
+              "offset": 693,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 862,
+              "instrucao": "33 64 ff 14 00 5b 00 GetNamedProperty.Wide r149, [20:\"done\"], FBV[91]"
+            },
+            {
+              "offset": 767,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 865,
+              "instrucao": "99 27 6f       GetNamedProperty r96, [39:\"tubo\"], FBV[111]"
+            },
+            {
+              "offset": 1676,
+              "tier": "TURBOFAN_JS",
+              "motivo": "(unknown)",
+              "n": 1,
+              "linha": 882,
+              "instrucao": "69 5e ff 5d ff 03 00 d1 00 CallUndefinedReceiver.Wide r155, r156-r158, FBV[209]"
+            },
+            {
+              "offset": 1785,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 888,
+              "instrucao": "95 3d dd       GetNamedProperty r100, [61:\"zona\"], FBV[221]"
+            },
+            {
+              "offset": 3618,
+              "tier": "TURBOFAN_JS",
+              "motivo": "Insufficient type feedback for generic named access",
+              "n": 1,
+              "linha": 919,
+              "instrucao": "33 5e ff 29 00 8f 01 GetNamedProperty.Wide r155, [41:\"ligado\"], FBV[399]"
+            },
+            {
+              "offset": 5671,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 963,
+              "instrucao": "33 f2 ff 0f 00 57 02 GetNamedProperty.Wide r7, [15:\"length\"], FBV[599]"
+            },
+            {
+              "offset": 5937,
+              "tier": "MAGLEV",
+              "motivo": "not a Smi",
+              "n": 1,
+              "linha": 968,
+              "instrucao": "39 e9 ff 24 00 7e 02 SetNamedProperty.Wide r16, [36:\"g\"], FBV[638]"
+            },
+            {
+              "offset": 6035,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 2,
+              "linha": 971,
+              "instrucao": "03 42 d9       GetNamedProperty a0, [66:\"largou\"], FBV[217]"
+            },
+            {
+              "offset": 6061,
+              "tier": "TURBOFAN_JS",
+              "motivo": "Insufficient type feedback for binary operation",
+              "n": 1,
+              "linha": 972,
+              "instrucao": "41 64 ff 8d 02 Sub.Wide r149, FBV[653]"
+            },
+            {
+              "offset": 6485,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for generic named access",
+              "n": 1,
+              "linha": 985,
+              "instrucao": "33 66 ff b0 00 b5 02 GetNamedProperty.Wide r147, [176:\"funil\"], FBV[693]"
+            },
+            {
+              "offset": 7148,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for object literal",
+              "n": 1,
+              "linha": 1000,
+              "instrucao": "87 bd 00 00 03 29 CreateObjectLiteral.Wide [189:0x11004677fe39 <ObjectBoilerplateDescription[4]>], FBV[768], #29"
+            },
+            {
+              "offset": 8957,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1019,
+              "instrucao": "03 0c 1d       GetNamedProperty a0, [12:\"passos\"], FBV[29]"
+            },
+            {
+              "offset": 8980,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1028,
+              "instrucao": "03 04 0a       GetNamedProperty a0, [4:\"temPinosNoFunil\"], FBV[10]"
+            },
+            {
+              "offset": 9125,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 5,
+              "linha": 1031,
+              "instrucao": "bf 64 ff af 03 b1 03 GetIterator.Wide r149, FBV[943], FBV[945]"
+            },
+            {
+              "offset": 9125,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1031,
+              "instrucao": "bf 64 ff af 03 b1 03 GetIterator.Wide r149, FBV[943], FBV[945]"
+            },
+            {
+              "offset": 9279,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1032,
+              "instrucao": "33 ef ff d8 00 bc 03 GetNamedProperty.Wide r10, [216:\"centro\"], FBV[956]"
+            },
+            {
+              "offset": 9379,
+              "tier": "TURBOFAN_JS",
+              "motivo": "Insufficient type feedback for generic named access",
+              "n": 1,
+              "linha": 1036,
+              "instrucao": "33 03 00 b5 00 c2 02 GetNamedProperty.Wide a0, [181:\"semente\"], FBV[706]"
+            },
+            {
+              "offset": 11315,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1069,
+              "instrucao": "33 e9 ff d1 00 9b 03 GetNamedProperty.Wide r16, [209:\"colisor\"], FBV[923]"
+            },
+            {
+              "offset": 16648,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for call",
+              "n": 1,
+              "linha": 1160,
+              "instrucao": "69 66 ff 65 ff 03 00 5c 06 CallUndefinedReceiver.Wide r147, r148-r150, FBV[1628]"
+            },
+            {
+              "offset": 16968,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for generic named access",
+              "n": 1,
+              "linha": 1166,
+              "instrucao": "77 65 ff 00 00 TestLessThan.Wide r148, EmbeddedFeedback[0x0]"
+            },
+            {
+              "offset": 16968,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1166,
+              "instrucao": "77 65 ff 00 00 TestLessThan.Wide r148, EmbeddedFeedback[0x0]"
+            },
+            {
+              "offset": 17003,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 1166,
+              "instrucao": "39 66 ff 40 00 7c 06 SetNamedProperty.Wide r147, [64:\"parada\"], FBV[1660]"
+            },
+            {
+              "offset": 17046,
+              "tier": "MAGLEV",
+              "motivo": "(unknown)",
+              "n": 1,
+              "linha": 1167,
+              "instrucao": "6c 66 ff 03 00 e9 ff 7e 06 CallUndefinedReceiver2.Wide r147, a0, r16, FBV[1662]"
+            },
+            {
+              "offset": 17102,
+              "tier": "MAGLEV",
+              "motivo": "prepare for on stack replacement (OSR)",
+              "n": 4,
+              "linha": 963,
+              "instrucao": "95 a8 2c 00 00 85 06 JumpLoop.Wide [11432], [0], FBV[1669] (0x3f954ccfb037 @ 5671)"
+            }
+          ]
+        },
+        "escorregarEmPinoDoFunil": {
+          "bailouts": 12,
+          "pontos": [
+            {
+              "offset": 2,
+              "tier": "MAGLEV",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 809,
+              "instrucao": "03 00 00       GetNamedProperty a0, [0:\"pinosDosFunisPerto\"], FBV[0]"
+            },
+            {
+              "offset": 2,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 5,
+              "linha": 809,
+              "instrucao": "03 00 00       GetNamedProperty a0, [0:\"pinosDosFunisPerto\"], FBV[0]"
+            },
+            {
+              "offset": 28,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 809,
+              "instrucao": "e3 08 0a       GetIterator r22, FBV[8], FBV[10]"
+            },
+            {
+              "offset": 419,
+              "tier": "MAGLEV",
+              "motivo": "wrong instance type",
+              "n": 1,
+              "linha": 813,
+              "instrucao": "dd 07 38       GetNamedProperty r28, [7:\"pino\"], FBV[56]"
+            },
+            {
+              "offset": 435,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for object literal",
+              "n": 1,
+              "linha": 814,
+              "instrucao": "0d 3a 29       CreateObjectLiteral [13:0x1d7658a40939 <ObjectBoilerplateDescription[6]>], FBV[58], #29"
+            },
+            {
+              "offset": 477,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 814,
+              "instrucao": "04 0c 46       SetNamedProperty a1, [12:\"semGiro\"], FBV[70]"
+            },
+            {
+              "offset": 721,
+              "tier": "TURBOFAN_JS",
+              "motivo": "wrong map",
+              "n": 1,
+              "linha": 821,
+              "instrucao": "f7 06 60       GetNamedProperty r2, [6:\"funil\"], FBV[96]"
+            },
+            {
+              "offset": 779,
+              "tier": "MAGLEV",
+              "motivo": "Insufficient type feedback for object literal",
+              "n": 1,
+              "linha": 823,
+              "instrucao": "f1 01 7f       GetNamedProperty r8, [1:\"x\"], FBV[127]"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
