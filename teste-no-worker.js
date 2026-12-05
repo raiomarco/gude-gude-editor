@@ -87,7 +87,6 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
   };
   let numeros, emVoo = 0, naFila = 0, largarDepois = null, podeMandar = false, abriu = false;
   let cortes = [];
-  let ultimoPasso = -1, ultimaFracao = 0;
   let resolver, rejeitar;
   const pronto = new Promise((ok, falha) => { resolver = ok; rejeitar = falha; });
   const motor = {
@@ -110,13 +109,10 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
       cortes.push({ depois: naFila, ids: [...ids] });
       mandar();
     },
-    fracao(resto, lenta) {
-      // O desenho já usa o passo anterior e o atual do retrato. Dá mais
-      // um passo de folga para ele voltar (a 20%, só 1/5 de passo).
-      const f = Math.max(0, Math.min(1, resto + emVoo + naFila - (lenta ? 0.2 : 1)));
-      ultimaFracao = ultimoPasso === sim.passos ? Math.max(f, ultimaFracao) : f;
-      ultimoPasso = sim.passos;
-      return ultimaFracao;
+    fracao(resto) {
+      // Quando o retrato chega, usa a mesma interpolação do modo local.
+      // Se falta um passo, o retrato atual só alcança a posição já conhecida.
+      return Math.min(1, resto + emVoo + naFila);
     },
     fechar() {
       if (estado.atual?.rodada !== rodada) return;

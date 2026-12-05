@@ -471,7 +471,7 @@ function desenharQuadroDoTeste(agora) {
       medirLentidao(performance.now() - inicio);
     }
     const resto = teste.acumulado / PASSO;
-    const fracao = teste.motor ? teste.motor.fracao(resto, teste.lenta) : resto;
+    const fracao = teste.motor ? teste.motor.fracao(resto) : resto;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     if (teste.modo === "3d") {
       if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
