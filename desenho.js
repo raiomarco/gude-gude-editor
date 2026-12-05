@@ -672,6 +672,7 @@ function preparar(d) {
   const caixaDe = (pts) => { let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity; for (const [x, y] of pts) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); } return { x1, y1, x2, y2 }; };
   d.caixasDosPisos = pisos.map(caixaDe);
   d.caixasDosObstaculos = (pista.obstaculos || []).map(caixaDe);
+  d.indiceDaPlataforma = null;
   // onde há plataforma (com a lateral e a beirada): fora disso, ladrilho vazio
   const folga = v.plataforma * (1 + v.lateral + v.camera) + BEIRADA + ESPESSURA + 60;
   d.caixaDaPlataforma = { x1: pista.caixa.x1 - folga, y1: pista.caixa.y1 - folga, x2: pista.caixa.x2 + folga, y2: pista.caixa.y2 + folga };
@@ -1378,6 +1379,46 @@ function desenharCanosDosFunis(ctx, d, janela, alto) {
     }
   }
 }
+// 04/12: no zoom, cada ladrilho procurava peças na pista inteira.
+// As caixas pulam os trechos distantes e mantêm a ordem das emendas.
+function indiceDeCaixas(caixas) {
+  function montar(de, ate) {
+    if (de === ate) return null;
+    const meio = (de + ate) >>> 1;
+    const esquerda = ate - de > 16 ? montar(de, meio) : null;
+    const direita = esquerda ? montar(meio, ate) : null;
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    const juntar = (q) => {
+      x1 = Math.min(x1, q.x1); y1 = Math.min(y1, q.y1);
+      x2 = Math.max(x2, q.x2); y2 = Math.max(y2, q.y2);
+    };
+    if (esquerda) { juntar(esquerda); juntar(direita); }
+    else for (let i = de; i < ate; i++) juntar(caixas[i]);
+    return { x1, y1, x2, y2, de, ate, esquerda, direita };
+  }
+  const raiz = montar(0, caixas.length);
+  return (janela, folga, fica, blocos) => {
+    const indices = [];
+    const toca = (q) => perto(janela, q.x1, q.y1, q.x2, q.y2, folga);
+    function visitar(no) {
+      if (!no || !toca(no)) return;
+      if (no.esquerda) { visitar(no.esquerda); visitar(no.direita); }
+      else for (let i = no.de; i < no.ate; i++) if (toca(caixas[i]) && fica(blocos, i)) indices.push(i);
+    }
+    visitar(raiz);
+    return indices;
+  };
+}
+function indiceDaPlataforma(d) {
+  const P = d.pista;
+  return d.indiceDaPlataforma ||= {
+    pisos: indiceDeCaixas(d.caixasDosPisos),
+    paredes: indiceDeCaixas(P.paredes.map(([a, b, c, e]) =>
+      ({ x1: Math.min(a, c), y1: Math.min(b, e), x2: Math.max(a, c), y2: Math.max(b, e) }))),
+    obstaculos: indiceDeCaixas(d.caixasDosObstaculos),
+    postes: indiceDeCaixas((P.postes || []).map(([x, y, r]) => ({ x1: x - r, y1: y - r, x2: x + r, y2: y + r }))),
+  };
+}
 function desenharPlataforma(d, ctx, zoom, pula, janela) {
   const { pista, visual: v, paleta: p } = d;
   const vx = -v.lateral, vy = -v.camera, alto = (h2) => [vx * h2, vy * h2];
@@ -1388,13 +1429,16 @@ function desenharPlataforma(d, ctx, zoom, pula, janela) {
   // (QUEDA DE BLOCOS: o que caiu não entra — sem chão, lateral, paredes, sombra)
   const fora = d.semBlocos && d.semBlocos.size ? d.semBlocos : null, so = d.soBloco;
   const fica = so !== undefined ? (lista, i) => !!lista && lista[i] === so : (lista, i) => !fora || !lista || !fora.has(lista[i]);
-  const filtra = janela || fora || so !== undefined;
-  const pisos = filtra ? d.pisos.filter((_, i) => fica(pista.blocoDoPiso, i) && (!janela || perto(janela, d.caixasDosPisos[i].x1, d.caixasDosPisos[i].y1, d.caixasDosPisos[i].x2, d.caixasDosPisos[i].y2, f))) : d.pisos;
-  const indicesDasParedes = [];
-  pista.paredes.forEach((q, i) => { if (fica(pista.blocoDaParede, i) && (!janela || perto(janela, q[0], q[1], q[2], q[3], f))) indicesDasParedes.push(i); });
-  const paredes = filtra ? indicesDasParedes.map((i) => pista.paredes[i]) : pista.paredes;
-  const obstaculos = filtra ? (pista.obstaculos || []).filter((_, i) => fica(pista.blocoDoObstaculo, i) && (!janela || perto(janela, d.caixasDosObstaculos[i].x1, d.caixasDosObstaculos[i].y1, d.caixasDosObstaculos[i].x2, d.caixasDosObstaculos[i].y2, f))) : pista.obstaculos;
-  const postes = filtra ? (pista.postes || []).filter(([x, y, r], i) => fica(pista.blocoDoPoste, i) && (!janela || perto(janela, x - r, y - r, x + r, y + r, f))) : pista.postes || [];
+  const filtra = fora || so !== undefined;
+  const indice = janela && indiceDaPlataforma(d);
+  const selecionar = (pecas, blocos, buscar) => indice ? buscar(janela, f, fica, blocos).map(i => pecas[i])
+    : filtra ? pecas.filter((_, i) => fica(blocos, i)) : pecas;
+  const indicesDasParedes = indice ? indice.paredes(janela, f, fica, pista.blocoDaParede) : [];
+  if (!indice) pista.paredes.forEach((_, i) => { if (fica(pista.blocoDaParede, i)) indicesDasParedes.push(i); });
+  const pisos = selecionar(d.pisos, pista.blocoDoPiso, indice?.pisos);
+  const paredes = indice || filtra ? indicesDasParedes.map(i => pista.paredes[i]) : pista.paredes;
+  const obstaculos = selecionar(pista.obstaculos || [], pista.blocoDoObstaculo, indice?.obstaculos);
+  const postes = selecionar(pista.postes || [], pista.blocoDoPoste, indice?.postes);
   // A lateral da plataforma (a espessura, em degradê: mais escura embaixo),
   // um fio de luz na borda e o piso por cima
   if (!pula.has("lateral")) for (let i = 4; i >= 1; i--) {
