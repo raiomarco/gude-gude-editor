@@ -875,7 +875,7 @@ export function liberarDesenho(d) {
   if (d.fotos) { for (const f of d.fotos.values()) zerar(f && f.canvas); d.fotos.clear(); }
   if (d.topos) { for (const c of d.topos.values()) zerar(c); d.topos.clear(); }
 }
-export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antesDasBolinhas = null) {
+export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antesDasBolinhas = null, camada = null) {
   const { pista, visual: v, paleta: p, L } = d;
   // (só para medir o custo de cada parte: d.pular = Set de nomes; vazio = tudo)
   const pula = d.pular || NADA;
@@ -1022,17 +1022,29 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     for (const b of destaques) d.soltas.get(b).mostrado = true;
   }
   for (const v of voando) if (vaoCair.has(v[0])) desenharVoando(v[0], v[1], v[2], true);
+  let atlas;
+  if (camada) {
+    camada.iniciar(cam, z);
+    // No zoom em que o Canvas 2D usa os adesivos diretamente, o spike amplia um atlas de 2×.
+    atlas = atlasDasBolinhas(d, Math.min(z, 2));
+    camada.prepararAtlas(atlas, sc.canvas, brilhoDeSub);
+  }
   for (const [bs, x, y, esc] of vivas) {
     if (d.voltando.has(bs.id)) continue;   // (reaparecendo: sem a sombra até voltar)
-    if (esc === 1) ctx.drawImage(sc.canvas, x + sc.x0, y + sc.y0, sc.w, sc.h);
+    if (camada) camada.sombra(x + sc.x0 * esc, y + sc.y0 * esc, sc.w * esc, sc.h * esc);
+    else if (esc === 1) ctx.drawImage(sc.canvas, x + sc.x0, y + sc.y0, sc.w, sc.h);
     else ctx.drawImage(sc.canvas, x + sc.x0 * esc, y + sc.y0 * esc, sc.w * esc, sc.h * esc);
   }
   const pulso = 0.6 + 0.4 * Math.sin(agora / 250), [bx, by] = alto(RAIO);
-  const atlas = d.direto ? null : atlasDasBolinhas(d, z);
+  if (!camada) atlas = d.direto ? null : atlasDasBolinhas(d, z);
   // FUNIL 3D: quem acabou de chegar no buraco afunda nele e some
   for (const b of caindoNoBuraco) {
     const f = b.tubo.funil, t = Math.min(1, (sim.passos + fracao - b.tubo.inicio) / 16), [hx, hy] = alto(-14 * t);
     const x = b.tubo.de[0] + (f.centro[0] - b.tubo.de[0]) * t + hx + bx * 0.8, y = b.tubo.de[1] + (f.centro[1] - b.tubo.de[1]) * t + hy + by * 0.8, r = RAIO * 0.8 * (1 - 0.6 * t);
+    if (camada) {
+      camada.sprite(x, y, atlas.meio * r / RAIO, quadroDoAtlas(b.g || 0), atlas.linha[b.skin] ?? 0, 1 - t, 0, 0);
+      continue;
+    }
     ctx.globalAlpha = 1 - t;
     ctx.save(); ctx.translate(x, y); ctx.rotate(b.g || 0); ctx.drawImage(adesivoDaSkin(b.skin), -r, -r, r * 2, r * 2); ctx.restore();
     ctx.drawImage(luzDaBolinha, x - r, y - r, r * 2, r * 2);
@@ -1057,13 +1069,13 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     const x = x0 + bx * esc + qx, y = y0 + by * esc + qy, R = RAIO * esc;
     let volta = 1;   // (CHOQUE NO AR: previu cair e ficou — reaparece aos poucos)
     if (d.voltando.has(b.id)) { volta = Math.max(0, (agoraF - d.voltando.get(b.id) - 10) / 18); if (volta >= 1) { d.voltando.delete(b.id); volta = 1; } else if (volta <= 0) continue; }
-    if (b.skin === 5) {   // (o brilho da skin 5, piscando; na cor do dono — ver pintarBrilhoDeSub)
+    if (!camada && b.skin === 5) {   // (o brilho da skin 5, piscando; na cor do dono — ver pintarBrilhoDeSub)
       const r = R * RAIO_DO_BRILHO;
       ctx.globalAlpha = pulso * volta;
       ctx.drawImage(brilhoDeSub, x - r, y - r, r * 2, r * 2);
       ctx.globalAlpha = 1;
     }
-    ctx.globalAlpha = volta;
+    if (!camada) ctx.globalAlpha = volta;
     let a = 0;
     if (v.giro === "motor") {
       let dg = b.g - b.ag;
@@ -1072,7 +1084,12 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     }
     if (atlas) {
       // a skin já girada com a luz por cima (a mesma composição de antes)
-      const f = ((Math.round((a / (2 * Math.PI)) * GIROS) % GIROS) + GIROS) % GIROS, skin = atlas.linha[b.skin] ?? 0;
+      const f = quadroDoAtlas(a), skin = atlas.linha[b.skin] ?? 0;
+      if (camada) {
+        const halo = b.skin === 5 ? R * RAIO_DO_BRILHO : 0;
+        camada.sprite(x, y, atlas.meio * esc, f, skin, volta, halo, pulso * volta);
+        continue;
+      }
       ctx.drawImage(atlas.canvas, (f % atlas.colunas) * atlas.s, (skin * atlas.linhas + Math.floor(f / atlas.colunas)) * atlas.s, atlas.s, atlas.s,
                     x - atlas.meio * esc, y - atlas.meio * esc, atlas.lado * esc, atlas.lado * esc);
       continue;
@@ -1084,6 +1101,14 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       ctx.restore();
     } else ctx.drawImage(adesivo, x - R, y - R, R * 2, R * 2);
     ctx.drawImage(luzDaBolinha, x - R, y - R, R * 2, R * 2);
+  }
+  if (camada) {
+    camada.desenhar();
+    // Chegadas, mortes, topos, canhões e a frente dos portais precisam
+    // continuar cobrindo a camada WebGL. Os voos mantêm seus passes no 2D.
+    const transformacao = ctx.getTransform();
+    ctx = camada.primeiroPlano;
+    ctx.setTransform(transformacao);
   }
   ctx.globalAlpha = 1;
   // QUEM CHEGOU some num "fade out" rápido (pedido do usuário, 28/11), andando
@@ -2114,6 +2139,7 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
 // Refeito quando o tamanho na tela muda ou uma imagem de skin chega. Muito
 // de perto (bolinha com mais de 48 px), volta ao jeito direto.
 const GIROS = 128, SKINS_DO_ATLAS = [1, 2, 3, 4, 5], LIMITE_DE_ATLAS = 2;
+const quadroDoAtlas = a => ((Math.round((a / (2 * Math.PI)) * GIROS) % GIROS) + GIROS) % GIROS;
 function atlasDasBolinhas(d, z) {
   const s = Math.ceil(RAIO * 2 * z) + 2;
   if (s > 48) return null;

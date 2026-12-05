@@ -25,6 +25,7 @@ import { VERSAO_DO_JOGO } from "./versao.js";
 import { chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
 import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
 import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+import { criarCamadaDasBolinhas } from "./bolinhas-webgl.js";
 import { abrirMotorDoTeste } from "./teste-no-worker.js";
 import { CORES } from "./bolinhas.js";
 // (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
@@ -157,6 +158,12 @@ const teste = { sim: null, motor: null, vez: 0, pista: null, desenho: null, def:
 const tela = $("teste-tela");
 let ctx = tela.getContext("2d");
 window.testeDoEditor = teste;   // (para conferir nos testes: só leitura)
+const opcoesDoSpike = new URLSearchParams(location.search);
+const limiteDoTeste = opcoesDoSpike.get("spike5000") === "1" ? 5000 : 1000;
+const quantasNoCampo = () => Math.max(10, Math.min(limiteDoTeste, Math.round(Number($("teste-quantas").value) || 200)));
+$("teste-quantas").max = limiteDoTeste;
+let camadaBolinhas;
+let usarWebGL = opcoesDoSpike.get("bolinhas") === "gl";
 const querWorker = new URLSearchParams(location.search).get("worker") === "1" && typeof Worker === "function";
 const largouNoTeste = () => teste.motor ? teste.motor.largou : teste.sim?.largou;
 // CHECKPOINT (01/12, igual ao do programa): com a bandeira do editor, o teste
@@ -170,10 +177,12 @@ function aoTestar(def, aoVoltar, montada) {
   if (typeof globalThis.WebAssembly?.instantiate !== "function")
     return "O navegador está sem WebAssembly. Para testar, abra o editor no Chrome ou no Safari.";
   const chave = chaveDaMontagem(def);
-  if (chave === null || chave !== chaveDaPistaDoTeste) {
-    const analise = chave !== null && montada?.chave === chave ? montada.analise : montarPista(def, { quantas: 1000 });
+  const capacidade = Math.max(1000, quantasNoCampo());
+  if (chave === null || chave !== chaveDaPistaDoTeste || capacidade !== teste.capacidade) {
+    const analise = capacidade === 1000 && chave !== null && montada?.chave === chave ? montada.analise : montarPista(def, { quantas: capacidade });
     if (!podeTestar(analise)) return (analise.erros.find((e) => !e.semFinal) || analise.erros[0] || { texto: "A pista tem um problema." }).texto;
     teste.pista = analise.pista;
+    teste.capacidade = capacidade;
     chaveDaPistaDoTeste = chave;
   }
   teste.def = def; teste.voltar = aoVoltar; teste.desenho = null;
@@ -245,10 +254,17 @@ async function recomecar(manterCamera = false, semente = 100000000 + Math.floor(
 }
 async function montarSimulacaoDoTeste(manterCamera, semente, vez) {
   if (!noCheckpoint() && $("teste-quantas").disabled) { $("teste-quantas").disabled = false; $("teste-quantas").value = $("teste-quantas").dataset.antes || 200; }   // (voltou para o Início: o número de antes)
-  const quantas = noCheckpoint() ? BOLINHAS_NO_CHECKPOINT : Math.max(10, Math.min(1000, Math.round(Number($("teste-quantas").value) || 200)));
+  const quantas = noCheckpoint() ? BOLINHAS_NO_CHECKPOINT : quantasNoCampo();
   const campo = $("teste-quantas");
   if (noCheckpoint()) { if (!campo.disabled) campo.dataset.antes = campo.value; campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true; }
   else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
+  const capacidade = Math.max(1000, quantas);
+  if (!noCheckpoint() && capacidade !== teste.capacidade) {
+    teste.pista = montarPista(teste.def, { quantas: capacidade }).pista;
+    teste.capacidade = capacidade;
+    teste.desenho = null;
+    if (!manterCamera) verPistaToda();
+  }
   const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
   const opcoes = { quantas, semente, lugares };
   let sim;
@@ -296,6 +312,7 @@ function sairDoTeste() {
   cancelAnimationFrame(teste.quadro);
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
   fecharSimulacao();
+  camadaBolinhas?.ocultar();
   situacaoDoTeste("");
   $("teste-externo").hidden = true;
   const voltar = teste.voltar; teste.voltar = null;
@@ -468,6 +485,7 @@ function medirLentidao(ms) {
 }
 function desenharQuadroDoTeste(agora) {
   if (!teste.sim) {   // (a física ainda carregando: só a pista, sem bolinhas)
+    camadaBolinhas?.ocultar();
     if (teste.pista) { const dpr = Math.min(2, window.devicePixelRatio || 1); desenharSimples(SIM_VAZIO, 0, dpr, agora); desenharBandeirasDoTeste(SIM_VAZIO, dpr); }
     return;
   }
@@ -501,21 +519,18 @@ function desenharQuadroDoTeste(agora) {
     const resto = teste.acumulado / PASSO;
     const fracao = teste.motor ? teste.motor.fracao(resto, teste.lenta) : resto;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    if (teste.modo === "3d") {
-      try {
-        if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
-        desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
-      } catch (e) {
-        teste.desenho = null;
-        escolherModoDoTeste("simples");
-        tela.width = tela.width;   // (limpa o recorte e a pilha do quadro que falhou)
-        conferirCanvasDoTeste();
-        mostrarAviso3d(`Continuando em 2D. O teste não conseguiu desenhar em 3D: ${motivoDoErro(e)}`);
-        console.error("TESTE 3D:", e);
-      }
+    try {
+      desenharVistaDoTeste(sim, fracao, dpr, agora);
+    } catch (e) {
+      if (teste.modo !== "3d") throw e;
+      teste.desenho = null;
+      escolherModoDoTeste("simples");
+      tela.width = tela.width;   // (limpa o recorte e a pilha do quadro que falhou)
+      conferirCanvasDoTeste();
+      mostrarAviso3d(`Continuando em 2D. O teste não conseguiu desenhar em 3D: ${motivoDoErro(e)}`);
+      console.error("TESTE 3D:", e);
+      desenharVistaDoTeste(sim, fracao, dpr, agora);
     }
-    if (teste.modo === "simples") desenharSimples(sim, fracao, dpr, agora);
-    desenharBandeirasDoTeste(sim, dpr);
     // (o placar: só ícone + número; o nome de cada um fica na dica)
     $("teste-chegaram").textContent = sim.chegaram.length;
     $("teste-cairam").textContent = sim.sairam.length;
@@ -523,18 +538,40 @@ function desenharQuadroDoTeste(agora) {
     $("teste-tempo").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   }
 }
+export function desenharVistaDoTeste(sim, fracao, dpr, agora) {
+  function desenhar(camada) {
+    if (teste.modo === "3d") {
+      teste.desenho ??= criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
+      desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora, null, camada);
+    } else desenharSimples(sim, fracao, dpr, agora, camada);
+    desenharBandeirasDoTeste(sim, dpr, camada?.primeiroPlano || ctx);
+  }
+  if (usarWebGL) {
+    try {
+      camadaBolinhas ??= criarCamadaDasBolinhas(tela);
+      if (camadaBolinhas && !camadaBolinhas.gl.isContextLost()) {
+        desenhar(camadaBolinhas);
+        return;
+      }
+    } catch (e) { console.warn("Spike das bolinhas WebGL:", e); }
+    usarWebGL = false;
+    camadaBolinhas?.ocultar();
+    tela.width = tela.width;
+  }
+  desenhar(null);
+}
 function bandeirasDoTeste(sim) {
   if (!(teste.checkpoints || []).length || !sim || sim.largou) return [];
   const q = teste.pista.porteira, v = teste.pista.vistaDaLargada, inicio = q ? [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2] : v ? [(v.x1 + v.x2) / 2, (v.y1 + v.y2) / 2] : [0, 0];
   return [{ qual: -1, p: inicio, nome: "Início", acesa: teste.comeco < 0 }, ...teste.checkpoints.map((p, i) => ({ qual: i, p, nome: String(i + 1), acesa: teste.comeco === i }))];
 }
 const naTelaDoTeste = (x, y) => [(x - teste.cam.x) * teste.cam.zoom + innerWidth / 2, (y - teste.cam.y) * teste.cam.zoom + innerHeight / 2];
-function desenharBandeirasDoTeste(sim, dpr) {
+function desenharBandeirasDoTeste(sim, dpr, pincel = ctx) {
   const lista = bandeirasDoTeste(sim);
   if (!lista.length) return;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  for (const b of lista) { const [sx, sy] = naTelaDoTeste(...b.p); desenharBandeira(ctx, sx, sy, b.acesa ? (b.qual < 0 ? "#22c55e" : "#f59e0b") : "rgba(148, 163, 184, 0.75)", b.nome, b.acesa); }
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  pincel.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (const b of lista) { const [sx, sy] = naTelaDoTeste(...b.p); desenharBandeira(pincel, sx, sy, b.acesa ? (b.qual < 0 ? "#22c55e" : "#f59e0b") : "rgba(148, 163, 184, 0.75)", b.nome, b.acesa); }
+  pincel.setTransform(1, 0, 0, 1, 0, 0);
 }
 function bandeiraNoTeste(cx, cy) {
   for (const b of bandeirasDoTeste(teste.sim)) { const [sx, sy] = naTelaDoTeste(...b.p); if (cx >= sx - 12 && cx <= sx + 70 && cy >= sy - 70 && cy <= sy + 10) return b.qual; }
@@ -542,7 +579,7 @@ function bandeiraNoTeste(cx, cy) {
 }
 // SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
 const camadasDoTeste = fazerCamadas();
-function desenharSimples(sim, fracao, dpr, agora) {
+function desenharSimples(sim, fracao, dpr, agora, camada = null) {
   const p = teste.pista, paleta = paletaDoTema(p.tema), cam = teste.cam, z = cam.zoom * dpr, w = tela.width, h = tela.height;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
@@ -608,6 +645,7 @@ function desenharSimples(sim, fracao, dpr, agora) {
   // (as do chão JUNTAS POR COR: um preenchimento por cor, não um por bolinha —
   // 03/12, teste leve; quem está no pulinho vem por cima, com a sombra)
   const voando = [], pulando = [], porCor = new Map();
+  if (camada) camada.iniciar(cam, z, !sim.largou && (teste.checkpoints || []).length > 0);
   for (const b of sim.bolinhas) {
     if (!b.viva || b.tubo) continue;
     const x = b.ax + (b.x - b.ax) * fracao, y = b.ay + (b.y - b.ay) * fracao;
@@ -616,12 +654,27 @@ function desenharSimples(sim, fracao, dpr, agora) {
     const hq = b.quique ? alturaDoQuique(sim, b, fracao) * 0.9 : 0;
     if (hq) { pulando.push([b, x, y, hq]); continue; }
     const cor = CORES[b.skin] || CORES[1];
+    if (camada) {
+      if (Math.abs(x - cam.x) * z > w / 2 + RAIO * z + 1 || Math.abs(y - cam.y) * z > h / 2 + RAIO * z + 1) continue;
+      if (!porCor.has(cor)) porCor.set(cor, []);
+      porCor.get(cor).push(x, y);
+      continue;
+    }
     let g = porCor.get(cor);
     if (!g) porCor.set(cor, (g = new Path2D()));
     g.moveTo(x + RAIO, y); g.arc(x, y, RAIO, 0, Math.PI * 2);
   }
-  for (const [cor, g] of porCor) { ctx.fillStyle = cor; ctx.fill(g); }
+  for (const [cor, g] of porCor) {
+    if (camada) {
+      for (let i = 0; i < g.length; i += 2) camada.circulo(g[i], g[i + 1], RAIO, cor);
+    } else { ctx.fillStyle = cor; ctx.fill(g); }
+  }
   for (const [b, x, y, hq] of pulando) {
+    if (camada) {
+      camada.circulo(x, y, RAIO, "#000000", 0.25);
+      camada.circulo(x, y - hq, RAIO, CORES[b.skin] || CORES[1]);
+      continue;
+    }
     ctx.fillStyle = "rgba(0, 0, 0, 0.25)"; ctx.beginPath(); ctx.arc(x, y, RAIO, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = CORES[b.skin] || CORES[1];
     ctx.beginPath(); ctx.arc(x, y - hq, RAIO, 0, Math.PI * 2); ctx.fill();
@@ -629,10 +682,16 @@ function desenharSimples(sim, fracao, dpr, agora) {
   for (const [b, x, y] of voando) {
     const { h, arco } = alturaNoAr(sim, b, fracao), f = Math.min(1, arco / Math.max(1, b.voo.altura || 120));
     const sobe = h * 0.9;   // (a altura da física: canhão, pulinho da parede ou queda depois de um choque no ar)
+    if (camada) {
+      camada.circulo(x, y, RAIO, "#000000", 0.25);
+      camada.circulo(x, y - sobe, RAIO * (1 + 0.3 * f), CORES[b.skin] || CORES[1]);
+      continue;
+    }
     ctx.fillStyle = "rgba(0, 0, 0, 0.25)"; ctx.beginPath(); ctx.arc(x, y, RAIO, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = CORES[b.skin] || CORES[1];
     ctx.beginPath(); ctx.arc(x, y - sobe, RAIO * (1 + 0.3 * f), 0, Math.PI * 2); ctx.fill();
   }
+  camada?.desenhar();
 }
 
 // ---------- Começar ----------
