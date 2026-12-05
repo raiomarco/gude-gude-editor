@@ -1,0 +1,29 @@
+--- a/editor.js
++++ b/editor.js
+@@ -866,5 +866,18 @@
+ // ---------- Mexer nos blocos ----------
+ const blocoPorId = (id) => rascunho.blocos.find((b) => b.id === id);
+-const infoDe = (id) => (analise && analise.pista ? analise.pista.blocos.find((b) => b.id === id) : null);
++// Cada montagem entrega uma lista nova. O índice serve a todos os
++// quadros dessa análise e mantém a primeira ocorrência, como a busca anterior.
++const blocosIndexados = new WeakMap();
++function infoDe(id) {
++  const blocos = analise?.pista?.blocos;
++  if (!blocos) return null;
++  let porId = blocosIndexados.get(blocos);
++  if (!porId) {
++    porId = new Map();
++    for (const b of blocos) if (!porId.has(b.id)) porId.set(b.id, b);
++    blocosIndexados.set(blocos, porId);
++  }
++  return porId.get(id);
++}
+ // Os encaixes de agora: [quem sai, quem entra, saída, entrada] (a DIVISÃO
+ // tem 2 saídas e a JUNÇÃO 2 entradas)
+@@ -3115,5 +3128,5 @@
+     if (p.vistaDaLargada) { /* (a caixa da largada já é piso) */ }
+     const destacar = (id, cor, linha) => {
+-      const b = p.blocos.find((x) => x.id === id);
++      const b = infoDe(id);
+       if (!b) return;
+       // (todos os pedaços no MESMO sentido: pedaços em sentidos opostos se
