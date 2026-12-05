@@ -2892,7 +2892,8 @@ function caminhoComCortes(pecas, donos, inserir) {
   const folhas = [], porDono = new Map(), vazio = new Path2D();
   for (let i = 0; i < pecas.length;) {
     const de = i, dono = donos[i];
-    do { i++; } while (i < pecas.length && donos[i] === dono);
+    // Limita o trabalho de uma folha, mesmo num bloco com muitas peças.
+    do { i++; } while (i < pecas.length && i - de < 128 && donos[i] === dono);
     const folha = { de, ate: i, original: null, caminho: null, pai: null };
     if (!porDono.has(dono)) porDono.set(dono, []);
     porDono.get(dono).push(folha);
@@ -2910,17 +2911,18 @@ function caminhoComCortes(pecas, donos, inserir) {
     return no;
   }
   const raiz = folhas.length ? montar(0, folhas.length, null) : null;
+  function prepararFolha(folha) {
+    if (!folha.original) {
+      folha.original = new Path2D();
+      for (let i = folha.de; i < folha.ate; i++) inserir(folha.original, pecas[i]);
+    }
+    return folha.original;
+  }
   function juntar(no) {
     if (no.caminho) return no.caminho;
     // A primeira montagem já conhece o corte. As folhas caídas só ganham
     // Path2D se voltarem e nenhum antepassado é montado duas vezes no corte.
-    if (!no.esquerda) {
-      if (!no.original) {
-        no.original = new Path2D();
-        for (let i = no.de; i < no.ate; i++) inserir(no.original, pecas[i]);
-      }
-      return no.caminho = no.original;
-    }
+    if (!no.esquerda) return no.caminho = prepararFolha(no);
     const esquerda = juntar(no.esquerda), direita = juntar(no.direita);
     if (esquerda === vazio) return no.caminho = direita;
     if (direita === vazio) return no.caminho = esquerda;
@@ -2928,7 +2930,7 @@ function caminhoComCortes(pecas, donos, inserir) {
     caminho.addPath(direita);
     return no.caminho = caminho;
   }
-  return (caiu, voltou) => {
+  function atualizar(caiu, voltou) {
     function trocar(dono, retirar) {
       for (const folha of porDono.get(dono) || []) {
         folha.caminho = retirar ? vazio : folha.original;
@@ -2938,16 +2940,31 @@ function caminhoComCortes(pecas, donos, inserir) {
     for (const id of caiu) trocar(id, true);
     for (const id of voltou) trocar(id, false);
     return raiz ? juntar(raiz) : vazio;
-  };
+  }
+  let proxima = 0;
+  function adiantar(ate) {
+    while (proxima < folhas.length && performance.now() < ate) prepararFolha(folhas[proxima++]);
+    return proxima === folhas.length;
+  }
+  return { atualizar, adiantar };
 }
 
-export function prepararRecorteDoSimples(pista) {
+export function prepararRecorteDoSimples(pista, agendar) {
   const tipos = [
     ["pisos", "blocoDoPiso", porPiso],
     ["paredes", "blocoDaParede", porParede],
     ["postes", "blocoDoPoste", porPoste],
   ].map(([tipo, dono, inserir]) => ({ tipo, dono, caminho: caminhoComCortes(pista[tipo], pista[dono], inserir) }));
   const obstaculos = pista.obstaculos.map(caminhoDoObstaculo);
+  if (agendar) {
+    let tipo = 0;
+    function adiantar(prazo) {
+      const ate = performance.now() + Math.min(2, prazo.timeRemaining());
+      while (tipo < tipos.length && tipos[tipo].caminho.adiantar(ate)) tipo++;
+      if (tipo < tipos.length) agendar(adiantar);
+    }
+    agendar(adiantar);
+  }
   let anteriores = new Set(), atual = pista;
   return (caidos) => {
     if (!caidos) caidos = new Set();
@@ -2960,7 +2977,7 @@ export function prepararRecorteDoSimples(pista) {
     const recorte = { ...pista }, caminhos = {};
     for (const { tipo, dono, caminho } of tipos) {
       recorte[tipo] = pista[tipo].filter((_, i) => !caidos.has(pista[dono][i]));
-      caminhos[tipo] = caminho(caiu, voltou);
+      caminhos[tipo] = caminho.atualizar(caiu, voltou);
     }
     recorte.obstaculos = pista.obstaculos.filter((_, i) => !caidos.has(pista.blocoDoObstaculo[i]));
     caminhos.obstaculos = obstaculos.filter((_, i) => !caidos.has(pista.blocoDoObstaculo[i]));

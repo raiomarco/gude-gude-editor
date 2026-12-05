@@ -455,12 +455,22 @@ const camadasDoTeste = fazerCamadas();
 const recortesDoSimples = new WeakMap();
 function pistaDoSimples(sim) {
   const pista = teste.pista;
-  if (!sim.blocosCaidos) return pista;
+  if (sim === SIM_VAZIO) return pista;
   let recorte = recortesDoSimples.get(sim);
   if (recorte?.pista !== pista) {
-    recorte = { pista, atualizar: prepararRecorteDoSimples(pista) };
+    recorte = { pista, atualizar: null };
     recortesDoSimples.set(sim, recorte);
+    if (!sim.blocosCaidos?.size && typeof requestIdleCallback === "function") {
+      const agendar = (preparar) => requestIdleCallback((prazo) => {
+        if (teste.sim === sim && teste.pista === pista && teste.modo === "simples" && !sim.blocosCaidos?.size) preparar(prazo);
+      });
+      // Adianta as folhas entre quadros. O último trecho fica para o corte
+      // se ele chegar antes de haver tempo ocioso suficiente.
+      agendar(() => { recorte.atualizar ||= prepararRecorteDoSimples(pista, agendar); });
+    }
   }
+  if (!sim.blocosCaidos || (!recorte.atualizar && !sim.blocosCaidos.size)) return pista;
+  recorte.atualizar ||= prepararRecorteDoSimples(pista);
   return recorte.atualizar(sim.blocosCaidos);
 }
 function desenharSimples(sim, fracao, dpr, agora) {
