@@ -396,7 +396,12 @@ function atualizarRampaDoLadrilho(cache, normal, pontas, T, w, h) {
 
 function desenharRampa(ctx, pista, indices, pisos, ladrilho, cache) {
   if (!indices.length) return;
-  const { normal, pontas } = selecionarRampa(pista, indices);
+  let selecao = cache?.selecao;
+  if (!selecao || !mesmasPecas(selecao.indices, indices)) {
+    selecao = { indices, ...selecionarRampa(pista, indices) };
+    if (cache) cache.selecao = selecao;
+  }
+  const { normal, pontas } = selecao;
   // A sombra vai numa CAMADA à parte (branca = sem sombra), que depois é
   // multiplicada no chão: assim dá para apagá-la num degradê nas pontas
   const W = ctx.canvas.width, H = ctx.canvas.height, T = ctx.getTransform();
@@ -476,7 +481,7 @@ function desenharRampa(ctx, pista, indices, pisos, ladrilho, cache) {
   // na fresta entre dois blocos colados (a ponte colada na Divisão, 29–30/11)
   const m = telas.chao.getContext("2d");
   m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H);
-  m.setTransform(T); encherPiso(m, pisos, "#000");
+  m.setTransform(T); encherPiso(m, pisos, "#000", cache?.piso.caminho);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "destination-in";
   g.drawImage(telas.chao, 0, 0);
   ctx.save();
@@ -690,6 +695,9 @@ function prepararTexturas(d, v) {
 // ---------- Caminhos ----------
 function caminhoDosPisos(g, pisos) {
   g.beginPath();
+  porPisos(g, pisos);
+}
+function porPisos(g, pisos) {
   for (const p of pisos) { g.moveTo(...p[0]); for (let i = 1; i < p.length; i++) g.lineTo(...p[i]); g.closePath(); }
 }
 function caminhoDasParedes(g, paredes, dx = 0, dy = 0) {
@@ -697,10 +705,12 @@ function caminhoDasParedes(g, paredes, dx = 0, dy = 0) {
   for (const [x1, y1, x2, y2] of paredes) { g.moveTo(x1 + dx, y1 + dy); g.lineTo(x2 + dx, y2 + dy); }
 }
 // O piso "aumentado" (passa BEIRADA além do polígono): enche e contorna grosso
-function encherPiso(g, pisos, cor) {
-  caminhoDosPisos(g, pisos);
-  g.fillStyle = cor; g.fill();
-  g.strokeStyle = cor; g.lineWidth = BEIRADA * 2; g.lineJoin = "round"; g.lineCap = "round"; g.stroke();
+function encherPiso(g, pisos, cor, caminho) {
+  if (!caminho) caminhoDosPisos(g, pisos);
+  g.fillStyle = cor;
+  if (caminho) g.fill(caminho); else g.fill();
+  g.strokeStyle = cor; g.lineWidth = BEIRADA * 2; g.lineJoin = "round"; g.lineCap = "round";
+  if (caminho) g.stroke(caminho); else g.stroke();
 }
 
 // ---------- Criar o desenho de uma pista ----------
@@ -1556,6 +1566,16 @@ function indiceDaPlataforma(d) {
     postes: indiceDeCaixas((P.postes || []).map(([x, y, r]) => ({ x1: x - r, y1: y - r, x2: x + r, y2: y + r }))),
   };
 }
+const mesmasPecas = (a, b) => a.length === b.length && a.every((p, i) => p === b[i]);
+function caminhoDoPisoDoLadrilho(cache, pisos) {
+  if (!cache) return null;
+  if (!cache.piso || !mesmasPecas(cache.piso.pisos, pisos)) {
+    const caminho = new Path2D();
+    porPisos(caminho, pisos);
+    cache.piso = { pisos, caminho };
+  }
+  return cache.piso.caminho;
+}
 function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDaRampa) {
   const { pista, visual: v, paleta: p } = d;
   const vx = -v.lateral, vy = -v.camera, alto = (h2) => [vx * h2, vy * h2];
@@ -1576,30 +1596,38 @@ function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDaRampa) {
   const paredes = indice || filtra ? indicesDasParedes.map(i => pista.paredes[i]) : pista.paredes;
   const obstaculos = selecionar(pista.obstaculos || [], pista.blocoDoObstaculo, indice?.obstaculos);
   const postes = selecionar(pista.postes || [], pista.blocoDoPoste, indice?.postes);
+  const caminho = caminhoDoPisoDoLadrilho(cacheDaRampa, pisos);
   // A lateral da plataforma (a espessura, em degradê: mais escura embaixo),
   // um fio de luz na borda e o piso por cima
   if (!pula.has("lateral")) for (let i = 4; i >= 1; i--) {
     ctx.save(); ctx.translate((cx * i) / 4, (cy * i) / 4);
-    encherPiso(ctx, pisos, css(misturar(p.lateral, p.chao, (4 - i) * 0.07)));
+    encherPiso(ctx, pisos, css(misturar(p.lateral, p.chao, (4 - i) * 0.07)), caminho);
     ctx.restore();
   }
   if (!pula.has("piso")) {
-    caminhoDosPisos(ctx, pisos);
-    ctx.strokeStyle = css(misturar(p.chao, BRANCO, 0.22)); ctx.lineWidth = BEIRADA * 2 + 2.5; ctx.lineJoin = "round"; ctx.stroke();
-    encherPiso(ctx, pisos, css(p.chao));
+    if (!caminho) caminhoDosPisos(ctx, pisos);
+    ctx.strokeStyle = css(misturar(p.chao, BRANCO, 0.22)); ctx.lineWidth = BEIRADA * 2 + 2.5; ctx.lineJoin = "round";
+    if (caminho) ctx.stroke(caminho); else ctx.stroke();
+    encherPiso(ctx, pisos, css(p.chao), caminho);
   }
   // O material do piso (por cima, no mesmo contorno)
   if (!pula.has("textura")) {
   ctx.save();
-  caminhoDosPisos(ctx, pisos);
-  ctx.fillStyle = ctx.createPattern(d.texturaDoChao, "repeat"); ctx.fill();
-  ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = BEIRADA * 2; ctx.stroke();
+  if (!caminho) caminhoDosPisos(ctx, pisos);
+  ctx.fillStyle = ctx.createPattern(d.texturaDoChao, "repeat");
+  if (caminho) ctx.fill(caminho); else ctx.fill();
+  ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = BEIRADA * 2;
+  if (caminho) ctx.stroke(caminho); else ctx.stroke();
   ctx.restore();
   }
   // As sombras no piso
   const sb = d.sombrasDoPiso;
   if (!pula.has("sombras")) {
-    if (fora || so !== undefined) { ctx.save(); caminhoDosPisos(ctx, pisos); ctx.clip(); }
+    if (fora || so !== undefined) {
+      ctx.save();
+      if (caminho) ctx.clip(caminho);
+      else { caminhoDosPisos(ctx, pisos); ctx.clip(); }
+    }
     ctx.drawImage(sb.canvas, sb.x0, sb.y0, sb.w, sb.h);
     if (fora || so !== undefined) ctx.restore();
   }
