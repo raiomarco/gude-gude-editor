@@ -61,3 +61,8 @@ alterações é `externo.js`, com o [gancho da demo](bancada/gancho-original-v2.
 lados, o Testar 2D usa as camadas do chão e das paredes da v2.7 e os
 editores usam o zoom suave da rodinha. O lado otimizado também oferece o
 Worker de física.
+
+A cópia de `otimizado/` inclui a correção da queda de
+`otimizado-2.7` em `5a789e8`. A bancada `bancada/pages.mjs` passou em janela
+X11 no subcaminho local `/gude-gude-editor/`, nos quatro ensaios de medição e
+nas duas largadas ao vivo.
