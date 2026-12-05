@@ -709,10 +709,14 @@ export const caixaDaPonta = ([x, y], margem = 0) => ({ x1: x - margem, y1: y - m
 
 // As LIGAÇÕES: uma saída exatamente numa entrada de outro bloco
 // ([quem sai, quem entra, saída, entrada]).
-export function ligarBlocos(blocos, quantas = 1000) {
+export function ligarBlocos(blocos, quantas = 1000, cacheDoArrasto = null) {
   const conexoes = new Map();
   for (const b of blocos) {
-    try { conexoes.set(b.id, conexoesDoBloco(b, quantas)); } catch (erro) { /* (o erro aparece na montagem) */ }
+    try {
+      const guardada = cacheDoArrasto && atualizarFormaGuardada(cacheDoArrasto, b, quantas);
+      const c = guardada ? (guardada.conexoes ??= conexoesDoBloco(b, quantas)) : conexoesDoBloco(b, quantas);
+      conexoes.set(b.id, c);
+    } catch (erro) { /* (o erro aparece na montagem) */ }
   }
   return { conexoes, ligacoes: ligarPontas(blocos, conexoes) };
 }
@@ -771,6 +775,48 @@ export function chaveDaMontagem({ nome, tema, blocos }) {
   return exata ? chave : null;
 }
 
+// O ímã também pode esticar uma reta parada. A foto guarda os parâmetros
+// simples do editor junto com a posição, para invalidar pontas e formas.
+function atualizarFormaGuardada(cache, b, quantas) {
+  const anterior = cache.get(b), params = b.params || {};
+  if (anterior && anterior.tipo === b.tipo && anterior.id === b.id && Object.is(anterior.x, b.x)
+      && Object.is(anterior.y, b.y) && anterior.quantas === quantas) {
+    let chaves = 0, iguais = true;
+    for (const k of Object.keys(params)) {
+      chaves++;
+      if (!Object.is(anterior.params[k], params[k])) { iguais = false; break; }
+    }
+    if (iguais && chaves === anterior.chaves) return anterior;
+  }
+  const entrada = { id: b.id, tipo: b.tipo, x: b.x, y: b.y, quantas, params: { ...params }, chaves: Object.keys(params).length, conexoes: null, forma: null, largura: undefined };
+  cache.set(b, entrada);
+  return entrada;
+}
+
+function formaDaMontagem(b, quantas, largura, guardada) {
+  // Uma nova junta pode mudar a largura de entrada de uma peça parada.
+  if (guardada?.forma && Object.is(guardada.largura, largura)) return guardada.forma;
+  const g = geometriaDoBloco(b.tipo, b.params, quantas, largura);
+  const T = transformacao(b), P = T.ponto, D = T.dir;
+  const zonas = [], poligonos = new Map();
+  for (const z of g.zonas) {
+    const zona = { ...z, poligono: z.poligono.map(P), bloco: b.id };   // (bloco: a QUEDA DE BLOCOS desliga a zona junto)
+    poligonos.set(z.poligono, zona.poligono);
+    if (z.dir) zona.dir = D(z.dir);
+    if (z.centro) zona.centro = P(z.centro);
+    if (z.alvo) zona.alvo = P(z.alvo);
+    if (z.nariz) zona.nariz = { p: P(z.nariz.p), u: D(z.nariz.u), n: D(z.nariz.n) };   // (03/12: a faixa do nariz da Divisão)
+    zonas.push(zona);
+  }
+  // 02/12: quando o piso é o contorno da zona, o desenho e a física leem a
+  // mesma foto. Transforma os pontos uma vez, também depois de girar o bloco.
+  const meusPisos = g.pisos.map((q) => poligonos.get(q) || q.map(P));
+  const minhasParedes = g.paredes.map(([x1, y1, x2, y2]) => [...P([x1, y1]), ...P([x2, y2])]);
+  const forma = { g, T, zonas, pisos: meusPisos, paredes: minhasParedes, caminho: g.caminho.map(P) };
+  if (guardada) { guardada.forma = forma; guardada.largura = largura; }
+  return forma;
+}
+
 // ---------- Montar uma pista (a corrida, o editor e as oficiais) ----------
 // definicao: {nome, tema, blocos}; quantas: o tamanho da caixa da largada (o
 // limite de bolinhas do programa). Devolve {ok, pista, erros, avisos, ligacoes}
@@ -781,7 +827,7 @@ export function chaveDaMontagem({ nome, tema, blocos }) {
 // ao soltar, ele monta de novo completo. Física, 3D e corrida: sempre completo.
 // campo: o tamanho máximo da pista (px; o editor e a leitura dos códigos usam
 // TAMANHO_DO_CAMPO — 02/12, pedido do usuário). Sem ele (as oficiais), não confere.
-export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true } = {}) {
+export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true, cacheDoArrasto = null } = {}) {
   const erros = [], avisos = [];
   let blocos = Array.isArray(definicao && definicao.blocos) ? definicao.blocos.filter((b) => b && typeof b === "object") : [];
   for (const b of blocos) if (!BLOCOS[b.tipo]) erros.push({ texto: `Bloco desconhecido: ${b.tipo}.`, bloco: b.id });
@@ -795,31 +841,20 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   const pista = { nome: (definicao && definicao.nome) || "Pista", tema: (definicao && definicao.tema) || TEMA_DE_CIMA, modo: "cima",
                   paredes: [], ladoDasParedes: [], blocoDaParede: [], blocoDoPiso: [], blocoDoPoste: [], blocoDoObstaculo: [], postes: [], zonas: [], pisos: [], obstaculos: [], turbos: [], rotores: [], canhoes: [], funis: [], bumpers: [], caixas: [], arco: null, blocos: [], caminho: [], portais: [], saidasDePortal: [] };
   const info = new Map(), chaoDosBlocos = new Map();
-  const { conexoes, ligacoes } = ligarBlocos(blocos, quantas);
+  const { conexoes, ligacoes } = ligarBlocos(blocos, quantas, cacheDoArrasto);
   // a largura de quem chega na 1ª entrada (para o funil da transição)
   const larguraQueChega = largurasDasLigacoes(conexoes, ligacoes);
   for (const b of blocos) {
-    let g;
-    try { g = geometriaDoBloco(b.tipo, b.params, quantas, larguraQueChega.get(b.id)); } catch (erro) { erros.push({ texto: `Não consegui montar ${nomeDoBloco(b.tipo)}.`, bloco: b.id }); continue; }
-    const T = transformacao(b), P = T.ponto, D = T.dir;
-    const z0 = pista.zonas.length, formas = [], poligonos = new Map();
-    for (const z of g.zonas) {
-      const zona = { ...z, poligono: z.poligono.map(P), bloco: b.id };   // (bloco: a QUEDA DE BLOCOS desliga a zona junto)
-      poligonos.set(z.poligono, zona.poligono);
-      if (z.dir) zona.dir = D(z.dir);
-      if (z.centro) zona.centro = P(z.centro);
-      if (z.alvo) zona.alvo = P(z.alvo);
-      if (z.nariz) zona.nariz = { p: P(z.nariz.p), u: D(z.nariz.u), n: D(z.nariz.n) };   // (03/12: a faixa do nariz da Divisão)
-      pista.zonas.push(zona);
-      formas.push(zona.poligono);
-    }
-    // 02/12: quando o piso é o contorno da zona, o desenho e a física leem a
-    // mesma foto. Transforma os pontos uma vez, também depois de girar o bloco.
-    const meusPisos = g.pisos.map((q) => poligonos.get(q) || q.map(P));
-    for (const q of meusPisos) { pista.pisos.push(q); pista.blocoDoPiso.push(b.id); }
-    const minhasParedes = g.paredes.map(([x1, y1, x2, y2]) => [...P([x1, y1]), ...P([x2, y2])]);
-    chaoDosBlocos.set(b.id, { pisos: meusPisos, miolos: contornosFechados(minhasParedes) });
-    for (const w of minhasParedes) { pista.paredes.push(w); pista.blocoDaParede.push(b.id); }
+    let preparado;
+    try { preparado = formaDaMontagem(b, quantas, larguraQueChega.get(b.id), cacheDoArrasto?.get(b)); }
+    catch (erro) { erros.push({ texto: `Não consegui montar ${nomeDoBloco(b.tipo)}.`, bloco: b.id }); continue; }
+    const { g } = preparado;
+    const { T, zonas, pisos, paredes, caminho } = preparado;
+    const P = T.ponto, D = T.dir, z0 = pista.zonas.length, formas = [];
+    for (const z of zonas) { pista.zonas.push(z); formas.push(z.poligono); }
+    for (const q of pisos) { pista.pisos.push(q); pista.blocoDoPiso.push(b.id); }
+    if (lados) chaoDosBlocos.set(b.id, { pisos, miolos: contornosFechados(paredes) });
+    for (const w of paredes) { pista.paredes.push(w); pista.blocoDaParede.push(b.id); }
     for (const [x, y, r] of g.postes) { pista.postes.push([...P([x, y]), r]); pista.blocoDoPoste.push(b.id); }
     for (const o of g.obstaculos) { pista.obstaculos.push(o.map(P)); pista.blocoDoObstaculo.push(b.id); }
     for (const t of g.turbos) {
@@ -847,7 +882,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
     if (BLOCOS[b.tipo].final) { pista.chegada = [...P(g.chegada.slice(0, 2)), ...P(g.chegada.slice(2))]; pista.chegadaAtras = !!g.chegadaAtras; }
     const c = conexoes.get(b.id) || conexoesDoBloco(b, quantas);
     const registro = { id: b.id, tipo: b.tipo, zonas: [z0, pista.zonas.length], formas, caixa: caixaDe(formas.flat()),
-                       entradas: c.entradas, saidas: c.saidas, entrada: c.entrada, saida: c.saida, caminho: g.caminho.map(P),
+                       entradas: c.entradas, saidas: c.saidas, entrada: c.entrada, saida: c.saida, caminho,
                        inicio: c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 }, fim: c.saida || c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 } };
     pista.blocos.push(registro);
     info.set(b.id, registro);
