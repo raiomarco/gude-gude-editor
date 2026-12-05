@@ -85,16 +85,16 @@ export async function medirQueda(imp, lerPista, { id, n, ligada, navegador, prov
   return saida;
 }
 
-export async function prepararQueda(imp, lerPista, id, n) {
+export async function prepararQueda(imp, lerPista, id, n, janela, cache) {
   const F = await imp("fisica.js"), B = await imp("blocos.js");
   const R = (await imp("rapier2d-compat-0.14.0.es.js")).default;
   await R.init();
   const inicioPreparo = performance.now();
-  const analise = B.montarPista(B.PISTAS_OFICIAIS[id] || await lerPista(id), { quantas: 1000 });
+  const analise = cache?.analise ?? B.montarPista(B.PISTAS_OFICIAIS[id] || await lerPista(id), { quantas: 1000 });
   if (!analise.ok) throw Error(JSON.stringify(analise.erros.slice(0, 3)));
   const pista = analise.pista;
-  const lugares = n ? lugaresEspalhados(F, pista, n - 1) : [];
-  if (n) {
+  const lugares = cache?.lugares ?? (n ? lugaresEspalhados(F, pista, n - 1) : []);
+  if (n && !cache?.lugares) {
     const { chegada } = pista, { entrada } = pista.blocos.find((b) => B.BLOCOS[b.tipo].final);
     const x = (chegada[0] + chegada[2]) / 2 - 50 * Math.cos(entrada.t);
     const y = (chegada[1] + chegada[3]) / 2 - 50 * Math.sin(entrada.t);
@@ -102,9 +102,10 @@ export async function prepararQueda(imp, lerPista, id, n) {
     if (!ganhador) throw Error("Final sem lugar para o checkpoint");
     lugares.push(ganhador);
   }
+  if (cache) Object.assign(cache, { analise, lugares });
   const sim = F.criarSimulacao(R, pista, { quantas: n, lugares, semente: SEMENTE });
   if (sim.faltaram) throw Error(`Faltaram ${sim.faltaram} bolinhas`);
-  const agenda = agendar(analise, B, F.PASSO), preparo = performance.now() - inicioPreparo;
+  const agenda = agendar(analise, B, F.PASSO, janela), preparo = performance.now() - inicioPreparo;
   return { F, pista, sim, agenda, preparo };
 }
 
@@ -151,7 +152,7 @@ function desenharQuadro(tela, agora, queda, prova) {
 
 // O editor não expõe d.queda na vista simples. Na bancada ela usa a mesma
 // função do editor sobre as peças que ainda existem, sem animar a queda.
-function pistaSimples(pista, caidos) {
+export function pistaSimples(pista, caidos) {
   if (!caidos?.size) return pista;
   const recorte = { ...pista };
   for (const [tipo, dono] of [["pisos", "blocoDoPiso"], ["paredes", "blocoDaParede"],
