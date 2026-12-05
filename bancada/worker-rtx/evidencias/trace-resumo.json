@@ -1,0 +1,10 @@
+{
+  "original": {
+    "chamadas": 4154,
+    "sha256": "55aff85f26a594774ad4fbc01094f0d471ee3cb25aa8305d3e3d24fbcbfee722"
+  },
+  "candidato": {
+    "chamadas": 4154,
+    "sha256": "55aff85f26a594774ad4fbc01094f0d471ee3cb25aa8305d3e3d24fbcbfee722"
+  }
+}
