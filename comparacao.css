@@ -54,8 +54,6 @@ button { font-weight: 700; padding-inline: .9rem; cursor: pointer; }
 button[type="submit"] { background: var(--destaque); color: var(--sobre-destaque); border-color: var(--destaque); }
 button:disabled { opacity: .55; cursor: default; }
 :focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; }
-.opcao { display: flex; align-items: center; gap: .4rem; min-height: 44px; }
-.opcao input { inline-size: 1rem; block-size: 1rem; accent-color: var(--destaque); }
 .acoes { display: flex; flex-wrap: wrap; gap: .55rem; margin-inline-start: auto; }
 .resultado {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem;

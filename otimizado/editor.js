@@ -2941,85 +2941,6 @@ export function caminhosDaPista(p) {
   caminhosGuardados.set(p, c);
   return c;
 }
-// Cada folha guarda um trecho consecutivo do mesmo bloco. Ao cair um
-// bloco, só os antepassados desses trechos precisam juntar caminhos de novo.
-// A ordem dos subcaminhos e os preenchimentos continuam os mesmos.
-function caminhoComCortes(pecas, donos, inserir) {
-  const folhas = [], porDono = new Map(), vazio = new Path2D();
-  for (let i = 0; i < pecas.length;) {
-    const dono = donos[i], original = new Path2D();
-    do { inserir(original, pecas[i++]); } while (i < pecas.length && donos[i] === dono);
-    const folha = { original, caminho: original, pai: null };
-    if (!porDono.has(dono)) porDono.set(dono, []);
-    porDono.get(dono).push(folha);
-    folhas.push(folha);
-  }
-  function montar(de, ate, pai) {
-    if (ate - de === 1) {
-      folhas[de].pai = pai;
-      return folhas[de];
-    }
-    const no = { pai, caminho: null };
-    const meio = (de + ate) >>> 1;
-    no.esquerda = montar(de, meio, no);
-    no.direita = montar(meio, ate, no);
-    return no;
-  }
-  const raiz = folhas.length ? montar(0, folhas.length, null) : null;
-  function juntar(no) {
-    if (no.caminho) return no.caminho;
-    const esquerda = juntar(no.esquerda), direita = juntar(no.direita);
-    if (esquerda === vazio) return no.caminho = direita;
-    if (direita === vazio) return no.caminho = esquerda;
-    const caminho = new Path2D(esquerda);
-    caminho.addPath(direita);
-    return no.caminho = caminho;
-  }
-  if (raiz) juntar(raiz);
-  return (caiu, voltou) => {
-    function trocar(dono, retirar) {
-      for (const folha of porDono.get(dono) || []) {
-        folha.caminho = retirar ? vazio : folha.original;
-        for (let no = folha.pai; no && no.caminho; no = no.pai) no.caminho = null;
-      }
-    }
-    for (const id of caiu) trocar(id, true);
-    for (const id of voltou) trocar(id, false);
-    return raiz ? juntar(raiz) : vazio;
-  };
-}
-
-export function prepararRecorteDoSimples(pista) {
-  const tipos = [
-    ["pisos", "blocoDoPiso", porPiso],
-    ["paredes", "blocoDaParede", porParede],
-    ["postes", "blocoDoPoste", porPoste],
-  ].map(([tipo, dono, inserir]) => ({ tipo, dono, caminho: caminhoComCortes(pista[tipo], pista[dono], inserir) }));
-  const obstaculos = pista.obstaculos.map(caminhoDoObstaculo);
-  let anteriores = new Set(), atual = pista;
-  return (caidos) => {
-    if (!caidos) caidos = new Set();
-    const caiu = [...caidos].filter(id => !anteriores.has(id));
-    const voltou = [...anteriores].filter(id => !caidos.has(id));
-    if (!caiu.length && !voltou.length) return atual;
-    anteriores = new Set(caidos);
-    // A camada precisa ver uma pista nova a cada corte. Assim mantém a
-    // espera e o limite de tamanho usados no desenho sem recorte.
-    const recorte = { ...pista }, caminhos = {};
-    for (const { tipo, dono, caminho } of tipos) {
-      recorte[tipo] = pista[tipo].filter((_, i) => !caidos.has(pista[dono][i]));
-      caminhos[tipo] = caminho(caiu, voltou);
-    }
-    recorte.obstaculos = pista.obstaculos.filter((_, i) => !caidos.has(pista.blocoDoObstaculo[i]));
-    caminhos.obstaculos = obstaculos.filter((_, i) => !caidos.has(pista.blocoDoObstaculo[i]));
-    for (const tipo of ["turbos", "portais", "saidasDePortal", "bumpers", "caixas", "funis", "canhoes"]) {
-      recorte[tipo] = pista[tipo].filter(p => !caidos.has(p.bloco));
-    }
-    if (!caidos.size) return atual = pista;
-    caminhosGuardados.set(recorte, caminhos);
-    return atual = recorte;
-  };
-}
 export function desenharChaoDaPista(g, c, paleta) {
   g.lineJoin = "round"; g.lineCap = "round";
   g.fillStyle = css(paleta.chao); g.strokeStyle = css(paleta.chao); g.lineWidth = 24;
@@ -3038,16 +2959,16 @@ const LADO_DA_CAMADA = 2048, ESPERA_DA_CAMADA = 150;
 // (uma "fábrica" de camadas: cada tela tem a sua — o editor e o TESTE 2D do
 // editor público, que importa daqui; 03/12)
 export function fazerCamadas() {
-  let feita = null, vista = { p: null, desde: 0 };
-  return (p, paleta, tema, zoom, dpr, agora) => {
-    if (vista.p !== p) vista = { p, desde: agora };
+  let feita = null, vista = { identidade: null, desde: 0 };
+  return (p, paleta, tema, zoom, dpr, agora, identidade = p) => {
+    if (vista.identidade !== identidade) vista = { identidade, desde: agora };
     const cx = p.caixa;
     if (!cx || !p.blocos || !p.blocos.length) return null;
     const escala = Math.pow(2, Math.ceil(Math.log2(zoom * dpr)));
     const margem = 60, x = cx.x1 - margem, y = cx.y1 - margem, w = cx.x2 - cx.x1 + margem * 2, h = cx.y2 - cx.y1 + margem * 2;
     const W = Math.ceil(w * escala), H = Math.ceil(h * escala);
     if (W > LADO_DA_CAMADA || H > LADO_DA_CAMADA || W < 1 || H < 1) return null;
-    if (feita && feita.p === p && feita.tema === tema && feita.escala === escala) return feita;
+    if (feita && feita.identidade === identidade && feita.tema === tema && feita.escala === escala) return feita;
     if (agora - vista.desde < ESPERA_DA_CAMADA) return null;   // (a pista acabou de mudar: desenha direto)
     const fazer = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"); g.setTransform(escala, 0, 0, escala, -x * escala, -y * escala); return [c, g]; };
     const [chao, gc] = fazer(), [paredes, gp] = fazer();
@@ -3057,12 +2978,13 @@ export function fazerCamadas() {
     // perto, 1,5 px na tela, como no desenho direto)
     desenharParedesDaPista(gp, caminhos, paleta, 1.5 / (escala / dpr / Math.SQRT2));
     if (feita) { feita.chao.width = feita.paredes.width = 0; }   // (libera a memória da anterior)
-    feita = { p, tema, escala, chao, paredes, x, y, w, h };
+    feita = { identidade, tema, escala, chao, paredes, x, y, w, h };
     return feita;
   };
 }
 const camadasDoEditor = fazerCamadas();
-const camadasDaPista = (p, paleta, agora) => camadasDoEditor(p, paleta, rascunho.tema, cam.zoom, dpr, agora);
+// Uma nova análise reinicia a espera da camada, mesmo com a geometria reaproveitada.
+const camadasDaPista = (p, paleta, agora) => camadasDoEditor(p, paleta, rascunho.tema, cam.zoom, dpr, agora, analise);
 function quadro(agora = performance.now()) {
   if (!aberto || !rascunho || $("ed-construcao").hidden || $("editor").hidden) return;
   andarComAsTeclas(agora);

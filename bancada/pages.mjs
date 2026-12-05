@@ -7,9 +7,9 @@ if (!alvo) throw new Error("Uso: node bancada/pages.mjs <URL da comparação>");
 const url = new URL(alvo);
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || "playwright");
 const args = process.env.CHROMIUM_GPU === "vulkan" ? [
-  "--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface",
+  "--enable-gpu", "--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan,VulkanFromANGLE", "--ozone-platform=x11", "--disable-vulkan-surface",
 ] : [];
-const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", args });
+const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium", headless: process.env.GUDE_JANELA !== "1", args });
 
 try {
   const cdp = await navegador.newBrowserCDPSession();
@@ -50,9 +50,8 @@ try {
   await pagina.goto(url.href);
   assert.equal(await pagina.locator("#ensaio").inputValue(), "medicao");
   assert.equal(await pagina.locator("iframe").count(), 0);
-  for (const modo of ["simples", "3d"]) for (const worker of [false, true]) {
+  for (const modo of ["simples", "3d"]) {
     await pagina.locator("#modo").selectOption(modo);
-    await pagina.locator("#worker").setChecked(worker);
     await pagina.evaluate(() => { window.fases.length = 0; });
     await pagina.locator("#largar").click();
     await pagina.locator("#resultados").waitFor({ state: "visible", timeout: 65000 }).catch(async erro => {
@@ -65,7 +64,7 @@ try {
       ["pronto", "original"], ["fim", "original"], ["pronto", "otimizado"], ["fim", "otimizado"],
     ].map(([tipo, lado]) => [tipo, lado, 1, 1000, modo, false]));
     assert.equal(fases[0].noWorker, false);
-    assert.equal(fases[2].noWorker, worker);
+    assert.equal(fases[2].noWorker, false);
     assert.deepEqual(fases[0].tela, fases[2].tela);
     assert.deepEqual(fases[0].assinaturas, fases[2].assinaturas);
     const fimOriginal = fases[1].marcas, fimOtimizado = fases[3].marcas;
@@ -75,7 +74,7 @@ try {
     assert.equal(await pagina.locator("#comparacao").innerText(), `Assinaturas iguais no passo ${passo}.`);
     assert.deepEqual(await pagina.locator('[data-medida="hash"] td').allTextContents(), [original.hash, otimizado.hash]);
     assert.equal(await pagina.locator(".barra-fps").count(), 2);
-    console.log(JSON.stringify({ modo, worker, tela: fases[0].tela, original, otimizado }));
+    console.log(JSON.stringify({ modo, tela: fases[0].tela, original, otimizado }));
   }
 
   await pagina.locator("#largar").click();
@@ -85,8 +84,7 @@ try {
   await pagina.locator("#pista").selectOption("cima1");
   await pagina.locator("#bolinhas").selectOption("200");
   await pagina.locator("#ensaio").selectOption("vivo");
-  for (const worker of [false, true]) {
-    await pagina.locator("#worker").setChecked(worker);
+  {
     await pagina.waitForFunction(() => !document.querySelector("#largar").disabled);
     const largadas = await pagina.evaluate(() => {
       const chamadas = [];
@@ -107,8 +105,8 @@ try {
     await pagina.waitForFunction(() => /Assinaturas iguais no passo (?:60|[1-9]\d{2,})\./.test(document.querySelector("#comparacao").textContent));
     assert.equal(await pagina.locator("#resultados").isVisible(), false);
     const quadroOtimizado = pagina.frameLocator('iframe[src*="/otimizado/"]');
-    assert.equal(await quadroOtimizado.locator("body").evaluate(() => !!window.testeDoEditor.motor), worker);
-    console.log(JSON.stringify({ aoVivo: await pagina.locator("#comparacao").innerText(), worker }));
+    assert.equal(await quadroOtimizado.locator("body").evaluate(() => !!window.testeDoEditor.motor), false);
+    console.log(JSON.stringify({ aoVivo: await pagina.locator("#comparacao").innerText() }));
   }
   assert.deepEqual(erros, []);
   assert.deepEqual(externas, []);
