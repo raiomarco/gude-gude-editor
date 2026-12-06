@@ -117,7 +117,7 @@ def resumir_edicao(janela):
 
 def resumir_desenho(pasta, janela):
     print('\n## Desenho do Testar com 1.000 bolinhas\n')
-    print('Fita em ms/quadro. Janela em FPS e p95 do intervalo entre quadros em ms. Cada ganho compara as tomadas da mesma rodada.\n')
+    print('Fita em ms/quadro. Janela em FPS, p95 do intervalo entre quadros e p95 da chamada de desenho, ambos em ms. Cada ganho compara as tomadas da mesma rodada.\n')
     contagem = [0, 0]
     for perfil in PERFIS:
         fita = defaultdict(dict)
@@ -129,8 +129,8 @@ def resumir_desenho(pasta, janela):
                 for id, tomada in zip(r['ids'], r['tomadas'])
             }
         print(f'### {ROTULOS[perfil]}\n')
-        print('| Pista | DPR | Modo | Queda | Fita v2.7 → otimizado | Ganho da fita | A/A da fita | FPS v2.7 → otimizado | A/A FPS | p95 v2.7 → otimizado | A/A p95 |')
-        print('|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|')
+        print('| Pista | DPR | Modo | Queda | Fita v2.7 → otimizado | Ganho da fita | A/A da fita | FPS v2.7 → otimizado | A/A FPS | Intervalo p95 v2.7 → otimizado | A/A intervalo | Desenho p95 v2.7 → otimizado | A/A desenho p95 |')
+        print('|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
         for dpr in (1, 2):
             for pista in ('cima4', 'tudo-caro'):
                 for modo in ('simples', '3d'):
@@ -140,7 +140,7 @@ def resumir_desenho(pasta, janela):
                         corrida = janela[perfil][caso]
                         resumo_janela = [
                             comparar({i: {id: r[m] for id, r in lados.items()} for i, lados in corrida.items()}, fps=m == 'fps')
-                            for m in ('fps', 'p95')
+                            for m in ('fps', 'p95', 'desenhoP95')
                         ]
                         colunas = [PISTAS[pista], str(dpr), '3D' if modo == '3d' else 'Simples', ORDEM[queda]]
                         for i, resumo in enumerate((desenho, *resumo_janela)):
@@ -177,7 +177,7 @@ def main():
     fisica = resumir_fisica(args.pasta)
     editor = resumir_edicao(janela)
     fita, corrida = resumir_desenho(args.pasta, janela)
-    print(f'Cobertura completa por rodada: física {fisica}/8, editor {editor}/16, fita {fita}/48, janela {corrida}/48.')
+    print(f'Cobertura completa por rodada. Física {fisica}/8 cenários, editor {editor}/16 métricas, fita {fita}/48 cenários e janela {corrida}/48 cenários.')
     if args.exigir_completo and (fisica, editor, fita, corrida) != (8, 16, 48, 48):
         raise SystemExit('Matriz incompleta')
 
