@@ -23,8 +23,8 @@ Todas as séries tiveram 5/5 pares positivos; a seleção RTX ficou dentro do A/
 
 O conferidor da F55 comparou a candidata com as quatro referências da bancada: **43/43 casos iguais**, incluindo 16 com queda. [Registro](evidencias/fisica.log). O ensaio usa as referências empregadas na auditoria anterior da v2.7; o código de física e blocos é idêntico ao de `316d0cf`.
 
-## Editor isolado em software
+## Editor isolado em software e RTX
 
-A/A da v2.7 e candidata: 1.200/1.200 quadros por DPR em cada lado, somando Worker desligado e opção ligada, custos fixos de 2 e 9 ms. A matriz inclui arrasto, câmera, zoom, seleção, geração, colagem e desfazer. [Dados](evidencias/app-software.tar.gz).
+Em cada perfil, A/A da v2.7 e candidata: 1.200/1.200 quadros por DPR em cada lado, somando Worker desligado e opção ligada, custos fixos de 2 e 9 ms. A matriz inclui arrasto, câmera, zoom, seleção, geração, colagem e desfazer. [Software](evidencias/app-software.tar.gz) · [RTX](evidencias/app-rtx.tar.gz).
 
-A verificação RTX e a prova do editor da página ainda estão em andamento; esta versão do relatório não autoriza publicação.
+A prova do editor da página ainda está em andamento; esta versão do relatório não autoriza publicação.
