@@ -6,10 +6,14 @@ fila="$HOME/liderancas/carga.tsv"
 chave="gude-f51-$nome-$$"
 (
   flock -x 9
+  if ! awk 'NR == 1 { exit ($1 > 60) }' /proc/loadavg; then
+    printf '%s\n' 'Load1 acima de 60. Série aguardando uma nova janela.' >&2
+    exit 61
+  fi
   if [[ $nome = rtx ]] && rg -q gude-f47 "$fila"; then
     exit 47
   fi
-  printf 'gude\t%s\t%s\tF51 %s, PID %s\n' "$chave" "$(date -Is)" "$nome" "$$" >> "$fila"
+  printf 'gude\t%s\t%s\tF51 %s\t%s\n' "$chave" "$(date -Is)" "$nome" "$$" >> "$fila"
 ) 9>"$fila.lock"
 limpar() {
   (
