@@ -1,0 +1,44 @@
+--- quadros.mjs
++++ quadros.mjs
+@@ -2 +1,0 @@
+-import { agendar } from '/apoio/queda/agendador.mjs';
+@@ -33 +32 @@
+-    if (cena === 'a8') for (let i = 0; i < (ativa ? 71 : 60); i++) F.passo(sim);
++    if (cena === 'a8') for (let i = 0; i < 71; i++) F.passo(sim);
+@@ -121 +120 @@
+-export async function preparar({ base, ids, pista, n, quadros, w, h, dpr, flush, refazer, cena, vista }) {
++export async function preparar({ base, ids, pista, n, quadros, w, h, dpr, flush, refazer, cena, vista, modo }) {
+@@ -123,0 +123,14 @@
++  const simples = new Map();
++  if (modo === 'simples') {
++    for (const id of ids) {
++      const iframe = document.createElement('iframe');
++      iframe.src = '/' + id + '/index.html';
++      iframe.hidden = true;
++      const pronto = new Promise(resolve => iframe.addEventListener('load', resolve, { once: true }));
++      document.body.append(iframe);
++      await pronto;
++      const criar = iframe.contentWindow.f51CriarSimples;
++      if (typeof criar !== 'function') throw Error('Desenho simples indisponível em ' + id);
++      simples.set(id, criar);
++    }
++  }
+@@ -145 +158,2 @@
+-    const desenho = D.criarDesenho(p, { ...D.VISUAL_PADRAO, tema: p.tema });
++    const desenharSimples = simples.get(id)?.(ctx);
++    const desenho = desenharSimples ? null : D.criarDesenho(p, { ...D.VISUAL_PADRAO, tema: p.tema });
+@@ -153 +167 @@
+-        if (quadro.queda && cena !== 'f40') {
++        if (desenho && quadro.queda && cena !== 'f40') {
+@@ -159,2 +173,2 @@
+-        } else desenho.queda = quadro.queda;
+-        if (refazer && [1, 2, 20, 21].includes(i)) {
++        } else if (desenho) desenho.queda = quadro.queda;
++        if (desenho && refazer && [1, 2, 20, 21].includes(i)) {
+@@ -164 +178,2 @@
+-        D.desenharQuadro(desenho, ctx, quadro.cam, largura, altura, dpr, sim, .375, quadro.agora);
++        if (desenharSimples) desenharSimples(sim, p, quadro.cam, dpr, quadro.agora);
++        else D.desenharQuadro(desenho, ctx, quadro.cam, largura, altura, dpr, sim, .375, quadro.agora);
+@@ -178 +193 @@
+-        D.liberarDesenho(desenho);
++        if (desenho) D.liberarDesenho?.(desenho);
