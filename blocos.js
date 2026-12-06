@@ -730,7 +730,7 @@ export function ligarPontas(blocos, conexoes) {
   entradas.sort((a, b) => a.e.p[0] - b.e.p[0]);
   const ligacoes = [], ocupada = new Set();
   for (const a of blocos) conexoes.get(a.id)?.saidas.forEach((s, i) => {
-    const x = s.p[0];
+    const [x, y] = s.p;
     if (!Number.isFinite(x)) return;
     const minimo = x - DISTANCIA_DA_JUNTA, maximo = x + DISTANCIA_DA_JUNTA;
     let inicio = 0, fim = entradas.length;
@@ -743,7 +743,8 @@ export function ligarPontas(blocos, conexoes) {
     for (let k = inicio; k < entradas.length; k++) {
       const p = entradas[k];
       if (p.e.p[0] > maximo) break;
-      if (p.b !== a && (!primeira || p.ordem < primeira.ordem) && !ocupada.has(p.chave) && conectados(s, p.e)) primeira = p;
+      if (p.b !== a && (!primeira || p.ordem < primeira.ordem) && Math.abs(y - p.e.p[1]) < DISTANCIA_DA_JUNTA
+          && !ocupada.has(p.chave) && conectados(s, p.e)) primeira = p;
     }
     if (primeira) { ligacoes.push([a.id, primeira.b.id, i, primeira.j]); ocupada.add(primeira.chave); }
   });
