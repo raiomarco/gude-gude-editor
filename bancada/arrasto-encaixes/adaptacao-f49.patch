@@ -1,0 +1,55 @@
+--- a/chromium.sh
++++ b/chromium.sh
+@@ -1,4 +1,9 @@
+ #!/usr/bin/bash
+ set -eu
+-exec systemd-run --user --scope --quiet --unit="${F42_SCOPE:?}" -p MemoryMax=4G -- \
++read -r carga _ < /proc/loadavg
++while ! awk -v n="$carga" 'BEGIN { exit (n > 60) }'; do
++  sleep 10
++  read -r carga _ < /proc/loadavg
++done
++exec systemd-run --user --scope --collect --quiet --unit="${F42_SCOPE:?}" -p MemoryMax=4G -- \
+   taskset -c "${F49_CPUS:-20-27}" env DBUS_SESSION_BUS_ADDRESS="unix:path=${F42_TEMP:?}/sem-barramento" "${F42_CHROMIUM:?}" "$@"
+--- a/medir.mjs
++++ b/medir.mjs
+@@ -17,5 +17,5 @@
+ const playwright = process.env.PLAYWRIGHT_CORE || join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs');
+ const { chromium } = await import(playwright);
+-const original = '0741412', otimizado = '8203efb';
++const original = '0741412', otimizado = '316d0cf';
+ async function extrair(ref, caminho) {
+   await mkdir(caminho, { recursive: true });
+@@ -39,7 +39,7 @@
+ function sondar(fonte) {
+   const etapas = [
+-    ['encaixes', '  const { conexoes, ligacoes } = ligarBlocos(blocos, quantas);'],
+-    ['geometria', '  for (const b of blocos) {\n    let g;\n    try { g = geometriaDoBloco'],
+-    ['paredes', '    const minhasParedes ='],
++    ['encaixes', '  const { conexoes, ligacoes } = ligarBlocos(blocos, quantas, cacheDoArrasto);'],
++    ['geometria', '  for (const b of blocos) {\n    let preparado;\n    try { preparado = formaDaMontagem'],
++    ['paredes', '    for (const w of paredes) {'],
+     ['geometria', '    for (const [x, y, r] of g.postes)'],
+     ['portais e caminho', '  // PORTAL: cada Azul'],
+@@ -368,4 +368,5 @@
+ try {
+   const browser = await chromium.launch({
++    timeout: 360_000,
+     executablePath: fileURLToPath(new URL('./chromium.sh', import.meta.url)),
+     headless,
+--- a/pagina.mjs
++++ b/pagina.mjs
+@@ -68,5 +68,5 @@
+   Math.random = () => 0.5;
+   const def = preparar(n, B, mistura);
+-  if (mistura && (prova || perfil)) {
++  if (mistura && (prova || perfil || fita)) {
+     const azuis = def.blocos.filter(b => b.tipo === 'portal');
+     const rosas = def.blocos.filter(b => b.tipo === 'portal_saida');
+@@ -138,5 +138,5 @@
+   const prepararGesto = async () => {
+     abrir();
+-    if (prova) exigir(n === C.MAXIMO_DE_BLOCOS && !ed.cabemMais(), "A pista não atingiu o limite público " + editor.rascunho.blocos.length);
++    if (prova || perfil || fita) exigir(n === C.MAXIMO_DE_BLOCOS && !ed.cabemMais(), "A pista não atingiu o limite público " + editor.rascunho.blocos.length);
+     if (setas && !$('ed-setas').checked) $('ed-setas').click();
+     if (caso === 'recorte' && $('ed-ima').checked) $('ed-ima').click();

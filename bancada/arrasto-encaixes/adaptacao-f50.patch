@@ -1,0 +1,79 @@
+--- a/chromium.sh
++++ b/chromium.sh
+@@ -1,4 +1,9 @@
+ #!/usr/bin/bash
+ set -eu
+-exec systemd-run --user --scope --quiet --unit="${F42_SCOPE:?}" -p MemoryMax=4G -- \
+-  taskset -c 4-11 env DBUS_SESSION_BUS_ADDRESS="unix:path=${F42_TEMP:?}/sem-barramento" "${F42_CHROMIUM:?}" "$@"
++read -r carga _ < /proc/loadavg
++while ! awk -v n="$carga" 'BEGIN { exit (n > 60) }'; do
++  sleep 10
++  read -r carga _ < /proc/loadavg
++done
++exec systemd-run --user --scope --collect --quiet --unit="${F42_SCOPE:?}" -p MemoryMax=4G -- \
++  taskset -c "${F49_CPUS:-20-27}" env DBUS_SESSION_BUS_ADDRESS="unix:path=${F42_TEMP:?}/sem-barramento" "${F42_CHROMIUM:?}" "$@"
+--- a/medir.mjs
++++ b/medir.mjs
+@@ -17,5 +17,5 @@
+ const playwright = process.env.PLAYWRIGHT_CORE || join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs');
+ const { chromium } = await import(playwright);
+-const original = '0741412', otimizado = '8203efb';
++const original = '0741412', otimizado = '316d0cf';
+ async function extrair(ref, caminho) {
+   await mkdir(caminho, { recursive: true });
+@@ -368,7 +368,8 @@
+ try {
+   const browser = await chromium.launch({
++    timeout: 360_000,
+     executablePath: fileURLToPath(new URL('./chromium.sh', import.meta.url)),
+     headless: false,
+-    args: ['--enable-gpu', '--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan,VulkanFromANGLE', '--disable-vulkan-surface',
++    args: ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-rasterization',
+       '--disable-dev-shm-usage', '--ozone-platform=x11', '--window-size=1366,800'],
+     env: {
+@@ -382,7 +383,6 @@
+     const { '2d_canvas': canvas, rasterization: raster } = gpu.featureStatus;
+     const renderer = gpu.auxAttributes.glRenderer;
+-    assert.equal(canvas, 'enabled');
+-    assert.match(renderer, /vulkan.*(?:nvidia|rtx)/i);
+-    assert.doesNotMatch(renderer, /swiftshader|llvmpipe/i);
++    assert.equal(canvas, 'disabled_software');
++    assert.equal(raster, 'disabled_software');
+     const scope = execFileSync('systemctl', ['--user', 'show', process.env.F42_SCOPE + '.scope', '-p', 'MemoryMax', '-p', 'ControlGroup'], { encoding: 'utf8' });
+     assert.match(scope, /MemoryMax=4294967296/);
+--- a/pagina.mjs
++++ b/pagina.mjs
+@@ -69,5 +69,5 @@
+   Math.random = () => 0.5;
+   const def = preparar(n, B, mistura);
+-  if (mistura && (prova || perfil)) {
++  if (mistura && (prova || perfil || fita)) {
+     const azuis = def.blocos.filter(b => b.tipo === 'portal');
+     const rosas = def.blocos.filter(b => b.tipo === 'portal_saida');
+@@ -86,4 +86,10 @@
+     def.blocos[50] = B.blocoNovo('reta', 51, 0, 13500, 0);
+     def.blocos[51] = B.blocoNovo('reta', 52, 520, 13400, 90);
++    alvo = 51;
++  } else if (caso === 'sobreposicao') {
++    def.blocos[50] = B.blocoNovo('reta', 51, 0, 13500, 0);
++    def.blocos[51] = B.blocoNovo('roleta', 52, 520, 13400, 90);
++    def.blocos[52] = B.blocoNovo('roleta', 53, 2600, 13500, 0);
++    def.blocos[53] = B.blocoNovo('reta', 54, 2600, 13500, 0);
+     alvo = 51;
+   } else if (caso === 'choque') {
+@@ -139,7 +145,7 @@
+   const prepararGesto = async () => {
+     abrir();
+-    if (prova) exigir(n === C.MAXIMO_DE_BLOCOS && !ed.cabemMais(), "A pista não atingiu o limite público " + editor.rascunho.blocos.length);
++    if (prova || perfil || fita) exigir(n === C.MAXIMO_DE_BLOCOS && !ed.cabemMais(), "A pista não atingiu o limite público " + editor.rascunho.blocos.length);
+     if (setas && !$('ed-setas').checked) $('ed-setas').click();
+-    if (caso === 'recorte' && $('ed-ima').checked) $('ed-ima').click();
++    if (['recorte', 'sobreposicao'].includes(caso) && $('ed-ima').checked) $('ed-ima').click();
+     if (perto || alvo !== null) {
+       const b = alvo === null ? editor.analise.pista.blocos[Math.floor(n / 2) + 3] : editor.analise.pista.blocos.find(b => b.id === alvo);
+@@ -244,4 +250,5 @@
+       nome, hash: new Uint8Array(imagem).toHex(), largura, altura, estado: serializado,
+       sinais: {
++        cruzamentos: analise.erros.filter(e => e.cruza).map(e => e.cruza),
+         avisos: analise.avisos.length, recortes: pista.paredesTiradas.length, choques: analise.choques.length,
+         depoisDoChoque: analise.choques.map(q => q.depois), fora: analise.foraDoCampo.size,
