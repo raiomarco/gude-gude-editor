@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { homedir, loadavg } from "node:os";
 import { join } from "node:path";
@@ -18,9 +18,21 @@ const revisao = process.env.F52_CANDIDATO;
 const fonte = { original: "0741412", candidato: revisao, desligado: revisao, apoio: "bancada-2.7" };
 const gpuAtiva = process.env.F52_PERFIL === "rtx";
 const cdpTaxa = !gpuAtiva && etapa === "tempo" ? 4 : 1;
+const fila = process.env.F52_FILA;
 const cache = new Map();
 const tipos = { html: "text/html", js: "text/javascript", svg: "image/svg+xml", json: "application/json" };
 const anotar = dados => console.log(JSON.stringify(dados));
+
+class FilaOcupada extends Error {}
+function conferirFilaDaRTX() {
+  try {
+    execFileSync("flock", ["-s", fila + ".lock", "rg", "-q", "^[^\\t]+\\tgude-f(51|53)-", fila]);
+  } catch (erro) {
+    if (erro.status === 1) return;
+    throw erro;
+  }
+  throw new FilaOcupada("A F51 ou a F53 entrou na fila da RTX.");
+}
 
 function gancho(codigo, padrao, trecho) {
   assert.match(codigo, padrao);
@@ -65,6 +77,7 @@ await new Promise(ok => servidor.listen(0, "127.0.0.1", ok));
 const origem = "http://127.0.0.1:" + servidor.address().port;
 
 async function tomada(browser, id, caso) {
+  if (gpuAtiva) conferirFilaDaRTX();
   const { dpr = 1 } = caso;
   const viewport = caso.extra ? { width: 800, height: 480 } : { width: 1280, height: 720 };
   const context = await browser.newContext({ viewport, deviceScaleFactor: dpr });
@@ -120,6 +133,21 @@ async function tomada(browser, id, caso) {
 }
 
 const digest = valor => createHash("sha256").update(JSON.stringify(valor)).digest("hex");
+async function guardarTomada(browser, id, caso, nome) {
+  if (!gpuAtiva) return tomada(browser, id, caso);
+  const pasta = join(process.env.F46_TEMP, "tomadas");
+  mkdirSync(pasta, { recursive: true });
+  const arquivo = join(pasta, [revisao, caso.pista, caso.n, caso.modo, +caso.queda, caso.dpr, nome].join("-") + ".json");
+  try {
+    return JSON.parse(readFileSync(arquivo, "utf8"));
+  } catch (erro) {
+    if (erro.code !== "ENOENT") throw erro;
+  }
+  const resultado = await tomada(browser, id, caso);
+  writeFileSync(arquivo + ".tmp", JSON.stringify(resultado));
+  renameSync(arquivo + ".tmp", arquivo);
+  return resultado;
+}
 async function pixels(browser) {
   const casos = [];
   if (process.env.F52_CHECKPOINTS === "1") {
@@ -139,8 +167,8 @@ async function pixels(browser) {
     if (filtro && !new RegExp(filtro).test(chave)) continue;
     selecionados++;
     try {
-      const tomar = id => tomada(browser, id, caso);
-      const a = await tomar("original"), aa = await tomar("original");
+      const tomar = (id, nome = id) => guardarTomada(browser, id, caso, nome);
+      const a = await tomar("original", "a"), aa = await tomar("original", "aa");
       const haControle = JSON.stringify(a.quadros) === JSON.stringify(aa.quadros);
       const b = modoExecucao === "aa" || !haControle ? aa : await tomar("candidato");
       const off = modoExecucao === "aa" || !haControle ? aa : await tomar("desligado");
@@ -160,6 +188,7 @@ async function pixels(browser) {
         ...((descontrole.length || mudancas.length) && { detalhe: (descontrole.length ? descontrole : mudancas).slice(0, 4) }) });
       if (descontrole.length || mudancas.length || mudancasOff.length) falhas++;
     } catch (erro) {
+      if (erro instanceof FilaOcupada) throw erro;
       falhas++;
       anotar({ tipo: "falha", ...caso, erro: erro.stack });
     }
@@ -269,6 +298,7 @@ async function ciclo(browser) {
 
 let browser;
 try {
+  if (gpuAtiva) conferirFilaDaRTX();
   browser = await chromium.launch({
     executablePath: fileURLToPath(new URL("./chromium.sh", import.meta.url)), headless: false,
     args: ["--ozone-platform=x11", "--window-size=1366,800", ...(gpuAtiva
@@ -287,6 +317,9 @@ try {
   anotar({ tipo: "perfil", etapa, canvas, raster, renderer, chromium: browser.version(), escopo, node: process.version,
     base: fonte.original, revisao, cpusChromium: process.env.F52_BROWSER_CPUS, cpuNode: 19, cdp: cdpTaxa, data: new Date().toISOString() });
   await { pixel: pixels, tempo: tempos, ciclo }[etapa](browser);
+} catch (erro) {
+  if (!(erro instanceof FilaOcupada)) throw erro;
+  anotar({ tipo: "fila", caminho: fila, motivo: erro.message });
 } finally {
   try { await browser?.close(); }
   finally { await new Promise(ok => servidor.close(ok)); }

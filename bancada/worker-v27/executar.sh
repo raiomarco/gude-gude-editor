@@ -10,6 +10,7 @@ shift 3
 mkdir -p "$saida"
 export F46_TEMP=$(cd "$saida" && pwd)
 export TMPDIR="$F46_TEMP"
+export F52_FILA="$HOME/liderancas/carga.tsv"
 export F46_ESCOPO="gude-f52-$F52_PERFIL-$etapa-$$"
 export F46_CHROMIUM=${F46_CHROMIUM:-"$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"}
 export F52_BROWSER_CPUS=29-31
@@ -29,20 +30,8 @@ registrar() {
     return 1
   fi
   if [[ $F52_PERFIL == rtx ]]; then
-    if rg -q 'gude-f51' "$fila"; then
-      echo 'A F51 está registrada na fila.' >&2
-      return 1
-    fi
-    read -r inicio fim < "${F52_LIBERACAO_RTX:?Execute observar-rtx.sh antes de iniciar a RTX}"
-    fimEpoch=$(date -d "$fim" +%s)
-    decorrido=$(( fimEpoch - $(date -d "$inicio" +%s) ))
-    idade=$(( $(date +%s) - fimEpoch ))
-    if (( decorrido < 600 )); then
-      echo 'A observação da fila precisa cobrir dez minutos.' >&2
-      return 1
-    fi
-    if (( idade < 0 || idade > 60 )); then
-      echo 'Observe a fila novamente antes de iniciar a RTX.' >&2
+    if rg -q '^[^\t]+\tgude-f(51|53)-' "$fila"; then
+      echo 'A F51 ou a F53 está registrada na fila.' >&2
       return 1
     fi
   fi
