@@ -1,0 +1,23 @@
+--- a/externo.js
++++ b/externo.js
+@@ -157,6 +157,20 @@
+ let ctx = tela.getContext("2d");
+ window.testeDoEditor = teste;   // (para conferir nos testes: só leitura)
+ const querWorker = new URLSearchParams(location.search).get("worker") === "1" && typeof Worker === "function";
++// O módulo pode chegar enquanto o jogador olha a pista no editor.
++function adiantarModuloDaFisica() {
++  if (querWorker || RAPIER || rapierPronto || typeof globalThis.WebAssembly?.instantiate !== "function") return;
++  const link = document.createElement("link");
++  if (!link.relList.supports("modulepreload") || document.head.querySelector("link[data-rapier]")) return;
++  link.rel = "modulepreload";
++  link.href = new URL("./rapier2d-compat-0.14.0.es.js", import.meta.url);
++  link.dataset.rapier = "";
++  link.addEventListener("error", () => link.remove(), { once: true });
++  document.head.append(link);
++}
++const botaoTestar = $("ed-testar");
++botaoTestar.addEventListener("pointerenter", adiantarModuloDaFisica);
++botaoTestar.addEventListener("focus", adiantarModuloDaFisica);
+ // CHECKPOINT (01/12, igual ao do programa): com a bandeira do editor, o teste
+ // começa nela (30 bolinhas) e as bandeiras Início/Checkpoint, antes de largar,
+ // trocam onde começa; o teste roda também sem o Final. Parado até largar (lá não

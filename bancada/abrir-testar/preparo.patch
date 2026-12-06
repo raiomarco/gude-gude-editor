@@ -1,0 +1,59 @@
+--- a/editor.js
++++ b/editor.js
+@@ -29,7 +29,7 @@
+          TAMANHO_DO_CAMPO, contornoDaSaidaDePortal, geometriaDoBloco, gradeEspacial, ligarPontas, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
+ import { COR_DO_PORTAL, desenharBandeira, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+ import { TEMAS } from "./temas.js";
+-import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista } from "./fisica.js";
++import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista, prepararPista } from "./fisica.js";
+ import { VERSAO_DO_JOGO } from "./versao.js";
+ import { MAXIMO_DE_BLOCOS } from "./codigo.js";
+ 
+@@ -83,6 +83,7 @@
+ let travada = false;
+ let salvoComo = "";
+ let analise = null;             // montarPista(rascunho)
++let preparoAgendado = null;
+ let montagemCompleta = null;    // {chave, analise}, sem os avisos de choque do editor
+ let marcados = new Set();       // ids dos blocos escolhidos
+ let copiados = null;
+@@ -643,6 +644,7 @@
+   const chave = chaveDaMontagem(rascunho);
+   if (chave === null || montagemCompleta?.chave !== chave) montagemCompleta = { chave, analise: montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO }) };
+   const montada = montagemCompleta.analise;
++  agendarPreparoDoTeste(montagemCompleta);
+   // (a lista na pista lida e no Testar é a original, sem os avisos do editor)
+   analise = { ...montada, avisos: [...montada.avisos] };
+   msDosEncontros = analise.pista.msDosEncontros || 0;
+@@ -651,6 +653,20 @@
+   prepararSetas();
+   mostrarSituacao();
+ }
++// Prepara somente a foto completa usada pelo Testar, enquanto o editor está parado.
++function agendarPreparoDoTeste(montagem) {
++  if (!EXTERNO || montagem.chave === null || preparoAgendado === montagem || !globalThis.requestIdleCallback) return;
++  preparoAgendado = montagem;
++  const esperar = () => {
++    if (montagemCompleta !== montagem || !aberto || $("editor").hidden) return;
++    requestIdleCallback((prazo) => {
++      if (montagemCompleta !== montagem || !aberto || $("editor").hidden) return;
++      if (arraste || prazo.timeRemaining() < 8) { setTimeout(esperar, 200); return; }
++      if (podeTestar(montagem.analise)) prepararPista(montagem.analise.pista);
++    });
++  };
++  setTimeout(esperar, 200);
++}
+ // ---------- CHOQUE NO AR entre canhões (01/12, pedido do usuário: "se tiver 2
+ // canhões onde as bolinhas podem se bater, avisar no editor onde seria e como
+ // seria") ----------
+--- a/fisica.js
++++ b/fisica.js
+@@ -387,7 +387,7 @@
+   }
+   return dados;
+ }
+-function prepararPista(pista) {
++export function prepararPista(pista) {
+   const dados = dadosDaPista(pista);
+   if (dados.preparo) {
+     const { preparo } = dados;
