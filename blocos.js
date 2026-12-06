@@ -721,16 +721,28 @@ export function ligarBlocos(blocos, quantas = 1000, cacheDoArrasto = null) {
   return { conexoes, ligacoes: ligarPontas(blocos, conexoes) };
 }
 export function ligarPontas(blocos, conexoes) {
-  // 02/12: só olha entradas próximas, na MESMA ordem de bloco e de ponta.
-  const grade = gradeEspacial(16);
-  let ordem = 0;
+  // Procura pela faixa em x. A escolha continua na ordem de bloco e de ponta,
+  // inclusive quando duas saídas disputam a mesma entrada.
+  const entradas = [];
   for (const b of blocos) conexoes.get(b.id)?.entradas.forEach((e, j) => {
-    grade.inserir(caixaDaPonta(e.p), { b, e, j, ordem: ordem++, chave: `${b.id}:${j}` });
+    if (Number.isFinite(e.p[0])) entradas.push({ b, e, j, ordem: entradas.length, chave: `${b.id}:${j}` });
   });
+  entradas.sort((a, b) => a.e.p[0] - b.e.p[0]);
   const ligacoes = [], ocupada = new Set();
   for (const a of blocos) conexoes.get(a.id)?.saidas.forEach((s, i) => {
+    const x = s.p[0];
+    if (!Number.isFinite(x)) return;
+    const minimo = x - DISTANCIA_DA_JUNTA, maximo = x + DISTANCIA_DA_JUNTA;
+    let inicio = 0, fim = entradas.length;
+    while (inicio < fim) {
+      const meio = (inicio + fim) >>> 1;
+      if (entradas[meio].e.p[0] < minimo) inicio = meio + 1;
+      else fim = meio;
+    }
     let primeira = null;
-    for (const p of grade.buscar(caixaDaPonta(s.p, DISTANCIA_DA_JUNTA))) {
+    for (let k = inicio; k < entradas.length; k++) {
+      const p = entradas[k];
+      if (p.e.p[0] > maximo) break;
       if (p.b !== a && (!primeira || p.ordem < primeira.ordem) && !ocupada.has(p.chave) && conectados(s, p.e)) primeira = p;
     }
     if (primeira) { ligacoes.push([a.id, primeira.b.id, i, primeira.j]); ocupada.add(primeira.chave); }
