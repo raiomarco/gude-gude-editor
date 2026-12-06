@@ -1,0 +1,5 @@
+{"acao":"cache","perfil":"software","taxa":null,"cpus":"20-27","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)","canvas":"disabled_software","raster":"disabled_software","chromium":"159.0.8154.6","node":"v26.13.1"}
+{"perfil":"software","pista":"cima1","lado":"base","antes":false,"depois":true,"bolinhas":200}
+{"perfil":"software","pista":"cima1","lado":"candidata","antes":true,"depois":true,"bolinhas":200}
+{"perfil":"software","pista":"editor200","lado":"base","antes":false,"depois":true,"bolinhas":200}
+{"perfil":"software","pista":"editor200","lado":"candidata","antes":true,"depois":true,"bolinhas":200}

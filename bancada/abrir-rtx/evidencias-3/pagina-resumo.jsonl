@@ -1,0 +1,8 @@
+{"perfil": "rtx", "dpr": 1, "worker": false, "testar": 64, "editor": 446}
+{"perfil": "rtx", "dpr": 1, "worker": true, "testar": 64, "editor": 446}
+{"perfil": "rtx", "dpr": 2, "worker": false, "testar": 64, "editor": 446}
+{"perfil": "rtx", "dpr": 2, "worker": true, "testar": 64, "editor": 446}
+{"perfil": "software", "dpr": 1, "worker": false, "testar": 64, "editor": 446}
+{"perfil": "software", "dpr": 1, "worker": true, "testar": 64, "editor": 446}
+{"perfil": "software", "dpr": 2, "worker": false, "testar": 64, "editor": 446}
+{"perfil": "software", "dpr": 2, "worker": true, "testar": 64, "editor": 446}
