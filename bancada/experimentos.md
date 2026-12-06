@@ -84,3 +84,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 30. (feito, F52: pronto para o PR 17) PR 17 limpo sobre a v2.7: Worker idêntico só com os arquivos do Worker (sem versao.js), provas software e RTX, ganho, conflitos com os PRs abertos e texto de atualização.
 31. (feito, F53: não reproduziu) Rechecar com a máquina quieta a janela RTX Maratona 3D sem queda DPR 2 (p95 pior na otimizado com imagem idêntica), com trace dos quadros longos; v2.7 × otimizado-2.7 × otimizado-2.7-antes-imagem.
 32. (feito, F54: era artefato da abertura do 3D) Ritmo do Worker no PC forte (99% → 94% com ?worker=1): causa e correção com quadros idênticos.
+33. (em voo, F55) Worker idêntico (b1aacce) integrado na otimizado-2.7 e de volta como opção na página lado a lado, com provas e medição.
