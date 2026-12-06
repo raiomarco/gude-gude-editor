@@ -967,8 +967,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   }
   // (encontros: false = sem abrir — o editor, arrastando, quando a conta é pesada; ver reanalisarRapido)
   { const t0 = performance.now(); pista.paredesTiradas = encontros ? abrirEncontros(pista) : []; pista.msDosEncontros = encontros ? performance.now() - t0 : 0; }
-  const pontos = pista.blocos.flatMap((b) => b.formas.flat()).concat(pista.paredes.flatMap(([a, b, c, d]) => [[a, b], [c, d]]));
-  pista.caixa = pontos.length ? caixaDe(pontos) : { x1: -500, y1: -300, x2: 500, y2: 300 };
+  pista.caixa = caixaDaPista(pista.blocos, pista.paredes);
   if (campo && (pista.caixa.x2 - pista.caixa.x1 > campo || pista.caixa.y2 - pista.caixa.y1 > campo)) {
     const f = (v) => Math.round(v).toLocaleString("pt-BR");
     erros.push({ texto: `A pista passou do tamanho do campo (${f(campo)} × ${f(campo)}): ela tem ${f(pista.caixa.x2 - pista.caixa.x1)} × ${f(pista.caixa.y2 - pista.caixa.y1)}.`, campo: true });
@@ -1129,6 +1128,22 @@ function caixaDe(pontos) {
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
   for (const [x, y] of pontos) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); }
   return { x1, y1, x2, y2 };
+}
+// As caixas dos blocos já incluem todas as suas formas. As paredes entram
+// depois dos encontros, quando os trechos recortados já foram retirados.
+function caixaDaPista(blocos, paredes) {
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  for (const { caixa } of blocos) {
+    x1 = Math.min(x1, caixa.x1); y1 = Math.min(y1, caixa.y1);
+    x2 = Math.max(x2, caixa.x2); y2 = Math.max(y2, caixa.y2);
+  }
+  for (const [ax, ay, bx, by] of paredes) {
+    x1 = Math.min(x1, ax, bx); y1 = Math.min(y1, ay, by);
+    x2 = Math.max(x2, ax, bx); y2 = Math.max(y2, ay, by);
+  }
+  return x1 === Infinity && x2 === -Infinity
+    ? { x1: -500, y1: -300, x2: 500, y2: 300 }
+    : { x1, y1, x2, y2 };
 }
 // RAMPA SÓ DO LADO DE DENTRO DO BLOCO (30/11, decisão do usuário: "a parede
 // da pista de baixo não teria rampa para a pista do lado"). Para cada parede:
