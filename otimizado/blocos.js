@@ -721,17 +721,30 @@ export function ligarBlocos(blocos, quantas = 1000, cacheDoArrasto = null) {
   return { conexoes, ligacoes: ligarPontas(blocos, conexoes) };
 }
 export function ligarPontas(blocos, conexoes) {
-  // 02/12: só olha entradas próximas, na MESMA ordem de bloco e de ponta.
-  const grade = gradeEspacial(16);
-  let ordem = 0;
+  // Procura pela faixa em x. A escolha continua na ordem de bloco e de ponta,
+  // inclusive quando duas saídas disputam a mesma entrada.
+  const entradas = [];
   for (const b of blocos) conexoes.get(b.id)?.entradas.forEach((e, j) => {
-    grade.inserir(caixaDaPonta(e.p), { b, e, j, ordem: ordem++, chave: `${b.id}:${j}` });
+    if (Number.isFinite(e.p[0])) entradas.push({ b, e, j, ordem: entradas.length, chave: `${b.id}:${j}` });
   });
+  entradas.sort((a, b) => a.e.p[0] - b.e.p[0]);
   const ligacoes = [], ocupada = new Set();
   for (const a of blocos) conexoes.get(a.id)?.saidas.forEach((s, i) => {
+    const [x, y] = s.p;
+    if (!Number.isFinite(x)) return;
+    const minimo = x - DISTANCIA_DA_JUNTA, maximo = x + DISTANCIA_DA_JUNTA;
+    let inicio = 0, fim = entradas.length;
+    while (inicio < fim) {
+      const meio = (inicio + fim) >>> 1;
+      if (entradas[meio].e.p[0] < minimo) inicio = meio + 1;
+      else fim = meio;
+    }
     let primeira = null;
-    for (const p of grade.buscar(caixaDaPonta(s.p, DISTANCIA_DA_JUNTA))) {
-      if (p.b !== a && (!primeira || p.ordem < primeira.ordem) && !ocupada.has(p.chave) && conectados(s, p.e)) primeira = p;
+    for (let k = inicio; k < entradas.length; k++) {
+      const p = entradas[k];
+      if (p.e.p[0] > maximo) break;
+      if (p.b !== a && (!primeira || p.ordem < primeira.ordem) && Math.abs(y - p.e.p[1]) < DISTANCIA_DA_JUNTA
+          && !ocupada.has(p.chave) && conectados(s, p.e)) primeira = p;
     }
     if (primeira) { ligacoes.push([a.id, primeira.b.id, i, primeira.j]); ocupada.add(primeira.chave); }
   });
@@ -815,6 +828,23 @@ function formaDaMontagem(b, quantas, largura, guardada) {
   const forma = { g, T, zonas, pisos: meusPisos, paredes: minhasParedes, caminho: g.caminho.map(P) };
   if (guardada) { guardada.forma = forma; guardada.largura = largura; }
   return forma;
+}
+
+// As zonas no mundo são recriadas quando mudam a posição, os parâmetros ou
+// a largura recebida. A primeira zona identifica a forma inteira no cache do
+// arrasto. A ligação entre os blocos continua sendo conferida a cada montagem.
+const cruzamentosDasFormas = new WeakMap();
+function formasDoArrastoSeTocam(pista, a, b, encolhidas) {
+  if (a.zonas[0] === a.zonas[1] || b.zonas[0] === b.zonas[1]) return false;
+  const u = pista.zonas[a.zonas[0]], v = pista.zonas[b.zonas[0]];
+  let pares = cruzamentosDasFormas.get(u);
+  if (!pares) { pares = new WeakMap(); cruzamentosDasFormas.set(u, pares); }
+  let toca = pares.get(v);
+  if (toca === undefined) {
+    toca = formasSeTocam(pista, a, b, encolhidas);
+    pares.set(v, toca);
+  }
+  return toca;
 }
 
 // ---------- Montar uma pista (a corrida, o editor e as oficiais) ----------
@@ -937,8 +967,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   }
   // (encontros: false = sem abrir — o editor, arrastando, quando a conta é pesada; ver reanalisarRapido)
   { const t0 = performance.now(); pista.paredesTiradas = encontros ? abrirEncontros(pista) : []; pista.msDosEncontros = encontros ? performance.now() - t0 : 0; }
-  const pontos = pista.blocos.flatMap((b) => b.formas.flat()).concat(pista.paredes.flatMap(([a, b, c, d]) => [[a, b], [c, d]]));
-  pista.caixa = pontos.length ? caixaDe(pontos) : { x1: -500, y1: -300, x2: 500, y2: 300 };
+  pista.caixa = caixaDaPista(pista.blocos, pista.paredes);
   if (campo && (pista.caixa.x2 - pista.caixa.x1 > campo || pista.caixa.y2 - pista.caixa.y1 > campo)) {
     const f = (v) => Math.round(v).toLocaleString("pt-BR");
     erros.push({ texto: `A pista passou do tamanho do campo (${f(campo)} × ${f(campo)}): ela tem ${f(pista.caixa.x2 - pista.caixa.x1)} × ${f(pista.caixa.y2 - pista.caixa.y1)}.`, campo: true });
@@ -947,20 +976,32 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   // Trechos que se cruzam sem estar encaixados (ainda não há pontes)
   const ligados = new Set(ligacoes.map(([a, b]) => `${a}-${b}`));
   const zonasEncolhidas = [];
-  const gradeDosBlocos = gradeEspacial(512);
-  pista.blocos.forEach((b, i) => { if (!BLOCOS[b.tipo].solto) gradeDosBlocos.inserir(b.caixa, i); });
+  const seTocam = cacheDoArrasto ? formasDoArrastoSeTocam : formasSeTocam;
+  const gradeDosBlocos = gradeEspacial(512), gradeDasEspeciais = gradeEspacial(512);
+  let ultimaEspecial = -1;
+  pista.blocos.forEach((b, i) => {
+    if (BLOCOS[b.tipo].solto) return;
+    gradeDosBlocos.inserir(b.caixa, i);
+    if (!BLOCOS_DO_ENCONTRO.has(b.tipo)) {
+      gradeDasEspeciais.inserir(b.caixa, i);
+      ultimaEspecial = i;
+    }
+  });
   for (let i = 0; i < pista.blocos.length; i++) {
     const a = pista.blocos[i], p = a.caixa;
     if (BLOCOS[a.tipo].solto) continue;
+    // Duas peças que abrem encontros já tiveram suas paredes tratadas.
+    const abreEncontros = BLOCOS_DO_ENCONTRO.has(a.tipo);
+    if (abreEncontros && i >= ultimaEspecial) continue;
+    const grade = abreEncontros ? gradeDasEspeciais : gradeDosBlocos;
     // 02/12: a grade só tira pares distantes. Os avisos saem na ordem de antes.
-    const candidatos = [...gradeDosBlocos.buscar(p)].filter((j) => j > i).sort((j, k) => j - k);
+    const candidatos = [...grade.buscar(p)].filter((j) => j > i).sort((j, k) => j - k);
     for (const j of candidatos) {
       const b = pista.blocos[j], q = b.caixa;
-      if (BLOCOS_DO_ENCONTRO.has(a.tipo) && BLOCOS_DO_ENCONTRO.has(b.tipo)) continue;
       if (p.x2 < q.x1 || q.x2 < p.x1 || p.y2 < q.y1 || q.y2 < p.y1 || ligados.has(`${a.id}-${b.id}`) || ligados.has(`${b.id}-${a.id}`)) continue;
       // (pedido do usuário, 28/11: bloco dentro de outro é ERRO — não corre nem
       // salva, e o editor pinta os dois de vermelho; só valerá com pontes/subsolo)
-      if (formasSeTocam(pista, a, b, zonasEncolhidas)) {
+      if (seTocam(pista, a, b, zonasEncolhidas)) {
         erros.push({ texto: `${nomeDoBloco(a.tipo)} e ${nomeDoBloco(b.tipo)} estão um dentro do outro: afaste (ainda não há pontes).`, bloco: b.id, cruza: [a.id, b.id] });
         pista.cruzados = pista.cruzados || new Set();
         pista.cruzados.add(a.id); pista.cruzados.add(b.id);
@@ -1087,6 +1128,22 @@ function caixaDe(pontos) {
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
   for (const [x, y] of pontos) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); }
   return { x1, y1, x2, y2 };
+}
+// As caixas dos blocos já incluem todas as suas formas. As paredes entram
+// depois dos encontros, quando os trechos recortados já foram retirados.
+function caixaDaPista(blocos, paredes) {
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  for (const { caixa } of blocos) {
+    x1 = Math.min(x1, caixa.x1); y1 = Math.min(y1, caixa.y1);
+    x2 = Math.max(x2, caixa.x2); y2 = Math.max(y2, caixa.y2);
+  }
+  for (const [ax, ay, bx, by] of paredes) {
+    x1 = Math.min(x1, ax, bx); y1 = Math.min(y1, ay, by);
+    x2 = Math.max(x2, ax, bx); y2 = Math.max(y2, ay, by);
+  }
+  return x1 === Infinity && x2 === -Infinity
+    ? { x1: -500, y1: -300, x2: 500, y2: 300 }
+    : { x1, y1, x2, y2 };
 }
 // RAMPA SÓ DO LADO DE DENTRO DO BLOCO (30/11, decisão do usuário: "a parede
 // da pista de baixo não teria rampa para a pista do lado"). Para cada parede:
