@@ -101,7 +101,6 @@ let arraste = null;             // mover a câmera
 let pairando = null;            // o bloco embaixo do mouse
 let setas = [];                 // as setas da força (se ligadas)
 let dpr = 1;
-let fotoDoArrasto = null;
 
 const tela = $("ed-tela");
 const ctx = tela.getContext("2d");
@@ -1316,7 +1315,6 @@ function paraTela(wx, wy) {
   return [(wx - cam.x) * cam.zoom + r.width / 2, (wy - cam.y) * cam.zoom + r.height / 2];
 }
 function ajustarTela() {
-  fotoDoArrasto = null;
   dpr = Math.min(2, window.devicePixelRatio || 1);
   const r = tela.getBoundingClientRect();
   tela.width = Math.max(1, Math.round(r.width * dpr)); tela.height = Math.max(1, Math.round(r.height * dpr));
@@ -3015,14 +3013,13 @@ function marcasDaPista(analise) {
     for (const [i, ponta] of pontas.entries()) {
       if (!ponta) continue;
       const ligada = ocupadas.has(`${id}:${saida ? "s" : "e"}${i}`);
-      const chave = `${id}:${saida ? "s" : "e"}${i}`;
       const [x, y] = ponta.p;
       if (ligada) {
-        if (saida) marcas.push({ chave, x, y, ponto: true });
+        if (saida) marcas.push({ x, y, ponto: true });
         continue;
       }
       const seno = Math.sin(ponta.t), cosseno = Math.cos(ponta.t);
-      marcas.push({ chave, x, y, ponto: false, seno, cosseno, metade: ponta.W / 2, cor });
+      marcas.push({ x, y, ponto: false, seno, cosseno, metade: ponta.W / 2, cor });
     }
   }
   for (const b of analise.pista.blocos) {
@@ -3055,70 +3052,6 @@ function desenharConexoes(ctx, analise, zoom, dpr, w, h, origemX, origemY) {
     ctx.lineTo(x + nx * r, y + ny * r); ctx.lineTo(x - nx * r, y - ny * r); ctx.closePath(); ctx.fill();
   }
 }
-// Spike: conserva os pixels anteriores no Canvas principal e repete a pilha
-// original dentro da região suja. Começa pelas pistas sem camadas animadas.
-function sujoDoArrasto(p, camadas, w, h, z) {
-  const anterior = fotoDoArrasto;
-  fotoDoArrasto = null;
-  if (!p || camadas || arraste?.tipo !== "mover" || !arraste.formasParadas || marcados.size !== 1 ||
-      blocoPorId(arraste.principal)?.tipo !== "reta" || setas.length || rascunho.checkpoints?.length || arrasteDaBandeira ||
-      arraste.ima?.ajuste || arraste.ima?.falta ||
-      [p.turbos, p.obstaculos, p.postes, p.bumpers, p.caixas, p.portais, p.saidasDePortal,
-        p.rotores, p.canhoes, p.funis].some(lista => lista.length)) return null;
-
-  const chave = [arraste, w, h, cam.x, cam.y, cam.zoom, dpr, rascunho.tema, centroDoCampo, podeMexer(), p.chegadaAtras,
-    ...(p.chegada || []), ...(p.porteira || [])];
-  const destaques = [...marcados, ...analise.cruzados, ...(analise.foraDoCampo || []), pairando];
-  const alcas = podeMexer() ? alcasAgora() : [];
-  const etiqueta = alcas.length && mouseNaTela ? alcaEm(...mouseNaTela) : null;
-  const marcas = new Map(marcasDaPista(analise).map(m => [m.chave, m]));
-  fotoDoArrasto = { chave, p, destaques, alcas, etiqueta, marcas };
-  if (!anterior || chave.length !== anterior.chave.length || chave.some((v, i) => !Object.is(v, anterior.chave[i]))) return null;
-
-  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
-  function incluir(x, y, margem = 0) {
-    x1 = Math.min(x1, x - margem); y1 = Math.min(y1, y - margem);
-    x2 = Math.max(x2, x + margem); y2 = Math.max(y2, y + margem);
-  }
-  for (const [pista, ids] of [[anterior.p, anterior.destaques], [p, destaques]]) {
-    for (const b of pista.blocos) {
-      if (!ids.includes(b.id)) continue;
-      const folga = Math.max(10, 36 / cam.zoom);
-      incluir(b.caixa.x1, b.caixa.y1, folga);
-      incluir(b.caixa.x2, b.caixa.y2, folga);
-    }
-  }
-  for (const a of [...anterior.alcas, ...alcas]) incluir(a.p[0], a.p[1], 22 / cam.zoom);
-  for (const a of [anterior.etiqueta, etiqueta]) if (a?.param) {
-    incluir(a.p[0] + 11 / cam.zoom, a.p[1] - 33 / cam.zoom);
-    incluir(a.p[0] + 250 / cam.zoom, a.p[1]);
-  }
-  for (let i = 0; i < Math.max(p.pisos.length, anterior.p.pisos.length); i++) {
-    const a = anterior.p.pisos[i], b = p.pisos[i];
-    if (a !== b) for (const piso of [a, b]) if (piso) for (const [x, y] of piso) incluir(x, y, 12);
-  }
-  for (let i = 0; i < Math.max(p.paredes.length, anterior.p.paredes.length); i++) {
-    const a = anterior.p.paredes[i], b = p.paredes[i];
-    if (a === b || (a && b && a.every((v, k) => Object.is(v, b[k])))) continue;
-    const margem = Math.max(5, .75 / cam.zoom);
-    for (const parede of [a, b]) if (parede) {
-      incluir(parede[0], parede[1], margem);
-      incluir(parede[2], parede[3], margem);
-    }
-  }
-  for (const chave of new Set([...marcas.keys(), ...anterior.marcas.keys()])) {
-    const a = anterior.marcas.get(chave), b = marcas.get(chave);
-    if (a && b && a.x === b.x && a.y === b.y && a.ponto === b.ponto && a.seno === b.seno &&
-        a.cosseno === b.cosseno && a.metade === b.metade && a.cor === b.cor) continue;
-    for (const m of [a, b]) if (m) incluir(m.x, m.y, Math.max(20 / cam.zoom, (m.metade || 0) + Math.max(2.5, 1.5 / cam.zoom)));
-  }
-  const ox = w / 2 - cam.x * z, oy = h / 2 - cam.y * z;
-  const a = Math.max(0, Math.floor(x1 * z + ox - 4)), b = Math.max(0, Math.floor(y1 * z + oy - 4));
-  const c = Math.min(w, Math.ceil(x2 * z + ox + 4)), d = Math.min(h, Math.ceil(y2 * z + oy + 4));
-  if (c <= a || d <= b || (c - a) * (d - b) >= w * h / 2) return null;
-  return [a, b, c - a, d - b];
-}
-
 function quadro(agora = performance.now()) {
   if (!aberto || !rascunho || $("ed-construcao").hidden || $("editor").hidden) return;
   andarComAsTeclas(agora);
@@ -3134,15 +3067,7 @@ function quadro(agora = performance.now()) {
   const segundos = agora / 1000;
   const w = tela.width, h = tela.height, p = analise && analise.pista;
   const paleta = paletaDoTema(rascunho.tema), z = cam.zoom * dpr;
-  const camadas = p && camadasDaPista(p, paleta, agora);
-  const sujo = sujoDoArrasto(p, camadas, w, h, z);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (sujo) {
-    ctx.save();
-    const recorte = new Path2D();
-    recorte.rect(...sujo);
-    ctx.clip(recorte);
-  }
   ctx.fillStyle = css(paleta.terreno); ctx.fillRect(0, 0, w, h);
   ctx.setTransform(z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z);
   // um quadriculado bem fraco no fundo (só referência: não há grade)
@@ -3173,6 +3098,7 @@ function quadro(agora = performance.now()) {
     const minimo = 1.5 / cam.zoom;
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     // (o chão e as paredes vêm PRONTOS — ver camadasDaPista: 03/12, editor leve)
+    const camadas = camadasDaPista(p, paleta, agora);
     if (camadas) ctx.drawImage(camadas.chao, camadas.x, camadas.y, camadas.w, camadas.h);
     else desenharChaoDaPista(ctx, caminhosDaPista(p), paleta);
     if (p.vistaDaLargada) { /* (a caixa da largada já é piso) */ }
@@ -3340,15 +3266,6 @@ function quadro(agora = performance.now()) {
     ctx.fillStyle = "rgba(167, 139, 250, 0.10)"; ctx.strokeStyle = "rgba(196, 181, 253, 0.9)"; ctx.lineWidth = 1.5 / cam.zoom;
     ctx.fillRect(Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay));
     ctx.strokeRect(Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay));
-  }
-  if (sujo) {
-    const propriedades = ["fillStyle", "strokeStyle", "lineWidth", "lineCap", "lineJoin", "font", "textAlign", "textBaseline"];
-    const valores = propriedades.map(k => ctx[k]);
-    const tracos = ctx.getLineDash(), matriz = ctx.getTransform();
-    ctx.restore();
-    propriedades.forEach((k, i) => { ctx[k] = valores[i]; });
-    ctx.setLineDash(tracos);
-    ctx.setTransform(matriz);
   }
   requestAnimationFrame(quadro);
 }
