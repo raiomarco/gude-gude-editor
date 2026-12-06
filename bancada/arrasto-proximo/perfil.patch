@@ -1,0 +1,70 @@
+--- a/medir.mjs
++++ b/medir.mjs
+@@ -19 +19 @@
+-const original = '0741412', otimizado = '316d0cf';
++const original = '0741412', otimizado = '6e8594b';
+@@ -84,0 +85,6 @@
++    const sessao = fonte.indexOf('tela.addEventListener("pointermove"');
++    const antes = fonte.slice(0, sessao);
++    const depois = fonte.slice(sessao).replace(
++      '    const ima = imaPara(new Set(arraste.ids), arraste.pontasParadas);',
++      '    performance.mark("f61:ímã");\n$&\n    performance.mark("f61:fim do ímã");');
++    fonte = antes + depois;
+@@ -107 +113,8 @@
+-      ['piso', '    const camadas = camadasDaPista'],
++      ['entrada do RAF', '  if (!aberto || !rascunho'],
++      ['reanálise', '    reanalisarRapido(daBiblioteca);'],
++      ['preparar setas', '    if (!daBiblioteca) prepararSetas();'],
++      ['mudança de quadro', '  if (!precisaDesenhar(agora))'],
++      ['DOM: posicionar opções', '  posicionarOpcoesAoLado();'],
++      ['fundo e grade', '  const segundos = agora / 1000;'],
++      ['cache de camadas', '    const camadas = camadasDaPista'],
++      ['piso', '    if (camadas) ctx.drawImage(camadas.chao'],
+@@ -111,0 +125 @@
++      ['avisos e terminais', '    // CHOQUE NO AR possível'],
+@@ -113,2 +127,3 @@
+-      ['seleção e setas', '    if (setas.length) {'],
+-      ['interface', '\n  desenharBotoesDoBloco();'],
++      ['desenhar setas', '    if (setas.length) {'],
++      ['seleção', '    // A caixa do grupo e as alças'],
++      ['controles no canvas', '\n  desenharBotoesDoBloco();'],
+@@ -228 +243 @@
+-  await cdp.send('Tracing.start', { categories: 'toplevel,devtools.timeline,blink.user_timing,cc,viz,disabled-by-default-skia' });
++  await cdp.send('Tracing.start', { categories: 'toplevel,devtools.timeline,blink,blink.graphics,blink.user_timing,cc,viz,disabled-by-default-skia,disabled-by-default-v8.gc,input,benchmark,latencyInfo,disabled-by-default-devtools.timeline.frame' });
+@@ -232,0 +248,8 @@
++  if (process.env.F61_TRACE) {
++    const simplificados = eventos.filter(e => e.name.startsWith('f61:') || e.name.startsWith('f42-') ||
++      e.ph === 'X' || e.ph === 'M' || /Frame|Swap|Present/.test(e.name))
++      .map(({ name, cat, ph, pid, tid, ts, dur, tts, tdur, id, id2, bind_id, flow_in, flow_out, args }) =>
++        ({ name, cat, ph, pid, tid, ts, dur, tts, tdur, id, id2, bind_id, flow_in, flow_out,
++          args: ph === 'M' || /Pipeline|Frame|Presentation|DrawAndSwap|EventDispatch/.test(name) ? args : undefined }));
++    appendFileSync(process.env.F61_TRACE, JSON.stringify(simplificados) + '\n');
++  }
+@@ -331,0 +355,8 @@
++    if (modo === 'perfil' || modo === 'sonda') {
++      const sessao = await browser.newBrowserCDPSession();
++      const { processInfo } = await sessao.send('SystemInfo.getProcessInfo');
++      for (const processo of processInfo.filter(p => p.type === 'renderer')) {
++        execFileSync('taskset', ['-pc', '20', String(processo.id)]);
++      }
++      await sessao.detach();
++    }
+@@ -349 +380 @@
+-      dados = await coletarTrace(cdp, medir);
++      dados = await coletarTrace(cdp, process.env.F61_TRACE ? rodar : medir);
+@@ -404 +435 @@
+-          const dados = await amostra(browser, ref, { n, gesto, taxa: 4, voltas: 2, mistura: caso === 'mista', perto: caso !== 'longe' });
++          const dados = await amostra(browser, ref, { n, gesto, taxa: 4, voltas: 2, mistura: caso.startsWith('mista'), perto: !caso.endsWith('longe'), setas: caso.endsWith('setas') });
+--- a/pagina.mjs
++++ b/pagina.mjs
+@@ -40,0 +41 @@
++        if (nome === 'fim da montagem') performance.mark('f61:retorno da montagem');
+@@ -251,0 +253 @@
++    if (perfil && nome === 'movimento') performance.mark('f61:movimento');
+@@ -253,0 +256 @@
++    if (perfil && nome === 'movimento') performance.mark('f61:fim do evento');
+@@ -259,0 +263,4 @@
++      if (perfil && nome === 'movimento') {
++        await new Promise(resolve => setTimeout(resolve, 85));
++        performance.mark('f61:fim de observação');
++      }

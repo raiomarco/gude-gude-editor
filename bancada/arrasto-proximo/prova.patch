@@ -1,0 +1,12 @@
+--- a/medir.mjs
++++ b/medir.mjs
+@@ -434,3 +434,6 @@
+-        const a = await amostra(browser, base, opcoes);
+-        for (const ref of faltando) {
+-          const b = await amostra(browser, ref, opcoes);
++        // Comparações em contextos isolados. A matriz é prova, sem medição de
++        // tempo, e mantém uma única instância de Chromium no escopo de 4 GiB.
++        const [a, ...candidatas] = await Promise.all([base, ...faltando].map(ref =>
++          amostra(browser, ref, opcoes)));
++        for (const [indice, ref] of faltando.entries()) {
++          const b = candidatas[indice];
