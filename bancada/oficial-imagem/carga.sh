@@ -10,6 +10,10 @@ chave="gude-f51-$nome-$$"
     printf '%s\n' 'Load1 acima de 60. Série aguardando uma nova janela.' >&2
     exit 61
   fi
+  if rg -q $'^gude\tgude-f51-' "$fila"; then
+    printf '%s\n' 'Já há uma série da F51 em execução.' >&2
+    exit 62
+  fi
   if [[ $nome = rtx ]] && rg -q gude-f47 "$fila"; then
     exit 47
   fi
