@@ -3052,21 +3052,7 @@ function desenharConexoes(ctx, analise, zoom, dpr, w, h, origemX, origemY) {
     ctx.lineTo(x + nx * r, y + ny * r); ctx.lineTo(x - nx * r, y - ny * r); ctx.closePath(); ctx.fill();
   }
 }
-function quadro(agora = performance.now()) {
-  if (!aberto || !rascunho || $("ed-construcao").hidden || $("editor").hidden) return;
-  andarComAsTeclas(agora);
-  andarZoomSuave(agora);
-  if (montagemPendente) {
-    const daBiblioteca = montagemPendente === "biblioteca";
-    montagemPendente = false;
-    reanalisarRapido(daBiblioteca);
-    if (!daBiblioteca) prepararSetas();
-  }
-  if (!precisaDesenhar(agora)) { requestAnimationFrame(quadro); return; }
-  posicionarOpcoesAoLado();
-  const segundos = agora / 1000;
-  const w = tela.width, h = tela.height, p = analise && analise.pista;
-  const paleta = paletaDoTema(rascunho.tema), z = cam.zoom * dpr;
+function desenharFundoDoEditor(ctx, paleta, w, h, z) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = css(paleta.terreno); ctx.fillRect(0, 0, w, h);
   ctx.setTransform(z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z);
@@ -3094,13 +3080,89 @@ function quadro(agora = performance.now()) {
       ctx.setLineDash([]);
     }
   }
+}
+
+// Guarda o prefixo opaco, na resolução e no sistema de coordenadas do Canvas.
+// Os pisos do cache de arrasto são imutáveis e compartilhados entre montagens.
+// Uma junta também pode mudar a largura de um piso de uma peça parada.
+let fundoDoArrasto = null;
+function pintarFundoDoArrasto(p, paleta, w, h, z) {
+  const chave = [w, h, cam.x, cam.y, cam.zoom, dpr, rascunho.tema, centroDoCampo];
+  let fundo = fundoDoArrasto;
+  const reaproveita = fundo?.arraste === arraste && chave.every((v, i) => Object.is(v, fundo.chave[i]));
+  if (!reaproveita) {
+    const canvas = fundo?.ctx.canvas || document.createElement("canvas");
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+    fundo = fundoDoArrasto = { arraste, chave, ctx: canvas.getContext("2d"), pisos: [] };
+  }
+  const g = fundo.ctx;
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  if (reaproveita && fundo.pisos !== p.pisos) {
+    for (let i = 0; i < Math.max(fundo.pisos.length, p.pisos.length); i++) {
+      const antes = fundo.pisos[i], depois = p.pisos[i];
+      if (antes === depois) continue;
+      for (const piso of [antes, depois]) if (piso) for (const [x, y] of piso) {
+        x1 = Math.min(x1, x); y1 = Math.min(y1, y);
+        x2 = Math.max(x2, x); y2 = Math.max(y2, y);
+      }
+    }
+  }
+  const ox = w / 2 - cam.x * z, oy = h / 2 - cam.y * z;
+  const margem = 12 * z + 4;
+  const a = Math.max(0, Math.floor(x1 * z + ox - margem));
+  const b = Math.max(0, Math.floor(y1 * z + oy - margem));
+  const c = Math.min(w, Math.ceil(x2 * z + ox + margem));
+  const d = Math.min(h, Math.ceil(y2 * z + oy + margem));
+  if (!reaproveita || (c > a && d > b)) {
+    const recortar = reaproveita && (c - a) * (d - b) < w * h;
+    if (recortar) {
+      const recorte = new Path2D();
+      recorte.rect(a, b, c - a, d - b);
+      g.save();
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clip(recorte);
+    }
+    desenharFundoDoEditor(g, paleta, w, h, z);
+    desenharChaoDaPista(g, caminhosDaPista(p), paleta);
+    if (recortar) g.restore();
+  }
+  fundo.pisos = p.pisos;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(g.canvas, 0, 0);
+  ctx.setTransform(z, 0, 0, z, ox, oy);
+  ctx.fillStyle = ctx.strokeStyle = css(paleta.chao);
+  ctx.lineWidth = 24;
+}
+
+function quadro(agora = performance.now()) {
+  if (!aberto || !rascunho || $("ed-construcao").hidden || $("editor").hidden) return;
+  andarComAsTeclas(agora);
+  andarZoomSuave(agora);
+  if (montagemPendente) {
+    const daBiblioteca = montagemPendente === "biblioteca";
+    montagemPendente = false;
+    reanalisarRapido(daBiblioteca);
+    if (!daBiblioteca) prepararSetas();
+  }
+  if (!precisaDesenhar(agora)) { requestAnimationFrame(quadro); return; }
+  posicionarOpcoesAoLado();
+  const segundos = agora / 1000;
+  const w = tela.width, h = tela.height, p = analise && analise.pista;
+  const paleta = paletaDoTema(rascunho.tema), z = cam.zoom * dpr;
+  const camadas = p && camadasDaPista(p, paleta, agora);
+  const usaFundo = p && !camadas && arraste?.tipo === "mover" && arraste.moveu && arraste.formasParadas;
+  if (usaFundo) pintarFundoDoArrasto(p, paleta, w, h, z);
+  else {
+    fundoDoArrasto = null;
+    desenharFundoDoEditor(ctx, paleta, w, h, z);
+  }
   if (p) {
     const minimo = 1.5 / cam.zoom;
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     // (o chão e as paredes vêm PRONTOS — ver camadasDaPista: 03/12, editor leve)
-    const camadas = camadasDaPista(p, paleta, agora);
     if (camadas) ctx.drawImage(camadas.chao, camadas.x, camadas.y, camadas.w, camadas.h);
-    else desenharChaoDaPista(ctx, caminhosDaPista(p), paleta);
+    else if (!usaFundo) desenharChaoDaPista(ctx, caminhosDaPista(p), paleta);
     if (p.vistaDaLargada) { /* (a caixa da largada já é piso) */ }
     const destacar = (id, cor, linha) => {
       const b = infoDe(id);
