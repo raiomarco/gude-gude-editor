@@ -308,6 +308,7 @@ function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
 }
 function sairDoTeste() {
   teste.rodando = false;
+  chaveDaPistaDoTeste = null;
   teste.vez++;
   cancelAnimationFrame(teste.quadro);
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
