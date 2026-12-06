@@ -1,0 +1,6 @@
+Running as unit: gude-f55-editor-software.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4min 457ms
+             CPU time consumed: 8.677s
+                   Memory peak: 517.8M (swap: 120K)

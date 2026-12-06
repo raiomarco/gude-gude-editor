@@ -1,0 +1,25 @@
+Running as unit: gude-f55-pixel-sonda.service
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Casos de pixels ou estado divergiram
+
+1 !== 0
+
+    at Object.pixels [as pixel] (file:///tmp/gude-f55-pixel/medir.mjs:198:10)
+    at async file:///tmp/gude-f55-pixel/medir.mjs:320:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 8.376s
+             CPU time consumed: 1.244s
+                   Memory peak: 401.5M (swap: 0B)

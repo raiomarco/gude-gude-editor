@@ -1,0 +1,6 @@
+Running as unit: gude-f55-matriz-rtx.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 40min 57.911s
+             CPU time consumed: 17.229s
+                   Memory peak: 238.9M (swap: 56.9M)

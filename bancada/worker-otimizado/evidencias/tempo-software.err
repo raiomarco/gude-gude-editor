@@ -1,0 +1,6 @@
+Running as unit: gude-f55-tempo-software.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 15min 28.879s
+             CPU time consumed: 8.324s
+                   Memory peak: 231.7M (swap: 37.1M)

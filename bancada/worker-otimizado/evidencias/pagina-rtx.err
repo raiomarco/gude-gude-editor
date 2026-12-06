@@ -1,0 +1,6 @@
+Running as unit: gude-f55-pagina-rtx.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 41.169s
+             CPU time consumed: 1.723s
+                   Memory peak: 315.7M (swap: 23.6M)

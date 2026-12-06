@@ -1,0 +1,26 @@
+Running as unit: gude-f55-matriz-software.service
+Terminado                  F46_ESCOPO="$F46_ESCOPO-$parte" taskset -c "$F52_BROWSER_CPUS" xvfb-run -a -n "$display" -e "$F46_TEMP/xvfb-$parte.err" -s '-screen 0 2800x1800x24 -nolisten tcp' taskset -c 2 node "$F46_TEMP/medir.mjs" "$parte" "$@"
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Casos de pixels ou estado divergiram
+
+10 !== 0
+
+    at Object.pixels [as pixel] (file:///tmp/gude-f55-matriz-software/medir.mjs:198:10)
+    at async file:///tmp/gude-f55-matriz-software/medir.mjs:320:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 10,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=143/n/a
+               Service runtime: 12min 9.957s
+             CPU time consumed: 5.621s
+                   Memory peak: 187.3M (swap: 53.7M)

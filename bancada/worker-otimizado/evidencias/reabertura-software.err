@@ -1,0 +1,6 @@
+Running as unit: gude-f55-reabertura.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 8.731s
+             CPU time consumed: 1.280s
+                   Memory peak: 157M (swap: 0B)

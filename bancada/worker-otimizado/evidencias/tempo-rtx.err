@@ -1,0 +1,6 @@
+Running as unit: gude-f55-tempo-rtx.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 20min 58.561s
+             CPU time consumed: 59.797s
+                   Memory peak: 199.8M (swap: 59.2M)

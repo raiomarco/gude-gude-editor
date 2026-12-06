@@ -1,0 +1,6 @@
+Running as unit: gude-f55-pagina-software.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 52.318s
+             CPU time consumed: 1.509s
+                   Memory peak: 331.4M (swap: 0B)
