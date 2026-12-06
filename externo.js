@@ -529,14 +529,21 @@ async function desenharQuadroDoWorker(agora) {
   teste.acumulado = Math.min(teste.acumulado + dt, PASSO * 4);
   teste.ultimo = agora;
   const inicio = performance.now();
+  let inicioDoOrcamento = inicio;
   while (teste.acumulado >= PASSO) {
+    let espera;
     if (sim.largou || !noCheckpoint()) {
-      const espera = motor.avancar();
-      if (espera && !await espera) return;
-      if (teste.sim !== sim) return;
+      espera = motor.avancar();
+    }
+    const antesDaEspera = performance.now();
+    const custo = antesDaEspera - inicioDoOrcamento;
+    if (espera) {
+      if (!await espera || teste.sim !== sim) return;
+      // A espera cede a thread principal. Só o trabalho do quadro consome a cota.
+      inicioDoOrcamento = performance.now() - custo;
     }
     teste.acumulado -= PASSO;
-    if (performance.now() - inicio > 25) { teste.acumulado = 0; break; }
+    if (custo > 25) { teste.acumulado = 0; break; }
   }
   motor.adiantar();
   medirLentidao(performance.now() - inicio);
