@@ -1,0 +1,8 @@
+cima1/200/60s 8560450a {"canhoes":0,"funis":0,"rotores":0,"bumpers":0,"caixas":0,"turbos":1,"saltos":0,"choques":0,"toquesNoPino":0,"quedas":0,"chegaram":200,"foraDosLimites":0,"canhoesDisparados":0,"bumpersTocados":0,"caixasQuebradas":0,"pedacos":0,"pedacosCaidos":0,"pedacosExpirados":0,"sairamDoCano":0,"esperaramNaBoca":0,"portais":0,"paredesTiradas":0,"blocosCaidos":0,"pecasCaidas":0,"portadas":0,"batidasRaras":24,"batidasFortes":0}
+cima4/200/60s f2a77bc2 {"canhoes":7,"funis":14,"rotores":21,"bumpers":0,"caixas":0,"turbos":7,"saltos":5,"choques":0,"toquesNoPino":0,"quedas":5,"chegaram":0,"foraDosLimites":0,"canhoesDisparados":0,"bumpersTocados":0,"caixasQuebradas":0,"pedacos":0,"pedacosCaidos":0,"pedacosExpirados":0,"sairamDoCano":89,"esperaramNaBoca":13,"portais":0,"paredesTiradas":0,"blocosCaidos":0,"pecasCaidas":0,"portadas":0,"batidasRaras":1,"batidasFortes":8}
+diagonal-200/200/60s bf54f5b3 {"canhoes":0,"funis":0,"rotores":0,"bumpers":0,"caixas":0,"turbos":0,"saltos":0,"choques":0,"toquesNoPino":0,"quedas":0,"chegaram":0,"foraDosLimites":0,"canhoesDisparados":0,"bumpersTocados":0,"caixasQuebradas":0,"pedacos":0,"pedacosCaidos":0,"pedacosExpirados":0,"sairamDoCano":0,"esperaramNaBoca":0,"portais":0,"paredesTiradas":0,"blocosCaidos":0,"pecasCaidas":0,"portadas":0,"batidasRaras":0,"batidasFortes":0}
+gravado em /tmp/gude-f65-research/fisica.json
+IGUAL     cima1/200/60s assinatura 8560450a (ref 8560450a)
+IGUAL     cima4/200/60s assinatura f2a77bc2 (ref f2a77bc2)
+IGUAL     diagonal-200/200/60s assinatura bf54f5b3 (ref bf54f5b3)
+OK: tudo idêntico ao original
