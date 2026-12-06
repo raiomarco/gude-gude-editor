@@ -4,7 +4,7 @@ aqui=$(cd "$(dirname "$0")" && pwd)
 export F52_REPO=$(git -C "$aqui" rev-parse --show-toplevel)
 export F52_CANDIDATO=${F52_CANDIDATO:-b1aacce3f223b47ab5a03c787966c947ba7f4403}
 export F52_PERFIL=${1:?Use software ou rtx}
-etapa=${2:?Use aa, pixel, ciclo, tempo ou fisica}
+etapa=${2:?Use aa, pixel, ciclo, tempo, fisica ou serie}
 saida=${3:?Informe um diretório exclusivo para esta tomada}
 shift 3
 mkdir -p "$saida"
@@ -15,13 +15,17 @@ export F46_ESCOPO="gude-f52-$F52_PERFIL-$etapa-$$"
 export F46_CHROMIUM=${F46_CHROMIUM:-"$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"}
 export F52_BROWSER_CPUS=29-31
 if [[ $F52_PERFIL == rtx ]]; then
+  export F46_ESCOPO="gude-f52-rtx-$$"
   export F52_BROWSER_CPUS=4-11
   export F52_INTERVALO_RTX=${F52_INTERVALO_RTX:-200}
 fi
 fila="$HOME/liderancas/carga.tsv"
+carga_abaixo_60() {
+  awk 'NR == 1 { exit !($1 < 60) }' /proc/loadavg
+}
 registrar() {
   flock -x 9
-  if ! awk 'NR == 1 { exit !($1 < 60) }' /proc/loadavg; then
+  if ! carga_abaixo_60; then
     echo 'A carga média do último minuto está em 60 ou mais.' >&2
     return 1
   fi
@@ -64,5 +68,18 @@ fi
 
 cp "$aqui/medir.mjs" "$aqui/chromium.sh" "$F46_TEMP"
 git -C "$F52_REPO" show 57958d7:bancada/worker-rtx/pagina.mjs > "$F46_TEMP/pagina.mjs"
-taskset -c "$F52_BROWSER_CPUS" xvfb-run -a -n 188 -e "$F46_TEMP/xvfb.err" -s '-screen 0 2800x1800x24 -nolisten tcp' \
-  taskset -c 19 node "$F46_TEMP/medir.mjs" "$etapa" "$@"
+navegar() {
+  local parte=$1 display=188
+  shift
+  [[ $parte != tempo ]] || display=221
+  F46_ESCOPO="$F46_ESCOPO-$parte" taskset -c "$F52_BROWSER_CPUS" \
+    xvfb-run -a -n "$display" -e "$F46_TEMP/xvfb-$parte.err" -s '-screen 0 2800x1800x24 -nolisten tcp' \
+    taskset -c 19 node "$F46_TEMP/medir.mjs" "$parte" "$@"
+}
+if [[ $etapa == serie ]]; then
+  navegar pixel > "$F46_TEMP/$F52_PERFIL.jsonl"
+  until carga_abaixo_60; do sleep 5; done
+  navegar tempo > "$F46_TEMP/tempo-$F52_PERFIL.jsonl"
+else
+  navegar "$etapa" "$@"
+fi

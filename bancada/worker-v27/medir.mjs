@@ -139,7 +139,8 @@ async function guardarTomada(browser, id, caso, nome) {
   mkdirSync(pasta, { recursive: true });
   const arquivo = join(pasta, [revisao, caso.pista, caso.n, caso.modo, +caso.queda, caso.dpr, nome].join("-") + ".json");
   try {
-    return JSON.parse(readFileSync(arquivo, "utf8"));
+    const salvo = JSON.parse(readFileSync(arquivo, "utf8"));
+    if (salvo.intervaloReal === Number(process.env.F52_INTERVALO_RTX || 200)) return salvo;
   } catch (erro) {
     if (erro.code !== "ENOENT") throw erro;
   }
@@ -320,6 +321,7 @@ try {
 } catch (erro) {
   if (!(erro instanceof FilaOcupada)) throw erro;
   anotar({ tipo: "fila", caminho: fila, motivo: erro.message });
+  process.exitCode = 75;
 } finally {
   try { await browser?.close(); }
   finally { await new Promise(ok => servidor.close(ok)); }

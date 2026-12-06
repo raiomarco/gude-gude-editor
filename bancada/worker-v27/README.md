@@ -2,7 +2,7 @@
 
 A candidata `b1aacce3f223b47ab5a03c787966c947ba7f4403` tem como pai `0741412` (v2.7). Altera `externo.js`, `teste-no-worker.js` e `teste-worker.js`. O Testar inicia o Worker sob demanda com `?worker=1`. A correção reaproveita os retratos numerados da F46 e mantém a execução síncrona da v2.7 quando o Worker está desligado.
 
-**Estado em 05/12/2026, 23h07 de Brasília.** A prova em software, a física e a medição do perfil B fecharam. A prova de pixels na RTX começou com a carga abaixo de 60 e sem linha da F51 ou da F53. A execução foi interrompida após seis casos completos. A medição de tempo na RTX segue pendente.
+**A prova fechou em software e na RTX.** Os dois perfis deram 2.112/2.112 quadros RGBA iguais, com o Worker ligado e desligado. A física passou em 43/43 casos.
 
 Na versão anterior, a página consumia o tempo de um lote e podia desenhar com o retrato de um passo anterior. Agora o Worker antecipa até oito passos depois de Largar. A página consome os retratos em ordem, espera se faltar o passo pedido e usa a mesma fração restante da v2.7. Recomeçar e Voltar invalidam a rodada anterior. Quando uma queda corta a pista atrás do ponto já antecipado, o Worker recompõe a física até a fronteira do corte.
 
@@ -27,11 +27,24 @@ Os 16 casos com queda confirmaram o corte e o recuo da previsão. [Matriz em sof
 
 A prova extra de checkpoint em Cima1 largou 30 bolinhas perto do Final nos dois modos e DPRs. Os **864/864 quadros** coincidiram nos três comparativos e cada roteiro registrou as 30 chegadas. [Checkpoint](evidencias/checkpoint.jsonl).
 
-## Paridade parcial na RTX
+## Paridade na RTX
 
-**396/396 quadros iguais** nos seis casos concluídos, com A/A estável e o Worker ligado e desligado. São três casos por DPR, todos na Cima1 com 200 bolinhas. Eles cobrem o simples com e sem queda e o 3D sem queda. A parada do navegador encerrou as demais tomadas, que ficaram fora da contagem. [Casos concluídos](evidencias/rtx-parcial.jsonl).
+O Chromium confirmou Canvas 2D e rasterização na RTX 4090 Laptop com ANGLE/Vulkan. O A/A, o Worker ligado e o Worker desligado deram **2.112/2.112** em cada comparação, 1.056 por DPR. Os 16 casos com queda confirmaram o corte e o recuo da previsão. A tabela mostra os quadros iguais por caso com o Worker ligado. [Matriz completa](evidencias/rtx.jsonl).
 
-O arquivo das 27 tomadas completas inclui três tomadas do caso seguinte. Para reaproveitar esses dados, extraia o arquivo no diretório de saída antes de reiniciar a matriz nas condições de fila abaixo. [Tomadas para retomar](evidencias/rtx-tomadas-parciais.tar.gz).
+| Pista | Bolinhas | Modo | DPR 1 sem queda | DPR 1 com queda | DPR 2 sem queda | DPR 2 com queda |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Cima1 | 200 | Simples | 66/66 | 66/66 | 66/66 | 66/66 |
+| Cima1 | 200 | 3D | 66/66 | 66/66 | 66/66 | 66/66 |
+| Cima1 | 1.000 | Simples | 66/66 | 66/66 | 66/66 | 66/66 |
+| Cima1 | 1.000 | 3D | 66/66 | 66/66 | 66/66 | 66/66 |
+| Maratona | 200 | Simples | 66/66 | 66/66 | 66/66 | 66/66 |
+| Maratona | 200 | 3D | 66/66 | 66/66 | 66/66 | 66/66 |
+| Maratona | 1.000 | Simples | 66/66 | 66/66 | 66/66 | 66/66 |
+| Maratona | 1.000 | 3D | 66/66 | 66/66 | 66/66 | 66/66 |
+
+A retomada reaproveitou 27 tomadas da primeira execução, que cobriam seis casos completos e três tomadas do sétimo. A prova completa terminou às 23h54 de 05/12/2026 em Brasília. [Tomadas reaproveitadas](evidencias/rtx-tomadas-parciais.tar.gz).
+
+O primeiro lançamento da medição falhou na troca de display do Xvfb, antes de coletar FPS. A série foi retomada com displays de partida separados para pixels e tempo, usando os resultados de pixel já gravados.
 
 ## Ganho com janela
 
@@ -42,10 +55,14 @@ Maratona inteira, 1.000 bolinhas, sem queda. Cada linha usa cinco pares A/B e ci
 | B, simples | 1 | 9,58 → 14,13 | +4,28 FPS (+43,5%) | 2,76 FPS | 4/5 | 17,6% → 84,4% | 133,3 → 100,0 ms |
 | B, simples, repetição | 1 | 9,28 → 15,92 | +6,13 FPS (+57,1%) | 2,14 FPS | 4/5 | 16,1% → 91,9% | 150,0 → 83,3 ms |
 | B, 3D | 1 | 3,13 → 4,81 | +1,65 FPS (+45,7%) | 1,00 FPS | 5/5 | 6,4% → 32,0% | 1.433,3 → 250,1 ms |
+| RTX no surge, 3D | 1 | 48,39 → 47,96 | −2,18 FPS (−4,0%) | 18,16 FPS | 0/5 | 99,2% → 93,8% | 33,4 → 33,4 ms |
+| RTX no surge, 3D | 2 | 44,69 → 47,46 | +2,77 FPS (+6,2%) | 5,88 FPS | 1/5 | 99,0% → 93,5% | 33,4 → 33,3 ms |
 
 Os FPS e os ritmos de cada lado são medianas das tomadas A/B. A coluna de ganho usa a mediana das diferenças dentro dos pares, em FPS e em percentual. A contagem compara cada diferença com a maior diferença absoluta do A/A. O perfil B usa a configuração da F34 de CDP 4× no renderizador e Canvas 2D em software, com as CPUs 29–31 reservadas para a F52. [Tomadas do perfil B](evidencias/tempo-software.jsonl).
 
 A carga média de um minuto chegou a 136,86 durante a primeira série do simples. A repetição usou o mesmo protocolo e ficou entre 15,93 e 27,85. O ganho foi positivo nos dez pares A/B do simples. No 3D a carga ficou entre 20,29 e 33,26, com ganho positivo nos cinco pares. [Repetição do simples](evidencias/tempo-software-simples-repeticao.jsonl).
+
+Na RTX, a medição usou CPU 1× e relógio real. A carga média de um minuto ficou entre 8,37 e 14,93. As duas diferenças medianas de FPS ficaram dentro da variação do A/A. No DPR 2, quatro pares tiveram ganho e um superou a maior diferença absoluta do A/A. A coleta começou às 23h55 de 05/12 e terminou às 00h02 de 06/12/2026 em Brasília. [Tomadas na RTX](evidencias/tempo-rtx.jsonl).
 
 ## Conflitos nos heads locais
 
@@ -80,6 +97,8 @@ systemd-run --user --unit=gude-f52-repro --collect \
   "$PWD/bancada/worker-v27/executar.sh" software pixel "$saida"
 ```
 
-`pixel` aceita um filtro de expressão regular no formato `pista/bolinhas/modo/queda/DPR`. Use `--setenv=F52_CHECKPOINTS=1` na unidade para selecionar a fita extra de checkpoint. `tempo` aceita `pista/modo/DPR`. Para resumir as evidências em software, rode `python3 bancada/worker-v27/resumir.py bancada/worker-v27/evidencias software`.
+`pixel` aceita um filtro de expressão regular no formato `pista/bolinhas/modo/queda/DPR`. Use `--setenv=F52_CHECKPOINTS=1` na unidade para selecionar a fita extra de checkpoint. `tempo` aceita `pista/modo/DPR`. Para resumir as evidências, rode `python3 bancada/worker-v27/resumir.py bancada/worker-v27/evidencias`.
 
 Antes de iniciar uma unidade de pixels na RTX, confira a fila sob o lock comum. Ela precisa estar sem linha da F51 ou da F53 e a carga média de um minuto precisa estar abaixo de 60. A série salva a tomada ao terminar e confere a fila antes de cada próxima tomada. Se entrar a F53, a série libera o navegador e sai. Para retomar, use o mesmo diretório de saída depois que a fila liberar. A redação da atualização está em [TEXTO-PR17.md](TEXTO-PR17.md).
+
+Com a etapa `rtx serie`, a mesma unidade registra a carga uma vez, confere os pixels e depois mede FPS com uma nova janela. A etapa reaproveita as tomadas salvas da mesma revisão e cadência. Ela grava `rtx.jsonl` e `tempo-rtx.jsonl` no diretório de saída.
