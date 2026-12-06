@@ -27,8 +27,8 @@ O conferidor da F55 comparou a candidata com as quatro referências da bancada: 
 
 Em cada perfil, A/A da v2.7 e candidata: 1.200/1.200 quadros por DPR em cada lado, somando Worker desligado e opção ligada, custos fixos de 2 e 9 ms. A matriz inclui arrasto, câmera, zoom, seleção, geração, colagem e desfazer. [Software](evidencias/app-software.tar.gz) · [RTX](evidencias/app-rtx.tar.gz).
 
-A prova do editor da página ainda está em andamento; esta versão do relatório não autoriza publicação.
+As provas solicitadas terminaram sem divergências; a publicação fica com a liderança.
 
-## Editor da página em software
+## Editor da página em software e RTX
 
-Os iframes `original/` e `otimizado/` da página `3801628` coincidiram em 223/223 quadros para cada combinação de DPR 1 e 2, custo de 2 e 9 ms e opção de Worker desligada ou ligada. O roteiro da F55 cobre arrasto, zoom e geração. [Dados](evidencias/pagina-editor-software.tar.gz).
+Em cada perfil, os iframes `original/` e `otimizado/` da página `3801628` coincidiram em 223/223 quadros para cada combinação de DPR 1 e 2, custo de 2 e 9 ms e opção de Worker desligada ou ligada. O roteiro da F55 cobre arrasto, zoom e geração. [Software](evidencias/pagina-editor-software.tar.gz) · [RTX](evidencias/pagina-editor-rtx.tar.gz). Os iframes do editor foram criados pela bancada em contextos separados; o Testar acima foi exercitado na página de comparação.
