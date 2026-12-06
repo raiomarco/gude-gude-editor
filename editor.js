@@ -3087,7 +3087,7 @@ function desenharFundoDoEditor(ctx, paleta, w, h, z) {
 // Uma junta também pode mudar a largura de um piso de uma peça parada.
 let fundoDoArrasto = null;
 function pintarFundoDoArrasto(p, paleta, w, h, z) {
-  const chave = [w, h, cam.x, cam.y, cam.zoom, dpr, rascunho.tema, centroDoCampo];
+  const chave = [w, h, cam.x, cam.y, cam.zoom, dpr, rascunho.tema, centroDoCampo, ctx.lineCap, ctx.lineJoin];
   let fundo = fundoDoArrasto;
   const reaproveita = fundo?.arraste === arraste && chave.every((v, i) => Object.is(v, fundo.chave[i]));
   if (!reaproveita) {
@@ -3097,6 +3097,8 @@ function pintarFundoDoArrasto(p, paleta, w, h, z) {
     fundo = fundoDoArrasto = { arraste, chave, ctx: canvas.getContext("2d"), pisos: [] };
   }
   const g = fundo.ctx;
+  g.lineCap = ctx.lineCap;
+  g.lineJoin = ctx.lineJoin;
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
   if (reaproveita && fundo.pisos !== p.pisos) {
     for (let i = 0; i < Math.max(fundo.pisos.length, p.pisos.length); i++) {
