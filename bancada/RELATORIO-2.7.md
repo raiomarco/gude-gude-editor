@@ -32,7 +32,7 @@ Consulta de leitura ao GitHub em 06/12. F44: «igual» significa zero diferença
 | PR 14 | Reaproveita montagem no editor | Igual | Manter |
 | PR 15 | Reduz custo dos ladrilhos na queda | RTX diverge 24/24 na base histórica | Fechar: obsoleto e conflita com v2.7 |
 | PR 16 | Recupera Testar após falha de canvas ou 3D | Igual | Manter |
-| PR 17 | Física do Testar em Worker opcional | Head aberto diverge 56/96; correção F52 passa em RTX e software | Atualizar para `b1aacce`, após aprovação do push desse SHA |
+| PR 17 | Física do Testar em Worker opcional | Head aberto diverge 56/96; correção F52 passa em RTX e software | Atualizar para `b1aacce`, após aprovação do push desse SHA (force push: passa da base v2.5 para a v2.7); conflita com o PR 16 em `externo.js` |
 | Rascunho `pr/editor-conexoes-visiveis` | Ignora marcas de conexão fora da tela | Igual, 0/133 por perfil | Abrir se Marco aprovar: `9183ca2` |
 | Rascunho `pr/indice-selecao-editor` | Indexa seleção por ID | Igual, 0/44 por perfil | Abrir se Marco aprovar: `230f10b`; ganho F43 de 10,2% contra A/A 9,6%, margem pequena |
 
