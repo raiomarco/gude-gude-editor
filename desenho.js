@@ -350,7 +350,7 @@ function desenharPedacoDaRampa(g, { recorte, regra, tracos }) {
   if (recorte) g.restore();
 }
 
-function desenharRampa(ctx, pista, indices, pisos, cache, caminho) {
+function desenharRampa(ctx, pista, indices, pisos, cache) {
   if (!indices.length) return;
   let selecao = cache?.selecao;
   if (!selecao || !mesmasPecas(selecao.indices, indices)) {
@@ -407,7 +407,9 @@ function desenharRampa(ctx, pista, indices, pisos, cache, caminho) {
   // na fresta entre dois blocos colados (a ponte colada na Divisão, 29–30/11)
   const m = telas.chao.getContext("2d");
   m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H);
-  m.setTransform(T); encherPiso(m, pisos, "#000", caminho);
+  // A máscara usa o caminho corrente, como na v2.7. Em escala baixa, o
+  // Path2D compartilhado com o piso varia a cobertura na GPU do Chromium.
+  m.setTransform(T); encherPiso(m, pisos, "#000");
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "destination-in";
   g.drawImage(telas.chao, 0, 0);
   ctx.save();
@@ -1548,7 +1550,7 @@ function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDaQueda) {
     if (fora || so !== undefined) ctx.restore();
   }
   // A rampa junto das paredes (o chão escurecendo até a parede)
-  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos, cacheDaQueda, caminho);
+  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos, cacheDaQueda);
   // FUNIL 3D: a bacia afundando, o buraco e a boca da saída
   if (pista.funis && pista.funis.length && !pula.has("piso")) desenharFunis(ctx, d, janela, alto);
   // A chegada (no piso)
