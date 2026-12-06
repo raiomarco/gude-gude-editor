@@ -168,7 +168,7 @@ def main():
     janela = {perfil: defaultdict(lambda: defaultdict(dict)) for perfil in PERFIS}
     for perfil in PERFIS:
         for r in registros(args.pasta / f'janela-{perfil}.jsonl'):
-            if 'lado' in r and 'falha' not in r:
+            if 'lado' in r and 'falha' not in r and not r.get('pausou'):
                 janela[perfil][r['caso']][r['rodada']][r['lado']] = r
 
     print('# Matriz completa da F51\n')
