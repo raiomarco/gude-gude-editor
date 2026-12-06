@@ -1,0 +1,68 @@
+--- janela.mjs
++++ janela.mjs
+@@ -17,2 +17,3 @@
+-const duracao = Number(process.env.F34_MS || 2200);
+-const repeticoes = Number(process.env.F34_PARES || 3);
++const duracao = Number(process.env.F34_MS || 20000);
++assert(Number.isFinite(duracao) && duracao >= 20000, 'A duração mínima é 20 s');
++const repeticoes = Number(process.env.F34_PARES || 5);
+@@ -20,5 +21,3 @@
+-const ordens = [
+-  ['original', 'otimizado', 'aa'], ['otimizado', 'aa', 'original'],
+-  ['aa', 'original', 'otimizado'], ['original', 'aa', 'otimizado'],
+-  ['otimizado', 'original', 'aa'],
+-];
++const ladosPadrao = ['original', 'otimizado', 'aa', 'antes'];
++const ordens = [[0, 1, 3, 2], [1, 2, 0, 3], [2, 3, 1, 0], [3, 0, 2, 1], [2, 3, 1, 0]];
++const ladosPorTomada = new Set(alvos.flatMap(({ lados }) => lados || ladosPadrao));
+@@ -59 +58 @@
+-  ...['original', 'aa', 'otimizado'].map(id => [id, join(temp, id === 'otimizado' ? id : 'v27')])]);
++  ...[...ladosPorTomada].map(id => [id, join(temp, ['original', 'aa'].includes(id) ? 'v27' : id)])]);
+@@ -100,2 +99 @@
+-async function pagina(browser, taxa, id, dpr) {
+-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: dpr });
++async function pagina(context, taxa, id, dpr) {
+@@ -118 +116 @@
+-  return { context, p, erros, cdp };
++  return { p, erros, cdp };
+@@ -226 +224 @@
+-    await new Promise(resolve => setTimeout(resolve, duracao));
++    await new Promise(resolve => setTimeout(resolve, duracao + 2));
+@@ -241,0 +240,2 @@
++  const deltas = intervalos(tempos);
++  assert(r.ms >= duracao && deltas.length >= 20 && deltas.every(d => d > 0), 'Tomada curta ou com intervalo inválido');
+@@ -243 +243,2 @@
+-    ritmo: r.passos * (1000 / 60) / r.ms, p95: p95(intervalos(tempos)),
++    ritmo: r.passos * (1000 / 60) / r.ms, p95: p95(deltas),
++    mediaIntervalo: (tempos.at(-1) - tempos[0]) / deltas.length,
+@@ -337,2 +338,2 @@
+-  const base = { perfil, rodada, lado, ordem, caso, carga: loadavg() };
+-  const { p, context, erros, cdp } = await pagina(browser, taxa, lado, dpr);
++  const base = { perfil, rodada, lado, ordem, caso, inicio: new Date().toISOString(), carga: loadavg() };
++  let context;
+@@ -339,0 +341,2 @@
++    context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: dpr });
++    const { p, erros, cdp } = await pagina(context, taxa, lado, dpr);
+@@ -364 +367 @@
+-    emitir({ ...base, ...medida });
++    emitir({ ...base, ...medida, fim: new Date().toISOString(), cargaFim: loadavg() });
+@@ -368 +371 @@
+-    await context.close();
++    await context?.close();
+@@ -382 +385 @@
+-      env: { ...process.env, F51_SCOPE: `gude-f51-janela-${perfil}`, F34_BIN: chromiumPath, F34_CPUS: cpus } });
++      env: { ...process.env, F51_SCOPE: process.env.F53_SCOPE, F34_BIN: chromiumPath, F34_CPUS: cpus } });
+@@ -390 +393 @@
+-      const unidade = spawnSync('systemctl', ['--user', 'show', `gude-f51-janela-${perfil}.scope`, '-p', 'MemoryMax', '-p', 'MainPID', '-p', 'ControlGroup'], { encoding: 'utf8' });
++      const unidade = spawnSync('systemctl', ['--user', 'show', `${process.env.F53_SCOPE}.scope`, '-p', 'MemoryMax', '-p', 'MainPID', '-p', 'ControlGroup'], { encoding: 'utf8' });
+@@ -393,4 +396,6 @@
+-      for (const { caso, perfis } of alvos) {
+-        if (perfis && !perfis.includes(perfil)) continue;
+-        for (let rodada = rodadaInicial; rodada < rodadaInicial + repeticoes; rodada++) {
+-          const ordem = ordens[(rodada - 1) % ordens.length];
++      for (let rodada = rodadaInicial; rodada < rodadaInicial + repeticoes; rodada++) {
++        for (let posicao = 0; posicao < alvos.length; posicao++) {
++          const { caso, lados } = alvos[(posicao + rodada - 1) % alvos.length];
++          const ordem = lados
++            ? (rodada % 2 ? lados : lados.toReversed())
++            : ordens[(rodada - 1) % ordens.length].map(indice => ladosPadrao[indice]);
