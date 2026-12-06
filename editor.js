@@ -101,6 +101,7 @@ let arraste = null;             // mover a câmera
 let pairando = null;            // o bloco embaixo do mouse
 let setas = [];                 // as setas da força (se ligadas)
 let dpr = 1;
+let fotoDoArrasto = null;
 
 const tela = $("ed-tela");
 const ctx = tela.getContext("2d");
@@ -1315,6 +1316,7 @@ function paraTela(wx, wy) {
   return [(wx - cam.x) * cam.zoom + r.width / 2, (wy - cam.y) * cam.zoom + r.height / 2];
 }
 function ajustarTela() {
+  fotoDoArrasto = null;
   dpr = Math.min(2, window.devicePixelRatio || 1);
   const r = tela.getBoundingClientRect();
   tela.width = Math.max(1, Math.round(r.width * dpr)); tela.height = Math.max(1, Math.round(r.height * dpr));
@@ -3054,7 +3056,6 @@ function desenharConexoes(ctx, analise, zoom, dpr, w, h, origemX, origemY) {
 }
 // Spike: conserva os pixels anteriores no Canvas principal e repete a pilha
 // original dentro da região suja. Começa pelas pistas sem camadas animadas.
-let fotoDoArrasto = null;
 function sujoDoArrasto(p, camadas, w, h, z) {
   const anterior = fotoDoArrasto;
   fotoDoArrasto = null;
@@ -3065,10 +3066,11 @@ function sujoDoArrasto(p, camadas, w, h, z) {
         p.rotores, p.canhoes, p.funis].some(lista => lista.length)) return null;
 
   const chave = [arraste, w, h, cam.x, cam.y, cam.zoom, dpr, rascunho.tema, centroDoCampo, podeMexer(), p.chegadaAtras,
-    ...p.chegada || [], ...p.porteira || []];
+    ...(p.chegada || []), ...(p.porteira || [])];
   const destaques = [...marcados, ...analise.cruzados, ...analise.foraDoCampo, pairando];
+  const alcas = podeMexer() ? alcasAgora() : [];
   const marcas = marcasDaPista(analise);
-  fotoDoArrasto = { chave, p, destaques, marcas };
+  fotoDoArrasto = { chave, p, destaques, alcas, marcas };
   if (!anterior || chave.length !== anterior.chave.length || chave.some((v, i) => !Object.is(v, anterior.chave[i]))) return null;
 
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
@@ -3084,6 +3086,7 @@ function sujoDoArrasto(p, camadas, w, h, z) {
       incluir(b.caixa.x2, b.caixa.y2, folga);
     }
   }
+  for (const a of [...anterior.alcas, ...alcas]) incluir(a.p[0], a.p[1], 22 / cam.zoom);
   for (let i = 0; i < Math.max(p.pisos.length, anterior.p.pisos.length); i++) {
     const a = anterior.p.pisos[i], b = p.pisos[i];
     if (a !== b) for (const piso of [a, b]) if (piso) for (const [x, y] of piso) incluir(x, y, 12);
