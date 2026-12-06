@@ -95,3 +95,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 36. (feito, F58: paridade em software custa o ganho; encerrado) Paridade do desenho em Worker: superfícies auxiliares que divergem (ladrilhos, máscaras de piso, pattern PNG na RTX) em canvas HTML transferidas como ImageBitmap, ou outra saída; isolar o comando que diverge no simples.
 37. (feito, F59) Relatório consolidado da v2.7 em `bancada/RELATORIO-2.7.md` (f9497c3).
 38. (feito, F60: publicado) Conexões visíveis e índice de seleção integrados na otimizado-2.7 e na página, com provas.
+39. (em voo, F61) Próximo gargalo do arrasto de peça na otimizado atual (13 FPS no perfil B): perfil completo do evento e 2 protótipos idênticos.
