@@ -45,54 +45,92 @@
 +import { instrumentarRitmo, resumirSonda } from "./sonda.mjs";
 @@ -18 +19 @@
 -const fonte = { original: "0741412", candidato: revisao, desligado: revisao, apoio: "bancada-2.7" };
-+const fonte = { original: "0741412", candidato: revisao, anterior: "b1aacce", desligado: revisao, apoio: "bancada-2.7" };
-@@ -20 +21,2 @@
++const fonte = { original: "0741412", candidato: revisao, anterior: "b1aacce", aquecido: "b1aacce", desligado: revisao, apoio: "bancada-2.7" };
+@@ -20 +21,5 @@
 -const cdpTaxa = !gpuAtiva && etapa === "tempo" ? 4 : 1;
 +const cdpTaxa = Number(process.env.F54_CPU || (gpuAtiva || etapa !== "tempo" ? 1 : 4));
 +const sonda = etapa === "tempo" && process.env.F54_SONDA === "1";
-@@ -41 +43,2 @@
++const aquecerPadrao = process.env.F54_AQUECER === "1";
++const compararPreparo = process.env.F54_PREPARO === "1";
++const duracao = Number(process.env.F52_MS || 5000);
+@@ -41 +46,2 @@
 -function instrumentar(arquivo, codigo, id) {
 +function instrumentar(arquivo, codigo) {
 +  if (sonda) codigo = instrumentarRitmo(arquivo, codigo, gancho);
-@@ -47 +50 @@
+@@ -47 +53 @@
 -      codigo = codigo.replace(/(const espera = motor\.avancar\(\);)/, "$1\n          if (espera) window.f46.esperas++;");
 +      codigo = codigo.replace(/((?:const )?espera = motor\.avancar\(\);)/, "$1\n          if (espera) window.f46.esperas++;");
-@@ -87 +90 @@
+@@ -87 +93,2 @@
 -  const worker = id === "candidato";
-+  const worker = id === "candidato" || id === "anterior";
-@@ -125 +128,2 @@
++  const worker = id === "candidato" || id === "anterior" || id === "aquecido";
++  const aquecer = aquecerPadrao || (compararPreparo && (id === "aquecido" || id === "original"));
+@@ -106 +113 @@
+-      const abrir = await pagina.evaluate(async ({ pista, n, modo, worker }) => {
++      const abrir = await pagina.evaluate(async ({ pista, n, modo, worker, sonda }) => {
+@@ -118,0 +126 @@
++        if (sonda) window.f54Desenhos = [];
+@@ -123 +131 @@
+-      }, { ...caso, worker });
++      }, { ...caso, worker, sonda });
+@@ -125 +133,2 @@
 -      r = { abrir, ...await pagina.evaluate(medir, Number(process.env.F52_MS || 5000)) };
-+      r = { abrir, ...await pagina.evaluate(medir, { duracao: Number(process.env.F52_MS || 5000), sonda }) };
++      r = { abrir, ...await pagina.evaluate(medir, { duracao: duracao, sonda, aquecer }) };
 +      if (sonda) r.sonda = resumirSonda(r.sonda);
-@@ -202 +206,2 @@
+@@ -129 +138 @@
+-    return { ...r, intervaloReal };
++    return { ...r, intervaloReal, aquecer };
+@@ -202 +211,2 @@
 -  const comparacoes = { A: ["original", "original"], B: ["original", "candidato"] };
 +  const comparacoes = sonda ? { S: revisao.startsWith("b1aacce") ? ["original", "anterior"] : ["original", "anterior", "candidato"] }
-+    : { A: ["anterior", "anterior"], B: ["anterior", "candidato"], R: ["original"] };
-@@ -204 +209 @@
++    : { A: ["anterior", "anterior"], B: ["anterior", compararPreparo ? "aquecido" : "candidato"], R: ["original"] };
+@@ -204 +214 @@
 -    : [{ modo: "simples", dpr: 1 }, { modo: "3d", dpr: 1 }];
 +    : [{ modo: "simples", dpr: 1 }, { modo: "3d", dpr: 1 }, { modo: "3d", dpr: 2 }];
-@@ -210,2 +215,2 @@
+@@ -210,2 +220,2 @@
 -    for (let par = 1; par <= 5; par++) {
 -      const series = ["A", "B"];
 +    for (let par = 1; par <= Number(process.env.F54_PARES || (sonda ? 1 : 5)); par++) {
 +      const series = Object.keys(comparacoes);
-@@ -319 +324 @@
+@@ -319 +329 @@
 -    base: fonte.original, revisao, cpusChromium: process.env.F52_BROWSER_CPUS, cpuNode: 19, cdp: cdpTaxa, data: new Date().toISOString() });
-+    base: fonte.original, anterior: fonte.anterior, sonda, revisao, cpusChromium: process.env.F52_BROWSER_CPUS, cpuNode: 19, cdp: cdpTaxa, data: new Date().toISOString() });
++    base: fonte.original, anterior: fonte.anterior, sonda, aquecerPadrao, compararPreparo, duracao, revisao, cpusChromium: process.env.F52_BROWSER_CPUS, cpuNode: 19, cdp: cdpTaxa, data: new Date().toISOString() });
 --- a/pagina.mjs
 +++ b/pagina.mjs
 @@ -212 +212 @@
 -export async function medir(duracao) {
-+export async function medir({ duracao, sonda }) {
-@@ -220,0 +221 @@
++export async function medir({ duracao, sonda, aquecer }) {
+@@ -214,0 +215 @@
++  const comandoLargar = performance.now();
+@@ -220,0 +222,15 @@
++  const largou = performance.now();
++  if (aquecer) {
++    await new Promise((ok, falha) => {
++      const prazo = setTimeout(() => falha(Error("O aquecimento do Testar não desenhou oito quadros")), 30000);
++      let faltam = 8;
++      window.f46.quadro = () => {
++        if (--faltam === 0) {
++          clearTimeout(prazo);
++          window.f46.quadro = null;
++          ok();
++        }
++      };
++    });
++  }
 +  let liberouRAF;
-@@ -223,0 +225 @@
+@@ -223,0 +240 @@
 +      liberouRAF = agora;
-@@ -231,0 +234 @@
+@@ -232 +249,5 @@
+-  window.f46.quadro = (agora, estado) => { quadros.push([agora, estado.passos]); };
 +  if (sonda) window.f54 = { quadros: [], mensagens: [], fila: [] };
-@@ -240 +243,6 @@
++  window.f46.quadro = (agora, estado, fracao) => {
++    quadros.push([agora, estado.passos]);
++    if (sonda) window.f54.saldoFinalMs = fracao * (1000 / 60);
++  };
+@@ -240 +261,8 @@
 -  return { ms, passos: avancou, quadros: quadros.length,
 +  if (sonda) Object.assign(window.f54, {
++    desenhosIniciais: window.f54Desenhos.slice(0, 12).map(d => ({ ...d, desdeLargar: d.inicio - comandoLargar })),
++    comandoLargar, largou, liberouRAF,
 +    janelaRAF: quadros.at(-1)?.[0] - liberouRAF,
 +    atrasoInicio: t0 - liberouRAF,
 +    atrasoFim: t0 + ms - quadros.at(-1)?.[0],

@@ -44,6 +44,19 @@ export function instrumentarRitmo(arquivo, codigo, gancho) {
         if (sonda) sonda.esperas.push({ passo: sim.passos, ms: performance.now() - antes });
       }`);
   }
+  if (arquivo === "desenho.js") {
+    codigo = gancho(codigo, /export function desenharQuadro\(/, `export function desenharQuadro(...args) {
+  const inicio = performance.now();
+  try { return desenharQuadroMedido(...args); }
+  finally {
+    window.f54Desenhos?.push({ tipo: "quadro", inicio, agora: args[8], ms: performance.now() - inicio });
+  }
+}
+function desenharQuadroMedido(`);
+    return gancho(codigo, /  d\.preparar\(\);/, `  const inicio = performance.now();
+$&
+  window.f54Desenhos?.push({ tipo: "preparar", inicio, ms: performance.now() - inicio });`);
+  }
   if (arquivo === "teste-worker.js") {
     codigo = gancho(codigo, /function retrato\(acao, enviarGrade = false, cortou = false\)/,
       "function retrato(acao, enviarGrade = false, cortou = false, fisicaMs, idaMs)");
