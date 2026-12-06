@@ -86,3 +86,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 31. (feito, F53: não reproduziu) Rechecar com a máquina quieta a janela RTX Maratona 3D sem queda DPR 2 (p95 pior na otimizado com imagem idêntica), com trace dos quadros longos; v2.7 × otimizado-2.7 × otimizado-2.7-antes-imagem.
 32. (feito, F54: era artefato da abertura do 3D) Ritmo do Worker no PC forte (99% → 94% com ?worker=1): causa e correção com quadros idênticos.
 33. (feito, F55: publicado) Worker idêntico (b1aacce) integrado na otimizado-2.7 e de volta como opção na página lado a lado, com provas e medição.
+34. (em voo, F56) Encaixes (11–21%) e cruzamentos (11–26%) no arrasto do editor: recálculo incremental com estado e imagem idênticos.
