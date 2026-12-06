@@ -30,8 +30,8 @@ def autorizar(arquivo):
     agora = datetime.now().astimezone()
     ultima = datetime.fromisoformat(registros[-1][0])
     atual = float(Path('/proc/loadavg').read_text().split()[0])
-    if (agora - ultima).total_seconds() > 10 or atual > 60:
-        raise SystemExit(f'Amostra vencida ou load1 acima de 60 ({atual:.2f}).')
+    if (agora - ultima).total_seconds() > 10 or atual >= 60:
+        raise SystemExit(f'Amostra vencida ou load1 em 60 ou acima ({atual:.2f}).')
     janela = []
     for data, tempo, carga in reversed(registros):
         tempo, carga = float(tempo), float(carga)

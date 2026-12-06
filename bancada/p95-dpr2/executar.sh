@@ -20,6 +20,10 @@ chave="gude-f53-$bloco-$$"
 
 (
   flock -x 9
+  if rg -q '(^|[[:space:]])gude-f52' "$fila"; then
+    printf 'A F52 ainda tem uma linha na fila.\n' >&2
+    exit 52
+  fi
   python3 -I "$aqui/carga.py" autorizar "$pasta/carga-espera.tsv" > "$pasta/inicio-$bloco.tsv"
   while IFS=$'\t' read -r chave_ativa pid_ativo; do
     if kill -0 "$pid_ativo" 2>/dev/null; then
