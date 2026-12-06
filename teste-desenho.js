@@ -113,4 +113,3 @@ export function desenharSimples(ctx, p, sim, fracao, dpr, agora, cam) {
     ctx.beginPath(); ctx.arc(x, y - sobe, RAIO * (1 + 0.3 * f), 0, Math.PI * 2); ctx.fill();
   }
 }
-

@@ -6,7 +6,7 @@ self.onmessage = async ({ data }) => {
   try {
     if (data.imagem) {
       self.fonts.add(await new FontFace(nomeDaFonte, fonte).load());
-      recursos = { criar, textura: criarTextura(criar), imagem: data.imagem, dpr: data.dpr };
+      recursos = { criar, textura: criarTextura(criar), imagem: data.imagem, bitmap: data.imagem, dpr: data.dpr };
       self.postMessage({ pronta: true });
       return;
     }

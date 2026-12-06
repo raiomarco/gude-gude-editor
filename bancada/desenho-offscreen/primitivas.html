@@ -40,9 +40,10 @@
   await imagem.decode();
   URL.revokeObjectURL(url);
   const bitmap = await createImageBitmap(png);
-  await pedir({ imagem: bitmap, dpr }, [bitmap]);
+  const transferido = await createImageBitmap(png);
+  await pedir({ imagem: transferido, dpr }, [transferido]);
 
-  const recursos = { criar, textura, imagem, dpr };
+  const recursos = { criar, textura, imagem, bitmap, dpr };
   let ctx;
   let referencia;
   window.prova = {

@@ -111,10 +111,17 @@ export const primitivas = {
     ctx.fillRect(5.3, 11.5, 123.9, 187.5);
   },
   "createPattern(PNG)"(ctx, { imagem }) {
-    ctx.fillStyle = ctx.createPattern(imagem, "repeat");
-    ctx.fillRect(143.3, 15.85, 211.2, 163.45);
+    pintarPadraoDeImagem(ctx, imagem);
+  },
+  "createPattern(ImageBitmap)"(ctx, { bitmap }) {
+    pintarPadraoDeImagem(ctx, bitmap);
   },
 };
+
+function pintarPadraoDeImagem(ctx, imagem) {
+  ctx.fillStyle = ctx.createPattern(imagem, "repeat");
+  ctx.fillRect(143.3, 15.85, 211.2, 163.45);
+}
 
 export function pintar(tela, nome, recursos) {
   const ctx = tela.getContext("2d");

@@ -10,6 +10,7 @@
 {"dpr":1,"nome":"texto (FontFace)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":689,"total":92400}
 {"dpr":1,"nome":"createPattern(canvas)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":22980,"total":92400}
 {"dpr":1,"nome":"createPattern(PNG)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":33668,"total":92400}
+{"dpr":1,"nome":"createPattern(ImageBitmap)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":33668,"total":92400}
 {"dpr":2,"nome":"drawImage(PNG)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":29218,"total":369600}
 {"dpr":2,"nome":"drawImage(canvas)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":29456,"total":369600}
 {"dpr":2,"nome":"paths","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":23349,"total":369600}
@@ -21,3 +22,4 @@
 {"dpr":2,"nome":"texto (FontFace)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":2646,"total":369600}
 {"dpr":2,"nome":"createPattern(canvas)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":91301,"total":369600}
 {"dpr":2,"nome":"createPattern(PNG)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":135288,"total":369600}
+{"dpr":2,"nome":"createPattern(ImageBitmap)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":135288,"total":369600}

@@ -15,7 +15,7 @@ const prova = etapa === "pixel";
 const diagnostico = process.env.F57_DIAGNOSTICO === "1";
 const perfil = process.env.F57_PERFIL;
 const raiz = fileURLToPath(new URL("../../", import.meta.url));
-const origens = { oficial: "0741412", otimizado: "316d0cf", spike: null };
+const origens = { oficial: "0741412", otimizado: "316d0cf", spike: null, soAuxiliares: null, offscreenNaPagina: null };
 const tipos = { html: "text/html", js: "text/javascript", css: "text/css", woff2: "font/woff2" };
 const arquivos = new Map();
 
@@ -24,6 +24,9 @@ function inserir(codigo, padrao, texto) {
   return codigo.replace(padrao, padrao + "\n" + texto);
 }
 function instrumentar(codigo, arquivo, id) {
+  if (arquivo === "canvas-auxiliar.js" && ["soAuxiliares", "offscreenNaPagina"].includes(id)) {
+    return 'export function criarCanvasAuxiliar() { return new OffscreenCanvas(300, 150); }';
+  }
   if (arquivo === "externo.js") {
     codigo += "\nwindow.f57.aoTestar = aoTestar;\n";
     codigo = inserir(codigo, '$("teste-tempo").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;',
@@ -33,6 +36,12 @@ function instrumentar(codigo, arquivo, id) {
     window.f57.pintou = remoto.then(r => { if (r) window.f57.quadro?.(agora, passo, fracao, r); return r; });
   }`
         : "  window.f57.quadro?.(agora, sim.passos, fracao);");
+    if (id === "offscreenNaPagina") {
+      codigo = inserir(codigo, 'const tela = $("teste-tela");', 'const telaAlternativa = window.f57.telaLocal = new OffscreenCanvas(300, 150);');
+      codigo = codigo.replaceAll('ctx = tela.getContext("2d")', 'ctx = telaAlternativa.getContext("2d")');
+      codigo = inserir(codigo, 'tela.width = Math.max(1, Math.round(innerWidth * dpr)); tela.height = Math.max(1, Math.round(innerHeight * dpr));',
+        '  telaAlternativa.width = tela.width; telaAlternativa.height = tela.height;');
+    }
     if (prova) {
       let linha = "desenharQuadro(teste.desenho, ctx,";
       assert(codigo.includes(linha));
@@ -99,7 +108,7 @@ async function tomar(browser, caso, id) {
     pagina.on("console", msg => { if (/^(TESTE|Testar voltou)/.test(msg.text())) erros.push(msg.text()); });
     await contexto.route("**/*", rota => new URL(rota.request().url()).origin === http ? rota.continue() : rota.abort());
     await contexto.addInitScript(instalarRelogio, prova);
-    const query = id === "oficial" ? "" : id === "otimizado" ? "?worker=1" : "?worker=1&desenhoWorker=1";
+    const query = id === "oficial" ? "" : id === "spike" ? "?worker=1&desenhoWorker=1" : "?worker=1";
     await pagina.goto(http + "/" + id + "/index.html" + query);
     await pagina.evaluate(async () => {
       await document.fonts.load('44px "tabler-icons"');
@@ -139,13 +148,19 @@ try {
             const diferencas = comparar(a, b, "rgba");
             if (diagnostico) {
               const local = await tomar(browser, caso, "otimizado");
-              for (const [nome, fotos] of Object.entries({ a, aa, b, local })) {
+              const soAuxiliares = await tomar(browser, caso, "soAuxiliares");
+              const offscreenNaPagina = await tomar(browser, caso, "offscreenNaPagina");
+              for (const [nome, fotos] of Object.entries({ a, aa, b, local, soAuxiliares, offscreenNaPagina })) {
                 for (const foto of fotos) if (foto.png) {
                   writeFileSync(join(process.env.TMPDIR, [pista, bolinhas, dpr, modo, +queda, nome, foto.quadro].join("-") + ".png"), Buffer.from(foto.png, "base64"));
                   delete foto.png;
                 }
               }
-              anotar({ caso, cameras: [a[0].cam, b[0].cam, local[0].cam], aaLocal: comparar(a, local, "rgba").length, offLocal: comparar(local, b, "rgba").length, apresentados: b.filter(q => q.apresentado).map(q => [q.quadro, q.apresentado === q.rgba, q.apresentado === a[q.quadro].rgba]) });
+              anotar({ caso, cameras: [a[0].cam, b[0].cam, local[0].cam], aaLocal: comparar(a, local, "rgba").length, offLocal: comparar(local, b, "rgba").length,
+                apenasAuxiliares: comparar(local, soAuxiliares, "rgba").length,
+                offscreenNaPagina: comparar(local, offscreenNaPagina, "rgba").length,
+                workerVsOffscreenNaPagina: comparar(offscreenNaPagina, b, "rgba").length,
+                apresentados: b.filter(q => q.apresentado).map(q => [q.quadro, q.apresentado === q.rgba, q.apresentado === a[q.quadro].rgba]) });
             }
             anotar({ ...caso, quadros: a.length,
               aa: comparar(a, aa, "rgba").length, aaFisica: comparar(a, aa, "estado").length,
@@ -163,14 +178,22 @@ try {
         if (!selecionados.test(visual.modo + "/" + visual.dpr)) continue;
         const caso = { pista: "cima4", bolinhas: 1000, queda: false, ...visual };
         n++;
-        for (let par = 1; par <= Number(process.env.F57_PARES || 5); par++) {
+        for (let par = Number(process.env.F57_PRIMEIRO_PAR || 1); par <= Number(process.env.F57_PARES || 5); par++) {
           const series = par % 2 ? ["AA", "AB"] : ["AB", "AA"];
           for (const serie of series) {
             const lados = par % 2 ? [0, 1] : [1, 0];
             for (const lado of lados) {
               const id = lado && serie === "AB" ? "spike" : "otimizado";
-              const r = await tomar(browser, { ...caso, ms: Number(process.env.F57_MS || 20000) }, id);
-              anotar({ ...caso, par, serie, lado, id, carga: loadavg()[0], ...r });
+              for (let tentativa = 1; tentativa <= 3; tentativa++) {
+                try {
+                  const r = await tomar(browser, { ...caso, ms: Number(process.env.F57_MS || 20000) }, id);
+                  anotar({ ...caso, par, serie, lado, id, tentativa, carga: loadavg()[0], ...r });
+                  break;
+                } catch (erro) {
+                  console.error(JSON.stringify({ ...caso, par, serie, lado, id, tentativa, erro: erro.message }));
+                  if (tentativa === 3) throw erro;
+                }
+              }
             }
           }
         }

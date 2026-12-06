@@ -112,7 +112,7 @@ export async function provar({ worker, offscreen, modo, queda, pista, diagnostic
     if (!estado || (offscreen && estado !== foto.estado)) throw Error("Física do desenho não acompanha a página");
     if (!offscreen) {
       leitura.globalCompositeOperation = "copy";
-      leitura.drawImage(tela, 0, 0);
+      leitura.drawImage(f57.telaLocal || tela, 0, 0);
       foto.rgba = await hash(leitura.getImageData(0, 0, tela.width, tela.height).data);
       if (f57.amostra) foto.png = copia.toDataURL().split(",")[1];
     }
@@ -147,7 +147,12 @@ export async function medir({ ms, offscreen }) {
   await new Promise(ok => setTimeout(ok, ms));
   const decorrido = performance.now() - t0;
   f57.quadro = null;
-  if (teste.erro || teste.pausouSozinho || quadros.length < 2) throw Error("Tomada sem frames ou pausada");
+  if (teste.erro || teste.pausouSozinho || quadros.length < 2) {
+    throw Error(JSON.stringify({
+      quadros: quadros.length, erro: Boolean(teste.erro), pausouSozinho: Boolean(teste.pausouSozinho),
+      aviso: document.getElementById("teste-situacao").textContent,
+    }));
+  }
   const cadencia = quadros.slice(1).map(([t], i) => t - quadros[i][0]).sort((a, b) => a - b);
   const passos = sim.passos - passos0;
   return { ms: decorrido, passos, quadros: quadros.length, fps: quadros.length * 1000 / decorrido,
