@@ -3,7 +3,7 @@ set -euo pipefail
 nome=${1:?}
 shift
 fila="$HOME/liderancas/carga.tsv"
-chave="gude-f65-$nome-$$"
+chave="gude-f65b-$nome-$$"
 (
   flock -x 9
   awk 'NR == 1 { exit ($1 > 60) }' /proc/loadavg
@@ -13,7 +13,7 @@ chave="gude-f65-$nome-$$"
       exit 62
     fi
   done < "$fila"
-  printf 'gude\t%s\t%s\tF65 %s\t%s\n' "$chave" "$(date -Is)" "$nome" "$$" >> "$fila"
+  printf 'gude\t%s\t%s\tF65b %s\t%s\n' "$chave" "$(date -Is)" "$nome" "$$" >> "$fila"
 ) 9>"$fila.lock"
 limpar() {
   (

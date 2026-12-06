@@ -22,6 +22,9 @@ O editor é do Felps (upstream FelpsFelpsFelps/gude-gude-editor, só leitura); a
 - Critério: zero diferença RGBA no mesmo perfil, depois de um A/A estável da v2.7.
 - A v2.7 decide caminhos pelo tempo medido. Por exemplo, os encontros pegam um atalho no arrasto quando passam de 8 ms. Com relógio real, ela diverge até dela mesma.
 - Nesses pontos, a prova fixa o custo interno (2 ms e 9 ms, para cobrir os dois ramos) nas duas versões. A diferença sob relógio real não reprova sozinha.
+- Quadro em que a própria v2.7 não repete a si mesma, mesmo com tudo fixo (F65: primeiro quadro de carregamento da Maratona na RTX), entra na prova assim (decisão da liderança, 06/12):
+  - o quadro da candidata tem de ser igual a uma das variantes que a v2.7 produziu nas suas repetições, coletando pelo menos 5 repetições da v2.7;
+  - todos os quadros seguintes têm de ser idênticos.
 
 **Série longa roda como unidade systemd (05/12, depois do T3 5766):** medição que passa de alguns minutos vai em `systemd-run --user --unit=gude-<frente>-<o-quê> --collect …`, gravando em disco a cada tomada, e não como processo solto do turno. Processo solto morre quando o turno ou o CLI sai, e foi isso que interrompeu a F36. Navegador continua com `systemd-run --user --scope -p MemoryMax=4G`; se a unidade falhar, `systemctl --user reset-failed`.
 
