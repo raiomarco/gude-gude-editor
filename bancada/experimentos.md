@@ -101,3 +101,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 39. (feito, F61: desenho é 60% do arrasto; análise ganhou pouco) Próximo gargalo do arrasto de peça na otimizado atual (13 FPS no perfil B): perfil completo do evento e 2 protótipos idênticos.
 40. (feito, F62: muda a imagem; encerrado) Camada estática no arrasto do editor: guardar o que não muda e redesenhar só a peça movida e o que fica por cima dela, com RGBA idêntico.
 41. (feito, F63: publicado) Prova RTX e integração na otimizado e na página de `fix/otimizado-arrasto-2` (F61: mista −11,8% em B e C, idêntico em software).
+42. (em voo, F64) Abrir o Testar até largar no PC fraco (711 ms na otimizado): perfil e antecipação sem mudar estado, física nem quadros.
