@@ -18,6 +18,7 @@ const sonda = process.env.F58_SONDA;
 const perfil = process.env.F57_PERFIL;
 const raiz = fileURLToPath(new URL("../../", import.meta.url));
 const origens = { oficial: "0741412", otimizado: "316d0cf", spike: process.env.F58_REV || null, soAuxiliares: null, offscreenNaPagina: null };
+if (sonda === "cauda-simples") origens.caudaLocal = origens.spike;
 const opcoes = {
   padrao: {}, explicito: { alpha: true, colorSpace: "srgb", willReadFrequently: false, desynchronized: false },
   leitura: { willReadFrequently: true }, opaco: { alpha: false }, p3: { colorSpace: "display-p3" },
@@ -25,30 +26,74 @@ const opcoes = {
 };
 const grupos = ["rampa", "ladrilho", "sombra", "textura", "outros"];
 if (sonda === "auxiliares") {
-  for (const nome of [...Object.keys(opcoes), ...grupos]) origens[nome] = null;
+  origens.spike = "2286a54";
+  for (const nome of [...Object.keys(opcoes), ...grupos, "htmlSemClip", "offscreenSemClip"]) origens[nome] = null;
 }
 const tipos = { html: "text/html", js: "text/javascript", css: "text/css", woff2: "font/woff2" };
 const arquivos = new Map();
+const sondaHtml = ["html", "html-entrada", "referencia"].includes(sonda);
+const restaurarRampa = process.env.F58_PARTES_OFICIAIS === "rampa";
+const desenhoOficial = restaurarRampa ? execFileSync("git", ["show", "0741412:desenho.js"], { cwd: raiz, encoding: "utf8" }) : null;
 
 function inserir(codigo, padrao, texto) {
   assert(codigo.includes(padrao), padrao);
   return codigo.replace(padrao, padrao + "\n" + texto);
 }
 function instrumentar(codigo, arquivo, id) {
+  if (sonda === "cauda-simples" && id === "caudaLocal" && arquivo === "teste-desenho.js") {
+    const pintar = "} else pintarBaseSimples(ctx, p, dpr, agora, cam);";
+    assert(codigo.includes(pintar));
+    return codigo.replace(pintar, "} else if (base !== false) pintarBaseSimples(ctx, p, dpr, agora, cam);");
+  }
+  if (restaurarRampa && arquivo === "desenho.js" && id !== "oficial") {
+    const abre = "const FADE_ANTES =", fecha = "// ---------- Cores ----------";
+    const inicio = codigo.indexOf(abre), fim = codigo.indexOf(fecha, inicio);
+    const a = desenhoOficial.indexOf(abre), b = desenhoOficial.indexOf(fecha, a);
+    assert(inicio >= 0 && fim > inicio && a >= 0 && b > a);
+    const antiga = desenhoOficial.slice(a, b);
+    const rampa = id === "otimizado" ? antiga : antiga.replaceAll('document.createElement("canvas")', 'criarCanvasAuxiliar()');
+    codigo = codigo.slice(0, inicio) + rampa + codigo.slice(fim);
+  }
+  if (sonda === "prefixo") {
+    if (arquivo === "desenho.js") {
+      codigo = codigo.replace("  if (antesDasBolinhas) {", "  return;\n  if (antesDasBolinhas) {");
+    }
+    if (arquivo === "teste-desenho.js" || (arquivo === "externo.js" && ["oficial", "otimizado"].includes(id))) {
+      codigo = codigo.replace("  // BUMPER e CAIXA: a caixa só até quebrar", "  return;\n  // BUMPER e CAIXA: a caixa só até quebrar");
+    }
+  }
   if (sonda === "destino-cpu" && arquivo === "teste-desenho-worker.js") {
     codigo = codigo.replace('m.tela.getContext("2d")', 'm.tela.getContext("2d", { willReadFrequently: true })');
   }
-  if (["html", "html-entrada", "base-entrada"].includes(sonda) && arquivo === "teste-desenho-remoto.js") {
-    if (sonda.endsWith("entrada")) codigo = codigo.replace('telaDaBase ??= document.createElement("canvas");', 'telaDaBase ??= telaDeEntrada;');
-    if (sonda !== "base-entrada") {
-    codigo = codigo.replace("import { pintarBaseSimples }", "import { desenharSimples, pintarBaseSimples }")
-      .replace("completa = recorteNoFimDo3D(pista, m);", "completa = true;")
-      .replace('} else pintarBaseSimples(ctx, pista, m.dpr, m.agora, m.cam);',
-        '} else { completa = true; desenharSimples(ctx, pista, sim, m.fracao, m.dpr, m.agora, m.cam); }')
-      .replace('if (quadro.modo === "3d" || turboNaTela(pista.turbos, quadro))', 'if (true)');
+  if ((sondaHtml || sonda === "base-entrada") && arquivo === "teste-desenho-remoto.js") {
+    if (sonda.endsWith("entrada") || sonda === "referencia") {
+      codigo = codigo.replace('telaDaBase ??= document.createElement("canvas");', 'telaDaBase ??= telaDeEntrada;');
+    }
+    if (sondaHtml) {
+      codigo = codigo.replace("import { pintarBaseSimples }", "import { desenharSimples, pintarBaseSimples }")
+        .replace("completa = recorteNoFimDo3D(pista, m);", "completa = true;")
+        .replace('} else pintarBaseSimples(ctx, pista, m.dpr, m.agora, m.cam);',
+          '} else { completa = true; desenharSimples(ctx, pista, sim, m.fracao, m.dpr, m.agora, m.cam); }')
+        .replace('if (quadro.modo === "3d" || turboNaTela(pista.turbos, quadro))', 'if (true)');
+    }
+    if (sonda === "referencia") {
+      codigo = codigo.replace('import { VISUAL_PADRAO, atlasDasBolinhas, criarDesenho, desenharQuadro, liberarDesenho } from "./desenho.js";',
+        'import { VISUAL_PADRAO, criarDesenho, desenharQuadro, liberarDesenho } from "./desenho-oficial.js";');
+      const inicio = codigo.indexOf("        const atual = atlasDasBolinhas(");
+      const fim = codigo.indexOf("      } else { completa = true;", inicio);
+      assert(inicio >= 0 && fim > inicio);
+      codigo = codigo.slice(0, inicio) + codigo.slice(fim);
+    }
+    if (sondaHtml) {
+      codigo = inserir(codigo, "      const base = await copiar(telaDaBase);", `      const leituraDaBase = document.createElement("canvas");
+      leituraDaBase.width = m.width; leituraDaBase.height = m.height;
+      const leitor = leituraDaBase.getContext("2d", { willReadFrequently: true });
+      leitor.drawImage(telaDaBase, 0, 0);
+      m.rgbaDaBase = new Uint8Array(await crypto.subtle.digest("SHA-256",
+        leitor.getImageData(0, 0, m.width, m.height).data)).toHex();`);
     }
   }
-  if (["html", "html-entrada"].includes(sonda) && arquivo === "teste-desenho-worker.js") {
+  if (sondaHtml && arquivo === "teste-desenho-worker.js") {
     const linha = "    desenharSimples(ctx, pista, retrato, m.fracao, m.dpr, m.agora, m.cam, m.base);";
     assert(codigo.includes(linha));
     codigo = codigo.replace(linha, `    if (m.completa) {
@@ -68,6 +113,18 @@ ${linha}
     codigo = codigo.replace("completa = recorteNoFimDo3D(pista, m);", "completa = false;");
   }
   if (sonda === "auxiliares" && arquivo === "canvas-auxiliar.js" && !["spike", "otimizado", "oficial"].includes(id)) {
+    if (id.endsWith("SemClip")) {
+      return `export function criarCanvasAuxiliar() {
+        const tela = ${id === "htmlSemClip" ? 'document.createElement("canvas")' : "new OffscreenCanvas(300, 150)"};
+        const getContext = tela.getContext.bind(tela);
+        tela.getContext = (...args) => {
+          const ctx = getContext(...args);
+          ctx.clip = () => {};
+          return ctx;
+        };
+        return tela;
+      }`;
+    }
     return `export function criarCanvasAuxiliar() {
       const html = () => document.createElement("canvas");
       const nomes = new Error().stack.split("\\n").slice(2, 5).map(linha => linha.trim().split(" (")[0]);
@@ -90,6 +147,9 @@ ${linha}
       codigo = codigo.replace("function desenharSimples(sim, fracao, dpr, agora, cam = teste.cam) {",
         "function desenharSimples(sim, fracao, dpr, agora, cam = teste.cam, ctx = contextoDoTeste) {");
       codigo += "\nconst contextoDoTeste = ctx;\nwindow.f57.desenharSimples = (g, p, sim, f, dpr, agora, cam) => desenharSimples(sim, f, dpr, agora, cam, g);\n";
+    }
+    if (sonda === "cauda-simples" && id === "caudaLocal") {
+      codigo += '\nimport { pintarBaseSimples } from "./teste-desenho.js";\nObject.assign(window.f57, { desenharSimples, pintarBaseSimples });\n';
     }
     codigo = inserir(codigo, '$("teste-tempo").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;',
       id === "spike"
@@ -138,7 +198,7 @@ ${linha}
       const bytes = leitura.getImageData(0, 0, width, height).data;
       const rgba = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)).toHex();
       const png = m.amostra ? new Uint8Array(await (await copia.convertToBlob()).arrayBuffer()).toBase64() : null;
-      self.postMessage({ tipo: "quadro", rodada, passo: sim?.passos ?? 0, rgba, estado: sim?.prova, png });`);
+      self.postMessage({ tipo: "quadro", rodada, passo: sim?.passos ?? 0, rgba, estado: sim?.prova, png, rgbaDaBase: m.rgbaDaBase });`);
     codigo += '\nconst copia = new OffscreenCanvas(1, 1), leitura = copia.getContext("2d", { willReadFrequently: true });\n';
   }
   return codigo;
@@ -152,8 +212,9 @@ const servidor = createServer((req, res) => {
     if (!/^[\w./-]+$/.test(arquivo)) return res.writeHead(404).end();
     const chave = id + "/" + arquivo;
     if (!arquivos.has(chave)) {
-      const rev = origens[id];
-      const dados = rev ? execFileSync("git", ["show", rev + ":" + arquivo], { cwd: raiz, maxBuffer: 6 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] })
+      const auxiliarOficial = sonda === "referencia" && arquivo === "desenho-oficial.js";
+      const rev = auxiliarOficial ? origens.oficial : origens[id];
+      const dados = rev ? execFileSync("git", ["show", rev + ":" + (auxiliarOficial ? "desenho.js" : arquivo)], { cwd: raiz, maxBuffer: 6 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] })
         : readFileSync(join(raiz, arquivo));
       arquivos.set(chave, arquivo.endsWith(".js") ? instrumentar(dados.toString(), arquivo, id) : dados);
     }
@@ -185,7 +246,9 @@ async function tomar(browser, caso, id) {
       window.f57.B = await import("./blocos.js");
       window.f57.F = await import("./fisica.js");
     });
-    const entrada = { ...caso, diagnostico: amostras, sonda: sonda === "simples" && id === "otimizado", worker: id !== "oficial", offscreen: id === "spike" };
+    const entrada = { ...caso, diagnostico: amostras, dadosVisuais: process.env.F58_DADOS_VISUAIS === "1",
+      sonda: sonda === "simples" && id === "otimizado" ? "simples" : sonda === "cauda-simples" && id === "caudaLocal" ? "cauda" : null,
+      worker: id !== "oficial", offscreen: id === "spike" };
     await pagina.evaluate(abrir, entrada);
     if (!prova && perfil === "software") {
       const cdp = await contexto.newCDPSession(pagina);
@@ -215,10 +278,16 @@ try {
             const b = await tomar(browser, caso, "spike");
             const comparar = (x, y, chave) => x.filter((q, i) => JSON.stringify(q[chave]) !== JSON.stringify(y[i]?.[chave]));
             const diferencas = comparar(a, b, "rgba");
+            if (sondaHtml) {
+              anotar({ caso, copia: b.filter(q => q.rgbaDaBase !== q.rgba).map(q => q.quadro),
+                base: b.filter(q => q.rgbaDaBase !== a[q.quadro].rgba).map(q => q.quadro) });
+            }
             if (process.env.F58_COMPARAR_LOCAL === "1") {
               const local = await tomar(browser, caso, "otimizado");
               anotar({ caso, local: comparar(a, local, "rgba").map(q => q.quadro),
-                remoto: diferencas.map(q => q.quadro), controle: comparar(a, aa, "rgba").map(q => q.quadro) });
+                remoto: diferencas.map(q => q.quadro), controle: comparar(a, aa, "rgba").map(q => q.quadro),
+                dadosRemotos: comparar(a, b, "dadosVisuais").map(q => q.quadro),
+                dadosLocais: comparar(a, local, "dadosVisuais").map(q => q.quadro) });
             }
             if (amostras && !diagnostico) {
               for (const [nome, fotos] of Object.entries({ a, aa, b })) {
@@ -235,10 +304,13 @@ try {
                 resultados[nome] = { divergentes: comparar(a, fotos, "rgba").map(q => q.quadro),
                   iguaisAoWorker: fotos.length - comparar(b, fotos, "rgba").length };
               }
+              const semClipHtml = await tomar(browser, caso, "htmlSemClip");
+              const semClipOffscreen = await tomar(browser, caso, "offscreenSemClip");
+              resultados.semClip = { divergentes: comparar(semClipHtml, semClipOffscreen, "rgba").map(q => q.quadro) };
               anotar({ caso, resultados });
             }
-            if (sonda === "simples") {
-              const fotos = await tomar(browser, caso, "otimizado");
+            if (sonda === "simples" || sonda === "cauda-simples") {
+              const fotos = await tomar(browser, caso, sonda === "simples" ? "otimizado" : "caudaLocal");
               anotar({ caso, simples: fotos.filter(q => q.sonda).map(q => ({ quadro: q.quadro, ...q.sonda })) });
             }
             if (diagnostico) {

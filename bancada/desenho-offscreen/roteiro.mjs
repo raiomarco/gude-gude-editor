@@ -34,7 +34,7 @@ export async function abrir({ pista, bolinhas, modo, worker }) {
   $("teste-aviso-fechar").click();
 }
 
-export async function provar({ worker, offscreen, modo, queda, pista, diagnostico, sonda }) {
+export async function provar({ worker, offscreen, modo, queda, pista, diagnostico, sonda, dadosVisuais }) {
   const teste = window.testeDoEditor, { B, F } = window.f57;
   const $ = id => document.getElementById(id);
   const tela = $("teste-tela"), aberta = { ...teste.cam };
@@ -124,18 +124,45 @@ export async function provar({ worker, offscreen, modo, queda, pista, diagnostic
     }
     const pose = await hash(new Float64Array(sim.bolinhas.flatMap(b => [b.x, b.y, b.g, b.ax, b.ay, b.ag, +b.viva, +b.chegou])));
     const registro = { quadro, passo: foto.passo, fracao: foto.fracao, estado, pose, caiu, rgba: foto.rgba, ...(diagnostico && { png: foto.png, apresentado: foto.apresentado, cam: { ...teste.cam } }) };
+    if (foto.rgbaDaBase) registro.rgbaDaBase = foto.rgbaDaBase;
+    if (dadosVisuais) {
+      const dados = {
+        agora: foto.agora, cam: [teste.cam.x, teste.cam.y, teste.cam.zoom], caidos: [...(sim.blocosCaidos || [])], porteira: !!sim.porteira,
+        rotores: sim.rotores.map(r => [r.angulo, r.anterior, !!r.caiu]),
+        bolinhas: sim.bolinhas.map(b => [b.id, b.skin, b.tubo?.inicio, b.voo?.inicio, b.quique?.inicio, b.saiuDoCano,
+          b.voo ? F.alturaNoAr(sim, b, foto.fracao) : null, b.quique ? F.alturaDoQuique(sim, b, foto.fracao) : null]),
+      };
+      registro.dadosVisuais = await hash(new TextEncoder().encode(JSON.stringify(dados)));
+    }
     if (sonda) {
       const largura = tela.width, altura = tela.height, dpr = devicePixelRatio;
       const desenho = f57.desenharSimples;
       const operacoes = new Set(["fill", "fillRect", "stroke", "strokeRect", "drawImage", "fillText", "strokeText", "clearRect"]);
+      let bitmapDaBase;
+      if (sonda === "cauda") {
+        const base = Object.assign(document.createElement("canvas"), { width: largura, height: altura });
+        f57.pintarBaseSimples(base.getContext("2d"), teste.pista, dpr, foto.agora, teste.cam);
+        bitmapDaBase = await createImageBitmap(base);
+      }
       let chamadas;
-      function pintar(tipo, limite, clip = true) {
+      function pintar(tipo, limite, clip = true, opcoes) {
         let c = document.createElement("canvas");
         c.width = largura;
         c.height = altura;
         if (tipo === "transferido") c = c.transferControlToOffscreen();
         if (tipo === "offscreen") c = new OffscreenCanvas(largura, altura);
-        const g = c.getContext("2d");
+        const g = c.getContext("2d", opcoes);
+        if (bitmapDaBase) {
+          if (tipo === "html") {
+            f57.pintarBaseSimples(g, teste.pista, dpr, foto.agora, teste.cam);
+          } else {
+            g.drawImage(bitmapDaBase, 0, 0);
+            const escala = teste.cam.zoom * dpr;
+            g.setTransform(escala, 0, 0, escala, largura / 2 - teste.cam.x * escala, altura / 2 - teste.cam.y * escala);
+            g.lineJoin = "round";
+            g.lineCap = "round";
+          }
+        }
         let passo = 0;
         const historico = [];
         const proxy = new Proxy(g, {
@@ -154,7 +181,7 @@ export async function provar({ worker, offscreen, modo, queda, pista, diagnostic
           },
           set(alvo, nome, valor) { return Reflect.set(alvo, nome, valor, alvo); },
         });
-        desenho(proxy, teste.pista, sim, foto.fracao, dpr, foto.agora, teste.cam);
+        desenho(proxy, teste.pista, sim, foto.fracao, dpr, foto.agora, teste.cam, bitmapDaBase ? false : null);
         chamadas = historico;
         leitura.globalCompositeOperation = "copy";
         leitura.drawImage(c, 0, 0);
@@ -172,19 +199,34 @@ export async function provar({ worker, offscreen, modo, queda, pista, diagnostic
       const a = pintar("html", Infinity), b = pintar("offscreen", Infinity);
       const total = diferenca(a, b);
       if (total.pixels) {
-        // A bissecção acha o candidato e a varredura até ele detecta divergência encoberta por pintura posterior.
-        let inicio = 0, fim = chamadas.length;
-        const difere = n => diferenca(pintar("html", n), pintar("offscreen", n)).pixels;
-        while (fim - inicio > 1) {
-          const meio = (inicio + fim) >> 1;
-          if (difere(meio)) fim = meio; else inicio = meio;
+        const antes = bitmapDaBase ? diferenca(pintar("html", 0), pintar("offscreen", 0)) : null;
+        let primeiro;
+        if (antes?.pixels) {
+          primeiro = { ato: 0, nome: "cópia da base", ...antes };
+        } else {
+          // A varredura até o candidato da bissecção detecta diferenças encobertas depois.
+          let inicio = 0, fim = chamadas.length;
+          const difere = n => diferenca(pintar("html", n), pintar("offscreen", n)).pixels;
+          while (fim - inicio > 1) {
+            const meio = (inicio + fim) >> 1;
+            if (difere(meio)) fim = meio; else inicio = meio;
+          }
+          let ato = 1;
+          while (ato < fim && !difere(ato)) ato++;
+          primeiro = { ato, ...chamadas[ato - 1], ...diferenca(pintar("html", ato), pintar("offscreen", ato)) };
         }
-        let ato = 1;
-        while (ato < fim && !difere(ato)) ato++;
-        registro.sonda = { total, primeiro: { ato, ...chamadas[ato - 1], ...diferenca(pintar("html", ato), pintar("offscreen", ato)) },
+        registro.sonda = { total, primeiro,
           semClip: diferenca(pintar("html", Infinity, false), pintar("offscreen", Infinity, false)).pixels,
           transferido: diferenca(a, pintar("transferido", Infinity)).pixels };
+        if (bitmapDaBase) {
+          registro.sonda.opcoes = {};
+          for (const [nome, opcoes] of Object.entries({ opaco: { alpha: false }, leitura: { willReadFrequently: true },
+            dessincronizado: { desynchronized: true } })) {
+            registro.sonda.opcoes[nome] = diferenca(a, pintar("transferido", Infinity, true, opcoes)).pixels;
+          }
+        }
       }
+      bitmapDaBase?.close();
     }
     quadros.push(registro);
   }

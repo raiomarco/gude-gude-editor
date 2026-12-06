@@ -34,9 +34,18 @@ for caminho in map(Path, sys.argv[1:]):
                 escala = 100 if campo == "ritmo" else 1
                 a, b = [statistics.median(lado[campo] * escala for lado in lados) for lados in zip(*ab)]
                 print(f"  {campo:5} {a:.2f} → {b:.2f}")
+            com_bitmap = [b for _, b in ab if b.get("bitmaps")]
+            if com_bitmap:
+                mediana = statistics.median(b["bitmapMedianaMs"] for b in com_bitmap)
+                p95 = statistics.median(b["bitmapP95Ms"] for b in com_bitmap)
+                total = sum(b["bitmaps"] for b in com_bitmap)
+                completos = sum(b["completos"] for b in com_bitmap)
+                print(f"  bitmap {mediana:.2f} ms (P95 {p95:.2f} ms), {total} cópias, {completos} quadros completos em HTML")
     else:
         grupos = defaultdict(list)
         for linha in linhas[1:]:
+            if "modo" not in linha:
+                continue
             grupos[linha["modo"], linha["dpr"]].append(linha)
         for (modo, dpr), grupo in grupos.items():
             campos = ("quadros", "aa", "aaFisica", "rgba", "fisica", "pose")

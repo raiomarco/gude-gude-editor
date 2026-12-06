@@ -39,7 +39,9 @@ A fita preservou os 32 cenários da F57 por perfil, cruzando Cima1 e Maratona, 2
 
 A física e a pose bateram nos 1.536 quadros, com 16 cortes de bloco por perfil. O A/A da v2.7 fechou 768/768 em software e 767/768 na RTX. O quadro instável da RTX apareceu na Cima1 com 200 bolinhas, simples, DPR 2 e sem queda. Os totais da tabela incluem esse quadro. [Software](quadros-2-software.jsonl) · [RTX](quadros-2-rtx.jsonl)
 
-Na RTX, a sonda parou depois da base e antes das peças e bolinhas. Foram 72/72 quadros iguais em três casos com queda que divergiam no desenho completo, incluindo Cima1 simples, Cima1 3D e Maratona 3D. Em duas dessas sondas, pintar o quadro inteiro em HTML e copiá-lo ao Worker preservou o hash da origem nos 48 quadros. A pintura de origem ainda divergiu da v2.7 em seis deles. A otimizada com desenho local também divergiu em tomadas da Cima1 e da Maratona. A câmera, as poses e os dados visuais inspecionados, incluindo as roletas, bateram. Repor a rampa da v2.7 manteve as diferenças observadas na Maratona. O primeiro comando que gera a divergência depois da base na RTX segue em aberto. [Base](sonda-prefixo-2-rtx.jsonl) · [Pintura completa e dados visuais](sonda-dados-2-rtx.jsonl) · [Rampa da v2.7](sonda-rampa-2-rtx.jsonl)
+Na RTX, a sonda parou depois da base e antes das peças e bolinhas. Foram 72/72 quadros iguais em três casos com queda que divergiam no desenho completo, incluindo Cima1 simples, Cima1 3D e Maratona 3D. Em duas dessas sondas, pintar o quadro inteiro em HTML e copiá-lo ao Worker preservou o hash da origem nos 48 quadros. A pintura de origem ainda divergiu da v2.7 em seis deles. A otimizada com desenho local também divergiu em tomadas da Cima1 e da Maratona. A câmera, as poses e os dados visuais inspecionados, incluindo as roletas, bateram. Repor a rampa da v2.7 manteve as diferenças observadas na Maratona. [Base](sonda-prefixo-2-rtx.jsonl) · [Pintura completa e dados visuais](sonda-dados-2-rtx.jsonl) · [Repetição](sonda-referencia-2-rtx.jsonl) · [Rampa da v2.7](sonda-rampa-2-rtx.jsonl)
+
+Uma segunda bissecção na RTX reproduziu as oito divergências do modo simples da Cima1 com 200 bolinhas, DPR 1 e sem queda. Depois de uma cópia da base com pixels iguais, a primeira divergência foi o `fill()` de um quadrado da chegada em sete quadros e o `fill(Path2D)` de um grupo de bolinhas no outro. No primeiro quadrado, só o azul do pixel (818, 379) mudou, de 230 para 229. A diferença aparece no preenchimento de geometrias em coordenadas fracionárias. `alpha: false` e `desynchronized: true` mantiveram os totais, enquanto `willReadFrequently: true` elevou o total para 1.594–1.875 pixels nesses quadros. [Bissecção do trecho final na RTX](sonda-cauda-2-rtx.jsonl)
 
 ## Medição com janela
 
@@ -51,8 +53,12 @@ O perfil B usa CPU 4× pelo CDP no alvo da página e Canvas 2D em software. O ga
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | B | Simples | 27,51 → 31,42 | +6,61 (+23,9%) | 2,98 FPS | 4/5 | 99,74% → 99,82% | 43,70 → 38,30 ms |
 | B | 3D | 7,88 → 7,58 | −0,50 (−7,4%) | 1,40 FPS | 0/5 | 52,55% → 56,41% | 161,50 → 135,60 ms |
+| RTX | Simples | 60,00 → 59,95 | +0,00 (+0,0%) | 1,05 FPS | 0/5 | 100,00% → 100,00% | 17,50 → 17,70 ms |
+| RTX | 3D | 54,83 → 54,50 | −1,00 (−1,7%) | 8,70 FPS | 0/5 | 97,54% → 96,17% | 23,90 → 26,60 ms |
 
 A criação do bitmap da base no perfil B levou 23,50 ms no simples e 8,90 ms no 3D, com P95 de 30,00 e 11,10 ms. São as medianas das estatísticas das tomadas, medidas em torno de `createImageBitmap`, incluindo a espera pela rasterização e a chegada do resultado. A base tem 3,52 MiB de RGBA para 1.280 × 720. O script contabilizou 730 capturas de quadros 3D completos em HTML e 3.194 bases parciais no simples. [Tomadas do perfil B](tempo-2-software.jsonl)
+
+Na RTX, a espera pelo bitmap foi de 0,10 ms no simples e 0,70 ms no 3D, com P95 de 0,30 e 1,30 ms. Foram 5.973 bases simples e 5.162 quadros 3D completos em HTML. O 3D ficou dentro da oscilação do A/A nos dois perfis. Na RTX, o simples também ficou dentro dessa oscilação. As duas séries fecharam com 40 tomadas válidas cada. [Tomadas da RTX](tempo-2-rtx.jsonl)
 
 ## Reprodução
 
@@ -83,8 +89,11 @@ F58_SONDA=auxiliares bancada/desenho-offscreen/rodar-2.sh software testar \
 
 F58_REV=bd66d27 F58_SONDA=sufixo bancada/desenho-offscreen/rodar-2.sh software testar \
   /tmp/f58-sonda-canhao pixel '^cima4/1000/1/3d/0$'
+
+F58_REV=bd66d27 F58_SONDA=cauda-simples bancada/desenho-offscreen/rodar-2.sh rtx testar \
+  /tmp/f58-sonda-cauda pixel '^cima1/200/1/simples/0$'
 ```
 
 ## Continuação da bancada
 
-A primeira operação divergente depois da base na RTX é o teste que falta para escolher a correção. Uma opção é manter a rasterização desse trecho no mesmo canvas HTML da v2.7 e deslocar a preparação dos comandos para o Worker. Para recuperar o ganho no 3D em software, vale testar transferências por ladrilho e máscaras só quando forem refeitos, mantendo a cópia de regiões restrita aos recortes que aparecem depois das bolinhas.
+A primeira operação divergente depois da base no 3D da RTX é o próximo ponto de isolamento. Um caminho é manter a rasterização nos pontos que precisam do canvas HTML da v2.7 e deslocar a preparação dos comandos para o Worker. Para recuperar o ganho no 3D em software, vale testar transferências por ladrilho e máscara só quando forem refeitos, mantendo a cópia de regiões restrita aos recortes que aparecem depois das bolinhas.
