@@ -3015,13 +3015,14 @@ function marcasDaPista(analise) {
     for (const [i, ponta] of pontas.entries()) {
       if (!ponta) continue;
       const ligada = ocupadas.has(`${id}:${saida ? "s" : "e"}${i}`);
+      const chave = `${id}:${saida ? "s" : "e"}${i}`;
       const [x, y] = ponta.p;
       if (ligada) {
-        if (saida) marcas.push({ x, y, ponto: true });
+        if (saida) marcas.push({ chave, x, y, ponto: true });
         continue;
       }
       const seno = Math.sin(ponta.t), cosseno = Math.cos(ponta.t);
-      marcas.push({ x, y, ponto: false, seno, cosseno, metade: ponta.W / 2, cor });
+      marcas.push({ chave, x, y, ponto: false, seno, cosseno, metade: ponta.W / 2, cor });
     }
   }
   for (const b of analise.pista.blocos) {
@@ -3061,16 +3062,17 @@ function sujoDoArrasto(p, camadas, w, h, z) {
   fotoDoArrasto = null;
   if (!p || camadas || arraste?.tipo !== "mover" || !arraste.formasParadas || marcados.size !== 1 ||
       blocoPorId(arraste.principal)?.tipo !== "reta" || setas.length || rascunho.checkpoints?.length || arrasteDaBandeira ||
-      arraste.ima?.ajuste || arraste.ima?.falta || (mouseNaTela && alcaEm(...mouseNaTela)) ||
+      arraste.ima?.ajuste || arraste.ima?.falta ||
       [p.turbos, p.obstaculos, p.postes, p.bumpers, p.caixas, p.portais, p.saidasDePortal,
         p.rotores, p.canhoes, p.funis].some(lista => lista.length)) return null;
 
   const chave = [arraste, w, h, cam.x, cam.y, cam.zoom, dpr, rascunho.tema, centroDoCampo, podeMexer(), p.chegadaAtras,
     ...(p.chegada || []), ...(p.porteira || [])];
-  const destaques = [...marcados, ...analise.cruzados, ...analise.foraDoCampo, pairando];
+  const destaques = [...marcados, ...analise.cruzados, ...(analise.foraDoCampo || []), pairando];
   const alcas = podeMexer() ? alcasAgora() : [];
-  const marcas = marcasDaPista(analise);
-  fotoDoArrasto = { chave, p, destaques, alcas, marcas };
+  const etiqueta = alcas.length && mouseNaTela ? alcaEm(...mouseNaTela) : null;
+  const marcas = new Map(marcasDaPista(analise).map(m => [m.chave, m]));
+  fotoDoArrasto = { chave, p, destaques, alcas, etiqueta, marcas };
   if (!anterior || chave.length !== anterior.chave.length || chave.some((v, i) => !Object.is(v, anterior.chave[i]))) return null;
 
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
@@ -3087,6 +3089,10 @@ function sujoDoArrasto(p, camadas, w, h, z) {
     }
   }
   for (const a of [...anterior.alcas, ...alcas]) incluir(a.p[0], a.p[1], 22 / cam.zoom);
+  for (const a of [anterior.etiqueta, etiqueta]) if (a?.param) {
+    incluir(a.p[0] + 11 / cam.zoom, a.p[1] - 33 / cam.zoom);
+    incluir(a.p[0] + 250 / cam.zoom, a.p[1]);
+  }
   for (let i = 0; i < Math.max(p.pisos.length, anterior.p.pisos.length); i++) {
     const a = anterior.p.pisos[i], b = p.pisos[i];
     if (a !== b) for (const piso of [a, b]) if (piso) for (const [x, y] of piso) incluir(x, y, 12);
@@ -3100,8 +3106,8 @@ function sujoDoArrasto(p, camadas, w, h, z) {
       incluir(parede[2], parede[3], margem);
     }
   }
-  for (let i = 0; i < Math.max(marcas.length, anterior.marcas.length); i++) {
-    const a = anterior.marcas[i], b = marcas[i];
+  for (const chave of new Set([...marcas.keys(), ...anterior.marcas.keys()])) {
+    const a = anterior.marcas.get(chave), b = marcas.get(chave);
     if (a && b && a.x === b.x && a.y === b.y && a.ponto === b.ponto && a.seno === b.seno &&
         a.cosseno === b.cosseno && a.metade === b.metade && a.cor === b.cor) continue;
     for (const m of [a, b]) if (m) incluir(m.x, m.y, Math.max(20 / cam.zoom, (m.metade || 0) + Math.max(2.5, 1.5 / cam.zoom)));

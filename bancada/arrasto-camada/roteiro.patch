@@ -1,0 +1,280 @@
+--- a/medir.mjs
++++ b/medir.mjs
+@@ -13,10 +13,12 @@
+ const temp = process.env.F42_TEMP;
+ assert(temp && arquivo && ['perfil', 'prova', 'pares', 'sonda', 'fita'].includes(modo));
+ const headless = modo === 'prova';
++const rtx = process.env.F62_BACKEND === 'rtx';
++const backend = rtx ? 'rtx' : 'software';
+ const relatar = dados => appendFileSync(arquivo, JSON.stringify(dados) + '\n');
+ const playwright = process.env.PLAYWRIGHT_CORE || join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs');
+ const { chromium } = await import(playwright);
+-const original = '0741412', otimizado = '316d0cf';
++const original = '0741412', otimizado = '6e8594b';
+ async function extrair(ref, caminho) {
+   await mkdir(caminho, { recursive: true });
+   execFileSync('tar', ['-x', '-C', caminho], {
+@@ -73,7 +75,7 @@
+   }
+   if (nome === 'blocos.js') {
+     if (modo === 'perfil') return sondar(fonte);
+-    if (modo === 'prova' && process.env.F49_CUSTO !== 'real') {
++    if (modo === 'fita' || (modo === 'prova' && process.env.F49_CUSTO !== 'real')) {
+       const duracao = 'pista.msDosEncontros = encontros ? performance.now() - t0 : 0;';
+       assert(fonte.includes(duracao));
+       return fonte.replace(duracao, 'pista.msDosEncontros = encontros ? window.f49CustoEncontros : 0;');
+@@ -96,9 +98,16 @@
+     }
+     fonte = fonte.slice(0, i) + sufixo;
+   }
++  if (modo === 'prova') {
++    fonte = fonte.replace('      recorte.rect(x1, y1, x2 - x1, y2 - y1);',
++      '$&\n      window.f62Recorte = [x2 - x1, y2 - y1];')
++      .replace('      recorte.rect(a, b, c - a, d - b);',
++        '$&\n      window.f62Recorte = [c - a, d - b];')
++      .replace('    ctx.clip(recorte);', '    window.f62Recorte = sujo.slice(2);\n$&');
++  }
+   assert.match(fonte, /function quadro\(agora = performance.now\(\)\) \{/);
+   fonte = fonte.replace(/function quadro\(agora = performance.now\(\)\) \{/,
+-    '$&\n  const inicioF42 = 0;');
++    modo === 'fita' ? '$&\n  const inicioF42 = window.f42RelogioReal();' : '$&\n  const inicioF42 = 0;');
+   assert.match(fonte, /  requestAnimationFrame\(quadro\);\n}\n\n\/\/ O CANHÃO no editor/);
+   fonte = fonte.replace(/  requestAnimationFrame\(quadro\);\n}\n\n\/\/ O CANHÃO no editor/,
+     '  window.f42Quadro?.(agora, inicioF42);\n$&');
+@@ -268,7 +277,7 @@
+     const erros = [];
+     p.on('pageerror', e => erros.push(e.message));
+     await c.route('**/*', rota => new URL(rota.request().url()).origin === origem ? rota.continue() : rota.abort());
+-    await c.addInitScript(instalarEventos, { fita: true });
++    await c.addInitScript(instalarEventos, { fita: true, custo: Number(process.env.F49_CUSTO || 2) });
+     await p.goto(origem + '/fita.html');
+     await p.evaluate(async refs => {
+       const frames = refs.map(ref => {
+@@ -285,7 +294,7 @@
+     const { processInfo } = await sistema.send('SystemInfo.getProcessInfo');
+     const renderizadores = processInfo.filter(processo => processo.type === 'renderer');
+     assert(renderizadores.length, 'Renderizador ausente');
+-    for (const { id } of renderizadores) execFileSync('taskset', ['-pc', '20', String(id)]);
++    for (const { id } of renderizadores) execFileSync('taskset', ['-pc', process.env.F62_RENDER_CPU, String(id)]);
+     await cdp.send('Emulation.setCPUThrottlingRate', { rate: opcoes.taxa });
+     for (const frame of p.frames().slice(1)) {
+       await frame.evaluate(() => document.fonts.ready.then(() => !!window.f42Ed));
+@@ -312,7 +321,7 @@
+         amostras.push(await replay(rodada + repeticao));
+       }
+       assert.deepEqual(erros, []);
+-      relatar({ base, ref, ...opcoes, rodada, load: loadavg(), amostras });
++      relatar({ base, ref, backend, ...opcoes, rodada, load: loadavg(), amostras });
+     }
+   } finally {
+     await c.close();
+@@ -333,7 +342,8 @@
+     await cdp.send('Emulation.setCPUThrottlingRate', { rate: opcoes.taxa });
+     await p.evaluate(() => document.fonts.ready.then(() => !!window.f42Ed));
+     // Os imports do roteiro seguem a base do documento servido.
+-    const roteiro = { voltas: 1, ...opcoes, nativo: custo === null, prova: headless, perfil: modo === 'perfil' || modo === 'sonda' };
++    const roteiro = { voltas: 1, ...opcoes, nativo: custo === null, prova: headless,
++      auditarPixels: process.env.F62_PIXELS === '1', perfil: modo === 'perfil' || modo === 'sonda' };
+     await p.evaluate(`const preparar = ${preparar.toString()}; (${executar.toString()})(${JSON.stringify(roteiro)})`);
+     const rodar = () => p.evaluate(() => window.f42Rodar());
+     let dados;
+@@ -361,6 +371,22 @@
+   }
+ }
+
++function diferencaRgba(bytesA, bytesB, largura) {
++  const a = Buffer.from(bytesA, 'base64'), b = Buffer.from(bytesB, 'base64');
++  let x1 = largura, y1 = Infinity, x2 = 0, y2 = 0, total = 0, maximo = 0;
++  const exemplos = [];
++  for (let i = 0; i < a.length; i += 4) {
++    const delta = Math.max(...[0, 1, 2, 3].map(k => Math.abs(a[i + k] - b[i + k])));
++    if (delta === 0) continue;
++    const x = i / 4 % largura, y = Math.floor(i / 4 / largura);
++    x1 = Math.min(x1, x); y1 = Math.min(y1, y);
++    x2 = Math.max(x2, x); y2 = Math.max(y2, y);
++    total++; maximo = Math.max(maximo, delta);
++    if (exemplos.length < 3) exemplos.push({ x, y, a: [...a.subarray(i, i + 4)], b: [...b.subarray(i, i + 4)] });
++  }
++  return { total, maximo, caixa: [x1, y1, x2, y2], exemplos };
++}
++
+ const todos = ['peca', 'camera', 'zoom', 'selecionar', 'gerar', 'colar', 'desfazer'];
+ const gestoFiltro = (process.env.F42_GESTOS || todos.join(',')).split(',');
+ const filtrado = lista => lista.filter(g => gestoFiltro.includes(g));
+@@ -370,7 +396,10 @@
+     timeout: 360_000,
+     executablePath: fileURLToPath(new URL('./chromium.sh', import.meta.url)),
+     headless: false,
+-    args: ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-rasterization',
++    args: [
++      ...(rtx
++        ? ['--enable-gpu', '--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan,VulkanFromANGLE', '--disable-vulkan-surface']
++        : ['--disable-gpu', '--disable-accelerated-2d-canvas', '--disable-gpu-rasterization']),
+       '--disable-dev-shm-usage', '--ozone-platform=x11', '--window-size=1366,800'],
+     env: {
+       ...process.env,
+@@ -382,11 +411,61 @@
+     const { gpu } = await cdp.send('SystemInfo.getInfo');
+     const { '2d_canvas': canvas, rasterization: raster } = gpu.featureStatus;
+     const renderer = gpu.auxAttributes.glRenderer;
+-    assert.equal(canvas, 'disabled_software');
+-    assert.equal(raster, 'disabled_software');
++    assert.equal(canvas, rtx ? 'enabled' : 'disabled_software');
++    assert.equal(raster, rtx ? 'enabled' : 'disabled_software');
++    if (rtx) {
++      assert.match(renderer, /vulkan.*(?:nvidia|rtx)/i);
++      assert.doesNotMatch(renderer, /swiftshader|llvmpipe/i);
++    }
+     const scope = execFileSync('systemctl', ['--user', 'show', process.env.F42_SCOPE + '.scope', '-p', 'MemoryMax', '-p', 'ControlGroup'], { encoding: 'utf8' });
+     assert.match(scope, /MemoryMax=4294967296/);
+-    relatar({ modo, canvas, raster, renderer, chromium: browser.version(), node: process.version, scope, load: loadavg() });
++    relatar({ modo, backend, canvas, raster, renderer, chromium: browser.version(), node: process.version, scope, load: loadavg() });
++    if (modo === 'prova' && Number(process.env.F49_DPR || 1) === 1 && Number(process.env.F49_CUSTO || 2) === 2) {
++      const pagina = await browser.newPage();
++      try {
++        const composicao = await pagina.evaluate(() => {
++          function criar() {
++            const tela = document.createElement('canvas');
++            tela.width = tela.height = 16;
++            return tela.getContext('2d');
++          }
++          const direta = criar(), opaca = criar(), transparente = criar(), emCamadas = criar();
++          function fundo(g) {
++            g.fillStyle = '#202a39';
++            g.fillRect(0, 0, 16, 16);
++          }
++          function sobrepor(g) {
++            for (let y = 0; y < 16; y++) {
++              g.fillStyle = 'rgba(167,139,250,' + (y + 1) / 17 + ')';
++              g.fillRect(0, y, 16, 1);
++            }
++            for (let x = 0; x < 16; x++) {
++              g.fillStyle = 'rgba(239,68,68,' + (x + 1) / 17 + ')';
++              g.fillRect(x, 0, 1, 16);
++            }
++          }
++          fundo(direta); sobrepor(direta);
++          fundo(emCamadas); sobrepor(transparente);
++          emCamadas.drawImage(transparente.canvas, 0, 0);
++          opaca.drawImage(direta.canvas, 0, 0);
++          const rgba = g => g.getImageData(0, 0, 16, 16).data;
++          const esperado = rgba(direta), achatado = rgba(emCamadas), copiado = rgba(opaca);
++          let pixelsDiferentes = 0, copiaDiferente = 0, exemplo;
++          for (let i = 0; i < esperado.length; i += 4) {
++            if (esperado.slice(i, i + 4).some((v, k) => v !== achatado[i + k])) {
++              pixelsDiferentes++;
++              exemplo ??= { x: i / 4 % 16, y: (i / 64) | 0,
++                direto: [...esperado.slice(i, i + 4)], agrupado: [...achatado.slice(i, i + 4)] };
++            }
++            if (esperado.slice(i, i + 4).some((v, k) => v !== copiado[i + k])) copiaDiferente++;
++          }
++          return { total: 256, pixelsDiferentes, copiaDiferente, exemplo };
++        });
++        relatar({ backend, composicao });
++      } finally {
++        await pagina.close();
++      }
++    }
+     if (modo === 'fita') {
+       const taxas = (process.env.F42_TAXAS || '4,6').split(',').map(Number);
+       for (const taxa of taxas) for (const ref of variantes) {
+@@ -429,8 +508,8 @@
+         if (n === 500 && gesto === 'colar' || caso !== 'longe' && ['gerar', 'colar'].includes(gesto)) continue;
+         const faltando = variantes.filter(ref => !feitas.has(chave(ref, caso, n, gesto)));
+         if (!faltando.length) continue;
+-        const opcoes = { n, gesto, taxa: process.env.F49_CUSTO === 'real' ? 4 : 1, perto: caso !== 'longe', mistura: caso === 'mista',
+-          dpr: Number(process.env.F49_DPR || 1), setas: caso === 'mista', fisica: caso === 'longe' && (process.env.F49_CUSTO || '2') === '2' && Number(process.env.F49_DPR || 1) === 1, caso };
++        const opcoes = { n, gesto, taxa: process.env.F49_CUSTO === 'real' ? 4 : 1, perto: caso !== 'longe', mistura: caso.startsWith('mista'),
++          dpr: Number(process.env.F49_DPR || 1), setas: caso.startsWith('mista'), fisica: caso === 'longe' && (process.env.F49_CUSTO || '2') === '2' && Number(process.env.F49_DPR || 1) === 1, caso };
+         // Comparações em contextos isolados. A matriz é prova, sem medição de
+         // tempo, e mantém uma única instância de Chromium no escopo de 4 GiB.
+         const [a, ...candidatas] = await Promise.all([base, ...faltando].map(ref =>
+@@ -441,7 +520,10 @@
+           const divergencias = [], hashesA = [], hashesB = [];
+           for (let i = 0; i < a.estados.length; i++) {
+             const x = { ...a.estados[i] }, y = b.estados[i];
+-            const { estado: tx, tempoEncontros: mx, ...qx } = x, { estado: ty, tempoEncontros: my, ...qy } = y;
++            const bytesA = x.bytes, bytesB = y.bytes;
++            delete x.bytes; delete y.bytes;
++            const { estado: tx, tempoEncontros: mx, regiao: recorteA, ...qx } = x;
++            const { estado: ty, tempoEncontros: my, regiao: recorteB, ...qy } = y;
+             const ax = JSON.parse(tx), ay = JSON.parse(ty);
+             // No relógio real, o indicador do ramo é diagnóstico: só uma mudança
+             // de estado ou RGBA demonstra diferença observável entre as versões.
+@@ -454,7 +536,9 @@
+             catch (erro) {
+               divergencias.push({ i, quadro: x.nome, pixels: x.hash !== y.hash,
+                 campos: Object.keys(ax).filter(k => JSON.stringify(ax[k]) !== JSON.stringify(ay[k])),
+-                detalhe: erro.message.slice(0, 4000) });
++                detalhe: erro.message.slice(0, 4000),
++                ...x.hash !== y.hash && bytesA && bytesB
++                  ? { amostra: diferencaRgba(bytesA, bytesB, x.largura) } : {} });
+             }
+             x.estado = createHash('sha256').update(tx).digest('hex');
+             y.estado = createHash('sha256').update(ty).digest('hex');
+@@ -463,7 +547,7 @@
+           try { assert.deepEqual(b.fisica, a.fisica); }
+           catch (erro) { divergencias.push({ fisica: erro.message.slice(0, 4000) }); }
+           falhas += divergencias.length;
+-          relatar({ base, ref, caso, n, gesto, quadros: a.estados.length, dpr: opcoes.dpr, custo: process.env.F49_CUSTO || 2, taxa: opcoes.taxa, divergencias, fisicaA: a.fisica, fisicaB: b.fisica, a: hashesA, b: hashesB });
++          relatar({ base, ref, backend, caso, n, gesto, quadros: a.estados.length, dpr: opcoes.dpr, custo: process.env.F49_CUSTO || 2, taxa: opcoes.taxa, divergencias, fisicaA: a.fisica, fisicaB: b.fisica, a: hashesA, b: hashesB });
+         }
+       }
+       if (falhas) process.exitCode = 2;
+--- a/pagina.mjs
++++ b/pagina.mjs
+@@ -17,7 +17,7 @@
+   return { nome: 'Pista da bancada', autor: 'Bancada', tema: 'classico', blocos };
+ }
+
+-export async function executar({ n, gesto, prova, mistura, perto, voltas, setas, cadencia, perfil, fita, nativo, fisica, caso }) {
++export async function executar({ n, gesto, prova, mistura, perto, voltas, setas, cadencia, perfil, fita, nativo, fisica, caso, auditarPixels }) {
+   const $ = id => document.getElementById(id);
+   const editor = window.editorDeCima;
+   const maratona = gesto.startsWith('maratona');
+@@ -49,7 +49,10 @@
+     };
+   }
+   const real = window.f42RelogioReal || performance.now.bind(performance);
+-  const passo = prova || fita ? async () => window.f42Passo() : () => new Promise(resolve => requestAnimationFrame(resolve));
++  const passo = prova || fita ? async () => {
++    if (prova) window.f62Recorte = null;
++    window.f42Passo();
++  } : () => new Promise(resolve => requestAnimationFrame(resolve));
+   const aguardar = async n => { for (let i = 0; i < n; i++) await passo(); };
+   let quadroFita = null;
+   window.f42Quadro = (t, inicio) => {
+@@ -246,8 +249,11 @@
+     const { width: largura, height: altura } = el;
+     const p = alvo === null ? null : editor.rascunho.blocos.find(b => b.id === alvo);
+     const sinalDoAlvo = p ? [p.id, p.x, p.y, p.params.giro] : null;
++    const indice = estados.length, regiao = window.f62Recorte;
+     const hashes = crypto.subtle.digest('SHA-256', pix).then(imagem => ({
+       nome, hash: new Uint8Array(imagem).toHex(), largura, altura, estado: serializado,
++      ...(auditarPixels && [2, 3, 4, 16, 17].includes(indice) ? { bytes: new Uint8Array(pix.buffer).toBase64() } : {}),
++      regiao,
+       sinais: {
+         cruzamentos: analise.erros.filter(e => e.cruza).map(e => e.cruza),
+         avisos: analise.avisos.length, recortes: pista.paredesTiradas.length, choques: analise.choques.length,
+@@ -301,6 +307,21 @@
+         eventos.push(['movimento', () => pointer('move', destino, extra)]);
+       }
+     }
++    if (caso?.endsWith('-camera') && gesto === 'peca') {
++      eventos.splice(5, 0, ['zoom no arrasto', () => {
++        exigir(ed.arraste()?.tipo === 'mover', 'Zoom fora do arrasto');
++        tela.dispatchEvent(new WheelEvent('wheel', {
++          deltaY: -180, clientX: p.x + 0.5, clientY: p.y + 0.25, cancelable: true
++        }));
++      }]);
++      eventos.splice(10, 0, ['câmera no arrasto', () => {
++        exigir(ed.arraste()?.tipo === 'mover', 'Câmera fora do arrasto');
++        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'd', bubbles: true }));
++      }]);
++      eventos.splice(14, 0, ['parar câmera', () => {
++        window.dispatchEvent(new KeyboardEvent('keyup', { key: 'd', bubbles: true }));
++      }]);
++    }
+     if (tipo) eventos.push(['soltar', () => pointer('up', fim, { ...extra, buttons: 0 })]);
+     return eventos;
+   }
