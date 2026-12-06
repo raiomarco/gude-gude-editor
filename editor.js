@@ -3086,6 +3086,20 @@ function desenharFundoDoEditor(ctx, paleta, w, h, z) {
 // Os pisos do cache de arrasto são imutáveis e compartilhados entre montagens.
 // Uma junta também pode mudar a largura de um piso de uma peça parada.
 let fundoDoArrasto = null;
+const caixasDePiso = new WeakMap();
+function caixaDoPiso(piso) {
+  let caixa = caixasDePiso.get(piso);
+  if (!caixa) {
+    caixa = { x1: Infinity, y1: Infinity, x2: -Infinity, y2: -Infinity };
+    for (const [x, y] of piso) {
+      caixa.x1 = Math.min(caixa.x1, x); caixa.y1 = Math.min(caixa.y1, y);
+      caixa.x2 = Math.max(caixa.x2, x); caixa.y2 = Math.max(caixa.y2, y);
+    }
+    caixasDePiso.set(piso, caixa);
+  }
+  return caixa;
+}
+
 function pintarFundoDoArrasto(p, paleta, w, h, z) {
   const chave = [w, h, cam.x, cam.y, cam.zoom, dpr, rascunho.tema, centroDoCampo, ctx.lineCap, ctx.lineJoin];
   let fundo = fundoDoArrasto;
@@ -3099,28 +3113,48 @@ function pintarFundoDoArrasto(p, paleta, w, h, z) {
   const g = fundo.ctx;
   g.lineCap = ctx.lineCap;
   g.lineJoin = ctx.lineJoin;
+  const ox = w / 2 - cam.x * z, oy = h / 2 - cam.y * z;
+  const margem = 12 * z + 4;
+  const naTela = ({ x1, y1, x2, y2 }) => ({
+    x1: Math.max(0, Math.floor(x1 * z + ox - margem)),
+    y1: Math.max(0, Math.floor(y1 * z + oy - margem)),
+    x2: Math.min(w, Math.ceil(x2 * z + ox + margem)),
+    y2: Math.min(h, Math.ceil(y2 * z + oy + margem)),
+  });
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  function incluir(c) {
+    x1 = Math.min(x1, c.x1); y1 = Math.min(y1, c.y1);
+    x2 = Math.max(x2, c.x2); y2 = Math.max(y2, c.y2);
+  }
   if (reaproveita && fundo.pisos !== p.pisos) {
     for (let i = 0; i < Math.max(fundo.pisos.length, p.pisos.length); i++) {
       const antes = fundo.pisos[i], depois = p.pisos[i];
       if (antes === depois) continue;
-      for (const piso of [antes, depois]) if (piso) for (const [x, y] of piso) {
-        x1 = Math.min(x1, x); y1 = Math.min(y1, y);
-        x2 = Math.max(x2, x); y2 = Math.max(y2, y);
+      for (const piso of [antes, depois]) if (piso) {
+        const c = naTela(caixaDoPiso(piso));
+        if (c.x1 < c.x2 && c.y1 < c.y2) incluir(c);
       }
     }
   }
-  const ox = w / 2 - cam.x * z, oy = h / 2 - cam.y * z;
-  const margem = 12 * z + 4;
-  const a = Math.max(0, Math.floor(x1 * z + ox - margem));
-  const b = Math.max(0, Math.floor(y1 * z + oy - margem));
-  const c = Math.min(w, Math.ceil(x2 * z + ox + margem));
-  const d = Math.min(h, Math.ceil(y2 * z + oy + margem));
-  if (!reaproveita || (c > a && d > b)) {
-    const recortar = reaproveita && (c - a) * (d - b) < w * h;
+  if (!reaproveita || (x1 < x2 && y1 < y2)) {
+    if (reaproveita) {
+      // Tenta deixar inteiros os contornos que tocam a região, inclusive o traço.
+      const caixas = p.pisos.map(piso => naTela(caixaDoPiso(piso)));
+      let cresceu = true;
+      while (cresceu) {
+        cresceu = false;
+        for (const c of caixas) {
+          if (c.x2 <= x1 || c.x1 >= x2 || c.y2 <= y1 || c.y1 >= y2) continue;
+          if (c.x1 >= x1 && c.x2 <= x2 && c.y1 >= y1 && c.y2 <= y2) continue;
+          incluir(c);
+          cresceu = true;
+        }
+      }
+    }
+    const recortar = reaproveita && (x2 - x1) * (y2 - y1) < w * h;
     if (recortar) {
       const recorte = new Path2D();
-      recorte.rect(a, b, c - a, d - b);
+      recorte.rect(x1, y1, x2 - x1, y2 - y1);
       g.save();
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clip(recorte);
