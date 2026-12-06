@@ -27,11 +27,13 @@
 
 import { BLOCOS, GIRO_PADRAO, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, caixaDaPonta, chaoParaChoques, chaveDaMontagem, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
          TAMANHO_DO_CAMPO, contornoDaSaidaDePortal, geometriaDoBloco, gradeEspacial, ligarPontas, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
-import { COR_DO_PORTAL, desenharBandeira, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+import { COR_DO_PORTAL, caminhosDaPista, desenharBandeira, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { TEMAS } from "./temas.js";
 import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista } from "./fisica.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { MAXIMO_DE_BLOCOS } from "./codigo.js";
+
+export { caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas };
 
 const $ = (id) => document.getElementById(id);
 // EDITOR EXTERNO (etapa 2, 30/11, pedido do usuário: o editor público no
@@ -2903,85 +2905,6 @@ function conferirCampo(an) {
 //      LADO_DA_CAMADA px (de perto não cabe: desenha direto — com pouca coisa na
 //      tela, é barato). A ordem do desenho continua a mesma (chão, destaques,
 //      turbos, paredes...).
-const caminhosGuardados = new WeakMap();
-function porPiso(caminho, q) {
-  let a = 0;
-  for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]);
-  const r = a < 0 ? [...q].reverse() : q;
-  caminho.moveTo(...r[0]);
-  for (let i = 1; i < r.length; i++) caminho.lineTo(...r[i]);
-  caminho.closePath();
-}
-function porParede(caminho, [x1, y1, x2, y2]) {
-  caminho.moveTo(x1, y1); caminho.lineTo(x2, y2);
-}
-function porPoste(caminho, [x, y, r]) {
-  caminho.moveTo(x + r, y); caminho.arc(x, y, r, 0, Math.PI * 2);
-}
-function caminhoDoObstaculo(o) {
-  const caminho = new Path2D();
-  o.forEach((q, i) => (i ? caminho.lineTo(...q) : caminho.moveTo(...q)));
-  caminho.closePath();
-  return caminho;
-}
-export function caminhosDaPista(p) {
-  let c = caminhosGuardados.get(p);
-  if (c) return c;
-  const pisos = new Path2D();
-  // (todos no MESMO sentido — 02/12, ENCONTRO DE PISTAS: pisos de sentidos
-  // contrários se sobrepondo se anulavam no preenchimento e ficava um buraco)
-  for (const q of p.pisos) porPiso(pisos, q);
-  // (os obstáculos, cada um no seu caminho, como antes: um preenchimento por obstáculo)
-  const obstaculos = p.obstaculos.map(caminhoDoObstaculo);
-  const paredes = new Path2D();
-  for (const parede of p.paredes) porParede(paredes, parede);
-  const postes = new Path2D();
-  for (const poste of p.postes) porPoste(postes, poste);
-  c = { pisos, obstaculos, paredes, postes };
-  caminhosGuardados.set(p, c);
-  return c;
-}
-export function desenharChaoDaPista(g, c, paleta) {
-  g.lineJoin = "round"; g.lineCap = "round";
-  g.fillStyle = css(paleta.chao); g.strokeStyle = css(paleta.chao); g.lineWidth = 24;
-  g.fill(c.pisos); g.stroke(c.pisos);
-}
-export function desenharParedesDaPista(g, c, paleta, minimo) {
-  g.lineJoin = "round"; g.lineCap = "round";
-  g.fillStyle = css(paleta.paredeTopo);
-  for (const o of c.obstaculos) g.fill(o);
-  g.strokeStyle = css(paleta.paredeTopo); g.lineWidth = Math.max(10, minimo);
-  g.stroke(c.paredes);
-  g.fillStyle = css(paleta.posteTopo);
-  g.fill(c.postes);
-}
-const LADO_DA_CAMADA = 2048, ESPERA_DA_CAMADA = 150;
-// (uma "fábrica" de camadas: cada tela tem a sua — o editor e o TESTE 2D do
-// editor público, que importa daqui; 03/12)
-export function fazerCamadas() {
-  let feita = null, vista = { identidade: null, desde: 0 };
-  return (p, paleta, tema, zoom, dpr, agora, identidade = p) => {
-    if (vista.identidade !== identidade) vista = { identidade, desde: agora };
-    const cx = p.caixa;
-    if (!cx || !p.blocos || !p.blocos.length) return null;
-    const escala = Math.pow(2, Math.ceil(Math.log2(zoom * dpr)));
-    const margem = 60, x = cx.x1 - margem, y = cx.y1 - margem, w = cx.x2 - cx.x1 + margem * 2, h = cx.y2 - cx.y1 + margem * 2;
-    const W = Math.ceil(w * escala), H = Math.ceil(h * escala);
-    if (W > LADO_DA_CAMADA || H > LADO_DA_CAMADA || W < 1 || H < 1) return null;
-    if (feita && feita.identidade === identidade && feita.tema === tema && feita.escala === escala) return feita;
-    if (agora - vista.desde < ESPERA_DA_CAMADA) return null;   // (a pista acabou de mudar: desenha direto)
-    const fazer = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"); g.setTransform(escala, 0, 0, escala, -x * escala, -y * escala); return [c, g]; };
-    const [chao, gc] = fazer(), [paredes, gp] = fazer();
-    const caminhos = caminhosDaPista(p);
-    desenharChaoDaPista(gc, caminhos, paleta);
-    // (a grossura das paredes: a do meio dos zooms que usam esta escala — de
-    // perto, 1,5 px na tela, como no desenho direto)
-    desenharParedesDaPista(gp, caminhos, paleta, 1.5 / (escala / dpr / Math.SQRT2));
-    if (feita) { feita.chao.width = feita.paredes.width = 0; }   // (libera a memória da anterior)
-    feita = { identidade, tema, escala, chao, paredes, x, y, w, h };
-    return feita;
-  };
-}
 const camadasDoEditor = fazerCamadas();
 // Uma nova análise reinicia a espera da camada, mesmo com a geometria reaproveitada.
 const camadasDaPista = (p, paleta, agora) => camadasDoEditor(p, paleta, rascunho.tema, cam.zoom, dpr, agora, analise);
@@ -3216,16 +3139,6 @@ function quadro(agora = performance.now()) {
     ctx.strokeRect(Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay));
   }
   requestAnimationFrame(quadro);
-}
-
-// O CANHÃO no editor (simples, nas cores do tema): o cano por cima do fim do
-// canal e o chão gasto onde as bolinhas pousam
-export function desenharCanhaoSimples(g, c, paleta) {
-  const [ux, uy] = c.dir, a = Math.atan2(uy, ux), L = c.velocidade * 30 * c.duracao;
-  g.save(); g.translate(c.de[0] + ux * L, c.de[1] + uy * L); g.rotate(a);
-  g.fillStyle = "rgba(0, 0, 0, 0.35)"; g.beginPath(); g.ellipse(-20, 0, 150, 100, 0, 0, Math.PI * 2); g.fill();
-  g.restore();
-  desenharCanhaoDeCima(g, c, paleta);   // (o mesmo canhão visto de cima das miniaturas — 30/11)
 }
 
 // (para conferir pelo console)

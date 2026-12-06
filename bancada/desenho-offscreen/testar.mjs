@@ -1,0 +1,183 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { loadavg } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { comNavegador } from "./navegador.mjs";
+import { instalarRelogio, provar, medir, abrir } from "./roteiro.mjs";
+
+const [etapa, filtro = "."] = process.argv.slice(2);
+assert(["pixel", "tempo"].includes(etapa), "Uso: rodar.sh perfil testar /tmp/dir pixel|tempo [filtro]");
+const prova = etapa === "pixel";
+const diagnostico = process.env.F57_DIAGNOSTICO === "1";
+const perfil = process.env.F57_PERFIL;
+const raiz = fileURLToPath(new URL("../../", import.meta.url));
+const origens = { oficial: "0741412", otimizado: "316d0cf", spike: null };
+const tipos = { html: "text/html", js: "text/javascript", css: "text/css", woff2: "font/woff2" };
+const arquivos = new Map();
+
+function inserir(codigo, padrao, texto) {
+  assert(codigo.includes(padrao), padrao);
+  return codigo.replace(padrao, padrao + "\n" + texto);
+}
+function instrumentar(codigo, arquivo, id) {
+  if (arquivo === "externo.js") {
+    codigo += "\nwindow.f57.aoTestar = aoTestar;\n";
+    codigo = inserir(codigo, '$("teste-tempo").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;',
+      id === "spike"
+        ? `  if (remoto instanceof Promise) {
+    const passo = sim.passos;
+    window.f57.pintou = remoto.then(r => { if (r) window.f57.quadro?.(agora, passo, fracao, r); return r; });
+  }`
+        : "  window.f57.quadro?.(agora, sim.passos, fracao);");
+    if (prova) {
+      let linha = "desenharQuadro(teste.desenho, ctx,";
+      assert(codigo.includes(linha));
+      codigo = codigo.replace(linha, "teste.desenho.queda = window.f57.queda?.(sim) || null;\n      " + linha);
+      if (id === "spike") codigo = inserir(codigo, "  const remoto = teste.desenhoRemoto?.desenhar({",
+        "    amostra: window.f57.amostra, queda: window.f57.queda?.(sim) || null,");
+    }
+  }
+  if (prova && arquivo === "teste-worker.js") {
+    codigo = inserir(codigo, "    numeros, extras, eventos, pedacos, totalDeChoques, ...queda,", "    prova: assinatura(sim),");
+  }
+  if (prova && arquivo === "teste-no-worker.js") {
+    codigo = inserir(codigo, "function aplicarRetrato(sim, m) {", "  sim.prova = m.prova;");
+  }
+  if (prova && arquivo === "teste-desenho-worker.js") {
+    codigo = inserir(codigo, "function pintar(m) {", "  performance.now = () => m.agora;");
+    codigo = inserir(codigo, "    desenho ??= criarDesenho(pista, { ...VISUAL_PADRAO, tema: pista.tema });", "    desenho.queda = m.queda;");
+    const resposta = '      self.postMessage({ tipo: "quadro", rodada, passo: sim?.passos ?? 0 });';
+    assert(codigo.includes(resposta));
+    codigo = codigo.replace(resposta, `      const { width, height } = ctx.canvas;
+      if (copia.width !== width) copia.width = width;
+      if (copia.height !== height) copia.height = height;
+      leitura.globalCompositeOperation = "copy";
+      leitura.drawImage(ctx.canvas, 0, 0);
+      const bytes = leitura.getImageData(0, 0, width, height).data;
+      const rgba = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)).toHex();
+      const png = m.amostra ? new Uint8Array(await (await copia.convertToBlob()).arrayBuffer()).toBase64() : null;
+      self.postMessage({ tipo: "quadro", rodada, passo: sim?.passos ?? 0, rgba, estado: sim?.prova, png });`);
+    codigo += '\nconst copia = new OffscreenCanvas(1, 1), leitura = copia.getContext("2d", { willReadFrequently: true });\n';
+  }
+  return codigo;
+}
+
+const servidor = createServer((req, res) => {
+  try {
+    const [, id, ...resto] = new URL(req.url, "http://localhost").pathname.split("/");
+    if (!Object.hasOwn(origens, id) || resto.includes("..")) return res.writeHead(404).end();
+    const arquivo = resto.join("/");
+    if (!/^[\w./-]+$/.test(arquivo)) return res.writeHead(404).end();
+    const chave = id + "/" + arquivo;
+    if (!arquivos.has(chave)) {
+      const rev = origens[id];
+      const dados = rev ? execFileSync("git", ["show", rev + ":" + arquivo], { cwd: raiz, maxBuffer: 6 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] })
+        : readFileSync(join(raiz, arquivo));
+      arquivos.set(chave, arquivo.endsWith(".js") ? instrumentar(dados.toString(), arquivo, id) : dados);
+    }
+    res.setHeader("Content-Type", tipos[arquivo.split(".").at(-1)] || "application/octet-stream").end(arquivos.get(chave));
+  } catch (erro) {
+    if (erro.status !== 128 && erro.code !== "ENOENT") console.error(erro.stack);
+    res.writeHead(404).end();
+  }
+});
+await new Promise(ok => servidor.listen(0, "127.0.0.1", ok));
+const http = "http://127.0.0.1:" + servidor.address().port;
+const anotar = valor => console.log(JSON.stringify(valor));
+const hash = valor => createHash("sha256").update(JSON.stringify(valor)).digest("hex");
+
+async function tomar(browser, caso, id) {
+  const contexto = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: caso.dpr });
+  try {
+    const pagina = await contexto.newPage();
+    const erros = [];
+    pagina.on("pageerror", e => erros.push(e.message));
+    pagina.on("console", msg => { if (/^(TESTE|Testar voltou)/.test(msg.text())) erros.push(msg.text()); });
+    await contexto.route("**/*", rota => new URL(rota.request().url()).origin === http ? rota.continue() : rota.abort());
+    await contexto.addInitScript(instalarRelogio, prova);
+    const query = id === "oficial" ? "" : id === "otimizado" ? "?worker=1" : "?worker=1&desenhoWorker=1";
+    await pagina.goto(http + "/" + id + "/index.html" + query);
+    await pagina.evaluate(async () => {
+      await document.fonts.load('44px "tabler-icons"');
+      if (document.visibilityState !== "visible") throw Error("Janela invisível");
+      window.f57.B = await import("./blocos.js");
+      window.f57.F = await import("./fisica.js");
+    });
+    const entrada = { ...caso, diagnostico, worker: id !== "oficial", offscreen: id === "spike" };
+    await pagina.evaluate(abrir, entrada);
+    if (!prova && perfil === "software") {
+      const cdp = await contexto.newCDPSession(pagina);
+      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    }
+    const r = prova ? await pagina.evaluate(provar, entrada) : await pagina.evaluate(medir, entrada);
+    assert.deepEqual(erros, []);
+    return r;
+  } finally {
+    await contexto.close();
+  }
+}
+
+try {
+  await comNavegador(async browser => {
+    const selecionados = new RegExp(filtro);
+    let n = 0;
+    if (prova) {
+      for (const pista of ["cima1", "cima4"]) for (const bolinhas of [200, 1000]) {
+        for (const dpr of [1, 2]) for (const modo of ["simples", "3d"]) for (const queda of [false, true]) {
+          if (!selecionados.test([pista, bolinhas, dpr, modo, +queda].join("/"))) continue;
+          const caso = { pista, bolinhas, dpr, modo, queda };
+          n++;
+          try {
+            const a = await tomar(browser, caso, "oficial");
+            const aa = await tomar(browser, caso, "oficial");
+            const b = await tomar(browser, caso, "spike");
+            const comparar = (x, y, chave) => x.filter((q, i) => JSON.stringify(q[chave]) !== JSON.stringify(y[i]?.[chave]));
+            const diferencas = comparar(a, b, "rgba");
+            if (diagnostico) {
+              const local = await tomar(browser, caso, "otimizado");
+              for (const [nome, fotos] of Object.entries({ a, aa, b, local })) {
+                for (const foto of fotos) if (foto.png) {
+                  writeFileSync(join(process.env.TMPDIR, [pista, bolinhas, dpr, modo, +queda, nome, foto.quadro].join("-") + ".png"), Buffer.from(foto.png, "base64"));
+                  delete foto.png;
+                }
+              }
+              anotar({ caso, cameras: [a[0].cam, b[0].cam, local[0].cam], aaLocal: comparar(a, local, "rgba").length, offLocal: comparar(local, b, "rgba").length, apresentados: b.filter(q => q.apresentado).map(q => [q.quadro, q.apresentado === q.rgba, q.apresentado === a[q.quadro].rgba]) });
+            }
+            anotar({ ...caso, quadros: a.length,
+              aa: comparar(a, aa, "rgba").length, aaFisica: comparar(a, aa, "estado").length,
+              rgba: diferencas.length, fisica: comparar(a, b, "estado").length, pose: comparar(a, b, "pose").length,
+              caiu: b.at(-1).caiu, hashes: [hash(a), hash(aa), hash(b)],
+              primeiras: diferencas.slice(0, 3).map(q => ({ a: q, b: b[q.quadro] })),
+            });
+          } catch (erro) { anotar({ ...caso, erro: erro.stack }); process.exitCode = 1; }
+        }
+      }
+    } else {
+      const casos = [{ modo: "simples", dpr: 1 }, { modo: "3d", dpr: 1 }];
+      if (perfil === "rtx" && process.env.F57_TEMPO_DPR2 === "1") casos.push({ modo: "3d", dpr: 2 });
+      for (const visual of casos) {
+        if (!selecionados.test(visual.modo + "/" + visual.dpr)) continue;
+        const caso = { pista: "cima4", bolinhas: 1000, queda: false, ...visual };
+        n++;
+        for (let par = 1; par <= Number(process.env.F57_PARES || 5); par++) {
+          const series = par % 2 ? ["AA", "AB"] : ["AB", "AA"];
+          for (const serie of series) {
+            const lados = par % 2 ? [0, 1] : [1, 0];
+            for (const lado of lados) {
+              const id = lado && serie === "AB" ? "spike" : "otimizado";
+              const r = await tomar(browser, { ...caso, ms: Number(process.env.F57_MS || 20000) }, id);
+              anotar({ ...caso, par, serie, lado, id, carga: loadavg()[0], ...r });
+            }
+          }
+        }
+      }
+    }
+    assert(n > 0, "A expressão não selecionou nenhum cenário");
+  });
+} finally {
+  servidor.close();
+}

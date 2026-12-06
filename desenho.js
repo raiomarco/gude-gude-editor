@@ -1,3 +1,5 @@
+import { criarCanvasAuxiliar } from "./canvas-auxiliar.js";
+
 // cima/desenho.js — o DESENHO da corrida vista de cima (Etapa 1: demonstração).
 //
 // Uma plataforma levemente elevada, vista de cima com a câmera um pouco
@@ -92,7 +94,7 @@ function telasDaRampa(w, h, ladrilho) {
   let telas = ladrilho ? telasDosLadrilhos : outrasTelasDaRampa;
   if (telas?.w === w && telas.h === h) return telas;
   const criar = () => {
-    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const c = criarCanvasAuxiliar(); c.width = w; c.height = h;
     return c;
   };
   telas = { w, h, rampa: criar(), chao: criar(), pontas: null, criar };
@@ -465,7 +467,7 @@ function corMediaDoCenario(chave, base, manchas) {
 
 // ---------- Texturas (feitas uma vez; o sorteio tem semente: sempre igual) ----------
 function textura(tipo) {
-  const T = 256, c = document.createElement("canvas");
+  const T = 256, c = criarCanvasAuxiliar();
   c.width = c.height = T;
   const g = c.getContext("2d"), sorte = sorteador(tipo === "placas" ? 7 : tipo === "granulado" ? 11 : 3);
   g.clearRect(0, 0, T, T);
@@ -498,7 +500,7 @@ function textura(tipo) {
 function texturaDoChaoDoTema(id) {
   const t = TEMAS[id];
   if (!t || !t.terreno) return null;
-  const T = id === "espacial" || id === "neon" ? 1024 : 512, c = document.createElement("canvas");
+  const T = id === "espacial" || id === "neon" ? 1024 : 512, c = criarCanvasAuxiliar();
   c.width = c.height = T;
   const g = c.getContext("2d"), r = sorteador(1234 + id.length * 17);
   // (o que passa da borda é desenhado também do outro lado: emenda sem costura)
@@ -550,7 +552,7 @@ function texturaDoChaoDoTema(id) {
 const GIRO_DAS_MANCHAS = 23;   // (graus)
 function manchasDoChaoDoTema(id) {
   if (id !== "vulcanico" && id !== "gelo" && id !== "natal" && id !== "floresta") return null;
-  const T = 1536, c = document.createElement("canvas");
+  const T = 1536, c = criarCanvasAuxiliar();
   c.width = c.height = T;
   const g = c.getContext("2d"), rr = sorteador(4321 + id.length * 31);
   const dosDoisLados = (f) => { for (const dx of [-T, 0, T]) for (const dy of [-T, 0, T]) { g.save(); g.translate(dx, dy); f(); g.restore(); } };
@@ -584,7 +586,7 @@ function manchasDoChaoDoTema(id) {
   return c;
 }
 function texturaDoCenario(tipo) {
-  const T = 512, c = document.createElement("canvas");
+  const T = 512, c = criarCanvasAuxiliar();
   c.width = c.height = T;
   const g = c.getContext("2d"), sorte = sorteador(tipo === "grade" ? 5 : 9);
   if (tipo === "grade") {
@@ -650,7 +652,7 @@ const MARGEM = 1400;
 function camada(caixa, escala, desenhar) {
   const x0 = caixa.x1 - MARGEM, y0 = caixa.y1 - MARGEM, w = caixa.x2 - caixa.x1 + 2 * MARGEM, h = caixa.y2 - caixa.y1 + 2 * MARGEM;
   const s = Math.min(escala, Math.sqrt(9e6 / (w * h)));
-  const c = document.createElement("canvas");
+  const c = criarCanvasAuxiliar();
   c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
   const g = c.getContext("2d");
   g.setTransform(s, 0, 0, s, -x0 * s, -y0 * s);
@@ -703,7 +705,7 @@ function preparar(d) {
     g.restore();
   });
   // A sombra de contato da bolinha (um adesivo borrado)
-  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const c = criarCanvasAuxiliar(); c.width = c.height = 64;
   const g = c.getContext("2d"), s = g.createRadialGradient(32, 32, 2, 32, 32, 32);
   s.addColorStop(0, css(PRETO, 0.7)); s.addColorStop(0.45, css(PRETO, 0.35)); s.addColorStop(1, css(PRETO, 0));
   g.fillStyle = s; g.fillRect(0, 0, 64, 64);
@@ -721,7 +723,7 @@ function preparar(d) {
                   [ax * 0.3 - RAIO * 0.9, ay * 0.3 - RAIO * 0.9, RAIO * 1.8, 0.95]];
   const sx0 = Math.min(...partes.map((q) => q[0])), sy0 = Math.min(...partes.map((q) => q[1]));
   const sx1 = Math.max(...partes.map((q) => q[0] + q[2])), sy1 = Math.max(...partes.map((q) => q[1] + q[2])), Q = 4;
-  const sc = document.createElement("canvas");
+  const sc = criarCanvasAuxiliar();
   sc.width = Math.ceil((sx1 - sx0) * Q); sc.height = Math.ceil((sy1 - sy0) * Q);
   const gs = sc.getContext("2d");
   for (const [x, y, t, alfa] of partes) { gs.globalAlpha = alfa; gs.drawImage(c, (x - sx0) * Q, (y - sy0) * Q, t * Q, t * Q); }
@@ -750,7 +752,7 @@ function topoDoPoste(d, r) {
   let c = typeof OffscreenCanvas === "function" ? new OffscreenCanvas(T, T) : null;
   let g = c?.getContext("2d");
   if (!g) {
-    c = document.createElement("canvas"); c.width = c.height = T;
+    c = criarCanvasAuxiliar(); c.width = c.height = T;
     g = c.getContext("2d");
   }
   const R = T / 2 - 2;
@@ -1204,7 +1206,7 @@ const perto = (j, x1, y1, x2, y2, f = 0) => Math.max(x1, x2) + f >= j.x1 && Math
 const PADROES_DAS_LISTRAS = new Map();
 function padraoDasListras(ctx, tema, [cor, fundo, P]) {
   if (!PADROES_DAS_LISTRAS.has(tema)) {
-    const q = document.createElement("canvas"); q.width = q.height = P;
+    const q = criarCanvasAuxiliar(); q.width = q.height = P;
     const g = q.getContext("2d"); g.fillStyle = fundo; g.fillRect(0, 0, P, P); g.fillStyle = cor;
     // (faixas a 45°, 1/4 de P cada, a cada P/2: o padrão emenda sem costura)
     for (let k = -P; k <= P; k += P / 2) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + P / 4, 0); g.lineTo(k + P / 4 + P, P); g.lineTo(k + P, P); g.closePath(); g.fill(); }
@@ -1609,7 +1611,7 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   const S = 2 ** k, W = LADRILHO / S;
   let c = livres.pop(), g;
   if (c && c.width === LADRILHO + 2 * BORDA) { g = c.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); }
-  else { c = document.createElement("canvas"); c.width = c.height = LADRILHO + 2 * BORDA; g = c.getContext("2d"); }
+  else { c = criarCanvasAuxiliar(); c.width = c.height = LADRILHO + 2 * BORDA; g = c.getContext("2d"); }
   g.setTransform(S, 0, 0, S, BORDA - i * LADRILHO, BORDA - j * LADRILHO);
   const b = BORDA / S;
   const rampas = d.rampasDosLadrilhos;
@@ -1791,7 +1793,7 @@ function fotoDoBloco(d, id, f, z, dpr, vis) {
   const x0 = Math.max(f.caixa.x1 - M, vis.x1 - 40), y0 = Math.max(f.caixa.y1 - M, vis.y1 - 40);
   const w = Math.max(1, Math.min(f.caixa.x2 + M, vis.x2 + 40) - x0), h = Math.max(1, Math.min(f.caixa.y2 + M, vis.y2 + 40) - y0);
   const S = Math.max(0.02, Math.min(z, 1600 / Math.max(w, h)));
-  const c = document.createElement("canvas");
+  const c = criarCanvasAuxiliar();
   c.width = Math.max(1, Math.ceil(w * S)); c.height = Math.max(1, Math.ceil(h * S));
   const g = c.getContext("2d");
   g.setTransform(S, 0, 0, S, -x0 * S, -y0 * S);
@@ -1930,7 +1932,7 @@ export function guardarPistaToda(d, zooms, dpr) {
   }
   // (o Chrome só pinta um canvas quando alguém usa ele: copiando todos para um
   // canvas de 1 px e lendo esse 1 px, a pintura acontece AGORA, no carregando)
-  const um = document.createElement("canvas"); um.width = um.height = 1;
+  const um = criarCanvasAuxiliar(); um.width = um.height = 1;
   const g = um.getContext("2d");
   for (const t of d.ladrilhosFixos.values()) g.drawImage(t.canvas, 0, 0, 1, 1);
   g.getImageData(0, 0, 1, 1);
@@ -2072,7 +2074,7 @@ function atlasDasBolinhas(d, z) {
   }
   // Pinta todas as células na ordem da v2.7, inclusive durante o zoom.
   const colunas = 16, linhas = GIROS / colunas, r = RAIO * z;
-  const c = document.createElement("canvas");
+  const c = criarCanvasAuxiliar();
   c.width = colunas * s; c.height = linhas * s * adesivos.length;
   const g = c.getContext("2d");
   g.imageSmoothingQuality = "high";
@@ -2181,7 +2183,7 @@ function turboNoChao(ctx, t, agora, d) {
   d.turbosGuardados.set(t, e);   // (vai para o fim: o mais recente)
   const f = faseDoTurbo(agora);
   if (!e.fases[f]) {   // (a fase da luz só é feita quando aparece)
-    const c = document.createElement("canvas"); c.width = e.Wc; c.height = e.Hc;
+    const c = criarCanvasAuxiliar(); c.width = e.Wc; c.height = e.Hc;
     const g = c.getContext("2d");
     g.setTransform(e.esc, 0, 0, e.esc, -e.bx * e.esc, -e.by * e.esc);
     pintarTurboNoChao(g, t, d, f, pisos, paredes);
@@ -2406,7 +2408,7 @@ function marcasDoPouso() {
   // (28/11: as marcas ficaram sujas demais; agora é uma marca BEM LEVE: o
   // chão um pouco mais escuro e gasto onde as bolinhas caem)
   if (marcasDoPouso.c) return marcasDoPouso.c;
-  const W = 640, H = 420, c = document.createElement("canvas");
+  const W = 640, H = 420, c = criarCanvasAuxiliar();
   c.width = W; c.height = H;
   const g = c.getContext("2d"), sorte = sorteador(17);
   const fundo = g.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, H / 2);
@@ -2626,7 +2628,7 @@ export function desenharPistaPequena(g, p, w, h, margem, definicao = null) {
     pixelsDasMiniaturas -= tela.width * tela.height;
     MINIATURAS.delete(antiga);
   }
-  const tela = document.createElement("canvas");
+  const tela = criarCanvasAuxiliar();
   tela.width = w; tela.height = h;
   tela.getContext("2d").drawImage(g.canvas, 0, 0);
   MINIATURAS.set(chave, tela);
@@ -2800,7 +2802,7 @@ function superAmostrar(ctx, c, desenhar) {
   const w = x1 - x0, h = y1 - y0;
   if (w <= 0 || h <= 0) return true;
   if (w * h * F * F > 9e6) return false;
-  if (!TELA_DO_CANHAO) TELA_DO_CANHAO = document.createElement("canvas");
+  if (!TELA_DO_CANHAO) TELA_DO_CANHAO = criarCanvasAuxiliar();
   const tela = TELA_DO_CANHAO;
   if (tela.width < w * F || tela.height < h * F) { tela.width = Math.max(tela.width, w * F); tela.height = Math.max(tela.height, h * F); }
   const g = tela.getContext("2d");
@@ -3043,4 +3045,95 @@ export function desenharBandeira(g, x, y, cor, nome, acesa = true) {
     g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = acesa ? "#ffffff" : "rgba(226, 232, 240, 0.8)"; g.fillText(nome, bx + w / 2, by + 11);
   }
   g.restore();
+}
+
+// Caminhos e camadas do editor compartilhados com o Testar simples.
+const caminhosGuardados = new WeakMap();
+function porPiso(caminho, q) {
+  let a = 0;
+  for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]);
+  const r = a < 0 ? [...q].reverse() : q;
+  caminho.moveTo(...r[0]);
+  for (let i = 1; i < r.length; i++) caminho.lineTo(...r[i]);
+  caminho.closePath();
+}
+function porParede(caminho, [x1, y1, x2, y2]) {
+  caminho.moveTo(x1, y1); caminho.lineTo(x2, y2);
+}
+function porPoste(caminho, [x, y, r]) {
+  caminho.moveTo(x + r, y); caminho.arc(x, y, r, 0, Math.PI * 2);
+}
+function caminhoDoObstaculo(o) {
+  const caminho = new Path2D();
+  o.forEach((q, i) => (i ? caminho.lineTo(...q) : caminho.moveTo(...q)));
+  caminho.closePath();
+  return caminho;
+}
+export function caminhosDaPista(p) {
+  let c = caminhosGuardados.get(p);
+  if (c) return c;
+  const pisos = new Path2D();
+  // (todos no MESMO sentido — 02/12, ENCONTRO DE PISTAS: pisos de sentidos
+  // contrários se sobrepondo se anulavam no preenchimento e ficava um buraco)
+  for (const q of p.pisos) porPiso(pisos, q);
+  // (os obstáculos, cada um no seu caminho, como antes: um preenchimento por obstáculo)
+  const obstaculos = p.obstaculos.map(caminhoDoObstaculo);
+  const paredes = new Path2D();
+  for (const parede of p.paredes) porParede(paredes, parede);
+  const postes = new Path2D();
+  for (const poste of p.postes) porPoste(postes, poste);
+  c = { pisos, obstaculos, paredes, postes };
+  caminhosGuardados.set(p, c);
+  return c;
+}
+export function desenharChaoDaPista(g, c, paleta) {
+  g.lineJoin = "round"; g.lineCap = "round";
+  g.fillStyle = css(paleta.chao); g.strokeStyle = css(paleta.chao); g.lineWidth = 24;
+  g.fill(c.pisos); g.stroke(c.pisos);
+}
+export function desenharParedesDaPista(g, c, paleta, minimo) {
+  g.lineJoin = "round"; g.lineCap = "round";
+  g.fillStyle = css(paleta.paredeTopo);
+  for (const o of c.obstaculos) g.fill(o);
+  g.strokeStyle = css(paleta.paredeTopo); g.lineWidth = Math.max(10, minimo);
+  g.stroke(c.paredes);
+  g.fillStyle = css(paleta.posteTopo);
+  g.fill(c.postes);
+}
+const LADO_DA_CAMADA = 2048, ESPERA_DA_CAMADA = 150;
+// (uma "fábrica" de camadas: cada tela tem a sua — o editor e o TESTE 2D do
+// editor público, que importa daqui; 03/12)
+export function fazerCamadas() {
+  let feita = null, vista = { identidade: null, desde: 0 };
+  return (p, paleta, tema, zoom, dpr, agora, identidade = p) => {
+    if (vista.identidade !== identidade) vista = { identidade, desde: agora };
+    const cx = p.caixa;
+    if (!cx || !p.blocos || !p.blocos.length) return null;
+    const escala = Math.pow(2, Math.ceil(Math.log2(zoom * dpr)));
+    const margem = 60, x = cx.x1 - margem, y = cx.y1 - margem, w = cx.x2 - cx.x1 + margem * 2, h = cx.y2 - cx.y1 + margem * 2;
+    const W = Math.ceil(w * escala), H = Math.ceil(h * escala);
+    if (W > LADO_DA_CAMADA || H > LADO_DA_CAMADA || W < 1 || H < 1) return null;
+    if (feita && feita.identidade === identidade && feita.tema === tema && feita.escala === escala) return feita;
+    if (agora - vista.desde < ESPERA_DA_CAMADA) return null;   // (a pista acabou de mudar: desenha direto)
+    const fazer = () => { const c = criarCanvasAuxiliar(); c.width = W; c.height = H; const g = c.getContext("2d"); g.setTransform(escala, 0, 0, escala, -x * escala, -y * escala); return [c, g]; };
+    const [chao, gc] = fazer(), [paredes, gp] = fazer();
+    const caminhos = caminhosDaPista(p);
+    desenharChaoDaPista(gc, caminhos, paleta);
+    // (a grossura das paredes: a do meio dos zooms que usam esta escala — de
+    // perto, 1,5 px na tela, como no desenho direto)
+    desenharParedesDaPista(gp, caminhos, paleta, 1.5 / (escala / dpr / Math.SQRT2));
+    if (feita) { feita.chao.width = feita.paredes.width = 0; }   // (libera a memória da anterior)
+    feita = { identidade, tema, escala, chao, paredes, x, y, w, h };
+    return feita;
+  };
+}
+
+// O CANHÃO no editor (simples, nas cores do tema): o cano por cima do fim do
+// canal e o chão gasto onde as bolinhas pousam
+export function desenharCanhaoSimples(g, c, paleta) {
+  const [ux, uy] = c.dir, a = Math.atan2(uy, ux), L = c.velocidade * 30 * c.duracao;
+  g.save(); g.translate(c.de[0] + ux * L, c.de[1] + uy * L); g.rotate(a);
+  g.fillStyle = "rgba(0, 0, 0, 0.35)"; g.beginPath(); g.ellipse(-20, 0, 150, 100, 0, 0, Math.PI * 2); g.fill();
+  g.restore();
+  desenharCanhaoDeCima(g, c, paleta);   // (o mesmo canhão visto de cima das miniaturas — 30/11)
 }

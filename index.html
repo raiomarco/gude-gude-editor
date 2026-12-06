@@ -816,7 +816,7 @@
   #teste-situacao { z-index: 5; }
   #teste-situacao p { margin: 0; }
   #teste-situacao .botoes-da-situacao { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
-  #teste-tela { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+  #teste-tela, .teste-tela-remota { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
   #teste-barra { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 10px; z-index: 2; font-size: 14px; }
   #teste-barra .espaco { flex: 1; }
   #teste-barra .teste-direita { display: inline-flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
@@ -874,6 +874,7 @@
   #teste-aviso-fechar { flex: none; padding: 4px 8px; font-size: 18px; color: #fde68a; background: transparent; border: 1px solid rgba(252, 211, 77, 0.6); border-radius: 8px; }
   #teste-aviso-fechar:hover { background: rgba(252, 211, 77, 0.15); }
   #teste-tela { touch-action: none; }
+  .teste-tela-remota { pointer-events: none; }
   #teste-externo .gaveta-do-teste { position: absolute; right: 14px; bottom: 14px; z-index: 3; }
   #teste-centralizar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-weight: 600; }
   @media (max-width: 760px) {

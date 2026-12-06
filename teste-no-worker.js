@@ -4,7 +4,7 @@
 const JANELA_DE_PASSOS = 8;
 const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino", "choques"];
 
-function aplicarRetrato(sim, m) {
+export function aplicarRetrato(sim, m) {
   for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos", "totalDeChoques"]) sim[k] = m[k];
   const { numeros, extras, eventos } = m;
   if ("gradeDosPisos" in m) sim.gradeDosPisos = m.gradeDosPisos;
@@ -31,17 +31,18 @@ function aplicarRetrato(sim, m) {
   for (const r of sim.rotores) { r.angulo = numeros[i++]; r.anterior = numeros[i++]; }
   for (const c of sim.caixas) { const p = numeros[i++]; c.quebrou = Number.isNaN(p) ? null : p; }
   for (const u of sim.bumpers) u.batida = numeros[i++];
-  for (const { id, voo, tubo, quique, saiuDoCano, v } of extras) {
+  for (const { id, voo: vooDoRetrato, tubo: tuboDoRetrato, quique, saiuDoCano, v } of extras) {
     const b = sim.bolinhas[id];
     // (o clarão do canhão compara por identidade com a peça da pista)
-    if (voo) {
+    if (vooDoRetrato) {
+      const voo = { ...vooDoRetrato };
       voo.canhao = sim.pista.canhoes[voo.canhao] ?? null;
       if (voo.portal !== undefined) voo.portal = sim.pista.saidasDePortal[voo.portal];
       if (voo.azul !== undefined) voo.azul = sim.pista.portais[voo.azul];
       b.voo = voo;
     }
     b.corpo.v = v;
-    if (tubo) { tubo.funil = sim.pista.funis[tubo.funil]; b.tubo = tubo; }
+    if (tuboDoRetrato) b.tubo = { ...tuboDoRetrato, funil: sim.pista.funis[tuboDoRetrato.funil] };
     b.quique = quique; b.saiuDoCano = saiuDoCano;
   }
   for (const { id, chegada, tempo } of eventos.chegaram || []) {
@@ -52,6 +53,15 @@ function aplicarRetrato(sim, m) {
   for (const k of LISTAS.slice(2)) {
     if (eventos[k]) sim[k].push(...eventos[k]);
   }
+}
+
+export function criarRetratoDoTeste(pista) {
+  return {
+    pista, bolinhas: [], ...Object.fromEntries(LISTAS.map(k => [k, []])),
+    rotores: (pista.rotores || []).map((r) => ({ ...r })),
+    caixas: (pista.caixas || []).map(() => ({ quebrou: null })),
+    bumpers: (pista.bumpers || []).map(() => ({ batida: 0 })),
+  };
 }
 
 let sessao;
@@ -78,16 +88,15 @@ function abrirSessao() {
   return estado;
 }
 
-export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
+export function abrirMotorDoTeste(pista, opcoes, aoFalhar, aoAplicarRetrato) {
   const estado = sessao ??= abrirSessao();
   const { worker } = estado, rodada = ++estado.rodada;
-  const sim = {
-    pista, bolinhas: [], ...Object.fromEntries(LISTAS.map(k => [k, []])),
-    rotores: (pista.rotores || []).map((r) => ({ ...r })),
-    caixas: (pista.caixas || []).map(() => ({ quebrou: null })),
-    bumpers: (pista.bumpers || []).map(() => ({ batida: 0 })),
-  };
+  const sim = criarRetratoDoTeste(pista);
   const fila = new Map();
+  function consumir(m) {
+    aplicarRetrato(sim, m);
+    aoAplicarRetrato?.(m);
+  }
   let revisao = 0, pedidoAte = 0, abriu = false, fechou = false;
   let faltaPasso, pendente;
   let resolver, rejeitar;
@@ -101,7 +110,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
       const alvo = sim.passos + 1;
       const m = fila.get(alvo);
       if (m) {
-        aplicarRetrato(sim, m);
+        consumir(m);
         fila.delete(alvo);
         return null;
       }
@@ -154,18 +163,18 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
     if (m.acao === "pronto") {
       if ("gradeDosPisos" in m) estado.grade = m.gradeDosPisos;
       m.gradeDosPisos = estado.grade;
-      aplicarRetrato(sim, m);
+      consumir(m);
       abriu = true;
       resolver();
     } else if (m.acao === "acao") {
-      aplicarRetrato(sim, m);
+      consumir(m);
       const { ok } = pendente;
       pendente = null;
       motor.adiantar();
       ok(true);
     } else if (m.acao === "passo") {
       if (faltaPasso?.alvo === m.passos) {
-        aplicarRetrato(sim, m);
+        consumir(m);
         const { ok } = faltaPasso;
         faltaPasso = null;
         ok(true);

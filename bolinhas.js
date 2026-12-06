@@ -1,3 +1,5 @@
+import { criarCanvasAuxiliar } from "./canvas-auxiliar.js";
+
 // cima/bolinhas.js — o visual das BOLINHAS na corrida vista de cima.
 //
 // É o MESMO visual da corrida atual (corrida.js), copiado sem mudar nada:
@@ -15,7 +17,7 @@ export const FUNDO_DA_SKIN = "#11111b";
 const TAMANHO_DO_ADESIVO = 64;
 export const adesivosDeCor = {};
 for (const [skin, cor] of Object.entries(CORES)) {
-  const c = document.createElement("canvas");
+  const c = criarCanvasAuxiliar();
   c.width = c.height = TAMANHO_DO_ADESIVO;
   const g = c.getContext("2d"), r = TAMANHO_DO_ADESIVO / 2;
   g.fillStyle = cor;
@@ -26,7 +28,7 @@ for (const [skin, cor] of Object.entries(CORES)) {
 // A camada de luz (idêntica à de corrida.js: luzDaBolinha)
 const TAMANHO_DA_LUZ = 128;
 export const luzDaBolinha = (() => {
-  const c = document.createElement("canvas");
+  const c = criarCanvasAuxiliar();
   c.width = c.height = TAMANHO_DA_LUZ;
   const g = c.getContext("2d");
   const r = TAMANHO_DA_LUZ / 2, R = r - 1;
@@ -63,7 +65,7 @@ export const luzDaBolinha = (() => {
 // O brilho da skin de sub/membro (o brilho no chão embaixo da bolinha 5): na
 // COR DO NOME DO DONO (02/12, pedido do usuário; ajustável na aba Visual do
 // painel — a página da corrida chama pintarBrilhoDeSub; o editor fica no rosa)
-export const brilhoDeSub = document.createElement("canvas");
+export const brilhoDeSub = criarCanvasAuxiliar();
 brilhoDeSub.width = brilhoDeSub.height = 128;
 let corDoBrilhoDeSub = null;
 export function pintarBrilhoDeSub(cor) {
@@ -83,7 +85,7 @@ pintarBrilhoDeSub("#fe3867");
 const TAMANHO_DO_ADESIVO_COM_IMAGEM = 128;
 export const adesivosDeImagem = {};
 function adesivoDaImagem(imagem) {
-  const c = document.createElement("canvas");
+  const c = criarCanvasAuxiliar();
   c.width = c.height = TAMANHO_DO_ADESIVO_COM_IMAGEM;
   const g = c.getContext("2d"), r = TAMANHO_DO_ADESIVO_COM_IMAGEM / 2;
   const lado = Math.min(imagem.naturalWidth, imagem.naturalHeight);
