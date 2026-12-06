@@ -598,7 +598,7 @@ function pintarQuadroDoTeste(sim, agora, cam, modo) {
   const remoto = teste.desenhoRemoto?.desenhar({
     modo, cam, dpr, fracao, agora, width: tela.width, height: tela.height,
     largura: innerWidth, altura: innerHeight, bandeiras: bandeirasDoTeste(sim),
-  });
+  }, sim);
   if (!remoto) pintarQuadroLocal(sim, agora, cam, modo, dpr, fracao);
   // (o placar: só ícone + número; o nome de cada um fica na dica)
   $("teste-chegaram").textContent = sim.chegaram.length;

@@ -13,7 +13,8 @@ case "$F57_PERFIL" in
 esac
 mkdir -p "$TMPDIR"
 fila="$HOME/liderancas/carga.tsv"
-unidade="gude-f57-$F57_PERFIL-$etapa-$$"
+frente=${GUDE_FRENTE:-57}
+unidade="gude-f$frente-$F57_PERFIL-$etapa-$$"
 export F57_ESCOPO="$unidade-chromium"
 
 registrar() {
@@ -26,7 +27,7 @@ registrar() {
     echo 'Já existe uma unidade do GUDE na fila.' >&2
     return 1
   fi
-  printf 'gude\t%s\t%s\tF57 %s %s\t%s\n' "$unidade" "$(date -Is)" "$F57_PERFIL" "$etapa" "$$" >> "$fila"
+  printf 'gude\t%s\t%s\tF%s %s %s\t%s\n' "$unidade" "$(date -Is)" "$frente" "$F57_PERFIL" "$etapa" "$$" >> "$fila"
 }
 
 limpar() {

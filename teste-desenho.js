@@ -19,9 +19,8 @@ export function pontoNaTelaDoTeste(x, y, cam, largura, altura) {
   return [(x - cam.x) * cam.zoom + largura / 2, (y - cam.y) * cam.zoom + altura / 2];
 }
 
-// SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
 const camadasDoTeste = fazerCamadas();
-export function desenharSimples(ctx, p, sim, fracao, dpr, agora, cam) {
+export function pintarBaseSimples(ctx, p, dpr, agora, cam) {
   const paleta = paletaDoTema(p.tema), z = cam.zoom * dpr, w = ctx.canvas.width, h = ctx.canvas.height;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
@@ -50,6 +49,19 @@ export function desenharSimples(ctx, p, sim, fracao, dpr, agora, cam) {
   if (p.turbos.length) ctx.restore();
   if (camadas) ctx.drawImage(camadas.paredes, camadas.x, camadas.y, camadas.w, camadas.h);
   else desenharParedesDaPista(ctx, caminhos, paleta, 1.5 / cam.zoom);
+}
+
+// SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
+export function desenharSimples(ctx, p, sim, fracao, dpr, agora, cam, base = null) {
+  if (base) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.drawImage(base, 0, 0);
+    const z = cam.zoom * dpr, { width, height } = ctx.canvas;
+    ctx.setTransform(z, 0, 0, z, width / 2 - cam.x * z, height / 2 - cam.y * z);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+  } else pintarBaseSimples(ctx, p, dpr, agora, cam);
+  const paleta = paletaDoTema(p.tema), segundos = agora / 1000;
   // BUMPER e CAIXA: a caixa só até quebrar; depois, os pedaços (como a física)
   const inteiras = (p.caixas || []).filter((_, i) => !sim.caixas || !sim.caixas[i] || sim.caixas[i].quebrou === null);
   desenharSoltosSimples(ctx, { bumpers: p.bumpers, caixas: inteiras }, paleta, cam.zoom, false);

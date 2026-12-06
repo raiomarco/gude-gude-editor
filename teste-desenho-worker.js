@@ -1,8 +1,9 @@
 import { VISUAL_PADRAO, criarDesenho, desenharQuadro } from "./desenho.js";
 import { SIM_VAZIO, desenharSimples, pintarBandeirasDoTeste } from "./teste-desenho.js";
 import { aplicarRetrato, criarRetratoDoTeste } from "./teste-no-worker.js";
+import { usarSpritesDoTeste } from "./bolinhas.js";
 
-let pista, ctx, sim, desenho, rodada;
+let pista, ctx, sim, desenho, rodada, atlas;
 
 function pintar(m) {
   const { canvas } = ctx;
@@ -11,9 +12,24 @@ function pintar(m) {
   const retrato = sim || SIM_VAZIO;
   if (m.modo === "3d") {
     desenho ??= criarDesenho(pista, { ...VISUAL_PADRAO, tema: pista.tema });
-    desenharQuadro(desenho, ctx, m.cam, m.width, m.height, m.dpr, retrato, m.fracao, m.agora);
+    if (m.sprites) {
+      usarSpritesDoTeste(m.sprites);
+      desenho.sombraDeContato.canvas = m.sprites.sombra;
+    }
+    if (m.atlas !== undefined) {
+      atlas?.canvas.close();
+      atlas = m.atlas;
+    }
+    if (m.completa) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.drawImage(m.base, 0, 0);
+    } else {
+      desenharQuadro(desenho, ctx, m.cam, m.width, m.height, m.dpr, retrato, m.fracao, m.agora, null, { base: m.base, pincel: m.pincel, atlas });
+    }
   } else {
-    desenharSimples(ctx, pista, retrato, m.fracao, m.dpr, m.agora, m.cam);
+    desenharSimples(ctx, pista, retrato, m.fracao, m.dpr, m.agora, m.cam, m.base);
   }
   pintarBandeirasDoTeste(ctx, m.bandeiras, m.cam, m.dpr, m.largura, m.altura);
 }
@@ -34,7 +50,7 @@ self.onmessage = async ({ data: m }) => {
       if (m.retrato.acao === "pronto") sim = criarRetratoDoTeste(pista);
       aplicarRetrato(sim, m.retrato);
     } else if (m.rodada === rodada && m.tipo === "pintar") {
-      pintar(m);
+      try { pintar(m); } finally { m.base?.close(); }
       self.postMessage({ tipo: "quadro", rodada, passo: sim?.passos ?? 0 });
     }
   } catch (erro) {

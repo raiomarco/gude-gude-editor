@@ -34,7 +34,7 @@ export async function abrir({ pista, bolinhas, modo, worker }) {
   $("teste-aviso-fechar").click();
 }
 
-export async function provar({ worker, offscreen, modo, queda, pista, diagnostico }) {
+export async function provar({ worker, offscreen, modo, queda, pista, diagnostico, sonda }) {
   const teste = window.testeDoEditor, { B, F } = window.f57;
   const $ = id => document.getElementById(id);
   const tela = $("teste-tela"), aberta = { ...teste.cam };
@@ -123,7 +123,70 @@ export async function provar({ worker, offscreen, modo, queda, pista, diagnostic
       foto.apresentado = await hash(leitura.getImageData(0, 0, tela.width, tela.height).data);
     }
     const pose = await hash(new Float64Array(sim.bolinhas.flatMap(b => [b.x, b.y, b.g, b.ax, b.ay, b.ag, +b.viva, +b.chegou])));
-    quadros.push({ quadro, passo: foto.passo, fracao: foto.fracao, estado, pose, caiu, rgba: foto.rgba, ...(diagnostico && { png: foto.png, apresentado: foto.apresentado, cam: { ...teste.cam } }) });
+    const registro = { quadro, passo: foto.passo, fracao: foto.fracao, estado, pose, caiu, rgba: foto.rgba, ...(diagnostico && { png: foto.png, apresentado: foto.apresentado, cam: { ...teste.cam } }) };
+    if (sonda) {
+      const largura = tela.width, altura = tela.height, dpr = devicePixelRatio;
+      const desenho = f57.desenharSimples;
+      const operacoes = new Set(["fill", "fillRect", "stroke", "strokeRect", "drawImage", "fillText", "strokeText", "clearRect"]);
+      let chamadas;
+      function pintar(tipo, limite, clip = true) {
+        let c = document.createElement("canvas");
+        c.width = largura;
+        c.height = altura;
+        if (tipo === "transferido") c = c.transferControlToOffscreen();
+        if (tipo === "offscreen") c = new OffscreenCanvas(largura, altura);
+        const g = c.getContext("2d");
+        let passo = 0;
+        const historico = [];
+        const proxy = new Proxy(g, {
+          get(alvo, nome) {
+            const valor = Reflect.get(alvo, nome, alvo);
+            if (typeof valor !== "function") return valor;
+            return (...args) => {
+              if (nome === "clip" && !clip) return;
+              if (operacoes.has(nome)) {
+                const origem = new Error().stack.split("\n").slice(2, 4).map(x => x.trim().replace(location.origin, ""));
+                historico.push({ nome, origem });
+                if (++passo > limite) return;
+              }
+              return valor.apply(alvo, args);
+            };
+          },
+          set(alvo, nome, valor) { return Reflect.set(alvo, nome, valor, alvo); },
+        });
+        desenho(proxy, teste.pista, sim, foto.fracao, dpr, foto.agora, teste.cam);
+        chamadas = historico;
+        leitura.globalCompositeOperation = "copy";
+        leitura.drawImage(c, 0, 0);
+        return leitura.getImageData(0, 0, largura, altura).data;
+      }
+      function diferenca(a, b) {
+        let pixels = 0, exemplo;
+        for (let i = 0; i < a.length; i += 4) {
+          if (a[i] === b[i] && a[i + 1] === b[i + 1] && a[i + 2] === b[i + 2] && a[i + 3] === b[i + 3]) continue;
+          pixels++;
+          exemplo ??= { x: (i / 4) % largura, y: Math.floor(i / 4 / largura), a: [...a.subarray(i, i + 4)], b: [...b.subarray(i, i + 4)] };
+        }
+        return { pixels, exemplo };
+      }
+      const a = pintar("html", Infinity), b = pintar("offscreen", Infinity);
+      const total = diferenca(a, b);
+      if (total.pixels) {
+        // A bissecção acha o candidato e a varredura até ele detecta divergência encoberta por pintura posterior.
+        let inicio = 0, fim = chamadas.length;
+        const difere = n => diferenca(pintar("html", n), pintar("offscreen", n)).pixels;
+        while (fim - inicio > 1) {
+          const meio = (inicio + fim) >> 1;
+          if (difere(meio)) fim = meio; else inicio = meio;
+        }
+        let ato = 1;
+        while (ato < fim && !difere(ato)) ato++;
+        registro.sonda = { total, primeiro: { ato, ...chamadas[ato - 1], ...diferenca(pintar("html", ato), pintar("offscreen", ato)) },
+          semClip: diferenca(pintar("html", Infinity, false), pintar("offscreen", Infinity, false)).pixels,
+          transferido: diferenca(a, pintar("transferido", Infinity)).pixels };
+      }
+    }
+    quadros.push(registro);
   }
   return quadros;
 }
@@ -143,10 +206,13 @@ export async function medir({ ms, offscreen }) {
   }
   const quadros = [];
   const passos0 = sim.passos, t0 = performance.now();
+  const bitmaps = f57.bitmaps = [];
+  f57.completos = 0;
   f57.quadro = (agora, passo) => { quadros.push([performance.now(), passo]); };
   await new Promise(ok => setTimeout(ok, ms));
   const decorrido = performance.now() - t0;
   f57.quadro = null;
+  f57.bitmaps = null;
   if (teste.erro || teste.pausouSozinho || quadros.length < 2) {
     throw Error(JSON.stringify({
       quadros: quadros.length, erro: Boolean(teste.erro), pausouSozinho: Boolean(teste.pausouSozinho),
@@ -155,6 +221,9 @@ export async function medir({ ms, offscreen }) {
   }
   const cadencia = quadros.slice(1).map(([t], i) => t - quadros[i][0]).sort((a, b) => a - b);
   const passos = sim.passos - passos0;
+  bitmaps.sort((a, b) => a - b);
   return { ms: decorrido, passos, quadros: quadros.length, fps: quadros.length * 1000 / decorrido,
-    ritmo: passos * (1000 / 60) / decorrido, p95: cadencia[Math.ceil(cadencia.length * .95) - 1] };
+    ritmo: passos * (1000 / 60) / decorrido, p95: cadencia[Math.ceil(cadencia.length * .95) - 1],
+    ...(bitmaps.length && { bitmaps: bitmaps.length, completos: f57.completos, bitmapMedianaMs: bitmaps[Math.floor(bitmaps.length / 2)],
+      bitmapP95Ms: bitmaps[Math.ceil(bitmaps.length * .95) - 1] }) };
 }

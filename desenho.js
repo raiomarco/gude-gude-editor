@@ -816,83 +816,96 @@ export function liberarDesenho(d) {
     d.topos.clear();
   }
 }
-export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antesDasBolinhas = null) {
+export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antesDasBolinhas = null, etapas = null) {
   const { pista, visual: v, paleta: p, L } = d;
   // (só para medir o custo de cada parte: d.pular = Set de nomes; vazio = tudo)
   const pula = d.pular || NADA;
   const vx = -v.lateral, vy = -v.camera, alto = (h2) => [vx * h2, vy * h2];
-  d.novosDoQuadro = NOVOS_POR_QUADRO; d.inicioDoQuadro = performance.now();   // (ver desenharLadrilhos)
-  // (as telas dos ladrilhos que saíram no quadro anterior podem ser reaproveitadas agora — ver ladrilho)
-  if (d.telasSaindo && d.telasSaindo.length) {
-    const livres = d.telasLivres || (d.telasLivres = []);
-    for (const c of d.telasSaindo) { if (livres.length < TELAS_LIVRES) livres.push(c); else { c.width = 0; c.height = 0; } }
-    d.telasSaindo.length = 0;
+  if (!etapas?.base) {
+    d.novosDoQuadro = NOVOS_POR_QUADRO; d.inicioDoQuadro = performance.now();   // (ver desenharLadrilhos)
+    // As telas retiradas no último quadro podem voltar ao cache agora.
+    if (d.telasSaindo && d.telasSaindo.length) {
+      const livres = d.telasLivres || (d.telasLivres = []);
+      for (const c of d.telasSaindo) { if (livres.length < TELAS_LIVRES) livres.push(c); else { c.width = 0; c.height = 0; } }
+      d.telasSaindo.length = 0;
+    }
   }
-  // O cenário (o chão da sala, lá embaixo)
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
-  ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);
   const z = cam.zoom * dpr;
-  ctx.setTransform(z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z);
+  const T = [z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z];
   const vis = { x1: cam.x - w / 2 / z, y1: cam.y - h / 2 / z, x2: cam.x + w / 2 / z, y2: cam.y + h / 2 / z };
   const rec = recorteDaTela(d, vis);
-  const [cx, cy] = alto(-v.plataforma);   // (o cenário está "plataforma" px abaixo)
-  // DE LONGE, CHÃO LISO (01/12, pedido do usuário: com zoom out e seguindo uma
-  // bolinha o fundo ficava "MUITO ruim de ver" — a grade/textura miúda vira um
-  // xadrez que tremeluz): abaixo de CENARIO_LISO.ate o cenário é só a cor
-  // "terreno" do tema (a mesma do fundo da textura); entre .ate e .de some aos poucos
-  const nitidez = Math.max(0, Math.min(1, (cam.zoom - CENARIO_LISO.ate) / (CENARIO_LISO.de - CENARIO_LISO.ate)));
-  if (v.cenario !== "nenhum" && !pula.has("cenario") && nitidez > 0) {
-    ctx.save();
-    ctx.globalAlpha = nitidez;
-    ctx.translate(cx, cy);
-    // (os padrões são feitos uma vez por pista e por tela)
-    if (!d.padroesDoChao || d.padroesDoChao.ctx !== ctx) {
-      const manchas = d.manchasDoChao && ctx.createPattern(d.manchasDoChao, "repeat");
-      if (manchas) manchas.setTransform(new DOMMatrix().rotateSelf(0, 0, GIRO_DAS_MANCHAS));
-      d.padroesDoChao = { ctx, base: ctx.createPattern(d.texturaDoCenario, "repeat"), manchas };
-    }
-    ctx.fillStyle = d.padroesDoChao.base;
-    ctx.fillRect(vis.x1 - 600, vis.y1 - 600, vis.x2 - vis.x1 + 1200, vis.y2 - vis.y1 + 1200);
-    if (d.padroesDoChao.manchas) {
-      ctx.fillStyle = d.padroesDoChao.manchas;
-      ctx.fillRect(vis.x1 - 600, vis.y1 - 600, vis.x2 - vis.x1 + 1200, vis.y2 - vis.y1 + 1200);
-    }
-    ctx.restore();
-  }
   const queda = d.queda && !pula.has("queda") ? d.queda : null;
   tremorDoQuadro = queda ? tremores(queda, cam.zoom) : null;
-  // (o bloco sai dos ladrilhos na hora; a FOTO dele, tirada antes, faz o fade por cima)
-  if (queda && queda.caidos) for (const id of queda.caidos) if (!d.semBlocos || !d.semBlocos.has(id)) tirarBlocoDoDesenho(d, id, z, dpr, vis, queda.agora - (queda.hora.get(id) ?? -99) < FADE_DO_BLOCO);
-  const sp = d.sombraDaPlataforma;
-  if (!pula.has("sombraPlataforma")) ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);
-  // Quem caiu: desce para o cenário (atrás da plataforma) e some
-  desenharQuedas(d, ctx, sim, alto, false, fracao);
-  // A PLATAFORMA (lateral, piso, material, sombras no piso, chegada e as
-  // laterais das paredes, pedras e pinos) não se mexe: vem pronta dos
-  // LADRILHOS (desempenho, 28/11: redesenhá-la a cada quadro custava ~20 ms
-  // de placa de vídeo de perto). O desenho é o mesmo (desenharPlataforma).
-  // d.direto = sem ladrilhos e sem atlas (o jeito antigo, para comparar).
-  if (d.direto || pula.size) desenharPlataforma(d, ctx, cam.zoom, pula, null);
-  else desenharLadrilhos(d, ctx, z, dpr, vis);
-  if (queda) desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, cam.zoom);
-  // Quem cai pelo lado da FRENTE (o lado da lateral que a câmera vê) desce
-  // por cima da plataforma, junto da lateral dela: dá para ver caindo
-  desenharQuedas(d, ctx, sim, alto, true, fracao);
-  // Os turbos (no piso; as setas andam, então não vão nos ladrilhos)
   const caidos = queda && queda.caidos && queda.caidos.size ? queda.caidos : null;
-  if (pista.turbos && pista.turbos.length) {
-    const lista = caidos || tremorDoQuadro ? pista.turbos.filter((t) => !(caidos && caidos.has(t.bloco)) && !(tremorDoQuadro && tremorDoQuadro.has(t.bloco))) : pista.turbos;
-    desenharTurbos(ctx, lista, agora, vis, d);
-    if (tremorDoQuadro) for (const t of pista.turbos) if (tremorDoQuadro.has(t.bloco) && !(caidos && caidos.has(t.bloco))) comTremor(ctx, t.bloco, () => desenharTurbos(ctx, [t], agora, vis, d));
+  if (etapas?.base) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.drawImage(etapas.base, 0, 0);
+    ctx.setTransform(...T);
+    Object.assign(ctx, etapas.pincel);
+  } else {
+    // O cenário (o chão da sala, lá embaixo)
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
+    ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);
+    ctx.setTransform(...T);
+    const [cx, cy] = alto(-v.plataforma);   // (o cenário está "plataforma" px abaixo)
+    // DE LONGE, CHÃO LISO (01/12, pedido do usuário: com zoom out e seguindo uma
+    // bolinha o fundo ficava "MUITO ruim de ver" — a grade/textura miúda vira um
+    // xadrez que tremeluz): abaixo de CENARIO_LISO.ate o cenário é só a cor
+    // "terreno" do tema (a mesma do fundo da textura); entre .ate e .de some aos poucos
+    const nitidez = Math.max(0, Math.min(1, (cam.zoom - CENARIO_LISO.ate) / (CENARIO_LISO.de - CENARIO_LISO.ate)));
+    if (v.cenario !== "nenhum" && !pula.has("cenario") && nitidez > 0) {
+      ctx.save();
+      ctx.globalAlpha = nitidez;
+      ctx.translate(cx, cy);
+      // (os padrões são feitos uma vez por pista e por tela)
+      if (!d.padroesDoChao || d.padroesDoChao.ctx !== ctx) {
+        const manchas = d.manchasDoChao && ctx.createPattern(d.manchasDoChao, "repeat");
+        if (manchas) manchas.setTransform(new DOMMatrix().rotateSelf(0, 0, GIRO_DAS_MANCHAS));
+        d.padroesDoChao = { ctx, base: ctx.createPattern(d.texturaDoCenario, "repeat"), manchas };
+      }
+      ctx.fillStyle = d.padroesDoChao.base;
+      ctx.fillRect(vis.x1 - 600, vis.y1 - 600, vis.x2 - vis.x1 + 1200, vis.y2 - vis.y1 + 1200);
+      if (d.padroesDoChao.manchas) {
+        ctx.fillStyle = d.padroesDoChao.manchas;
+        ctx.fillRect(vis.x1 - 600, vis.y1 - 600, vis.x2 - vis.x1 + 1200, vis.y2 - vis.y1 + 1200);
+      }
+      ctx.restore();
+    }
+    // (o bloco sai dos ladrilhos na hora; a FOTO dele, tirada antes, faz o fade por cima)
+    if (queda && queda.caidos) for (const id of queda.caidos) if (!d.semBlocos || !d.semBlocos.has(id)) tirarBlocoDoDesenho(d, id, z, dpr, vis, queda.agora - (queda.hora.get(id) ?? -99) < FADE_DO_BLOCO);
+    const sp = d.sombraDaPlataforma;
+    if (!pula.has("sombraPlataforma")) ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);
+    // Quem caiu: desce para o cenário (atrás da plataforma) e some
+    desenharQuedas(d, ctx, sim, alto, false, fracao);
+    // A PLATAFORMA (lateral, piso, material, sombras no piso, chegada e as
+    // laterais das paredes, pedras e pinos) não se mexe: vem pronta dos
+    // LADRILHOS (desempenho, 28/11: redesenhá-la a cada quadro custava ~20 ms
+    // de placa de vídeo de perto). O desenho é o mesmo (desenharPlataforma).
+    // d.direto = sem ladrilhos e sem atlas (o jeito antigo, para comparar).
+    if (d.direto || pula.size) desenharPlataforma(d, ctx, cam.zoom, pula, null);
+    else desenharLadrilhos(d, ctx, z, dpr, vis);
+    if (queda) desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, cam.zoom);
+    // Quem cai pelo lado da FRENTE (o lado da lateral que a câmera vê) desce
+    // por cima da plataforma, junto da lateral dela: dá para ver caindo
+    desenharQuedas(d, ctx, sim, alto, true, fracao);
+    // Os turbos (no piso; as setas andam, então não vão nos ladrilhos)
+    if (pista.turbos && pista.turbos.length) {
+      const lista = caidos || tremorDoQuadro ? pista.turbos.filter((t) => !(caidos && caidos.has(t.bloco)) && !(tremorDoQuadro && tremorDoQuadro.has(t.bloco))) : pista.turbos;
+      desenharTurbos(ctx, lista, agora, vis, d);
+      if (tremorDoQuadro) for (const t of pista.turbos) if (tremorDoQuadro.has(t.bloco) && !(caidos && caidos.has(t.bloco))) comTremor(ctx, t.bloco, () => desenharTurbos(ctx, [t], agora, vis, d));
+    }
+    for (const c of pista.canhoes || []) {
+      if (caidos?.has(c.bloco)) continue;
+      const L = c.velocidade * 30 * c.duracao;
+      if (rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400)) desenharPouso(d, ctx, c);
+    }
+    // PORTAL: o lado de trás do portão azul e a sombra do rosa (embaixo das bolinhas)
+    if (pista.portais && pista.portais.length) desenharPortais(ctx, d, alto, agora, vis, "atras", caidos, queda, cam.zoom);
+    if (etapas?.soBase) return;
   }
-  for (const c of pista.canhoes || []) {
-    if (caidos?.has(c.bloco)) continue;
-    const L = c.velocidade * 30 * c.duracao;
-    if (rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400)) desenharPouso(d, ctx, c);
-  }
-  // PORTAL: o lado de trás do portão azul e a sombra do rosa (embaixo das bolinhas)
-  if (pista.portais && pista.portais.length) desenharPortais(ctx, d, alto, agora, vis, "atras", caidos, queda, cam.zoom);
   if (antesDasBolinhas) { ctx.save(); antesDasBolinhas(ctx); ctx.restore(); }
   const passo = Math.max(1, 1.2 / Math.max(0.2, cam.zoom) / Math.max(0.15, Math.hypot(vx, vy)));
   // As bolinhas: primeiro as sombras de contato, depois elas (um raio acima).
@@ -969,7 +982,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     else ctx.drawImage(sc.canvas, x + sc.x0 * esc, y + sc.y0 * esc, sc.w * esc, sc.h * esc);
   }
   const pulso = 0.6 + 0.4 * Math.sin(agora / 250), [bx, by] = alto(RAIO);
-  const atlas = d.direto ? null : atlasDasBolinhas(d, z);
+  const atlas = etapas?.base ? etapas.atlas : d.direto ? null : atlasDasBolinhas(d, z);
   // FUNIL 3D: quem acabou de chegar no buraco afunda nele e some
   for (const b of caindoNoBuraco) {
     const f = b.tubo.funil, t = Math.min(1, (sim.passos + fracao - b.tubo.inicio) / 16), [hx, hy] = alto(-14 * t);
@@ -2057,7 +2070,7 @@ function anguloDaBolinha(b, fracao, giro) {
   return b.ag + dg * fracao;
 }
 const quadroDaBolinha = a => ((Math.round((a / (2 * Math.PI)) * GIROS) % GIROS) + GIROS) % GIROS;
-function atlasDasBolinhas(d, z) {
+export function atlasDasBolinhas(d, z) {
   const s = Math.ceil(RAIO * 2 * z) + 2;
   if (s > 48) return null;
   const chave = `${s}|${Object.keys(adesivosDeImagem).sort().join(",")}`;

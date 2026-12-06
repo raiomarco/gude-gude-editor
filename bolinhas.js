@@ -27,7 +27,7 @@ for (const [skin, cor] of Object.entries(CORES)) {
 
 // A camada de luz (idêntica à de corrida.js: luzDaBolinha)
 const TAMANHO_DA_LUZ = 128;
-export const luzDaBolinha = (() => {
+export let luzDaBolinha = (() => {
   const c = criarCanvasAuxiliar();
   c.width = c.height = TAMANHO_DA_LUZ;
   const g = c.getContext("2d");
@@ -65,7 +65,7 @@ export const luzDaBolinha = (() => {
 // O brilho da skin de sub/membro (o brilho no chão embaixo da bolinha 5): na
 // COR DO NOME DO DONO (02/12, pedido do usuário; ajustável na aba Visual do
 // painel — a página da corrida chama pintarBrilhoDeSub; o editor fica no rosa)
-export const brilhoDeSub = criarCanvasAuxiliar();
+export let brilhoDeSub = criarCanvasAuxiliar();
 brilhoDeSub.width = brilhoDeSub.height = 128;
 let corDoBrilhoDeSub = null;
 export function pintarBrilhoDeSub(cor) {
@@ -79,6 +79,13 @@ export function pintarBrilhoDeSub(cor) {
   g.fillStyle = halo; g.fillRect(0, 0, 128, 128);
 }
 pintarBrilhoDeSub("#fe3867");
+
+// O Testar remoto usa os sprites já rasterizados pelo Canvas 2D HTML.
+export function usarSpritesDoTeste({ luz, brilho, cores }) {
+  luzDaBolinha = luz;
+  brilhoDeSub = brilho;
+  Object.assign(adesivosDeCor, cores);
+}
 
 // As imagens das skins: a lista vem do programa (GET /corrida/estado, campo
 // "skins": skin → "arquivo?v=versão"; só leitura, não muda nada na corrida)

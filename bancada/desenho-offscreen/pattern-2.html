@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>F58 · PNG em CanvasPattern</title>
+<script type="module">
+import { largura, altura, criarTextura } from "./primitivas.js";
+
+const dpr = devicePixelRatio;
+const html = (width, height) => Object.assign(document.createElement("canvas"), { width, height });
+const fonte = criarTextura(html);
+const png = await new Promise(ok => fonte.toBlob(ok));
+const url = URL.createObjectURL(png);
+const imagem = new Image();
+imagem.src = url;
+await imagem.decode();
+URL.revokeObjectURL(url);
+
+function pintar(tela, origem, dpr, { leitura = false, suavizar = true, qualidade = "low", x = 0 } = {}) {
+  const ctx = tela.getContext("2d", { willReadFrequently: leitura });
+  ctx.scale(dpr, dpr);
+  ctx.imageSmoothingEnabled = suavizar;
+  ctx.imageSmoothingQuality = qualidade;
+  ctx.fillStyle = ctx.createPattern(origem, "repeat");
+  if (x) ctx.fillStyle.setTransform(new DOMMatrix().translate(x, -x));
+  ctx.fillRect(143.3, 15.85, 211.2, 163.45);
+  return ctx;
+}
+function ler(ctx) {
+  return ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height).data;
+}
+function copiar(tela, origem) {
+  const ctx = tela.getContext("2d");
+  ctx.drawImage(origem, 0, 0);
+  return tela;
+}
+const workerCodigo = `
+  const pintar = ${pintar};
+  const ler = ${ler};
+  const copiar = ${copiar};
+  self.onmessage = async ({ data: m }) => {
+    try {
+      let origem = m.bitmap || await createImageBitmap(m.png, m.opcoes);
+      if (m.copiar) origem = copiar(new OffscreenCanvas(origem.width, origem.height), origem);
+      const bytes = m.pronto ? ler(copiar(m.tela, origem).getContext("2d")) : ler(pintar(m.tela, origem, m.dpr, m.pincel));
+      self.postMessage({ bytes }, [bytes.buffer]);
+    } catch (e) { self.postMessage({ erro: e.stack }); }
+  };
+`;
+const workerURL = URL.createObjectURL(new Blob([workerCodigo], { type: "text/javascript" }));
+const worker = new Worker(workerURL);
+function novaTela() {
+  const tela = html(largura * dpr, altura * dpr);
+  tela.style.width = largura + "px";
+  tela.style.height = altura + "px";
+  document.body.replaceChildren(tela);
+  return tela;
+}
+
+function comparar(a, b) {
+  let pixels = 0, delta = 0;
+  for (let i = 0; i < a.length; i += 4) {
+    const d = Math.max(...[0, 1, 2, 3].map(k => Math.abs(a[i + k] - b[i + k])));
+    if (d) pixels++;
+    delta = Math.max(d, delta);
+  }
+  return { pixels, delta };
+}
+async function medirWorker({ bitmap, opcoes, copiar, pincel, pronto }) {
+  const tela = novaTela().transferControlToOffscreen();
+  return new Promise((ok, falha) => {
+    worker.onmessage = ({ data }) => data.erro ? falha(Error(data.erro)) : ok(data.bytes);
+    worker.onerror = e => falha(Error(e.message));
+    worker.postMessage({ tela, dpr, png, bitmap, opcoes, copiar, pincel, pronto }, bitmap ? [tela, bitmap] : [tela]);
+  });
+}
+
+window.prova = async () => {
+  const resultados = [];
+  const medir = (tela, origem, dpr, pincel) => ler(pintar(tela, origem, dpr, pincel));
+  const referencia = medir(novaTela(), imagem, dpr);
+  const anotar = (nome, bytes, a = referencia) => resultados.push({ dpr, nome, ...comparar(a, bytes) });
+  anotar("HTMLImageElement A/A", medir(novaTela(), imagem, dpr));
+  const telaPNG = copiar(html(imagem.width, imagem.height), imagem);
+  anotar("HTMLImageElement → canvas HTML", medir(novaTela(), telaPNG, dpr));
+  anotar("HTMLImageElement → Offscreen na página", medir(new OffscreenCanvas(largura * dpr, altura * dpr), imagem, dpr));
+  anotar("HTMLImageElement → bitmap transferido", await medirWorker({ bitmap: await createImageBitmap(imagem) }));
+  for (const premultiplyAlpha of ["default", "premultiply", "none"]) {
+    for (const colorSpaceConversion of ["default", "none"]) {
+      const opcoes = { premultiplyAlpha, colorSpaceConversion };
+      const nome = [premultiplyAlpha, colorSpaceConversion].join("/");
+      anotar("PNG → bitmap na página " + nome, medir(novaTela(), await createImageBitmap(png, opcoes), dpr));
+      anotar("PNG → bitmap no Worker " + nome, await medirWorker({ opcoes }));
+      anotar("PNG → bitmap → canvas no Worker " + nome, await medirWorker({ opcoes, copiar: true }));
+      anotar("PNG → bitmap transferido " + nome, await medirWorker({ bitmap: await createImageBitmap(png, opcoes) }));
+    }
+  }
+  anotar("PNG → canvas HTML → bitmap transferido", await medirWorker({ bitmap: await createImageBitmap(telaPNG) }));
+  anotar("PNG → canvas HTML → bitmap → canvas no Worker", await medirWorker({ bitmap: await createImageBitmap(telaPNG), copiar: true }));
+  anotar("PNG → bitmap no Worker com leitura frequente", await medirWorker({ pincel: { leitura: true } }));
+  for (const pincel of [{ suavizar: false }, { qualidade: "medium" }, { qualidade: "high" }, { x: .375 }]) {
+    const a = medir(novaTela(), imagem, dpr, pincel);
+    anotar("PNG → bitmap no Worker com " + JSON.stringify(pincel), await medirWorker({ pincel }), a);
+  }
+  for (const pincel of [{}, { x: .375 }]) {
+    const tela = novaTela();
+    pintar(tela, imagem, dpr, pincel);
+    const bitmap = await createImageBitmap(tela);
+    anotar("PNG → pattern HTML → bitmap 1:1 com " + JSON.stringify(pincel),
+      await medirWorker({ bitmap, pronto: true }), medir(novaTela(), imagem, dpr, pincel));
+  }
+  worker.terminate();
+  return resultados;
+};
+</script>
+</html>
