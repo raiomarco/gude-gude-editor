@@ -25,6 +25,11 @@ O editor é do Felps (upstream FelpsFelpsFelps/gude-gude-editor, só leitura); a
 
 **Série longa roda como unidade systemd (05/12, depois do T3 5766):** medição que passa de alguns minutos vai em `systemd-run --user --unit=gude-<frente>-<o-quê> --collect …`, gravando em disco a cada tomada, e não como processo solto do turno. Processo solto morre quando o turno ou o CLI sai, e foi isso que interrompeu a F36. Navegador continua com `systemd-run --user --scope -p MemoryMax=4G`; se a unidade falhar, `systemctl --user reset-failed`.
 
+**Carga do surge (pedido da ClusterOps, 05/12, 22h05; padrões §4):**
+- Uma unidade pesada por vez em todo o GUDE (no máximo duas, se cada uma usar menos da metade das CPUs).
+- Toda unidade pesada registra a própria linha em `~/liderancas/carga.tsv` com `flock -x ~/liderancas/carga.tsv.lock`, no formato `gude<TAB>gude-<frente>-<o-quê>-<pid><TAB><ISO><TAB><descrição><TAB><pid>`, e a remove num `trap EXIT` dentro do script da unidade.
+- Não começar unidade nova com load1 acima de 60.
+
 **PR fechado sai da thread (regra do Marco, 05/12/2026 ~03h40; padrões §4f):** quando o vigia avisar que um PR nosso foi mergeado ou fechado, conferir no GitHub (readback) e desvincular da thread da liderança com `unlink_pull_requests` (`states: ["merged","closed"]`). Issue vinculada sai quando a frente fecha.
 
 **O que NÃO afrouxa:** segredos; ações irreversíveis; e tudo o que é entregue ou publicado para terceiros (PRs e comentários no repo do Felps, página pública). Para isso continua valendo: física e imagem idênticas à versão do Felps, provas, nada de contato com o Felps sem o Marco, e nunca escrever `#número` em commit ou texto que vá ao GitHub (vira referência visível no repo dele).
