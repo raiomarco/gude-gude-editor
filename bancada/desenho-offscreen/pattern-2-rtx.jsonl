@@ -1,0 +1,75 @@
+{"perfil":"rtx","chromium":"159.0.8154.6","canvas":"enabled","raster":"enabled","renderer":"ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.70.6.0)"}
+{"dpr":1,"nome":"HTMLImageElement A/A","pixels":0,"delta":0}
+{"dpr":1,"nome":"HTMLImageElement → canvas HTML","pixels":578,"delta":39}
+{"dpr":1,"nome":"HTMLImageElement → Offscreen na página","pixels":578,"delta":39}
+{"dpr":1,"nome":"HTMLImageElement → bitmap transferido","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap na página default/default","pixels":0,"delta":0}
+{"dpr":1,"nome":"PNG → bitmap no Worker default/default","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap → canvas no Worker default/default","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap transferido default/default","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap na página default/none","pixels":0,"delta":0}
+{"dpr":1,"nome":"PNG → bitmap no Worker default/none","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap → canvas no Worker default/none","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap transferido default/none","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap na página premultiply/default","pixels":0,"delta":0}
+{"dpr":1,"nome":"PNG → bitmap no Worker premultiply/default","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap → canvas no Worker premultiply/default","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap transferido premultiply/default","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap na página premultiply/none","pixels":0,"delta":0}
+{"dpr":1,"nome":"PNG → bitmap no Worker premultiply/none","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap → canvas no Worker premultiply/none","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap transferido premultiply/none","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap na página none/default","pixels":707,"delta":14}
+{"dpr":1,"nome":"PNG → bitmap no Worker none/default","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap → canvas no Worker none/default","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap transferido none/default","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap na página none/none","pixels":707,"delta":14}
+{"dpr":1,"nome":"PNG → bitmap no Worker none/none","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap → canvas no Worker none/none","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap transferido none/none","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → canvas HTML → bitmap transferido","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → canvas HTML → bitmap → canvas no Worker","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap no Worker com leitura frequente","pixels":0,"delta":0}
+{"dpr":1,"nome":"PNG → bitmap no Worker com {\"suavizar\":false}","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap no Worker com {\"qualidade\":\"medium\"}","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap no Worker com {\"qualidade\":\"high\"}","pixels":578,"delta":39}
+{"dpr":1,"nome":"PNG → bitmap no Worker com {\"x\":0.375}","pixels":6179,"delta":39}
+{"dpr":1,"nome":"PNG → pattern HTML → bitmap 1:1 com {}","pixels":0,"delta":0}
+{"dpr":1,"nome":"PNG → pattern HTML → bitmap 1:1 com {\"x\":0.375}","pixels":0,"delta":0}
+{"dpr":2,"nome":"HTMLImageElement A/A","pixels":0,"delta":0}
+{"dpr":2,"nome":"HTMLImageElement → canvas HTML","pixels":22908,"delta":47}
+{"dpr":2,"nome":"HTMLImageElement → Offscreen na página","pixels":22908,"delta":47}
+{"dpr":2,"nome":"HTMLImageElement → bitmap transferido","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap na página default/default","pixels":0,"delta":0}
+{"dpr":2,"nome":"PNG → bitmap no Worker default/default","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap → canvas no Worker default/default","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap transferido default/default","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap na página default/none","pixels":0,"delta":0}
+{"dpr":2,"nome":"PNG → bitmap no Worker default/none","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap → canvas no Worker default/none","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap transferido default/none","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap na página premultiply/default","pixels":0,"delta":0}
+{"dpr":2,"nome":"PNG → bitmap no Worker premultiply/default","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap → canvas no Worker premultiply/default","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap transferido premultiply/default","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap na página premultiply/none","pixels":0,"delta":0}
+{"dpr":2,"nome":"PNG → bitmap no Worker premultiply/none","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap → canvas no Worker premultiply/none","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap transferido premultiply/none","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap na página none/default","pixels":24272,"delta":154}
+{"dpr":2,"nome":"PNG → bitmap no Worker none/default","pixels":23484,"delta":154}
+{"dpr":2,"nome":"PNG → bitmap → canvas no Worker none/default","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap transferido none/default","pixels":23484,"delta":154}
+{"dpr":2,"nome":"PNG → bitmap na página none/none","pixels":24272,"delta":154}
+{"dpr":2,"nome":"PNG → bitmap no Worker none/none","pixels":23484,"delta":154}
+{"dpr":2,"nome":"PNG → bitmap → canvas no Worker none/none","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap transferido none/none","pixels":23484,"delta":154}
+{"dpr":2,"nome":"PNG → canvas HTML → bitmap transferido","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → canvas HTML → bitmap → canvas no Worker","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap no Worker com leitura frequente","pixels":0,"delta":0}
+{"dpr":2,"nome":"PNG → bitmap no Worker com {\"suavizar\":false}","pixels":501,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap no Worker com {\"qualidade\":\"medium\"}","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap no Worker com {\"qualidade\":\"high\"}","pixels":22908,"delta":47}
+{"dpr":2,"nome":"PNG → bitmap no Worker com {\"x\":0.375}","pixels":23209,"delta":47}
+{"dpr":2,"nome":"PNG → pattern HTML → bitmap 1:1 com {}","pixels":41,"delta":1}
+{"dpr":2,"nome":"PNG → pattern HTML → bitmap 1:1 com {\"x\":0.375}","pixels":55,"delta":1}
