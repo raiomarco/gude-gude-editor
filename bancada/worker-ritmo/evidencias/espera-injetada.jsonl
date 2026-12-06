@@ -1,0 +1,4 @@
+{"caso":"entrega 40 ms, física 2 ms","original":{"passos":3,"fracao":0.8400000000000003,"aviso":6},"anterior":{"passos":1,"fracao":0,"aviso":42},"candidata":{"passos":3,"fracao":0.8400000000000003,"aviso":46}}
+{"opcoes":{"custo":14,"atraso":40,"dt":64},"original":{"passos":2,"fracao":0,"aviso":28},"candidata":{"passos":2,"fracao":0,"aviso":68}}
+{"opcoes":{"custo":2,"atraso":40,"dt":64,"lenta":true},"original":{"passos":0,"fracao":0.768,"aviso":0},"candidata":{"passos":0,"fracao":0.768,"aviso":0}}
+{"opcoes":{"custo":2,"atraso":40,"dt":64,"pausado":true},"original":{"passos":0,"fracao":0,"aviso":0},"candidata":{"passos":0,"fracao":0,"aviso":0}}

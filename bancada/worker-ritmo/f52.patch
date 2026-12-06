@@ -1,0 +1,100 @@
+--- a/executar.sh
++++ b/executar.sh
+@@ -4 +4 @@
+-export F52_REPO=$(git -C "$aqui" rev-parse --show-toplevel)
++: "${F52_REPO:?Informe a raiz do repositório local}"
+@@ -14 +14 @@
+-export F46_ESCOPO="gude-f52-$F52_PERFIL-$etapa-$$"
++export F46_ESCOPO="gude-f54-$F52_PERFIL-$etapa-$$"
+@@ -18 +18 @@
+-  export F46_ESCOPO="gude-f52-rtx-$$"
++  export F46_ESCOPO="gude-f54-rtx-$$"
+@@ -32,7 +32,12 @@
+-  if rg -q '^[^\t]+\tgude-f52-' "$fila"; then
+-    echo 'Já existe uma carga da F52 registrada.' >&2
+-    return 1
+-  fi
+-  if [[ $F52_PERFIL == rtx ]]; then
+-    if rg -q '^[^\t]+\tgude-f(51|53)-' "$fila"; then
+-      echo 'A F51 ou a F53 está registrada na fila.' >&2
++  if rg -q '^gude\t' "$fila"; then
++    # Sondas curtas isoladas, sem CPUs da RTX.
++    local curta=0
++    case "$etapa:${1:-}" in
++      'tempo:^cima4/3d/1$'|'tempo:^cima4/simples/1$')
++        if [[ ${F54_SONDA:-0} == 1 && ${F54_PARES:-1} == 1 && ${F52_MS:-5000} == 5000 ]]; then curta=1; fi ;;
++      'pixel:^cima1/200/simples/0/1$')
++        if [[ ${F52_CHECKPOINTS:-0} == 0 ]]; then curta=1; fi ;;
++    esac
++    if [[ ${F54_CURTA:-0} != 1 || $F52_PERFIL != software || $curta != 1 ]] ||
++       rg '^gude\t' "$fila" | rg -qv '^gude\tgude-f53-'; then
++      echo 'Uma unidade do GUDE já está registrada.' >&2
+@@ -42 +47 @@
+-  printf 'gude\t%s\t%s\tF52 %s %s\t%s\n' \
++  printf 'gude\t%s\t%s\tF54 %s %s\t%s\n' \
+@@ -50 +55 @@
+-registrar 9>"$fila.lock"
++registrar "$@" 9>"$fila.lock"
+@@ -69,2 +74 @@
+-cp "$aqui/medir.mjs" "$aqui/chromium.sh" "$F46_TEMP"
+-git -C "$F52_REPO" show 57958d7:bancada/worker-rtx/pagina.mjs > "$F46_TEMP/pagina.mjs"
++cp "$aqui/"{medir.mjs,chromium.sh,pagina.mjs,sonda.mjs} "$F46_TEMP"
+--- a/medir.mjs
++++ b/medir.mjs
+@@ -8,0 +9 @@
++import { instrumentarRitmo, resumirSonda } from "./sonda.mjs";
+@@ -18 +19 @@
+-const fonte = { original: "0741412", candidato: revisao, desligado: revisao, apoio: "bancada-2.7" };
++const fonte = { original: "0741412", candidato: revisao, anterior: "b1aacce", desligado: revisao, apoio: "bancada-2.7" };
+@@ -20 +21,2 @@
+-const cdpTaxa = !gpuAtiva && etapa === "tempo" ? 4 : 1;
++const cdpTaxa = Number(process.env.F54_CPU || (gpuAtiva || etapa !== "tempo" ? 1 : 4));
++const sonda = etapa === "tempo" && process.env.F54_SONDA === "1";
+@@ -41 +43,2 @@
+-function instrumentar(arquivo, codigo, id) {
++function instrumentar(arquivo, codigo) {
++  if (sonda) codigo = instrumentarRitmo(arquivo, codigo, gancho);
+@@ -47 +50 @@
+-      codigo = codigo.replace(/(const espera = motor\.avancar\(\);)/, "$1\n          if (espera) window.f46.esperas++;");
++      codigo = codigo.replace(/((?:const )?espera = motor\.avancar\(\);)/, "$1\n          if (espera) window.f46.esperas++;");
+@@ -87 +90 @@
+-  const worker = id === "candidato";
++  const worker = id === "candidato" || id === "anterior";
+@@ -125 +128,2 @@
+-      r = { abrir, ...await pagina.evaluate(medir, Number(process.env.F52_MS || 5000)) };
++      r = { abrir, ...await pagina.evaluate(medir, { duracao: Number(process.env.F52_MS || 5000), sonda }) };
++      if (sonda) r.sonda = resumirSonda(r.sonda);
+@@ -202 +206,2 @@
+-  const comparacoes = { A: ["original", "original"], B: ["original", "candidato"] };
++  const comparacoes = sonda ? { S: revisao.startsWith("b1aacce") ? ["original", "anterior"] : ["original", "anterior", "candidato"] }
++    : { A: ["anterior", "anterior"], B: ["anterior", "candidato"], R: ["original"] };
+@@ -204 +209 @@
+-    : [{ modo: "simples", dpr: 1 }, { modo: "3d", dpr: 1 }];
++    : [{ modo: "simples", dpr: 1 }, { modo: "3d", dpr: 1 }, { modo: "3d", dpr: 2 }];
+@@ -210,2 +215,2 @@
+-    for (let par = 1; par <= 5; par++) {
+-      const series = ["A", "B"];
++    for (let par = 1; par <= Number(process.env.F54_PARES || (sonda ? 1 : 5)); par++) {
++      const series = Object.keys(comparacoes);
+@@ -319 +324 @@
+-    base: fonte.original, revisao, cpusChromium: process.env.F52_BROWSER_CPUS, cpuNode: 19, cdp: cdpTaxa, data: new Date().toISOString() });
++    base: fonte.original, anterior: fonte.anterior, sonda, revisao, cpusChromium: process.env.F52_BROWSER_CPUS, cpuNode: 19, cdp: cdpTaxa, data: new Date().toISOString() });
+--- a/pagina.mjs
++++ b/pagina.mjs
+@@ -212 +212 @@
+-export async function medir(duracao) {
++export async function medir({ duracao, sonda }) {
+@@ -220,0 +221 @@
++  let liberouRAF;
+@@ -223,0 +225 @@
++      liberouRAF = agora;
+@@ -231,0 +234 @@
++  if (sonda) window.f54 = { quadros: [], mensagens: [], fila: [] };
+@@ -240 +243,6 @@
+-  return { ms, passos: avancou, quadros: quadros.length,
++  if (sonda) Object.assign(window.f54, {
++    janelaRAF: quadros.at(-1)?.[0] - liberouRAF,
++    atrasoInicio: t0 - liberouRAF,
++    atrasoFim: t0 + ms - quadros.at(-1)?.[0],
++  });
++  return { ms, sonda: window.f54, passos: avancou, quadros: quadros.length,
