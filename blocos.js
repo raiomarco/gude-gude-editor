@@ -977,16 +977,27 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   const ligados = new Set(ligacoes.map(([a, b]) => `${a}-${b}`));
   const zonasEncolhidas = [];
   const seTocam = cacheDoArrasto ? formasDoArrastoSeTocam : formasSeTocam;
-  const gradeDosBlocos = gradeEspacial(512);
-  pista.blocos.forEach((b, i) => { if (!BLOCOS[b.tipo].solto) gradeDosBlocos.inserir(b.caixa, i); });
+  const gradeDosBlocos = gradeEspacial(512), gradeDasEspeciais = gradeEspacial(512);
+  let ultimaEspecial = -1;
+  pista.blocos.forEach((b, i) => {
+    if (BLOCOS[b.tipo].solto) return;
+    gradeDosBlocos.inserir(b.caixa, i);
+    if (!BLOCOS_DO_ENCONTRO.has(b.tipo)) {
+      gradeDasEspeciais.inserir(b.caixa, i);
+      ultimaEspecial = i;
+    }
+  });
   for (let i = 0; i < pista.blocos.length; i++) {
     const a = pista.blocos[i], p = a.caixa;
     if (BLOCOS[a.tipo].solto) continue;
+    // Duas peças que abrem encontros já tiveram suas paredes tratadas.
+    const abreEncontros = BLOCOS_DO_ENCONTRO.has(a.tipo);
+    if (abreEncontros && i >= ultimaEspecial) continue;
+    const grade = abreEncontros ? gradeDasEspeciais : gradeDosBlocos;
     // 02/12: a grade só tira pares distantes. Os avisos saem na ordem de antes.
-    const candidatos = [...gradeDosBlocos.buscar(p)].filter((j) => j > i).sort((j, k) => j - k);
+    const candidatos = [...grade.buscar(p)].filter((j) => j > i).sort((j, k) => j - k);
     for (const j of candidatos) {
       const b = pista.blocos[j], q = b.caixa;
-      if (BLOCOS_DO_ENCONTRO.has(a.tipo) && BLOCOS_DO_ENCONTRO.has(b.tipo)) continue;
       if (p.x2 < q.x1 || q.x2 < p.x1 || p.y2 < q.y1 || q.y2 < p.y1 || ligados.has(`${a.id}-${b.id}`) || ligados.has(`${b.id}-${a.id}`)) continue;
       // (pedido do usuário, 28/11: bloco dentro de outro é ERRO — não corre nem
       // salva, e o editor pinta os dois de vermelho; só valerá com pontes/subsolo)
