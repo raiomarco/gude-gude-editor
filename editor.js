@@ -2970,6 +2970,28 @@ export function caminhosDaPista(p) {
   caminhosGuardados.set(p, c);
   return c;
 }
+const recortesDosTurbos = new WeakMap();
+
+function limitesDoPoligono(pontos) {
+  const xs = pontos.map(q => q[0]), ys = pontos.map(q => q[1]);
+  return { esquerda: Math.min(...xs), direita: Math.max(...xs), topo: Math.min(...ys), fundo: Math.max(...ys) };
+}
+
+export function pisoDosTurbos(pista, escala) {
+  const folga = 2 ** Math.ceil(Math.log2(3 / escala));
+  const anterior = recortesDosTurbos.get(pista);
+  if (anterior?.folga === folga) return anterior.caminho;
+  const turbos = pista.turbos.map(t => limitesDoPoligono(t.poligono));
+  const caminho = new Path2D();
+  for (const piso of pista.pisos) {
+    const a = limitesDoPoligono(piso);
+    if (turbos.some(b => a.esquerda <= b.direita + folga && a.direita >= b.esquerda - folga &&
+      a.topo <= b.fundo + folga && a.fundo >= b.topo - folga)) porPiso(caminho, piso);
+  }
+  recortesDosTurbos.set(pista, { folga, caminho });
+  return caminho;
+}
+
 export function desenharChaoDaPista(g, c, paleta) {
   g.lineJoin = "round"; g.lineCap = "round";
   g.fillStyle = css(paleta.chao); g.strokeStyle = css(paleta.chao); g.lineWidth = 24;
