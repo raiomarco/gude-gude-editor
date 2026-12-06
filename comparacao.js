@@ -1,7 +1,7 @@
 const porId = id => document.getElementById(id);
 const largar = porId("largar"), cancelar = porId("cancelar"), situacao = porId("situacao"), comparacao = porId("comparacao");
 const segundos = Number(porId("segundos").textContent);
-const controles = ["ensaio", "pista", "bolinhas", "modo"].map(porId);
+const controles = ["ensaio", "pista", "bolinhas", "modo", "worker"].map(porId);
 const lados = ["original", "otimizado"].map(nome => ({
   nome, titulo: nome === "original" ? "Original v2.7" : "Otimizado v2.7",
   painel: porId(nome), quadro: null, marcas: new Map(),
@@ -36,8 +36,9 @@ function vigiar(ms) {
 }
 
 function abrir(lado) {
-  const [, pista, bolinhas, modo] = controles;
+  const [, pista, bolinhas, modo, worker] = controles;
   const parametros = new URLSearchParams({ demo: pista.value, bolinhas: bolinhas.value, modo: modo.value, semente: "123456789", rodada });
+  if (lado.nome === "otimizado" && worker.checked) parametros.set("worker", "1");
   if (!aoVivo()) parametros.set("medir", segundos * 1000);
   const quadro = document.createElement("iframe");
   quadro.title = "Testar · " + lado.titulo;
@@ -155,7 +156,8 @@ window.addEventListener("message", ({ origin, source, data }) => {
       return;
     }
     lado.pronto = true;
-    lado.motor = "Thread principal";
+    lado.motor = data.noWorker ? "Web Worker" :
+      lado.nome === "otimizado" && porId("worker").checked ? "Thread principal · Worker indisponível" : "Thread principal";
     if (aoVivo()) {
       lado.painel.querySelector(".motor").textContent = lado.motor;
       conferirAoVivo(lado, data.assinaturas);
