@@ -151,7 +151,7 @@
 @@ -347 +329 @@
 -  return { blocos: fixture.blocos, ...resultados };
 +  return { blocos: 200, ...resultados };
-@@ -350,124 +332,25 @@
+@@ -350,123 +332,26 @@
 -async function medir(browser, perfil, taxa, par, rodada, alvo, ordem, registrar = emitir) {
 -  for (const caso of par.casos) {
 -    const [tipo, pista, nTexto, modo] = caso.split('/');
@@ -275,7 +275,6 @@
 -        await medir(browser, perfil, taxa, candidatas[0], rodada, lado, ordem.join('/'), r => {
 -          for (const par of candidatas) emitir({ ...r, par: par.id, controle });
 -        });
--      }
 +async function medir(browser, perfil, taxa, caso, rodada, lado, ordem) {
 +  const [tipo, pista, nTexto, modo, dprTexto] = caso.split('/');
 +  const n = Number(nTexto), dpr = Number(dprTexto || 1);
@@ -298,29 +297,32 @@
 +      await cdp.send('Emulation.setCPUThrottlingRate', { rate: taxa });
 +      const corrida = await medirCorrida(p);
 +      assert.equal(corrida.modoReal, modo);
-+      assert(corrida.quadros >= 3, 'Menos de três quadros');
-+      if (tipo === 'queda') assert(corrida.cortes.length >= 2, 'Menos de dois cortes');
++      assert(corrida.quadros >= 3 && !corrida.erro, 'Cadência inválida');
++      if (tipo === 'queda') {
++        const { passos, ms, cortes, pausou } = corrida;
++        assert(cortes.length >= 2, `Menos de dois cortes: ${JSON.stringify({ passos, ms, cortes, pausou, sintese })}`);
+@@ -473,0 +359 @@
 +      medida = { sintese, ...corrida };
-@@ -474,0 +358,6 @@
+@@ -474,0 +361,6 @@
 +    assert.deepEqual(erros, []);
 +    emitir({ ...base, ...medida });
 +  } catch (erro) {
 +    emitir({ ...base, falha: erro.stack });
 +  } finally {
 +    await context.close();
-@@ -488 +377 @@
+@@ -488 +380 @@
 -      env: { ...process.env, F34_BIN: chromiumPath, F34_CPUS: cpus, F34_PERFIL: perfil } });
 +      env: { ...process.env, F51_SCOPE: `gude-f51-janela-${perfil}`, F34_BIN: chromiumPath, F34_CPUS: cpus } });
-@@ -496 +385 @@
+@@ -496 +388 @@
 -      const unidade = spawnSync('systemctl', ['--user', 'show', `gude-f34-${perfil}.scope`, '-p', 'MemoryMax', '-p', 'MainPID', '-p', 'ControlGroup'], { encoding: 'utf8' });
 +      const unidade = spawnSync('systemctl', ['--user', 'show', `gude-f51-janela-${perfil}.scope`, '-p', 'MemoryMax', '-p', 'MainPID', '-p', 'ControlGroup'], { encoding: 'utf8' });
-@@ -498,2 +387,3 @@
+@@ -498,2 +390,3 @@
 -      if (process.env.F34_CONTROLE_COMUM) await medirCandidatas(browser, perfil, taxa);
 -      else for (const par of alvos) {
 +      assert.match(unidade.stdout, /MemoryMax=4294967296/);
 +      for (const { caso, perfis } of alvos) {
 +        if (perfis && !perfis.includes(perfil)) continue;
-@@ -501,2 +391,2 @@
+@@ -501,2 +394,2 @@
 -          const ordem = rodada % 2 ? ['original', 'candidata'] : ['candidata', 'original'];
 -          for (const lado of ordem) await medir(browser, perfil, taxa, par, rodada, lado, ordem.join('/'));
 +          const ordem = ordens[(rodada - 1) % ordens.length];
