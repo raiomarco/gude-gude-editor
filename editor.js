@@ -2937,22 +2937,64 @@ function caminhoDoObstaculo(o) {
   caminho.closePath();
   return caminho;
 }
+const caixasDosPoligonos = new WeakMap();
+function poligonoVisivel(pontos, visivel) {
+  let caixa = caixasDosPoligonos.get(pontos);
+  if (!caixa) {
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    for (const [x, y] of pontos) {
+      x1 = Math.min(x1, x); y1 = Math.min(y1, y);
+      x2 = Math.max(x2, x); y2 = Math.max(y2, y);
+    }
+    caixa = { x1, y1, x2, y2 };
+    caixasDosPoligonos.set(pontos, caixa);
+  }
+  return !foraDaVista(visivel, caixa.x1, caixa.y1, caixa.x2, caixa.y2);
+}
+function foraDaVista(v, x1, y1, x2, y2) {
+  return x2 < v.x1 || x1 > v.x2 || y2 < v.y1 || y1 > v.y2;
+}
 export function caminhosDaPista(p) {
   let c = caminhosGuardados.get(p);
   if (c) return c;
+  c = montarCaminhos(p);
+  caminhosGuardados.set(p, c);
+  return c;
+}
+function montarCaminhos(p, visivel = null) {
   const pisos = new Path2D();
   // (todos no MESMO sentido — 02/12, ENCONTRO DE PISTAS: pisos de sentidos
   // contrários se sobrepondo se anulavam no preenchimento e ficava um buraco)
-  for (const q of p.pisos) porPiso(pisos, q);
+  for (const q of p.pisos) if (!visivel || poligonoVisivel(q, visivel)) porPiso(pisos, q);
   // (os obstáculos, cada um no seu caminho, como antes: um preenchimento por obstáculo)
-  const obstaculos = p.obstaculos.map(caminhoDoObstaculo);
+  const obstaculos = (visivel ? p.obstaculos.filter(q => poligonoVisivel(q, visivel)) : p.obstaculos).map(caminhoDoObstaculo);
   const paredes = new Path2D();
-  for (const parede of p.paredes) porParede(paredes, parede);
+  for (const parede of p.paredes) {
+    if (visivel) {
+      const [x1, y1, x2, y2] = parede;
+      if (foraDaVista(visivel, Math.min(x1, x2), Math.min(y1, y2), Math.max(x1, x2), Math.max(y1, y2))) continue;
+    }
+    porParede(paredes, parede);
+  }
   const postes = new Path2D();
-  for (const poste of p.postes) porPoste(postes, poste);
-  c = { pisos, obstaculos, paredes, postes };
-  caminhosGuardados.set(p, c);
-  return c;
+  for (const poste of p.postes) {
+    if (visivel) {
+      const [x, y, r] = poste;
+      if (foraDaVista(visivel, x - r, y - r, x + r, y + r)) continue;
+    }
+    porPoste(postes, poste);
+  }
+  return { pisos, obstaculos, paredes, postes };
+}
+function caminhosDoArrasto(p, w, h, z, minimo) {
+  const x1 = cam.x - w / (2 * z), y1 = cam.y - h / (2 * z);
+  const x2 = cam.x + w / (2 * z), y2 = cam.y + h / (2 * z);
+  const caixa = p.caixa;
+  if (!caixa || (caixa.x1 >= x1 && caixa.y1 >= y1 && caixa.x2 <= x2 && caixa.y2 <= y2)) return caminhosDaPista(p);
+  // Mantém o contorno inteiro quando pode alcançar a tela, incluindo
+  // metade do maior traço, as pontas redondas e a borda do antialiasing.
+  const margem = Math.max(12, minimo / 2) + 3 / z;
+  return montarCaminhos(p, { x1: x1 - margem, y1: y1 - margem, x2: x2 + margem, y2: y2 + margem });
 }
 export function desenharChaoDaPista(g, c, paleta) {
   g.lineJoin = "round"; g.lineCap = "round";
@@ -3099,8 +3141,10 @@ function quadro(agora = performance.now()) {
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     // (o chão e as paredes vêm PRONTOS — ver camadasDaPista: 03/12, editor leve)
     const camadas = camadasDaPista(p, paleta, agora);
+    const caminhos = camadas ? null
+      : arraste?.tipo === "mover" && arraste.formasParadas ? caminhosDoArrasto(p, w, h, z, minimo) : caminhosDaPista(p);
     if (camadas) ctx.drawImage(camadas.chao, camadas.x, camadas.y, camadas.w, camadas.h);
-    else desenharChaoDaPista(ctx, caminhosDaPista(p), paleta);
+    else desenharChaoDaPista(ctx, caminhos, paleta);
     if (p.vistaDaLargada) { /* (a caixa da largada já é piso) */ }
     const destacar = (id, cor, linha) => {
       const b = infoDe(id);
@@ -3135,7 +3179,7 @@ function quadro(agora = performance.now()) {
       ctx.restore();
     }
     if (camadas) ctx.drawImage(camadas.paredes, camadas.x, camadas.y, camadas.w, camadas.h);
-    else desenharParedesDaPista(ctx, caminhosDaPista(p), paleta, minimo);
+    else desenharParedesDaPista(ctx, caminhos, paleta, minimo);
     // BUMPER e CAIXA (com a área dos pedaços tracejada)
     desenharSoltosSimples(ctx, p, paleta, cam.zoom, true);
     desenharPortaisSimples(ctx, p, cam.zoom, segundos, arraste && arraste.juntarCom != null ? arraste.juntarCom : null);
