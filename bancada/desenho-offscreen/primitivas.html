@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>F57 · Primitivas Canvas 2D</title>
+<style>
+  body { margin: 0; background: #101820; }
+  canvas { display: block; }
+</style>
+<script type="module">
+  import { altura, criarTextura, fonte, largura, nomeDaFonte, pintar, primitivas } from "./primitivas.js";
+
+  const dpr = devicePixelRatio;
+  function criar(w, h) {
+    const tela = document.createElement("canvas");
+    tela.width = w;
+    tela.height = h;
+    return tela;
+  }
+  function expor() {
+    const tela = criar(largura * dpr, altura * dpr);
+    tela.style.width = largura + "px";
+    tela.style.height = altura + "px";
+    document.body.replaceChildren(tela);
+    return tela;
+  }
+  const worker = new Worker("./primitivas-worker.js", { type: "module" });
+  function pedir(dados, transferiveis = []) {
+    return new Promise((ok, falha) => {
+      worker.onmessage = ({ data }) => data.erro ? falha(Error(data.erro)) : ok(data);
+      worker.onerror = evento => falha(Error(evento.message));
+      worker.postMessage(dados, transferiveis);
+    });
+  }
+  document.fonts.add(await new FontFace(nomeDaFonte, fonte).load());
+  const textura = criarTextura(criar);
+  const png = await new Promise(ok => textura.toBlob(ok));
+  const url = URL.createObjectURL(png);
+  const imagem = new Image();
+  imagem.src = url;
+  await imagem.decode();
+  URL.revokeObjectURL(url);
+  const bitmap = await createImageBitmap(png);
+  await pedir({ imagem: bitmap, dpr }, [bitmap]);
+
+  const recursos = { criar, textura, imagem, dpr };
+  let ctx;
+  let referencia;
+  window.prova = {
+    nomes: Object.keys(primitivas),
+    largura,
+    altura,
+    pintarPagina(nome) {
+      ctx = pintar(expor(), nome, recursos);
+    },
+    lerPagina() {
+      referencia = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height).data;
+    },
+    async pintarWorker(nome) {
+      const tela = expor().transferControlToOffscreen();
+      await pedir({ tela, nome }, [tela]);
+    },
+    async comparar() {
+      const { rgba } = await pedir({});
+      let pixels = 0, canais = 0, delta = 0, primeiro = null, conteudo = 0;
+      for (let i = 0; i < rgba.length; i += 4) {
+        let mudou = false;
+        if (referencia[i + 3]) conteudo++;
+        for (let k = 0; k < 4; k++) {
+          const j = i + k;
+          if (rgba[j] === referencia[j]) continue;
+          mudou = true;
+          canais++;
+          delta = Math.max(delta, Math.abs(rgba[j] - referencia[j]));
+        }
+        if (!mudou) continue;
+        pixels++;
+        const ponto = i / 4;
+        primeiro ??= {
+          x: ponto % ctx.canvas.width, y: Math.floor(ponto / ctx.canvas.width),
+          pagina: [...referencia.slice(i, i + 4)], worker: [...rgba.slice(i, i + 4)],
+        };
+      }
+      return { pixels, canais, delta, primeiro, conteudo, total: rgba.length / 4 };
+    },
+  };
+</script>
+</html>

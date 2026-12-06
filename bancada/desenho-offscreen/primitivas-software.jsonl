@@ -1,0 +1,23 @@
+{"perfil":"software","chromium":"159.0.8154.6","canvas":"disabled_software","raster":"disabled_software","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"}
+{"dpr":1,"nome":"drawImage(PNG)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":7267,"total":92400}
+{"dpr":1,"nome":"drawImage(canvas)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":7319,"total":92400}
+{"dpr":1,"nome":"paths","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":6017,"total":92400}
+{"dpr":1,"nome":"gradientes","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":29076,"total":92400}
+{"dpr":1,"nome":"shadowBlur","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":3821,"total":92400}
+{"dpr":1,"nome":"filter blur","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":5944,"total":92400}
+{"dpr":1,"nome":"composições","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":10264,"total":92400}
+{"dpr":1,"nome":"texto (system-ui)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":1296,"total":92400}
+{"dpr":1,"nome":"texto (FontFace)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":689,"total":92400}
+{"dpr":1,"nome":"createPattern(canvas)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":22980,"total":92400}
+{"dpr":1,"nome":"createPattern(PNG)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":33668,"total":92400}
+{"dpr":2,"nome":"drawImage(PNG)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":29218,"total":369600}
+{"dpr":2,"nome":"drawImage(canvas)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":29456,"total":369600}
+{"dpr":2,"nome":"paths","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":23349,"total":369600}
+{"dpr":2,"nome":"gradientes","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":115781,"total":369600}
+{"dpr":2,"nome":"shadowBlur","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":12568,"total":369600}
+{"dpr":2,"nome":"filter blur","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":16646,"total":369600}
+{"dpr":2,"nome":"composições","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":39284,"total":369600}
+{"dpr":2,"nome":"texto (system-ui)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":4434,"total":369600}
+{"dpr":2,"nome":"texto (FontFace)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":2646,"total":369600}
+{"dpr":2,"nome":"createPattern(canvas)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":91301,"total":369600}
+{"dpr":2,"nome":"createPattern(PNG)","apresentacao":true,"pixels":0,"canais":0,"delta":0,"primeiro":null,"conteudo":135288,"total":369600}
