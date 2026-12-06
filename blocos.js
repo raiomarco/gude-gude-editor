@@ -817,6 +817,23 @@ function formaDaMontagem(b, quantas, largura, guardada) {
   return forma;
 }
 
+// As zonas no mundo são recriadas quando mudam a posição, os parâmetros ou
+// a largura recebida. A primeira zona identifica a forma inteira no cache do
+// arrasto. A ligação entre os blocos continua sendo conferida a cada montagem.
+const cruzamentosDasFormas = new WeakMap();
+function formasDoArrastoSeTocam(pista, a, b, encolhidas) {
+  if (a.zonas[0] === a.zonas[1] || b.zonas[0] === b.zonas[1]) return false;
+  const u = pista.zonas[a.zonas[0]], v = pista.zonas[b.zonas[0]];
+  let pares = cruzamentosDasFormas.get(u);
+  if (!pares) { pares = new WeakMap(); cruzamentosDasFormas.set(u, pares); }
+  let toca = pares.get(v);
+  if (toca === undefined) {
+    toca = formasSeTocam(pista, a, b, encolhidas);
+    pares.set(v, toca);
+  }
+  return toca;
+}
+
 // ---------- Montar uma pista (a corrida, o editor e as oficiais) ----------
 // definicao: {nome, tema, blocos}; quantas: o tamanho da caixa da largada (o
 // limite de bolinhas do programa). Devolve {ok, pista, erros, avisos, ligacoes}
@@ -947,6 +964,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   // Trechos que se cruzam sem estar encaixados (ainda não há pontes)
   const ligados = new Set(ligacoes.map(([a, b]) => `${a}-${b}`));
   const zonasEncolhidas = [];
+  const seTocam = cacheDoArrasto ? formasDoArrastoSeTocam : formasSeTocam;
   const gradeDosBlocos = gradeEspacial(512);
   pista.blocos.forEach((b, i) => { if (!BLOCOS[b.tipo].solto) gradeDosBlocos.inserir(b.caixa, i); });
   for (let i = 0; i < pista.blocos.length; i++) {
@@ -960,7 +978,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
       if (p.x2 < q.x1 || q.x2 < p.x1 || p.y2 < q.y1 || q.y2 < p.y1 || ligados.has(`${a.id}-${b.id}`) || ligados.has(`${b.id}-${a.id}`)) continue;
       // (pedido do usuário, 28/11: bloco dentro de outro é ERRO — não corre nem
       // salva, e o editor pinta os dois de vermelho; só valerá com pontes/subsolo)
-      if (formasSeTocam(pista, a, b, zonasEncolhidas)) {
+      if (seTocam(pista, a, b, zonasEncolhidas)) {
         erros.push({ texto: `${nomeDoBloco(a.tipo)} e ${nomeDoBloco(b.tipo)} estão um dentro do outro: afaste (ainda não há pontes).`, bloco: b.id, cruza: [a.id, b.id] });
         pista.cruzados = pista.cruzados || new Set();
         pista.cruzados.add(a.id); pista.cruzados.add(b.id);
