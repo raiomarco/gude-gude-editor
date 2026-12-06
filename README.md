@@ -10,7 +10,7 @@ A tabela informa FPS, tempo de trabalho no callback de cada quadro (média e p95
 
 ## Rodar localmente
 
-No checkout de `pages-2.7-arrasto2`:
+No checkout de `pages-2.7-abrir`:
 
 ```sh
 python3 -m http.server 48726 --bind 127.0.0.1
@@ -18,7 +18,7 @@ python3 -m http.server 48726 --bind 127.0.0.1
 
 Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_MODULE` para a instalação local de Playwright e passe o endereço acima para `node bancada/pages.mjs`. O teste roda a Maratona com 1.000 bolinhas em simples e 3D e confere a largada e as assinaturas de **Ao vivo**.
 
-`original/` contém o editor de `0741412` com o gancho de demo em `externo.js`. `otimizado/` contém `c0dfc97`, com encaixes, cruzamentos e caixa geral incrementais no arrasto e o mesmo gancho. Os caminhos relativos permitem servir a página sob um subdiretório.
+`original/` contém o editor de `0741412` com o gancho de demo em `externo.js`. `otimizado/` contém `b953bc6` com o gancho de demo. O editor antecipa o preparo da geometria física quando está ocioso e o 3D usa a rasterização da rampa da v2.7. Os caminhos relativos permitem servir a página sob um subdiretório.
 
 ## Histórico
 

@@ -87,19 +87,11 @@ const TRACOS_DA_RAMPA = (() => {
 // invés de ter um risco onde simplesmente acaba"): começa a clarear
 // FADE_ANTES px antes da ponta da parede e some de vez FADE_DEPOIS px depois.
 const FADE_ANTES = 70, FADE_DEPOIS = 18;
-let telasDosLadrilhos = null, outrasTelasDaRampa = null;
-function telasDaRampa(w, h, ladrilho) {
-  let telas = ladrilho ? telasDosLadrilhos : outrasTelasDaRampa;
-  if (telas?.w === w && telas.h === h) return telas;
-  const criar = () => {
-    const c = document.createElement("canvas"); c.width = w; c.height = h;
-    return c;
-  };
-  telas = { w, h, rampa: criar(), chao: criar(), pontas: null, criar };
-  if (ladrilho) telasDosLadrilhos = telas;
-  else outrasTelasDaRampa = telas;
-  return telas;
-}
+let camadaDaRampa = null, camadaDoChao = null;
+const camadaBranca = (atual, W, H) => {
+  if (!atual || atual.width !== W || atual.height !== H) { atual = document.createElement("canvas"); atual.width = W; atual.height = H; }
+  return atual;
+};
 // As linhas contínuas de parede (os pedacinhos emendados), na ordem. Também
 // devolve, para cada pedacinho, a linha dele e a distância (ao longo da
 // linha) do começo e do fim dele
@@ -185,212 +177,178 @@ function pontasSoltas(todas) {
 // dos dois lados. (Recortar pelo chão do próprio bloco, testado antes,
 // cortava reto a sombra na divisa entre dois blocos.)
 const ALCANCE_DA_SOMBRA = 48;
-// a faixa do lado de dentro de uma linha de parede (passa ALCANCE_DA_SOMBRA
-// das pontas, na direção dela)
-function faixaDeDentro(g, l, lado) {
-  const n = l.length, A = ALCANCE_DA_SOMBRA, normal = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1; return [(-dy / m) * lado, (dx / m) * lado]; };
-  const ida = l.map((p) => [...p]);
-  // (as pontas esticadas ao longo da parede: A px para trás no começo e para a frente no fim)
-  const dir = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1; return [dx / m, dy / m]; };
-  const d0 = dir(l[0], l[1]), d1 = dir(l[n - 2], l[n - 1]);
-  ida[0] = [l[0][0] - d0[0] * A, l[0][1] - d0[1] * A];
-  ida[n - 1] = [l[n - 1][0] + d1[0] * A, l[n - 1][1] + d1[1] * A];
-  const faixa = [...ida];
-  for (let i = n - 1; i >= 0; i--) {
-    const a = l[Math.max(0, i - 1)], b = l[Math.min(n - 1, i + 1)], [nx, ny] = normal(a, b);
-    faixa.push([ida[i][0] + nx * A, ida[i][1] + ny * A]);
-  }
-  contorno(g, faixa);
-  // (na ponta SOLTA a sombra contorna a ponta inteira, como na ponta de uma
-  // ilha: pedido do usuário, 30/11, "podia ficar igual")
-}
-// Um contorno SEMPRE no mesmo sentido: com sentidos diferentes, onde duas
-// faixas se cruzam elas se anulavam no recorte e a sombra sumia (30/11)
-function contorno(g, pts) {
-  let area = 0;
-  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) area += (pts[j][0] - pts[i][0]) * (pts[j][1] + pts[i][1]);
-  const q = area < 0 ? [...pts].reverse() : pts;
-  g.moveTo(q[0][0], q[0][1]);
-  for (let i = 1; i < q.length; i++) g.lineTo(q[i][0], q[i][1]);
-  g.closePath();
-}
-// LINHA FECHADA (o contorno de uma ilha, por exemplo) com lado: o recorte é
-// o lado de fora do contorno inteiro ou o de dentro (sem esticar pontas:
-// esticar criava um corte reto onde o contorno começa — 30/11)
-function dentroDaLinha(x, y, l) {
-  let d = false;
-  for (let i = 0, j = l.length - 1; i < l.length; j = i++) {
-    if ((l[i][1] > y) !== (l[j][1] > y) && x < ((l[j][0] - l[i][0]) * (y - l[i][1])) / (l[j][1] - l[i][1]) + l[i][0]) d = !d;
-  }
-  return d;
-}
-function recorteDaFechada(g, l, lado) {
-  const dx = l[1][0] - l[0][0], dy = l[1][1] - l[0][1], m = Math.hypot(dx, dy) || 1;
-  const qx = (l[0][0] + l[1][0]) / 2 + (-dy / m) * lado * 3, qy = (l[0][1] + l[1][1]) / 2 + (dx / m) * lado * 3;
-  for (let i = 0; i < l.length; i++) (i ? g.lineTo : g.moveTo).call(g, l[i][0], l[i][1]);
-  g.closePath();
-  if (dentroDaLinha(qx, qy, l)) return "nonzero";   // (o chão fica dentro do contorno)
-  const xs = l.map((p) => p[0]), ys = l.map((p) => p[1]), f = 4 * ALCANCE_DA_SOMBRA;
-  g.rect(Math.min(...xs) - f, Math.min(...ys) - f, Math.max(...xs) - Math.min(...xs) + 2 * f, Math.max(...ys) - Math.min(...ys) + 2 * f);
-  return "evenodd";   // (o chão fica fora do contorno)
-}
-
-const geometriaDaRampa = new WeakMap();
-const PERTO_DA_PONTA = FADE_ANTES + 60;
-const tracosDaParede = TRACOS_DA_RAMPA.map(({ largura, absoluta }) => {
-  const r = largura / 2, pontaBranca = VISUAL_PADRAO.larguraParede / 2;
-  return { largura, cor: `rgb(${absoluta.map(Math.round).join(", ")})`,
-    recuo: Math.max(0, r - (pontaBranca + 0.35 * Math.max(0, r - pontaBranca))) };
-});
-const recuarPonta = (p, q, d) => {
-  const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, k = Math.min(d, l * 0.45) / l;
-  return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
-};
-
-// (03/12: a parede e a ponta dela são as mesmas em todos os ladrilhos.
-// Guarda as faixas e os 12 caminhos em px da pista. Quando a seleção ou
-// a queda corta uma linha no meio, só esse intervalo faz novas pontas.)
-function prepararRampa(pista) {
-  let rampa = geometriaDaRampa.get(pista);
-  if (rampa) return rampa;
-  const { paredes } = pista, daPista = pontasSoltas(paredes);
-  const porParede = paredes.map((_, i) => {
-    const linha = daPista.linhaDoPedaco[i];
-    const [a, b] = daPista.distancias[i];
-    const pontas = daPista.pontasDaLinha.get(linha)?.filter(([, , s]) =>
-      Math.min(Math.abs(a - s), Math.abs(b - s)) <= PERTO_DA_PONTA);
-    return { lado: pista.ladoDasParedes?.[i] || 0, linha: pontas?.length ? linha : -1, pontas };
-  });
-  rampa = { porParede, daPista, grupos: new Map() };
-  geometriaDaRampa.set(pista, rampa);
-  return rampa;
-}
-
-function grupoDaRampa(rampa, paredes, de, ate) {
-  const chave = `${de}:${ate}`, grupos = rampa.grupos;
-  let grupo = grupos.get(chave);
-  if (grupo) return grupo;
-  const { lado } = rampa.porParede[de];
-  const linhas = linhasDe(paredes.slice(de, ate + 1)).linhas;
-  const solta = ([x, y]) => rampa.daPista.soltas.has(chaveDaPonta(x, y));
-  for (const l of linhas) {
-    const n = l.length, a = l[0], b = l[n - 1];
-    l.fechada = n > 2 && Math.abs(a[0] - b[0]) < 0.01 && Math.abs(a[1] - b[1]) < 0.01;
-    l.solta0 = !l.fechada && solta(a);
-    l.solta1 = !l.fechada && solta(b);
-  }
-  const pedaco = (lista, fechada) => {
-    const recorte = lado ? new Path2D() : null;
-    let regra = "nonzero";
-    if (recorte && fechada) regra = recorteDaFechada(recorte, fechada, lado);
-    else if (recorte) for (const l of lista) faixaDeDentro(recorte, l, lado);
-    const montarTraco = (recuo) => {
-      const caminho = new Path2D();
-      for (const l of lista) {
-        const n = l.length;
-        const p0 = l.solta0 ? recuarPonta(l[0], l[1], recuo) : l[0];
-        const p1 = l.solta1 ? recuarPonta(l[n - 1], l[n - 2], recuo) : l[n - 1];
-        caminho.moveTo(p0[0], p0[1]);
-        for (let i = 1; i < n - 1; i++) caminho.lineTo(l[i][0], l[i][1]);
-        caminho.lineTo(p1[0], p1[1]);
-        if (l.fechada) caminho.closePath();
-      }
-      return caminho;
-    };
-    const tracos = lista.some(l => l.solta0 || l.solta1)
-      ? tracosDaParede.map(({ recuo }) => montarTraco(recuo))
-      : Array(tracosDaParede.length).fill(montarTraco(0));
-    return { recorte, regra, tracos };
-  };
-  if (!lado) grupo = [pedaco(linhas, null)];
-  else {
-    const abertas = linhas.filter(l => !l.fechada);
-    grupo = abertas.length ? [pedaco(abertas, null)] : [];
-    for (const l of linhas) if (l.fechada) grupo.push(pedaco([l], l));
-  }
-  // Cada intervalo é reutilizável entre ladrilhos e escalas, sem guardar
-  // indefinidamente os recortes que o movimento da câmera já deixou para trás.
-  if (grupos.size > 4096) grupos.delete(grupos.keys().next().value);
-  grupos.set(chave, grupo);
-  return grupo;
-}
-
-function selecionarRampa(pista, indices) {
-  const rampa = prepararRampa(pista), { paredes } = pista;
-  const normal = { trechos: [] }, porLinha = new Map();
-  for (const i of indices) {
-    const { lado, linha, pontas } = rampa.porParede[i];
-    let grupo = normal;
-    if (linha >= 0) {
-      grupo = porLinha.get(linha);
-      if (!grupo) porLinha.set(linha, grupo = { trechos: [], pontas: new Set() });
-      for (const ponta of pontas) grupo.pontas.add(ponta);
-    }
-    if (lado === 2) continue;   // sem chão junto dela
-    const trecho = grupo.trechos.at(-1);
-    if (trecho && trecho.ate === i - 1 && trecho.lado === lado) trecho.ate = i;
-    else grupo.trechos.push({ de: i, ate: i, lado });
-  }
-  const montar = ({ trechos }) => trechos.flatMap(({ de, ate }) => grupoDaRampa(rampa, paredes, de, ate));
-  const pontas = [];
-  for (const [linha, grupo] of porLinha) {
-    const todas = rampa.daPista.pontasDaLinha.get(linha);
-    const soltas = todas.filter(ponta => grupo.pontas.has(ponta));
-    pontas.push({ pedacos: montar(grupo), soltas });
-  }
-  return { normal: montar(normal), pontas };
-}
-
-function desenharPedacoDaRampa(g, { recorte, regra, tracos }) {
-  if (recorte) { g.save(); g.clip(recorte, regra); }
-  for (let i = 0; i < tracos.length; i++) {
-    const { largura, cor } = tracosDaParede[i];
-    g.lineWidth = largura; g.strokeStyle = cor; g.stroke(tracos[i]);
-  }
-  if (recorte) g.restore();
-}
-
-function desenharRampa(ctx, pista, indices, pisos, cache, caminho) {
+let camadaDasPontas = null;
+// Os caminhos correntes e a ordem da composição da v2.7 preservam o RGBA
+// da rampa quando o Chromium amplia os ladrilhos auxiliares na RTX.
+function desenharRampa(ctx, pista, indices, pisos) {
   if (!indices.length) return;
-  let selecao = cache?.selecao;
-  if (!selecao || !mesmasPecas(selecao.indices, indices)) {
-    selecao = { indices, ...selecionarRampa(pista, indices) };
-    if (cache) cache.selecao = selecao;
+  // PONTA DA PAREDE (28/11, o usuário viu uma "sombra estranha" na entrada
+  // das pontes): com a ponta redonda inteira, onde a parede ACABA (o chão
+  // segue sem ela) a sombra passava ~40 px da ponta e escurecia o chão aberto;
+  // cortada reta ficou pior. Agora ela contorna a ponta branca (nas pontas
+  // soltas cada traço recua) e, perto da ponta, vai sumindo aos poucos. Os
+  // pedacinhos viram linhas contínuas (junta redonda) e as pontas que
+  // encostam em outra parede não mudam.
+  // (as pontas soltas e QUEM esmaece são da pista inteira: cada ladrilho via
+  // só as paredes dele, e o esmaecimento mudava de um ladrilho para o outro —
+  // uma emenda reta que aparecia ou não conforme o zoom; 30/11)
+  const daPista = pontasSoltas(pista.paredes);
+  const solta = ([x, y]) => daPista.soltas.has(chaveDaPonta(x, y));
+  // (só o pedaço da linha PERTO da ponta solta, medido AO LONGO da parede:
+  // o nariz da Divisão e a parede do meio são uma linha só, e um círculo em
+  // volta da ponta apagava também a sombra da parede do meio, que passa perto)
+  const PERTO_DA_PONTA = FADE_ANTES + 60;
+  const esmaece = (i) => {
+    const pontas = daPista.pontasDaLinha.get(daPista.linhaDoPedaco[i]);
+    if (!pontas) return false;
+    const [a, b] = daPista.distancias[i];
+    return pontas.some(([, , s0]) => Math.min(Math.abs(a - s0), Math.abs(b - s0)) <= PERTO_DA_PONTA);
+  };
+  const recuar = (p, q, d) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, k = Math.min(d, l * 0.45) / l; return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]; };
+  // as paredes em trechos com o mesmo lado (pista sem essa informação: os
+  // dois lados, como antes)
+  const lados = pista.ladoDasParedes || [];
+  // (os trechos de quem esmaece e de quem não esmaece, separados)
+  const montarGrupos = (lista) => {
+    const trechos = [];
+    let anterior = -2, ladoAnterior = null;
+    for (const i of lista) {
+      const lado = lados[i] || 0;
+      if (lado === 2) { anterior = -2; continue; }   // (sem chão junto dela: sem sombra)
+      if (i !== anterior + 1 || lado !== ladoAnterior) trechos.push({ lado, paredes: [] });
+      trechos[trechos.length - 1].paredes.push(pista.paredes[i]);
+      anterior = i; ladoAnterior = lado;
+    }
+    return trechos.map(({ lado, paredes }) => {
+      const linhas = linhasDe(paredes).linhas;
+      for (const l of linhas) { const n = l.length; l.fechada = n > 2 && Math.abs(l[0][0] - l[n - 1][0]) < 0.01 && Math.abs(l[0][1] - l[n - 1][1]) < 0.01; }
+      return [lado, linhas];
+    });
+  };
+  const grupos = montarGrupos(indices.filter((i) => !esmaece(i)));
+  // as linhas que esmaecem, CADA UMA com os grupos e as pontas soltas dela
+  // (da pista inteira): cada uma é desenhada sozinha, para o degradê de uma
+  // não apagar a sombra de outra que esteja perto (30/11)
+  const porLinha = new Map();
+  for (const i of indices) {
+    if (!esmaece(i)) continue;
+    const linha = daPista.linhaDoPedaco[i];
+    if (!porLinha.has(linha)) porLinha.set(linha, []);
+    porLinha.get(linha).push(i);
   }
-  const { normal, pontas } = selecao;
+  const queEsmaecem = [...porLinha].map(([linha, lista]) => [montarGrupos(lista), daPista.pontasDaLinha.get(linha).filter(([, , s0]) =>
+    lista.some((i) => Math.min(Math.abs(daPista.distancias[i][0] - s0), Math.abs(daPista.distancias[i][1] - s0)) <= PERTO_DA_PONTA))]);
+  // a faixa do lado de dentro de uma linha de parede (passa ALCANCE_DA_SOMBRA
+  // das pontas, na direção dela)
+  const faixaDeDentro = (g, l, lado) => {
+    const n = l.length, A = ALCANCE_DA_SOMBRA, normal = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1; return [(-dy / m) * lado, (dx / m) * lado]; };
+    const ida = l.map((p) => [...p]);
+    // (as pontas esticadas ao longo da parede: A px para trás no começo e para a frente no fim)
+    const dir = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1; return [dx / m, dy / m]; };
+    const d0 = dir(l[0], l[1]), d1 = dir(l[n - 2], l[n - 1]);
+    ida[0] = [l[0][0] - d0[0] * A, l[0][1] - d0[1] * A];
+    ida[n - 1] = [l[n - 1][0] + d1[0] * A, l[n - 1][1] + d1[1] * A];
+    const faixa = [...ida];
+    for (let i = n - 1; i >= 0; i--) {
+      const a = l[Math.max(0, i - 1)], b = l[Math.min(n - 1, i + 1)], [nx, ny] = normal(a, b);
+      faixa.push([ida[i][0] + nx * A, ida[i][1] + ny * A]);
+    }
+    contorno(g, faixa);
+    // (na ponta SOLTA a sombra contorna a ponta inteira, como na ponta de uma
+    // ilha: pedido do usuário, 30/11, "podia ficar igual")
+  };
+  // Um contorno SEMPRE no mesmo sentido: com sentidos diferentes, onde duas
+  // faixas se cruzam elas se anulavam no recorte e a sombra sumia (30/11)
+  const contorno = (g, pts) => {
+    let area = 0;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) area += (pts[j][0] - pts[i][0]) * (pts[j][1] + pts[i][1]);
+    const q = area < 0 ? [...pts].reverse() : pts;
+    g.moveTo(q[0][0], q[0][1]);
+    for (let i = 1; i < q.length; i++) g.lineTo(q[i][0], q[i][1]);
+    g.closePath();
+  };
   // A sombra vai numa CAMADA à parte (branca = sem sombra), que depois é
   // multiplicada no chão: assim dá para apagá-la num degradê nas pontas
   const W = ctx.canvas.width, H = ctx.canvas.height, T = ctx.getTransform();
-  // A foto do bloco usa outras telas para preservar as da rampa dos ladrilhos.
-  // Os contextos padrão mantêm as cópias entre a sombra, a rampa e o ladrilho
-  // aceleradas no Chromium com janela.
-  const telas = telasDaRampa(W, H, !!cache);
-  const g = telas.rampa.getContext("2d");
-  g.setTransform(1, 0, 0, 1, 0, 0);
-  g.globalCompositeOperation = "source-over"; g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
+  camadaDaRampa = camadaBranca(camadaDaRampa, W, H);
+  const g = camadaDaRampa.getContext("2d");
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
   g.setTransform(T);
   g.lineCap = "round"; g.lineJoin = "round";
+  // LINHA FECHADA (o contorno de uma ilha, por exemplo) com lado: o recorte é
+  // o lado de fora do contorno inteiro ou o de dentro (sem esticar pontas:
+  // esticar criava um corte reto onde o contorno começa — 30/11)
+  const dentroDaLinha = (x, y, l) => {
+    let d = false;
+    for (let i = 0, j = l.length - 1; i < l.length; j = i++) {
+      if ((l[i][1] > y) !== (l[j][1] > y) && x < ((l[j][0] - l[i][0]) * (y - l[i][1])) / (l[j][1] - l[i][1]) + l[i][0]) d = !d;
+    }
+    return d;
+  };
+  const recorteDaFechada = (g, l, lado) => {
+    const dx = l[1][0] - l[0][0], dy = l[1][1] - l[0][1], m = Math.hypot(dx, dy) || 1;
+    const qx = (l[0][0] + l[1][0]) / 2 + (-dy / m) * lado * 3, qy = (l[0][1] + l[1][1]) / 2 + (dx / m) * lado * 3;
+    g.beginPath();
+    for (let i = 0; i < l.length; i++) (i ? g.lineTo : g.moveTo).call(g, l[i][0], l[i][1]);
+    g.closePath();
+    if (dentroDaLinha(qx, qy, l)) { g.clip(); return; }   // (o chão fica dentro do contorno)
+    const xs = l.map((p) => p[0]), ys = l.map((p) => p[1]), f = 4 * ALCANCE_DA_SOMBRA;
+    g.rect(Math.min(...xs) - f, Math.min(...ys) - f, Math.max(...xs) - Math.min(...xs) + 2 * f, Math.max(...ys) - Math.min(...ys) + 2 * f);
+    g.clip("evenodd");   // (o chão fica fora do contorno)
+  };
+  // cada grupo: as linhas abertas juntas (uma faixa para todas) e cada linha
+  // fechada com o recorte dela
+  const emPedacos = (grupos) => {
+    const pedacos = [];
+    for (const [lado, linhas] of grupos) {
+      if (lado === 0) { pedacos.push([0, linhas, null]); continue; }
+      const abertas = linhas.filter((l) => !l.fechada);
+      if (abertas.length) pedacos.push([lado, abertas, null]);
+      for (const l of linhas) if (l.fechada) pedacos.push([lado, [l], l]);
+    }
+    return pedacos;
+  };
   // ESMAECENDO NA PONTA (30/11, pedido do usuário: "não chegar até o canto e
   // dar a volta, e sim ir esmaecendo perto do final"): as linhas com ponta
   // solta vão numa camada própria (camadaDasPontas), onde o degradê clareia
   // a sombra perto da ponta; depois ela entra na camada principal com
   // "darken" — o degradê não apaga a sombra das paredes vizinhas.
   const camadaLimpa = () => {
-    telas.pontas ||= telas.criar();
-    const h = telas.pontas.getContext("2d");
+    camadaDasPontas = camadaBranca(camadaDasPontas, W, H);
+    const h = camadaDasPontas.getContext("2d");
     h.setTransform(1, 0, 0, 1, 0, 0); h.globalCompositeOperation = "source-over"; h.fillStyle = "#ffffff"; h.fillRect(0, 0, W, H);
     h.setTransform(T);
     h.lineCap = "round"; h.lineJoin = "round";
     return h;
   };
-  g.globalCompositeOperation = "darken";
-  for (const pedaco of normal) desenharPedacoDaRampa(g, pedaco);
-  g.setTransform(1, 0, 0, 1, 0, 0);
-  // Cada ponta é composta pela camada inteira para preservar o Canvas da v2.7.
-  for (const { pedacos, soltas } of pontas) {
+  const desenharPedaco = (g, lado, linhas, fechada) => {
+    if (!linhas.length) return;
+    g.save();
+    if (lado !== 0 && fechada) recorteDaFechada(g, fechada, lado);
+    else if (lado !== 0) { g.beginPath(); for (const l of linhas) faixaDeDentro(g, l, lado); g.clip(); }   // (só do lado de dentro)
+    g.globalCompositeOperation = "darken";   // (a mais escura vence: emendas sem sombra dobrada)
+    for (const t of TRACOS_DA_RAMPA) {
+      // (cada traço passa da ponta da parede só o raio da ponta branca + 35% do
+      // que sobra: os traços de perto da parede dão a volta na ponta inteira)
+      const r = t.largura / 2, pontaBranca = VISUAL_PADRAO.larguraParede / 2, d = Math.max(0, r - (pontaBranca + 0.35 * Math.max(0, r - pontaBranca)));
+      g.beginPath();
+      for (const l of linhas) {
+        const n = l.length;
+        const p0 = !l.fechada && solta(l[0]) ? recuar(l[0], l[1], d) : l[0];
+        const p1 = !l.fechada && solta(l[n - 1]) ? recuar(l[n - 1], l[n - 2], d) : l[n - 1];
+        g.moveTo(p0[0], p0[1]);
+        for (let i = 1; i < n - 1; i++) g.lineTo(l[i][0], l[i][1]);
+        g.lineTo(p1[0], p1[1]);
+        if (l.fechada) g.closePath();
+      }
+      g.lineWidth = t.largura; g.strokeStyle = `rgb(${t.absoluta.map(Math.round).join(", ")})`; g.stroke();
+    }
+    g.restore();
+  };
+  for (const [lado, linhas, fechada] of emPedacos(grupos)) desenharPedaco(g, lado, linhas, fechada);
+  for (const [gruposDaLinha, soltas] of queEsmaecem) {
     const h = camadaLimpa();
-    h.globalCompositeOperation = "darken";
-    for (const pedaco of pedacos) desenharPedacoDaRampa(h, pedaco);
+    for (const [lado, linhas, fechada] of emPedacos(gruposDaLinha)) desenharPedaco(h, lado, linhas, fechada);
     // o degradê: branco (sem sombra) chegando aos poucos até a ponta
     h.globalCompositeOperation = "source-over";
     for (const [[x, y], [ux, uy]] of soltas) {
@@ -399,20 +357,24 @@ function desenharRampa(ctx, pista, indices, pisos, cache, caminho) {
       h.fillStyle = grad;
       h.beginPath(); h.arc(x, y, FADE_ANTES + 20, 0, Math.PI * 2); h.fill();
     }
-    g.drawImage(telas.pontas, 0, 0);
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "darken";
+    g.drawImage(camadaDasPontas, 0, 0);
+    g.restore();
   }
   // a camada no chão: só onde há chão COMO ELE APARECE (o polígono + a
   // BEIRADA, igual a encherPiso). Fora do chão o ladrilho é transparente e o
   // branco da camada apareceria; e recortar só pelo polígono cortava a sombra
   // na fresta entre dois blocos colados (a ponte colada na Divisão, 29–30/11)
-  const m = telas.chao.getContext("2d");
+  camadaDoChao = camadaBranca(camadaDoChao, W, H);
+  const m = camadaDoChao.getContext("2d");
   m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, W, H);
-  m.setTransform(T); encherPiso(m, pisos, "#000", caminho);
+  m.setTransform(T); encherPiso(m, pisos, "#000");
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "destination-in";
-  g.drawImage(telas.chao, 0, 0);
+  g.drawImage(camadaDoChao, 0, 0);
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply";
-  ctx.drawImage(telas.rampa, 0, 0);
+  ctx.drawImage(camadaDaRampa, 0, 0);
   ctx.restore();
 }
 
@@ -735,7 +697,7 @@ function preparar(d) {
   const folga = v.plataforma * (1 + v.lateral + v.camera) + BEIRADA + ESPESSURA + 60;
   d.caixaDaPlataforma = { x1: pista.caixa.x1 - folga, y1: pista.caixa.y1 - folga, x2: pista.caixa.x2 + folga, y2: pista.caixa.y2 + folga };
   d.ladrilhos = new Map();
-  d.rampasDosLadrilhos = new Map();
+  d.pisosDosLadrilhos = new Map();
   d.atlas = null;
   d.atlasPorZoom = new Map();
   d.skinsDoAtlas = null;
@@ -805,7 +767,7 @@ export function liberarDesenho(d) {
   if (!d || d.liberado) return;
   d.liberado = true;
   const zerar = (c) => { if (c && c.width !== undefined) { c.width = 0; c.height = 0; } };
-  for (const m of [d.ladrilhos, d.ladrilhosFixos, d.atlasPorZoom, d.rampasDosLadrilhos]) if (m) { for (const t of m.values()) zerar(t.canvas); m.clear(); }
+  for (const m of [d.ladrilhos, d.ladrilhosFixos, d.atlasPorZoom, d.pisosDosLadrilhos]) if (m) { for (const t of m.values()) zerar(t.canvas); m.clear(); }
   for (const l of [d.telasLivres, d.telasSaindo]) if (l) { for (const c of l) zerar(c); l.length = 0; }
   for (const camada of [d.sombraDaPlataforma, d.sombrasDoPiso, d.sombraDeContato, d.atlas]) if (camada) zerar(camada.canvas);
   if (d.fotos) { for (const f of d.fotos.values()) zerar(f && f.canvas); d.fotos.clear(); }
@@ -1492,7 +1454,7 @@ function caminhoDoPisoDoLadrilho(cache, pisos) {
   }
   return cache.piso.caminho;
 }
-function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDaQueda) {
+function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDoPiso) {
   const { pista, visual: v, paleta: p } = d;
   const vx = -v.lateral, vy = -v.camera, alto = (h2) => [vx * h2, vy * h2];
   const [cx, cy] = alto(-v.plataforma);
@@ -1512,7 +1474,7 @@ function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDaQueda) {
   const paredes = indice || filtra ? indicesDasParedes.map(i => pista.paredes[i]) : pista.paredes;
   const obstaculos = selecionar(pista.obstaculos || [], pista.blocoDoObstaculo, indice?.obstaculos);
   const postes = selecionar(pista.postes || [], pista.blocoDoPoste, indice?.postes);
-  const caminho = caminhoDoPisoDoLadrilho(cacheDaQueda, pisos);
+  const caminho = caminhoDoPisoDoLadrilho(cacheDoPiso, pisos);
   // A lateral da plataforma (a espessura, em degradê: mais escura embaixo),
   // um fio de luz na borda e o piso por cima
   if (!pula.has("lateral")) for (let i = 4; i >= 1; i--) {
@@ -1548,7 +1510,7 @@ function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDaQueda) {
     if (fora || so !== undefined) ctx.restore();
   }
   // A rampa junto das paredes (o chão escurecendo até a parede)
-  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos, cacheDaQueda, caminho);
+  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos);
   // FUNIL 3D: a bacia afundando, o buraco e a boca da saída
   if (pista.funis && pista.funis.length && !pula.has("piso")) desenharFunis(ctx, d, janela, alto);
   // A chegada (no piso)
@@ -1612,12 +1574,12 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   else { c = document.createElement("canvas"); c.width = c.height = LADRILHO + 2 * BORDA; g = c.getContext("2d"); }
   g.setTransform(S, 0, 0, S, BORDA - i * LADRILHO, BORDA - j * LADRILHO);
   const b = BORDA / S;
-  const rampas = d.rampasDosLadrilhos;
-  const cacheDaQueda = rampas.get(chave) || {};
-  rampas.delete(chave); rampas.set(chave, cacheDaQueda);
-  // Guarda a seleção da rampa de até 12 ladrilhos por pista.
-  if (rampas.size > 12) rampas.delete(rampas.keys().next().value);
-  desenharPlataforma(d, g, S / dpr, NADA, { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b }, cacheDaQueda);
+  const pisos = d.pisosDosLadrilhos;
+  const cacheDoPiso = pisos.get(chave) || {};
+  pisos.delete(chave); pisos.set(chave, cacheDoPiso);
+  // Guarda o caminho do piso de até 12 ladrilhos por pista.
+  if (pisos.size > 12) pisos.delete(pisos.keys().next().value);
+  desenharPlataforma(d, g, S / dpr, NADA, { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b }, cacheDoPiso);
   t = { canvas: c, S, W, i, j };
   m.set(chave, t);
   while (m.size > MAXIMO_DE_LADRILHOS) { const k0 = m.keys().next().value, velho = m.get(k0); m.delete(k0); saindo.push(velho.canvas); }

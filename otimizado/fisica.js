@@ -387,7 +387,7 @@ function dadosDaPista(pista) {
   }
   return dados;
 }
-function prepararPista(pista) {
+export function prepararPista(pista) {
   const dados = dadosDaPista(pista);
   if (dados.preparo) {
     const { preparo } = dados;
