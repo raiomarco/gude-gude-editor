@@ -1,0 +1,5 @@
+{"tipo":"perfil","etapa":"ciclo","canvas":"disabled_software","raster":"disabled_software","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)","chromium":"159.0.8154.6","escopo":"4294967296","node":"v26.13.1","base":"0741412","revisao":"b1aacce","cpusChromium":"29-31","cpuNode":19,"cdp":1,"data":"2026-12-05T23:17:35.642Z"}
+{"tipo":"ciclo","caso":"abertura","passou":true}
+{"tipo":"ciclo","caso":"corrida","passou":true}
+{"tipo":"ciclo","caso":"recomeçar pendente","passou":true}
+{"tipo":"ciclo","caso":"voltar pendente","passou":true}
