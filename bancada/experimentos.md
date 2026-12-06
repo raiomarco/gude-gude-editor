@@ -92,3 +92,5 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 34. (feito, F56: ganho marginal, fica na bancada) Encaixes (11–21%) e cruzamentos (11–26%) no arrasto do editor: recálculo incremental com estado e imagem idênticos.
 35. (feito, F57: +221% no 3D do PC fraco, imagem ainda diverge) Desenho do Testar em OffscreenCanvas dentro do Worker (com o Worker, o 3D no PC fraco ainda anda a 32% do tempo real por causa do desenho no thread principal): spike com RGBA idêntico.
 36. (feito, F58: paridade em software custa o ganho; encerrado) Paridade do desenho em Worker: superfícies auxiliares que divergem (ladrilhos, máscaras de piso, pattern PNG na RTX) em canvas HTML transferidas como ImageBitmap, ou outra saída; isolar o comando que diverge no simples.
+37. (feito, F59) Relatório consolidado da v2.7 em `bancada/RELATORIO-2.7.md` (f9497c3).
+38. (em voo, F60) Conexões visíveis e índice de seleção integrados na otimizado-2.7 e na página, com provas.
