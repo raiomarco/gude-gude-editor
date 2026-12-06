@@ -122,9 +122,15 @@ async function tomada(browser, id, caso) {
 const digest = valor => createHash("sha256").update(JSON.stringify(valor)).digest("hex");
 async function pixels(browser) {
   const casos = [];
-  for (const pista of ["cima1", "cima4"]) for (const n of [200, 1000]) {
-    for (const modo of ["simples", "3d"]) for (const queda of [false, true]) for (const dpr of [1, 2]) {
-      casos.push({ pista, n, modo, queda, dpr });
+  if (process.env.F52_CHECKPOINTS === "1") {
+    for (const modo of ["simples", "3d"]) for (const dpr of [1, 2]) {
+      casos.push({ pista: "cima1", n: 30, modo, queda: false, dpr, checkpoint: true });
+    }
+  } else {
+    for (const pista of ["cima1", "cima4"]) for (const n of [200, 1000]) {
+      for (const modo of ["simples", "3d"]) for (const queda of [false, true]) for (const dpr of [1, 2]) {
+        casos.push({ pista, n, modo, queda, dpr });
+      }
     }
   }
   let falhas = 0, selecionados = 0;

@@ -20,11 +20,33 @@ fi
 fila="$HOME/liderancas/carga.tsv"
 registrar() {
   flock -x 9
-  if [[ $F52_PERFIL == rtx ]] && rg -q 'gude-f51' "$fila"; then
-    echo 'A F51 retomou a carga.' >&2
+  if ! awk 'NR == 1 { exit !($1 < 60) }' /proc/loadavg; then
+    echo 'A carga média do último minuto está em 60 ou mais.' >&2
     return 1
   fi
-  printf 'gude\t%s\t%s\tF52 %s %s, PID %s\n' \
+  if rg -q '^[^\t]+\tgude-f52-' "$fila"; then
+    echo 'Já existe uma carga da F52 registrada.' >&2
+    return 1
+  fi
+  if [[ $F52_PERFIL == rtx ]]; then
+    if rg -q 'gude-f51' "$fila"; then
+      echo 'A F51 está registrada na fila.' >&2
+      return 1
+    fi
+    read -r inicio fim < "${F52_LIBERACAO_RTX:?Execute observar-rtx.sh antes de iniciar a RTX}"
+    fimEpoch=$(date -d "$fim" +%s)
+    decorrido=$(( fimEpoch - $(date -d "$inicio" +%s) ))
+    idade=$(( $(date +%s) - fimEpoch ))
+    if (( decorrido < 600 )); then
+      echo 'A observação da fila precisa cobrir dez minutos.' >&2
+      return 1
+    fi
+    if (( idade < 0 || idade > 60 )); then
+      echo 'Observe a fila novamente antes de iniciar a RTX.' >&2
+      return 1
+    fi
+  fi
+  printf 'gude\t%s\t%s\tF52 %s %s\t%s\n' \
     "$F46_ESCOPO" "$(date -Is)" "$F52_PERFIL" "$etapa" "$$" >> "$fila"
 }
 limpar() {
@@ -32,24 +54,6 @@ limpar() {
   awk -F '\t' -v chave="$F46_ESCOPO" '$2 != chave' "$fila" > "$fila.$F46_ESCOPO"
   mv "$fila.$F46_ESCOPO" "$fila"
 }
-if [[ $F52_PERFIL == rtx ]]; then
-  livre=
-  while :; do
-    if flock -s "$fila.lock" rg -q 'gude-f51' "$fila"; then
-      livre=
-    else
-      if [[ -z $livre ]]; then
-        livre=$SECONDS
-        date -Is >&2
-      fi
-      if (( SECONDS - livre >= 600 )); then
-        date -Is >&2
-        break
-      fi
-    fi
-    sleep 1
-  done
-fi
 registrar 9>"$fila.lock"
 trap 'limpar 9>"$fila.lock"' EXIT
 trap 'exit 143' TERM

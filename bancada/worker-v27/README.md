@@ -2,6 +2,8 @@
 
 A candidata `b1aacce3f223b47ab5a03c787966c947ba7f4403` tem como pai `0741412` (v2.7). Altera `externo.js`, `teste-no-worker.js` e `teste-worker.js`. O Testar inicia o Worker sob demanda com `?worker=1`. A correção reaproveita os retratos numerados da F46 e mantém a execução síncrona da v2.7 quando o Worker está desligado.
 
+**Estado em 05/12/2026, 22h05 de Brasília.** A prova em software, a física e a medição do perfil B fecharam. A observação da fila foi encerrada a pedido da liderança, ainda durante a carga da F51. A F52 não iniciou o Chromium na RTX e ainda não tem prova ou medição nesse perfil.
+
 Na versão anterior, a página consumia o tempo de um lote e podia desenhar com o retrato de um passo anterior. Agora o Worker antecipa até oito passos depois de Largar. A página consome os retratos em ordem, espera se faltar o passo pedido e usa a mesma fração restante da v2.7. Recomeçar e Voltar invalidam a rodada anterior. Quando uma queda corta a pista atrás do ponto já antecipado, o Worker recompõe a física até a fronteira do corte.
 
 ## O que a prova cobre
@@ -22,6 +24,8 @@ O conferidor independente passou em **43/43 casos**, incluindo 16 com queda. `fi
 | 2 | 16 | 1.056/1.056 | 1.056/1.056 | 1.056/1.056 |
 
 Os 16 casos com queda confirmaram o corte e o recuo da previsão. [Matriz em software](evidencias/software.jsonl).
+
+A prova extra de checkpoint em Cima1 largou 30 bolinhas perto do Final nos dois modos e DPRs. Os **864/864 quadros** coincidiram nos três comparativos e cada roteiro registrou as 30 chegadas. [Checkpoint](evidencias/checkpoint.jsonl).
 
 ## Ganho com janela
 
@@ -58,15 +62,18 @@ O mesmo comando retorna conflito em `externo.js` ao simular o merge da F46 (`ff4
 
 ## Reprodução
 
-No surge, Chromium 159.0.8154.6 com janela X11 no Xvfb, viewport de 1280 × 720 e escopo systemd de 4 GiB. A série de software roda nas CPUs 29–31 e a RTX usa 4–11. Node 26.13.1 roda na CPU 19. Os perfis são conferidos pelo CDP antes da primeira tomada. O lançador registra a carga e, para RTX, espera dez minutos sem `gude-f51` na fila.
+No surge, Chromium 159.0.8154.6 com janela X11 no Xvfb, viewport de 1280 × 720 e escopo systemd de 4 GiB. A série de software roda nas CPUs 29–31 e a RTX usa 4–11. Node 26.13.1 roda na CPU 19. Os perfis são conferidos pelo CDP antes da primeira tomada. O lançador registra uma unidade pesada da F52 por vez sob o lock comum, com PID e remoção da linha ao sair.
 
 Com os objetos Git locais, rode uma etapa por vez. Use diretório novo para cada tomada e redirecione a saída da unidade para guardar os dados. Substitua `software pixel` conforme a etapa, por exemplo `rtx pixel`, `software tempo`, `rtx tempo`, `software fisica` ou `software ciclo`.
 
 ```bash
 saida=$(mktemp -d /tmp/gude-f52-repro.XXXXXXXX)
+awk 'NR == 1 { exit !($1 < 60) }' /proc/loadavg &&
 systemd-run --user --unit=gude-f52-repro --collect \
   -p StandardOutput=append:"$saida/saida.jsonl" -p StandardError=append:"$saida/erros.txt" \
   "$PWD/bancada/worker-v27/executar.sh" software pixel "$saida"
 ```
 
-`pixel` aceita um filtro de expressão regular no formato `pista/bolinhas/modo/queda/DPR`. `tempo` aceita `pista/modo/DPR`. Para resumir as evidências em software, rode `python3 bancada/worker-v27/resumir.py bancada/worker-v27/evidencias software`.
+`pixel` aceita um filtro de expressão regular no formato `pista/bolinhas/modo/queda/DPR`. Use `--setenv=F52_CHECKPOINTS=1` na unidade para selecionar a fita extra de checkpoint. `tempo` aceita `pista/modo/DPR`. Para resumir as evidências em software, rode `python3 bancada/worker-v27/resumir.py bancada/worker-v27/evidencias software`.
+
+Na RTX, observe a fila fora do systemd. Assim que o observador registrar dez minutos seguidos sem `gude-f51` e carga média de um minuto abaixo de 60, inicie uma unidade com `--setenv=F52_LIBERACAO_RTX="$saida/liberacao.txt"`. O comando do observador é `bancada/worker-v27/observar-rtx.sh "$saida/liberacao.txt"`. A redação da atualização está em [TEXTO-PR17.md](TEXTO-PR17.md).
