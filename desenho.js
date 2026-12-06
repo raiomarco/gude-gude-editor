@@ -609,6 +609,26 @@ export function criarDesenho(pista, visualInicial = VISUAL_PADRAO) {
   return d;
 }
 const MARGEM = 1400;
+const geometria3DPorPista = new WeakMap();
+function geometriaDaPlataforma(pista) {
+  let geometria = geometria3DPorPista.get(pista);
+  if (geometria) return geometria;
+  // A sobreposição dos pisos usa o mesmo sentido em toda a pista.
+  const area = (q) => { let a = 0; for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]); return a; };
+  const pisos = (pista.pisos || pista.zonas.map((z) => z.poligono)).map((q) => (area(q) < 0 ? [...q].reverse() : q));
+  const caixaDe = (pts) => { let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity; for (const [x, y] of pts) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); } return { x1, y1, x2, y2 }; };
+  geometria = { pisos, caixasDosPisos: pisos.map(caixaDe), caixasDosObstaculos: (pista.obstaculos || []).map(caixaDe) };
+  geometria3DPorPista.set(pista, geometria);
+  return geometria;
+}
+
+// Só dados da foto montada. A câmera e as operações de Canvas ficam no quadro.
+export function prepararGeometria3D(pista) {
+  const geometria = geometriaDaPlataforma(pista);
+  indiceDaPlataforma(pista, geometria);
+  pontasSoltas(pista.paredes);
+}
+
 function camada(caixa, escala, desenhar) {
   const x0 = caixa.x1 - MARGEM, y0 = caixa.y1 - MARGEM, w = caixa.x2 - caixa.x1 + 2 * MARGEM, h = caixa.y2 - caixa.y1 + 2 * MARGEM;
   const s = Math.min(escala, Math.sqrt(9e6 / (w * h)));
@@ -630,8 +650,7 @@ function preparar(d) {
   // (todos no MESMO sentido — 02/12, ENCONTRO DE PISTAS: o chão é pintado num
   // caminho só, e dois pisos de sentidos contrários se sobrepondo se anulam:
   // ficava um buraco mostrando a lateral onde uma pista entra na outra)
-  const area = (q) => { let a = 0; for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]); return a; };
-  const pisos = (pista.pisos || pista.zonas.map((z) => z.poligono)).map((q) => (area(q) < 0 ? [...q].reverse() : q));
+  const geometria = geometriaDaPlataforma(pista), { pisos } = geometria;
   d.pisos = pisos;
   // 1) A sombra da plataforma no cenário (o cenário está "plataforma" px
   //    abaixo: aparece deslocado para baixo na tela, e a sombra vai pela luz)
@@ -688,11 +707,9 @@ function preparar(d) {
   const gs = sc.getContext("2d");
   for (const [x, y, t, alfa] of partes) { gs.globalAlpha = alfa; gs.drawImage(c, (x - sx0) * Q, (y - sy0) * Q, t * Q, t * Q); }
   d.sombraDeContato = { canvas: sc, x0: sx0, y0: sy0, w: sc.width / Q, h: sc.height / Q };
-  // As caixas de cada pedaço (para cada ladrilho desenhar só o que cai nele)
-  const caixaDe = (pts) => { let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity; for (const [x, y] of pts) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); } return { x1, y1, x2, y2 }; };
-  d.caixasDosPisos = pisos.map(caixaDe);
-  d.caixasDosObstaculos = (pista.obstaculos || []).map(caixaDe);
-  d.indiceDaPlataforma = null;
+  d.caixasDosPisos = geometria.caixasDosPisos;
+  d.caixasDosObstaculos = geometria.caixasDosObstaculos;
+  d.geometria = geometria;
   // onde há plataforma (com a lateral e a beirada): fora disso, ladrilho vazio
   const folga = v.plataforma * (1 + v.lateral + v.camera) + BEIRADA + ESPESSURA + 60;
   d.caixaDaPlataforma = { x1: pista.caixa.x1 - folga, y1: pista.caixa.y1 - folga, x2: pista.caixa.x2 + folga, y2: pista.caixa.y2 + folga };
@@ -1434,13 +1451,12 @@ function indiceDeCaixas(caixas) {
     return indices;
   };
 }
-function indiceDaPlataforma(d) {
-  const P = d.pista;
-  return d.indiceDaPlataforma ||= {
-    pisos: indiceDeCaixas(d.caixasDosPisos),
+function indiceDaPlataforma(P, geometria) {
+  return geometria.indice ||= {
+    pisos: indiceDeCaixas(geometria.caixasDosPisos),
     paredes: indiceDeCaixas(P.paredes.map(([a, b, c, e]) =>
       ({ x1: Math.min(a, c), y1: Math.min(b, e), x2: Math.max(a, c), y2: Math.max(b, e) }))),
-    obstaculos: indiceDeCaixas(d.caixasDosObstaculos),
+    obstaculos: indiceDeCaixas(geometria.caixasDosObstaculos),
     postes: indiceDeCaixas((P.postes || []).map(([x, y, r]) => ({ x1: x - r, y1: y - r, x2: x + r, y2: y + r }))),
   };
 }
@@ -1465,7 +1481,7 @@ function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDoPiso) {
   const fora = d.semBlocos && d.semBlocos.size ? d.semBlocos : null, so = d.soBloco;
   const fica = so !== undefined ? (lista, i) => !!lista && lista[i] === so : (lista, i) => !fora || !lista || !fora.has(lista[i]);
   const filtra = fora || so !== undefined;
-  const indice = janela && indiceDaPlataforma(d);
+  const indice = janela && indiceDaPlataforma(pista, d.geometria);
   const selecionar = (pecas, blocos, buscar) => indice ? buscar(janela, f, fica, blocos).map(i => pecas[i])
     : filtra ? pecas.filter((_, i) => fica(blocos, i)) : pecas;
   const indicesDasParedes = indice ? indice.paredes(janela, f, fica, pista.blocoDaParede) : [];

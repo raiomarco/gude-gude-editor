@@ -27,7 +27,7 @@
 
 import { BLOCOS, GIRO_PADRAO, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, caixaDaPonta, chaoParaChoques, chaveDaMontagem, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
          TAMANHO_DO_CAMPO, contornoDaSaidaDePortal, geometriaDoBloco, gradeEspacial, ligarPontas, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
-import { COR_DO_PORTAL, desenharBandeira, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+import { COR_DO_PORTAL, desenharBandeira, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema, prepararGeometria3D } from "./desenho.js";
 import { TEMAS } from "./temas.js";
 import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista, prepararPista } from "./fisica.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
@@ -657,15 +657,18 @@ function reanalisar() {
 function agendarPreparoDoTeste(montagem) {
   if (!EXTERNO || montagem.chave === null || preparoAgendado === montagem || !globalThis.requestIdleCallback) return;
   preparoAgendado = montagem;
-  const esperar = () => {
+  const esperar = (preparar) => {
     if (montagemCompleta !== montagem || !aberto || $("editor").hidden) return;
     requestIdleCallback((prazo) => {
       if (montagemCompleta !== montagem || !aberto || $("editor").hidden) return;
-      if (arraste || prazo.timeRemaining() < 8) { setTimeout(esperar, 200); return; }
-      if (podeTestar(montagem.analise)) prepararPista(montagem.analise.pista);
+      if (arraste || prazo.timeRemaining() < 8) { setTimeout(esperar, 200, preparar); return; }
+      if (podeTestar(montagem.analise)) preparar(montagem.analise.pista);
     });
   };
-  setTimeout(esperar, 200);
+  setTimeout(esperar, 200, pista => {
+    prepararPista(pista);
+    esperar(prepararGeometria3D);
+  });
 }
 // ---------- CHOQUE NO AR entre canhões (01/12, pedido do usuário: "se tiver 2
 // canhões onde as bolinhas podem se bater, avisar no editor onde seria e como
