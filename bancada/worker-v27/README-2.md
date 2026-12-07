@@ -32,6 +32,16 @@ O Testar sinaliza em `externo.js` quando o 3D usa Worker. Em `desenho.js`, uma c
 
 A primeira tentativa limpou no chamador, em `externo.js`, e ainda reproduziu o hash divergente. Aplicar o mesmo `clearRect` imediatamente antes do fundo, depois da preparação para o reuso dos ladrilhos, zerou o quadro na sonda sobre `b1aacce`. Esse resultado motivou a condição em `desenho.js`. Os passos, cortes e quadros seguem a fita original. [Limpeza no chamador](evidencias-f74/tentativa-externo-rtx.jsonl.gz) · [Limpeza antes do fundo](evidencias-f74/sonda-limpeza-rtx.jsonl.gz)
 
+## Prova da Tudo Caro com cortes
+
+Foram 90 quadros 3D por combinação, com três quadros antes da largada, câmera seguindo, um corte em piso ocupado e zoom com a física pausada. A fita cruza DPR 1 e 2 com 320 × 239, 585 × 464, 911 × 697, 1.280 × 720 e 1.920 × 1.080 CSS. Cada tomada passa pelos mesmos quatro cortes e compara os hashes RGBA, da física e das poses com a referência F73. A abertura em Simples tem hash próprio.
+
+| Raster | Worker ligado | Worker desligado | Aberturas iguais |
+| --- | ---: | ---: | ---: |
+| RTX | 900/900 | 900/900 | 10/10 por modo |
+
+Na RTX, a candidata passou também nos dois tamanhos em DPR 2 onde a F73b encontrou a divergência. A assinatura da física e as poses coincidiram em todos os quadros. O A/A gravado da v2.7 estava estável nesses dez cenários, incluindo a abertura. [Tomadas na RTX](evidencias-f74/queda-rtx.jsonl.gz)
+
 ## Conflitos nos heads locais
 
 Simulação com `git merge-tree --write-tree` nos 15 outros PRs abertos no snapshot local de 05/12/2026 às 03h48. Onze combinam. Os PRs 1, 6 e 15 já conflitam com a v2.7, em `editor.js`, `fisica.js` e `desenho.js`, respectivamente. O PR 16 combina com a v2.7 e conflita em `externo.js` com `b1aacce` e com a F74. [Heads e resultado](evidencias-f74/conflitos.txt)
