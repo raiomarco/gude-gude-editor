@@ -2975,12 +2975,47 @@ export function desenharChaoDaPista(g, c, paleta) {
   g.fillStyle = css(paleta.chao); g.strokeStyle = css(paleta.chao); g.lineWidth = 24;
   g.fill(c.pisos); g.stroke(c.pisos);
 }
-export function desenharParedesDaPista(g, c, paleta, minimo) {
+const faixasDeParedes = new WeakMap();
+export function tracoDeParedesNaFaixa(pista, caminho, y1, y2) {
+  const lado = 256, inicio = Math.floor(y1 / lado), fim = Math.ceil(y2 / lado);
+  let estado = faixasDeParedes.get(pista);
+  if (!estado) {
+    const extremos = [Infinity, Infinity, -Infinity, -Infinity], donos = [];
+    const paredes = pista.paredes.map((segmento, i) => {
+      const [xa, ya, xb, yb] = segmento;
+      const limites = [Math.min(xa, xb), Math.min(ya, yb), Math.max(xa, xb), Math.max(ya, yb)];
+      for (const [j, valor] of limites.entries()) {
+        if (j < 2 ? valor < extremos[j] : valor > extremos[j]) {
+          extremos[j] = valor;
+          donos[j] = i;
+        }
+      }
+      return { segmento, minimo: limites[1], maximo: limites[3] };
+    });
+    estado = { paredes, extremos, preservar: new Set(donos), faixas: new Map() };
+    faixasDeParedes.set(pista, estado);
+  }
+  const topo = inicio * lado, base = fim * lado;
+  if (topo <= estado.extremos[1] && base >= estado.extremos[3]) return caminho;
+  const chave = inicio + ":" + fim;
+  let traco = estado.faixas.get(chave);
+  if (traco) return traco;
+  traco = new Path2D();
+  // Mantém os limites do Path2D completo e a ordem dos segmentos.
+  for (const [i, { segmento, minimo, maximo }] of estado.paredes.entries()) {
+    if (estado.preservar.has(i) || maximo >= topo && minimo <= base) porParede(traco, segmento);
+  }
+  if (estado.faixas.size >= 16) estado.faixas.delete(estado.faixas.keys().next().value);
+  estado.faixas.set(chave, traco);
+  return traco;
+}
+
+export function desenharParedesDaPista(g, c, paleta, minimo, traco = c.paredes) {
   g.lineJoin = "round"; g.lineCap = "round";
   g.fillStyle = css(paleta.paredeTopo);
   for (const o of c.obstaculos) g.fill(o);
   g.strokeStyle = css(paleta.paredeTopo); g.lineWidth = Math.max(10, minimo);
-  g.stroke(c.paredes);
+  g.stroke(traco);
   g.fillStyle = css(paleta.posteTopo);
   g.fill(c.postes);
 }
