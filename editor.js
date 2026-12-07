@@ -2971,26 +2971,39 @@ export function caminhosDaPista(p) {
   return c;
 }
 const faixasDosTracos = new WeakMap();
+function limitesDosTracos(contornos) {
+  const extremos = [Infinity, Infinity, -Infinity, -Infinity], donos = [];
+  for (const [i, c] of contornos.entries()) {
+    for (const [j, v] of [c.x1, c.y1, c.x2, c.y2].entries()) {
+      if (j < 2 ? v < extremos[j] : v > extremos[j]) { extremos[j] = v; donos[j] = i; }
+    }
+  }
+  return new Set(donos);
+}
 export function tracosNaFaixaDoTeste(pista, y1, y2) {
   // A faixa inclui toda a largura da pista. Só os traços usam o recorte.
   const passo = 256, inicio = Math.floor(y1 / passo), fim = Math.ceil(y2 / passo);
   let faixas = faixasDosTracos.get(pista);
   if (!faixas) {
-    faixas = { pisos: pista.pisos.map(q => {
-      const ys = q.map(([, y]) => y);
-      return { q, min: Math.min(...ys), max: Math.max(...ys) };
-    }), cache: new Map() };
+    const pisos = pista.pisos.map(q => {
+      const xs = q.map(([x]) => x), ys = q.map(([, y]) => y);
+      return { q, x1: Math.min(...xs), x2: Math.max(...xs), y1: Math.min(...ys), y2: Math.max(...ys) };
+    });
+    const paredes = pista.paredes.map(w => ({ w, x1: Math.min(w[0], w[2]), x2: Math.max(w[0], w[2]),
+      y1: Math.min(w[1], w[3]), y2: Math.max(w[1], w[3]) }));
+    faixas = { pisos, paredes, extremosDoPiso: limitesDosTracos(pisos),
+      extremosDaParede: limitesDosTracos(paredes), cache: new Map() };
     faixasDosTracos.set(pista, faixas);
   }
   const chave = inicio + ":" + fim;
   let tracos = faixas.cache.get(chave);
   if (tracos) return tracos;
   const piso = new Path2D(), paredes = new Path2D();
-  for (const { q, min, max } of faixas.pisos) {
-    if (max >= inicio * passo && min <= fim * passo) porPiso(piso, q);
+  for (const [i, { q, y1, y2 }] of faixas.pisos.entries()) {
+    if (faixas.extremosDoPiso.has(i) || y2 >= inicio * passo && y1 <= fim * passo) porPiso(piso, q);
   }
-  for (const w of pista.paredes) {
-    if (Math.max(w[1], w[3]) >= inicio * passo && Math.min(w[1], w[3]) <= fim * passo) porParede(paredes, w);
+  for (const [i, { w, y1, y2 }] of faixas.paredes.entries()) {
+    if (faixas.extremosDaParede.has(i) || y2 >= inicio * passo && y1 <= fim * passo) porParede(paredes, w);
   }
   tracos = { piso, paredes };
   if (faixas.cache.size >= 24) faixas.cache.delete(faixas.cache.keys().next().value);
