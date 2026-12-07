@@ -1639,7 +1639,7 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   if (pisos.size > 12) pisos.delete(pisos.keys().next().value);
   const janela = { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b };
   const cobertura = d.rasterDeCobertura ? coberturaDoLadrilho(d, janela, S) : undefined;
-  if (cobertura !== null) desenharPlataforma(d, g, S / dpr, NADA, janela, cacheDoPiso);
+  desenharPlataforma(d, g, S / dpr, NADA, janela, cacheDoPiso);
   t = { canvas: c, S, W, i, j, cobertura };
   m.set(chave, t);
   while (m.size > MAXIMO_DE_LADRILHOS) { const k0 = m.keys().next().value, velho = m.get(k0); m.delete(k0); saindo.push(velho.canvas); }
@@ -1921,11 +1921,13 @@ function desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, z
     ctx.restore();
   }
 }
-function copiarLadrilho(ctx, t, z) {
-  if (t.cobertura === null) return;
+function copiarLadrilho(ctx, t, z, dpr) {
+  // Só recorta a cópia em DPR 1. O ladrilho é pintado inteiro, pois o cache
+  // pode ser reaproveitado se a janela mudar de densidade.
+  const c = dpr === 1 ? t.cobertura : undefined;
+  if (c === null) return;
   // passa 1 px da tela de cada lado (a borda tem o desenho de verdade): sem fresta entre ladrilhos
   const e = Math.min(BORDA, t.S / z), u = e / t.S;
-  const c = t.cobertura;
   let recortou = false;
   if (c && (c.x2 < (t.i + 1) * t.W || c.y2 < (t.j + 1) * t.W)) {
     const M = ctx.getTransform();
@@ -2061,11 +2063,11 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
     }
     // o de menos detalhe primeiro (4×, depois 2×), os mais nítidos por cima;
     // os velhos embaixo de tudo (só aparecem onde nada novo cobriu)
-    for (const t of velhos) copiarLadrilho(ctx, t, z);
-    for (const t of [...porBaixo.values()].sort((a, b) => a.S - b.S)) copiarLadrilho(ctx, t, z);
-    for (const t of porCima.values()) copiarLadrilho(ctx, t, z);
+    for (const t of velhos) copiarLadrilho(ctx, t, z, dpr);
+    for (const t of [...porBaixo.values()].sort((a, b) => a.S - b.S)) copiarLadrilho(ctx, t, z, dpr);
+    for (const t of porCima.values()) copiarLadrilho(ctx, t, z, dpr);
   }
-  for (const t of prontos) copiarLadrilho(ctx, t, z);
+  for (const t of prontos) copiarLadrilho(ctx, t, z, dpr);
   // adianta os vizinhos
   if (novos > 0 && !faltou && !mexendo) {
     const [r1, r2, s1, s2] = faixa(k, 1);
