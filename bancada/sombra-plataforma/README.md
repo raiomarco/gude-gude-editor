@@ -1,0 +1,21 @@
+# F76 · Sombra da plataforma nos cortes do Testar 3D
+
+Bancada de 07/12/2026 no surge. A referência visual e física é a v2.7 (`0741412`). A base de desempenho é `otimizado-2.7` (`3d3cd1d`), com `?worker=1` nos dois lados.
+
+## A cópia da sombra concentra o custo dos quadros com cortes
+
+Na v2.7, `preparar` cria um canvas para a caixa da pista com 1.400 unidades de margem de cada lado. A escala é `min(0,35, sqrt(9e6 / área))`. O desenho desloca os polígonos do piso pela luz e pela projeção da câmera, preenche e traça os contornos com preto e aplica `blur((8 + 0,35 × altura da plataforma) × escala)` em pixels da camada, arredondado a duas casas. A preparação usa a escala antes de arredondar as dimensões do canvas. O corte recalcula a escala como `canvas.width / larguraNoMundo`. Na Maratona, a camada mede 2.571 × 3.501 px e o filtro do corte é `blur(1.03px)`. Na Tudo Caro, mede 3.305 × 2.723 px e usa `blur(1.53px)`.
+
+O primeiro quadro que recebe um ID de bloco recém-caído fotografa o bloco se couber no fade, invalida os ladrilhos vizinhos e apaga a sombra uma vez. `tirarBlocoDoDesenho` faz três operações filtradas com `destination-out` sobre a camada existente, um preenchimento e dois traços. O primeiro traço mede `2 × BEIRADA` e o segundo mede `3 × raio`, em unidades da pista. Preservar a ordem mantém o alfa nas sobreposições e nos cortes acumulados. Todo quadro reaproveita a camada e copia o canvas inteiro depois de pintar o cenário, antes da plataforma e das bolinhas que passam na frente. A sombra só é preparada de novo quando o desenho é preparado.
+
+Na v2.7, as operações de corte usam o canvas inteiro como limite. A F72 já limita a área em software, de `(0, 0)` até depois da borda direita e inferior do bloco, com folga para o maior traço e seis vezes o raio do filtro. A RTX continua usando a camada integral. A F73b preserva a sequência de composição na RTX e limpa o canvas do quadro a partir do primeiro corte, inclusive na Tudo Caro.
+
+No trace da F75 (`afd9089:bancada/3d-perfil-2/README.md`), a chamada de cópia concentrou 43,4% da CPU rastreada da Maratona e 47,2% da Tudo Caro, com cortes. Sem cortes ficou perto de 0,1% nas duas pistas. Na fita, retirar a cópia eliminou de 20,2% a 28,4% do tempo por quadro no perfil B. Retirar só os comandos de borrado eliminou 8,9% e 5,9% nos testes com cortes. Os valores se sobrepõem. A interpretação é que o `drawImage` solicita os pixels da origem e paga parte do borrado pendente, enquanto a leitura de um pixel no fim da fita sincroniza a composição do quadro. A margem entre esses ensaios inclui diferenças de agenda e quantidade de cortes.
+
+## A faixa vertical preservou a cobertura nos cortes isolados
+
+1. **Fechar o recorte pelos quatro lados do bloco.** O protótipo `5081462` manteve as operações, a transformação e a folga da F72. Mudou dois dos 360 quadros do piloto a 1.280 × 720, ambos da Tudo Caro em DPR 2. Alinhar o início do recorte a 128 pixels (`d8fa714`) repetiu as duas diferenças. O controle `3d3cd1d` repetiu os 90 quadros desse caso. [Piloto](evidencias/piloto-caixa.jsonl.gz) · [Repetição](evidencias/piloto-alinhado.jsonl.gz)
+2. **Manter a esquerda em zero e subir só a borda superior.** Na sonda de oito cortes, mover só o limite esquerdo reproduziu as diferenças de alfa do retângulo fechado. Mover só o topo repetiu todos os pixels de alfa da camada. O limite horizontal da F72, a margem, a escala, os três passos e o `drawImage` permanecem iguais. O retângulo atingiu de 2% a 23% da área usada pela F72 nos oito cortes. O caminho experimental é `722f778` e usa a sonda de software já existente. [Sonda da camada](evidencias/sonda-sombra.jsonl.gz)
+3. **Encurtar a cópia pela vista ou guardar a composição pronta.** A F72 já testou encurtar o retângulo amostrado e a F75 testou recortar a cópia por faixas. As duas abordagens tiveram diferenças de RGBA. Guardar cenário e sombra juntos pode poupar uma composição com câmera parada, mas a câmera em movimento muda escala e origem mesmo sem novo corte. A camada da sombra em si já é reaproveitada.
+
+Na sonda, o recorte fechado mudou até seis pixels de alfa em uma camada de cerca de 9 milhões de pixels. Uma âncora de 1 × 1 no `(0, 0)`, somada à caixa recortada, também repetiu o alfa dos oito cortes. Ela conservou a caixa delimitadora da F72. Foi descartada pelo custo observado na cópia da sonda.
