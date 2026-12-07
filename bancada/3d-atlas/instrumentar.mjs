@@ -51,17 +51,21 @@ export function instrumentar(arquivo, texto, modo, sonda) {
       texto = texto.replace(fim, '$&\n$1console.timeStamp("f69-fim");');
     }
   } else if (arquivo === "desenho.js") {
+    if (modo === "malha") texto += "\nexport { atlasDasBolinhas };\n";
     if (sonda) {
       const copiaDoAtlas = /ctx\.drawImage\(atlas\.canvas, [\s\S]*?atlas\.lado \* esc\);/;
-      if (["uma-copia", "fora-da-vista", "copia-sem-filtro", "contagem"].includes(sonda)) {
+      if (["uma-copia", "snapshot-atlas", "fora-da-vista", "copia-sem-filtro", "contagem"].includes(sonda)) {
         assert.match(texto, copiaDoAtlas);
         const fora = `
           const margem = 4 / z;
           const fora = x + atlas.meio * esc < vis.x1 - margem || x - atlas.meio * esc > vis.x2 + margem ||
             y + atlas.meio * esc < vis.y1 - margem || y - atlas.meio * esc > vis.y2 + margem;`;
-        if (sonda === "uma-copia") {
+        if (sonda === "uma-copia" || sonda === "snapshot-atlas") {
           texto = antes(texto, "const atlas = d.direto", "let primeiraCopia = true;");
-          texto = texto.replace(copiaDoAtlas, "if (primeiraCopia) { $& primeiraCopia = false; }");
+          const copiar = sonda === "uma-copia" ? "$&" : `
+            (d.f73Pixel ??= new OffscreenCanvas(1, 1).getContext("2d")).drawImage(atlas.canvas, 0, 0, 1, 1, 0, 0, 1, 1);
+          `;
+          texto = texto.replace(copiaDoAtlas, `if (primeiraCopia) { ${copiar} primeiraCopia = false; }`);
         } else if (sonda === "fora-da-vista") {
           texto = texto.replace(copiaDoAtlas, fora + "\n          if (!fora) $&");
         } else if (sonda === "copia-sem-filtro") {

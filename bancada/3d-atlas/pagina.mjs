@@ -257,3 +257,45 @@ export async function provar({ worker, queda, corteOcupado, dt }) {
   }
   return { quadros, cortes, abertura: f69.rgbaAbertura };
 }
+
+export async function malhaDoAtlas() {
+  const lados = await Promise.all([import("/base/desenho.js"), import("/candidata/desenho.js")]);
+  const telas = lados.map(() => new OffscreenCanvas(260, 56).getContext("2d", { willReadFrequently: true }));
+  const divergencias = [];
+  let copias = 0, parciais = 0, repinturas = 0;
+  for (let s = 3; s <= 48; s++) {
+    for (const fracaoDoTamanho of [.125, .875]) {
+      const z = (s - 3 + fracaoDoTamanho) / 21;
+      const estado = lados.map(() => ({ atlas: null, atlasPorZoom: new Map() }));
+      const esperado = lados[0].atlasDasBolinhas(estado[0], z);
+      let anterior = 0;
+      for (const f of [0, 15, 16, 31, 63, 95, 127, 0, 15]) {
+        const g = f / 128 * Math.PI * 2;
+        const solicitadas = Array.from({ length: 5 }, (_, i) => [{ skin: i + 1, g, ag: g }]);
+        const candidato = lados[1].atlasDasBolinhas(estado[1], z, solicitadas, .375, "motor");
+        if (candidato.parcial) {
+          parciais++;
+          if (anterior && candidato.parcial.rasterizadas !== anterior) repinturas++;
+          anterior = candidato.parcial.rasterizadas;
+        }
+        for (const esc of [.55, .85, 1, 1.125]) {
+          for (const [i, atlas] of [esperado, candidato].entries()) {
+            const ctx = telas[i];
+            ctx.clearRect(0, 0, 260, 56);
+            ctx.fillStyle = "#2c4160"; ctx.fillRect(0, 0, 260, 56);
+            for (let n = 0; n < 5; n++) {
+              ctx.drawImage(atlas.canvas, (f % 16) * s, (n * 8 + Math.floor(f / 16)) * s, s, s,
+                n * 51 + .4375, 1.6875, s * esc, s * esc);
+            }
+          }
+          const [a, b] = telas.map(ctx => ctx.getImageData(0, 0, 260, 56).data);
+          const dif = a.findIndex((v, i) => v !== b[i]);
+          copias += 5;
+          if (dif >= 0) divergencias.push({ s, z, f, esc, dif, a: a[dif], b: b[dif] });
+        }
+      }
+      for (const { atlas } of estado) { atlas.canvas.width = 0; atlas.canvas.height = 0; }
+    }
+  }
+  return { copias, parciais, repinturas, divergencias };
+}

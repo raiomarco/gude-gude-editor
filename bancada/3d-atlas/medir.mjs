@@ -6,7 +6,7 @@ import { homedir, loadavg } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { instrumentar, usarWorkerNaFita } from "./instrumentar.mjs";
-import { abrir, janela, provar, relogio } from "./pagina.mjs";
+import { abrir, janela, malhaDoAtlas, provar, relogio } from "./pagina.mjs";
 
 const [modo, perfil, candidata, filtro = process.env.F73_FILTRO] = process.argv.slice(2);
 const base = "2e26feb", v27 = "0741412";
@@ -271,7 +271,14 @@ try {
   assert.equal(memory, "4294967296");
   emitir({ tipo: "ambiente", taxa, canvas, raster, renderer, memory, base, v27, candidata,
     cpus: process.env.F73_CPUS, cpuNode: 28, chromium: browser.version(), node: process.version, data: new Date().toISOString() });
-  if (modo === "abertura") {
+  if (modo === "malha") {
+    const pagina = await browser.newPage();
+    await pagina.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
+    await pagina.goto(origem);
+    const malha = await pagina.evaluate(malhaDoAtlas);
+    emitir({ tipo: "malha", ...malha });
+    if (malha.divergencias.length || (gpu ? malha.parciais !== 0 : !malha.parciais)) process.exitCode = 1;
+  } else if (modo === "abertura") {
     for (const caso of casos) {
       for (let repeticao = 1; repeticao <= Number(process.env.F73_REPRODUCOES_V27 ?? 5); repeticao++) {
         for (const id of idsAbertura) {
