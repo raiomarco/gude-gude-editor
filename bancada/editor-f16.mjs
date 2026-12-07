@@ -76,10 +76,21 @@ async function provarDados() {
   ] };
   casos.push(["disputa", disputa], ["ordem-invertida", { ...disputa, blocos: [...disputa.blocos].reverse() }],
     ["sem-final", { ...disputa, blocos: disputa.blocos.filter((b) => b.tipo !== "final") }]);
-  for (const arq of ["bumper-e-caixa", "canhoes-cruzados", "funil-com-pinos"]) {
+  const pistasDeTeste = ["bumper-e-caixa", "canhoes-cruzados", "funil-com-pinos"];
+  if (base.BLOCOS.botao) pistasDeTeste.push("botao-e-porta");
+  for (const arq of pistasDeTeste) {
     casos.push([arq, JSON.parse(readFileSync(new URL(`./pistas-teste/${arq}.json`, import.meta.url)))]);
   }
-  const funil = structuredClone(casos.at(-1)[1]);
+  if (base.BLOCOS.salao_pinos) {
+    casos.push(["transicao-v29", { nome: "Transição de largura com Pinos", tema: "classico", blocos: base.encadear([
+      p("comeco", 1, 0, 0, 0, { corredor: 400 }),
+      p("curva", 2, 0, 0, 0, { corredor: 160, angulo: 25 }),
+      p("reta", 3, 0, 0, 0, { corredor: 160, comprimento: 200 }),
+      p("salao_pinos", 4, 0, 0, 0, { corredor: 160 }),
+      p("final", 5, 0, 0, 0, { corredor: 160 }),
+    ]) }]);
+  }
+  const funil = structuredClone(casos.find(([nome]) => nome === "funil-com-pinos")[1]);
   funil.nome = "Funil com pinos";
   funil.blocos[1].params.saida = 0;
   casos.push(["formato-2", funil]);
