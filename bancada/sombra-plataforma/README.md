@@ -32,9 +32,11 @@ Com o código do protótipo, a leitura integral da camada repetiu os 89 cortes n
 
 A revisão `27d9cc0` repetiu o RGBA bruto em **178 cortes**, 89 em cada visual. A sonda confirmou uso da máscara em todos os cortes do visual padrão e do caminho original nos dois casos do visual alternativo. [Leitura integral da revisão](evidencias/prova-camada-final.jsonl.gz)
 
+Na sonda isolada do visual padrão, a mediana entre emitir o corte e terminar a cópia caiu de 90,2 para 13,4 ms na Maratona e de 97,0 para 17,0 ms na Tudo Caro. Na revisão, a cópia da camada depois do corte arredondou a 0,0 ms de mediana. Essa sonda mediu a camada a 1× e alternou a ordem das duas versões em cada corte. As medições do quadro completo usam os perfis e controles abaixo. [Tempos por corte isolado](evidencias/prova-camada-final.jsonl.gz)
+
 Também foram testados o recorte só nos dois primeiros passos e o adiamento de cortes fora da vista. O primeiro ainda mudou pixels no bloco 72 da Maratona. Recortar só o preenchimento passou nos 64 cortes da sonda. O adiamento (`b59cc7c`) repetiu o RGBA e a física na Tudo Caro a 1.280 × 720 CSS em DPR 1 e 2, inclusive no quadro com um corte pendente e no quadro da volta ao bloco. A máscara foi escolhida para medir porque reduz a área nos três passos mesmo com o corte à vista. [Sonda por passo](evidencias/sonda-dois.jsonl.gz) · [Prova de ida e volta](evidencias/prova-pendente.jsonl.gz)
 
-Para portar o ajuste, leve a separação entre rasterização e filtro para o ponto em que a versão-alvo já apaga a sombra. Use a transformação e a largura de traço da versão-alvo ao rasterizar a máscara. Aplique o borrado à cópia em coordenadas inteiras da camada e na ordem original. Na v2.7, a máscara é criada sob demanda e liberada junto com o desenho. O porte precisa da sua própria prova de RGBA, em especial nas cenas em que o raster acelerado depende do histórico dos quadros.
+Para portar o ajuste, leve a separação entre rasterização e filtro para o ponto em que a versão-alvo já apaga a sombra. Use a transformação e a largura de traço da versão-alvo ao rasterizar a máscara. Aplique o borrado à cópia em coordenadas inteiras da camada e na ordem original. Na v2.7, o primeiro corte elegível aloca o canvas da máscara, do mesmo tamanho da sombra. Isso representa cerca de 36 MB em RGBA nas pistas medidas. Os cortes seguintes reutilizam a máscara e `liberarDesenho` libera os dois canvases. O porte precisa da sua própria prova de RGBA, em especial nas cenas em que o raster acelerado depende do histórico dos quadros.
 
 ## Prova de RGBA e física
 
@@ -42,13 +44,20 @@ A matriz reaplica a cadência da F75 em 320 × 239, 585 × 464, 911 × 697, 1.28
 
 Cada quadro da candidata com `?worker=1` é comparado com o SHA-256 do RGBA inteiro, a assinatura da simulação e o SHA-256 das poses da v2.7 com física na página. O roteiro também confere os IDs e passos dos cortes e a abertura. A referência da F73 (`9b17200`) usa o mesmo Chromium, duas corridas concordantes da v2.7 por caso e pelo menos cinco aberturas por caso da Maratona na RTX. A prova da Tudo Caro com cortes mantém o canvas de cada tomada desde a abertura até os últimos enquadramentos.
 
+| Raster, casos com cortes | Configurações | RGBA igual | Física igual | Aberturas iguais | Cortes conferidos |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Software | 20 | 1.800/1.800 | 1.800/1.800 | 20/20 | 80 |
+| RTX 4090 Laptop | 20 | 1.800/1.800 | 1.800/1.800 | 20/20 | 80 |
+
+A Tudo Caro com cortes na RTX repetiu os 900 quadros das dez combinações de tamanho e DPR. O Chromium 159.0.8154.6 confirmou Canvas 2D e raster acelerados na RTX e software nas outras tomadas. [Prova com cortes em software](evidencias/prova-mascara-b-queda.jsonl.gz) · [Prova com cortes na RTX](evidencias/prova-mascara-rtx-queda.jsonl.gz) · [Resumo da matriz com cortes](evidencias/prova-mascara-queda-resumo.jsonl)
+
 ## Desempenho com cortes
 
 As duas pistas rodam com 1.000 bolinhas, câmera seguindo, 1.280 × 720 CSS, DPR 1 e `?worker=1`. O perfil B usa CPU a 4× e o C a 6×, ambos em software. O ganho é a mediana dos cinco deltas relativos à média dos dois controles de cada par. O A/A máximo é a maior diferença relativa observada entre esses controles.
 
 A fita reaplica 18 quadros com relógio fixo de 100 ms, incluindo dois cortes por tomada. Os tempos incluem a leitura de um pixel para sincronizar o desenho. O recorte por quadro com corte usa os índices da própria fita. Na janela, cada tomada roda pelo menos 6,2 s após o aquecimento e confirma pelo menos dois cortes. No perfil B há dois controles novos por par. No perfil C, seis controles intercalam as cinco tomadas da candidata. A corrida pode alcançar mais cortes no mesmo tempo de coleta se avançar mais rápido.
 
-### Fita
+### Fita da faixa vertical descartada
 
 | Perfil | Pista | Tempo por quadro, base → candidata | Redução | A/A | Redução nos quadros com corte | A/A nos cortes |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -61,7 +70,7 @@ O negrito indica ganho acima do A/A daquele caso. As colunas de tempo usam a med
 
 [Fita B](evidencias/fita-b.jsonl.gz) · [Fita C](evidencias/fita-c.jsonl.gz) · [Resumo dos cortes](evidencias/cortes-resumo.jsonl)
 
-### Janela
+### Janela da faixa vertical descartada
 
 | Perfil | Pista | FPS, base → candidata | Ganho de FPS | A/A de FPS | p95, base → candidata | Redução do p95 | A/A do p95 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -81,7 +90,7 @@ O roteiro fixa o Chromium da bancada, abre o Testar em X11 no Xvfb e serve as á
 ```bash
 tmp_f76=$(mktemp -d /tmp/gude-f76-repetir.XXXXXXXX)
 dir_f76=bancada/sombra-plataforma
-alvo_f76=722f778
+alvo_f76=27d9cc0
 bash "$dir_f76/preparar.sh" "$tmp_f76"
 roteiro_f76="$tmp_f76/bancada/3d-perfil-2"
 
@@ -95,27 +104,36 @@ rodar_f76() {
     /usr/bin/bash "$roteiro_f76/executar.sh" "$modo" "$perfil" "$tmp_f76" "$ref"
 }
 
-for perfil_f76 in b c; do
-  for modo_f76 in fita janela; do
-    rodar_f76 "$modo_f76-$perfil_f76" "$modo_f76" "$perfil_f76" "$alvo_f76" \
-      --setenv=F75_FILTRO=queda --setenv=F75_PARES=5 --setenv=F75_QUADROS=18 --setenv=F75_MS=6200
+for modo_f76 in fita janela; do
+  for perfil_f76 in b c; do
+    for pista_f76 in cima4 tudo-caro; do
+      rodar_f76 "$modo_f76-$perfil_f76-$pista_f76" "$modo_f76" "$perfil_f76" "$alvo_f76" \
+        --setenv="F75_FILTRO=$pista_f76-queda" --setenv=F75_PARES=5 --setenv=F75_QUADROS=18 --setenv=F75_MS=6200
+    done
   done
 done
 
-for perfil_f76 in b rtx; do
-  rodar_f76 "prova-$perfil_f76" prova "$perfil_f76" "$alvo_f76" \
-    --setenv="F75_REFERENCIA=$tmp_f76/ref-$perfil_f76.jsonl" \
-    --setenv=F75_PROVA_PISO_OCUPADO=1 --setenv=F75_PROVA_DT=29.125 \
-    --setenv=F75_TAMANHOS=320x239,585x464,911x697,1280x720,1920x1080
+for fase_f76 in queda normal; do
+  for tamanho_f76 in 320x239 585x464 911x697 1280x720 1920x1080; do
+    for perfil_f76 in b rtx; do
+      rodar_f76 "prova-$perfil_f76-$fase_f76-$tamanho_f76" prova "$perfil_f76" "$alvo_f76" \
+        --setenv="F75_REFERENCIA=$tmp_f76/ref-$perfil_f76.jsonl" \
+        --setenv=F75_PROVA_PISO_OCUPADO=1 --setenv=F75_PROVA_DT=29.125 \
+        --setenv="F75_TAMANHOS=$tamanho_f76" --setenv="F75_FILTRO=$fase_f76"
+    done
+  done
 done
 rodar_f76 fisica fisica b HEAD
 
+patch -s -d "$roteiro_f76" -p0 < "$dir_f76/prova-camada.patch"
+rodar_f76 prova-camada sombra b "$alvo_f76"
+patch -s -R -d "$roteiro_f76" -p0 < "$dir_f76/prova-camada.patch"
 patch -s -d "$roteiro_f76" -p0 < "$dir_f76/sonda.patch"
 rodar_f76 sonda-sombra sombra b 3d3cd1d
 patch -s -d "$roteiro_f76" -p0 < "$dir_f76/sonda-ampla.patch"
 rodar_f76 sonda-ampla sombra b 3d3cd1d
 
-python3 -I "$roteiro_f76/resumir.py" tempo "$tmp_f76"/{fita,janela}-{b,c}.jsonl
-python3 -I "$dir_f76/resumir-cortes.py" "$tmp_f76"/fita-{b,c}.jsonl
-python3 -I "$roteiro_f76/resumir.py" prova "$tmp_f76"/prova-{b,rtx}.jsonl
+python3 -I "$roteiro_f76/resumir.py" tempo "$tmp_f76"/{fita,janela}-*.jsonl
+python3 -I "$dir_f76/resumir-cortes.py" "$tmp_f76"/fita-*.jsonl
+python3 -I "$roteiro_f76/resumir.py" prova "$tmp_f76"/prova-{b,rtx}-*.jsonl
 ```
