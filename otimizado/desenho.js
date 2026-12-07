@@ -702,6 +702,7 @@ function preparar(d) {
   d.atlas = null;
   d.atlasPorZoom = new Map();
   d.skinsDoAtlas = null;
+  d.usaPincelCegoNoCanhao = !usaRasterDeCobertura(document);
   // O topo de um pino (feito uma vez por tamanho)
   d.topos = new Map();
 }
@@ -740,6 +741,20 @@ const NADA = new Set();
 // (com MARGEM_DO_RECORTE de folga, mais que a altura e a espessura de tudo):
 // o que fica de fora não aparece na tela, então o quadro sai igual.
 const RECORTE = 1024, MARGEM_DO_RECORTE = 500;
+// No raster acelerado, os canhões seguem a sequência de comandos da v2.7.
+const PINTA = new Set(["fill", "stroke", "fillRect", "strokeRect", "clearRect", "drawImage", "fillText", "strokeText", "putImageData", "clip",
+                       "beginPath", "moveTo", "lineTo", "arc", "arcTo", "closePath", "rect", "roundRect", "ellipse", "bezierCurveTo", "quadraticCurveTo"]);
+const pinceisCegos = new WeakMap();
+function pincelCego(ctx) {
+  if (!pinceisCegos.has(ctx)) pinceisCegos.set(ctx, new Proxy(ctx, {
+    get: (alvo, nome) => {
+      const valor = alvo[nome];
+      return typeof valor === "function" ? (PINTA.has(nome) ? () => {} : valor.bind(alvo)) : valor;
+    },
+    set: (alvo, nome, valor) => { alvo[nome] = valor; return true; },
+  }));
+  return pinceisCegos.get(ctx);
+}
 function recorteDaTela(d, vis) {
   const q = (n) => Math.floor(n / RECORTE) * RECORTE;
   const x1 = q(vis.x1 - MARGEM_DO_RECORTE), y1 = q(vis.y1 - MARGEM_DO_RECORTE), x2 = q(vis.x2 + MARGEM_DO_RECORTE) + RECORTE, y2 = q(vis.y2 + MARGEM_DO_RECORTE) + RECORTE;
@@ -851,6 +866,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     if (caidos?.has(c.bloco)) continue;
     const L = c.velocidade * 30 * c.duracao;
     if (rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400)) desenharPouso(d, ctx, c);
+    else if (d.usaPincelCegoNoCanhao) desenharPouso(d, pincelCego(ctx), c);
   }
   // PORTAL: o lado de trás do portão azul e a sombra do rosa (embaixo das bolinhas)
   if (pista.portais && pista.portais.length) desenharPortais(ctx, d, alto, agora, vis, "atras", caidos, queda, cam.zoom);
@@ -930,7 +946,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     else ctx.drawImage(sc.canvas, x + sc.x0 * esc, y + sc.y0 * esc, sc.w * esc, sc.h * esc);
   }
   const pulso = 0.6 + 0.4 * Math.sin(agora / 250), [bx, by] = alto(RAIO);
-  const atlas = d.direto ? null : atlasDasBolinhas(d, z);
+  const atlas = d.direto ? null : atlasDasBolinhas(d, z, vivas, fracao, v.giro);
   // FUNIL 3D: quem acabou de chegar no buraco afunda nele e some
   for (const b of caindoNoBuraco) {
     const f = b.tubo.funil, t = Math.min(1, (sim.passos + fracao - b.tubo.inicio) / 16), [hx, hy] = alto(-14 * t);
@@ -1035,6 +1051,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     // (o clarão é só do canhão que atirou: antes todos piscavam juntos — visto pelo usuário, 30/11)
     for (const [b] of voando) if (b.voo.canhao === c) disparo = Math.min(disparo, sim.passos + fracao - b.voo.inicio);
     const naTela = rec.perto(c.de[0], c.de[1], 500);
+    const pincel = !naTela && d.usaPincelCegoNoCanhao ? pincelCego(ctx) : ctx;
     // (QUEDA DE BLOCOS: treme com o bloco; caído, some em FADE_DO_CANHAO s)
     let sumindo = 1;
     if (caidos && caidos.has(c.bloco)) {
@@ -1042,9 +1059,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       if (sumindo <= 0) continue;
     }
     const tremor = tremorDoQuadro && tremorDoQuadro.get(c.bloco);
-    ctx.save();
-    if (tremor) ctx.translate(tremor[0], tremor[1]);
-    if (sumindo < 1) ctx.globalAlpha = sumindo;
+    pincel.save();
+    if (tremor) pincel.translate(tremor[0], tremor[1]);
+    if (sumindo < 1) pincel.globalAlpha = sumindo;
     // (a bolinha dele que ainda não saiu para o lado da câmera fica atrás do
     // corpo: de costas = todas, pois vão para longe; de frente = só as que
     // ainda estão dentro do cano, antes da boca)
@@ -1055,7 +1072,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     for (const v of voando) if (v[0].voo.canhao === c && v[1] * lx + v[2] * ly <= limite) { desenharVoando(...v); jaDesenhadas.add(v[0]); }
     // As bolinhas ainda usam a transformação do canhão. O corpo fora
     // da tela não precisa ajustar o pincel, pois o restore já encerra o grupo.
-    if (!naTela) { ctx.restore(); continue; }
+    if (!naTela && !d.usaPincelCegoNoCanhao) { pincel.restore(); continue; }
     // (as bolinhas da esteira que estão ENTRANDO: o canhão as desenha de novo
     // dentro da abertura — pedido do usuário, 30/11: pareciam passar por baixo)
     const dentro = (g, ok) => {
@@ -1070,10 +1087,10 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       g.globalAlpha = 1;
     };
     if (deCostas) {
-      desenharCanhao(ctx, c, d, alto, disparo, "clarao");
-      desenharCanhao(ctx, c, d, alto, disparo, "corpo", false, dentro);
-    } else desenharCanhao(ctx, c, d, alto, disparo, null, false, dentro);
-    ctx.restore();
+      desenharCanhao(pincel, c, d, alto, disparo, "clarao");
+      desenharCanhao(pincel, c, d, alto, disparo, "corpo", false, dentro);
+    } else desenharCanhao(pincel, c, d, alto, disparo, null, false, dentro);
+    pincel.restore();
   }
   // CHOQUE NO AR: o pulso leve onde a destacada pousou (0,5 s)
   {
@@ -2022,6 +2039,8 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
 // Refeito quando o tamanho na tela muda ou uma imagem de skin chega. Muito
 // de perto (bolinha com mais de 48 px), volta ao jeito direto.
 const GIROS = 128, SKINS_DO_ATLAS = [1, 2, 3, 4, 5], LIMITE_DE_ATLAS = 2;
+const COLUNAS_DO_ATLAS = 16, LINHAS_DA_SKIN = GIROS / COLUNAS_DO_ATLAS;
+const LINHAS_DO_ATLAS = LINHAS_DA_SKIN * SKINS_DO_ATLAS.length;
 function anguloDaBolinha(b, fracao, giro) {
   if (giro !== "motor") return 0;
   let dg = b.g - b.ag;
@@ -2029,11 +2048,72 @@ function anguloDaBolinha(b, fracao, giro) {
   return b.ag + dg * fracao;
 }
 const quadroDaBolinha = a => ((Math.round((a / (2 * Math.PI)) * GIROS) % GIROS) + GIROS) % GIROS;
-function atlasDasBolinhas(d, z) {
+function registrarCelulasDoAtlas(atlas, vivas, fracao, giro) {
+  const parcial = atlas.parcial;
+  let novas = 0;
+  for (const [b] of vivas) {
+    const n = atlas.linha[b.skin] ?? 0;
+    const i = n * GIROS + quadroDaBolinha(anguloDaBolinha(b, fracao, giro));
+    if (parcial.pedidas[i]) continue;
+    parcial.pedidas[i] = 1;
+    novas++;
+  }
+  parcial.total += novas;
+  return novas;
+}
+function celulasParaRasterizar(atlas) {
+  const { s, raio, parcial } = atlas;
+  const { pedidas, total, rasterizadas } = parcial;
+  // O quadrado girado alcança até r√2 do centro. A folga de quatro
+  // pixels cobre as bordas do raster e a amostragem na cópia para a tela.
+  const vizinhas = Math.floor((raio * Math.SQRT2 + 4 + s / 2) / s);
+  const lado = 2 * vizinhas + 1;
+  if (total * lado * lado >= pedidas.length / 2) return null;
+  const pintar = new Uint8Array(pedidas.length);
+  for (let i = 0; i < pedidas.length; i++) {
+    if (!pedidas[i]) continue;
+    const x = i % COLUNAS_DO_ATLAS, y = Math.floor(i / COLUNAS_DO_ATLAS);
+    const esquerda = Math.max(0, x - vizinhas), direita = Math.min(COLUNAS_DO_ATLAS, x + vizinhas + 1);
+    for (let j = Math.max(0, y - vizinhas); j <= Math.min(LINHAS_DO_ATLAS - 1, y + vizinhas); j++) {
+      pintar.fill(1, j * COLUNAS_DO_ATLAS + esquerda, j * COLUNAS_DO_ATLAS + direita);
+    }
+  }
+  // Limita o trabalho duplicado se muitas células novas chegarem no mesmo zoom.
+  const quantidade = pintar.reduce((soma, celula) => soma + celula, 0);
+  if (rasterizadas + quantidade > pedidas.length / 4) return null;
+  parcial.rasterizadas += quantidade;
+  return pintar;
+}
+function pintarAtlas(atlas, adesivos) {
+  const { canvas: c, s, colunas, linhas, raio: r } = atlas;
+  const g = c.getContext("2d");
+  const celulas = atlas.parcial && celulasParaRasterizar(atlas);
+  if (!celulas) atlas.parcial = null;
+  g.imageSmoothingQuality = "high";
+  adesivos.forEach((adesivo, n) => {
+    for (let f = 0; f < GIROS; f++) {
+      if (celulas && !celulas[n * GIROS + f]) continue;
+      const cx = (f % colunas) * s + s / 2, cy = (n * linhas + Math.floor(f / colunas)) * s + s / 2;
+      g.setTransform(1, 0, 0, 1, cx, cy); g.rotate((f / GIROS) * Math.PI * 2);
+      g.drawImage(adesivo, -r, -r, r * 2, r * 2);
+      g.setTransform(1, 0, 0, 1, cx, cy);
+      g.drawImage(luzDaBolinha, -r, -r, r * 2, r * 2);
+    }
+  });
+}
+function completarAtlas(atlas, vivas, fracao, giro) {
+  if (atlas.parcial && registrarCelulasDoAtlas(atlas, vivas, fracao, giro)) {
+    // Cada reconstrução parte da tela vazia, com a mesma ordem de composição.
+    atlas.canvas.width = atlas.canvas.width;
+    pintarAtlas(atlas, atlas.parcial.adesivos);
+  }
+  return atlas;
+}
+function atlasDasBolinhas(d, z, vivas, fracao, giro) {
   const s = Math.ceil(RAIO * 2 * z) + 2;
   if (s > 48) return null;
   const chave = `${s}|${Object.keys(adesivosDeImagem).sort().join(",")}`;
-  if (d.atlas && d.atlas.chave === chave) return d.atlas;
+  if (d.atlas && d.atlas.chave === chave) return completarAtlas(d.atlas, vivas, fracao, giro);
   // (02/12) Se volta ao zoom anterior, usa o mesmo atlas. O tamanho
   // arredondado só vale para o atlas ativo: a imagem e a posição usam o z exato.
   const adesivos = SKINS_DO_ATLAS.map(adesivoDaSkin), guardados = d.atlasPorZoom;
@@ -2042,26 +2122,18 @@ function atlasDasBolinhas(d, z) {
   const pronto = guardados.get(z);
   if (pronto && pronto.chave === chave) {
     guardados.delete(z); guardados.set(z, pronto);
-    return d.atlas = pronto;
+    return d.atlas = completarAtlas(pronto, vivas, fracao, giro);
   }
-  // Pinta todas as células na ordem da v2.7, inclusive durante o zoom.
-  const colunas = 16, linhas = GIROS / colunas, r = RAIO * z;
+  const colunas = COLUNAS_DO_ATLAS, linhas = LINHAS_DA_SKIN, raio = RAIO * z;
   const c = document.createElement("canvas");
   c.width = colunas * s; c.height = linhas * s * adesivos.length;
-  const g = c.getContext("2d");
-  g.imageSmoothingQuality = "high";
-  const linha = {};
-  adesivos.forEach((adesivo, n) => {
-    linha[SKINS_DO_ATLAS[n]] = n;
-    for (let f = 0; f < GIROS; f++) {
-      const cx = (f % colunas) * s + s / 2, cy = (n * linhas + Math.floor(f / colunas)) * s + s / 2;
-      g.setTransform(1, 0, 0, 1, cx, cy); g.rotate((f / GIROS) * Math.PI * 2);
-      g.drawImage(adesivo, -r, -r, r * 2, r * 2);
-      g.setTransform(1, 0, 0, 1, cx, cy);
-      g.drawImage(luzDaBolinha, -r, -r, r * 2, r * 2);
-    }
-  });
-  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, lado: s / z, meio: s / z / 2 };
+  const linha = Object.fromEntries(SKINS_DO_ATLAS.map((skin, n) => [skin, n]));
+  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, raio, lado: s / z, meio: s / z / 2, parcial: null };
+  if (usaRasterDeCobertura(c.ownerDocument)) {
+    d.atlas.parcial = { adesivos, pedidas: new Uint8Array(GIROS * SKINS_DO_ATLAS.length), total: 0, rasterizadas: 0 };
+    registrarCelulasDoAtlas(d.atlas, vivas, fracao, giro);
+  }
+  pintarAtlas(d.atlas, adesivos);
   guardados.delete(z); guardados.set(z, d.atlas);
   if (guardados.size > LIMITE_DE_ATLAS) guardados.delete(guardados.keys().next().value);
   return d.atlas;
