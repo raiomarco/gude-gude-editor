@@ -175,11 +175,22 @@ async function fita(browser, caso) {
     for (const { id, type } of processInfo) {
       if (type === "renderer") execFileSync("taskset", ["-pc", cpu, String(id)]);
     }
-    await cdp.send("Emulation.setCPUThrottlingRate", { rate: taxa });
+    const desacelerar = rate => cdp.send("Emulation.setCPUThrottlingRate", { rate });
+    if (perfil !== "c") await desacelerar(taxa);
     for (let par = sondas.length ? 1 : 0; par <= Number(process.env.F72_PARES ?? 5); par++) {
       const aquecerCurto = par === 0 && perfil === "c";
-      const tomadas = await pagina.evaluate(({ ids, par, aquecerCurto }) =>
-        f40Entrelaçar(ids, par, aquecerCurto), { ids, par, aquecerCurto });
+      let tomadas;
+      if (perfil === "c") {
+        await pagina.evaluate(ids => f40MontarGrupo(ids), ids);
+        await desacelerar(taxa);
+        try {
+          tomadas = await pagina.evaluate(({ par, aquecerCurto }) =>
+            f40RodarGrupo(par, aquecerCurto), { par, aquecerCurto });
+        } finally {
+          await desacelerar(1);
+          await pagina.evaluate(() => f40LimparGrupo());
+        }
+      } else tomadas = await pagina.evaluate(({ ids, par }) => f40Entrelaçar(ids, par), { ids, par });
       for (const medida of tomadas) assert.equal(medida.quadrosMs.length, aquecerCurto ? 3 : opcoes.quadros);
       assert.deepEqual(erros, []);
       if (par) emitir({ tipo: "tomada", caso, par, config, ids, tomadas, bases: await contarBases(), carga: loadavg()[0] });

@@ -137,9 +137,26 @@ export function usarWorkerNaFita(texto) {
   return texto.replace("F.largar(sim);", 'if (!await motor.largar()) throw Error("O Worker não largou");\n  const seguir = prepararCamera(p);')
     .replace("function reproduzirQuadros(tomadas, rodada) {", "function reproduzirQuadros(tomadas, rodada, limite = fita.length) {")
     .replace("for (const [i, quadro] of fita.entries())", "for (const [i, quadro] of fita.slice(0, limite).entries())")
-    .replace("window.f40Entrelaçar = (ids, rodada) => {", "window.f40Entrelaçar = (ids, rodada, aquecerCurto) => {")
-    .replace("return reproduzirQuadros(tomadas, rodada);",
-      "return reproduzirQuadros(tomadas, rodada, aquecerCurto ? cobertura.aquecimento + 3 : undefined);")
+    .replace(/  window\.f40Entrelaçar = [\s\S]*?(?=  window\.f40Prova)/, `
+  let grupoDaFita;
+  window.f40MontarGrupo = ids => {
+    const telas = ids.map(() => criarTela(true));
+    const tomadas = ids.map((id, i) => criarTomada(id, telas[i], true));
+    grupoDaFita = { telas, tomadas };
+  };
+  window.f40RodarGrupo = (rodada, aquecerCurto) =>
+    reproduzirQuadros(grupoDaFita.tomadas, rodada, aquecerCurto ? cobertura.aquecimento + 3 : undefined);
+  window.f40LimparGrupo = () => {
+    for (const tomada of grupoDaFita.tomadas) tomada.liberar();
+    for (const tela of grupoDaFita.telas) { tela.canvas.width = 0; tela.canvas.remove(); }
+    grupoDaFita = undefined;
+  };
+  window.f40Entrelaçar = (ids, rodada) => {
+    f40MontarGrupo(ids);
+    try { return f40RodarGrupo(rodada, false); } finally { f40LimparGrupo(); }
+  };
+
+`)
     .replace("fita.push({ cam, queda, estado, grade, aquecendo: i < 0, agora: 1800 + passoRelogio * (1000 / 60) });", `
       const agora = 1800 + passoRelogio * ${cadencia};
       fita.push({ cam: seguir(sim, cam, agora), queda, estado, grade, aquecendo: i < 0, agora });
