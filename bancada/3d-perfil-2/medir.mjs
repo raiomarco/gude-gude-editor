@@ -89,7 +89,7 @@ async function emPagina(browser, id, caso, medir, somenteAbertura = false) {
   let workers = 0;
   pagina.on("pageerror", erro => erros.push(erro.message));
   pagina.on("worker", () => workers++);
-  const worker = !id.startsWith("v27") ;
+  const worker = id !== "v27";
   try {
     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
     await context.addInitScript(relogio, modo === "prova" || somenteAbertura);
@@ -155,7 +155,8 @@ async function fita(browser, caso) {
   try {
     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
     await pagina.goto(origem);
-    const ids = ["base", "aa", ...(sondas.length ? sondas.map(s => "sonda-" + s) : ["candidata"])];
+    const alternativas = copias.extra ? ["candidata", "extra"] : ["candidata"];
+    const ids = ["base", "aa", ...(sondas.length ? sondas.map(s => "sonda-" + s) : alternativas)];
     const quadros = modo === "pixel" || sondas.length || process.env.F75_SONDA ? 24 : 18;
     const opcoes = { base: "base", ids, w: caso.w, h: caso.h, dpr: caso.dpr, n: 1000,
       quadros: Number(process.env.F75_QUADROS ?? quadros), flush: "pixel", modo: "3d",
@@ -253,19 +254,26 @@ async function prova(browser, caso) {
 async function revalidar(browser, caso) {
   const ref = referenciaGravada.get(chaveDoCaso(caso));
   assert(ref && ref.aa.every(r => !r.rgba.length && !r.estados.length));
-  const alvo = await emPagina(browser, "candidata", caso, provar);
-  const hashes = alvo.quadros.map(({ rgba, assinatura, fisica }) => [rgba, assinatura, fisica]);
-  assert.equal(hashes.length, ref.quadros);
-  assert.deepEqual(alvo.cortes, ref.cortes);
-  const rgba = [], fisica = [];
-  for (const [i, [imagem, assinatura, poses]] of hashes.entries()) {
-    const [imagemRef, assinaturaRef, posesRef] = ref.hashes.v27[i];
-    if (imagem !== imagemRef) rgba.push(i);
-    if (assinatura !== assinaturaRef || poses !== posesRef) fisica.push(i);
+  let passou = true;
+  for (const id of copias.extra ? ["candidata", "extra"] : ["candidata"]) {
+    const alvo = await emPagina(browser, id, caso, provar);
+    const hashes = alvo.quadros.map(({ rgba, assinatura, fisica }) => [rgba, assinatura, fisica]);
+    assert.equal(hashes.length, ref.quadros);
+    assert.deepEqual(alvo.cortes, ref.cortes);
+    const rgba = [], fisica = [], fases = {};
+    for (const [i, [imagem, assinatura, poses]] of hashes.entries()) {
+      const [imagemRef, assinaturaRef, posesRef] = ref.hashes.v27[i];
+      if (imagem !== imagemRef) rgba.push(i);
+      if (assinatura !== assinaturaRef || poses !== posesRef) fisica.push(i);
+      const { fase } = alvo.quadros[i];
+      fases[fase] = (fases[fase] ?? 0) + 1;
+    }
+    const aberturaIgual = ref.variantesPrimeiro.includes(alvo.abertura);
+    emitir({ tipo: "revalidacao", caso, id, ref: copias[id], quadros: hashes.length, fases, cortes: alvo.cortes,
+      abertura: alvo.abertura, aberturaIgual, rgba, fisica, hashes });
+    passou &&= aberturaIgual && !rgba.length && !fisica.length;
   }
-  const aberturaIgual = ref.variantesPrimeiro.includes(alvo.abertura);
-  emitir({ tipo: "revalidacao", caso, quadros: hashes.length, abertura: alvo.abertura, aberturaIgual, rgba, fisica, hashes });
-  return aberturaIgual && !rgba.length && !fisica.length;
+  return passou;
 }
 
 async function janelaComControlesAdjacentes(browser, caso, pares) {
