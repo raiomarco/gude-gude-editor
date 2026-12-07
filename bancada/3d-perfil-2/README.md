@@ -72,6 +72,36 @@ Cada tomada em janela roda o Testar por pelo menos 6,2 s depois do aquecimento. 
 
 O ganho é a mediana dos cinco deltas relativos à média dos controles de cada par. O negrito indica magnitude acima do maior A/A daquele caso. Os tempos e FPS brutos das tabelas são medianas calculadas por coluna.
 
+### Fita, tempo por quadro
+
+| Perfil | Cenário | Base → candidata (ms) | Redução mediana | A/A máximo | Pares melhores |
+| --- | --- | ---: | ---: | ---: | ---: |
+| B | Maratona | 67,0 → 59,1 | **+9,5%** | 5,0% | 5/5 |
+| B | Maratona com queda | 99,3 → 93,9 | +10,0% | 13,7% | 5/5 |
+| B | Tudo Caro | 101,1 → 97,7 | **+3,7%** | 2,4% | 5/5 |
+| B | Tudo Caro com queda | 109,6 → 104,4 | +4,7% | 7,0% | 5/5 |
+| C | Maratona | 123,9 → 112,3 | **+9,4%** | 2,7% | 5/5 |
+| C | Maratona com queda | 120,9 → 109,5 | **+9,6%** | 3,9% | 5/5 |
+| C | Tudo Caro | 206,2 → 207,6 | +2,7% | 4,6% | 4/5 |
+| C | Tudo Caro com queda | 173,2 → 167,2 | +4,3% | 5,6% | 5/5 |
+
+### Janela, FPS e p95 do intervalo
+
+| Perfil | Cenário | FPS, base → candidata | Ganho de FPS | A/A de FPS | p95, base → candidata (ms) | Redução do p95 | A/A do p95 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B | Maratona | 11,8 → 10,6 | −13,4% | 40,3% | 124,6 → 170,8 | −38,9% | 45,3% |
+| B | Maratona com queda | 3,0 → 2,9 | +2,7% | 19,4% | 1551,2 → 1614,1 | −4,6% | 20,5% |
+| B | Tudo Caro | 10,2 → 10,3 | +7,2% | 18,1% | 139,5 → 119,2 | +5,6% | 63,0% |
+| B | Tudo Caro com queda | 2,7 → 2,7 | +1,6% | 27,9% | 1870,0 → 1820,3 | +1,8% | 42,3% |
+| C | Maratona | 8,6 → 8,9 | +3,1% | 4,2% | 157,8 → 130,8 | +16,3% | 30,3% |
+| C | Maratona com queda | 2,5 → 2,7 | +9,5% | 21,5% | 1810,3 → 1725,5 | +3,6% | 36,4% |
+| C | Tudo Caro | 7,3 → 7,5 | +3,4% | 24,6% | 208,2 → 156,9 | +23,9% | 54,2% |
+| C | Tudo Caro com queda | 2,1 → 2,2 | +15,4% | 39,7% | 2397,2 → 2238,9 | +2,9% | 43,5% |
+
+A fita teve 39 de 40 pares mais rápidos. Quatro das oito medianas passaram o A/A máximo. Na janela, todas as medianas de FPS e p95 ficaram dentro do A/A. A maior queda de FPS ocorreu na Maratona sem cortes em B, com −13,4% diante de A/A de 40,3%. O maior aumento de FPS ocorreu na Tudo Caro com cortes em C, com +15,4% diante de A/A de 39,7%.
+
+[Fita B](evidencias/fita-b.jsonl.gz) · [Fita C](evidencias/fita-c.jsonl.gz) · [Janela B](evidencias/janela-b.jsonl.gz) · [Janela C](evidencias/janela-c.jsonl.gz) · [Resumo](evidencias/tempo-resumo.jsonl)
+
 ## Reproduzir
 
 Os ensaios servem as árvores Git pelo loopback. O Chromium cobre software, ou a RTX via ANGLE/Vulkan. O script valida o backend, registra o PID da tomada com `flock` e bloqueia outra unidade do GUDE ou `load1` acima de 60.

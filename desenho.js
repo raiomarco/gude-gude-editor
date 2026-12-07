@@ -1933,20 +1933,12 @@ function copiarLadrilho(ctx, t, z, dpr) {
     const M = ctx.getTransform();
     if (M.a > 0 && M.d > 0 && M.b === 0 && M.c === 0) {
       const x2 = Math.ceil(c.x2 * M.a + M.e) + 2, y2 = Math.ceil(c.y2 * M.d + M.f) + 2;
-      const xe = Math.max(0, (t.i * t.W - u) * M.a + M.e);
-      const ye = Math.max(0, (t.j * t.W - u) * M.d + M.f);
-      const xd = Math.min(ctx.canvas.width, ((t.i + 1) * t.W + u) * M.a + M.e);
-      const yd = Math.min(ctx.canvas.height, ((t.j + 1) * t.W + u) * M.d + M.f);
-      const area = Math.max(0, xd - xe) * Math.max(0, yd - ye);
-      const restante = Math.max(0, Math.min(x2, xd) - xe) * Math.max(0, Math.min(y2, yd) - ye);
-      if (restante < area * 0.8) {
-        const path = new Path2D();
-        // A janela conserva a origem do canvas, como no recorte do borrado da queda.
-        path.rect(0, 0, Math.max(0, x2), Math.max(0, y2));
-        ctx.save();
-        ctx.resetTransform(); ctx.clip(path); ctx.setTransform(M);
-        recortou = true;
-      }
+      const path = new Path2D();
+      // A janela conserva a origem do canvas, como no recorte do borrado da queda.
+      path.rect(0, 0, Math.max(0, x2), Math.max(0, y2));
+      ctx.save();
+      ctx.resetTransform(); ctx.clip(path); ctx.setTransform(M);
+      recortou = true;
     }
   }
   ctx.drawImage(t.canvas, BORDA - e, BORDA - e, LADRILHO + 2 * e, LADRILHO + 2 * e, t.i * t.W - u, t.j * t.W - u, t.W + 2 * u, t.W + 2 * u);
