@@ -2970,6 +2970,48 @@ export function caminhosDaPista(p) {
   caminhosGuardados.set(p, c);
   return c;
 }
+const recortesDosTurbos = new WeakMap();
+
+function limitesDoPoligono(pontos) {
+  let esquerda = Infinity, direita = -Infinity, topo = Infinity, fundo = -Infinity;
+  for (const [x, y] of pontos) {
+    esquerda = Math.min(esquerda, x); direita = Math.max(direita, x);
+    topo = Math.min(topo, y); fundo = Math.max(fundo, y);
+  }
+  return { esquerda, direita, topo, fundo };
+}
+
+function limitesDoTurbo(turbo) {
+  const [ox, oy] = turbo.origem;
+  const cos = Math.cos(turbo.angulo), sen = Math.sin(turbo.angulo);
+  const fim = turbo.comprimento - 4;
+  // As setas atravessam esta caixa durante o ciclo, inclusive além da placa.
+  const cantos = [[6, -12], [6, 12], [fim, -12], [fim, 12]];
+  const setas = cantos.map(([x, y]) => [ox + x * cos - y * sen, oy + x * sen + y * cos]);
+  return limitesDoPoligono([...turbo.poligono, ...setas]);
+}
+
+export function pisoDosTurbos(pista, escala) {
+  // Três pixels físicos de margem para o antialiasing. Arredondar para cima
+  // permite reaproveitar o recorte em vários níveis próximos de zoom.
+  const folga = 2 ** Math.ceil(Math.log2(3 / escala));
+  let estado = recortesDosTurbos.get(pista);
+  if (!estado) {
+    estado = { limites: pista.pisos.map(limitesDoPoligono), turbos: pista.turbos.map(limitesDoTurbo) };
+    recortesDosTurbos.set(pista, estado);
+  }
+  if (estado.folga === folga) return estado.caminho;
+  const caminho = new Path2D();
+  for (let i = 0; i < pista.pisos.length; i++) {
+    const a = estado.limites[i];
+    if (estado.turbos.some(b => a.esquerda <= b.direita + folga && a.direita >= b.esquerda - folga &&
+      a.topo <= b.fundo + folga && a.fundo >= b.topo - folga)) porPiso(caminho, pista.pisos[i]);
+  }
+  estado.folga = folga;
+  estado.caminho = caminho;
+  return caminho;
+}
+
 export function desenharChaoDaPista(g, c, paleta) {
   g.lineJoin = "round"; g.lineCap = "round";
   g.fillStyle = css(paleta.chao); g.strokeStyle = css(paleta.chao); g.lineWidth = 24;
