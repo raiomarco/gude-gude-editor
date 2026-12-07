@@ -35,6 +35,8 @@ const ler = (ref, caminho) => execFileSync("git", ["show", ref + ":" + caminho],
 const emitir = d => console.log(JSON.stringify({ modo, perfil, ...d }));
 
 function substituirTrechoDoDesenho(texto, sonda) {
+  const original = ler(v27, "desenho.js").toString();
+  if (sonda === "desenho-v27") return original;
   if (sonda === "piso-v27") {
     const trecho = "const caminho = caminhoDoPisoDoLadrilho(cacheDoPiso, pisos);";
     assert(texto.includes(trecho), sonda);
@@ -43,19 +45,24 @@ function substituirTrechoDoDesenho(texto, sonda) {
   if (sonda === "postes-tudo-v27") {
     return substituirTrechoDoDesenho(substituirTrechoDoDesenho(texto, "postes-v27"), "postes-laco-v27");
   }
+  if (sonda === "canhao-v27") {
+    const cego = original.slice(original.indexOf("const SO_PINTA"), original.indexOf("function recorteDaTela("));
+    texto = texto.replace("function recorteDaTela(", cego + "function recorteDaTela(");
+  }
   const [inicio, fim] = {
     "atlas-v27": ["function atlasDasBolinhas(", "// TURBO: o mesmo visual"],
     "turbo-v27": ["function turboNoChao(", "// AS SETAS DO TURBO"],
     "postes-v27": ["function topoDoPoste(", "// ---------- Um quadro"],
     "postes-laco-v27": ["const [qx, qy] = alto(v.poste)", "rotores.forEach((r, i)"],
     "plataforma-v27": ["function desenharPlataforma(", "// ---------- LADRILHOS"],
+    "canhao-v27": ["// CANHÃO: o cano por cima", "// CHOQUE NO AR: o pulso leve"],
   }[sonda];
   const trocar = (fonte, substituto) => {
     const de = fonte.indexOf(inicio), ate = fonte.indexOf(fim, de);
     assert(de >= 0 && ate > de, sonda);
     return substituto === undefined ? fonte.slice(de, ate) : fonte.slice(0, de) + substituto + fonte.slice(ate);
   };
-  return trocar(texto, trocar(ler(v27, "desenho.js").toString()));
+  return trocar(texto, trocar(original));
 }
 
 const servidor = createServer((req, res) => {
@@ -85,6 +92,13 @@ const servidor = createServer((req, res) => {
             sonda = undefined;
           }
           corpo = instrumentar(arquivo, corpo.toString(), modo === "pixel" ? "fita" : modo, sonda);
+          if (arquivo === "desenho.js" && process.env.F73_OMITIR_CANHAO) {
+            const bloco = Number(process.env.F73_OMITIR_CANHAO);
+            const laco = /^  for \(const c of \[\.\.\.\(pista\.canhoes .*\.sort\(.+\) \{$/m;
+            assert(Number.isInteger(bloco));
+            assert.match(corpo, laco);
+            corpo = corpo.replace(laco, `$&\n    if (c.bloco === ${bloco}) continue;`);
+          }
           if (modo === "abertura" && arquivo === "externo.js" && id !== "v27") {
             const leitura = "usaRasterDeCobertura(tela.ownerDocument)";
             if (id === "sem-sonda") corpo = corpo.replace(leitura, "false");
