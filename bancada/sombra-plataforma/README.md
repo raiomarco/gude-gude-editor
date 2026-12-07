@@ -19,3 +19,72 @@ No trace da F75 (`afd9089:bancada/3d-perfil-2/README.md`), a chamada de cópia c
 3. **Encurtar a cópia pela vista ou guardar a composição pronta.** A F72 já testou encurtar o retângulo amostrado e a F75 testou recortar a cópia por faixas. As duas abordagens tiveram diferenças de RGBA. Guardar cenário e sombra juntos pode poupar uma composição com câmera parada, mas a câmera em movimento muda escala e origem mesmo sem novo corte. A camada da sombra em si já é reaproveitada.
 
 Na sonda, o recorte fechado mudou até seis pixels de alfa em uma camada de cerca de 9 milhões de pixels. Uma âncora de 1 × 1 no `(0, 0)`, somada à caixa recortada, também repetiu o alfa dos oito cortes. Ela conservou a caixa delimitadora da F72. Foi descartada pelo custo observado na cópia da sonda.
+
+## Prova de RGBA e física
+
+A matriz reaplica a cadência da F75 em 320 × 239, 585 × 464, 911 × 697, 1.280 × 720 e 1.920 × 1.080 CSS, em DPR 1 e 2, na Maratona e na Tudo Caro. Cada caso inclui a porteira, 48 quadros seguindo a corrida a 29,125 ms, 12 de câmera parada com a corrida em curso e 12 enquadramentos em turbos. Os casos com queda incluem quatro cortes, um deles com a câmera parada, e mais 15 quadros após o corte de um piso ocupado. A decisão interna de pintar ladrilhos alterna custos fixos de 2 e 9 ms.
+
+Cada quadro da candidata com `?worker=1` é comparado com o SHA-256 do RGBA inteiro, a assinatura da simulação e o SHA-256 das poses da v2.7 com física na página. O roteiro também confere os IDs e passos dos cortes e a abertura. A referência da F73 (`9b17200`) usa o mesmo Chromium, duas corridas concordantes da v2.7 por caso e pelo menos cinco aberturas por caso da Maratona na RTX. A prova da Tudo Caro com cortes mantém o canvas de cada tomada desde a abertura até os últimos enquadramentos.
+
+## Desempenho com cortes
+
+As duas pistas rodam com 1.000 bolinhas, câmera seguindo, 1.280 × 720 CSS, DPR 1 e `?worker=1`. O perfil B usa CPU a 4× e o C a 6×, ambos em software. O ganho é a mediana dos cinco deltas relativos à média dos dois controles de cada par. O A/A máximo é a maior diferença relativa observada entre esses controles.
+
+A fita reaplica 18 quadros com relógio fixo de 100 ms, incluindo dois cortes por tomada. Os tempos incluem a leitura de um pixel para sincronizar o desenho. O recorte por quadro com corte usa os índices da própria fita. Na janela, cada tomada roda pelo menos 6,2 s após o aquecimento e confirma pelo menos dois cortes. No perfil B há dois controles novos por par. No perfil C, seis controles intercalam as cinco tomadas da candidata. A corrida pode alcançar mais cortes no mesmo tempo de coleta se avançar mais rápido.
+
+### Fita
+
+| Perfil | Pista | Tempo por quadro, base → candidata | Redução | A/A | Redução nos quadros com corte | A/A nos cortes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| B | Maratona | 86,9 → 85,3 ms | **5,2%** | 4,8% | **27,3%** | 15,3% |
+| B | Tudo Caro | 116,5 → 113,2 ms | 2,2% | 4,7% | 9,7% | 26,6% |
+| C | Maratona | 141,1 → 130,3 ms | **3,2%** | 3,1% | **20,7%** | 15,2% |
+| C | Tudo Caro | 162,9 → 163,5 ms | −1,0% | 9,8% | **10,4%** | 7,5% |
+
+O negrito indica ganho acima do A/A daquele caso. As colunas de tempo usam a mediana de cada lado. A redução usa a mediana das comparações dentro de cada par.
+
+[Fita B](evidencias/fita-b.jsonl.gz) · [Fita C](evidencias/fita-c.jsonl.gz) · [Resumo dos cortes](evidencias/cortes-resumo.jsonl)
+
+## Como repetir
+
+O roteiro fixa o Chromium da bancada, abre o Testar em X11 no Xvfb e serve as árvores Git pelo loopback. O navegador usa CPUs 20–27 em software ou 4–11 na RTX e um escopo com 4 GiB de limite. O Node usa a CPU 28. O executor da F75 verifica `load1 ≤ 60`, reserva a unidade em `~/liderancas/carga.tsv` sob `flock` e remove a linha ao sair. Os cenários de janela, fita e prova bloqueiam requisições externas.
+
+```bash
+tmp_f76=$(mktemp -d /tmp/gude-f76-repetir.XXXXXXXX)
+dir_f76=bancada/sombra-plataforma
+alvo_f76=722f778
+bash "$dir_f76/preparar.sh" "$tmp_f76"
+roteiro_f76="$tmp_f76/bancada/3d-perfil-2"
+
+rodar_f76() {
+  local nome=$1 modo=$2 perfil=$3 ref=$4
+  shift 4
+  systemd-run --user --wait --collect --unit="gude-f76-repetir-$nome" \
+    --working-directory="$PWD" "$@" \
+    -p "StandardOutput=append:$tmp_f76/$nome.jsonl" \
+    -p "StandardError=append:$tmp_f76/$nome.err" \
+    /usr/bin/bash "$roteiro_f76/executar.sh" "$modo" "$perfil" "$tmp_f76" "$ref"
+}
+
+for perfil_f76 in b c; do
+  for modo_f76 in fita janela; do
+    rodar_f76 "$modo_f76-$perfil_f76" "$modo_f76" "$perfil_f76" "$alvo_f76" \
+      --setenv=F75_FILTRO=queda --setenv=F75_PARES=5 --setenv=F75_QUADROS=18 --setenv=F75_MS=6200
+  done
+done
+
+for perfil_f76 in b rtx; do
+  rodar_f76 "prova-$perfil_f76" prova "$perfil_f76" "$alvo_f76" \
+    --setenv="F75_REFERENCIA=$tmp_f76/ref-$perfil_f76.jsonl" \
+    --setenv=F75_PROVA_PISO_OCUPADO=1 --setenv=F75_PROVA_DT=29.125 \
+    --setenv=F75_TAMANHOS=320x239,585x464,911x697,1280x720,1920x1080
+done
+rodar_f76 fisica fisica b HEAD
+
+patch -s -d "$roteiro_f76" -p0 < "$dir_f76/sonda.patch"
+rodar_f76 sonda-sombra sombra b 3d3cd1d
+
+python3 -I "$roteiro_f76/resumir.py" tempo "$tmp_f76"/{fita,janela}-{b,c}.jsonl
+python3 -I "$dir_f76/resumir-cortes.py" "$tmp_f76"/fita-{b,c}.jsonl
+python3 -I "$roteiro_f76/resumir.py" prova "$tmp_f76"/prova-{b,rtx}.jsonl
+```
