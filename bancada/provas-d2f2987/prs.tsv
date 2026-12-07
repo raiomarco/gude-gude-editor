@@ -1,0 +1,16 @@
+PR	branch	candidata	fork	force-push	A/B
+3	pr/queda-sombra	7051bde29c0f41ccf7deb9f534225265b948aaf3	7051bde29c0f41ccf7deb9f534225265b948aaf3	sim	p95 do desenho na Maratona, 1.000 bolinhas, DPR 1. Toda 324,2 → 112,6 ms. Segue 312,8 → 79,0 ms.
+4	pr/codificar	163a3d0708e3b84ec80aba04a6d8e1df04b8a572	163a3d0708e3b84ec80aba04a6d8e1df04b8a572	sim	247,33 → 17,55 ms para gerar o código, redução de 92,9%.
+5	pr/portais	966c28f7ef614d5aa478620cc051dde2804ef846	966c28f7ef614d5aa478620cc051dde2804ef846	sim	10 portais 4,87 → 4,31 ms/passo. 100 portais 7,67 → 4,05 ms/passo, redução de 47,2%. Controle sem portais 4,12 → 4,21 ms/passo.
+6	pr/pas-rapidas	104d7ba530f0e424f86014a722ddd4283a0a5517	e1b018cdef5e61f3cfd697b801fd4ce222dc1c20	não	Roletas 6,056 → 5,976 ms/passo, 1,3% na mediana dos ganhos. A maior diferença ocorreu no primeiro par e a variação do controle foi maior que o efeito dos dois pares seguintes.
+7	pr/leituras-rapier	3e908831a0a4b0969523d48f99e5c2891e14c208	3e908831a0a4b0969523d48f99e5c2891e14c208	sim	Cima1 4,64 → 3,87 ms/passo. Maratona 5,34 → 4,53 ms/passo.
+8	pr/grade-fina	df9080107b82e182fc40aca2e77ba9a895caf81d	df9080107b82e182fc40aca2e77ba9a895caf81d	sim	Maratona. Grade inicial 3.474 → 199 ms e 43,23 → 6,85 MB. Primeiro mundo 3.646 → 362 ms.
+9	pr/preparar-pista	73bbd85a172710256c3738f6415149850a8ad409	73bbd85a172710256c3738f6415149850a8ad409	sim	Maratona. Primeiro mundo 4.490 → 4.516 ms. Segundo mundo 4.511 → 48 ms.
+10	pr/ima-editor	d099734095afe130092f48ff6e79df065b17969e	d099734095afe130092f48ff6e79df065b17969e	sim	4,085 → 0,145 ms por chamada do ímã, redução de 96,5%.
+11	pr/montagem-editor	a422b5fe9602fcb0565bfc64110146c690103e86	a422b5fe9602fcb0565bfc64110146c690103e86	sim	10,42 → 4,08 ms na montagem sem calcular lados, redução de 60,9%.
+12	pr/queda-rampa	47051c9236da1c9b855c5d7e190c5fc2fa2df398	47051c9236da1c9b855c5d7e190c5fc2fa2df398	sim	p95 do desenho na Maratona. Toda 345,6 → 269,1 ms, redução de 22,1%. Segue 280,4 → 288,9 ms, sem ganho neste recorte.
+13	pr/desenho-cache	849d1147261ae7234b9bba40d6ec2b6c989bc8a3	849d1147261ae7234b9bba40d6ec2b6c989bc8a3	sim	Tempo de desenho no simples 13,83 → 0,81 ms/quadro, redução de 94,1%. No 3D 11,94 → 11,97 ms/quadro, dentro da variação.
+14	pr/reuso-editor	93faaa56a8c6d6e32d1021c52c5a99c604955a3c	93faaa56a8c6d6e32d1021c52c5a99c604955a3c	sim	18,4 → 9,8 ms para ler e abrir, redução de 46,7%. Montagens ao abrir 2 → 1 e ao Testar 2 → 0.
+15	pr/queda-ladrilhos	00f64b7f5e5e2a8a3c765afaa686de39af13c87e	48597e85f43da891716b3c777ae5e103b73efa3e	não	p95 do desenho. Toda 311,1 → 316,3 ms. Segue 302,2 → 289,5 ms. Os dois pares deram piora na vista toda e ganhos pequenos seguindo.
+16	pr/diagnostico-testar	7e14183e28515c9a4fe1dd7051522ab324236ea6	7e14183e28515c9a4fe1dd7051522ab324236ea6	sim	Recomeçar durante a carga, 2 → 1 simulações. Sem WebAssembly, 1 → 0 importações do Rapier. Falha de desenho em 3D recupera o simples.
+17	pr/worker-testar	1edac0c17e4404bc5fa09c58087cd1e6f13514d8	1edac0c17e4404bc5fa09c58087cd1e6f13514d8	sim	Trabalho da principal no simples 4,60 → 0,40 ms/quadro, no 3D 6,50 → 2,00 ms/quadro. Os dois modos sustentaram 60 FPS.
