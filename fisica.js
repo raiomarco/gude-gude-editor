@@ -78,8 +78,8 @@ export function sorteador(semente) {
 function dentroDoPoligono(x, y, p) {
   let dentro = false;
   for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    const [xi, yi] = p[i], [xj, yj] = p[j];
-    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dentro = !dentro;
+    const a = p[i], b = p[j], yi = a[1], yj = b[1];
+    if ((yi > y) !== (yj > y) && x < ((b[0] - a[0]) * (y - yi)) / (yj - yi) + a[0]) dentro = !dentro;
   }
   return dentro;
 }
@@ -87,27 +87,39 @@ const CELULA = 120;  // px: a grade para achar a zona de um ponto rápido
 const CELULA_PADRAO = CELULA;
 function montarGrade(zonas, folga = 0, CELULA = CELULA_PADRAO) {
   const grade = new Map();
-  zonas.forEach((z, indice) => {
-    const xs = z.poligono.map((p) => p[0]), ys = z.poligono.map((p) => p[1]);
-    for (let i = Math.floor((Math.min(...xs) - folga) / CELULA); i <= Math.floor((Math.max(...xs) + folga) / CELULA); i++) {
-      for (let j = Math.floor((Math.min(...ys) - folga) / CELULA); j <= Math.floor((Math.max(...ys) + folga) / CELULA); j++) {
-        const k = i * 65536 + j;
-        if (!grade.has(k)) grade.set(k, []);
-        grade.get(k).push(indice);
-      }
+  zonas.forEach(({ poligono }, indice) => {
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    for (const [x, y] of poligono) {
+      x1 = Math.min(x1, x); y1 = Math.min(y1, y);
+      x2 = Math.max(x2, x); y2 = Math.max(y2, y);
     }
+    guardarNaGrade(grade, indice, Math.floor((x1 - folga) / CELULA), Math.floor((y1 - folga) / CELULA),
+      Math.floor((x2 + folga) / CELULA), Math.floor((y2 + folga) / CELULA), 65536);
   });
   return grade;
+}
+// 02/12: mede a caixa uma vez. Cada quadrado recebe os mesmos índices, na mesma ordem.
+function guardarNaGrade(grade, indice, i1, j1, i2, j2, passoDaChave) {
+  for (let i = i1; i <= i2; i++) for (let j = j1; j <= j2; j++) {
+    const k = i * passoDaChave + j, lista = grade.get(k);
+    if (lista) lista.push(indice);
+    else grade.set(k, [indice]);
+  }
 }
 // (o editor: as setas do "Sentido da pista" usam a MESMA regra da física —
 // a mesma zona vence onde duas se cruzam, roleta gira, funil 3D vai para o
 // buraco, salão vai para a saída. Só leitura: não muda a física)
 export function direcoesDaPista(pista) {
-  const sim = { pista, grade: montarGrade(pista.zonas || []) };
+  const dados = dadosDaPista(pista);
+  const sim = { pista, grade: dados.grade ??= montarGrade(pista.zonas || []) };
   return (x, y) => direcaoNoPonto(sim, x, y);
 }
 // A direção da força no ponto (ou null fora de qualquer zona) e a zona
 export function direcaoNoPonto(sim, x, y) {
+  const zona = zonaNoPonto(sim, x, y);
+  return zona ? direcaoDaZona(zona, x, y) : null;
+}
+function zonaNoPonto(sim, x, y) {
   const lista = sim.grade.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA));
   if (!lista) return null;
   let achada = null;
@@ -126,31 +138,30 @@ export function direcaoNoPonto(sim, x, y) {
       }
     }
   }
-  return achada ? direcaoDaZona(achada, x, y) : null;
+  return achada;
 }
-function direcaoDaZona(z, x, y) {
-  if (z.tipo === "arco") {
+function direcaoDaZona(z, x, y, saida = { zona: z, ux: 0, uy: 0 }) {
+  saida.zona = z;
+  if (z.tipo === "arco" || z.tipo === "roleta") {
     const rx = x - z.centro[0], ry = y - z.centro[1], d = Math.hypot(rx, ry) || 1;
-    return { zona: z, ux: (-ry / d) * z.sentido, uy: (rx / d) * z.sentido };
-  }
-  if (z.tipo === "roleta") {
-    const rx = x - z.centro[0], ry = y - z.centro[1], d = Math.hypot(rx, ry) || 1;
-    return { zona: z, ux: (-ry / d) * z.sentido, uy: (rx / d) * z.sentido };
+    saida.ux = (-ry / d) * z.sentido; saida.uy = (rx / d) * z.sentido;
+    return saida;
   }
   if (z.tipo === "funil3d") {
     // FUNIL 3D: a força aponta para o centro (o chão afunda até o buraco)
     const rx = z.centro[0] - x, ry = z.centro[1] - y, d = Math.hypot(rx, ry) || 1;
-    return { zona: z, ux: rx / d, uy: ry / d, r: d };
+    saida.ux = rx / d; saida.uy = ry / d; saida.r = d;
+    return saida;
   }
   if (z.tipo === "saida") {
     // Salão/área: de cada ponto, na direção da SAÍDA (alvo). Com uma direção
     // só para a área toda, o canto do lado de lá da saída vira armadilha
     // (medido: 40 de 300 presas ali); assim, todo ponto "desce" para a boca
     const dx = z.alvo[0] - x, dy = z.alvo[1] - y, d = Math.hypot(dx, dy);
-    if (d > 1) return { zona: z, ux: dx / d, uy: dy / d };
-    return { zona: z, ux: z.dir[0], uy: z.dir[1] };
+    if (d > 1) { saida.ux = dx / d; saida.uy = dy / d; return saida; }
   }
-  return { zona: z, ux: z.dir[0], uy: z.dir[1] };
+  saida.ux = z.dir[0]; saida.uy = z.dir[1];
+  return saida;
 }
 
 // ---------- O piso (onde a bolinha pode estar sem cair) ----------
@@ -188,11 +199,11 @@ export function emCimaDoPiso(sim, x, y) {
 // do passo (2 ms de 6 com 2.000 bolinhas). Uma grade fina guarda as células
 // de LADO px que ficam INTEIRAS dentro de uma zona (e do piso): nelas, a
 // resposta é a mesma em qualquer ponto, então vale direto. Perto de qualquer
-// borda (sem zona ou piso confirmado) faz a conta exata de sempre. O resultado é
+// borda (célula marcada -1/0) faz a conta exata de sempre. O resultado é
 // IDÊNTICO ao de antes (conferido pela assinatura); só fica mais rápido.
 const LADO = 15, MEIA_DIAGONAL = LADO * Math.SQRT1_2 + 0.01;  // (120 é múltiplo de 15: cada célula cai numa só da grade grossa)
 const LADO_DO_BLOCO = CELULA / LADO, CELULAS_POR_BLOCO = LADO_DO_BLOCO ** 2;
-// (03/12) Toda a linha da grade tem o mesmo y. Guarda onde o raio cruza o
+// (02/12) Toda a linha da grade tem o mesmo y. Guarda onde o raio cruza o
 // polígono, com a mesma conta de dentroDoPoligono, e só os segmentos que
 // podem estar perto. Como t vai de 0 a 1, os resíduos em y nas duas
 // pontas limitam o resíduo em qualquer t. Dá folga ao arredondamento
@@ -216,7 +227,7 @@ function dentroNaLinha(x, cortes) {
   return dentro;
 }
 function pertoDoContorno(x, s) {
-  // (03/12) A projeção é a de sempre. Se um dos resíduos sozinho já passa
+  // 02/12: a projeção é a de sempre. Se um dos resíduos sozinho já passa
   // da diagonal, nem precisa do hypot (deixa a mesma folga de arredondamento).
   for (let i = 0; i < s.length; i += 5) {
     const rx = x - s[i], dx = s[i + 1], dy = s[i + 2], ry = s[i + 3];
@@ -241,8 +252,7 @@ function montarCelulas(sim) {
   for (const z of zonas) for (const [x, y] of z.poligono) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); }
   x1 = Math.floor(x1 / LADO) * LADO; y1 = Math.floor(y1 / LADO) * LADO;
   const nx = Math.ceil((x2 - x1) / LADO) + 1, ny = Math.ceil((y2 - y1) / LADO) + 1;
-  // (03/12) Na Maratona, montar a grade caiu de 4,69 s para 276 ms.
-  // A pista na diagonal pode deixar quase toda a caixa vazia.
+  // 02/12: a pista na diagonal pode deixar quase toda a caixa vazia.
   // Guarda um bloco de 8 × 8 só onde a grade grossa tem zona ou piso.
   const coluna0 = Math.floor(x1 / CELULA), linha0 = Math.floor(y1 / CELULA);
   const coluna1 = Math.floor((x1 + (nx - 0.5) * LADO) / CELULA), linha1 = Math.floor((y1 + (ny - 0.5) * LADO) / CELULA);
@@ -264,7 +274,7 @@ function montarCelulas(sim) {
   }
   const valores = new Uint32Array(blocos.size * CELULAS_POR_BLOCO);
   const pisos = sim.pista.pisos, vazio = sim.gradeDosPisos ? 0 : 1;
-  // (03/12) O piso e a zona costumam ser o mesmo polígono. Usam a mesma
+  // 02/12: o piso e a zona costumam ser o mesmo polígono. Usam a mesma
   // conta no centro da célula, cada um com a lista da sua própria grade.
   const indiceDoPoligono = new Map(zonas.map((z, i) => [z.poligono, i]));
   const indicesDosPisos = pisos?.map((p, i) => indiceDoPoligono.get(p) ?? zonas.length + i);
@@ -365,19 +375,19 @@ function classeNoPonto(x, y, poligono) {
 export function criarSimulacao(RAPIER, pista, opcoes = {}) {
   return colocarBolinhas(criarMundo(RAPIER, pista, opcoes), opcoes);
 }
-// (03/12) A pista montada é uma foto do editor. Recomeçar usa a mesma foto;
+
+// 02/12: a pista montada é uma foto do editor. Recomeçar usa a mesma foto;
 // se mexer nos blocos, chega outra. As grades e medidas são só de leitura.
-// Na Maratona, criar o mesmo mundo de novo caiu de 5,13 s para 48 ms.
 const dadosDasPistas = new WeakMap();
 function dadosDaPista(pista) {
   let dados = dadosDasPistas.get(pista);
   if (!dados) {
-    dados = { preparo: null, largada: null };
+    dados = { grade: null, preparo: null, largada: null };
     dadosDasPistas.set(pista, dados);
   }
   return dados;
 }
-function prepararPista(pista) {
+export function prepararPista(pista) {
   const dados = dadosDaPista(pista);
   if (dados.preparo) {
     const { preparo } = dados;
@@ -387,7 +397,7 @@ function prepararPista(pista) {
     }
     return preparo;
   }
-  const grade = montarGrade(pista.zonas || []);
+  const grade = dados.grade ??= montarGrade(pista.zonas || []);
   // A grade dos pisos alcança também quem está na beirada.
   const gradeDosPisos = pista.pisos ? montarGrade(pista.pisos.map((p) => ({ poligono: p })), BEIRADA + 2) : null;
   const gradeDosTurbos = pista.turbos && pista.turbos.length ? montarGrade(pista.turbos) : null;
@@ -439,7 +449,7 @@ export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
   const mundo = new RAPIER.World({ x: 0, y: 0 });
   const sim = { RAPIER, mundo, pista, ajuste: a, semente: null, passos: 0, tempo: 0, largou: false, tempoDaLargada: null,
                 bolinhas: [], chegaram: [], sairam: [], quedas: [], porteira: null, pecas: [],
-                grade: p.grade, gradeDosPisos: p.gradeDosPisos, gradeDosTurbos: p.gradeDosTurbos, gradeDosPortais: p.gradeDosPortais,
+                gradeDosPortais: p.gradeDosPortais, grade: p.grade, gradeDosPisos: p.gradeDosPisos, gradeDosTurbos: p.gradeDosTurbos,
                 gradeDasParedes: p.gradeDasParedes, pontasDasParedes: p.pontasDasParedes, ladoDasParedes: p.ladoDasParedes,
                 narizes: p.narizes, celulas: p.celulas, paredeDaRoleta: p.paredeDaRoleta, canhoes: p.canhoes, funis: p.funis, temPinosNoFunil: p.temPinosNoFunil };
   // Cada mundo põe as peças na MESMA ordem de antes (até os handles importam).
@@ -744,7 +754,59 @@ const CONTATO = RAIO + ESPESSURA / 2;  // centro da bolinha encostada na parede 
 // O resultado é IDÊNTICO ao de antes (mesmas paredes, na mesma ordem).
 const CELULA_DAS_PAREDES = 48;
 function montarGradeDasParedes(paredes) {
-  return montarGrade(paredes.map(([x1, y1, x2, y2]) => ({ poligono: [[x1, y1], [x2, y2]] })), CONTATO + RAMPA.faixa + 1, CELULA_DAS_PAREDES);
+  return gradeDeParedes(paredes, CONTATO + RAMPA.faixa + 1, CELULA_DAS_PAREDES, 65536);
+}
+function copiarGradeDasParedes(grade) {
+  if (grade instanceof Map) return new Map(grade);
+  // A grade esparsa resolve as faixas sob demanda. Cada corrida guarda
+  // apenas as células alteradas, inclusive as que ficaram vazias.
+  const alteradas = new Map();
+  return {
+    get: (chave) => alteradas.has(chave) ? alteradas.get(chave) : grade.get(chave),
+    set: (chave, lista) => alteradas.set(chave, lista),
+    delete: (chave) => alteradas.set(chave, undefined),
+  };
+}
+// 02/12: uma parede comprida na diagonal enchia todos os quadrados da sua
+// caixa. Guarda a faixa de linhas de uma vez por coluna. Ao visitar um
+// quadrado, devolve a lista antiga, inclusive a ordem e as chaves negativas.
+// As faixas só usam linhas que cabem na coluna da chave. Fora desse intervalo,
+// guarda por quadrado para manter as sobreposições de chaves da grade antiga.
+export function gradeDeParedes(paredes, folga, lado, passoDaChave) {
+  const grade = new Map(), faixas = new Map(), meia = Math.floor(passoDaChave / 2);
+  paredes.forEach(([x1, y1, x2, y2], n) => {
+    const i1 = Math.floor((Math.min(x1, x2) - folga) / lado), i2 = Math.floor((Math.max(x1, x2) + folga) / lado);
+    const j1 = Math.floor((Math.min(y1, y2) - folga) / lado), j2 = Math.floor((Math.max(y1, y2) + folga) / lado);
+    if (i2 - i1 < 8 || j2 - j1 < 8 || j1 < -meia || j2 >= passoDaChave - meia) {
+      guardarNaGrade(grade, n, i1, j1, i2, j2, passoDaChave);
+      return;
+    }
+    for (let i = i1; i <= i2; i++) {
+      const lista = faixas.get(i);
+      if (lista) lista.push(j1, j2, n);
+      else faixas.set(i, [j1, j2, n]);
+    }
+  });
+  if (!faixas.size) return grade;
+  const resolvidas = new Map();
+  return {
+    get(chave) {
+      const pronta = resolvidas.get(chave);
+      if (pronta) return pronta;
+      const coluna = Math.floor((chave + meia) / passoDaChave), linhas = faixas.get(coluna);
+      const lista = grade.get(chave);
+      if (!linhas) return lista;
+      const linha = chave - coluna * passoDaChave;
+      let achadas;
+      for (let i = 0; i < linhas.length; i += 3) {
+        if (linha >= linhas[i] && linha <= linhas[i + 1]) (achadas ??= []).push(linhas[i + 2]);
+      }
+      if (!achadas) return lista;
+      const juntas = lista ? lista.concat(achadas).sort((a, b) => a - b) : achadas;
+      resolvidas.set(chave, juntas);
+      return juntas;
+    },
+  };
 }
 function pontasDasParedes(paredes) {
   const a = new Float64Array(paredes.length * 4);
@@ -1082,9 +1144,8 @@ function apertarBotao(sim, u) {
   const q = u.porta >= 0 ? sim.portas[u.porta] : null;
   if (q && !q.caiu && q.inicio === null) q.inicio = sim.passos + 1;
 }
-// (03/12: o passo usa os números na hora, então pode reaproveitar o mesmo
-// objeto para as leituras. Na Maratona com mil bolinhas, 12,04 → 6,44 ms
-// por passo. Com o bundle original, valem os getters do Rapier.)
+// (02/12: o passo usa os números na hora, então pode reaproveitar o mesmo
+// objeto para as leituras. Com o bundle original, valem os getters do Rapier.)
 function velocidadeEm(corpo, alvo) {
   return corpo.velocidadeEm?.(alvo) ?? corpo.linvel();
 }
@@ -1100,6 +1161,9 @@ export function passo(sim) {
   if (sim.funis.length && (FUNIL_3D.freioNoChoque > 0 || FUNIL_3D.choquePerdeGiro)) marcarEncostadasNoFunil(sim);
   for (const r of sim.rotores) { if (r.caiu) continue; r.anterior = r.angulo; r.angulo = r.omega * (sim.passos + 1) * PASSO; r.corpo.setNextKinematicRotation(r.angulo); }
   if (sim.portas.length) moverPortas(sim);
+  // (02/12) A roleta pode virar a direção aqui. Reaproveita um objeto
+  // entre as bolinhas e deixa a direção pública do editor independente.
+  const direcao = { zona: null, ux: 0, uy: 0, r: 0 };
   for (const b of sim.bolinhas) {
     if (!b.viva) continue;
     b.ax = b.x; b.ay = b.y; b.ag = b.g;
@@ -1120,8 +1184,9 @@ export function passo(sim) {
       }
     }
     const zi = sim.celulas ? (celula(sim.celulas, b.x, b.y) >>> 1) - 1 : -1;
-    const d = zi >= 0 ? direcaoDaZona(pista.zonas[zi], b.x, b.y) : direcaoNoPonto(sim, b.x, b.y);
-    if (!d) continue;
+    const zona = zi >= 0 ? pista.zonas[zi] : zonaNoPonto(sim, b.x, b.y);
+    if (!zona) continue;
+    const d = direcaoDaZona(zona, b.x, b.y, direcao);
     if (ESCORREGAR_NO_PINO.ligado && b.parada >= ESCORREGAR_NO_PINO.espera && sim.largou) { escorregarNoPino(sim, b, d); v0 = null; }
     // ROLETA: a força acompanha o giro e, com o tempo lá dentro, vira para a
     // boca de saída (todo o puxão em SEGUNDOS_DA_ROLETA)
@@ -1451,6 +1516,15 @@ export function passo(sim) {
     if (SALTO_DA_PAREDE.ligado && sim.largou) talvezPularAParede(sim, b);
   }
   if (CHOQUE_NO_AR.ligado && sim.canhoes.length > 1) choquesNoAr(sim);
+  // (02/12) Só guarda os clarões que ainda podem aparecer neste quadro.
+  if (sim.choques?.length) {
+    let vencidos = 0;
+    while (vencidos < sim.choques.length && (sim.passos - sim.choques[vencidos].passo) / 60 > DURACAO_DO_CLARAO_DO_CHOQUE) vencidos++;
+    if (vencidos) {
+      sim.choques.copyWithin(0, vencidos);
+      sim.choques.length -= vencidos;
+    }
+  }
 }
 // PORTAL (02/12, pedido do usuário): a bolinha sai do ROSA com a velocidade
 // que tinha (girada da direção do azul para a do rosa) vezes s.velocidade e
@@ -1578,6 +1652,7 @@ export const SALTO_DA_PAREDE = { ligado: true, limite: 12, limiteDaRoleta: 23, a
 // continuam; sem chão, caem. As do mesmo canhão não batem entre si (seria
 // mudar as pistas de 1 canhão). Medido: ~0,04 ms por passo com 2 canhões.
 export const CHOQUE_NO_AR = { ligado: true, quique: 0.6 };
+export const DURACAO_DO_CLARAO_DO_CHOQUE = 0.35;
 // O tiro sai da altura da boca do canhão (px; o desenho usa a mesma)
 export const ELEVACAO_DO_CANHAO = 25;
 // A altura de quem está no ar (px acima do chão), para o desenho e o choque.
@@ -1590,9 +1665,12 @@ export function alturaNoAr(sim, b, fracao = 0) {
     const L = v.livre, h = Math.max(0, L.antes + (L.h - L.antes) * fracao);
     return { h, arco: h, f: Math.min(1, L.f0 + (1 - L.f0) * (sim.passos + fracao - L.desde) / 20) };
   }
-  const f = Math.max(0, Math.min(1, (sim.passos + fracao - v.inicio) / Math.max(1, v.fim - v.inicio)));
+  const f = fracaoDoArco(sim.passos, v, fracao);
   const arco = v.altura * 4 * f * (1 - f);
   return { h: arco + (v.canhao ? ELEVACAO_DO_CANHAO * (1 - f) : 0), arco, f };
+}
+function fracaoDoArco(passos, voo, fracao) {
+  return Math.max(0, Math.min(1, (passos + fracao - voo.inicio) / Math.max(1, voo.fim - voo.inicio)));
 }
 // O PULINHO de quem bateu forte e a parede segurou (só desenho, px acima do chão)
 export const DURACAO_DO_QUIQUE = 20;   // passos
@@ -1716,45 +1794,76 @@ function talvezPularAParede(sim, b) {
   return true;
 }
 // Choque no ar entre bolinhas de canhões diferentes (depois do passo)
-const CHOQUE_GRADE = new Map();
+// (02/12) A lista ligada de cada quadrado usa os índices de quem está no ar.
+// Reaproveita os buffers sem trocar a ordem da bolinha, do quadrado ou do par.
+function buffersDoChoque(n) {
+  return { grade: new Map(), ar: [], proxima: new Int32Array(n), cx: new Float64Array(n), cy: new Float64Array(n),
+    h: new Float64Array(n), f: new Float64Array(n), vx: new Float64Array(n), vy: new Float64Array(n), vz: new Float64Array(n),
+    leitura: { x: 0, y: 0 } };
+}
+function velocidadeNoAr(b, i, passo, porPasso, s) {
+  if (!Number.isNaN(s.vx[i])) return;  // (já leu neste passo; depois do choque sai da lista)
+  const voo = b.voo, D = Math.max(1, voo.fim - voo.inicio), f = (passo - voo.inicio) / D;
+  const v = velocidadeEm(b.corpo, s.leitura);
+  s.vx[i] = v.x * porPasso; s.vy[i] = v.y * porPasso;
+  s.vz[i] = (voo.altura * 4 * (1 - 2 * f) - ELEVACAO_DO_CANHAO) / D;
+}
+function soltarDepoisDoChoque(b, i, nx, ny, nz, k, porPasso, passo, s) {
+  const voo = b.voo, D = Math.max(1, voo.fim - voo.inicio), h = s.h[i];
+  const v = s.leitura;
+  v.x = (s.vx[i] + k * nx) / porPasso; v.y = (s.vy[i] + k * ny) / porPasso;
+  b.corpo.setLinvel(v, true);
+  voo.livre = { h, antes: h, vz: s.vz[i] + k * nz, g: (8 * voo.altura) / (D * D), desde: passo, f0: s.f[i] };
+}
 function choquesNoAr(sim) {
   const Q = CHOQUE_NO_AR, C = RAIO * 2;
-  CHOQUE_GRADE.clear();
-  const ar = [];
+  const n = sim.bolinhas.length;
+  const s = sim.buffersDoChoque && sim.buffersDoChoque.proxima.length >= n
+    ? sim.buffersDoChoque : (sim.buffersDoChoque = buffersDoChoque(n));
+  const { grade, ar, proxima, cx, cy, h, f, vx, vy, vz } = s;
+  ar.length = 0;
+  let primeiro = null, distintos = false;
   for (const b of sim.bolinhas) {
     if (!b.viva || !b.voo || !b.voo.canhao || b.voo.livre) continue;
-    const { h } = alturaNoAr(sim, b);
-    const k = Math.floor(b.x / C) * 65536 + Math.floor(b.y / C);
-    const item = { b, h };
-    ar.push(item);
-    const l = CHOQUE_GRADE.get(k);
-    if (l) l.push(item); else CHOQUE_GRADE.set(k, [item]);
+    primeiro ??= b.voo.canhao;
+    if (b.voo.canhao !== primeiro) distintos = true;
+    ar.push(b);
   }
-  if (ar.length < 2) return;
+  if (!distintos) return;
+  grade.clear();
+  // Enfia pelo começo, de trás para frente: cada lista fica na ordem de ar.
+  for (let a = ar.length - 1; a >= 0; a--) {
+    const b = ar[a], voo = b.voo, fa = fracaoDoArco(sim.passos, voo, 0);
+    f[a] = fa; h[a] = voo.altura * 4 * fa * (1 - fa) + ELEVACAO_DO_CANHAO * (1 - fa);
+    cx[a] = Math.floor(b.x / C); cy[a] = Math.floor(b.y / C);
+    const chave = cx[a] * 65536 + cy[a];
+    proxima[a] = grade.get(chave) ?? -1;
+    grade.set(chave, a);
+    vx[a] = NaN;
+  }
   const porPasso = ESCALA * PASSO;   // (m/s → px por passo)
-  for (const a of ar) {
-    if (a.b.voo.livre) continue;
-    const cx = Math.floor(a.b.x / C), cy = Math.floor(a.b.y / C);
-    for (let i = -1; i <= 1 && !a.b.voo.livre; i++) for (let j = -1; j <= 1 && !a.b.voo.livre; j++) {
-      const l = CHOQUE_GRADE.get((cx + i) * 65536 + cy + j);
-      if (!l) continue;
-      for (const o of l) {
-        if (o === a || o.b.voo.livre || o.b.voo.canhao === a.b.voo.canhao) continue;
-        const dx = a.b.x - o.b.x, dy = a.b.y - o.b.y, dh = a.h - o.h, d = Math.hypot(dx, dy, dh);
+  for (let a = 0; a < ar.length; a++) {
+    const b = ar[a], voo = b.voo;
+    if (voo.livre) continue;
+    for (let i = -1; i <= 1 && !voo.livre; i++) for (let j = -1; j <= 1 && !voo.livre; j++) {
+      for (let o = grade.get((cx[a] + i) * 65536 + cy[a] + j) ?? -1; o !== -1; o = proxima[o]) {
+        const outro = ar[o], vooDoOutro = outro.voo;
+        if (vooDoOutro.livre || vooDoOutro.canhao === voo.canhao) continue;
+        const dx = b.x - outro.x, dy = b.y - outro.y, dh = h[a] - h[o], d = Math.hypot(dx, dy, dh);
         if (d >= C || d < 1e-6) continue;
         // velocidades em px por passo (a de subir/descer vem do arco)
-        const sobe = (v) => { const D = Math.max(1, v.fim - v.inicio), f = (sim.passos - v.inicio) / D; return (v.altura * 4 * (1 - 2 * f) - ELEVACAO_DO_CANHAO) / D; };
-        const la = a.b.corpo.linvel(), lo = o.b.corpo.linvel();
-        const va = [la.x * porPasso, la.y * porPasso, sobe(a.b.voo)], vb = [lo.x * porPasso, lo.y * porPasso, sobe(o.b.voo)];
-        const n = [dx / d, dy / d, dh / d], u = (va[0] - vb[0]) * n[0] + (va[1] - vb[1]) * n[1] + (va[2] - vb[2]) * n[2];
+        velocidadeNoAr(b, a, sim.passos, porPasso, s);
+        velocidadeNoAr(outro, o, sim.passos, porPasso, s);
+        const nx = dx / d, ny = dy / d, nz = dh / d;
+        const u = (vx[a] - vx[o]) * nx + (vy[a] - vy[o]) * ny + (vz[a] - vz[o]) * nz;
         if (u >= 0) continue;   // (já se afastando)
         const k = ((1 + Q.quique) / 2) * u;
-        for (const [it, v, s] of [[a, va, -1], [o, vb, 1]]) {
-          const nv = [v[0] + s * k * n[0], v[1] + s * k * n[1], v[2] + s * k * n[2]], voo = it.b.voo, D = Math.max(1, voo.fim - voo.inicio);
-          it.b.corpo.setLinvel({ x: nv[0] / porPasso, y: nv[1] / porPasso }, true);
-          voo.livre = { h: it.h, antes: it.h, vz: nv[2], g: (8 * voo.altura) / (D * D), desde: sim.passos, f0: alturaNoAr(sim, it.b).f };
-        }
-        (sim.choques || (sim.choques = [])).push({ x: (a.b.x + o.b.x) / 2, y: (a.b.y + o.b.y) / 2, h: (a.h + o.h) / 2, passo: sim.passos, ids: [a.b.id, o.b.id] });
+        soltarDepoisDoChoque(b, a, nx, ny, nz, -1 * k, porPasso, sim.passos, s);
+        soltarDepoisDoChoque(outro, o, nx, ny, nz, 1 * k, porPasso, sim.passos, s);
+        const choque = { x: (b.x + outro.x) / 2, y: (b.y + outro.y) / 2, h: (h[a] + h[o]) / 2, passo: sim.passos, ids: [b.id, outro.id] };
+        (sim.choques || (sim.choques = [])).push(choque);
+        sim.totalDeChoques = (sim.totalDeChoques ?? 0) + 1;
+        sim.aoChoque?.(choque);
         break;
       }
     }
@@ -1787,15 +1896,8 @@ export function derrubarBlocos(sim, ids) {
     sim.grade = new Map(sim.grade);
     if (sim.gradeDosPisos) sim.gradeDosPisos = new Map(sim.gradeDosPisos);
     if (sim.gradeDosTurbos) sim.gradeDosTurbos = new Map(sim.gradeDosTurbos);
-    sim.gradeDasParedes = new Map(sim.gradeDasParedes);
-    if (sim.celulas) {
-      // As coordenadas e os índices são só de leitura. A queda escreve nos vetores.
-      const celulas = { ...sim.celulas };
-      for (const campo of Object.keys(celulas)) {
-        if (ArrayBuffer.isView(celulas[campo])) celulas[campo] = celulas[campo].slice();
-      }
-      sim.celulas = celulas;
-    }
+    sim.gradeDasParedes = copiarGradeDasParedes(sim.gradeDasParedes);
+    if (sim.celulas) sim.celulas = { ...sim.celulas, valores: sim.celulas.valores.slice() };
   }
   for (const id of ids) sim.blocosCaidos.add(id);
   const indices = (lista, de) => { const r = []; lista.forEach((x, i) => { if (cai(de(x, i))) r.push(i); }); return r; };
@@ -1842,10 +1944,11 @@ export function derrubarBlocos(sim, ids) {
       const j1 = Math.max(0, Math.floor((b1 - M - c.y1) / LADO)), j2 = Math.min(c.ny - 1, Math.floor((b2 + M - c.y1) / LADO));
       for (let j = j1; j <= j2; j++) for (let i = i1; i <= i2; i++) {
         const k = indiceDaCelula(c, i, j);
-        if (k < 0 || vista.has(k)) continue;
-        vista.add(k);
+        if (k < 0) continue;
         const valor = c.valores[k];
         if (!(valor & 1) && !dele.has((valor >>> 1) - 1)) continue;
+        if (vista.has(k)) continue;
+        vista.add(k);
         c.valores[k] = 0;
         (sim.celulasPorRefazer || (sim.celulasPorRefazer = [])).push(j * c.nx + i);
       }
