@@ -59,6 +59,17 @@ A comparação inclui todos os bytes RGBA, assinatura da física, poses, passo, 
 
 Os quatro testes de ciclo passaram em software. A página voltou a avançar a física após falha na criação do Worker, falha durante a corrida, Recomeçar com uma resposta pendente e Voltar com uma resposta pendente. [Ciclo](evidencias-f74/ciclo.jsonl)
 
+## Ganho no perfil B
+
+Maratona com 1.000 bolinhas, DPR 1, Chromium com janela, raster em software e CPU do renderizador desacelerada 4× via CDP. Cada modo tem cinco pares A/B e cinco A/A com 5 s nominais por tomada, na ordem alternada da F52. O ritmo é a fração do tempo real que a física avançou. O p95 mede o intervalo entre quadros desenhados.
+
+| Modo | FPS v2.7 → Worker | Ganho pareado | Maior diferença A/A | Pares acima do A/A | Ritmo v2.7 → Worker | p95 v2.7 → Worker |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Simples | 12,18 → 22,81 | +10,64 FPS (+87,4%) | 0,74 FPS | 5/5 | 37,0% → 98,8% | 100,0 → 50,1 ms |
+| 3D | 4,87 → 7,99 | +2,75 FPS (+60,2%) | 0,67 FPS | 5/5 | 14,3% → 53,3% | 200,0 → 150,0 ms |
+
+Cada FPS da tabela é a mediana de um lado do A/B. O ganho é a mediana das diferenças dentro dos pares. O load1 ficou entre 5,06 e 14,78 nas 40 tomadas. [Tomadas de FPS](evidencias-f74/tempo-software.jsonl)
+
 ## Conflitos nos heads locais
 
 Simulação com `git merge-tree --write-tree` nos 15 outros PRs abertos no snapshot local de 05/12/2026 às 03h48. Onze combinam. Os PRs 1, 6 e 15 já conflitam com a v2.7, em `editor.js`, `fisica.js` e `desenho.js`, respectivamente. O PR 16 combina com a v2.7 e conflita em `externo.js` com `b1aacce` e com a F74. [Heads e resultado](evidencias-f74/conflitos.txt)
