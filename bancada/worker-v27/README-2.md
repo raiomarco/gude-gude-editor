@@ -60,8 +60,11 @@ Cima1 e Maratona, 200 e 1.000 bolinhas, Simples e 3D, com e sem queda induzida, 
 | Raster | A/A | Worker ligado | Worker desligado |
 | --- | ---: | ---: | ---: |
 | Software | 2.112/2.112 | 2.112/2.112 | 2.112/2.112 |
+| RTX | 2.112/2.112 | 2.112/2.112 | 2.112/2.112 |
 
 A comparação inclui todos os bytes RGBA, assinatura da física, poses, passo, fração, placar e eventos. Os 16 casos de queda confirmaram o corte e o recuo da previsão. [Matriz em software](evidencias-f74/software.jsonl)
+
+Na RTX, as 32 tomadas da revisão final com Worker rodaram com 200 ms reais entre quadros. Foram comparadas com os controles A/A e desligado da primeira rodada, que repetiram a referência. Um cenário da Maratona ficou sem controle após falha no carregamento da página. Na revalidação, ele teve quatro tomadas novas e passou. [Matriz na RTX](evidencias-f74/rtx.jsonl) · [Controles na RTX](evidencias-f74/controle-rtx.jsonl)
 
 Os quatro testes de ciclo passaram em software. A página voltou a avançar a física após falha na criação do Worker, falha durante a corrida, Recomeçar com uma resposta pendente e Voltar com uma resposta pendente. [Ciclo](evidencias-f74/ciclo.jsonl)
 
