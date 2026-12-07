@@ -1,0 +1,16 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"abrir":{"n":1000},"ms":5273.700000047684,"passos":1,"quadros":16,"fps":3.0339230520991585,"ritmo":0.0031603365126032902,"p95":833.2999999999993,"erro":false,"pausou":true,"intervaloReal":0}
+    at Object.tempos [as tempo] (file:///tmp/gude-f74.TKPbOVwx/run/final-software/medir.mjs:241:11)
+    at async file:///tmp/gude-f74.TKPbOVwx/run/final-software/medir.mjs:352:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.13.1

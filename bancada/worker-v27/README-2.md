@@ -79,6 +79,8 @@ Maratona com 1.000 bolinhas, DPR 1, Chromium com janela, raster em software e CP
 
 Cada FPS da tabela é a mediana de um lado do A/B. O ganho é a mediana das diferenças dentro dos pares. O load1 ficou entre 5,06 e 14,78 nas 40 tomadas. [Tomadas de FPS](evidencias-f74/tempo-software.jsonl)
 
+Na medição da revisão final, o load1 chegou a 99,11 durante o 3D. A v2.7 pausou por lentidão e a bancada abortou essa série. As 20 tomadas do Simples já estavam completas. A repetição usa só o 3D. [Série interrompida](evidencias-f74/tempo-carga-alta.jsonl) · [Saída da interrupção](evidencias-f74/tempo-carga-alta.txt)
+
 ## Conflitos nos heads locais
 
 Simulação com `git merge-tree --write-tree` nos 15 outros PRs abertos no snapshot local de 05/12/2026 às 03h48. Onze combinam. Os PRs 1, 6 e 15 já conflitam com a v2.7, em `editor.js`, `fisica.js` e `desenho.js`, respectivamente. O PR 16 combina com a v2.7 e conflita em `externo.js` com `b1aacce` e com a F74. [Heads e resultado](evidencias-f74/conflitos.txt)
