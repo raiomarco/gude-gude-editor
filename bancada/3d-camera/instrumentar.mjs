@@ -135,6 +135,11 @@ export function usarWorkerNaFita(texto) {
   const encenarQueda = { derrubarBlocos: (_, ids) => { cortePendente = motor.derrubarBlocos(ids); } };
 `);
   return texto.replace("F.largar(sim);", 'if (!await motor.largar()) throw Error("O Worker não largou");\n  const seguir = prepararCamera(p);')
+    .replace("function reproduzirQuadros(tomadas, rodada) {", "function reproduzirQuadros(tomadas, rodada, limite = fita.length) {")
+    .replace("for (const [i, quadro] of fita.entries())", "for (const [i, quadro] of fita.slice(0, limite).entries())")
+    .replace("window.f40Entrelaçar = (ids, rodada) => {", "window.f40Entrelaçar = (ids, rodada, aquecerCurto) => {")
+    .replace("return reproduzirQuadros(tomadas, rodada);",
+      "return reproduzirQuadros(tomadas, rodada, aquecerCurto ? cobertura.aquecimento + 3 : undefined);")
     .replace("fita.push({ cam, queda, estado, grade, aquecendo: i < 0, agora: 1800 + passoRelogio * (1000 / 60) });", `
       const agora = 1800 + passoRelogio * ${cadencia};
       fita.push({ cam: seguir(sim, cam, agora), queda, estado, grade, aquecendo: i < 0, agora });

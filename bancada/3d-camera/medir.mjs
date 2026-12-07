@@ -177,8 +177,10 @@ async function fita(browser, caso) {
     }
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: taxa });
     for (let par = sondas.length ? 1 : 0; par <= Number(process.env.F72_PARES ?? 5); par++) {
-      const tomadas = await pagina.evaluate(({ ids, par }) => f40Entrelaçar(ids, par), { ids, par });
-      for (const medida of tomadas) assert.equal(medida.quadrosMs.length, opcoes.quadros);
+      const aquecerCurto = par === 0 && perfil === "c";
+      const tomadas = await pagina.evaluate(({ ids, par, aquecerCurto }) =>
+        f40Entrelaçar(ids, par, aquecerCurto), { ids, par, aquecerCurto });
+      for (const medida of tomadas) assert.equal(medida.quadrosMs.length, aquecerCurto ? 3 : opcoes.quadros);
       assert.deepEqual(erros, []);
       if (par) emitir({ tipo: "tomada", caso, par, config, ids, tomadas, bases: await contarBases(), carga: loadavg()[0] });
     }
