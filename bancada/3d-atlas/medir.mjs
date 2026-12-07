@@ -36,6 +36,12 @@ const emitir = d => console.log(JSON.stringify({ modo, perfil, ...d }));
 
 function substituirTrechoDoDesenho(texto, sonda) {
   const original = ler(v27, "desenho.js").toString();
+  function trocar(fonte, inicio, fim) {
+    const de = fonte.indexOf(inicio), ate = fonte.indexOf(fim, de);
+    const a = original.indexOf(inicio), b = original.indexOf(fim, a);
+    assert(de >= 0 && ate > de && a >= 0 && b > a, sonda);
+    return fonte.slice(0, de) + original.slice(a, b) + fonte.slice(ate);
+  }
   if (sonda === "desenho-v27") return original;
   if (sonda === "piso-v27") {
     const trecho = "const caminho = caminhoDoPisoDoLadrilho(cacheDoPiso, pisos);";
@@ -45,9 +51,19 @@ function substituirTrechoDoDesenho(texto, sonda) {
   if (sonda === "postes-tudo-v27") {
     return substituirTrechoDoDesenho(substituirTrechoDoDesenho(texto, "postes-v27"), "postes-laco-v27");
   }
-  if (sonda === "canhao-v27") {
+  if (["canhao-v27", "quadro-v27"].includes(sonda)) {
     const cego = original.slice(original.indexOf("const SO_PINTA"), original.indexOf("function recorteDaTela("));
     texto = texto.replace("function recorteDaTela(", cego + "function recorteDaTela(");
+  }
+  if (sonda === "pincel-v27" || sonda === "quadro-v27") {
+    texto = trocar(texto, "function desenharRotor(", "// CANHÃO (refeito em 28/11");
+    if (sonda === "quadro-v27") return trocar(texto, "export function desenharQuadro(", "// A PLATAFORMA (tudo o que");
+    texto = substituirTrechoDoDesenho(texto, "canhao-v27");
+    texto = trocar(texto, "  for (const c of pista.canhoes || []) {", "// PORTAL: o lado de trás");
+    texto = trocar(texto, "const rotores = sim.rotores || []", "// BUMPER e CAIXA: as laterais");
+    const topo = /^  rotores\.forEach\(.*"topo".*$/m;
+    assert.match(texto, topo); assert.match(original, topo);
+    return texto.replace(topo, original.match(topo)[0]);
   }
   const [inicio, fim] = {
     "atlas-v27": ["function atlasDasBolinhas(", "// TURBO: o mesmo visual"],
@@ -57,12 +73,7 @@ function substituirTrechoDoDesenho(texto, sonda) {
     "plataforma-v27": ["function desenharPlataforma(", "// ---------- LADRILHOS"],
     "canhao-v27": ["// CANHÃO: o cano por cima", "// CHOQUE NO AR: o pulso leve"],
   }[sonda];
-  const trocar = (fonte, substituto) => {
-    const de = fonte.indexOf(inicio), ate = fonte.indexOf(fim, de);
-    assert(de >= 0 && ate > de, sonda);
-    return substituto === undefined ? fonte.slice(de, ate) : fonte.slice(0, de) + substituto + fonte.slice(ate);
-  };
-  return trocar(texto, trocar(original));
+  return trocar(texto, inicio, fim);
 }
 
 const servidor = createServer((req, res) => {
