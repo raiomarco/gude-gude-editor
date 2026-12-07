@@ -83,6 +83,8 @@ Cada quadro compara o SHA-256 de todo o RGBA, o SHA-256 das poses e a assinatura
 
 A RTX confirmou o Canvas 2D e o raster acelerados. A Tudo Caro com cortes passou nos 900 quadros das dez configurações nesse backend. O patch de aplicação ficou em `desenho.js`. [Software](evidencias/prova-b.jsonl.gz) · [RTX](evidencias/prova-rtx.jsonl.gz) · [Resumo](evidencias/prova-resumo.jsonl)
 
+A bateria longa na CPU 28 repetiu as 43 referências históricas de física em Node, incluindo pistas de estresse e quedas. [Assinaturas](evidencias/fisica-node.log.gz)
+
 ## Desempenho contra `3d3cd1d`
 
 Os ensaios usam `?worker=1`, 1.000 bolinhas, câmera seguindo, DPR 1 e 1.280 × 720 CSS. O perfil C usa CDP a 6×. A fita reaplica 18 quadros e mede o desenho mais a sincronização por leitura de um pixel.
@@ -139,6 +141,11 @@ rodar_f75() {
 
 rodar_f75 sondas fita b 3d3cd1d --setenv=F75_PARES=3 \
   --setenv=F75_SONDAS=cenario,sombra-plataforma,ladrilhos,copia,rampa,montagem-atlas
+rodar_f75 sondas-2 fita b 3d3cd1d --setenv=F75_PARES=2 \
+  --setenv=F75_SONDAS=plataforma,sombra-piso,borrado-queda,queda,pintar-bolinhas,sombra-bolinhas,topos-postes
+rodar_f75 sondas-3 fita b 3d3cd1d --setenv=F75_PARES=2 \
+  --setenv=F75_SONDAS=turbos,portais,rotores,canhoes-corpo,bolinhas-caindo
+rodar_f75 trace perfil b 3d3cd1d --setenv=F75_SKIA=1 --setenv=F75_MS=8500
 for perfil_f75 in b rtx; do
   git show "9b17200:bancada/3d-atlas/evidencias/prova-$perfil_f75.jsonl.gz" |
     gzip -dc > "$tmp_f75/referencia-$perfil_f75.jsonl"
@@ -154,7 +161,10 @@ for modo_f75 in fita janela; do
   done
 done
 
-python3 -I bancada/3d-perfil-2/resumir.py sondas "$tmp_f75/sondas.jsonl"
+rodar_f75 fisica fisica b HEAD
+
+python3 -I bancada/3d-perfil-2/resumir.py sondas "$tmp_f75"/sondas{,-2,-3}.jsonl
+python3 -I bancada/3d-perfil-2/resumir.py perfil "$tmp_f75/trace.jsonl"
 python3 -I bancada/3d-perfil-2/resumir.py prova "$tmp_f75"/prova-{b,rtx}.jsonl
 python3 -I bancada/3d-perfil-2/resumir.py tempo "$tmp_f75"/{fita,janela}-{b,c}.jsonl
 ```
