@@ -1,0 +1,2 @@
+{"modo":"malha","perfil":"b","tipo":"ambiente","taxa":4,"canvas":"disabled_software","raster":"disabled_software","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)","memory":"4294967296","base":"2e26feb","v27":"0741412","candidata":"1434640","cpus":"20-27","cpuNode":28,"chromium":"159.0.8154.6","node":"v26.13.1","data":"2026-12-07T10:13:11.559Z"}
+{"modo":"malha","perfil":"b","tipo":"malha","copias":16560,"parciais":274,"repinturas":182,"divergencias":[]}
