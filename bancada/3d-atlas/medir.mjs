@@ -170,7 +170,7 @@ async function emPagina(browser, id, caso, medir, somenteAbertura = modo === "ab
   let workers = 0;
   pagina.on("pageerror", erro => erros.push(erro.message));
   pagina.on("worker", () => workers++);
-  const worker = !id.startsWith("v27");
+  const worker = !id.startsWith("v27") && !process.env.F73_SEM_WORKER?.split(",").includes(id);
   try {
     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
     await context.addInitScript(relogio, modo === "prova" || somenteAbertura);
