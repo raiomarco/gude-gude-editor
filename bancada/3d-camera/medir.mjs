@@ -172,10 +172,11 @@ async function fita(browser, caso) {
 async function prova(browser, caso) {
   const originais = [];
   // O carregamento da Maratona na RTX já variou na F65.
-  let minimo = gpu && caso.pista === "cima4" ? 5 : 2;
+  let minimo = Math.max(Number(process.env.F72_REPRODUCOES_V27 ?? 2),
+    gpu && caso.pista === "cima4" ? 5 : 2);
   while (originais.length < minimo) {
     originais.push(await emPagina(browser, "v27", caso, provar));
-    if (originais.at(-1).abertura !== originais[0].abertura) minimo = 5;
+    if (originais.at(-1).abertura !== originais[0].abertura) minimo = Math.max(5, minimo);
   }
   const controle = await emPagina(browser, "base", caso, provar);
   const alvo = await emPagina(browser, "candidata", caso, provar);
