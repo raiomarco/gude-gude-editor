@@ -123,3 +123,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 47. (feito, F70b: publicado na otimizado e na página; PR não recomendado) Recorte dos turbos: integração na otimizado e na página, e rascunho de PR sobre a v2.7 se couber.
 48. (feito, F71/F71b: publicado) Testar simples com a câmera seguindo a corrida no PC fraco (o ganho da F70b vale só com a câmera parada): perfil e alvo acima de 15%, limite de 3 h.
 49. (feito, F72/F72b: publicado) Testar 3D com a câmera seguindo no PC fraco com Worker: perfil do Skia e alvo acima de 15%, com imagem idêntica, limite de 3 h.
+50. (em voo, F73) Atlas dos ladrilhos no 3D sem queda com a câmera seguindo (38–42% do quadro no PC fraco): sondas e corte com imagem idêntica, limite de 3 h.
