@@ -55,7 +55,7 @@ function substituirTrechoDoDesenho(texto, sonda) {
   if (sonda === "postes-tudo-v27") {
     return substituirTrechoDoDesenho(substituirTrechoDoDesenho(texto, "postes-v27"), "postes-laco-v27");
   }
-  if (["canhao-v27", "quadro-v27"].includes(sonda)) {
+  if (["canhao-v27", "quadro-v27"].includes(sonda) && !texto.includes("function pincelCego(")) {
     const cego = original.slice(original.indexOf("const SO_PINTA"), original.indexOf("function recorteDaTela("));
     texto = texto.replace("function recorteDaTela(", cego + "function recorteDaTela(");
   }
