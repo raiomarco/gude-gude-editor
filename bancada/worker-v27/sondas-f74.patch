@@ -15,9 +15,25 @@
 +      texto = texto.replace("function quadro(agora)", "async function quadro(agora)")
 +        .replace("try { desenharQuadroDoTeste(agora);", "if (teste.sim?.largou) await new Promise(ok => setTimeout(ok, 1)); try { desenharQuadroDoTeste(agora);");
 +    }
-@@ -74,0 +89 @@
+@@ -74,0 +89,17 @@
 +    if (process.env.F74_VARIANTE === "limpar") sonda = "limpar-quadro";
-@@ -184 +199 @@
++    const limpezaComEspera = "if (d.queda && d.limparSuperficie) ctx.clearRect(0, 0, w, h);";
++    const variante = process.env.F74_VARIANTE;
++    if (variante === "pre") {
++      assert(texto.includes(limpezaComEspera));
++      texto = texto.replace(limpezaComEspera,
++        "if (!sim.largou || (d.queda && d.limparSuperficie)) ctx.clearRect(0, 0, w, h);");
++    }
++    if (variante === "primeiro") {
++      assert(texto.includes(limpezaComEspera));
++      texto = texto.replace(limpezaComEspera,
++        "if (!d.f74Comecou || (d.queda && d.limparSuperficie)) ctx.clearRect(0, 0, w, h); d.f74Comecou = true;");
++    }
++    if (variante === "so-pre") {
++      assert(texto.includes(limpezaComEspera));
++      texto = texto.replace(limpezaComEspera, "if (!sim.largou) ctx.clearRect(0, 0, w, h);");
++    }
+@@ -184 +215 @@
 -      if (process.env.F73_DIAGNOSTICO_QUADRO) {
 +      if (process.env.F73_DIAGNOSTICO_QUADRO || process.env.F74_HISTORICO) {
 --- a/medir.mjs

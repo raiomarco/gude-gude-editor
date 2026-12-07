@@ -47,7 +47,7 @@ Foram 90 quadros 3D por combinação, com três quadros antes da largada, câmer
 | RTX | 900/900 | 900/900 | 10/10 por modo |
 | Software | 900/900 | 900/900 | 10/10 por modo |
 
-Na RTX, a candidata passou também nos dois tamanhos em DPR 2 onde a F73b encontrou a divergência. As assinaturas da física e as poses coincidiram em todos os quadros dos dois perfis. O A/A gravado da v2.7 estava estável nesses cenários, incluindo a abertura. [Tomadas na RTX](evidencias-f74/queda-rtx.jsonl.gz) · [Tomadas em software](evidencias-f74/queda-b.jsonl.gz)
+Na RTX, a revisão final com Worker passou também nos dois tamanhos em DPR 2 onde a F73b encontrou a divergência. O A/A gravado da v2.7 estava estável nesses cenários, incluindo a abertura. As tomadas com Worker desligado vêm da primeira rodada. A condição de limpeza é falsa nesse caminho em ambas as revisões. [RTX com a revisão final](evidencias-f74/queda-final-rtx.jsonl.gz) · [Primeira rodada RTX](evidencias-f74/queda-rtx.jsonl.gz) · [Primeira rodada em software](evidencias-f74/queda-b.jsonl.gz)
 
 ## Conferência independente da física
 
@@ -96,6 +96,8 @@ systemd-run --user --wait --collect --unit=gude-f74-repro-f52 \
   "$PWD/bancada/worker-v27/executar-2.sh" rtx pixel "$saida_f74/rtx" "$sha_f74"
 ```
 
+Para repetir a revalidação com A/A e Worker desligado gravados, passe `--setenv="F74_CONTROLES=$PWD/bancada/worker-v27/evidencias-f74/controle-rtx.jsonl"` à unidade. Quando faltar um cenário no arquivo de controle, o lançador roda as quatro tomadas desse cenário.
+
 Para a Tudo Caro, use a fita e as referências estáveis da F73. O perfil `b` roda a prova em software. A candidata com o sufixo `:pagina` abre com a física síncrona.
 
 ```bash
@@ -115,4 +117,4 @@ systemd-run --user --wait --collect --unit="gude-f74-repro-queda-$perfil_f74" \
   prova "$perfil_f74" "$saida_f74" "$sha_f74" tudo-caro-queda
 ```
 
-O patch de bancada aplica sobre o diretório extraído com `patch -p1`. Para o histórico, fixe o tamanho em 1.280 × 720, use `F73_DPRS=2`, `F74_HISTORICO=1`, `F73_DIAGNOSTICO_CAMINHOS=1` e `F73_CANDIDATAS=0741412,b1aacce,b1aacce:pagina`. Para as sondas causais, use `F73_CANDIDATAS=0741412:tarefa,b1aacce:raf,b1aacce:limpar` sem a instrumentação de comandos. [Patch das sondas](sondas-f74.patch)
+O patch de bancada aplica sobre o diretório extraído com `patch -d "$saida_f74/bancada/3d-atlas" -p1 < bancada/worker-v27/sondas-f74.patch`. Para o histórico, fixe o tamanho em 1.280 × 720, use `F73_DPRS=2`, `F74_HISTORICO=1`, `F73_DIAGNOSTICO_CAMINHOS=1` e `F73_CANDIDATAS=0741412,b1aacce,b1aacce:pagina`. Para as sondas causais, use `F73_CANDIDATAS=0741412:tarefa,b1aacce:raf,b1aacce:limpar` sem a instrumentação de comandos. As sondas da abertura 3D usam `F73_CANDIDATAS=85bcb91:pre,85bcb91:primeiro,130fb73,85bcb91:so-pre`. [Patch das sondas](sondas-f74.patch)
