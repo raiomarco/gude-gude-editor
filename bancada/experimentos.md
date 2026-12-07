@@ -131,3 +131,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 51. (feito, F74: SHA 9c5ccc2 pronto para o PR 17) PR 17 (b1aacce) diverge no quadro 78 da Tudo Caro na RTX (composição acelerada dependente do histórico): correção limpa sobre a v2.7, provas e texto.
 52. (feito, F75: marginal; achou a sombra da plataforma) Novo perfil com sondas do 3D no PC fraco depois do borrado e do atlas: novo maior custo e corte com imagem idêntica, limite de 3 h.
 53. (em voo, F76) Sombra da plataforma nas cenas com cortes (43–47% da CPU com janela no PC fraco): corte com imagem idêntica, limite de 3 h.
+54. (em voo, R5) RODADA v2.9 (Felps a174470, 07/12 18:38: arte.js, botão e porta, rampa com contraMaximo): bancada-2.9 com referências novas, PRs e rascunhos rebaseados em `v29/*` com provas. Depois: otimizado-2.9 e página v2.9.
