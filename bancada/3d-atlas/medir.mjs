@@ -35,9 +35,14 @@ const ler = (ref, caminho) => execFileSync("git", ["show", ref + ":" + caminho],
 const emitir = d => console.log(JSON.stringify({ modo, perfil, ...d }));
 
 function substituirTrechoDoDesenho(texto, sonda) {
+  if (sonda === "postes-tudo-v27") {
+    return substituirTrechoDoDesenho(substituirTrechoDoDesenho(texto, "postes-v27"), "postes-laco-v27");
+  }
   const [inicio, fim] = {
     "atlas-v27": ["function atlasDasBolinhas(", "// TURBO: o mesmo visual"],
     "turbo-v27": ["function turboNoChao(", "// AS SETAS DO TURBO"],
+    "postes-v27": ["function topoDoPoste(", "// ---------- Um quadro"],
+    "postes-laco-v27": ["const [qx, qy] = alto(v.poste)", "rotores.forEach((r, i)"],
   }[sonda];
   const trocar = (fonte, substituto) => {
     const de = fonte.indexOf(inicio), ate = fonte.indexOf(fim, de);
@@ -69,7 +74,7 @@ const servidor = createServer((req, res) => {
         if (["externo.js", "desenho.js", "teste-no-worker.js", "teste-worker.js", "bolinhas.js"].includes(arquivo)) {
           let sonda = id.startsWith("sonda-") ? id.slice(6) : id === "candidata" ? process.env.F73_SONDA :
             id === "extra" ? process.env.F73_SONDA_EXTRA : id === "base" && modo === "perfil" ? process.env.F73_SONDA_BASE : undefined;
-          if (arquivo === "desenho.js" && ["atlas-v27", "turbo-v27"].includes(sonda)) {
+          if (arquivo === "desenho.js" && sonda?.endsWith("-v27")) {
             corpo = substituirTrechoDoDesenho(corpo.toString(), sonda);
             sonda = undefined;
           }
