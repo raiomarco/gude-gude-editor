@@ -1,5 +1,7 @@
 # F75 · Ladrilhos custam de 36,5% a 39,3% no Testar 3D
 
+O recorte ficou em `fix/otimizado-3d-perfil-2` (`4e07459)). Na fita, quatro das oito medianas superaram o A/A, com ganhos de 3,7% a 9,6%. Em janela, as medianas ficaram dentro do A/A. O código do ramo de correção tem o mesmo `desenho.js` do protótipo `c7d8e5e`, provado em 6.600 quadros.
+
 Bancada de 07/12/2026 no surge. A versão medida foi `3d3cd1d` (`otimizado-2.7`), com `?worker=1`, 1.000 bolinhas, câmera seguindo a frente da corrida, DPR 1 e 1.280 × 720 CSS. O controle visual e físico foi a v2.7 (`0741412`).
 
 ## Perfil B
@@ -16,6 +18,21 @@ Bancada de 07/12/2026 no surge. A versão medida foi `3d3cd1d` (`otimizado-2.7`)
 | Base, ms por quadro | 68,9 | 76,3 | 100,3 | 98,2 |
 
 [Tomadas dos três pares](evidencias/sondas-b-principais.jsonl.gz) · [Resumo das sondas](evidencias/sondas-b-principais-resumo.jsonl)
+
+### Trace em janela
+
+O trace descreve onde a CPU trabalhou em uma tomada em janela por cenário, com pelo menos 8,5 s de coleta no perfil B. O denominador inclui renderizador, composição e raster. O Worker tem uma coluna de tempo própria.
+
+| Trecho ou métrica | Maratona | Maratona com queda | Tudo Caro | Tudo Caro com queda |
+| --- | ---: | ---: | ---: | ---: |
+| Ladrilhos, CPU | 49,8% | 28,0% | 9,6% | 12,1% |
+| Sombra da plataforma, CPU | 0,1% | **43,4%** | 0,1% | **47,2%** |
+| Commit do renderizador, CPU | 28,2% | 8,2% | 33,0% | 6,2% |
+| Eventos da categoria Skia, CPU inclusiva | 27,8% | 20,6% | 28,1% | 17,8% |
+| Worker, CPU por quadro | 30,5 ms | 95,1 ms | 48,6 ms | 128,0 ms |
+| Quadros completos | 98 | 28 | 83 | 22 |
+
+Com cortes, o trace concentra o custo síncrono na sombra da plataforma. A chamada de cópia pode sincronizar o borrado pendente. A fita quantifica a retirada dos comandos em uma sequência fixa, que distribui os cortes pelos quadros gravados. [Resumo](evidencias/perfil-janela-b-resumo.jsonl) · [Tomadas](evidencias/perfil-janela-b.jsonl.gz)
 
 ## Como os custos foram atribuídos
 
