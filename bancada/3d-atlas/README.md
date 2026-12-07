@@ -1,4 +1,6 @@
-# F73 · A montagem concentra o custo do atlas das bolinhas
+# F73 · Pintar menos células reduz em 39% a 41% o tempo por quadro na fita
+
+O protótipo venceu os cinco pares da fita e da janela em B e C nas duas pistas. Ficou em `spike/3d-atlas` porque três quadros da Tudo Caro na RTX ainda divergem da v2.7. As três diferenças já ocorrem no controle `2e26feb`.
 
 O atlas cria 640 células por tamanho. Na fita sem queda, a câmera que segue a frente da corrida usou uma célula por quadro na Maratona e cinco na Tudo Caro. O protótipo pinta as células pedidas e suas vizinhas no raster de software.
 
@@ -60,6 +62,10 @@ Na RTX 4090 Laptop, o Chromium confirmou `2d_canvas` e `rasterization` acelerado
 As 40 aberturas da candidata coincidiram com a v2.7. Na abertura da Maratona a 585 × 464 e DPR 2, o controle `2e26feb` apresentou um hash diferente das cinco aberturas da v2.7. Esse quadro ainda está no Simples e antecede a criação do atlas. A ocorrência ficou na evidência da matriz.
 
 No quadro 67, a repetição confirmou três pixels com diferença máxima de um nível por canal. Eles cobrem o canhão do bloco 121 e a parede junto a ele. Restaurar o atlas, os turbos, os postes e a montagem do piso da v2.7 em sondas separadas manteve a mesma divergência. [Pixels](evidencias/quadro-67.json) · [Atlas e turbos](evidencias/isola-quadro.jsonl.gz) · [Postes](evidencias/isola-postes.jsonl.gz) · [Piso](evidencias/isola-piso.jsonl.gz)
+
+Omitir o canhão do bloco 121 nos dois lados zerou esse quadro. Repor o laço do canhão da v2.7 deixou um pixel diferente. Repor também as chamadas do pouso zerou os três pixels. O teste continuou divergindo no quadro 78 com cortes, então a correção de canhões ficou como experimento local. [Canhão](evidencias/isola-canhao.jsonl.gz) · [Omissão](evidencias/isola-omissao.jsonl.gz) · [Pouso](evidencias/isola-pincel-partes.jsonl.gz)
+
+No quadro 78 a 1.280 × 720 e DPR 2, a diferença ocupou 288 pixels, com variação de até um nível por canal. Ela persistiu usando `desenho.js` inteiro da v2.7 com `?worker=1`. Com física na página, o quadro coincidiu nos dois desenhadores. Os hashes da geometria montada também coincidiram. A origem exata no caminho do Worker ficou em aberto. [Pixels](evidencias/quadro-78.json) · [Desenho da v2.7](evidencias/isola-queda-repeticao.jsonl.gz) · [Física na página](evidencias/isola-worker.jsonl.gz) · [Geometria](evidencias/geometria.jsonl)
 
 ## Desempenho contra `2e26feb`
 
