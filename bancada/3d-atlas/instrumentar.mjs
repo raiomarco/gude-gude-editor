@@ -70,6 +70,12 @@ export function instrumentar(arquivo, texto, modo, sonda) {
     }
   } else if (arquivo === "desenho.js") {
     if (modo === "malha") texto += "\nexport { atlasDasBolinhas };\n";
+    if (sonda === "limpar-quadro") {
+      const fundo = "ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);";
+      const condicao = process.env.F73_LIMPAR_QUADRO ? "if (window.f69.limparQuadro) " : "";
+      texto = antes(texto, fundo, condicao + "ctx.clearRect(0, 0, w, h);");
+      sonda = undefined;
+    }
     if (sonda) {
       const copiaDoAtlas = /ctx\.drawImage\(atlas\.canvas, [\s\S]*?atlas\.lado \* esc\);/;
       if (["uma-copia", "snapshot-atlas", "fora-da-vista", "copia-sem-filtro", "contagem"].includes(sonda)) {

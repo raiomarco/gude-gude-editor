@@ -1,0 +1,71 @@
+{"modo":"prova","perfil":"rtx","tipo":"ambiente","taxa":1,"canvas":"enabled","raster":"enabled","renderer":"ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.70.6.0)","memory":"4294967296","base":"2e26feb","v27":"0741412","candidata":"96ccda2","cpus":"4-11","cpuNode":28,"chromium":"159.0.8154.6","node":"v26.13.1","data":"2026-12-07T12:30:48.026Z"}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"96ccda2"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,67,68,69,70,71,72,73,74],"fisica":[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,67,68,69,70,71,72,73,74],"fisica":[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"erro","caso":{"pista":"tudo-caro","queda":true,"dpr":1,"nome":"tudo-caro-queda-1","w":1280,"h":720},"ref":"96ccda2","erro":"Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'has')\n    at cortar (eval at evaluate (:311:30), <anonymous>:43:33)\n    at async provar (eval at evaluate (:311:30), <anonymous>:90:9)\n    at async <anonymous>:337:30","causa":""}
+{"modo":"prova","perfil":"rtx","tipo":"erro","caso":{"pista":"tudo-caro","queda":true,"dpr":2,"nome":"tudo-caro-queda-2","w":1280,"h":720},"ref":"96ccda2","erro":"Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'has')\n    at cortar (eval at evaluate (:311:30), <anonymous>:43:33)\n    at async provar (eval at evaluate (:311:30), <anonymous>:90:9)\n    at async <anonymous>:337:30","causa":""}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"2e26feb"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[67],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-1","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-2","quadros":90,"rgba":[78],"fisica":[],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"c8ea9c0"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[67],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-1","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-2","quadros":90,"rgba":[78],"fisica":[],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"7a3a1d5"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,67,68,69,70,71,72,73,74],"fisica":[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,67,68,69,70,71,72,73,74],"fisica":[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"erro","caso":{"pista":"tudo-caro","queda":true,"dpr":1,"nome":"tudo-caro-queda-1","w":1280,"h":720},"ref":"7a3a1d5","erro":"Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'has')\n    at cortar (eval at evaluate (:311:30), <anonymous>:43:33)\n    at async provar (eval at evaluate (:311:30), <anonymous>:90:9)\n    at async <anonymous>:337:30","causa":""}
+{"modo":"prova","perfil":"rtx","tipo":"erro","caso":{"pista":"tudo-caro","queda":true,"dpr":2,"nome":"tudo-caro-queda-2","w":1280,"h":720},"ref":"7a3a1d5","erro":"Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'has')\n    at cortar (eval at evaluate (:311:30), <anonymous>:43:33)\n    at async provar (eval at evaluate (:311:30), <anonymous>:90:9)\n    at async <anonymous>:337:30","causa":""}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"1677e30","semWorker":"candidata"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[67],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-1","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-2","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"59fd0f2"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74],"fisica":[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74],"fisica":[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"erro","caso":{"pista":"tudo-caro","queda":true,"dpr":1,"nome":"tudo-caro-queda-1","w":1280,"h":720},"ref":"59fd0f2","erro":"Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'has')\n    at cortar (eval at evaluate (:311:30), <anonymous>:43:33)\n    at async provar (eval at evaluate (:311:30), <anonymous>:90:9)\n    at async <anonymous>:337:30","causa":""}
+{"modo":"prova","perfil":"rtx","tipo":"erro","caso":{"pista":"tudo-caro","queda":true,"dpr":2,"nome":"tudo-caro-queda-2","w":1280,"h":720},"ref":"59fd0f2","erro":"Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'has')\n    at cortar (eval at evaluate (:311:30), <anonymous>:43:33)\n    at async provar (eval at evaluate (:311:30), <anonymous>:90:9)\n    at async <anonymous>:337:30","causa":""}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"59fd0f2:pagina","semWorker":"candidata"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-1","quadros":90,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-2","quadros":90,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89],"fisica":[],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"96ccda2:pagina","semWorker":"candidata"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,67,68,69,71],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,67,68,69,71,72],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-1","quadros":90,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,26,27,50,51,52,53,54,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,79,82,83,84,86],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-2","quadros":90,"rgba":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,26,27,28,29,31,32,50,51,56,57,58,60,61,62,63,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,82,83,84,86,87],"fisica":[],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"c346370","semWorker":"candidata"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[67],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-1","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-2","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"b1aacce"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-1","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-2","quadros":90,"rgba":[78],"fisica":[],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"fb3eb13","semWorker":"candidata"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[67],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-1","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-2","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"0ec5ed5","semWorker":"candidata"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-1","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-2","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"5334890","semWorker":"candidata"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-1","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-2","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"modo":"prova","perfil":"rtx","tipo":"candidata","ref":"94d51fd","semWorker":"candidata"}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-1","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-normal-2","quadros":75,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-1","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}
+{"tipo":"revalidacao","caso":"tudo-caro-queda-2","quadros":90,"rgba":[],"fisica":[],"aberturaIgual":true}

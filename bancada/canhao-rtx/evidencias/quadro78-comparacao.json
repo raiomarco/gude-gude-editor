@@ -1,0 +1,97 @@
+{
+  "eventos": {
+    "bumpers": {
+      "identico": true,
+      "hashes": [
+        "d02c7e935ae8a8983dc4487ab0340da7bb351994f70d8d6eee19905c88b54882",
+        "d02c7e935ae8a8983dc4487ab0340da7bb351994f70d8d6eee19905c88b54882"
+      ]
+    },
+    "caches": {
+      "identico": true,
+      "hashes": [
+        "5521c191c55852314e799093d151ae482fabeba0e9f32cb5c791f4156747737c",
+        "5521c191c55852314e799093d151ae482fabeba0e9f32cb5c791f4156747737c"
+      ]
+    },
+    "caidos": {
+      "identico": true,
+      "hashes": [
+        "b1b2f3be0b8c12435b1ed718d56291229a6ff9bfaaea27bcd7520c807ab42640",
+        "b1b2f3be0b8c12435b1ed718d56291229a6ff9bfaaea27bcd7520c807ab42640"
+      ]
+    },
+    "caixas": {
+      "identico": true,
+      "hashes": [
+        "40a3c0919129fab7a2598802adde550c323efdec9ed45ebf77166f816c671a21",
+        "40a3c0919129fab7a2598802adde550c323efdec9ed45ebf77166f816c671a21"
+      ]
+    },
+    "choque": {
+      "identico": false,
+      "hashes": [
+        "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ]
+    },
+    "grade": {
+      "identico": true,
+      "hashes": [
+        "a47fea030f00eb16d13445d13b4ca44da6c480643569de96a9ec07bdde2a24b0",
+        "a47fea030f00eb16d13445d13b4ca44da6c480643569de96a9ec07bdde2a24b0"
+      ]
+    },
+    "morte": {
+      "identico": false,
+      "hashes": [
+        "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ]
+    },
+    "pedacos": {
+      "identico": false,
+      "hashes": [
+        "0684ac0eefc6c5ea52adbbe6bc3ce288f2da74c886e90ea5966800d6b71bba2a",
+        "4deed2231fd56a2e85cffded53d362d8022dba0387acec9d929d61140a574bda"
+      ]
+    },
+    "queda": {
+      "identico": true,
+      "hashes": [
+        "172ccf4d3d257fe3aaa50eea66d24061de228710e43335f606e3044d4aa7a84d",
+        "172ccf4d3d257fe3aaa50eea66d24061de228710e43335f606e3044d4aa7a84d"
+      ]
+    },
+    "rotores": {
+      "identico": true,
+      "hashes": [
+        "7677efc9cfb7c207d3e14da4888995f6c31dcc2a7f537831b1d1aeb1e0615841",
+        "7677efc9cfb7c207d3e14da4888995f6c31dcc2a7f537831b1d1aeb1e0615841"
+      ]
+    },
+    "voos": {
+      "identico": false,
+      "hashes": [
+        "d9b4f1a83be48e5d459a7310cecdaa138ac8c52ec55030969f715ed4c5065e0a",
+        "3355906eb6784067d73f5d0f16f263e1f9277c9ab9d566fd0e3cc9852fd5efd7"
+      ]
+    }
+  },
+  "comandos": {
+    "contagens": [
+      9081,
+      9081
+    ],
+    "diferencas": 0,
+    "amostras": []
+  },
+  "imagens": {
+    "contagens": [
+      25,
+      25
+    ],
+    "diferencas": 0,
+    "amostras": []
+  }
+}

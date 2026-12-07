@@ -173,7 +173,8 @@ async function emPagina(browser, id, caso, medir, somenteAbertura = modo === "ab
   const worker = !id.startsWith("v27") && !process.env.F73_SEM_WORKER?.split(",").includes(id);
   try {
     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
-    await context.addInitScript(relogio, modo === "prova" || somenteAbertura);
+    await context.addInitScript(relogio, { fixo: modo === "prova" || somenteAbertura,
+      caminhos: process.env.F73_DIAGNOSTICO_CAMINHOS === "1" });
     const endereco = origem + "/" + id + "/index.html" + (worker ? "?worker=1" : "");
     for (let tentativa = 0; ; tentativa++) {
       try {
@@ -205,7 +206,9 @@ async function emPagina(browser, id, caso, medir, somenteAbertura = modo === "ab
       corteOcupado: process.env.F73_PROVA_PISO_OCUPADO === "1", dt: Number(process.env.F73_PROVA_DT) || undefined,
       capturar: process.env.F73_CAPTURAR ? Number(process.env.F73_CAPTURAR) : undefined,
       diagnostico: process.env.F73_DIAGNOSTICO_QUADRO ? Number(process.env.F73_DIAGNOSTICO_QUADRO) : undefined,
-      imagens: process.env.F73_DIAGNOSTICO_IMAGENS === "1" });
+      imagens: process.env.F73_DIAGNOSTICO_IMAGENS === "1",
+      leituras: process.env.F73_LEITURAS_QUADRO ? Number(process.env.F73_LEITURAS_QUADRO) : undefined,
+      limparQuadro: process.env.F73_LIMPAR_QUADRO ? Number(process.env.F73_LIMPAR_QUADRO) : undefined });
     if (r.captura) {
       writeFileSync(join(process.env.TMPDIR, `${id}-${copias[id]}-${worker ? "worker" : "pagina"}-${caso.nome}-${caso.w}x${caso.h}.png`), Buffer.from(r.captura, "base64"));
       delete r.captura;
@@ -356,7 +359,8 @@ async function revalidar(browser, caso) {
     const nome = `${copias.candidata}-${caso.nome}-${process.env.F73_SEM_WORKER?.includes("candidata") ? "pagina" : "worker"}`;
     writeFileSync(join(process.env.TMPDIR, `diagnostico-${nome}.json`), JSON.stringify(alvo.diagnostico));
   }
-  emitir({ tipo: "revalidacao", caso, quadros: hashes.length, abertura: alvo.abertura, aberturaIgual, rgba, fisica, hashes });
+  emitir({ tipo: "revalidacao", caso, quadros: hashes.length, abertura: alvo.abertura, aberturaIgual, rgba, fisica, hashes,
+    leituras: alvo.leituras });
   return aberturaIgual && !rgba.length && !fisica.length;
 }
 

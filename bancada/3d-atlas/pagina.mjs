@@ -1,7 +1,40 @@
-export function relogio(fixo) {
+export function relogio({ fixo, caminhos }) {
   const semente = 123456789;
   Math.random = () => (semente - 100000000 + .25) / 4194967295;
   if (!fixo) return;
+  if (caminhos) {
+    const marcas = new WeakMap();
+    window.f73MarcasDeCaminho = marcas;
+    const enfileirar = (objeto, dados) => {
+      const anterior = marcas.get(objeto) ?? [2166136261, 0];
+      const texto = JSON.stringify(dados);
+      let [h, n] = anterior;
+      for (let i = 0; i < texto.length; i++) h = Math.imul(h ^ texto.charCodeAt(i), 16777619);
+      marcas.set(objeto, [h, n + 1]);
+    };
+    const normalizar = valor => marcas.get(valor) ?? (valor instanceof DOMMatrixReadOnly
+      ? Array.from(valor.toFloat64Array()) : valor);
+    const Original = Path2D;
+    window.Path2D = new Proxy(Original, {
+      construct(classe, args) {
+        const caminho = Reflect.construct(classe, args);
+        enfileirar(caminho, args.map(normalizar));
+        return caminho;
+      },
+    });
+    for (const nome of ["addPath", "closePath", "moveTo", "lineTo", "bezierCurveTo", "quadraticCurveTo", "arc", "arcTo", "ellipse", "rect", "roundRect"]) {
+      const executar = Original.prototype[nome];
+      Original.prototype[nome] = function (...args) {
+        enfileirar(this, [nome, ...args.map(normalizar)]);
+        return Reflect.apply(executar, this, args);
+      };
+    }
+    const addColorStop = CanvasGradient.prototype.addColorStop;
+    CanvasGradient.prototype.addColorStop = function (...args) {
+      enfileirar(this, args);
+      return Reflect.apply(addColorStop, this, args);
+    };
+  }
   let agora = 1000, id = 0;
   let fila = new Map();
   performance.now = () => agora;
@@ -133,7 +166,7 @@ export async function janela({ ms, queda, perfil }) {
     pausou: Boolean(teste.pausouSozinho), erro: Boolean(teste.erro), atlas: window.f73Atlas };
 }
 
-export async function provar({ worker, queda, corteOcupado, dt, capturar, diagnostico, imagens }) {
+export async function provar({ worker, queda, corteOcupado, dt, capturar, diagnostico, imagens, leituras, limparQuadro }) {
   function blocoComBolinhas(teste, B) {
     const { sim, pista } = teste;
     const ocupacao = new Map();
@@ -162,7 +195,7 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar, diagno
   const ctx = copia.getContext("2d", { willReadFrequently: true });
   const hash = async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)).toHex();
   const quadros = [], cortes = [];
-  let retrato, quedasAntesDoCorteOcupado, captura, canhao, diagnosticoDoQuadro, imagensDoQuadro;
+  let retrato, quedasAntesDoCorteOcupado, captura, canhao, diagnosticoDoQuadro, imagensDoQuadro, leiturasDoQuadro;
   f69.quadro = (agora, sim, fracao) => { retrato = { agora, passo: sim.passos, fracao }; };
   const esperar = async condicao => {
     const inicio = Date.now();
@@ -182,17 +215,26 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar, diagno
         if (!imagensDoQuadro.has(valor)) imagensDoQuadro.set(valor, imagensDoQuadro.size);
         return [valor.constructor.name, valor.width, valor.height, imagensDoQuadro.get(valor)];
       }
-      return valor.constructor.name;
+      const marca = window.f73MarcasDeCaminho?.get(valor);
+      return marca ? [valor.constructor.name, ...marca] : valor.constructor.name;
     };
     diagnosticoDoQuadro = {
       comandos,
+      pincel: Object.fromEntries(["globalAlpha", "globalCompositeOperation", "filter", "imageSmoothingEnabled",
+        "imageSmoothingQuality", "fillStyle", "strokeStyle", "lineWidth", "lineCap", "lineJoin", "shadowBlur",
+        "shadowColor"].map(nome => [nome, argumentos(ctx[nome])])),
       eventos: JSON.parse(JSON.stringify({
         caidos: [...(sim.blocosCaidos ?? [])], grade: [...(sim.gradeDosPisos ?? [])],
-        queda: sim.quedas, morte: sim.mortes, choque: sim.choques, pedacos: sim.pedacos.map(p => ({ ...p, corpo: !!p.corpo })),
+        queda: sim.quedas, morte: sim.mortes, choque: sim.choques,
+        pedacos: sim.pedacos.map(({ corpo, forma, x, y, ax, ay, g, inicio, cai, caiu, sumiu }) =>
+          ({ corpo: !!corpo, forma, x, y, ax, ay, g, inicio, cai, caiu, sumiu })),
         caixas: sim.caixas.map(p => [!!p.caiu, p.quebrou]),
         bumpers: sim.bumpers.map(p => [!!p.caiu, p.batida]),
         rotores: sim.rotores.map(p => [!!p.caiu, p.angulo, p.anterior]),
-        voos: sim.bolinhas.filter(b => b.voo).map(b => [b.id, { ...b.voo, canhao: b.voo.canhao?.bloco }]),
+        voos: sim.bolinhas.filter(b => b.voo).map(({ id, voo }) => {
+          const { canhao, portal, azul, ...dados } = voo;
+          return [id, dados, canhao?.bloco, portal?.bloco, azul?.bloco];
+        }),
         caches: [d.ladrilhos?.size, d.ladrilhosFixos?.size, [...(d.semBlocos ?? [])], [...(d.fotos?.keys() ?? [])]],
       })),
     };
@@ -226,9 +268,12 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar, diagno
   async function quadro(fase, dt) {
     retrato = null;
     if (capturar !== undefined) window.f73Canhao = null;
+    if (limparQuadro !== undefined) f69.limparQuadro = quadros.length === limparQuadro;
     f69.gastoDosLadrilhos = quadros.length % 16 < 8 ? 2 : 9;
     await window.f69Quadro(dt);
-    if (!retrato || teste.erro || teste.modo !== "3d") throw Error("O quadro fixo não foi desenhado");
+    if (!retrato || teste.erro || teste.modo !== "3d") {
+      throw Error(`O quadro fixo ${quadros.length} não foi desenhado. ${$$("teste-situacao").textContent}`);
+    }
     const sim = teste.sim, assinatura = worker ? sim.provaF69 : f69.F.assinatura(sim);
     if (!assinatura) throw Error("Sem assinatura da física");
     ctx.globalCompositeOperation = "copy";
@@ -249,6 +294,20 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar, diagno
         diagnosticoDoQuadro.imagens.push({ id, largura: imagem.width, altura: imagem.height,
           hash: await hash(leitura.getImageData(0, 0, imagem.width, imagem.height).data) });
       }
+    }
+    if (quadros.length === leituras) {
+      const largura = tela.width, altura = tela.height;
+      const lerCopia = () => {
+        ctx.drawImage(tela, 0, 0);
+        return hash(ctx.getImageData(0, 0, largura, altura).data);
+      };
+      const aposTarefa = await new Promise(ok => setTimeout(() => ok(lerCopia()), 0));
+      const bitmap = await createImageBitmap(tela);
+      ctx.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      const porBitmap = await hash(ctx.getImageData(0, 0, largura, altura).data);
+      const direto = await hash(tela.getContext("2d").getImageData(0, 0, largura, altura).data);
+      leiturasDoQuadro = { rgba, aposTarefa, porBitmap, direto, aposDireto: await lerCopia() };
     }
     const poses = new Float64Array(sim.bolinhas.flatMap(b =>
       [b.id, b.x, b.y, b.ax, b.ay, b.g, b.ag, +b.viva, +b.chegou]));
@@ -316,7 +375,7 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar, diagno
       await quadro("turbo de perto", 17.125);
     }
   }
-  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao, diagnostico: diagnosticoDoQuadro };
+  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao, diagnostico: diagnosticoDoQuadro, leituras: leiturasDoQuadro };
 }
 
 export async function malhaDoAtlas() {

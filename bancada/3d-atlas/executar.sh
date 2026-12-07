@@ -39,9 +39,10 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 if [[ $modo == fisica ]]; then
   ref=${1:?Informe o commit presente neste checkout}
-  [[ $(git rev-parse "$ref") == "$(git rev-parse HEAD)" ]]
+  arvore=${F73_ARVORE_FISICA:-$PWD}
+  [[ $(git rev-parse "$ref") == "$(git -C "$arvore" rev-parse HEAD)" ]]
   for sufixo in '' -extra -estresse -queda; do
-    taskset -c 28 node bancada/conferir.mjs comparar "$PWD" "bancada/referencia-d2f2987$sufixo.json"
+    taskset -c 28 node bancada/conferir.mjs comparar "$arvore" "bancada/referencia-d2f2987$sufixo.json"
   done
   exit
 fi
