@@ -1,0 +1,75 @@
+--- medir.mjs
++++ medir.mjs
+@@ -61,6 +61,7 @@
+         if (["externo.js", "desenho.js", "teste-no-worker.js", "teste-worker.js", "bolinhas.js"].includes(arquivo)) {
+           const sonda = id.startsWith("sonda-") ? id.slice(6) : id === "candidata" ? process.env.F75_SONDA : undefined;
+           corpo = instrumentar(arquivo, corpo.toString(), modo === "pixel" ? "fita" : modo, sonda);
++          if (modo === "sombra" && arquivo === "desenho.js") corpo += "\nexport { tirarBlocoDoDesenho };\n";
+         }
+       }
+       cache.set(url, corpo);
+@@ -311,7 +312,63 @@
+   assert.equal(memory, "4294967296");
+   emitir({ tipo: "ambiente", taxa, canvas, raster, renderer, memory, base, v27, candidata, alternativas,
+     cpus: process.env.F75_CPUS, cpuNode: 28, chromium: browser.version(), node: process.version, data: new Date().toISOString() });
+-  if (modo === "perfil") {
++  if (modo === "sombra") {
++    const pagina = await browser.newPage();
++    await pagina.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
++    await pagina.goto(origem);
++    for (const [nome, ids] of [["cima4", [72, 279, 278, 241, 277]], ["tudo-caro", [85, 130, 129, 73, 131]]]) {
++      const resultados = await pagina.evaluate(async ({ nome, ids }) => {
++        const { PISTAS_OFICIAIS, montarPista } = await import("/base/blocos.js");
++        const lados = await Promise.all([import("/base/desenho.js"), import("/candidata/desenho.js")]);
++        const definicao = PISTAS_OFICIAIS[nome] ?? await fetch("/apoio/pistas-estresse/tudo-caro.json").then(r => r.json());
++        const { ok, pista } = montarPista(definicao, { quantas: 1000 });
++        if (!ok) throw Error("Pista inválida");
++        const donos = [...new Set(pista.blocoDoPiso)].filter(Number.isInteger);
++        const pontos = Array.from({ length: 40 }, (_, i) => donos[Math.floor(i * (donos.length - 1) / 39)]);
++        const cortes = [...new Set([...ids, ...pontos])];
++        const saida = [];
++        const baseVisual = { tema: pista.tema };
++        const visualAlternativo = { ...baseVisual, plataforma: 78, lateral: -0.4, luz: 227 };
++        for (const [visual, opcoes] of [["padrao", baseVisual], ["alternativo", visualAlternativo]]) {
++          const desenhos = lados.map(D => D.criarDesenho(pista, opcoes));
++          const telas = desenhos.map(d => d.sombraDaPlataforma.canvas);
++          const { width, height } = telas[0];
++          const copia = new OffscreenCanvas(width, height).getContext("2d", { willReadFrequently: true });
++          copia.globalCompositeOperation = "copy";
++          for (const tela of telas) {
++            copia.drawImage(tela, 0, 0);
++            copia.getImageData(0, 0, 1, 1);
++          }
++          for (const [i, id] of cortes.entries()) {
++            const medir = k => {
++              const inicio = performance.now();
++              lados[k].tirarBlocoDoDesenho(desenhos[k], id, 1, 1, null, false);
++              const aposCorte = performance.now();
++              copia.drawImage(telas[k], 0, 0);
++              const fim = performance.now();
++              const rgba = copia.getImageData(0, 0, width, height).data;
++              return { rgba, corteMs: aposCorte - inicio, copiaMs: fim - aposCorte };
++            };
++            const leituras = Array.from({ length: 2 });
++            for (const lado of i % 2 ? [1, 0] : [0, 1]) leituras[lado] = medir(lado);
++            const [a, b] = leituras;
++            const iguais = new Uint32Array(a.rgba.buffer), nova = new Uint32Array(b.rgba.buffer);
++            let pixelsDiferentes = 0, primeiro = null;
++            for (let j = 0; j < iguais.length; j++) {
++              if (iguais[j] === nova[j]) continue;
++              if (++pixelsDiferentes === 1) primeiro = { x: j % width, y: Math.floor(j / width), a: iguais[j], b: nova[j] };
++            }
++            const tempos = Object.fromEntries(leituras.map(({ corteMs, copiaMs }, k) => [k ? "candidata" : "base", { corteMs, copiaMs }]));
++            saida.push({ visual, id, width, height, pixelsDiferentes, primeiro, tempos });
++          }
++          desenhos.forEach((d, i) => lados[i].liberarDesenho(d));
++        }
++        return saida;
++      }, { nome, ids });
++      for (const r of resultados) emitir({ tipo: "sombra", pista: nome, ...r });
++    }
++    await pagina.close();
++  } else if (modo === "perfil") {
+     for (const caso of casos) emitir({ tipo: "tomada", caso, ...await emPagina(browser, "base", caso, janela) });
+   } else if (modo === "janela") {
+     assert(candidata);

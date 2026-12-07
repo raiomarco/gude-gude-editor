@@ -26,6 +26,8 @@ Na rodada ampliada, a faixa vertical repetiu o RGBA bruto nos 32 cortes da Marat
 
 No bloco 85 da v2.7, o preenchimento e o primeiro traço repetiram o alfa com a faixa vertical. A diferença apareceu no terceiro passo, o traço de largura `3 × raio`. [Isolamento dos três passos](evidencias/sonda-passos.jsonl.gz)
 
+O protótipo de máscara (`613875a`) separa a cobertura da geometria do filtro. O preenchimento e cada traço são rasterizados sem filtro, nas coordenadas e na superfície originais. Cada máscara é copiada a 1:1 em uma caixa local com folga, com o mesmo `blur()` e `destination-out` da v2.7. Os três passos continuam separados e na mesma ordem. Nos sete cortes isolados, essa variante repetiu o alfa, inclusive no bloco 85 da Tudo Caro e no bloco 72 da Maratona. Borrar a máscara inteira antes de copiá-la também repetiu o alfa e conservou o custo da área grande. Converter os caminhos para coordenadas de tela antecipadamente mudou o alfa. [Comparação das máscaras](evidencias/sonda-mascara.jsonl.gz)
+
 ## Prova de RGBA e física
 
 A matriz reaplica a cadência da F75 em 320 × 239, 585 × 464, 911 × 697, 1.280 × 720 e 1.920 × 1.080 CSS, em DPR 1 e 2, na Maratona e na Tudo Caro. Cada caso inclui a porteira, 48 quadros seguindo a corrida a 29,125 ms, 12 de câmera parada com a corrida em curso e 12 enquadramentos em turbos. Os casos com queda incluem quatro cortes, um deles com a câmera parada, e mais 15 quadros após o corte de um piso ocupado. A decisão interna de pintar ladrilhos alterna custos fixos de 2 e 9 ms.
