@@ -1601,13 +1601,12 @@ function coberturaDoLadrilho(d, janela, escala) {
   const { caixas, buscar } = d.indiceDaCobertura ??= indiceDaCoberturaDosLadrilhos(d);
   const perto = buscar(janela, margem, () => true);
   if (!perto.length) return null;
-  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  let x2 = -Infinity, y2 = -Infinity;
   for (const i of perto) {
     const c = caixas[i];
-    x1 = Math.min(x1, c.x1); y1 = Math.min(y1, c.y1);
     x2 = Math.max(x2, c.x2); y2 = Math.max(y2, c.y2);
   }
-  return { x1: x1 - margem, y1: y1 - margem, x2: x2 + margem, y2: y2 + margem };
+  return { x2: x2 + margem, y2: y2 + margem };
 }
 
 function ladrilho(d, k, i, j, dpr, fazer) {
