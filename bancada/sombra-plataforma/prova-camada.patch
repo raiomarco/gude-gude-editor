@@ -8,7 +8,7 @@
          }
        }
        cache.set(url, corpo);
-@@ -311,7 +312,63 @@
+@@ -311,7 +312,64 @@
    assert.equal(memory, "4294967296");
    emitir({ tipo: "ambiente", taxa, canvas, raster, renderer, memory, base, v27, candidata, alternativas,
      cpus: process.env.F75_CPUS, cpuNode: 28, chromium: browser.version(), node: process.version, data: new Date().toISOString() });
@@ -60,7 +60,8 @@
 +              if (++pixelsDiferentes === 1) primeiro = { x: j % width, y: Math.floor(j / width), a: iguais[j], b: nova[j] };
 +            }
 +            const tempos = Object.fromEntries(leituras.map(({ corteMs, copiaMs }, k) => [k ? "candidata" : "base", { corteMs, copiaMs }]));
-+            saida.push({ visual, id, width, height, pixelsDiferentes, primeiro, tempos });
++            saida.push({ visual, id, width, height, pixelsDiferentes, primeiro, tempos,
++              mascara: Boolean(desenhos[1].sombraDaPlataforma.mascara) });
 +          }
 +          desenhos.forEach((d, i) => lados[i].liberarDesenho(d));
 +        }
