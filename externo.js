@@ -541,18 +541,13 @@ async function desenharQuadroDoWorker(agora) {
   motor.adiantar();
   medirLentidao(performance.now() - inicio);
   if (width !== tela.width || height !== tela.height) return;
-  if (modo === "3d") {
-    // Depois de uma espera do Worker, o raster acelerado pode compor sobre
-    // um histórico diferente. Limpa desde o primeiro quadro 3D da rodada.
-    ctx.resetTransform();
-    ctx.clearRect(0, 0, width, height);
-  }
   pintarQuadroDoTeste(sim, agora, cam, modo);
 }
 function pintarQuadroDoTeste(sim, agora, cam, modo) {
   const fracao = teste.acumulado / PASSO, dpr = Math.min(2, window.devicePixelRatio || 1);
   if (modo === "3d") {
     if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
+    teste.desenho.limparSuperficie = !!teste.motor;
     desenharQuadro(teste.desenho, ctx, cam, tela.width, tela.height, dpr, sim, fracao, agora);
   } else desenharSimples(sim, fracao, dpr, agora, cam);
   desenharBandeirasDoTeste(sim, dpr, cam);

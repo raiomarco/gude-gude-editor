@@ -769,6 +769,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   }
   // O cenário (o chão da sala, lá embaixo)
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // Com a física no Worker, a espera entre quadros pode mudar a composição
+  // acelerada. Limpa a superfície aqui, depois de preparar o reuso dos ladrilhos.
+  if (d.limparSuperficie) ctx.clearRect(0, 0, w, h);
   // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
   ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);
   const z = cam.zoom * dpr;
