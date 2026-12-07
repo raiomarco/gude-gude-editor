@@ -1772,6 +1772,17 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
     const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera;
     const raio = 8 + v.plataforma * 0.35;
     g.save();
+    if (usaRasterDeCobertura(sp.canvas.ownerDocument)) {
+      // Conserva a origem e a folga do borrado. O recorte muda a resposta
+      // de outros rasters, que continuam com a camada inteira.
+      const margem = Math.ceil((Math.max(BEIRADA, raio * 1.5) + raio * 6) * s) + 2;
+      const x = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
+      const y = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
+      const recorte = new Path2D();
+      recorte.rect(0, 0, Math.max(0, x), Math.max(0, y));
+      g.resetTransform();
+      g.clip(recorte);
+    }
     g.setTransform(s, 0, 0, s, -sp.x0 * s, -sp.y0 * s);
     g.globalCompositeOperation = "destination-out";
     g.filter = `blur(${(raio * s).toFixed(2)}px)`;
