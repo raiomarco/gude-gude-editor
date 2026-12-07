@@ -24,6 +24,7 @@ import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, l
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
 import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
+import { usaRasterDeCobertura } from "./raster.js";
 import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { CORES } from "./bolinhas.js";
 // (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
@@ -632,34 +633,6 @@ function regioesDosTurbos(turbos, z, tx, ty, largura, altura) {
 }
 
 const basesDoSimples = new WeakMap();
-const rasterDeCobertura = new WeakMap();
-
-// Nesse raster, a composição intermediária já está resolvida em pixels.
-// Outros backends podem alterar o RGBA ao copiar o fundo para outra superfície.
-function usaRasterDeCobertura(documento) {
-  if (rasterDeCobertura.has(documento)) return rasterDeCobertura.get(documento);
-  const tela = documento.createElement("canvas");
-  tela.width = 340; tela.height = 32;
-  const g = tela.getContext("2d");
-  const copia = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
-  function alfa(retanguloRemoto) {
-    g.reset();
-    const p = new Path2D("M 2.125 4.125 L 5.25 24.5 L 25 24.5 L 25 4.125 Z");
-    p.rect(290, 23, 5, 1.25);
-    if (retanguloRemoto) p.rect(200, 8.25, 10, 1.25);
-    g.clip(p);
-    g.fillRect(0, 0, 30, 30);
-    copia.globalCompositeOperation = "copy";
-    copia.drawImage(tela, 2, 9, 1, 1, 0, 0, 1, 1);
-    return copia.getImageData(0, 0, 1, 1).data[3];
-  }
-  // A variação de alfa com um contorno distante identifica o raster de software
-  // verificado na bancada. Sem essa assinatura, usa o desenho direto.
-  const conhecido = !!(g?.reset && copia && alfa(false) === 12 && alfa(true) === 16);
-  rasterDeCobertura.set(documento, conhecido);
-  return conhecido;
-}
-
 function prepararBaseFixa(ctx, p, paleta, camadas, z, tx, ty) {
   if (ctx.globalAlpha !== 1 || !ctx.imageSmoothingEnabled || ctx.imageSmoothingQuality !== "low") return null;
   const { width: w, height: h, ownerDocument: documento } = ctx.canvas;

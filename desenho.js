@@ -29,6 +29,7 @@ const TUNEL_DO_PORTAL = PORTAL.tunel;
 export const PUXAO_DA_BOCA = 0.25;
 const CHOQUE_DESTAQUES = 8, CHOQUE_ALFA_COMUNS = 0.7, CHOQUE_ADIANTE = 8;
 import { TEMAS, TEMA_PADRAO } from "./temas.js";
+import { usaRasterDeCobertura } from "./raster.js";
 import { adesivoDaSkin, adesivosDeImagem, brilhoDeSub, luzDaBolinha } from "./bolinhas.js";
 const RAIO_DO_BRILHO = 2.2;   // o brilho da skin 5 em volta da bolinha (× o raio; era 3 até 02/12, o usuário pediu menor)
 
@@ -929,7 +930,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     else ctx.drawImage(sc.canvas, x + sc.x0 * esc, y + sc.y0 * esc, sc.w * esc, sc.h * esc);
   }
   const pulso = 0.6 + 0.4 * Math.sin(agora / 250), [bx, by] = alto(RAIO);
-  const atlas = d.direto ? null : atlasDasBolinhas(d, z);
+  const atlas = d.direto ? null : atlasDasBolinhas(d, z, vivas, fracao, v.giro);
   // FUNIL 3D: quem acabou de chegar no buraco afunda nele e some
   for (const b of caindoNoBuraco) {
     const f = b.tubo.funil, t = Math.min(1, (sim.passos + fracao - b.tubo.inicio) / 16), [hx, hy] = alto(-14 * t);
@@ -2017,42 +2018,86 @@ function anguloDaBolinha(b, fracao, giro) {
   return b.ag + dg * fracao;
 }
 const quadroDaBolinha = a => ((Math.round((a / (2 * Math.PI)) * GIROS) % GIROS) + GIROS) % GIROS;
-function atlasDasBolinhas(d, z) {
-  const s = Math.ceil(RAIO * 2 * z) + 2;
-  if (s > 48) return null;
-  const chave = `${s}|${Object.keys(adesivosDeImagem).sort().join(",")}`;
-  if (d.atlas && d.atlas.chave === chave) return d.atlas;
-  // (02/12) Se volta ao zoom anterior, usa o mesmo atlas. O tamanho
-  // arredondado só vale para o atlas ativo: a imagem e a posição usam o z exato.
-  const adesivos = SKINS_DO_ATLAS.map(adesivoDaSkin), guardados = d.atlasPorZoom;
-  if (!d.skinsDoAtlas || adesivos.some((a, i) => a !== d.skinsDoAtlas[i])) guardados.clear();
-  d.skinsDoAtlas = adesivos;
-  const pronto = guardados.get(z);
-  if (pronto && pronto.chave === chave) {
-    guardados.delete(z); guardados.set(z, pronto);
-    return d.atlas = pronto;
-  }
-  // Pinta todas as células na ordem da v2.7, inclusive durante o zoom.
-  const colunas = 16, linhas = GIROS / colunas, r = RAIO * z;
-  const c = document.createElement("canvas");
-  c.width = colunas * s; c.height = linhas * s * adesivos.length;
-  const g = c.getContext("2d");
+function rasterizarAtlas(atlas, adesivos, selecionados) {
+  const { canvas, s, colunas, linhas, raio: r } = atlas;
+  if (selecionados && !selecionados.some(Boolean)) return;
+  const g = canvas.getContext("2d");
   g.imageSmoothingQuality = "high";
-  const linha = {};
+  if (selecionados) {
+    const recorte = new Path2D();
+    for (let i = 0; i < selecionados.length; i++) {
+      if (selecionados[i]) recorte.rect(i % colunas * s, Math.floor(i / colunas) * s, s, s);
+    }
+    g.save();
+    g.resetTransform();
+    g.clip(recorte);
+  }
   adesivos.forEach((adesivo, n) => {
-    linha[SKINS_DO_ATLAS[n]] = n;
     for (let f = 0; f < GIROS; f++) {
-      const cx = (f % colunas) * s + s / 2, cy = (n * linhas + Math.floor(f / colunas)) * s + s / 2;
+      const coluna = f % colunas, fileira = n * linhas + Math.floor(f / colunas);
+      if (selecionados) {
+        // A caixa do quadrado girado alcança no máximo as células vizinhas.
+        let perto = false;
+        for (let y = Math.max(0, fileira - 1); y <= Math.min(adesivos.length * linhas - 1, fileira + 1); y++) {
+          for (let x = Math.max(0, coluna - 1); x <= Math.min(colunas - 1, coluna + 1); x++) {
+            perto ||= Boolean(selecionados[y * colunas + x]);
+          }
+        }
+        if (!perto) continue;
+      }
+      const cx = coluna * s + s / 2, cy = fileira * s + s / 2;
       g.setTransform(1, 0, 0, 1, cx, cy); g.rotate((f / GIROS) * Math.PI * 2);
       g.drawImage(adesivo, -r, -r, r * 2, r * 2);
       g.setTransform(1, 0, 0, 1, cx, cy);
       g.drawImage(luzDaBolinha, -r, -r, r * 2, r * 2);
     }
   });
-  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, lado: s / z, meio: s / z / 2 };
-  guardados.delete(z); guardados.set(z, d.atlas);
+  if (selecionados) g.restore();
+}
+
+function completarAtlas(atlas, vivas, fracao, giro) {
+  if (!atlas.celulas) return atlas;
+  const novas = new Uint8Array(atlas.celulas.length);
+  for (const [b] of vivas) {
+    const i = (atlas.linha[b.skin] ?? 0) * GIROS + quadroDaBolinha(anguloDaBolinha(b, fracao, giro));
+    if (atlas.celulas[i]) continue;
+    novas[i] = atlas.celulas[i] = 1;
+  }
+  rasterizarAtlas(atlas, atlas.adesivos, novas);
+  return atlas;
+}
+
+function atlasDasBolinhas(d, z, vivas, fracao, giro) {
+  const s = Math.ceil(RAIO * 2 * z) + 2;
+  if (s > 48) return null;
+  const chave = `${s}|${Object.keys(adesivosDeImagem).sort().join(",")}`;
+  if (d.atlas && d.atlas.chave === chave) return completarAtlas(d.atlas, vivas, fracao, giro);
+  // (02/12) Se volta ao zoom anterior, usa o mesmo atlas. O tamanho
+  // arredondado só vale para o atlas ativo; a imagem e a posição usam o z exato.
+  const adesivos = SKINS_DO_ATLAS.map(adesivoDaSkin), guardados = d.atlasPorZoom;
+  if (!d.skinsDoAtlas || adesivos.some((a, i) => a !== d.skinsDoAtlas[i])) guardados.clear();
+  d.skinsDoAtlas = adesivos;
+  const pronto = guardados.get(z);
+  if (pronto && pronto.chave === chave) {
+    guardados.delete(z); guardados.set(z, pronto);
+    return completarAtlas(d.atlas = pronto, vivas, fracao, giro);
+  }
+  const colunas = 16, linhas = GIROS / colunas, raio = RAIO * z;
+  const canvas = document.createElement("canvas");
+  canvas.width = colunas * s; canvas.height = linhas * s * adesivos.length;
+  const linha = Object.fromEntries(SKINS_DO_ATLAS.map((skin, n) => [skin, n]));
+  const atlas = { chave, canvas, s, colunas, linhas, linha, raio, lado: s / z, meio: s / z / 2 };
+  if (usaRasterDeCobertura(canvas.ownerDocument)) {
+    // O atlas continua com a extensão e os centros originais. Cada célula
+    // pedida recebe os desenhos que a atravessam, na ordem do atlas inteiro.
+    atlas.adesivos = adesivos;
+    atlas.celulas = new Uint8Array(adesivos.length * GIROS);
+    completarAtlas(atlas, vivas, fracao, giro);
+  } else rasterizarAtlas(atlas, adesivos, null);
+  d.atlas = atlas;
+  guardados.set(z, atlas);
   if (guardados.size > LIMITE_DE_ATLAS) guardados.delete(guardados.keys().next().value);
-  return d.atlas;
+  return atlas;
 }
 // TURBO: o mesmo visual do turbo da corrida original (desenharTurbos de
 // blocos.js): placa laranja clarinha com setas andando no sentido dele
