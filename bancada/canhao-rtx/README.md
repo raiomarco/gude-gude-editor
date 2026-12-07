@@ -18,6 +18,8 @@ O Worker isolado reproduziu os mesmos 288 pixels com `desenho.js` da v2.7. Com e
 
 A sonda de `clearRect` antes do fundo opaco removeu a diferença. O resultado isola uma dependência da composição acelerada do quadro em relação ao estado anterior da superfície. As sondas do navegador expõem comandos e pixels. O ponto interno da implementação do raster que arredonda os canais continua sem confirmação.
 
+[Comandos e fontes](evidencias/quadro78-comparacao.json) · [Leituras do Canvas](evidencias/quadro78-leituras.jsonl) · [Sonda de limpeza](evidencias/quadro78-limpeza.jsonl)
+
 ## Correção local
 
 `fix/otimizado-canhao` (`96c11ae`) restaura no raster acelerado as chamadas originais do pouso e do corpo dos canhões fora da tela, com o pincel que aplica estado sem pintar. Também limpa a superfície antes de compor quadros acelerados com blocos cortados. Em software, permanece o caminho de descarte já otimizado.
@@ -37,3 +39,31 @@ Na RTX, quatro cenários com 1.000 bolinhas na Tudo Caro somaram 330 quadros por
 | `fix/pr-worker-testar-v27` | `b1aacce` | 329/330 · quadro 78, com cortes, DPR 2 |
 
 [Hashes e casos da RTX](evidencias/bissecao-rtx.jsonl.gz) · [Resumo por ref](evidencias/bissecao-resumo.jsonl)
+
+## Matriz do atlas
+
+O atlas em `00079ac` compara o RGBA completo, a assinatura física e as poses de cada quadro com as capturas estáveis da F73 na v2.7. O navegador confirma o perfil de raster, as CPUs e o limite do escopo antes de começar.
+
+A matriz cruza Maratona e Tudo Caro, DPR 1 e 2 e cinco tamanhos CSS de 320 × 239 a 1.920 × 1.080. Cada combinação cobre câmera seguindo, parada e zoom com a física pausada, com e sem cortes. O relógio fixa a cadência em 29,125 ms na fase de seguir e alterna os custos internos de 2 e 9 ms.
+
+Na RTX, **3.300/3.300 quadros e 40/40 aberturas** coincidiram. A referência da F73 inclui duas corridas da v2.7 por caso e ao menos cinco aberturas por caso da Maratona na RTX. [Evidência de revalidação na RTX](evidencias/atlas-rtx.jsonl.gz) · [Comprimento e cadência da referência](../3d-atlas/README.md#prova-de-imagem-e-física-no-testar-3d)
+
+## Reprodução local
+
+Na branch do relatório, `executar.sh` da F73 registra a unidade na fila do GUDE e usa o Chromium com limite de 4 GiB. O Node roda na CPU 28. O Chromium usa as CPUs 4–11 na RTX e 20–27 em software.
+
+```bash
+temporario=$(mktemp -d /tmp/gude-f73b-repro.XXXXXXXX)
+for perfil in rtx b; do
+  gzip -dc "bancada/3d-atlas/evidencias/prova-$perfil.jsonl.gz" > "$temporario/referencia-$perfil.jsonl"
+  systemd-run --user --wait --collect --unit="gude-f73b-repro-atlas-$perfil" \
+    --working-directory="$PWD" --setenv=F73_PREFIXO=gude-f73b \
+    --setenv="F73_REFERENCIA=$temporario/referencia-$perfil.jsonl" \
+    --setenv=F73_PROVA_PISO_OCUPADO=1 --setenv=F73_PROVA_DT=29.125 \
+    --setenv=F73_TAMANHOS=320x239,585x464,911x697,1280x720,1920x1080 \
+    --property="StandardOutput=append:$temporario/atlas-$perfil.jsonl" \
+    /usr/bin/bash bancada/3d-atlas/executar.sh prova "$perfil" "$temporario" 00079ac
+done
+```
+
+Para a página, os roteiros da F72b estão documentados em `4f3a078:bancada/3d-camera/PAGINA.md`. Use `1a14923` como página e CPU 28 para o Node. A conferência de física reutiliza as quatro referências da F72b com `executar.sh fisica` e `F73_ARVORE_FISICA` apontando para a árvore do atlas ou `otimizado/` da página.

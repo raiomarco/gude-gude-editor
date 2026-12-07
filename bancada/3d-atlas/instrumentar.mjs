@@ -28,6 +28,9 @@ export function instrumentar(arquivo, texto, modo, sonda) {
     if (texto.includes("function pintarQuadroDoTeste")) {
       texto = texto.replace("function pintarQuadroDoTeste(sim, agora, cam, modo) {",
         '$&\n  ' + seguirCamera + 'cam = window.f69.camaraFinal = window.f69.camera(sim, cam, agora);');
+    } else if (texto.includes("const resto = teste.acumulado / PASSO;")) {
+      texto = antes(texto, "const resto = teste.acumulado / PASSO;",
+        seguirCamera + "teste.cam = window.f69.camaraFinal = window.f69.camera(sim, teste.cam, agora);");
     } else {
       texto = texto.replace("    medirLentidao(performance.now() - inicio);",
         '$&\n    ' + seguirCamera + 'teste.cam = window.f69.camaraFinal = window.f69.camera(sim, teste.cam, agora);');
@@ -39,7 +42,7 @@ export function instrumentar(arquivo, texto, modo, sonda) {
     const fim = /^( +)\$\("teste-tempo"\)\.textContent = .+;$/m;
     assert.match(texto, fim);
     texto = texto.replace(fim, '$&\n$1window.f69.quadro?.(agora, sim, fracao);');
-    if (process.env.F73_ALINHAR_WORKER_ANTIGO === "1" && texto.includes("teste.motor.fracao(resto, teste.lenta)")) {
+    if (process.env.F73_ALINHAR_WORKER_ANTIGO === "1" && texto.includes("teste.motor.fracao(resto")) {
       texto = texto.replace("function quadro(agora)", "async function quadro(agora)")
         .replace("function desenharQuadroDoTeste(agora)", "async function desenharQuadroDoTeste(agora)")
         .replace("conferirCanvasDoTeste(); desenharQuadroDoTeste(agora);", "conferirCanvasDoTeste(); await desenharQuadroDoTeste(agora);")
@@ -55,7 +58,7 @@ export function instrumentar(arquivo, texto, modo, sonda) {
         const alvo = sim.passos + passos;
         teste.motor.avancar(passos);
         await window.f69.esperar(() => sim.passos === alvo);
-      }`).replace("teste.motor ? teste.motor.fracao(resto, teste.lenta) : resto", "resto");
+      }`).replace(/teste\.motor \? teste\.motor\.fracao\(resto(?:, teste\.lenta)?\) : resto/, "resto");
     }
     if (modo === "perfil") {
       texto = antes(texto, "const { sim, motor, modo } = teste;", 'console.timeStamp("f69-copiaCamara");');
