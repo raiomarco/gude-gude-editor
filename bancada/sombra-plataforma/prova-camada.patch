@@ -1,14 +1,17 @@
 --- medir.mjs
 +++ medir.mjs
-@@ -61,6 +61,7 @@
+@@ -61,6 +61,10 @@
          if (["externo.js", "desenho.js", "teste-no-worker.js", "teste-worker.js", "bolinhas.js"].includes(arquivo)) {
            const sonda = id.startsWith("sonda-") ? id.slice(6) : id === "candidata" ? process.env.F75_SONDA : undefined;
            corpo = instrumentar(arquivo, corpo.toString(), modo === "pixel" ? "fita" : modo, sonda);
-+          if (modo === "sombra" && arquivo === "desenho.js") corpo += "\nexport { tirarBlocoDoDesenho };\n";
++          if (modo === "sombra" && arquivo === "desenho.js") {
++            corpo = corpo.replace("        apagarSombraComMascara(sp, g, doBloco,",
++              "        window.f76Mascara = true;\n$&") + "\nexport { tirarBlocoDoDesenho };\n";
++          }
          }
        }
        cache.set(url, corpo);
-@@ -311,7 +312,64 @@
+@@ -311,7 +315,65 @@
    assert.equal(memory, "4294967296");
    emitir({ tipo: "ambiente", taxa, canvas, raster, renderer, memory, base, v27, candidata, alternativas,
      cpus: process.env.F75_CPUS, cpuNode: 28, chromium: browser.version(), node: process.version, data: new Date().toISOString() });
@@ -42,13 +45,14 @@
 +          }
 +          for (const [i, id] of cortes.entries()) {
 +            const medir = k => {
++              window.f76Mascara = false;
 +              const inicio = performance.now();
 +              lados[k].tirarBlocoDoDesenho(desenhos[k], id, 1, 1, null, false);
 +              const aposCorte = performance.now();
 +              copia.drawImage(telas[k], 0, 0);
 +              const fim = performance.now();
 +              const rgba = copia.getImageData(0, 0, width, height).data;
-+              return { rgba, corteMs: aposCorte - inicio, copiaMs: fim - aposCorte };
++              return { rgba, corteMs: aposCorte - inicio, copiaMs: fim - aposCorte, mascara: window.f76Mascara };
 +            };
 +            const leituras = Array.from({ length: 2 });
 +            for (const lado of i % 2 ? [1, 0] : [0, 1]) leituras[lado] = medir(lado);
@@ -61,7 +65,7 @@
 +            }
 +            const tempos = Object.fromEntries(leituras.map(({ corteMs, copiaMs }, k) => [k ? "candidata" : "base", { corteMs, copiaMs }]));
 +            saida.push({ visual, id, width, height, pixelsDiferentes, primeiro, tempos,
-+              mascara: Boolean(desenhos[1].sombraDaPlataforma.mascara) });
++              mascara: b.mascara });
 +          }
 +          desenhos.forEach((d, i) => lados[i].liberarDesenho(d));
 +        }

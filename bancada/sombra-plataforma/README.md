@@ -34,6 +34,8 @@ A revisão `27d9cc0` repetiu o RGBA bruto em **178 cortes**, 89 em cada visual. 
 
 Na sonda isolada do visual padrão, a mediana entre emitir o corte e terminar a cópia caiu de 90,2 para 13,4 ms na Maratona e de 97,0 para 17,0 ms na Tudo Caro. Na revisão, a cópia da camada depois do corte arredondou a 0,0 ms de mediana. Essa sonda mediu a camada a 1× e alternou a ordem das duas versões em cada corte. As medições do quadro completo usam os perfis e controles abaixo. [Tempos por corte isolado](evidencias/prova-camada-final.jsonl.gz)
 
+A fita B da Maratona expôs o custo da máscara em cortes pequenos. Nos dois quadros com corte, a revisão `27d9cc0` levou 134,5 ms contra 121,3 ms da base. O tempo aumentou 10,8% na comparação pareada, com A/A de 5,0%. A caixa da F72 cobria cerca de 4% da camada nesses cortes. Em contrapartida, todos os 75 cortes isolados que cobriam pelo menos um décimo da camada ficaram mais rápidos com a máscara. `1fd1c5f` aplica esse limite junto com a sonda de raster e o limite de 1,53 px. [Piloto da fita B antes do limite de área](evidencias/mascara-sem-limite-fita-b-maratona.jsonl.gz)
+
 Também foram testados o recorte só nos dois primeiros passos e o adiamento de cortes fora da vista. O primeiro ainda mudou pixels no bloco 72 da Maratona. Recortar só o preenchimento passou nos 64 cortes da sonda. O adiamento (`b59cc7c`) repetiu o RGBA e a física na Tudo Caro a 1.280 × 720 CSS em DPR 1 e 2, inclusive no quadro com um corte pendente e no quadro da volta ao bloco. A máscara foi escolhida para medir porque reduz a área nos três passos mesmo com o corte à vista. [Sonda por passo](evidencias/sonda-dois.jsonl.gz) · [Prova de ida e volta](evidencias/prova-pendente.jsonl.gz)
 
 Para portar o ajuste, leve a separação entre rasterização e filtro para o ponto em que a versão-alvo já apaga a sombra. Use a transformação e a largura de traço da versão-alvo ao rasterizar a máscara. Aplique o borrado à cópia em coordenadas inteiras da camada e na ordem original. Na v2.7, o primeiro corte elegível aloca o canvas da máscara, do mesmo tamanho da sombra. Isso representa cerca de 36 MB em RGBA nas pistas medidas. Os cortes seguintes reutilizam a máscara e `liberarDesenho` libera os dois canvases. O porte precisa da sua própria prova de RGBA, em especial nas cenas em que o raster acelerado depende do histórico dos quadros.
@@ -44,7 +46,7 @@ A matriz reaplica a cadência da F75 em 320 × 239, 585 × 464, 911 × 697, 1.28
 
 Cada quadro da candidata com `?worker=1` é comparado com o SHA-256 do RGBA inteiro, a assinatura da simulação e o SHA-256 das poses da v2.7 com física na página. O roteiro também confere os IDs e passos dos cortes e a abertura. A referência da F73 (`9b17200`) usa o mesmo Chromium, duas corridas concordantes da v2.7 por caso e pelo menos cinco aberturas por caso da Maratona na RTX. A prova da Tudo Caro com cortes mantém o canvas de cada tomada desde a abertura até os últimos enquadramentos.
 
-| Raster, casos com cortes | Configurações | RGBA igual | Física igual | Aberturas iguais | Cortes conferidos |
+| Raster, casos com cortes de `27d9cc0` | Configurações | RGBA igual | Física igual | Aberturas iguais | Cortes conferidos |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Software | 20 | 1.800/1.800 | 1.800/1.800 | 20/20 | 80 |
 | RTX 4090 Laptop | 20 | 1.800/1.800 | 1.800/1.800 | 20/20 | 80 |
@@ -90,7 +92,7 @@ O roteiro fixa o Chromium da bancada, abre o Testar em X11 no Xvfb e serve as á
 ```bash
 tmp_f76=$(mktemp -d /tmp/gude-f76-repetir.XXXXXXXX)
 dir_f76=bancada/sombra-plataforma
-alvo_f76=27d9cc0
+alvo_f76=1fd1c5f
 bash "$dir_f76/preparar.sh" "$tmp_f76"
 roteiro_f76="$tmp_f76/bancada/3d-perfil-2"
 
