@@ -1706,8 +1706,8 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
       // Limita o borrado à caixa do bloco em pixels da camada. A margem
       // cobre os traços, o alcance do filtro e o arredondamento.
       const margem = Math.ceil((Math.max(BEIRADA, raio * 1.5) + raio * 6) * s) + 2;
-      const x1 = Math.max(0, Math.floor((c.x1 + ox - sp.x0) * s) - margem);
-      const y1 = Math.max(0, Math.floor((c.y1 + oy - sp.y0) * s) - margem);
+      const x1 = Math.max(0, Math.floor(((c.x1 + ox - sp.x0) * s - margem) / 128) * 128);
+      const y1 = Math.max(0, Math.floor(((c.y1 + oy - sp.y0) * s - margem) / 128) * 128);
       const x2 = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
       const y2 = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
       const recorte = new Path2D();
