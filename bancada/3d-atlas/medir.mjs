@@ -33,6 +33,10 @@ const ler = (ref, caminho) => execFileSync("git", ["show", ref + ":" + caminho],
   cwd: raiz, maxBuffer: 10 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"],
 });
 const emitir = d => console.log(JSON.stringify({ modo, perfil, ...d }));
+const chaveDoCaso = ({ nome, w, h }) => `${nome}:${w}x${h}`;
+const referenciaGravada = process.env.F73_REFERENCIA && new Map(readFileSync(process.env.F73_REFERENCIA, "utf8")
+  .split("\n").filter(Boolean).map(linha => JSON.parse(linha))
+  .filter(d => d.tipo === "tomada" && d.perfil === perfil).map(d => [chaveDoCaso(d.caso), d]));
 
 function substituirTrechoDoDesenho(texto, sonda) {
   const original = ler(v27, "desenho.js").toString();
@@ -332,6 +336,24 @@ async function prova(browser, caso) {
     !b.rgba.length && !b.estados.length;
 }
 
+async function revalidar(browser, caso) {
+  const ref = referenciaGravada.get(chaveDoCaso(caso));
+  assert(ref && ref.aa.every(r => !r.rgba.length && !r.estados.length));
+  const alvo = await emPagina(browser, "candidata", caso, provar);
+  const hashes = alvo.quadros.map(({ rgba, assinatura, fisica }) => [rgba, assinatura, fisica]);
+  assert.equal(hashes.length, ref.quadros);
+  assert.deepEqual(alvo.cortes, ref.cortes);
+  const rgba = [], fisica = [];
+  for (const [i, [imagem, assinatura, poses]] of hashes.entries()) {
+    const [imagemRef, assinaturaRef, posesRef] = ref.hashes.v27[i];
+    if (imagem !== imagemRef) rgba.push(i);
+    if (assinatura !== assinaturaRef || poses !== posesRef) fisica.push(i);
+  }
+  const aberturaIgual = ref.variantesPrimeiro.includes(alvo.abertura);
+  emitir({ tipo: "revalidacao", caso, quadros: hashes.length, abertura: alvo.abertura, aberturaIgual, rgba, fisica, hashes });
+  return aberturaIgual && !rgba.length && !fisica.length;
+}
+
 async function janelaComControlesAdjacentes(browser, caso, pares) {
   let anterior = await emPagina(browser, "base", caso, janela);
   for (let par = 1; par <= pares; par++) {
@@ -406,7 +428,7 @@ try {
     const inicio = Number(process.env.F73_INICIO_CASO ?? 1);
     assert(Number.isInteger(inicio) && inicio >= 1 && inicio <= casos.length);
     for (const caso of casos.slice(inicio - 1)) {
-      if (await prova(browser, caso)) continue;
+      if (await (referenciaGravada ? revalidar : prova)(browser, caso)) continue;
       process.exitCode = 1;
       if (process.env.F73_PARAR_PROVA === "1") break;
     }
