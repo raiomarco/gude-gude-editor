@@ -930,7 +930,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     else ctx.drawImage(sc.canvas, x + sc.x0 * esc, y + sc.y0 * esc, sc.w * esc, sc.h * esc);
   }
   const pulso = 0.6 + 0.4 * Math.sin(agora / 250), [bx, by] = alto(RAIO);
-  const atlas = d.direto ? null : atlasDasBolinhas(d, z);
+  const atlas = d.direto ? null : atlasDasBolinhas(d, z, vivas, fracao, v.giro);
   // FUNIL 3D: quem acabou de chegar no buraco afunda nele e some
   for (const b of caindoNoBuraco) {
     const f = b.tubo.funil, t = Math.min(1, (sim.passos + fracao - b.tubo.inicio) / 16), [hx, hy] = alto(-14 * t);
@@ -2022,6 +2022,10 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
 // Refeito quando o tamanho na tela muda ou uma imagem de skin chega. Muito
 // de perto (bolinha com mais de 48 px), volta ao jeito direto.
 const GIROS = 128, SKINS_DO_ATLAS = [1, 2, 3, 4, 5], LIMITE_DE_ATLAS = 2;
+const COLUNAS_DO_ATLAS = 16, LINHAS_DA_SKIN = GIROS / COLUNAS_DO_ATLAS;
+const LINHAS_DO_ATLAS = LINHAS_DA_SKIN * SKINS_DO_ATLAS.length;
+const ANGULOS_DO_ATLAS = Array.from({ length: GIROS }, (_, f) => (f / GIROS) * Math.PI * 2);
+const FATORES_DO_ATLAS = ANGULOS_DO_ATLAS.map(a => Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)));
 function anguloDaBolinha(b, fracao, giro) {
   if (giro !== "motor") return 0;
   let dg = b.g - b.ag;
@@ -2029,11 +2033,60 @@ function anguloDaBolinha(b, fracao, giro) {
   return b.ag + dg * fracao;
 }
 const quadroDaBolinha = a => ((Math.round((a / (2 * Math.PI)) * GIROS) % GIROS) + GIROS) % GIROS;
-function atlasDasBolinhas(d, z) {
+function celulasPedidas(vivas, fracao, giro) {
+  const pedidas = new Uint8Array(GIROS * SKINS_DO_ATLAS.length);
+  for (const [b] of vivas) {
+    const n = SKINS_DO_ATLAS.indexOf(Number(b.skin));
+    pedidas[Math.max(n, 0) * GIROS + quadroDaBolinha(anguloDaBolinha(b, fracao, giro))] = 1;
+  }
+  return pedidas;
+}
+function celulasParaRasterizar(pedidas, s, r) {
+  const fotos = new Uint8Array(pedidas.length);
+  for (let i = 0; i < fotos.length; i++) {
+    const x = i % COLUNAS_DO_ATLAS, y = Math.floor(i / COLUNAS_DO_ATLAS);
+    // Inclui a caixa do quadrado girado e uma margem de raster e amostragem.
+    const folga = r * FATORES_DO_ATLAS[i % GIROS] + 4;
+    const vizinhas = Math.floor((folga + s / 2) / s);
+    for (let j = Math.max(0, y - vizinhas); j <= Math.min(LINHAS_DO_ATLAS - 1, y + vizinhas); j++) {
+      for (let k = Math.max(0, x - vizinhas); k <= Math.min(COLUNAS_DO_ATLAS - 1, x + vizinhas); k++) {
+        fotos[i] |= pedidas[j * COLUNAS_DO_ATLAS + k];
+      }
+    }
+  }
+  return fotos;
+}
+function pintarAtlas(atlas, adesivos, pedidas) {
+  const { canvas: c, s, colunas, linhas, raio: r } = atlas;
+  const g = c.getContext("2d");
+  const fotos = pedidas && celulasParaRasterizar(pedidas, s, r);
+  g.imageSmoothingQuality = "high";
+  adesivos.forEach((adesivo, n) => {
+    for (let f = 0; f < GIROS; f++) {
+      if (fotos && !fotos[n * GIROS + f]) continue;
+      const cx = (f % colunas) * s + s / 2, cy = (n * linhas + Math.floor(f / colunas)) * s + s / 2;
+      g.setTransform(1, 0, 0, 1, cx, cy); g.rotate(ANGULOS_DO_ATLAS[f]);
+      g.drawImage(adesivo, -r, -r, r * 2, r * 2);
+      g.setTransform(1, 0, 0, 1, cx, cy);
+      g.drawImage(luzDaBolinha, -r, -r, r * 2, r * 2);
+    }
+  });
+}
+function completarAtlas(atlas, vivas, fracao, giro) {
+  if (atlas.pedidas && !celulasPedidas(vivas, fracao, giro).every((p, i) => !p || atlas.pedidas[i])) {
+    // Recomeça numa superfície vazia para preservar a ordem de todas as células.
+    atlas.canvas.width = atlas.canvas.width;
+    pintarAtlas(atlas, atlas.adesivos, null);
+    delete atlas.pedidas;
+    delete atlas.adesivos;
+  }
+  return atlas;
+}
+function atlasDasBolinhas(d, z, vivas, fracao, giro) {
   const s = Math.ceil(RAIO * 2 * z) + 2;
   if (s > 48) return null;
   const chave = `${s}|${Object.keys(adesivosDeImagem).sort().join(",")}`;
-  if (d.atlas && d.atlas.chave === chave) return d.atlas;
+  if (d.atlas && d.atlas.chave === chave) return completarAtlas(d.atlas, vivas, fracao, giro);
   // (02/12) Se volta ao zoom anterior, usa o mesmo atlas. O tamanho
   // arredondado só vale para o atlas ativo: a imagem e a posição usam o z exato.
   const adesivos = SKINS_DO_ATLAS.map(adesivoDaSkin), guardados = d.atlasPorZoom;
@@ -2042,26 +2095,19 @@ function atlasDasBolinhas(d, z) {
   const pronto = guardados.get(z);
   if (pronto && pronto.chave === chave) {
     guardados.delete(z); guardados.set(z, pronto);
-    return d.atlas = pronto;
+    return d.atlas = completarAtlas(pronto, vivas, fracao, giro);
   }
   // Pinta todas as células na ordem da v2.7, inclusive durante o zoom.
-  const colunas = 16, linhas = GIROS / colunas, r = RAIO * z;
+  const colunas = COLUNAS_DO_ATLAS, linhas = LINHAS_DA_SKIN, raio = RAIO * z;
   const c = document.createElement("canvas");
   c.width = colunas * s; c.height = linhas * s * adesivos.length;
-  const g = c.getContext("2d");
-  g.imageSmoothingQuality = "high";
-  const linha = {};
-  adesivos.forEach((adesivo, n) => {
-    linha[SKINS_DO_ATLAS[n]] = n;
-    for (let f = 0; f < GIROS; f++) {
-      const cx = (f % colunas) * s + s / 2, cy = (n * linhas + Math.floor(f / colunas)) * s + s / 2;
-      g.setTransform(1, 0, 0, 1, cx, cy); g.rotate((f / GIROS) * Math.PI * 2);
-      g.drawImage(adesivo, -r, -r, r * 2, r * 2);
-      g.setTransform(1, 0, 0, 1, cx, cy);
-      g.drawImage(luzDaBolinha, -r, -r, r * 2, r * 2);
-    }
-  });
-  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, lado: s / z, meio: s / z / 2 };
+  const linha = Object.fromEntries(SKINS_DO_ATLAS.map((skin, n) => [skin, n]));
+  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, raio, lado: s / z, meio: s / z / 2 };
+  if (usaRasterDeCobertura(c.ownerDocument)) {
+    d.atlas.pedidas = celulasPedidas(vivas, fracao, giro);
+    d.atlas.adesivos = adesivos;
+  }
+  pintarAtlas(d.atlas, adesivos, d.atlas.pedidas);
   guardados.delete(z); guardados.set(z, d.atlas);
   if (guardados.size > LIMITE_DE_ATLAS) guardados.delete(guardados.keys().next().value);
   return d.atlas;
