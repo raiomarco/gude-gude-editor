@@ -50,3 +50,54 @@ A primeira matriz de `d384fc1` passou nos 3.300 quadros da RTX e em 3.299 dos 3.
 A v2.7 repetiu o RGBA em duas corridas novas. `3d3cd1d` coincidiu com as duas. Na candidata, um pixel em `(1971, 1270)` mudou de 97 para 98 no canal azul. O pixel ficou a 171 px ou mais dos limites verticais dos recortes e a 203 px ou mais dos horizontais. As assinaturas e as poses da física coincidiram. [Primeira matriz](evidencias/matriz-d384fc1-resumo.jsonl) · [Corridas de isolamento](evidencias/isola-quadro8.jsonl.gz) · [Pixel](evidencias/quadro-8-pixels.json)
 
 A revisão `c7d8e5e` aplica o recorte somente em software com DPR 1. Todo ladrilho é pintado por inteiro. Assim, o cache também pode abastecer a cópia integral quando a janela muda de densidade.
+
+## Prova de RGBA e física
+
+A matriz usa 320 × 239, 585 × 464, 911 × 697, 1.280 × 720 e 1.920 × 1.080 CSS, DPR 1 e 2, com e sem cortes nas duas pistas. Cada caso inclui a porteira, 48 quadros seguindo a 29,125 ms, 12 quadros de câmera parada e 12 enquadramentos de turbos. As cenas com cortes acrescentam 15 quadros após o corte de um piso ocupado. A decisão interna de pintar ladrilhos alterna custos fixos de 2 e 9 ms.
+
+Cada quadro compara o SHA-256 de todo o RGBA, o SHA-256 das poses e a assinatura da simulação. Também compara os passos e IDs dos cortes. A v2.7 roda a física na página. A candidata usa `?worker=1`. A referência contém duas corridas concordantes da v2.7 por caso e pelo menos cinco aberturas da Maratona por caso na RTX.
+
+| Raster | Casos | RGBA igual | Física igual | Aberturas iguais | Cortes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Software | 40 | 3.300/3.300 | 3.300/3.300 | 40/40 | 80 |
+| RTX 4090 Laptop | 40 | 3.300/3.300 | 3.300/3.300 | 40/40 | 80 |
+
+A RTX confirmou o Canvas 2D e o raster acelerados. A Tudo Caro com cortes passou nos 900 quadros das dez configurações nesse backend. O patch de aplicação ficou em `desenho.js`. [Software](evidencias/prova-b.jsonl.gz) · [RTX](evidencias/prova-rtx.jsonl.gz) · [Resumo](evidencias/prova-resumo.jsonl)
+
+## Reproduzir
+
+Os ensaios servem as árvores Git pelo loopback. O Chromium cobre software, ou a RTX via ANGLE/Vulkan. O script valida o backend, registra o PID da tomada com `flock` e bloqueia outra unidade do GUDE ou `load1` acima de 60.
+
+```bash
+tmp_f75=$(mktemp -d /tmp/gude-f75-repetir.XXXXXXXX)
+alvo_f75=c7d8e5e
+rodar_f75() {
+  local nome=$1 modo=$2 perfil=$3 ref=$4
+  shift 4
+  systemd-run --user --wait --collect --unit="gude-f75-repetir-$nome" \
+    --working-directory="$PWD" "$@" \
+    -p "StandardOutput=append:$tmp_f75/$nome.jsonl" \
+    /usr/bin/bash bancada/3d-perfil-2/executar.sh "$modo" "$perfil" "$tmp_f75" "$ref"
+}
+
+rodar_f75 sondas fita b 3d3cd1d --setenv=F75_PARES=3 \
+  --setenv=F75_SONDAS=cenario,sombra-plataforma,ladrilhos,copia,rampa,montagem-atlas
+for perfil_f75 in b rtx; do
+  git show "9b17200:bancada/3d-atlas/evidencias/prova-$perfil_f75.jsonl.gz" |
+    gzip -dc > "$tmp_f75/referencia-$perfil_f75.jsonl"
+  rodar_f75 "prova-$perfil_f75" prova "$perfil_f75" "$alvo_f75" \
+    --setenv="F75_REFERENCIA=$tmp_f75/referencia-$perfil_f75.jsonl" \
+    --setenv=F75_PROVA_PISO_OCUPADO=1 --setenv=F75_PROVA_DT=29.125 \
+    --setenv=F75_TAMANHOS=320x239,585x464,911x697,1280x720,1920x1080
+done
+for modo_f75 in fita janela; do
+  for perfil_f75 in b c; do
+    rodar_f75 "$modo_f75-$perfil_f75" "$modo_f75" "$perfil_f75" "$alvo_f75" \
+      --setenv=F75_PARES=5 --setenv=F75_QUADROS=18 --setenv=F75_MS=6200
+  done
+done
+
+python3 -I bancada/3d-perfil-2/resumir.py sondas "$tmp_f75/sondas.jsonl"
+python3 -I bancada/3d-perfil-2/resumir.py prova "$tmp_f75"/prova-{b,rtx}.jsonl
+python3 -I bancada/3d-perfil-2/resumir.py tempo "$tmp_f75"/{fita,janela}-{b,c}.jsonl
+```
