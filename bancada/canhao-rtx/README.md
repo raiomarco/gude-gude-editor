@@ -46,7 +46,12 @@ O atlas em `00079ac` compara o RGBA completo, a assinatura física e as poses de
 
 A matriz cruza Maratona e Tudo Caro, DPR 1 e 2 e cinco tamanhos CSS de 320 × 239 a 1.920 × 1.080. Cada combinação cobre câmera seguindo, parada e zoom com a física pausada, com e sem cortes. O relógio fixa a cadência em 29,125 ms na fase de seguir e alterna os custos internos de 2 e 9 ms.
 
-Na RTX, **3.300/3.300 quadros e 40/40 aberturas** coincidiram. A referência da F73 inclui duas corridas da v2.7 por caso e ao menos cinco aberturas por caso da Maratona na RTX. [Evidência de revalidação na RTX](evidencias/atlas-rtx.jsonl.gz) · [Comprimento e cadência da referência](../3d-atlas/README.md#prova-de-imagem-e-física-no-testar-3d)
+| Perfil | RGBA igual | Assinatura física e poses iguais | Aberturas iguais |
+| --- | ---: | ---: | ---: |
+| Software | 3.300/3.300 | 3.300/3.300 | 40/40 |
+| RTX | 3.300/3.300 | 3.300/3.300 | 40/40 |
+
+A referência da F73 inclui duas corridas da v2.7 por caso e ao menos cinco aberturas por caso da Maratona na RTX. [Software](evidencias/atlas-b.jsonl.gz) · [RTX](evidencias/atlas-rtx.jsonl.gz) · [Protocolo da F73](../3d-atlas/README.md#prova-de-imagem-e-física-no-testar-3d)
 
 ## Reprodução local
 
