@@ -19,6 +19,8 @@ Bancada de 07/12/2026 no surge. A versão medida foi `3d3cd1d` (`otimizado-2.7`)
 
 [Tomadas dos três pares](evidencias/sondas-b-principais.jsonl.gz) · [Resumo das sondas](evidencias/sondas-b-principais-resumo.jsonl)
 
+Doze sondas complementares, com dois pares por caso, detalharam a plataforma, a queda, as bolinhas e as peças soltas. Retirar só a pintura nos ladrilhos novos economizou de 7,6% a 10,2%. O borrado que restou nos quadros com cortes respondeu por 8,9% na Maratona e 5,9% na Tudo Caro. Todas as sondas complementares ficaram abaixo de 15%. [Grupo 1](evidencias/sondas-b-grupo-2.jsonl.gz) · [Grupo 2](evidencias/sondas-b-grupo-3.jsonl.gz) · [Resumo](evidencias/sondas-b-complementares-resumo.jsonl)
+
 ### Trace em janela
 
 O trace descreve onde a CPU trabalhou em uma tomada em janela por cenário, com pelo menos 8,5 s de coleta no perfil B. O denominador inclui renderizador, composição e raster. O Worker tem uma coluna de tempo própria.
@@ -32,7 +34,7 @@ O trace descreve onde a CPU trabalhou em uma tomada em janela por cenário, com 
 | Worker, CPU por quadro | 30,5 ms | 95,1 ms | 48,6 ms | 128,0 ms |
 | Quadros completos | 98 | 28 | 83 | 22 |
 
-Com cortes, o trace concentra o custo síncrono na sombra da plataforma. A chamada de cópia pode sincronizar o borrado pendente. A fita quantifica a retirada dos comandos em uma sequência fixa, que distribui os cortes pelos quadros gravados. [Resumo](evidencias/perfil-janela-b-resumo.jsonl) · [Tomadas](evidencias/perfil-janela-b.jsonl.gz)
+Com cortes, o trace concentra o custo síncrono na sombra da plataforma. A chamada de cópia pode sincronizar o borrado pendente. A janela rastreada passou por cinco cortes na Maratona e quatro na Tudo Caro. A fita passou por dois e três, respectivamente. [Resumo](evidencias/perfil-janela-b-resumo.jsonl) · [Tomadas](evidencias/perfil-janela-b.jsonl.gz)
 
 ## Como os custos foram atribuídos
 
