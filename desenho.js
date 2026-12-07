@@ -1640,24 +1640,7 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   if (pisos.size > 12) pisos.delete(pisos.keys().next().value);
   const janela = { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b };
   const cobertura = d.rasterDeCobertura ? coberturaDoLadrilho(d, janela, S) : undefined;
-  if (cobertura !== null) {
-    const recortar = cobertura && (cobertura.x2 < janela.x2 || cobertura.y2 < janela.y2);
-    if (recortar) {
-      const x2 = Math.ceil(cobertura.x2 * S) + BORDA - i * LADRILHO;
-      const y2 = Math.ceil(cobertura.y2 * S) + BORDA - j * LADRILHO;
-      const path = new Path2D();
-      // Mantém a origem do raster, como no recorte do borrado da queda.
-      path.rect(0, 0, Math.max(0, x2), Math.max(0, y2));
-      g.save();
-      g.resetTransform(); g.clip(path);
-      g.setTransform(S, 0, 0, S, BORDA - i * LADRILHO, BORDA - j * LADRILHO);
-    }
-    try {
-      desenharPlataforma(d, g, S / dpr, NADA, janela, cacheDoPiso);
-    } finally {
-      if (recortar) g.restore();
-    }
-  }
+  if (cobertura !== null) desenharPlataforma(d, g, S / dpr, NADA, janela, cacheDoPiso);
   t = { canvas: c, S, W, i, j, cobertura };
   m.set(chave, t);
   while (m.size > MAXIMO_DE_LADRILHOS) { const k0 = m.keys().next().value, velho = m.get(k0); m.delete(k0); saindo.push(velho.canvas); }
@@ -1943,7 +1926,22 @@ function copiarLadrilho(ctx, t, z) {
   if (t.cobertura === null) return;
   // passa 1 px da tela de cada lado (a borda tem o desenho de verdade): sem fresta entre ladrilhos
   const e = Math.min(BORDA, t.S / z), u = e / t.S;
+  const c = t.cobertura;
+  let recortou = false;
+  if (c && (c.x2 < (t.i + 1) * t.W || c.y2 < (t.j + 1) * t.W)) {
+    const M = ctx.getTransform();
+    if (M.a > 0 && M.d > 0 && M.b === 0 && M.c === 0) {
+      const x2 = Math.ceil(c.x2 * M.a + M.e) + 2, y2 = Math.ceil(c.y2 * M.d + M.f) + 2;
+      const path = new Path2D();
+      // A janela conserva a origem do canvas, como no recorte do borrado da queda.
+      path.rect(0, 0, Math.max(0, x2), Math.max(0, y2));
+      ctx.save();
+      ctx.resetTransform(); ctx.clip(path); ctx.setTransform(M);
+      recortou = true;
+    }
+  }
   ctx.drawImage(t.canvas, BORDA - e, BORDA - e, LADRILHO + 2 * e, LADRILHO + 2 * e, t.i * t.W - u, t.j * t.W - u, t.W + 2 * u, t.W + 2 * u);
+  if (recortou) ctx.restore();
 }
 // A PISTA TODA GUARDADA (03/12, pedido do usuário: no modo M, a troca para a
 // cena da pista toda travava 100–220 ms a cada ~17 s numa pista de 199 blocos —
