@@ -229,12 +229,8 @@ async function recomecar(manterCamera = false) {
   catch (e) { teste.erro = false; mostrarErroDoTeste(e, "preparar a tela"); return; }
   teste.erro = false; teste.lentidao = 0;
   if (teste.pausouSozinho) { teste.pausouSozinho = false; pausarTeste(false); }   // (a pausa da lentidão não fica para o próximo teste)
-  if (querWorker) {
-    const vez = ++teste.vez;
-    fecharMotorDoTeste();
-    if (!teste.workerIndisponivel) return recomecarNoWorker(manterCamera, vez);
-  }
-  const vez = teste.vez;
+  fecharMotorDoTeste();
+  if (querWorker && !teste.workerIndisponivel) return recomecarNoWorker(manterCamera, vez);
   if (!RAPIER) $("teste-largar").disabled = true;   // (até a física chegar)
   if (!teste.rodando) { teste.rodando = true; pedirQuadroDoTeste(); }   // (a pista já aparece enquanto a física carrega)
   if (!RAPIER) {
@@ -313,11 +309,8 @@ function sairDoTeste() {
   teste.vez++;
   cancelAnimationFrame(teste.quadro);
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
-  if (querWorker) {
-    teste.vez++;
-    teste.quadro = teste.quadroPendente = null;
-    fecharMotorDoTeste();
-  }
+  teste.quadro = teste.quadroPendente = null;
+  fecharMotorDoTeste();
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   situacaoDoTeste("");
   $("teste-externo").hidden = true;
@@ -529,7 +522,8 @@ function medirLentidao(ms) {
 }
 function desenharQuadroDoTeste(agora) {
   if (!teste.sim) {   // (a física ainda carregando: só a pista, sem bolinhas)
-    if (teste.pista) { const dpr = Math.min(2, window.devicePixelRatio || 1); desenharSimples(SIM_VAZIO, 0, dpr, agora); desenharBandeirasDoTeste(SIM_VAZIO, dpr); }
+    if (teste.pista) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1); desenharSimples(SIM_VAZIO, 0, dpr, agora); desenharBandeirasDoTeste(SIM_VAZIO, dpr); }
     return;
   }
   const sim = teste.sim;
