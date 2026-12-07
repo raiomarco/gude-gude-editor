@@ -133,7 +133,7 @@ export async function janela({ ms, queda, perfil }) {
     pausou: Boolean(teste.pausouSozinho), erro: Boolean(teste.erro), atlas: window.f73Atlas };
 }
 
-export async function provar({ worker, queda, corteOcupado, dt }) {
+export async function provar({ worker, queda, corteOcupado, dt, capturar }) {
   function blocoComBolinhas(teste, B) {
     const { sim, pista } = teste;
     const ocupacao = new Map();
@@ -162,7 +162,7 @@ export async function provar({ worker, queda, corteOcupado, dt }) {
   const ctx = copia.getContext("2d", { willReadFrequently: true });
   const hash = async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)).toHex();
   const quadros = [], cortes = [];
-  let retrato, quedasAntesDoCorteOcupado;
+  let retrato, quedasAntesDoCorteOcupado, captura;
   f69.quadro = (agora, sim, fracao) => { retrato = { agora, passo: sim.passos, fracao }; };
   const esperar = async condicao => {
     const inicio = Date.now();
@@ -189,6 +189,9 @@ export async function provar({ worker, queda, corteOcupado, dt }) {
     ctx.globalCompositeOperation = "copy";
     ctx.drawImage(tela, 0, 0);
     const rgba = await hash(ctx.getImageData(0, 0, tela.width, tela.height).data);
+    if (quadros.length === capturar) {
+      captura = new Uint8Array(await (await copia.convertToBlob()).arrayBuffer()).toBase64();
+    }
     const poses = new Float64Array(sim.bolinhas.flatMap(b =>
       [b.id, b.x, b.y, b.ax, b.ay, b.g, b.ag, +b.viva, +b.chegou]));
     const fisica = await hash(poses);
@@ -255,7 +258,7 @@ export async function provar({ worker, queda, corteOcupado, dt }) {
       await quadro("turbo de perto", 17.125);
     }
   }
-  return { quadros, cortes, abertura: f69.rgbaAbertura };
+  return { quadros, cortes, abertura: f69.rgbaAbertura, captura };
 }
 
 export async function malhaDoAtlas() {

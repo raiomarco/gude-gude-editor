@@ -130,7 +130,12 @@ async function emPagina(browser, id, caso, medir, somenteAbertura = modo === "ab
         (process.env.F73_SKIA ? ",disabled-by-default-skia,disabled-by-default-blink.graphics" : ""), transferMode: "ReturnAsStream" });
     }
     const r = await pagina.evaluate(medir, { ...caso, worker, perfil: modo === "perfil", ms: Number(process.env.F73_MS ?? 6200),
-      corteOcupado: process.env.F73_PROVA_PISO_OCUPADO === "1", dt: Number(process.env.F73_PROVA_DT) || undefined });
+      corteOcupado: process.env.F73_PROVA_PISO_OCUPADO === "1", dt: Number(process.env.F73_PROVA_DT) || undefined,
+      capturar: process.env.F73_CAPTURAR ? Number(process.env.F73_CAPTURAR) : undefined });
+    if (r.captura) {
+      writeFileSync(join(process.env.TMPDIR, `${id}-${caso.nome}-${caso.w}x${caso.h}.png`), Buffer.from(r.captura, "base64"));
+      delete r.captura;
+    }
     if (completo) {
       await cdp.send("Tracing.end");
       const { stream } = await completo;
