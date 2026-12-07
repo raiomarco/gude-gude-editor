@@ -133,7 +133,7 @@ export async function janela({ ms, queda, perfil }) {
     pausou: Boolean(teste.pausouSozinho), erro: Boolean(teste.erro), atlas: window.f73Atlas };
 }
 
-export async function provar({ worker, queda, corteOcupado, dt, capturar }) {
+export async function provar({ worker, queda, corteOcupado, dt, capturar, diagnostico, imagens }) {
   function blocoComBolinhas(teste, B) {
     const { sim, pista } = teste;
     const ocupacao = new Map();
@@ -162,7 +162,7 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar }) {
   const ctx = copia.getContext("2d", { willReadFrequently: true });
   const hash = async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)).toHex();
   const quadros = [], cortes = [];
-  let retrato, quedasAntesDoCorteOcupado, captura, canhao;
+  let retrato, quedasAntesDoCorteOcupado, captura, canhao, diagnosticoDoQuadro, imagensDoQuadro;
   f69.quadro = (agora, sim, fracao) => { retrato = { agora, passo: sim.passos, fracao }; };
   const esperar = async condicao => {
     const inicio = Date.now();
@@ -171,9 +171,53 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar }) {
       await new Promise(ok => setTimeout(ok, 4));
     }
   };
+  f69.esperar = esperar;
+  if (diagnostico !== undefined) f69.instrumentarQuadro = (d, ctx, sim) => {
+    if (quadros.length !== diagnostico) return ctx;
+    const comandos = [];
+    imagensDoQuadro = new Map();
+    const argumentos = valor => {
+      if (valor === null || typeof valor !== "object") return valor;
+      if ("width" in valor && "height" in valor) {
+        if (!imagensDoQuadro.has(valor)) imagensDoQuadro.set(valor, imagensDoQuadro.size);
+        return [valor.constructor.name, valor.width, valor.height, imagensDoQuadro.get(valor)];
+      }
+      return valor.constructor.name;
+    };
+    diagnosticoDoQuadro = {
+      comandos,
+      eventos: JSON.parse(JSON.stringify({
+        caidos: [...(sim.blocosCaidos ?? [])], grade: [...(sim.gradeDosPisos ?? [])],
+        queda: sim.quedas, morte: sim.mortes, choque: sim.choques, pedacos: sim.pedacos.map(p => ({ ...p, corpo: !!p.corpo })),
+        caixas: sim.caixas.map(p => [!!p.caiu, p.quebrou]),
+        bumpers: sim.bumpers.map(p => [!!p.caiu, p.batida]),
+        rotores: sim.rotores.map(p => [!!p.caiu, p.angulo, p.anterior]),
+        voos: sim.bolinhas.filter(b => b.voo).map(b => [b.id, { ...b.voo, canhao: b.voo.canhao?.bloco }]),
+        caches: [d.ladrilhos?.size, d.ladrilhosFixos?.size, [...(d.semBlocos ?? [])], [...(d.fotos?.keys() ?? [])]],
+      })),
+    };
+    return new Proxy(ctx, {
+      get(alvo, nome) {
+        const funcao = alvo[nome];
+        if (typeof funcao !== "function") return funcao;
+        return (...args) => {
+          comandos.push([nome, ...args.map(argumentos)]);
+          return Reflect.apply(funcao, alvo, args);
+        };
+      },
+      set(alvo, nome, valor) {
+        comandos.push(["=", nome, argumentos(valor)]);
+        alvo[nome] = valor;
+        return true;
+      },
+    });
+  };
   async function cortar(id) {
     const ids = new Set([id]);
-    if (worker) await teste.motor.derrubarBlocos(ids);
+    if (worker) {
+      await teste.motor.derrubarBlocos(ids);
+      await esperar(() => teste.sim.blocosCaidos?.has(id));
+    }
     else f69.F.derrubarBlocos(teste.sim, ids);
     if (!teste.sim.blocosCaidos.has(id)) throw Error("O corte foi perdido na prova");
     f69.registrarQueda(teste.sim, id);
@@ -193,6 +237,18 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar }) {
     if (quadros.length === capturar) {
       canhao = window.f73Canhao;
       captura = new Uint8Array(await (await copia.convertToBlob()).arrayBuffer()).toBase64();
+    }
+    if (quadros.length === diagnostico && imagens) {
+      const superficie = new OffscreenCanvas(1, 1);
+      const leitura = superficie.getContext("2d", { willReadFrequently: true });
+      diagnosticoDoQuadro.imagens = [];
+      for (const [imagem, id] of imagensDoQuadro) {
+        superficie.width = imagem.width;
+        superficie.height = imagem.height;
+        leitura.drawImage(imagem, 0, 0);
+        diagnosticoDoQuadro.imagens.push({ id, largura: imagem.width, altura: imagem.height,
+          hash: await hash(leitura.getImageData(0, 0, imagem.width, imagem.height).data) });
+      }
     }
     const poses = new Float64Array(sim.bolinhas.flatMap(b =>
       [b.id, b.x, b.y, b.ax, b.ay, b.g, b.ag, +b.viva, +b.chegou]));
@@ -260,7 +316,7 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar }) {
       await quadro("turbo de perto", 17.125);
     }
   }
-  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao };
+  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao, diagnostico: diagnosticoDoQuadro };
 }
 
 export async function malhaDoAtlas() {

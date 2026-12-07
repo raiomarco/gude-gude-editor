@@ -6,7 +6,7 @@ export TMPDIR=${3:?Informe o diretório temporário existente}
 shift 3
 aqui=$(cd "$(dirname "$0")" && pwd)
 fila="$HOME/liderancas/carga.tsv"
-chave="gude-f73-$modo-$perfil-$$"
+chave="${F73_PREFIXO:-gude-f73}-$modo-$perfil-$$"
 export F73_SCOPE="$chave-chromium"
 export F73_CHROMIUM=${F73_CHROMIUM:-"$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"}
 case "$perfil" in

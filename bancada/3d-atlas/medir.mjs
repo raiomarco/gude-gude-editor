@@ -9,7 +9,7 @@ import { instrumentar, usarWorkerNaFita } from "./instrumentar.mjs";
 import { abrir, janela, malhaDoAtlas, provar, relogio } from "./pagina.mjs";
 
 const [modo, perfil, candidata, filtro = process.env.F73_FILTRO] = process.argv.slice(2);
-const base = "2e26feb", v27 = "0741412";
+const base = process.env.F73_BASE ?? "2e26feb", v27 = "0741412";
 const taxa = { b: 4, c: 6, rtx: 1 }[perfil];
 const gpu = perfil === "rtx";
 const raiz = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
@@ -203,9 +203,11 @@ async function emPagina(browser, id, caso, medir, somenteAbertura = modo === "ab
     }
     const r = await pagina.evaluate(medir, { ...caso, worker, perfil: modo === "perfil", ms: Number(process.env.F73_MS ?? 6200),
       corteOcupado: process.env.F73_PROVA_PISO_OCUPADO === "1", dt: Number(process.env.F73_PROVA_DT) || undefined,
-      capturar: process.env.F73_CAPTURAR ? Number(process.env.F73_CAPTURAR) : undefined });
+      capturar: process.env.F73_CAPTURAR ? Number(process.env.F73_CAPTURAR) : undefined,
+      diagnostico: process.env.F73_DIAGNOSTICO_QUADRO ? Number(process.env.F73_DIAGNOSTICO_QUADRO) : undefined,
+      imagens: process.env.F73_DIAGNOSTICO_IMAGENS === "1" });
     if (r.captura) {
-      writeFileSync(join(process.env.TMPDIR, `${id}-${caso.nome}-${caso.w}x${caso.h}.png`), Buffer.from(r.captura, "base64"));
+      writeFileSync(join(process.env.TMPDIR, `${id}-${copias[id]}-${worker ? "worker" : "pagina"}-${caso.nome}-${caso.w}x${caso.h}.png`), Buffer.from(r.captura, "base64"));
       delete r.captura;
     }
     if (completo) {
@@ -350,6 +352,10 @@ async function revalidar(browser, caso) {
     if (assinatura !== assinaturaRef || poses !== posesRef) fisica.push(i);
   }
   const aberturaIgual = ref.variantesPrimeiro.includes(alvo.abertura);
+  if (alvo.diagnostico) {
+    const nome = `${copias.candidata}-${caso.nome}-${process.env.F73_SEM_WORKER?.includes("candidata") ? "pagina" : "worker"}`;
+    writeFileSync(join(process.env.TMPDIR, `diagnostico-${nome}.json`), JSON.stringify(alvo.diagnostico));
+  }
   emitir({ tipo: "revalidacao", caso, quadros: hashes.length, abertura: alvo.abertura, aberturaIgual, rgba, fisica, hashes });
   return aberturaIgual && !rgba.length && !fisica.length;
 }
@@ -427,10 +433,32 @@ try {
     assert(candidata);
     const inicio = Number(process.env.F73_INICIO_CASO ?? 1);
     assert(Number.isInteger(inicio) && inicio >= 1 && inicio <= casos.length);
-    for (const caso of casos.slice(inicio - 1)) {
-      if (await (referenciaGravada ? revalidar : prova)(browser, caso)) continue;
-      process.exitCode = 1;
-      if (process.env.F73_PARAR_PROVA === "1") break;
+    const lista = process.env.F73_CANDIDATAS?.split(",") ?? [candidata];
+    for (const ref of lista) {
+      copias.candidata = ref.replace(/:pagina$/, "");
+      const semWorker = process.env.F73_SEM_WORKER;
+      if (ref !== candidata || lista.length > 1) {
+        for (const url of cache.keys()) if (url.startsWith("/candidata/")) cache.delete(url);
+        let temWorker = true;
+        try { ler(copias.candidata, "teste-no-worker.js"); } catch { temWorker = false; }
+        if (ref.endsWith(":pagina") || !temWorker) process.env.F73_SEM_WORKER = [semWorker, "candidata"].filter(Boolean).join(",");
+      }
+      emitir({ tipo: "candidata", ref, semWorker: process.env.F73_SEM_WORKER });
+      try {
+        for (const caso of casos.slice(inicio - 1)) {
+          try {
+            if (await (referenciaGravada ? revalidar : prova)(browser, caso)) continue;
+          } catch (erro) {
+            if (!process.env.F73_CANDIDATAS) throw erro;
+            emitir({ tipo: "erro", caso, ref, erro: String(erro), causa: String(erro.cause ?? "") });
+          }
+          process.exitCode = 1;
+          if (process.env.F73_PARAR_PROVA === "1") break;
+        }
+      } finally {
+        if (semWorker === undefined) delete process.env.F73_SEM_WORKER;
+        else process.env.F73_SEM_WORKER = semWorker;
+      }
     }
   } else throw Error("Modo desconhecido: " + modo);
 } finally {

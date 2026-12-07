@@ -39,6 +39,24 @@ export function instrumentar(arquivo, texto, modo, sonda) {
     const fim = /^( +)\$\("teste-tempo"\)\.textContent = .+;$/m;
     assert.match(texto, fim);
     texto = texto.replace(fim, '$&\n$1window.f69.quadro?.(agora, sim, fracao);');
+    if (process.env.F73_ALINHAR_WORKER_ANTIGO === "1" && texto.includes("teste.motor.fracao(resto, teste.lenta)")) {
+      texto = texto.replace("function quadro(agora)", "async function quadro(agora)")
+        .replace("function desenharQuadroDoTeste(agora)", "async function desenharQuadroDoTeste(agora)")
+        .replace("conferirCanvasDoTeste(); desenharQuadroDoTeste(agora);", "conferirCanvasDoTeste(); await desenharQuadroDoTeste(agora);")
+        .replace("const passos = Math.floor(teste.acumulado / PASSO);\n      if (passos) {\n        teste.acumulado -= passos * PASSO;", `let passos = 0;
+      while (teste.acumulado >= PASSO) {
+        teste.acumulado -= PASSO;
+        passos++;
+      }
+      if (passos) {`);
+      const avanco = "if (largouNoTeste() || !noCheckpoint()) teste.motor.avancar(passos);";
+      assert(texto.includes(avanco));
+      texto = texto.replace(avanco, `if (largouNoTeste() || !noCheckpoint()) {
+        const alvo = sim.passos + passos;
+        teste.motor.avancar(passos);
+        await window.f69.esperar(() => sim.passos === alvo);
+      }`).replace("teste.motor ? teste.motor.fracao(resto, teste.lenta) : resto", "resto");
+    }
     if (modo === "perfil") {
       texto = antes(texto, "const { sim, motor, modo } = teste;", 'console.timeStamp("f69-copiaCamara");');
       texto = texto.replace("const cam = { ...teste.cam }, { width, height } = tela;",
@@ -154,6 +172,11 @@ export function instrumentar(arquivo, texto, modo, sonda) {
         .replace("agora - d.inicioDoQuadro > TEMPO_DOS_LADRILHOS", "window.f69.gastoDosLadrilhos > TEMPO_DOS_LADRILHOS")
         .replace("performance.now() - (d.inicioDoQuadro ?? agora) < TEMPO_DOS_LADRILHOS / 2",
           "window.f69.gastoDosLadrilhos < TEMPO_DOS_LADRILHOS / 2");
+      if (process.env.F73_DIAGNOSTICO_QUADRO) {
+        const entrada = "export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antesDasBolinhas = null) {";
+        assert(texto.includes(entrada));
+        texto = texto.replace(entrada, "$&\n  ctx = window.f69.instrumentarQuadro?.(d, ctx, sim) ?? ctx;");
+      }
     }
   } else if (modo === "perfil" && arquivo === "teste-no-worker.js") {
     texto = texto.replace("function aplicarRetrato(sim, m) {", '$&\n  console.timeStamp("f69-retratoInicio");');
