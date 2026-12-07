@@ -99,6 +99,17 @@ const servidor = createServer((req, res) => {
             assert.match(corpo, laco);
             corpo = corpo.replace(laco, `$&\n    if (c.bloco === ${bloco}) continue;`);
           }
+          if (arquivo === "desenho.js" && process.env.F73_CANHAO_ESTADO) {
+            const bloco = Number(process.env.F73_CANHAO_ESTADO);
+            const ponto = "const cobre = (d.visual.larguraParede || 18) / 2 + 3, P = c.ateAsParedes2;";
+            assert(Number.isInteger(bloco) && corpo.includes(ponto));
+            corpo = corpo.replace(ponto, `$&\n  if (c.bloco === ${bloco}) window.f73Canhao = {
+              de: c.de, dir: c.dir, dimensoes: P, matriz: ctx.getTransform().toFloat64Array().toString(),
+              alfa: ctx.globalAlpha, composicao: ctx.globalCompositeOperation, ponta: ctx.lineCap,
+              juncao: ctx.lineJoin, largura: ctx.lineWidth, limiteDeJuncao: ctx.miterLimit,
+              filtro: ctx.filter, borrado: ctx.shadowBlur, sombra: ctx.shadowColor,
+            };`);
+          }
           if (modo === "abertura" && arquivo === "externo.js" && id !== "v27") {
             const leitura = "usaRasterDeCobertura(tela.ownerDocument)";
             if (id === "sem-sonda") corpo = corpo.replace(leitura, "false");
@@ -296,6 +307,8 @@ async function prova(browser, caso) {
     final: alvo.quadros.at(-1), ...(extra && { extra: comparar(extra) }),
     cobertura: Object.fromEntries(["voos", "pulos", "vivos", "quedas"].map(k =>
       [k, Math.max(...alvo.quadros.map(q => q[k]))])),
+    estadoDoCanhao: process.env.F73_CANHAO_ESTADO && { v27: esperado.canhao, base: controle.canhao,
+      candidata: alvo.canhao, extra: extra?.canhao },
     hashes: Object.fromEntries([["v27", esperado], ["base", controle], ["candidata", alvo]].map(([id, r]) =>
       [id, r.quadros.map(({ rgba, assinatura, fisica }) => [rgba, assinatura, fisica])])) });
   // A abertura é no Simples, antes de o atlas existir. A referência e a
