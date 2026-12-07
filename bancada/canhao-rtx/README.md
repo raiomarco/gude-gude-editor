@@ -1,6 +1,8 @@
-# F73b · Paridade do canhão e do atlas 3D
+# F73b · Atlas e página prontos para publicação
 
-Bancada local no surge em 07/12/2026. A referência é a v2.7 (`0741412`). A otimizado publicada (`2e26feb`) reproduziu dois desvios de RGBA na RTX com a física igual.
+O atlas e a página passaram nas matrizes de imagem e física. A correção isolada zerou os quadros 67 e 78. A publicação isolada fica pendente por uma abertura registrada fora do conjunto da v2.7. Todos os commits são locais.
+
+Bancada no surge em 07/12/2026. A referência é a v2.7 (`0741412`). A otimizado publicada (`2e26feb`) reproduziu os dois desvios de RGBA na RTX com a física igual.
 
 ## Quadro 67
 
@@ -20,13 +22,15 @@ O Worker isolado (`b1aacce`) reproduziu os mesmos 288 pixels com `desenho.js` da
 
 A sonda de `clearRect` antes do fundo opaco removeu a diferença quando aplicada ao longo da cena. Limpar somente no quadro 78 manteve os 288 pixels diferentes. O resultado isola uma dependência da composição acelerada em relação aos quadros anteriores. As sondas do navegador expõem comandos e pixels. O ponto interno da implementação do raster que arredonda os canais continua sem confirmação.
 
-[Histórico com o Worker alinhado](evidencias/historico-alinhado.jsonl.gz) · [Comandos e fontes](evidencias/quadro78-comparacao.json) · [Leituras do Canvas](evidencias/quadro78-leituras.jsonl) · [Limpeza ao longo da cena](evidencias/quadro78-limpeza.jsonl) · [Limpeza apenas no quadro 78](evidencias/quadro78-limpeza-unica.jsonl)
+[Comandos e fontes](evidencias/quadro78-comparacao.json) · [Leituras do Canvas](evidencias/quadro78-leituras.jsonl) · [Limpeza ao longo da cena](evidencias/quadro78-limpeza.jsonl) · [Limpeza apenas no quadro 78](evidencias/quadro78-limpeza-unica.jsonl)
 
 ## Correção local
 
 `fix/otimizado-canhao` (`029e3e5`) restaura no raster acelerado as chamadas originais do pouso e do corpo dos canhões fora da tela, com o pincel que aplica estado sem pintar. Também limpa a superfície acelerada desde o começo da cena com queda. A versão intermediária `96c11ae` iniciava a limpeza só no primeiro corte e ainda divergia no quadro 78 quando usada sem o atlas. [Prova nas duas resoluções afetadas](evidencias/correcao-queda2.jsonl.gz)
 
-A correção isolada passou nos **3.300 quadros da corrida na RTX**. Uma das 40 aberturas, na Maratona a 1.920 × 1.080 e DPR 1, ficou fora do conjunto original da F73. [Matriz da correção isolada](evidencias/correcao-rtx.jsonl.gz)
+A correção isolada passou nos **3.300 quadros da corrida na RTX** e nos **660 testados em software**. Uma das 40 aberturas na RTX, na Maratona a 1.920 × 1.080 e DPR 1, ficou fora do conjunto original. Os 90 quadros seguintes dessa tomada coincidiram. [RTX](evidencias/correcao-rtx.jsonl.gz) · [Software](evidencias/correcao-b.jsonl.gz)
+
+O reteste dessa abertura reuniu 144 novas tomadas da v2.7, 41 de `2e26feb` e 41 da correção isolada. Todas produziram o hash esperado, inclusive o reteste completo dos 90 quadros seguintes. A primeira amostra divergente continua sem variante de referência correspondente. [Reteste completo](evidencias/abertura-1920.jsonl.gz) · [Amostras da v2.7](evidencias/abertura-extra.jsonl.gz) · [Controle e correção](evidencias/abertura-controle.jsonl.gz)
 
 `fix/otimizado-3d-atlas` (`3d3cd1d`) acrescenta a seleção parcial de células da F73. Com o atlas integrado, a limpeza pode começar no primeiro corte. A árvore inteira de `3d3cd1d` tem o mesmo hash Git (`4973005`) que a de `00079ac`, que rodou a matriz. `pages-2.7-atlas` (`1a14923`) leva o mesmo `desenho.js` a `otimizado/` da comparação local.
 

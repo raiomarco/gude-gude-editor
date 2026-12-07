@@ -129,7 +129,7 @@ const servidor = createServer((req, res) => {
               filtro: ctx.filter, borrado: ctx.shadowBlur, sombra: ctx.shadowColor,
             };`);
           }
-          if (modo === "abertura" && arquivo === "externo.js" && id !== "v27") {
+          if (modo === "abertura" && arquivo === "externo.js" && id !== "v27" && process.env.F73_ABERTURA_SEM_SONDA !== "1") {
             const leitura = "usaRasterDeCobertura(tela.ownerDocument)";
             if (id === "sem-sonda") corpo = corpo.replace(leitura, "false");
             else {
