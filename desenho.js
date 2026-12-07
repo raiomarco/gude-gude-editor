@@ -2024,8 +2024,6 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
 const GIROS = 128, SKINS_DO_ATLAS = [1, 2, 3, 4, 5], LIMITE_DE_ATLAS = 2;
 const COLUNAS_DO_ATLAS = 16, LINHAS_DA_SKIN = GIROS / COLUNAS_DO_ATLAS;
 const LINHAS_DO_ATLAS = LINHAS_DA_SKIN * SKINS_DO_ATLAS.length;
-const ANGULOS_DO_ATLAS = Array.from({ length: GIROS }, (_, f) => (f / GIROS) * Math.PI * 2);
-const FATORES_DO_ATLAS = ANGULOS_DO_ATLAS.map(a => Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)));
 function anguloDaBolinha(b, fracao, giro) {
   if (giro !== "motor") return 0;
   let dg = b.g - b.ag;
@@ -2033,39 +2031,47 @@ function anguloDaBolinha(b, fracao, giro) {
   return b.ag + dg * fracao;
 }
 const quadroDaBolinha = a => ((Math.round((a / (2 * Math.PI)) * GIROS) % GIROS) + GIROS) % GIROS;
-function celulasPedidas(vivas, fracao, giro) {
-  const pedidas = new Uint8Array(GIROS * SKINS_DO_ATLAS.length);
+function registrarCelulasDoAtlas(atlas, vivas, fracao, giro) {
+  let novas = 0;
   for (const [b] of vivas) {
-    const n = SKINS_DO_ATLAS.indexOf(Number(b.skin));
-    pedidas[Math.max(n, 0) * GIROS + quadroDaBolinha(anguloDaBolinha(b, fracao, giro))] = 1;
+    const n = atlas.linha[b.skin] ?? 0;
+    const i = n * GIROS + quadroDaBolinha(anguloDaBolinha(b, fracao, giro));
+    if (atlas.pedidas[i]) continue;
+    atlas.pedidas[i] = 1;
+    novas++;
   }
-  return pedidas;
+  atlas.total += novas;
+  return novas;
 }
-function celulasParaRasterizar(pedidas, s, r) {
-  const fotos = new Uint8Array(pedidas.length);
-  for (let i = 0; i < fotos.length; i++) {
+function celulasParaRasterizar(atlas) {
+  const { pedidas, s, raio } = atlas;
+  // O quadrado girado alcança até r√2 do centro. A folga de quatro
+  // pixels cobre as bordas do raster e a amostragem na cópia para a tela.
+  const vizinhas = Math.floor((raio * Math.SQRT2 + 4 + s / 2) / s);
+  const lado = 2 * vizinhas + 1;
+  if (atlas.total * lado * lado >= pedidas.length / 2) return null;
+  const pintar = new Uint8Array(pedidas.length);
+  for (let i = 0; i < pedidas.length; i++) {
+    if (!pedidas[i]) continue;
     const x = i % COLUNAS_DO_ATLAS, y = Math.floor(i / COLUNAS_DO_ATLAS);
-    // Inclui a caixa do quadrado girado e uma margem de raster e amostragem.
-    const folga = r * FATORES_DO_ATLAS[i % GIROS] + 4;
-    const vizinhas = Math.floor((folga + s / 2) / s);
+    const esquerda = Math.max(0, x - vizinhas), direita = Math.min(COLUNAS_DO_ATLAS, x + vizinhas + 1);
     for (let j = Math.max(0, y - vizinhas); j <= Math.min(LINHAS_DO_ATLAS - 1, y + vizinhas); j++) {
-      for (let k = Math.max(0, x - vizinhas); k <= Math.min(COLUNAS_DO_ATLAS - 1, x + vizinhas); k++) {
-        fotos[i] |= pedidas[j * COLUNAS_DO_ATLAS + k];
-      }
+      pintar.fill(1, j * COLUNAS_DO_ATLAS + esquerda, j * COLUNAS_DO_ATLAS + direita);
     }
   }
-  return fotos;
+  return pintar;
 }
-function pintarAtlas(atlas, adesivos, pedidas) {
+function pintarAtlas(atlas, adesivos) {
   const { canvas: c, s, colunas, linhas, raio: r } = atlas;
   const g = c.getContext("2d");
-  const fotos = pedidas && celulasParaRasterizar(pedidas, s, r);
+  const celulas = atlas.pedidas && celulasParaRasterizar(atlas);
+  if (!celulas) { atlas.pedidas = null; atlas.adesivos = null; }
   g.imageSmoothingQuality = "high";
   adesivos.forEach((adesivo, n) => {
     for (let f = 0; f < GIROS; f++) {
-      if (fotos && !fotos[n * GIROS + f]) continue;
+      if (celulas && !celulas[n * GIROS + f]) continue;
       const cx = (f % colunas) * s + s / 2, cy = (n * linhas + Math.floor(f / colunas)) * s + s / 2;
-      g.setTransform(1, 0, 0, 1, cx, cy); g.rotate(ANGULOS_DO_ATLAS[f]);
+      g.setTransform(1, 0, 0, 1, cx, cy); g.rotate((f / GIROS) * Math.PI * 2);
       g.drawImage(adesivo, -r, -r, r * 2, r * 2);
       g.setTransform(1, 0, 0, 1, cx, cy);
       g.drawImage(luzDaBolinha, -r, -r, r * 2, r * 2);
@@ -2073,12 +2079,10 @@ function pintarAtlas(atlas, adesivos, pedidas) {
   });
 }
 function completarAtlas(atlas, vivas, fracao, giro) {
-  if (atlas.pedidas && !celulasPedidas(vivas, fracao, giro).every((p, i) => !p || atlas.pedidas[i])) {
-    // Recomeça numa superfície vazia para preservar a ordem de todas as células.
+  if (atlas.pedidas && registrarCelulasDoAtlas(atlas, vivas, fracao, giro)) {
+    // Cada reconstrução parte da tela vazia, com a mesma ordem de composição.
     atlas.canvas.width = atlas.canvas.width;
-    pintarAtlas(atlas, atlas.adesivos, null);
-    delete atlas.pedidas;
-    delete atlas.adesivos;
+    pintarAtlas(atlas, atlas.adesivos);
   }
   return atlas;
 }
@@ -2097,17 +2101,18 @@ function atlasDasBolinhas(d, z, vivas, fracao, giro) {
     guardados.delete(z); guardados.set(z, pronto);
     return d.atlas = completarAtlas(pronto, vivas, fracao, giro);
   }
-  // Pinta todas as células na ordem da v2.7, inclusive durante o zoom.
   const colunas = COLUNAS_DO_ATLAS, linhas = LINHAS_DA_SKIN, raio = RAIO * z;
   const c = document.createElement("canvas");
   c.width = colunas * s; c.height = linhas * s * adesivos.length;
   const linha = Object.fromEntries(SKINS_DO_ATLAS.map((skin, n) => [skin, n]));
-  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, raio, lado: s / z, meio: s / z / 2 };
+  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, raio, lado: s / z, meio: s / z / 2,
+    pedidas: null, adesivos: null, total: 0 };
   if (usaRasterDeCobertura(c.ownerDocument)) {
-    d.atlas.pedidas = celulasPedidas(vivas, fracao, giro);
+    d.atlas.pedidas = new Uint8Array(GIROS * SKINS_DO_ATLAS.length);
     d.atlas.adesivos = adesivos;
+    registrarCelulasDoAtlas(d.atlas, vivas, fracao, giro);
   }
-  pintarAtlas(d.atlas, adesivos, d.atlas.pedidas);
+  pintarAtlas(d.atlas, adesivos);
   guardados.delete(z); guardados.set(z, d.atlas);
   if (guardados.size > LIMITE_DE_ATLAS) guardados.delete(guardados.keys().next().value);
   return d.atlas;
