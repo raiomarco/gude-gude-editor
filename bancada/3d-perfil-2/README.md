@@ -44,3 +44,9 @@ O primeiro piloto comparou cada variante com a v2.7 em 330 quadros, sempre a 1.2
 [Prova com alfa](evidencias/piloto-alfa.jsonl.gz) · [Primeira série de RGBA](evidencias/pilotos-prova.jsonl.gz) · [Segunda série de RGBA](evidencias/pilotos-2-prova.jsonl.gz) · [Primeira fita](evidencias/pilotos-fita-b-resumo.jsonl) · [Segunda fita](evidencias/pilotos-2-fita-b-resumo.jsonl)
 
 A variante selecionada calcula os limites direito e inferior da geometria do ladrilho com folga para a amostragem. Aplica um recorte em pixels inteiros desde `(0, 0)` e conserva a transformação e o `drawImage` original, inclusive a borda que cobre as emendas. A revisão `d384fc1` remove o cálculo dos dois limites que essa cópia já dispensava.
+
+A primeira matriz de `d384fc1` passou nos 3.300 quadros da RTX e em 3.299 dos 3.300 quadros em software. A diferença reapareceu no quadro 8 da Tudo Caro com cortes, em 1.920 × 1.080 CSS e DPR 2. O quadro ficou no passo 10, antes do primeiro corte no passo 13.
+
+A v2.7 repetiu o RGBA em duas corridas novas. `3d3cd1d` coincidiu com as duas. Na candidata, um pixel em `(1971, 1270)` mudou de 97 para 98 no canal azul. O pixel ficou a 171 px ou mais dos limites verticais dos recortes e a 203 px ou mais dos horizontais. As assinaturas e as poses da física coincidiram. [Primeira matriz](evidencias/matriz-d384fc1-resumo.jsonl) · [Corridas de isolamento](evidencias/isola-quadro8.jsonl.gz) · [Pixel](evidencias/quadro-8-pixels.json)
+
+A revisão `c7d8e5e` aplica o recorte somente em software com DPR 1. Todo ladrilho é pintado por inteiro. Assim, o cache também pode abastecer a cópia integral quando a janela muda de densidade.
