@@ -91,7 +91,7 @@ for (const [w, h] of tamanhos) for (const pista of ["cima4", "tudo-caro"]) {
 }
 assert(casos.length, "Sem cenários selecionados");
 
-async function emPagina(browser, id, caso, medir) {
+async function emPagina(browser, id, caso, medir, somenteAbertura = modo === "abertura") {
   const context = await browser.newContext({ viewport: { width: caso.w, height: caso.h }, deviceScaleFactor: caso.dpr });
   const pagina = await context.newPage();
   const erros = [];
@@ -101,11 +101,10 @@ async function emPagina(browser, id, caso, medir) {
   const worker = !id.startsWith("v27");
   try {
     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
-    await context.addInitScript(relogio, modo === "prova" || modo === "abertura");
+    await context.addInitScript(relogio, modo === "prova" || somenteAbertura);
     await pagina.goto(origem + "/" + id + "/index.html" + (worker ? "?worker=1" : ""));
-    const config = await pagina.evaluate(abrir, { ...caso, worker, espalhar: process.env.F73_DENSO !== "1",
-      somenteAbertura: modo === "abertura" });
-    if (modo === "abertura") {
+    const config = await pagina.evaluate(abrir, { ...caso, worker, espalhar: process.env.F73_DENSO !== "1", somenteAbertura });
+    if (somenteAbertura) {
       assert.deepEqual(erros, []);
       return config;
     }
@@ -203,19 +202,22 @@ async function fita(browser, caso) {
 }
 
 async function prova(browser, caso) {
-  const originais = [];
-  // O carregamento da Maratona na RTX já variou na F65.
+  const originais = [await emPagina(browser, "v27", caso, provar), await emPagina(browser, "v27", caso, provar)];
+  const aberturas = originais.map(r => r.abertura);
+  // A F65 encontrou variação só na abertura da Maratona na RTX.
+  // Repete a corrida inteira para o A/A e coleta as aberturas extras à parte.
   let minimo = Math.max(Number(process.env.F73_REPRODUCOES_V27 ?? 2),
     gpu && caso.pista === "cima4" ? 5 : 2);
-  while (originais.length < minimo) {
-    originais.push(await emPagina(browser, "v27", caso, provar));
-    if (originais.at(-1).abertura !== originais[0].abertura) minimo = Math.max(5, minimo);
+  if (aberturas[0] !== aberturas[1]) minimo = Math.max(5, minimo);
+  while (aberturas.length < minimo) {
+    aberturas.push((await emPagina(browser, "v27", caso, null, true)).rgba);
+    if (aberturas.at(-1) !== aberturas[0]) minimo = Math.max(5, minimo);
   }
   const controle = await emPagina(browser, "base", caso, provar);
   const alvo = await emPagina(browser, "candidata", caso, provar);
   const extra = copias.extra ? await emPagina(browser, "extra", caso, provar) : null;
   const esperado = originais[0];
-  const variantesPrimeiro = new Set(originais.map(r => r.abertura));
+  const variantesPrimeiro = new Set(aberturas);
   const comparar = amostra => {
     assert.equal(amostra.quadros.length, esperado.quadros.length);
     assert.deepEqual(amostra.cortes, esperado.cortes);
@@ -230,7 +232,7 @@ async function prova(browser, caso) {
     return { rgba, estados, primeira: amostra.abertura, aberturaIgual: variantesPrimeiro.has(amostra.abertura), diffs };
   };
   const aa = originais.slice(1).map(comparar), b = comparar(controle), cand = comparar(alvo);
-  emitir({ tipo: "tomada", caso, reproducoes: originais.length, quadros: esperado.quadros.length,
+  emitir({ tipo: "tomada", caso, reproducoes: originais.length, aberturasV27: aberturas.length, quadros: esperado.quadros.length,
     variantesPrimeiro: [...variantesPrimeiro], aa, base: b, candidata: cand, cortes: alvo.cortes,
     final: alvo.quadros.at(-1), ...(extra && { extra: comparar(extra) }),
     cobertura: Object.fromEntries(["voos", "pulos", "vivos", "quedas"].map(k =>
