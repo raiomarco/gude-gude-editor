@@ -47,7 +47,7 @@ O relógio fixa a cadência em cada fase e alterna custos de 2 e 9 ms na decisã
 
 Cada quadro compara SHA-256 do RGBA inteiro, assinatura da física, hash das poses, eventos de queda, placar e câmera. A abertura passa por uma comparação própria. Duas execuções completas da v2.7 formam o A/A. Na RTX, a abertura da Maratona tem cinco repetições da v2.7 por configuração, conforme a regra da bancada para variação nessa etapa.
 
-Em software, os **3.300 quadros em 40 casos** e as 40 aberturas coincidiram com a v2.7. O A/A e o controle também coincidiram. A matriz exercitou 80 cortes e até 126 bolinhas caindo simultaneamente. [Prova](evidencias/prova-b.jsonl.gz) · [Resumo](evidencias/prova-b-resumo.jsonl)
+Em software, os **3.300 quadros em 40 casos** e as 40 aberturas coincidiram com a v2.7. O A/A e o controle também coincidiram. A matriz exercitou 80 cortes. Ao longo de uma corrida, a simulação registrou até 126 eventos de queda. [Prova](evidencias/prova-b.jsonl.gz) · [Resumo](evidencias/prova-b-resumo.jsonl)
 
 ## Como reproduzir
 

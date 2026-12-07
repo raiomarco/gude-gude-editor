@@ -203,7 +203,7 @@ def prova(arquivos):
             "quadros_por_versao": sum(d["quadros"] for d in casos),
             "cortes": sum(len(d["cortes"]) for d in casos),
             "matriz": sorted({(d["caso"]["w"], d["caso"]["h"], d["caso"]["dpr"]) for d in casos}),
-            "maior_numero_de_bolinhas_caindo": max((d["cobertura"]["quedas"] for d in casos), default=0),
+            "max_eventos_de_queda": max((d["cobertura"]["quedas"] for d in casos), default=0),
             "divergencias": {
                 k: {
                     "rgba": sum(len(r["rgba"]) for r in resultados),
