@@ -22,6 +22,10 @@ const fila = process.env.F52_FILA;
 const cache = new Map();
 const tipos = { html: "text/html", js: "text/javascript", svg: "image/svg+xml", json: "application/json" };
 const anotar = dados => console.log(JSON.stringify(dados));
+const chaveDePixel = caso => [caso.pista, caso.n, caso.modo, +caso.queda, caso.dpr].join("/");
+const referencia = process.env.F74_CONTROLES && readFileSync(process.env.F74_CONTROLES, "utf8")
+  .split("\n").filter(Boolean).map(linha => JSON.parse(linha));
+const controles = referencia && new Map(referencia.filter(r => r.tipo === "pixel").map(r => [chaveDePixel(r), r]));
 
 class FilaOcupada extends Error {}
 function conferirFilaDaRTX() {
@@ -92,6 +96,7 @@ async function tomada(browser, id, caso) {
     await context.route("**/*", rota => new URL(rota.request().url()).origin === origem ? rota.continue() : rota.abort());
     await context.addInitScript(instalarRelogio, etapa === "pixel");
     await pagina.goto(origem + "/" + id + "/index.html" + (worker ? "?worker=1" : ""));
+    await pagina.waitForFunction(() => window.f46 && window.testeDoEditor, undefined, { polling: 20, timeout: 15000 });
     const cdp = await context.newCDPSession(pagina);
     await pagina.evaluate(async () => {
       await document.fonts.ready;
@@ -164,11 +169,30 @@ async function pixels(browser) {
   }
   let falhas = 0, selecionados = 0;
   for (const caso of casos) {
-    const chave = [caso.pista, caso.n, caso.modo, +caso.queda, caso.dpr].join("/");
+    const chave = chaveDePixel(caso);
     if (filtro && !new RegExp(filtro).test(chave)) continue;
     selecionados++;
     try {
       const tomar = (id, nome = id) => guardarTomada(browser, id, caso, nome);
+      if (controles?.has(chave)) {
+        // A v2.7 é a mesma revisão e a limpeza continua inativa sem Worker.
+        // Rejoga a candidata ligada e compara a série inteira com as três tomadas já validadas.
+        const perfil = referencia.find(r => r.tipo === "perfil");
+        assert.equal(perfil.base, fonte.original);
+        const { hashes: [a, aa, , off], detalhe, ...anterior } = controles.get(chave);
+        assert(anterior.controle && anterior.aa === 0 && anterior.off === 0 && a === aa && a === off);
+        const b = await tomar("candidato");
+        assert.equal(b.intervaloReal, anterior.intervaloReal);
+        assert.equal(b.quadros.length, anterior.quadros);
+        if (caso.queda) assert(b.cortes > 0 && b.recuos > 0 && b.cobertura.sairam > 0);
+        const hash = digest(b.quadros);
+        const igual = a === hash;
+        anotar({ ...anterior, corte: b.cortes, esperas: b.esperas, recuos: b.recuos,
+          passos: b.passos, cobertura: b.cobertura, hashes: [a, aa, hash, off],
+          rgba: igual ? 0 : null, divergencias: igual ? 0 : null, igual, revisaoControles: perfil.revisao });
+        if (!igual) falhas++;
+        continue;
+      }
       const a = await tomar("original", "a"), aa = await tomar("original", "aa");
       const haControle = JSON.stringify(a.quadros) === JSON.stringify(aa.quadros);
       const b = modoExecucao === "aa" || !haControle ? aa : await tomar("candidato");

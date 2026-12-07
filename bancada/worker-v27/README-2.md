@@ -32,6 +32,8 @@ O Testar sinaliza em `externo.js` quando o 3D usa Worker. Em `desenho.js`, uma c
 
 A primeira tentativa limpou no chamador, em `externo.js`, e ainda reproduziu o hash divergente. Aplicar o mesmo `clearRect` imediatamente antes do fundo, depois da preparação para o reuso dos ladrilhos, zerou o quadro na sonda sobre `b1aacce`. Esse resultado motivou a condição em `desenho.js`. Os passos, cortes e quadros seguem a fita original. [Limpeza no chamador](evidencias-f74/tentativa-externo-rtx.jsonl.gz) · [Limpeza antes do fundo](evidencias-f74/sonda-limpeza-rtx.jsonl.gz)
 
+A limpeza de todo quadro 3D com Worker em `5ce3e71` passou na Tudo Caro. Na F52 ritmada, porém, ela produziu outro RGBA no quadro 11 da Maratona com 1.000 bolinhas e DPR 2, tanto no caso com queda quanto no caso sem queda. Os hashes que apareceram são os da v2.7 sem a pausa real de 200 ms na F47. O A/A ritmado e o modo desligado coincidiram entre si. [Primeira matriz RTX](evidencias-f74/controle-rtx.jsonl)
+
 ## Prova da Tudo Caro com cortes
 
 Foram 90 quadros 3D por combinação, com três quadros antes da largada, câmera seguindo, um corte em piso ocupado e zoom com a física pausada. A fita cruza DPR 1 e 2 com 320 × 239, 585 × 464, 911 × 697, 1.280 × 720 e 1.920 × 1.080 CSS. Cada tomada passa pelos mesmos quatro cortes e compara os hashes RGBA, da física e das poses com a referência F73. A abertura em Simples tem hash próprio.
