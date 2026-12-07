@@ -806,9 +806,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   }
   // O cenário (o chão da sala, lá embaixo)
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  // A cena de queda usa uma superfície limpa desde o começo no raster acelerado.
-  // Começar a limpar só no primeiro corte pode conservar o arredondamento dos quadros anteriores.
-  if (d.queda && !d.rasterDeCobertura) ctx.clearRect(0, 0, w, h);
+  // Nos quadros com cortes, o raster acelerado compõe sobre uma superfície limpa.
+  // A pintura opaca do cenário sozinha deixou diferenças de arredondamento com Worker.
+  if (d.queda?.caidos?.size && !d.rasterDeCobertura) ctx.clearRect(0, 0, w, h);
   // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
   ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);
   const z = cam.zoom * dpr;
