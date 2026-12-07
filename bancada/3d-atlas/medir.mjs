@@ -239,7 +239,10 @@ async function prova(browser, caso) {
       [k, Math.max(...alvo.quadros.map(q => q[k]))])),
     hashes: Object.fromEntries([["v27", esperado], ["base", controle], ["candidata", alvo]].map(([id, r]) =>
       [id, r.quadros.map(({ rgba, assinatura, fisica }) => [rgba, assinatura, fisica])])) });
-  return [...aa, b, cand].every(r => r.aberturaIgual && !r.rgba.length && !r.estados.length);
+  // A abertura é no Simples, antes de o atlas existir. A referência e a
+  // candidata precisam coincidir. A variação do controle fica no registro.
+  return [...aa, cand].every(r => r.aberturaIgual && !r.rgba.length && !r.estados.length) &&
+    !b.rgba.length && !b.estados.length;
 }
 
 async function janelaComControlesAdjacentes(browser, caso, pares) {
@@ -313,7 +316,9 @@ try {
     for (const caso of casos) await fita(browser, caso);
   } else if (modo === "prova") {
     assert(candidata);
-    for (const caso of casos) {
+    const inicio = Number(process.env.F73_INICIO_CASO ?? 1);
+    assert(Number.isInteger(inicio) && inicio >= 1 && inicio <= casos.length);
+    for (const caso of casos.slice(inicio - 1)) {
       if (await prova(browser, caso)) continue;
       process.exitCode = 1;
       if (process.env.F73_PARAR_PROVA === "1") break;
