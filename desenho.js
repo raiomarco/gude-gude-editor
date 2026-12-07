@@ -1702,7 +1702,8 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
     const g = sp.canvas.getContext("2d"), s = sp.canvas.width / sp.w, L = d.L;
     const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera;
     const raio = 8 + v.plataforma * 0.35;
-    const filtro = `blur(${(raio * s).toFixed(2)}px)`;
+    const desvio = (raio * s).toFixed(2);
+    const filtro = `blur(${desvio}px)`;
     const doBloco = d.pisos.filter((_, i) => P.blocoDoPiso[i] === id);
     g.save();
     if (usaRasterDeCobertura(sp.canvas.ownerDocument)) {
@@ -1711,16 +1712,24 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
       const y1 = Math.max(0, Math.floor((c.y1 + oy - sp.y0) * s) - margem);
       const x2 = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
       const y2 = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
-      apagarSombraComMascara(sp, g, doBloco, { x1, y1, x2, y2, s, ox, oy, raio, filtro });
-    } else {
-      g.setTransform(s, 0, 0, s, -sp.x0 * s, -sp.y0 * s);
-      g.globalCompositeOperation = "destination-out";
-      g.filter = filtro;
-      g.translate(ox, oy);
-      // A borda grossa apaga também o borrado que passa da beirada do chão.
-      encherPiso(g, doBloco, "#000");
-      caminhoDosPisos(g, doBloco); g.lineJoin = "round"; g.lineWidth = raio * 3; g.strokeStyle = "#000"; g.stroke();
+      // A máscara foi validada até o desvio de 1,53 px na camada.
+      if (Number(desvio) >= 0 && Number(desvio) <= 1.53) {
+        apagarSombraComMascara(sp, g, doBloco, { x1, y1, x2, y2, s, ox, oy, raio, filtro });
+        g.restore();
+        return;
+      }
+      const recorte = new Path2D();
+      recorte.rect(0, 0, Math.max(0, x2), Math.max(0, y2));
+      g.resetTransform();
+      g.clip(recorte);
     }
+    g.setTransform(s, 0, 0, s, -sp.x0 * s, -sp.y0 * s);
+    g.globalCompositeOperation = "destination-out";
+    g.filter = filtro;
+    g.translate(ox, oy);
+    // A borda grossa apaga também o borrado que passa da beirada do chão.
+    encherPiso(g, doBloco, "#000");
+    caminhoDosPisos(g, doBloco); g.lineJoin = "round"; g.lineWidth = raio * 3; g.strokeStyle = "#000"; g.stroke();
     g.restore();
   }
 }
