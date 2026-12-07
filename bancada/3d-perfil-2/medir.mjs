@@ -17,7 +17,12 @@ const { chromium } = await import(process.env.PLAYWRIGHT_CORE ??
   join(homedir(), ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs"));
 const escopo = process.env.F75_SCOPE;
 const copias = { base, aa: base, candidata, v27 };
-if (process.env.F75_COMPARAR) copias.extra = process.env.F75_COMPARAR;
+const alternativas = (process.env.F75_COMPARAR ?? "").split(",").filter(Boolean);
+const candidatos = ["candidata", ...alternativas.map((ref, i) => {
+  const id = "extra-" + (i + 1);
+  copias[id] = ref;
+  return id;
+})];
 const sondas = (process.env.F75_SONDAS ?? "").split(",").filter(Boolean);
 for (const sonda of sondas) copias["sonda-" + sonda] = base;
 const tamanhos = (process.env.F75_TAMANHOS ?? "1280x720").split(",").map(t => t.split("x").map(Number));
@@ -54,8 +59,7 @@ const servidor = createServer((req, res) => {
       } else {
         corpo = ler(copias[id], arquivo);
         if (["externo.js", "desenho.js", "teste-no-worker.js", "teste-worker.js", "bolinhas.js"].includes(arquivo)) {
-          const sonda = id.startsWith("sonda-") ? id.slice(6) : id === "candidata" ? process.env.F75_SONDA :
-            id === "extra" ? process.env.F75_SONDA_EXTRA : id === "base" && modo === "perfil" ? process.env.F75_SONDA_BASE : undefined;
+          const sonda = id.startsWith("sonda-") ? id.slice(6) : id === "candidata" ? process.env.F75_SONDA : undefined;
           corpo = instrumentar(arquivo, corpo.toString(), modo === "pixel" ? "fita" : modo, sonda);
         }
       }
@@ -155,8 +159,8 @@ async function fita(browser, caso) {
   try {
     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
     await pagina.goto(origem);
-    const alternativas = copias.extra ? ["candidata", "extra"] : ["candidata"];
-    const ids = ["base", "aa", ...(sondas.length ? sondas.map(s => "sonda-" + s) : alternativas)];
+    const ids = ["base", "aa", ...(sondas.length ? sondas.map(s => "sonda-" + s) : candidatos)];
+    const refs = Object.fromEntries(ids.map(id => [id, copias[id]]));
     const quadros = modo === "pixel" || sondas.length || process.env.F75_SONDA ? 24 : 18;
     const opcoes = { base: "base", ids, w: caso.w, h: caso.h, dpr: caso.dpr, n: 1000,
       quadros: Number(process.env.F75_QUADROS ?? quadros), flush: "pixel", modo: "3d",
@@ -200,7 +204,7 @@ async function fita(browser, caso) {
       }
       for (const medida of tomadas) assert.equal(medida.quadrosMs.length, aquecerCurto ? 3 : opcoes.quadros);
       assert.deepEqual(erros, []);
-      if (par) emitir({ tipo: "tomada", caso, par, config, ids, tomadas, atlas: await contarAtlas(), carga: loadavg()[0] });
+      if (par) emitir({ tipo: "tomada", caso, par, config, ids, refs, tomadas, atlas: await contarAtlas(), carga: loadavg()[0] });
     }
   } finally {
     await context.close();
@@ -221,7 +225,6 @@ async function prova(browser, caso) {
   }
   const controle = await emPagina(browser, "base", caso, provar);
   const alvo = await emPagina(browser, "candidata", caso, provar);
-  const extra = copias.extra ? await emPagina(browser, "extra", caso, provar) : null;
   const esperado = originais[0];
   const variantesPrimeiro = new Set(aberturas);
   const comparar = amostra => {
@@ -240,7 +243,7 @@ async function prova(browser, caso) {
   const aa = originais.slice(1).map(comparar), b = comparar(controle), cand = comparar(alvo);
   emitir({ tipo: "tomada", caso, reproducoes: originais.length, aberturasV27: aberturas.length, quadros: esperado.quadros.length,
     variantesPrimeiro: [...variantesPrimeiro], aa, base: b, candidata: cand, cortes: alvo.cortes,
-    final: alvo.quadros.at(-1), ...(extra && { extra: comparar(extra) }),
+    final: alvo.quadros.at(-1),
     cobertura: Object.fromEntries(["voos", "pulos", "vivos", "quedas"].map(k =>
       [k, Math.max(...alvo.quadros.map(q => q[k]))])),
     hashes: Object.fromEntries([["v27", esperado], ["base", controle], ["candidata", alvo]].map(([id, r]) =>
@@ -255,7 +258,7 @@ async function revalidar(browser, caso) {
   const ref = referenciaGravada.get(chaveDoCaso(caso));
   assert(ref && ref.aa.every(r => !r.rgba.length && !r.estados.length));
   let passou = true;
-  for (const id of copias.extra ? ["candidata", "extra"] : ["candidata"]) {
+  for (const id of candidatos) {
     const alvo = await emPagina(browser, id, caso, provar);
     const hashes = alvo.quadros.map(({ rgba, assinatura, fisica }) => [rgba, assinatura, fisica]);
     assert.equal(hashes.length, ref.quadros);
@@ -305,7 +308,7 @@ try {
   assert.match(renderer, gpu ? /NVIDIA/i : /SwiftShader/i);
   const memory = execFileSync("systemctl", ["--user", "show", escopo + ".scope", "-p", "MemoryMax", "--value"], { encoding: "utf8" }).trim();
   assert.equal(memory, "4294967296");
-  emitir({ tipo: "ambiente", taxa, canvas, raster, renderer, memory, base, v27, candidata,
+  emitir({ tipo: "ambiente", taxa, canvas, raster, renderer, memory, base, v27, candidata, alternativas,
     cpus: process.env.F75_CPUS, cpuNode: 28, chromium: browser.version(), node: process.version, data: new Date().toISOString() });
   if (modo === "perfil") {
     for (const caso of casos) emitir({ tipo: "tomada", caso, ...await emPagina(browser, "base", caso, janela) });

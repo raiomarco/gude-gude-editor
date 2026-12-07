@@ -182,7 +182,7 @@ def sondas(arquivos):
             for k, tomada in lados.items():
                 if k in ("base", "aa"):
                     continue
-                sonda = k.removeprefix("sonda-") if k.startswith("sonda-") else arquivo.stem
+                sonda = k.removeprefix("sonda-") if k.startswith("sonda-") else d.get("refs", {}).get(k, arquivo.stem)
                 series[nome, sonda].append({
                     "n": n, "base_ms": controle / n, "sonda_ms": tomada["paredeMs"] / n,
                     "percentual": 100 * (controle - tomada["paredeMs"]) / controle,
