@@ -1,0 +1,134 @@
+--- a/instrumentar.mjs
++++ b/instrumentar.mjs
+@@ -25,0 +26,14 @@
++    const variante = process.env.F74_VARIANTE;
++    if (variante === "raf" && texto.includes("async function desenharQuadroDoWorker")) {
++      const alvo = "  pintarQuadroDoTeste(sim, agora, cam, modo);";
++      texto = texto.replace(alvo, `  return new Promise((ok, erro) => window.f74RafNativo(() => {
++    if (window.f74) window.f74.profundidadeRaf++;
++    try { pintarQuadroDoTeste(sim, agora, cam, modo); ok(); }
++    catch (e) { erro(e); }
++    finally { if (window.f74) window.f74.profundidadeRaf--; }
++  }));`);
++    }
++    if (variante === "tarefa" && !texto.includes("async function desenharQuadroDoWorker")) {
++      texto = texto.replace("function quadro(agora)", "async function quadro(agora)")
++        .replace("try { desenharQuadroDoTeste(agora);", "if (teste.sim?.largou) await new Promise(ok => setTimeout(ok, 1)); try { desenharQuadroDoTeste(agora);");
++    }
+@@ -184 +198 @@
+-      if (process.env.F73_DIAGNOSTICO_QUADRO) {
++      if (process.env.F73_DIAGNOSTICO_QUADRO || process.env.F74_HISTORICO) {
+--- a/medir.mjs
++++ b/medir.mjs
+@@ -177 +177 @@
+-      caminhos: process.env.F73_DIAGNOSTICO_CAMINHOS === "1" });
++      caminhos: process.env.F73_DIAGNOSTICO_CAMINHOS === "1", historico: process.env.F74_HISTORICO === "1" });
+@@ -363 +363 @@
+-    leituras: alvo.leituras });
++    leituras: alvo.leituras, historico: alvo.historico, aberturaHistorico: alvo.aberturaHistorico });
+@@ -442 +442,5 @@
+-      copias.candidata = ref.replace(/:pagina$/, "");
++
++      const [sha, variante] = ref.split(":");
++      copias.candidata = sha;
++      process.env.F74_VARIANTE = variante ?? "";
++
+@@ -448 +452 @@
+-        if (ref.endsWith(":pagina") || !temWorker) process.env.F73_SEM_WORKER = [semWorker, "candidata"].filter(Boolean).join(",");
++        if (variante === "pagina" || !temWorker) process.env.F73_SEM_WORKER = [semWorker, "candidata"].filter(Boolean).join(",");
+--- a/pagina.mjs
++++ b/pagina.mjs
+@@ -1 +1 @@
+-export function relogio({ fixo, caminhos }) {
++export function relogio({ fixo, caminhos, historico }) {
+@@ -37,0 +38,15 @@
++  if (historico) {
++    const estado = window.f74 = { quadros: [], tarefas: [], tamanhos: [], profundidadeRaf: 0 };
++    for (const nome of ["width", "height"]) {
++      const original = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, nome);
++      Object.defineProperty(HTMLCanvasElement.prototype, nome, {
++        ...original,
++        set(valor) {
++          if (this.id === "teste-tela") estado.tamanhos.push([nome, valor]);
++          original.set.call(this, valor);
++        },
++      });
++    }
++  }
++
++  window.f74RafNativo = requestAnimationFrame.bind(window);
+@@ -50 +65,6 @@
+-    for (const callback of atual.values()) await callback(agora);
++    for (const callback of atual.values()) {
++      if (window.f74) window.f74.profundidadeRaf++;
++      const efeito = callback(agora);
++      if (window.f74) window.f74.profundidadeRaf--;
++      await efeito;
++    }
+@@ -80,0 +101 @@
++    if (window.f74) f69.aberturaHistorico = { tamanhos: window.f74.tamanhos.slice(), w: tela.width, h: tela.height };
+@@ -256,0 +278,51 @@
++  const hist = window.f74;
++  if (hist) {
++    const ids = new WeakMap();
++    let num = 0, comandos, fontes, proxy;
++    const id = objeto => {
++      if (!objeto || typeof objeto !== "object") return null;
++      if (!ids.has(objeto)) ids.set(objeto, ++num);
++      return ids.get(objeto);
++    };
++    const normalizar = valor => {
++      if (!valor || typeof valor !== "object") return valor;
++      if ("width" in valor && "height" in valor) {
++        const fonte = [id(valor), valor.width, valor.height];
++        fontes.set(fonte[0], fonte);
++        return [valor.constructor.name, ...fonte.slice(1)];
++      }
++      const marca = window.f73MarcasDeCaminho?.get(valor);
++      return marca ? [valor.constructor.name, ...marca] : valor.constructor.name;
++    };
++    f69.instrumentarQuadro = (d, contexto, sim) => {
++      comandos = [];
++      fontes = new Map();
++      hist.quadros.push({
++        tarefaRaf: Boolean(hist.profundidadeRaf), comandos, fontes, w: tela.width, h: tela.height,
++        passo: sim.passos, caidos: [...(sim.blocosCaidos ?? [])],
++        camadas: {
++          ladrilhos: [...d.ladrilhos].map(([k, v]) => [k, id(v.canvas)]),
++          fixos: [...(d.ladrilhosFixos ?? [])].map(([k, v]) => [k, id(v.canvas)]),
++          livres: (d.telasLivres ?? []).map(id), saindo: (d.telasSaindo ?? []).map(id),
++          atlas: [d.atlas?.chave, id(d.atlas?.canvas)],
++          fotos: [...(d.fotos ?? [])].map(([k, v]) => [k, id(v?.canvas)]),
++        },
++      });
++      proxy ??= new Proxy(contexto, {
++        get(alvo, nome) {
++          const funcao = alvo[nome];
++          if (typeof funcao !== "function") return funcao;
++          return (...args) => {
++            comandos.push([nome, ...args.map(normalizar)]);
++            return Reflect.apply(funcao, alvo, args);
++          };
++        },
++        set(alvo, nome, valor) {
++          comandos.push(["=", nome, normalizar(valor)]);
++          alvo[nome] = valor;
++          return true;
++        },
++      });
++      return proxy;
++    };
++  }
+@@ -276,0 +349,9 @@
++    if (hist) {
++      if (hist.quadros.length !== quadros.length + 1) throw Error("Quantidade de desenhos inesperada");
++      const log = hist.quadros.at(-1);
++      log.total = log.comandos.length;
++      log.clearRect = log.comandos.filter(c => c[0] === "clearRect");
++      log.hash = await hash(new TextEncoder().encode(JSON.stringify(log.comandos)));
++      log.fontes = [...log.fontes.values()];
++      delete log.comandos;
++    }
+@@ -378 +459 @@
+-  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao, diagnostico: diagnosticoDoQuadro, leituras: leiturasDoQuadro };
++  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao, diagnostico: diagnosticoDoQuadro, leituras: leiturasDoQuadro, historico: hist?.quadros, aberturaHistorico: f69.aberturaHistorico };
