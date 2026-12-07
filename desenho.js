@@ -702,7 +702,7 @@ function preparar(d) {
   d.atlas = null;
   d.atlasPorZoom = new Map();
   d.skinsDoAtlas = null;
-  d.usaPincelCegoNoCanhao = !usaRasterDeCobertura(document);
+  d.rasterDeCobertura = usaRasterDeCobertura(document);
   // O topo de um pino (feito uma vez por tamanho)
   d.topos = new Map();
 }
@@ -806,6 +806,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   }
   // O cenário (o chão da sala, lá embaixo)
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // Nos quadros com cortes, o raster acelerado compõe sobre uma superfície limpa.
+  // A pintura opaca do cenário sozinha deixou diferenças de arredondamento com Worker.
+  if (d.queda?.caidos?.size && !d.rasterDeCobertura) ctx.clearRect(0, 0, w, h);
   // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
   ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);
   const z = cam.zoom * dpr;
@@ -866,7 +869,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     if (caidos?.has(c.bloco)) continue;
     const L = c.velocidade * 30 * c.duracao;
     if (rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400)) desenharPouso(d, ctx, c);
-    else if (d.usaPincelCegoNoCanhao) desenharPouso(d, pincelCego(ctx), c);
+    else if (!d.rasterDeCobertura) desenharPouso(d, pincelCego(ctx), c);
   }
   // PORTAL: o lado de trás do portão azul e a sombra do rosa (embaixo das bolinhas)
   if (pista.portais && pista.portais.length) desenharPortais(ctx, d, alto, agora, vis, "atras", caidos, queda, cam.zoom);
@@ -1051,7 +1054,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     // (o clarão é só do canhão que atirou: antes todos piscavam juntos — visto pelo usuário, 30/11)
     for (const [b] of voando) if (b.voo.canhao === c) disparo = Math.min(disparo, sim.passos + fracao - b.voo.inicio);
     const naTela = rec.perto(c.de[0], c.de[1], 500);
-    const pincel = !naTela && d.usaPincelCegoNoCanhao ? pincelCego(ctx) : ctx;
+    const pincel = !naTela && !d.rasterDeCobertura ? pincelCego(ctx) : ctx;
     // (QUEDA DE BLOCOS: treme com o bloco; caído, some em FADE_DO_CANHAO s)
     let sumindo = 1;
     if (caidos && caidos.has(c.bloco)) {
@@ -1072,7 +1075,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     for (const v of voando) if (v[0].voo.canhao === c && v[1] * lx + v[2] * ly <= limite) { desenharVoando(...v); jaDesenhadas.add(v[0]); }
     // As bolinhas ainda usam a transformação do canhão. O corpo fora
     // da tela não precisa ajustar o pincel, pois o restore já encerra o grupo.
-    if (!naTela && !d.usaPincelCegoNoCanhao) { pincel.restore(); continue; }
+    if (!naTela && d.rasterDeCobertura) { pincel.restore(); continue; }
     // (as bolinhas da esteira que estão ENTRANDO: o canhão as desenha de novo
     // dentro da abertura — pedido do usuário, 30/11: pareciam passar por baixo)
     const dentro = (g, ok) => {
