@@ -49,6 +49,18 @@ Cada quadro compara SHA-256 do RGBA inteiro, assinatura da física, hash das pos
 
 Em software, os **3.300 quadros em 40 casos** e as 40 aberturas coincidiram com a v2.7. O A/A e o controle também coincidiram. A matriz exercitou 80 cortes. Ao longo de uma corrida, a simulação registrou até 126 eventos de queda. [Prova](evidencias/prova-b.jsonl.gz) · [Resumo](evidencias/prova-b-resumo.jsonl)
 
+Na RTX 4090 Laptop, o Chromium confirmou `2d_canvas` e `rasterization` acelerados. A candidata repetiu os 3.300 hashes de RGBA e de física do controle `2e26feb`. Contra a v2.7, a física coincidiu nos **3.300 quadros** e o RGBA em **3.297 quadros**. [Prova](evidencias/prova-rtx.jsonl.gz) · [Resumo](evidencias/prova-rtx-resumo.jsonl)
+
+| Tudo Caro, zoom 0,04 | Tamanho CSS | DPR | Quadro, índice a partir de zero |
+| --- | ---: | ---: | ---: |
+| Sem corte | 1.280 × 720 | 1 | 67 |
+| Com cortes | 1.280 × 720 | 2 | 78 |
+| Com cortes | 1.920 × 1.080 | 2 | 78 |
+
+As 40 aberturas da candidata coincidiram com a v2.7. Na abertura da Maratona a 585 × 464 e DPR 2, o controle `2e26feb` apresentou um hash diferente das cinco aberturas da v2.7. Esse quadro ainda está no Simples e antecede a criação do atlas. A ocorrência ficou na evidência da matriz.
+
+No quadro 67, a repetição confirmou três pixels com diferença máxima de um nível por canal. Eles cobrem o canhão do bloco 121 e a parede junto a ele. Restaurar o atlas, os turbos, os postes e a montagem do piso da v2.7 em sondas separadas manteve a mesma divergência. [Pixels](evidencias/quadro-67.json) · [Atlas e turbos](evidencias/isola-quadro.jsonl.gz) · [Postes](evidencias/isola-postes.jsonl.gz) · [Piso](evidencias/isola-piso.jsonl.gz)
+
 ## Como reproduzir
 
 O `executar.sh` verifica a fila comum do GUDE e `load1 ≤ 60`. O Node usa a CPU 28. O Chromium roda num escopo de 4 GiB, em janela X11 no Xvfb, com CPUs 20–27 em software e 4–11 na RTX. O servidor local lê o código pelo SHA. O navegador bloqueia as requisições externas.
