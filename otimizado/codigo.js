@@ -31,7 +31,7 @@
 // tabelas dele, e o leitor do 1 fica aqui para sempre. Peça nova = entra no
 // fim de TIPOS_1 (e em PARAMETROS_1), sem mexer nas que já existem.
 
-import { BLOCOS, DISTANCIA_DA_JUNTA, caixaDaPonta, gradeEspacial, TAMANHO_DO_CAMPO, conexoesDoBloco, conectados, emSequencia, encadear, encaixar, montarPista, normalizarGiro, parametrosDoBloco } from "./blocos.js";
+import { BLOCOS, TAMANHO_DO_CAMPO, conexoesDoBloco, conectados, emSequencia, encadear, encaixar, montarPista, normalizarGiro, parametrosDoBloco } from "./blocos.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 
 // FORMATO 2 (01/12, pinos no meio do Funil): as mesmas tabelas do 1 + a barra
@@ -47,7 +47,7 @@ const COORDENADA_MAXIMA = 200000;         // igual a pistas_personalizadas.py
 
 // ---------- As tabelas do FORMATO 1 (nunca mudam) ----------
 const TIPOS_1 = ["comeco", "final", "reta", "curva", "zigue", "funil", "salao", "bifurcacao", "arco", "divisao", "juncao",
-                 "roleta", "canhao", "funil3d", "turbo_solto", "bumper", "caixa", "turbo", "ligacao", "comeco_reto", "portal", "portal_saida"];   // (ligacao: 01/12, peça nova no fim; comeco_reto: 02/12; portal e portal_saida: 02/12, formato 6)
+                 "roleta", "canhao", "funil3d", "turbo_solto", "bumper", "caixa", "turbo", "ligacao", "comeco_reto", "portal", "portal_saida", "salao_pinos", "botao", "porta"];   // (botao e porta: 07/12, o BOTÃO + PORTA, só do 6 para cima)   // (ligacao: 01/12, peça nova no fim; comeco_reto: 02/12; portal e portal_saida: 02/12, formato 6; salao_pinos: 04/12, o Salão de pinos novo — ver PARAMETROS_6)
 const TEMAS_1 = ["classico", "vulcanico", "gelo", "floresta", "espacial", "neon", "praia", "natal"];   // (praia: 30/11; natal: 02/12 — versão antiga lê como Clássico)
 // [id, mín., máx., passo, padrão] ou [id, [opções], padrão] — cópia de
 // cima/blocos.js em 29/11 (formato 1)
@@ -97,7 +97,14 @@ const PARAMETROS_4 = { ...PARAMETROS_3, comeco: [...PARAMETROS_3.comeco, ["compr
 // TIPOS_1). Só sai no 6 quando a pista tem portal; senão continua no 5 ou
 // menor (o programa antigo, com um 6, diz "atualize o programa").
 const PARAMETROS_6 = { ...PARAMETROS_4, portal: [["numero", 1, 999, 1, 1], ["canal", 1, 999, 1, 1], ["corredor", 80, 600, 10, 160]],
-                       portal_saida: [["canal", 1, 999, 1, 1], ["velocidade", 20, 100, 10, 50]] };   // (padrão 50: 02/12, pedido do usuário — era 60; o formato 6 ainda não foi lançado)
+                       portal_saida: [["canal", 1, 999, 1, 1], ["velocidade", 20, 100, 10, 50]],
+                       // (04/12: o SALÃO DE PINOS NOVO, peça nova no fim — só ela; nenhum código de antes muda.
+                       // Como o portal, só sai do 6 para cima: o programa de antes, com ele, diz "atualize")
+                       salao_pinos: [["largura", 300, 820, 10, 560], ["comprimento", 200, 1820, 10, 1100], ["entrada", 100, 600, 10, 240], ["saida", 100, 800, 10, 260],
+                                     ["corredor", 80, 600, 10, 160], ["pinos", [1, 0], 1]],
+                       // (07/12: o BOTÃO + PORTA, peças novas no fim — como o Salão de pinos, só do 6 para cima)
+                       botao: [["numero", 1, 999, 1, 1]],
+                       porta: [["numero", 1, 999, 1, 1], ["comprimento", 60, 820, 10, 180], ["espessura", 10, 24, 2, 16], ["lado", [1, -1], 1]] };   // (padrão 50: 02/12, pedido do usuário — era 60; o formato 6 ainda não foi lançado)
 // FORMATO 7 (03/12, o TAMANHO DE 1 BOLINHA: Reta, Curva, Ligação e Afunilado
 // até 40 de largura): o 6 (o código curto, AS MESMAS TABELAS) — o valor abaixo
 // da barra já é guardado inteiro (escreverParametros5, "fora da barra"). O
@@ -109,7 +116,7 @@ const PARAMETROS_6 = { ...PARAMETROS_4, portal: [["numero", 1, 999, 1, 1], ["can
 // codificador aritmético — ver "FORMATO 8" mais abaixo. Novidade depois (peça
 // ou barra nova) = entra nas tabelas como sempre; mudar o jeito de guardar = formato 9.
 const TABELAS = { 1: PARAMETROS_1, 2: PARAMETROS_2, 3: PARAMETROS_3, 4: PARAMETROS_4, 5: PARAMETROS_4, 6: PARAMETROS_6, 7: PARAMETROS_6, 8: PARAMETROS_6 };
-const temPortal = (blocos) => blocos.some((b) => b.tipo === "portal" || b.tipo === "portal_saida");
+const temPortal = (blocos) => blocos.some((b) => b.tipo === "portal" || b.tipo === "portal_saida" || b.tipo === "salao_pinos" || b.tipo === "botao" || b.tipo === "porta");   // (e o Salão novo, 04/12, e o Botão + Porta, 07/12: só nas tabelas do 6)
 const CORREDOR_DO_FORMATO_6 = 80, FIM_DO_AFUNILADO_DO_FORMATO_6 = 60;
 // (03/12: também o FUNIL 3D MENOR — bacia abaixo de 600, guardada inteira "fora da barra" como o corredor fino)
 const temCorredorFino = (blocos) => blocos.some((b) => (b.params.corredor ?? Infinity) < CORREDOR_DO_FORMATO_6 ||
@@ -250,35 +257,6 @@ function lerParametros(l, tipo, pular, tabela) {
 }
 
 // ---------- Pista → código ----------
-// 02/12: cada bloco que vai para o código oferece encaixes a quem ficou de
-// fora. Vale o PRIMEIRO vizinho que foi escrito, e nele, entrada antes de
-// saída, depois a ordem das pontas. A grade só acha os candidatos.
-function indiceDosEncaixes(con) {
-  const entradas = gradeEspacial(16), saidas = gradeEspacial(16);
-  con.forEach((c, i) => {
-    for (const k of c.entradas) entradas.inserir(caixaDaPonta(k.p), i);
-    for (const k of c.saidas) saidas.inserir(caixaDaPonta(k.p), i);
-  });
-  const encaixes = new Map();
-  const registrar = (j, o, posto) => {
-    const c = con[j], perto = new Set();
-    for (const k of c.saidas) for (const i of entradas.buscar(caixaDaPonta(k.p, DISTANCIA_DA_JUNTA))) perto.add(i);
-    for (const k of c.entradas) for (const i of saidas.buscar(caixaDaPonta(k.p, DISTANCIA_DA_JUNTA))) perto.add(i);
-    for (const i of perto) {
-      if (posto.has(i) || encaixes.has(i)) continue;
-      function achar(minhas, deles, modo) {
-        return minhas.some((k, meu) => deles.some((s, dele) => {
-          if (!conectados(k, s)) return false;
-          encaixes.set(i, { i, o, modo, meu, dele });
-          return true;
-        }));
-      }
-      achar(con[i].entradas, c.saidas, "entrada") || achar(con[i].saidas, c.entradas, "saida");
-    }
-  };
-  return { encaixes, registrar };
-}
-
 // pista: {nome, tema, blocos}; autor: texto. Devolve o código (texto).
 // opcoes.so = "antigo" (formatos 1–4), "curto" (formato 5/6/7) ou "aritmetico" (formato 8): só para os testes; sem isso, o mais curto
 export function codificar(pista, autor, opcoes = {}) {
@@ -313,12 +291,21 @@ export function codificar(pista, autor, opcoes = {}) {
 // A ORDEM dos blocos no código: sempre que der, um bloco encaixado em algum que
 // já foi. curto (formato 5): quando nenhum encaixa, vai o mais PERTO da última
 // peça solta (as soltas guardam só a distância até a anterior)
+function primeiroEncaixe(minhas, delas, i, o, modo) {
+  for (let meu = 0; meu < minhas.length; meu++) {
+    for (let dele = 0; dele < delas.length; dele++) {
+      if (conectados(minhas[meu], delas[dele])) return { i, o, modo, meu, dele };
+    }
+  }
+  return null;
+}
+
 function ordemDosBlocos(blocos, con, curto) {
-  const lista = [], posto = new Set(), { encaixes, registrar } = indiceDosEncaixes(con);
+  const lista = [], posto = new Set(), encaixes = [];
   let ultimo = [0, 0];
   while (lista.length < blocos.length) {
-    const i = blocos.findIndex((_, k) => !posto.has(k) && encaixes.has(k));
-    let achou = i < 0 ? null : encaixes.get(i);
+    const i = blocos.findIndex((_, k) => !posto.has(k) && encaixes[k]);
+    let achou = i < 0 ? null : encaixes[i];
     if (!achou && curto && lista.length) {
       let m = Infinity, q = -1;
       blocos.forEach((b, k) => { if (posto.has(k)) return; const d = Math.hypot(b.x - ultimo[0], b.y - ultimo[1]); if (d < m) { m = d; q = k; } });
@@ -327,7 +314,16 @@ function ordemDosBlocos(blocos, con, curto) {
     if (!achou) achou = { i: blocos.findIndex((_, k) => !posto.has(k)), solto: true };
     if (achou.solto && Number.isInteger(blocos[achou.i].x) && Number.isInteger(blocos[achou.i].y)) ultimo = [blocos[achou.i].x, blocos[achou.i].y];
     lista.push(achou); posto.add(achou.i);
-    if (lista.length < blocos.length) registrar(achou.i, lista.length - 1, posto);
+    // (03/12) Guarda o primeiro encaixe de cada peça. Antes, cada volta
+    // refazia as comparações com todas as peças que já estavam no código
+    // (200 peças soltas: de 267 para 25 ms).
+    const o = lista.length - 1, vizinho = con[achou.i];
+    for (let k = 0; k < blocos.length; k++) {
+      if (posto.has(k) || encaixes[k]) continue;
+      const atual = con[k];
+      encaixes[k] = primeiroEncaixe(atual.entradas, vizinho.saidas, k, o, "entrada") ??
+        primeiroEncaixe(atual.saidas, vizinho.entradas, k, o, "saida");
+    }
   }
   return lista;
 }

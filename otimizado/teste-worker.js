@@ -3,10 +3,11 @@
 import { assinatura, criarSimulacao, derrubarBlocos, DURACAO_DO_QUIQUE, largar, liberar, passo } from "./fisica.js";
 
 let sim, pista, rapierPronto, pedido, revisao, acoes;
-const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, saltos: 0, toquesNoPino: 0, choques: 0 };
+const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, saltos: 0, toquesNoPino: 0 };
 
 function retrato(acao, enviarGrade = false, cortou = false) {
-  const tamanho = 7 * sim.bolinhas.length + 2 * sim.rotores.length + sim.caixas.length + sim.bumpers.length;
+  const tamanho = 7 * sim.bolinhas.length + 2 * sim.rotores.length + sim.caixas.length + sim.bumpers.length +
+    sim.botoes.length + 4 * sim.portas.length;
   const numeros = new Float64Array(tamanho);
   const extras = [], eventos = {};
   let i = 0;
@@ -32,6 +33,13 @@ function retrato(acao, enviarGrade = false, cortou = false) {
   for (const r of sim.rotores) { numeros[i++] = r.angulo; numeros[i++] = r.anterior; }
   for (const c of sim.caixas) numeros[i++] = c.quebrou ?? NaN;
   for (const u of sim.bumpers) numeros[i++] = u.batida;
+  for (const b of sim.botoes) numeros[i++] = b.apertado ?? NaN;
+  for (const p of sim.portas) {
+    numeros[i++] = p.inicio ?? NaN;
+    numeros[i++] = p.parou ?? NaN;
+    numeros[i++] = p.deslize;
+    numeros[i++] = p.anterior;
+  }
 
   for (const lista of Object.keys(enviados)) {
     const itens = sim[lista];
@@ -52,14 +60,14 @@ function retrato(acao, enviarGrade = false, cortou = false) {
     }
   }
   const { passos, tempo, tempoDaLargada, largou } = sim;
-  const totalDeChoques = sim.choques?.length ?? 0;
+  const totalDeChoques = sim.totalDeChoques ?? 0;
   const queda = cortou ? {
     blocosCaidos: sim.blocosCaidos,
-    pecasCaidas: Object.fromEntries(["rotores", "caixas", "bumpers"].map(k => [k, sim[k].map(p => !!p.caiu)])),
+    pecasCaidas: Object.fromEntries(["rotores", "caixas", "bumpers", "botoes", "portas"].map(k => [k, sim[k].map(p => !!p.caiu)])),
   } : {};
   postMessage({
     acao, rodada: pedido.rodada, revisao, passos, tempo, tempoDaLargada, largou, porteira: !!sim.porteira,
-    numeros, extras, eventos, pedacos, totalDeChoques, ...queda,
+    numeros, extras, eventos, pedacos, totalDeChoques, choques: sim.choques, ...queda,
     ...(pedido.intervaloAssinatura && (acao === "pronto" || acao === "passo") && passos % pedido.intervaloAssinatura === 0
       ? { assinaturaDemo: [passos, assinatura(sim)] } : {}),
     ...(enviarGrade && { gradeDosPisos: sim.gradeDosPisos }),

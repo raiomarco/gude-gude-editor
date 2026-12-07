@@ -1,16 +1,16 @@
 # GUDE GUDE · Comparação do editor
 
-Demonstração não oficial do fork do editor de pistas. O seletor usa as quatro pistas oficiais do editor, com opções de 200 ou 1.000 bolinhas. A semente é sempre `123456789`.
+Demonstração não oficial do fork do editor de pistas, com as duas versões na v2.9. O seletor usa as quatro pistas oficiais do editor, com opções de 200 ou 1.000 bolinhas. A semente é sempre `123456789`.
 
 - **Um de cada vez** é o modo padrão. O original roda sozinho por 8 segundos. Seu iframe é removido antes da abertura do otimizado, que mede no mesmo espaço por mais 8 segundos. A tabela e as barras de FPS usam a largada e o último passo assinado que as duas versões completaram dentro do prazo.
 - **Ao vivo** mostra os dois testes lado a lado com largada simultânea. Os dois iframes dividem a thread principal da aba. Use este modo para acompanhar as corridas.
-As duas cópias executam o Testar na thread principal.
+Por padrão, as duas cópias executam o Testar na thread principal. A opção **Worker no otimizado** muda o motor de física desse lado.
 
 A tabela informa FPS, tempo de trabalho no callback de cada quadro (média e p95), percentual de tempo real, duração do trecho e assinatura. 100% de tempo real equivale a 60 passos por segundo. O Worker calcula a assinatura no passo exato. Uma divergência nas assinaturas descarta a medição. Trocar de aba ou redimensionar a janela durante a medição pede uma nova rodada.
 
 ## Rodar localmente
 
-No checkout de `pages-2.7-abrir`:
+No checkout de `pages-2.9`, rode o servidor local.
 
 ```sh
 python3 -m http.server 48726 --bind 127.0.0.1
@@ -18,7 +18,9 @@ python3 -m http.server 48726 --bind 127.0.0.1
 
 Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_MODULE` para a instalação local de Playwright e passe o endereço acima para `node bancada/pages.mjs`. O teste roda a Maratona com 1.000 bolinhas em simples e 3D e confere a largada e as assinaturas de **Ao vivo**.
 
-`original/` contém o editor de `0741412` com o gancho de demo em `externo.js`. `otimizado/` contém `b953bc6` com o gancho de demo. O editor antecipa o preparo da geometria física quando está ocioso e o 3D usa a rasterização da rampa da v2.7. Os caminhos relativos permitem servir a página sob um subdiretório.
+`original/` usa a v2.9 em `a174470` com o [gancho da demo](bancada/gancho-original-v2.9.diff).
+`otimizado/` usa `20cd481` com os ganchos da demo no Testar e no Worker.
+Os caminhos relativos permitem servir a página sob um subdiretório.
 
 ## Histórico
 

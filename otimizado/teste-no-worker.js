@@ -2,21 +2,23 @@
 // O Worker transfere os buffers sem copiar. Cada bolinha continua sendo o mesmo
 // objeto aqui, inclusive a que já cruzou a linha de chegada.
 const JANELA_DE_PASSOS = 8;
-const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino", "choques"];
+const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino"];
 
 function aplicarRetrato(sim, m) {
   if (m.assinaturaDemo) (sim.assinaturasDemo ??= []).push(m.assinaturaDemo);
   for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos", "totalDeChoques"]) sim[k] = m[k];
+  sim.choques = m.choques;
   const { numeros, extras, eventos } = m;
   if ("gradeDosPisos" in m) sim.gradeDosPisos = m.gradeDosPisos;
   if (m.blocosCaidos) {
     sim.blocosCaidos = m.blocosCaidos;
-    for (const k of ["rotores", "caixas", "bumpers"]) {
+    for (const k of ["rotores", "caixas", "bumpers", "botoes", "portas"]) {
       sim[k].forEach((peca, i) => { peca.caiu = m.pecasCaidas[k][i]; });
     }
   }
   if (m.acao === "pronto") {
-    const quantas = (numeros.length - 2 * sim.rotores.length - sim.caixas.length - sim.bumpers.length) / 7;
+    const quantas = (numeros.length - 2 * sim.rotores.length - sim.caixas.length - sim.bumpers.length -
+      sim.botoes.length - 4 * sim.portas.length) / 7;
     sim.bolinhas = Array.from({ length: quantas }, (_, id) => ({
       id, skin: 1 + (id % 5), corpo: { v: null, linvel() { return this.v; } }, x: 0, y: 0, g: 0, ax: 0, ay: 0, ag: 0,
       viva: true, chegou: false, voo: null, tubo: null, quique: null, saiuDoCano: undefined, chegada: null, tempo: null,
@@ -32,6 +34,17 @@ function aplicarRetrato(sim, m) {
   for (const r of sim.rotores) { r.angulo = numeros[i++]; r.anterior = numeros[i++]; }
   for (const c of sim.caixas) { const p = numeros[i++]; c.quebrou = Number.isNaN(p) ? null : p; }
   for (const u of sim.bumpers) u.batida = numeros[i++];
+  for (const b of sim.botoes) {
+    const apertado = numeros[i++];
+    b.apertado = Number.isNaN(apertado) ? null : apertado;
+  }
+  for (const p of sim.portas) {
+    const inicio = numeros[i++], parou = numeros[i++];
+    p.inicio = Number.isNaN(inicio) ? null : inicio;
+    p.parou = Number.isNaN(parou) ? undefined : parou;
+    p.deslize = numeros[i++];
+    p.anterior = numeros[i++];
+  }
   for (const { id, voo, tubo, quique, saiuDoCano, v } of extras) {
     const b = sim.bolinhas[id];
     // (o clarão do canhão compara por identidade com a peça da pista)
@@ -87,6 +100,8 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
     rotores: (pista.rotores || []).map((r) => ({ ...r })),
     caixas: (pista.caixas || []).map(() => ({ quebrou: null })),
     bumpers: (pista.bumpers || []).map(() => ({ batida: 0 })),
+    botoes: (pista.botoes || []).map(() => ({ apertado: null })),
+    portas: (pista.portas || []).map(() => ({ inicio: null, deslize: 0, anterior: 0 })),
   };
   const fila = new Map();
   let revisao = 0, pedidoAte = 0, abriu = false, fechou = false;
@@ -94,7 +109,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
   let resolver, rejeitar;
   const pronto = new Promise((ok, falha) => { resolver = ok; rejeitar = falha; });
   const motor = {
-    sim, pronto,
+    sim, pronto, esperouEmCorrida: false,
     adiantar() {
       if (sim.largou) pedir(sim.passos + JANELA_DE_PASSOS);
     },
