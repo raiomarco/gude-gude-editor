@@ -64,6 +64,14 @@ Cada quadro compara o SHA-256 de todo o RGBA, o SHA-256 das poses e a assinatura
 
 A RTX confirmou o Canvas 2D e o raster acelerados. A Tudo Caro com cortes passou nos 900 quadros das dez configurações nesse backend. O patch de aplicação ficou em `desenho.js`. [Software](evidencias/prova-b.jsonl.gz) · [RTX](evidencias/prova-rtx.jsonl.gz) · [Resumo](evidencias/prova-resumo.jsonl)
 
+## Desempenho contra `3d3cd1d`
+
+Os ensaios usam `?worker=1`, 1.000 bolinhas, câmera seguindo, DPR 1 e 1.280 × 720 CSS. O perfil C usa CDP a 6×. A fita reaplica 18 quadros e mede o desenho mais a sincronização por leitura de um pixel.
+
+Cada tomada em janela roda o Testar por pelo menos 6,2 s depois do aquecimento. Com queda, a coleta espera pelo menos dois cortes. Na janela B, cada um dos cinco pares abre dois controles novos. Na C, seis controles intercalam cinco candidatas e os controles internos participam de dois pares.
+
+O ganho é a mediana dos cinco deltas relativos à média dos controles de cada par. O negrito indica magnitude acima do maior A/A daquele caso. Os tempos e FPS brutos das tabelas são medianas calculadas por coluna.
+
 ## Reproduzir
 
 Os ensaios servem as árvores Git pelo loopback. O Chromium cobre software, ou a RTX via ANGLE/Vulkan. O script valida o backend, registra o PID da tomada com `flock` e bloqueia outra unidade do GUDE ou `load1` acima de 60.

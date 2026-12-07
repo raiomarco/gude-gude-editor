@@ -40,7 +40,10 @@ def perfil(arquivo):
             continue
         nome = linha["caso"]["nome"]
         origem = arquivo.with_name(f"trace-{nome}.json")
-        bruto = json.loads(origem.read_text())["traceEvents"]
+        arquivo_trace = origem if origem.exists() else origem.with_suffix(".json.gz")
+        abrir = gzip.open if arquivo_trace.suffix == ".gz" else open
+        with abrir(arquivo_trace, "rt", encoding="utf-8") as fonte:
+            bruto = json.load(fonte)["traceEvents"]
         def marca(e):
             return e.get("args", {}).get("data", {}).get("message", "")[4:]
 
