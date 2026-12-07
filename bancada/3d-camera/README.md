@@ -58,6 +58,8 @@ Na primeira série da RTX, o controle `2fce95f` produziu um segundo hash no carr
 
 A revisão `d9ba69e` consulta a sonda antes de pintar o carregamento. O primeiro quadro repetiu a v2.7 nas 20 combinações distintas de pista, tamanho e DPR de cada raster, e em 24/24 repetições extras da configuração que divergia na RTX. O carregamento antecede a configuração da agenda de queda. [Aberturas em software](evidencias/abertura-final-b.jsonl.gz) · [Aberturas na RTX](evidencias/abertura-final-rtx.jsonl.gz) · [24 repetições](evidencias/abertura-final-rtx-repeticao.jsonl.gz)
 
+A física coincidiu nos 6.600 quadros da matriz do Testar. A conferência complementar em Node repetiu os **24 casos que terminou** contra as referências históricas, antes de ser encerrada no limite do spike. [Node, série parcial](evidencias/fisica-parcial.log)
+
 ## Desempenho contra `2fce95f`
 
 Os ensaios usam o perfil B a 4×, o C a 6×, `?worker=1`, 1.000 bolinhas, DPR 1 e 1.280 × 720. Cada ganho é a mediana de cinco comparações pareadas contra a média dos dois controles do par. O A/A máximo é a maior diferença relativa entre controles de um par. Na fita, a redução de tempo é um ganho. Em janela, mais FPS ou um intervalo p95 menor é um ganho.
