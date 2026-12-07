@@ -1712,7 +1712,11 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
       const y2 = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
       // A máscara foi validada até o desvio de 1,53 px na camada.
       const desvioEmPixels = Number(desvio);
-      if (desvioEmPixels >= 0 && desvioEmPixels <= 1.53) {
+      const { width, height } = sp.canvas;
+      const larguraOriginal = Math.max(0, x2), alturaOriginal = Math.max(0, y2);
+      const areaOriginal = Math.min(width, larguraOriginal) * Math.min(height, alturaOriginal);
+      // O caminho original é mais barato quando o recorte já é pequeno.
+      if (desvioEmPixels >= 0 && desvioEmPixels <= 1.53 && areaOriginal >= width * height / 10) {
         const x1 = Math.max(0, Math.floor((c.x1 + ox - sp.x0) * s) - margem);
         const y1 = Math.max(0, Math.floor((c.y1 + oy - sp.y0) * s) - margem);
         apagarSombraComMascara(sp, g, doBloco, { x1, y1, x2, y2, s, ox, oy, raio, filtro });
@@ -1720,7 +1724,7 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
         return;
       }
       const recorte = new Path2D();
-      recorte.rect(0, 0, Math.max(0, x2), Math.max(0, y2));
+      recorte.rect(0, 0, larguraOriginal, alturaOriginal);
       g.resetTransform();
       g.clip(recorte);
     }
