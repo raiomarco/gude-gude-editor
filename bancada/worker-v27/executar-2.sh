@@ -42,7 +42,7 @@ if [[ $etapa == fisica ]]; then
   git archive d7d9966 bancada | tar -x -C "$saida/apoio"
   git archive 0741412 | tar -x -C "$saida/base"
   git archive "$candidata" | tar -x -C "$saida/candidata"
-  for modulo in fisica.js blocos.js desenho.js rapier2d-compat-0.14.0.es.js; do
+  for modulo in fisica.js blocos.js rapier2d-compat-0.14.0.es.js; do
     cmp "$saida/base/$modulo" "$saida/candidata/$modulo"
   done
   for sufixo in '' -extra -estresse -queda; do

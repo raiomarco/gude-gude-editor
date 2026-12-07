@@ -1,6 +1,6 @@
 # F74 · A espera entre quadros muda a composição do 3D na RTX
 
-Em 07/12/2026 no surge, a F74 reproduziu o desvio de `b1aacce` e preparou a correção local `7a0ea65f4b08f72fd6600c863e7e259fdea5eb2f` em `fix/pr-worker-testar-v27-2`.
+Em 07/12/2026 no surge, a F74 reproduziu o desvio de `b1aacce` e preparou a correção local `5ce3e718a0e91b63a40d1d1b3027bc31e9ea21d0` em `fix/pr-worker-testar-v27-2`.
 
 ## A sequência até o quadro 78
 
@@ -28,10 +28,47 @@ O Canvas da tela fica em 2.560 × 1.440 desde a abertura. Os hashes dos comandos
 
 ## Correção
 
-Em `externo.js`, o caminho 3D com Worker limpa o Canvas da tela em coordenadas de pixel antes de chamar o desenho existente. A limpeza começa no primeiro quadro 3D e se repete em todos, inclusive durante pausa e após cortes. A F73b mostrou que limpar só no quadro divergente não resolve.
+O Testar sinaliza em `externo.js` quando o 3D usa Worker. Em `desenho.js`, uma condição limpa o Canvas da tela em coordenadas de pixel imediatamente antes do fundo opaco. A limpeza começa no primeiro quadro 3D e se repete durante pausas e após cortes.
 
-O PR continua com três arquivos sobre a v2.7. A F74 mexe só no caminho com Worker de `externo.js`. A sequência de passos, cortes e quadros permanece a mesma da fita de referência, com a limpeza explícita do destino antes do fundo opaco.
+A primeira tentativa limpou no chamador, em `externo.js`, e ainda reproduziu o hash divergente. Aplicar o mesmo `clearRect` imediatamente antes do fundo, depois da preparação para o reuso dos ladrilhos, zerou o quadro na sonda sobre `b1aacce`. Esse resultado motivou a condição em `desenho.js`. Os passos, cortes e quadros seguem a fita original. [Limpeza no chamador](evidencias-f74/tentativa-externo-rtx.jsonl.gz) · [Limpeza antes do fundo](evidencias-f74/sonda-limpeza-rtx.jsonl.gz)
 
 ## Conflitos nos heads locais
 
 Simulação com `git merge-tree --write-tree` nos 15 outros PRs abertos no snapshot local de 05/12/2026 às 03h48. Onze combinam. Os PRs 1, 6 e 15 já conflitam com a v2.7, em `editor.js`, `fisica.js` e `desenho.js`, respectivamente. O PR 16 combina com a v2.7 e conflita em `externo.js` com `b1aacce` e com a F74. [Heads e resultado](evidencias-f74/conflitos.txt)
+
+## Reprodução
+
+Na branch `aud/worker-v27-2`, cada etapa roda em uma unidade. O Chromium abre uma janela X11 no Xvfb com limite de 4 GiB. CPUs 4–11 na RTX, 20–27 em software e CPU 28 para o Node. Os lançadores conferem a fila e o load1 antes de executar.
+
+Para a F52, altere o perfil e a etapa conforme a tomada. Use `pixel` nos dois perfis, e `tempo`, `ciclo` e `fisica` em software. O lançador mantém os 200 ms reais por quadro da F52 na RTX.
+
+```bash
+sha_f74=5ce3e718a0e91b63a40d1d1b3027bc31e9ea21d0
+saida_f74=$(mktemp -d /tmp/gude-f74-repro.XXXXXXXX)
+systemd-run --user --wait --collect --unit=gude-f74-repro-f52 \
+  --working-directory="$PWD" \
+  -p "StandardOutput=append:$saida_f74/f52.jsonl" \
+  -p "StandardError=append:$saida_f74/f52.err" \
+  "$PWD/bancada/worker-v27/executar-2.sh" rtx pixel "$saida_f74/rtx" "$sha_f74"
+```
+
+Para a Tudo Caro, use a fita e as referências estáveis da F73. O perfil `b` roda a prova em software. A candidata com o sufixo `:pagina` abre com a física síncrona.
+
+```bash
+git archive spike/canhao-rtx bancada/3d-atlas | tar -x -C "$saida_f74"
+perfil_f74=rtx
+gzip -dc "$saida_f74/bancada/3d-atlas/evidencias/prova-$perfil_f74.jsonl.gz" \
+  > "$saida_f74/referencia-$perfil_f74.jsonl"
+systemd-run --user --wait --collect --unit="gude-f74-repro-queda-$perfil_f74" \
+  --working-directory="$PWD" --setenv=F73_PREFIXO=gude-f74 \
+  --setenv="F73_REFERENCIA=$saida_f74/referencia-$perfil_f74.jsonl" \
+  --setenv="F73_CANDIDATAS=$sha_f74,$sha_f74:pagina" \
+  --setenv=F73_PROVA_PISO_OCUPADO=1 --setenv=F73_PROVA_DT=29.125 \
+  --setenv=F73_TAMANHOS=1280x720,1920x1080,320x239,585x464,911x697 \
+  -p "StandardOutput=append:$saida_f74/queda-$perfil_f74.jsonl" \
+  -p "StandardError=append:$saida_f74/queda-$perfil_f74.err" \
+  /usr/bin/bash "$saida_f74/bancada/3d-atlas/executar.sh" \
+  prova "$perfil_f74" "$saida_f74" "$sha_f74" tudo-caro-queda
+```
+
+O patch de bancada aplica sobre o diretório extraído com `patch -p1`. Para o histórico, fixe o tamanho em 1.280 × 720, use `F73_DPRS=2`, `F74_HISTORICO=1`, `F73_DIAGNOSTICO_CAMINHOS=1` e `F73_CANDIDATAS=0741412,b1aacce,b1aacce:pagina`. Para as sondas causais, use `F73_CANDIDATAS=0741412:tarefa,b1aacce:raf,b1aacce:limpar` sem a instrumentação de comandos. [Patch das sondas](sondas-f74.patch)

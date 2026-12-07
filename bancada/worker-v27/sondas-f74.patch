@@ -15,7 +15,9 @@
 +      texto = texto.replace("function quadro(agora)", "async function quadro(agora)")
 +        .replace("try { desenharQuadroDoTeste(agora);", "if (teste.sim?.largou) await new Promise(ok => setTimeout(ok, 1)); try { desenharQuadroDoTeste(agora);");
 +    }
-@@ -184 +198 @@
+@@ -74,0 +89 @@
++    if (process.env.F74_VARIANTE === "limpar") sonda = "limpar-quadro";
+@@ -184 +199 @@
 -      if (process.env.F73_DIAGNOSTICO_QUADRO) {
 +      if (process.env.F73_DIAGNOSTICO_QUADRO || process.env.F74_HISTORICO) {
 --- a/medir.mjs
