@@ -777,26 +777,6 @@ export function liberarDesenho(d) {
     d.topos.clear();
   }
 }
-
-function desenharSombraDaPlataforma(ctx, sombra, vis) {
-  const { canvas, x0, y0, w, h } = sombra;
-  const sx = w / canvas.width, sy = h / canvas.height;
-  const margem = 4;
-  const x = Math.max(0, Math.floor((vis.x1 - x0) / sx) - margem);
-  const y = Math.max(0, Math.floor((vis.y1 - y0) / sy) - margem);
-  const direita = Math.min(canvas.width, Math.ceil((vis.x2 - x0) / sx) + margem);
-  const fundo = Math.min(canvas.height, Math.ceil((vis.y2 - y0) / sy) + margem);
-  const largura = direita - x, altura = fundo - y;
-  if (ctx.imageSmoothingQuality !== "low" || largura * altura >= canvas.width * canvas.height / 2 ||
-      !usaRasterDeCobertura(canvas.ownerDocument)) {
-    ctx.drawImage(canvas, x0, y0, w, h);
-    return;
-  }
-  if (largura > 0 && altura > 0) {
-    ctx.drawImage(canvas, x, y, largura, altura, x0 + x * sx, y0 + y * sy, largura * sx, altura * sy);
-  }
-}
-
 export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antesDasBolinhas = null) {
   const { pista, visual: v, paleta: p, L } = d;
   // (só para medir o custo de cada parte: d.pular = Set de nomes; vazio = tudo)
@@ -846,7 +826,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   // (o bloco sai dos ladrilhos na hora; a FOTO dele, tirada antes, faz o fade por cima)
   if (queda && queda.caidos) for (const id of queda.caidos) if (!d.semBlocos || !d.semBlocos.has(id)) tirarBlocoDoDesenho(d, id, z, dpr, vis, queda.agora - (queda.hora.get(id) ?? -99) < FADE_DO_BLOCO);
   const sp = d.sombraDaPlataforma;
-  if (!pula.has("sombraPlataforma")) desenharSombraDaPlataforma(ctx, sp, vis);
+  if (!pula.has("sombraPlataforma")) ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);
   // Quem caiu: desce para o cenário (atrás da plataforma) e some
   desenharQuedas(d, ctx, sim, alto, false, fracao);
   // A PLATAFORMA (lateral, piso, material, sombras no piso, chegada e as
@@ -1702,6 +1682,17 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
     const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera;
     const raio = 8 + v.plataforma * 0.35;
     g.save();
+    if (usaRasterDeCobertura(sp.canvas.ownerDocument)) {
+      // Conserva a origem e a folga do borrado. O recorte muda a resposta
+      // de outros rasters, que continuam com a camada inteira.
+      const margem = Math.ceil((Math.max(BEIRADA, raio * 1.5) + raio * 6) * s) + 2;
+      const x = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
+      const y = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
+      const recorte = new Path2D();
+      recorte.rect(0, 0, Math.max(0, x), Math.max(0, y));
+      g.resetTransform();
+      g.clip(recorte);
+    }
     g.setTransform(s, 0, 0, s, -sp.x0 * s, -sp.y0 * s);
     g.globalCompositeOperation = "destination-out";
     g.filter = `blur(${(raio * s).toFixed(2)}px)`;
