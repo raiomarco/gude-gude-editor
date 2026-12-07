@@ -844,6 +844,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   // (o bloco sai dos ladrilhos na hora; a FOTO dele, tirada antes, faz o fade por cima)
   if (queda && queda.caidos) for (const id of queda.caidos) if (!d.semBlocos || !d.semBlocos.has(id)) tirarBlocoDoDesenho(d, id, z, dpr, vis, queda.agora - (queda.hora.get(id) ?? -99) < FADE_DO_BLOCO);
   const sp = d.sombraDaPlataforma;
+  aplicarCortesDaSombra(d, sp, vis, z);
   if (!pula.has("sombraPlataforma")) ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);
   // Quem caiu: desce para o cenário (atrás da plataforma) e some
   desenharQuedas(d, ctx, sim, alto, false, fracao);
@@ -1696,35 +1697,57 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
       else t.velho = true;
     }
   }
-  const sp = d.sombraDaPlataforma, P = d.pista;
-  if (sp && P.blocoDoPiso) {
-    const g = sp.canvas.getContext("2d"), s = sp.canvas.width / sp.w, L = d.L;
-    const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera;
-    const raio = 8 + v.plataforma * 0.35;
-    g.save();
-    if (usaRasterDeCobertura(sp.canvas.ownerDocument)) {
-      // Recorta a faixa vertical do bloco. O início horizontal fica em
-      // zero para preservar a cobertura dos contornos no raster de software.
-      const margem = Math.ceil((Math.max(BEIRADA, raio * 1.5) + raio * 6) * s) + 2;
-      const y1 = Math.max(0, Math.floor((c.y1 + oy - sp.y0) * s) - margem);
-      const x2 = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
-      const y2 = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
-      const recorte = new Path2D();
-      recorte.rect(0, y1, Math.max(0, x2), Math.max(0, y2 - y1));
-      g.resetTransform();
-      g.clip(recorte);
-    }
-    g.setTransform(s, 0, 0, s, -sp.x0 * s, -sp.y0 * s);
-    g.globalCompositeOperation = "destination-out";
-    g.filter = `blur(${(raio * s).toFixed(2)}px)`;
-    g.translate(ox, oy);
-    // (com uma borda grossa: o borrado da sombra vai além do chão, e apagar só o
-    // chão borrado deixava um resto na beirada)
-    const doBloco = d.pisos.filter((_, i) => P.blocoDoPiso[i] === id);
-    encherPiso(g, doBloco, "#000");
-    caminhoDosPisos(g, doBloco); g.lineJoin = "round"; g.lineWidth = raio * 3; g.strokeStyle = "#000"; g.stroke();
-    g.restore();
+  const sp = d.sombraDaPlataforma;
+  if (!sp || !d.pista.blocoDoPiso) return;
+  const s = sp.canvas.width / sp.w, L = d.L;
+  const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera;
+  const raio = 8 + v.plataforma * 0.35;
+  if (!usaRasterDeCobertura(sp.canvas.ownerDocument)) {
+    apagarSombraDoBloco(d, sp, { id, s, ox, oy, raio });
+    return;
   }
+  const margem = Math.ceil((Math.max(BEIRADA, raio * 1.5) + raio * 6) * s) + 2;
+  const x = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
+  const y = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
+  const x1 = Math.floor((c.x1 + ox - sp.x0) * s) - margem;
+  const y1 = Math.floor((c.y1 + oy - sp.y0) * s) - margem;
+  // Os limites do borrado estão em pixels da camada. A cópia da sombra
+  // usa uma escala por eixo, pois as duas dimensões foram arredondadas.
+  const sx = sp.w / sp.canvas.width, sy = sp.h / sp.canvas.height;
+  const alcance = { x1: sp.x0 + (x1 - 4) * sx, y1: sp.y0 + (y1 - 4) * sy,
+    x2: sp.x0 + (x + 4) * sx, y2: sp.y0 + (y + 4) * sy };
+  (sp.cortesPendentes ??= []).push({ id, s, ox, oy, raio, x, y, alcance });
+}
+
+function aplicarCortesDaSombra(d, sp, vis, z) {
+  const cortes = sp.cortesPendentes;
+  if (!cortes?.length) return;
+  const margem = 4 / z;
+  const vista = { x1: vis.x1 - margem, y1: vis.y1 - margem, x2: vis.x2 + margem, y2: vis.y2 + margem };
+  if (!cortes.some(({ alcance }) => naTela(alcance, vista))) return;
+  // Dê baixa na fila inteira, na ordem em que o jogo entregou os cortes.
+  for (const corte of cortes) apagarSombraDoBloco(d, sp, corte);
+  cortes.length = 0;
+}
+
+function apagarSombraDoBloco(d, sp, { id, s, ox, oy, raio, x, y }) {
+  const g = sp.canvas.getContext("2d");
+  g.save();
+  if (x !== undefined) {
+    const recorte = new Path2D();
+    recorte.rect(0, 0, Math.max(0, x), Math.max(0, y));
+    g.resetTransform();
+    g.clip(recorte);
+  }
+  g.setTransform(s, 0, 0, s, -sp.x0 * s, -sp.y0 * s);
+  g.globalCompositeOperation = "destination-out";
+  g.filter = `blur(${(raio * s).toFixed(2)}px)`;
+  g.translate(ox, oy);
+  // A borda grossa apaga também o borrado que passa da beirada do chão.
+  const doBloco = d.pisos.filter((_, i) => d.pista.blocoDoPiso[i] === id);
+  encherPiso(g, doBloco, "#000");
+  caminhoDosPisos(g, doBloco); g.lineJoin = "round"; g.lineWidth = raio * 3; g.strokeStyle = "#000"; g.stroke();
+  g.restore();
 }
 // a bolinha caiu porque o chão dela sumiu (QUEDA DE BLOCOS)? então cai por baixo de tudo
 // RÁPIDO (03/12, medido no APOCALIPSE de uma pista de 199 blocos: ~0,6 ms por
