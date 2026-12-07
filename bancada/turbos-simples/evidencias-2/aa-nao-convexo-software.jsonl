@@ -1,0 +1,1 @@
+{"gpu":false,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)","resultado":{"local":{"x0":2.125,"x1":5.25,"y0":4.125,"y1":24.5},"remoto":[200,8.25,10,1.25],"w":340,"h":32,"mudancas":[{"x":2,"y":9,"alfaLocal":12,"alfaRemoto":16}]}}

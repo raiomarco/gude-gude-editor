@@ -1,0 +1,122 @@
+--- testar.mjs
++++ testar.mjs
+@@ -11,6 +11,26 @@
+ const urlBase = '/gude-gude-editor/';
+ const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+ const temporario = process.env.F45_TEMP;
++const fita = process.env.F70B_FITA === '1';
++function ganchoFita(fonte) {
++  const inicio = fonte.indexOf("function desenharSimples(");
++  const fim = fonte.indexOf("\n}", inicio);
++  let simples = fonte.slice(inicio, fim);
++  if (simples.startsWith("function desenharSimples(sim, fracao, dpr, agora)")) {
++    simples = simples.replace("agora) {", "agora, cam = teste.cam) {").replace(" cam = teste.cam, z =", " z =");
++  }
++  simples = simples.replace("cam = teste.cam) {", "cam = teste.cam, ambiente = null) {");
++  simples = simples.replace("const p = teste.pista,", "const p = ambiente?.pista ?? teste.pista,");
++  simples = simples.replace(/\b(ctx|tela|camadasDoTeste)\b/g, "$1F70")
++    .replace("  const p =", "  const ctxF70 = ambiente?.ctx ?? ctx, telaF70 = ctxF70.canvas, camadasDoTesteF70 = ambiente?.camada ?? camadasDoTeste;\n  const p =");
++  return fonte.slice(0, inicio) + simples + fonte.slice(fim) + `
++window.f70CriarSimples = ctx => {
++  const camada = fazerCamadas();
++  return (sim, pista, cam, dpr, agora) => desenharSimples(sim, .375, dpr, agora, cam, { ctx, pista, camada });
++};`;
++}
++
++const somente = new RegExp(process.env.F70B_FILTRO || '.*');
+ const nome = process.env.F45_SCOPE;
+ const cpus = process.env.F45_CHROMIUM_CPUS ?? '4-11';
+ const bin = process.env.F34_CHROMIUM ?? join(homedir(), '.cache/ms-playwright/chromium-1255/chrome-linux64/chrome');
+@@ -37,9 +57,9 @@
+ await new Promise(resolve => servidor.listen(0, '127.0.0.1', resolve));
+ const url = `http://127.0.0.1:${servidor.address().port}${urlBase}`;
+
+-async function comparar({ passo, agora, cortar }) {
++async function comparar({ passo, agora, cortar, fita }) {
+   const lados = [...document.querySelectorAll('iframe')].map(el => el.contentWindow);
+-  const capturas = [];
++  const capturas = [], capturasFita = [];
+   for (const w of lados) {
+     const { fisica, blocos, desenhar, desenharWorker } = w.f45;
+     const teste = w.testeDoEditor, sim = teste.sim;
+@@ -63,18 +83,40 @@
+     w.performance.now = () => agora;
+     if (teste.motor) await desenharWorker(agora); else desenhar(agora);
+     const rgba = window.f45Copiar(el);
++    if (fita) {
++      const fitas = window.f70Fitas ??= new Map();
++      let lado = fitas.get(w);
++      if (!lado) {
++        const canvas = document.createElement('canvas');
++        canvas.width = el.width; canvas.height = el.height;
++        lado = { canvas, desenhar: w.f70CriarSimples(canvas.getContext('2d')) };
++        fitas.set(w, lado);
++        lado.desenhar(sim, teste.pista, teste.cam, w.devicePixelRatio, 1000);
++      }
++      lado.desenhar(sim, teste.pista, teste.cam, w.devicePixelRatio, agora);
++      capturasFita.push(window.f45Copiar(lado.canvas));
++    }
+     const pose = sim.bolinhas.map(b => [b.x,b.y,b.g,b.ax,b.ay,b.ag,b.viva,b.chegou]);
+-    capturas.push({ rgba, passo: sim.passos, pose: JSON.stringify(pose), tela: [el.width, el.height] });
++    capturas.push({ rgba, passo: sim.passos, pose: JSON.stringify(pose), tela: [el.width, el.height], cam: { ...teste.cam }, css: [el.clientWidth, el.clientHeight] });
+   }
+   const [a, b] = capturas;
+   if (String(a.tela) !== String(b.tela) || a.passo !== b.passo) throw Error(JSON.stringify(capturas.map(({ tela, passo }) => ({ tela, passo }))));
+   let pixels = 0, maxCanal = 0;
++  const alterados = [];
+   for (let i = 0; i < a.rgba.length; i += 4) {
+     const delta = Math.max(...[0,1,2,3].map(k => Math.abs(a.rgba[i+k] - b.rgba[i+k])));
+     pixels += Number(delta !== 0); maxCanal = Math.max(delta, maxCanal);
++    if (delta && alterados.length < 12) alterados.push({ x: (i / 4) % a.tela[0], y: Math.floor(i / 4 / a.tela[0]), base: [...a.rgba.slice(i,i+4)], alvo: [...b.rgba.slice(i,i+4)] });
+   }
+   const hashes = await Promise.all(capturas.map(async ({ rgba }) => new Uint8Array(await crypto.subtle.digest('SHA-256', rgba)).toHex()));
+-  return { passo: a.passo, tela: a.tela, pixels, maxCanal, hashes, poseIgual: a.pose === b.pose };
++  const fitaPixels = fita ? [0,1,2].map(indice => {
++    const duplas = [[capturasFita[0],capturasFita[1]], [a.rgba,capturasFita[0]], [b.rgba,capturasFita[1]]];
++    const [ref, alvo] = duplas[indice];
++    let total = 0;
++    for (let i = 0; i < ref.length; i += 4) if (ref[i] !== alvo[i] || ref[i+1] !== alvo[i+1] || ref[i+2] !== alvo[i+2] || ref[i+3] !== alvo[i+3]) total++;
++    return total;
++  }) : undefined;
++  return { fitaPixels, passo: a.passo, tela: a.tela, pixels, maxCanal, hashes, poseIgual: a.pose === b.pose, bases: lados.map(w => w.f70Escolhas?.length ?? 0), cams: [a.cam, b.cam], css: a.css, alterados };
+ }
+
+ try {
+@@ -98,6 +140,7 @@
+       const memoryMax = execFileSync('systemctl', ['--user', 'show', `${nome}-${id}.scope`, '-p', 'MemoryMax', '--value'], { encoding: 'utf8' }).trim();
+       assert.equal(memoryMax, '4294967296');
+       for (const pista of ['cima4']) for (const modo of ['simples', '3d']) for (const worker of [false, true]) for (const queda of [false, true]) {
++        if (!somente.test([id, modo, worker, queda].join('/'))) continue;
+         const pagina = await navegador.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: dpr });
+         const erros = [];
+         const tomadas = [];
+@@ -108,7 +151,10 @@
+             if (!endereco.startsWith(url)) return rota.abort();
+             if (!endereco.endsWith('/externo.js')) return rota.continue();
+             const resposta = await rota.fetch();
+-            const js = await resposta.text();
++            let js = fita ? ganchoFita(await resposta.text()) : await resposta.text();
++            if (process.env.F70B_PROVA_CACHE === '1') {
++              js = js.replace(/  (return )?estado.base = \{ chao:/, `  (globalThis.f70Escolhas ??= []).push([w, h, regioes.length]);\n$&`);
++            }
+             return rota.fulfill({ response: resposta, body: js + `\nwindow.f45 = { desenhar: desenharQuadroDoTeste, desenharWorker: typeof desenharQuadroDoWorker === "function" ? desenharQuadroDoWorker : null,\n` +
+               `  fisica: await import('./fisica.js'), blocos: await import('./blocos.js') };\n` });
+           });
+@@ -138,7 +184,7 @@
+           const workerAtivo = await pagina.evaluate(() => [...document.querySelectorAll('iframe')].map(q => !!q.contentWindow.testeDoEditor.motor));
+           assert.deepEqual(workerAtivo, [false, worker]);
+           for (let i = 0; i < 16; i++) {
+-            tomadas.push(await pagina.evaluate(comparar, { passo: i, agora: 2000 + i * 1000 / 60, cortar: queda && i === 10 }));
++            tomadas.push(await pagina.evaluate(comparar, { passo: i, agora: 2000 + i * 1000 / 60, cortar: queda && i === 10, fita }));
+           }
+           assert.deepEqual(erros, []);
+         } finally {
+@@ -147,7 +193,7 @@
+           await pagina.close();
+         }
+         assert.equal(tomadas.length, 16);
+-        assert(tomadas.every(t => t.pixels === 0 && t.poseIgual), `${perfil}-${dpr} ${pista}/${modo}`);
++        if (!tomadas.every(t => t.pixels === 0 && t.poseIgual)) process.exitCode = 1;
+       }
+     } finally { await navegador.close(); }
+   }

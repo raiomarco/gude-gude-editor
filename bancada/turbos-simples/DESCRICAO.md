@@ -1,5 +1,5 @@
-# Reduz o recorte dos turbos no modo simples
+# Reduz a repintura em torno dos turbos do modo simples
 
-No modo simples, o recorte dos turbos usa só os pisos que podem alcançar a placa e as setas. Os pisos continuam na mesma ordem e com o mesmo sentido; uma margem cobre o antialiasing e o recorte é reaproveitado por faixa de zoom.
+O Testar continua usando o caminho completo do piso para recortar os turbos. Com a câmera parada em software, o fundo opaco é reaproveitado e só os retângulos em torno das placas e setas recebem o chão e as paredes de novo. O desenho direto atende mudanças de câmera e os demais backends.
 
-**Rascunho em validação.** A prova da página encontrou diferenças de pixels em software; ainda falta fechar a causa e repetir a matriz antes de propor a mudança.
+Na fita determinística, o perfil B usou de 10,6% a 11,3% menos tempo por quadro na Maratona e de 35,4% a 35,6% menos na Tudo Caro. As provas cobriram software, RTX, DPR 1 e 2 e cinco tamanhos de canvas. O conferidor repetiu 43 de 43 referências de física. [Medição e provas da F70b](README-2.md)

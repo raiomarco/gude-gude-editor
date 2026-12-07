@@ -1,0 +1,109 @@
+--- medir.mjs
++++ medir.mjs
+@@ -17,6 +17,8 @@
+   join(homedir(), ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs"));
+ const escopo = process.env.F69_SCOPE;
+ const copias = { base, aa: base, candidata, v27 };
++const tamanhos = (process.env.F70B_TAMANHOS ?? "1280x720").split(",").map(t => t.split("x").map(Number));
++const dprs = (process.env.F70B_DPRS ?? "1,2").split(",").map(Number);
+ const tipos = { html: "text/html", js: "text/javascript", mjs: "text/javascript",
+   css: "text/css", svg: "image/svg+xml", json: "application/json", woff2: "font/woff2" };
+ const cache = new Map();
+@@ -44,7 +46,11 @@
+       } else {
+         corpo = ler(copias[id], arquivo);
+         if (["externo.js", "teste-no-worker.js", "teste-worker.js"].includes(arquivo)) {
+-          corpo = instrumentar(arquivo, corpo.toString(), modo);
++          corpo = instrumentar(arquivo, corpo.toString(), modo === "pixel" ? "fita" : modo);
++          if (arquivo === "externo.js") {
++            corpo = corpo.replace(/  estado.base = \{ chao:/,
++              `  (globalThis.f70Bases ??= []).push([w, h, regioes.length]);\n$&`);
++          }
+         }
+       }
+       cache.set(url, corpo);
+@@ -60,18 +66,18 @@
+ const launcher = fileURLToPath(new URL("chromium.sh", import.meta.url));
+
+ const casos = [];
+-for (const pista of ["cima4", "tudo-caro"]) {
++for (const [w, h] of tamanhos) for (const pista of ["cima4", "tudo-caro"]) {
+   for (const queda of [false, true]) {
+-    for (const dpr of modo === "prova" ? [1, 2] : [1]) {
++    for (const dpr of ["prova", "pixel"].includes(modo) ? dprs : [1]) {
+       const nome = [pista, queda ? "queda" : "normal", dpr].join("-");
+-      if (!filtro || new RegExp(filtro).test(nome)) casos.push({ pista, queda, dpr, nome });
++      if (!filtro || new RegExp(filtro).test(nome)) casos.push({ pista, queda, dpr, nome, w, h });
+     }
+   }
+ }
+ assert(casos.length, "Sem cenários selecionados");
+
+ async function emPagina(browser, id, caso, medir) {
+-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: caso.dpr });
++  const context = await browser.newContext({ viewport: { width: caso.w, height: caso.h }, deviceScaleFactor: caso.dpr });
+   const pagina = await context.newPage();
+   const erros = [];
+   let workers = 0;
+@@ -114,7 +120,7 @@
+ }
+
+ async function fita(browser, caso) {
+-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: caso.dpr });
++  const context = await browser.newContext({ viewport: { width: caso.w, height: caso.h }, deviceScaleFactor: caso.dpr });
+   const pagina = await context.newPage();
+   const erros = [];
+   pagina.on("pageerror", erro => erros.push(erro.message));
+@@ -122,12 +128,23 @@
+     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
+     await pagina.goto(origem);
+     const ids = ["base", "aa", "candidata"];
+-    const opcoes = { base: "base", ids, w: 1280, h: 720, dpr: caso.dpr, n: 1000,
++    const opcoes = { base: "base", ids, w: caso.w, h: caso.h, dpr: caso.dpr, n: 1000,
+       quadros: 24, flush: "pixel", modo: "simples", cena: caso.pista === "cima4" ? "f35" : "a8",
+       vista: caso.queda ? "toda" : "toda-normal", pista: caso.pista };
+     const config = await pagina.evaluate(async opcoes => (await import("/apoio/quadros.mjs")).preparar(opcoes), opcoes);
+     assert.match(config.assinatura, /^[a-f0-9]{8}$/);
+     assert(caso.queda ? config.cobertura.cortes >= 2 : config.cobertura.cortes === 0);
++    const contarBases = () => pagina.evaluate(() =>
++      [...document.querySelectorAll("iframe")].map(frame => frame.contentWindow.f70Bases ?? []));
++    if (modo === "pixel") {
++      const hashes = {};
++      for (const id of ids) hashes[id] = await pagina.evaluate(id => f40Prova(id), id);
++      const diffs = Object.fromEntries(ids.slice(1).map(id => [id, hashes.base.flatMap(
++        (hash, i) => hashes[id][i] === hash ? [] : [i - config.cobertura.aquecimento])]));
++      assert.deepEqual(erros, []);
++      emitir({ tipo: "tomada", caso, config, diffs, hashes, bases: await contarBases() });
++      return Object.values(diffs).every(quadros => !quadros.length);
++    }
+     const cdp = await context.newCDPSession(pagina);
+     const sistema = await browser.newBrowserCDPSession();
+     const { processInfo } = await sistema.send("SystemInfo.getProcessInfo");
+@@ -140,7 +157,7 @@
+       const tomadas = await pagina.evaluate(({ ids, par }) => f40Entrelaçar(ids, par), { ids, par });
+       for (const medida of tomadas) assert.equal(medida.quadrosMs.length, opcoes.quadros);
+       assert.deepEqual(erros, []);
+-      if (par) emitir({ tipo: "tomada", caso, par, config, ids, tomadas, carga: loadavg()[0] });
++      if (par) emitir({ tipo: "tomada", caso, par, config, ids, tomadas, bases: await contarBases(), carga: loadavg()[0] });
+     }
+   } finally {
+     await context.close();
+@@ -200,7 +217,7 @@
+   const memory = execFileSync("systemctl", ["--user", "show", escopo + ".scope", "-p", "MemoryMax", "--value"], { encoding: "utf8" }).trim();
+   assert.equal(memory, "4294967296");
+   emitir({ tipo: "ambiente", taxa, canvas, raster, renderer, memory, base, v27, candidata,
+-    cpus: process.env.F69_CPUS, cpuNode: 28, chromium: browser.version(), node: process.version, data: new Date().toISOString() });
++    cpus: process.env.F69_CPUS, cpuNode: 2, chromium: browser.version(), node: process.version, data: new Date().toISOString() });
+   if (modo === "perfil") {
+     for (const caso of casos) emitir({ tipo: "tomada", caso, ...await emPagina(browser, "base", caso, janela) });
+   } else if (modo === "janela") {
+@@ -213,6 +230,9 @@
+         }
+       }
+     }
++  } else if (modo === "pixel") {
++    assert(candidata);
++    for (const caso of casos) if (!await fita(browser, caso)) process.exitCode = 1;
+   } else if (modo === "fita") {
+     assert(candidata);
+     for (const caso of casos) await fita(browser, caso);

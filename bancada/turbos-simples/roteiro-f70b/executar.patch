@@ -1,0 +1,33 @@
+--- executar.sh
++++ executar.sh
+@@ -6,7 +6,7 @@
+ shift 3
+ aqui=$(cd "$(dirname "$0")" && pwd)
+ fila="$HOME/liderancas/carga.tsv"
+-chave="gude-f69-$modo-$perfil-$$"
++chave="gude-f70b-$modo-$perfil-$$"
+ export F69_SCOPE="$chave-chromium"
+ export F69_CHROMIUM=${F69_CHROMIUM:-"$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"}
+ case "$perfil" in
+@@ -26,7 +26,7 @@
+       exit 62
+     fi
+   done < <(awk -F '\t' '$1 == "gude" && $5 ~ /^[0-9]+$/ { print $5 }' "$fila")
+-  printf 'gude\t%s\t%s\tF69 %s %s\t%s\n' "$chave" "$(date -Is)" "$modo" "$perfil" "$$" >> "$fila"
++  printf 'gude\t%s\t%s\tF70b %s %s\t%s\n' "$chave" "$(date -Is)" "$modo" "$perfil" "$$" >> "$fila"
+ }
+ limpar() {
+   flock -x 9
+@@ -37,10 +37,10 @@
+ trap 'limpar 9>"$fila.lock"' EXIT
+ trap 'exit 130' INT
+ trap 'exit 143' TERM
+-if [[ $modo == fita ]]; then
++if [[ $modo == fita || $modo == pixel ]]; then
+   git show 9be1e45:bancada/oficial-imagem/fita.patch > "$TMPDIR/fita.patch"
+   git show 9be1e45:bancada/desenho-deterministico/quadros.mjs > "$TMPDIR/quadros.mjs"
+   patch -s "$TMPDIR/quadros.mjs" "$TMPDIR/fita.patch"
+ fi
+ taskset -c "$F69_CPUS" xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' \
+-  taskset -c 28 node "$aqui/medir.mjs" "$modo" "$perfil" "$@"
++  taskset -c 2 node "$aqui/medir.mjs" "$modo" "$perfil" "$@"
