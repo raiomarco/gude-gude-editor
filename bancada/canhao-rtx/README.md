@@ -61,7 +61,7 @@ A página `1a14923`, sobre `f3d40b2`, foi servida com os roteiros da F72b. O Tes
 
 | Prova | Software DPR 1 | Software DPR 2 | RTX DPR 1 | RTX DPR 2 |
 | --- | ---: | ---: | ---: | ---: |
-| Testar com câmera parada, zoom e arrasto | 128/128 | 48/128, retomada pendente | 128/128 | 128/128 |
+| Testar com câmera parada, zoom e arrasto | 128/128 | 128/128 | 128/128 | 128/128 |
 | Testar com câmera seguindo | 128/128 | 128/128 | 128/128 | 128/128 |
 | Editor | 892/892 | 892/892 | 892/892 | 892/892 |
 | Quadros após a abertura | 252/252 | 252/252 | 252/252 | 252/252 |
@@ -70,7 +70,9 @@ As 16 aberturas da candidata coincidiram com o A/A. Cada cenário teve cinco ref
 
 A física de `otimizado/` da página passou nas **43/43 referências**. O editor também confirmou as duas comparações de física após gestos feitas em cada backend. [Assinaturas da página](evidencias/pagina/fisica.log)
 
-[Câmera seguindo em software](evidencias/pagina/software-seguir.jsonl.gz) · [Testar na RTX](evidencias/pagina/rtx-testar.jsonl.gz) · [Câmera seguindo na RTX](evidencias/pagina/rtx-seguir.jsonl.gz) · [Editor em software](evidencias/pagina/software-editor.tar.gz) · [Editor na RTX](evidencias/pagina/rtx-editor.tar.gz) · [Abertura em software](evidencias/pagina/software-abertura.jsonl.gz) · [Abertura na RTX](evidencias/pagina/rtx-abertura.jsonl.gz)
+A primeira execução do Testar em software excedeu a janela de 6 s para preparar os iframes. A retomada aumentou a espera para 30 s e completou os 80 quadros que faltavam com o relógio de desenho da F72b.
+
+[Testar em software](evidencias/pagina/software-testar.jsonl.gz) · [Câmera seguindo em software](evidencias/pagina/software-seguir.jsonl.gz) · [Testar na RTX](evidencias/pagina/rtx-testar.jsonl.gz) · [Câmera seguindo na RTX](evidencias/pagina/rtx-seguir.jsonl.gz) · [Editor em software](evidencias/pagina/software-editor.tar.gz) · [Editor na RTX](evidencias/pagina/rtx-editor.tar.gz) · [Abertura em software](evidencias/pagina/software-abertura.jsonl.gz) · [Abertura na RTX](evidencias/pagina/rtx-abertura.jsonl.gz)
 
 ## Reprodução local
 
