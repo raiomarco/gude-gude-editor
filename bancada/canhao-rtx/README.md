@@ -10,21 +10,25 @@ Na Tudo Caro, sem cortes, em 1.280 × 720 e DPR 1, a diferença pega três pixel
 
 ## Quadro 78
 
-O desvio ocorre na passagem para zoom 0,04 após quatro cortes, em DPR 2. Repetiu em `c8ea9c0`, na publicada e no Worker isolado sobre a v2.7 (`b1aacce`). O predecessor imediato `c346370`, com física na página, passou nesse quadro.
+O desvio ocorre na passagem para zoom 0,04 após quatro cortes, em DPR 2. Com `desenho.js` da v2.7 e o Worker antigo alinhado à cadência da fita, `59fd0f2` e o limite inferior `96ccda2` já produziram o mesmo hash divergente da publicada. Ambos os SHAs passaram com física na página. [Isolamento nos dois commits](evidencias/origem-quadro78.jsonl.gz)
+
+O histórico na faixa pedida é uma regressão que voltou. `7a3a1d5` ainda falhava com o Worker antigo, `1677e30` voltou ao Testar síncrono e `c346370` continuou passando. O primeiro commit ruim após esse intervalo síncrono é `c8ea9c0`, que trouxe o Worker antecipado de volta. [Histórico com passos e fração alinhados](evidencias/historico-alinhado.jsonl.gz)
 
 A fita conserva a assinatura da física, as poses, os cortes e a câmera. Em 1.280 × 720, a F73 contou 288 pixels diferentes em um nível de canal. [Pixels da F73](../3d-atlas/evidencias/quadro-78.json)
 
-O Worker isolado reproduziu os mesmos 288 pixels com `desenho.js` da v2.7. Com e sem Worker, a sonda registrou os mesmos 9.081 comandos do Canvas, os mesmos atributos do pincel e os mesmos hashes das 25 imagens desenhadas. A diferença persistiu na leitura direta, na cópia para `OffscreenCanvas`, via `ImageBitmap` e após ceder uma tarefa do navegador.
+O Worker isolado (`b1aacce`) reproduziu os mesmos 288 pixels com `desenho.js` da v2.7. Com e sem Worker, a sonda registrou os mesmos 9.081 comandos do Canvas, inclusive caminhos e gradientes, além dos mesmos atributos do pincel e hashes das 25 imagens desenhadas. A diferença persistiu na leitura direta, na cópia para `OffscreenCanvas`, via `ImageBitmap` e após ceder uma tarefa do navegador.
 
-A sonda de `clearRect` antes do fundo opaco removeu a diferença. O resultado isola uma dependência da composição acelerada do quadro em relação ao estado anterior da superfície. As sondas do navegador expõem comandos e pixels. O ponto interno da implementação do raster que arredonda os canais continua sem confirmação.
+A sonda de `clearRect` antes do fundo opaco removeu a diferença quando aplicada ao longo da cena. Limpar somente no quadro 78 manteve os 288 pixels diferentes. O resultado isola uma dependência da composição acelerada em relação aos quadros anteriores. As sondas do navegador expõem comandos e pixels. O ponto interno da implementação do raster que arredonda os canais continua sem confirmação.
 
-[Comandos e fontes](evidencias/quadro78-comparacao.json) · [Leituras do Canvas](evidencias/quadro78-leituras.jsonl) · [Sonda de limpeza](evidencias/quadro78-limpeza.jsonl)
+[Histórico com o Worker alinhado](evidencias/historico-alinhado.jsonl.gz) · [Comandos e fontes](evidencias/quadro78-comparacao.json) · [Leituras do Canvas](evidencias/quadro78-leituras.jsonl) · [Limpeza ao longo da cena](evidencias/quadro78-limpeza.jsonl) · [Limpeza apenas no quadro 78](evidencias/quadro78-limpeza-unica.jsonl)
 
 ## Correção local
 
-`fix/otimizado-canhao` (`96c11ae`) restaura no raster acelerado as chamadas originais do pouso e do corpo dos canhões fora da tela, com o pincel que aplica estado sem pintar. Também limpa a superfície antes de compor quadros acelerados com blocos cortados. Em software, permanece o caminho de descarte já otimizado.
+`fix/otimizado-canhao` (`029e3e5`) restaura no raster acelerado as chamadas originais do pouso e do corpo dos canhões fora da tela, com o pincel que aplica estado sem pintar. Também limpa a superfície acelerada desde o começo da cena com queda. A versão intermediária `96c11ae` iniciava a limpeza só no primeiro corte e ainda divergia no quadro 78 quando usada sem o atlas. [Prova nas duas resoluções afetadas](evidencias/correcao-queda2.jsonl.gz)
 
-`fix/otimizado-3d-atlas` (`00079ac`) acrescenta a seleção parcial de células da F73. `pages-2.7-atlas` (`1a14923`) leva o mesmo `desenho.js` a `otimizado/` da comparação local.
+A correção isolada passou nos **3.300 quadros da corrida na RTX**. Uma das 40 aberturas, na Maratona a 1.920 × 1.080 e DPR 1, ficou fora do conjunto original da F73. [Matriz da correção isolada](evidencias/correcao-rtx.jsonl.gz)
+
+`fix/otimizado-3d-atlas` (`3d3cd1d`) acrescenta a seleção parcial de células da F73. Com o atlas integrado, a limpeza pode começar no primeiro corte. A árvore inteira de `3d3cd1d` tem o mesmo hash Git (`4973005`) que a de `00079ac`, que rodou a matriz. `pages-2.7-atlas` (`1a14923`) leva o mesmo `desenho.js` a `otimizado/` da comparação local.
 
 ## PRs e rascunhos
 
@@ -42,7 +46,7 @@ Na RTX, quatro cenários com 1.000 bolinhas na Tudo Caro somaram 330 quadros por
 
 ## Matriz do atlas
 
-O atlas em `00079ac` compara o RGBA completo, a assinatura física e as poses de cada quadro com as capturas estáveis da F73 na v2.7. O navegador confirma o perfil de raster, as CPUs e o limite do escopo antes de começar.
+O atlas, medido em `00079ac` e entregue com a mesma árvore em `3d3cd1d`, compara o RGBA completo, a assinatura física e as poses de cada quadro com as capturas estáveis da F73 na v2.7. O navegador confirma o perfil de raster, as CPUs e o limite do escopo antes de começar.
 
 A matriz cruza Maratona e Tudo Caro, DPR 1 e 2 e cinco tamanhos CSS de 320 × 239 a 1.920 × 1.080. Cada combinação cobre câmera seguindo, parada e zoom com a física pausada, com e sem cortes. O relógio fixa a cadência em 29,125 ms na fase de seguir e alterna os custos internos de 2 e 9 ms.
 
@@ -88,7 +92,7 @@ for perfil in rtx b; do
     --setenv=F73_PROVA_PISO_OCUPADO=1 --setenv=F73_PROVA_DT=29.125 \
     --setenv=F73_TAMANHOS=320x239,585x464,911x697,1280x720,1920x1080 \
     --property="StandardOutput=append:$temporario/atlas-$perfil.jsonl" \
-    /usr/bin/bash bancada/3d-atlas/executar.sh prova "$perfil" "$temporario" 00079ac
+    /usr/bin/bash bancada/3d-atlas/executar.sh prova "$perfil" "$temporario" 3d3cd1d
 done
 ```
 
