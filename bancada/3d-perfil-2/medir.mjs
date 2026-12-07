@@ -243,7 +243,7 @@ async function prova(browser, caso) {
   const aa = originais.slice(1).map(comparar), b = comparar(controle), cand = comparar(alvo);
   emitir({ tipo: "tomada", caso, reproducoes: originais.length, aberturasV27: aberturas.length, quadros: esperado.quadros.length,
     variantesPrimeiro: [...variantesPrimeiro], aa, base: b, candidata: cand, cortes: alvo.cortes,
-    final: alvo.quadros.at(-1),
+    final: alvo.quadros.at(-1), recortesNaCaptura: alvo.recortes,
     cobertura: Object.fromEntries(["voos", "pulos", "vivos", "quedas"].map(k =>
       [k, Math.max(...alvo.quadros.map(q => q[k]))])),
     hashes: Object.fromEntries([["v27", esperado], ["base", controle], ["candidata", alvo]].map(([id, r]) =>

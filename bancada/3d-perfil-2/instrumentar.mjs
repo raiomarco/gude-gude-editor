@@ -170,6 +170,10 @@ export function instrumentar(arquivo, texto, modo, sonda) {
         .replace("agora - d.inicioDoQuadro > TEMPO_DOS_LADRILHOS", "window.f69.gastoDosLadrilhos > TEMPO_DOS_LADRILHOS")
         .replace("performance.now() - (d.inicioDoQuadro ?? agora) < TEMPO_DOS_LADRILHOS / 2",
           "window.f69.gastoDosLadrilhos < TEMPO_DOS_LADRILHOS / 2");
+      if (process.env.F75_CAPTURAR !== undefined) {
+        texto = texto.replace("path.rect(0, 0, Math.max(0, x2), Math.max(0, y2));",
+          '$&\n      globalThis.f75Recortes?.push({ x2, y2, i: t.i, j: t.j, S: t.S });');
+      }
     }
   } else if (modo === "perfil" && arquivo === "teste-no-worker.js") {
     texto = texto.replace("function aplicarRetrato(sim, m) {", '$&\n  console.timeStamp("f69-retratoInicio");');

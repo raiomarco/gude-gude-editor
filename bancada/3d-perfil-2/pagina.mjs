@@ -162,7 +162,7 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar }) {
   const ctx = copia.getContext("2d", { willReadFrequently: true });
   const hash = async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)).toHex();
   const quadros = [], cortes = [];
-  let retrato, quedasAntesDoCorteOcupado, captura, canhao;
+  let retrato, quedasAntesDoCorteOcupado, captura, recortes;
   f69.quadro = (agora, sim, fracao) => { retrato = { agora, passo: sim.passos, fracao }; };
   const esperar = async condicao => {
     const inicio = Date.now();
@@ -181,7 +181,7 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar }) {
   }
   async function quadro(fase, dt) {
     retrato = null;
-    if (capturar !== undefined) window.f73Canhao = null;
+    if (capturar !== undefined) window.f75Recortes = quadros.length === capturar ? [] : null;
     f69.gastoDosLadrilhos = quadros.length % 16 < 8 ? 2 : 9;
     await window.f69Quadro(dt);
     if (!retrato || teste.erro || teste.modo !== "3d") throw Error("O quadro fixo não foi desenhado");
@@ -191,7 +191,7 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar }) {
     ctx.drawImage(tela, 0, 0);
     const rgba = await hash(ctx.getImageData(0, 0, tela.width, tela.height).data);
     if (quadros.length === capturar) {
-      canhao = window.f73Canhao;
+      recortes = window.f75Recortes;
       captura = new Uint8Array(await (await copia.convertToBlob()).arrayBuffer()).toBase64();
     }
     const poses = new Float64Array(sim.bolinhas.flatMap(b =>
@@ -260,6 +260,6 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar }) {
       await quadro("turbo de perto", 17.125);
     }
   }
-  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao,
+  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, recortes,
     rasterDeCobertura: teste.desenho?.rasterDeCobertura };
 }
