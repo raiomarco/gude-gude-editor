@@ -55,16 +55,16 @@ As assinaturas da física e as poses coincidiram em todos os quadros. Na RTX, a 
 
 ## Matriz da F52
 
-Cima1 e Maratona, 200 e 1.000 bolinhas, Simples e 3D, com e sem queda induzida, em DPR 1 e 2. São 32 casos de 66 quadros que cobrem Largar, zoom, câmera lenta, pausa, Recomeçar e Voltar. Cada caso roda duas tomadas da v2.7 e uma da candidata em cada modo do Worker.
+Cima1 e Maratona, 200 e 1.000 bolinhas, Simples e 3D, com e sem queda induzida, em DPR 1 e 2. São 32 casos de 66 quadros que cobrem Largar, zoom, câmera lenta, pausa, Recomeçar e Voltar. Cada caso compara duas tomadas da v2.7 e duas da candidata, uma por modo do Worker.
 
 | Raster | A/A | Worker ligado | Worker desligado |
 | --- | ---: | ---: | ---: |
 | Software | 2.112/2.112 | 2.112/2.112 | 2.112/2.112 |
 | RTX | 2.112/2.112 | 2.112/2.112 | 2.112/2.112 |
 
-A comparação inclui todos os bytes RGBA, assinatura da física, poses, passo, fração, placar e eventos. Os 16 casos de queda confirmaram o corte e o recuo da previsão. [Matriz em software](evidencias-f74/software.jsonl)
+A comparação inclui todos os bytes RGBA, assinatura da física, poses, passo, fração, placar e eventos. Os 16 casos de queda de cada perfil confirmaram o corte e o recuo da previsão. [Matriz em software](evidencias-f74/software.jsonl) · [Matriz na RTX](evidencias-f74/rtx.jsonl)
 
-Na RTX, as 32 tomadas da revisão final com Worker rodaram com 200 ms reais entre quadros. Foram comparadas com os controles A/A e desligado da primeira rodada, que repetiram a referência. Um cenário da Maratona ficou sem controle após falha no carregamento da página. Na revalidação, ele teve quatro tomadas novas e passou. [Matriz na RTX](evidencias-f74/rtx.jsonl) · [Controles na RTX](evidencias-f74/controle-rtx.jsonl)
+As 32 tomadas com Worker ligado foram reexecutadas na revisão final em cada perfil. Na RTX, a cadência manteve os 200 ms reais entre quadros. O A/A e o modo desligado usam as tomadas já gravadas na primeira rodada, pois executam o mesmo código com a condição de limpeza inativa. Um cenário da Maratona na RTX ficou sem controle após falha no carregamento do módulo. Na revalidação, ele teve quatro tomadas novas e passou. [Controles em software](evidencias-f74/controle-software.jsonl) · [Controles na RTX](evidencias-f74/controle-rtx.jsonl)
 
 Os quatro testes de ciclo passaram em software. A página voltou a avançar a física após falha na criação do Worker, falha durante a corrida, Recomeçar com uma resposta pendente e Voltar com uma resposta pendente. [Ciclo](evidencias-f74/ciclo.jsonl)
 
