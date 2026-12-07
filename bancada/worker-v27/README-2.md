@@ -1,6 +1,6 @@
 # F74 · A espera entre quadros muda a composição do 3D na RTX
 
-Em 07/12/2026 no surge, a F74 reproduziu o desvio de `b1aacce` e preparou a correção local `85bcb9142ba482b06922a991a9b7d315f845c726` em `fix/pr-worker-testar-v27-2`.
+Em 07/12/2026 no surge, a F74 reproduziu o desvio de `b1aacce` e preparou a correção local `f792ce3a423721745ef99808569ab68cb1ba1508` em `fix/pr-worker-testar-v27-2`.
 
 ## A sequência até o quadro 78
 
@@ -28,13 +28,15 @@ O Canvas da tela fica em 2.560 × 1.440 desde a abertura. Os hashes dos comandos
 
 ## Correção
 
-O Testar registra por rodada em `externo.js` se um quadro precisou esperar o Worker depois da largada. Quando a rodada já teve essa espera e está numa cena de queda, `desenho.js` limpa o Canvas da tela imediatamente antes do fundo opaco. A limpeza continua nos quadros seguintes da cena, inclusive durante pausas e após cortes.
+O Testar registra por rodada em `externo.js` se um quadro precisou esperar o Worker depois da largada. Com Worker, `desenho.js` limpa o Canvas imediatamente antes do fundo opaco enquanto a física está no passo zero. Depois do primeiro passo, a limpeza só entra numa cena de queda que já esperou o Worker durante a corrida. A limpeza continua nos quadros seguintes dessa cena, inclusive durante pausas e após cortes.
 
 A primeira tentativa limpou no chamador, em `externo.js`, e ainda reproduziu o hash divergente. Aplicar o mesmo `clearRect` imediatamente antes do fundo, depois da preparação para o reuso dos ladrilhos, zerou o quadro na sonda sobre `b1aacce`. Esse resultado motivou a condição em `desenho.js`. Os passos, cortes e quadros seguem a fita original. [Limpeza no chamador](evidencias-f74/tentativa-externo-rtx.jsonl.gz) · [Limpeza antes do fundo](evidencias-f74/sonda-limpeza-rtx.jsonl.gz)
 
 A limpeza de todo quadro 3D com Worker em `5ce3e71` passou na Tudo Caro. Na F52 ritmada, porém, ela produziu outro RGBA no quadro 11 da Maratona com 1.000 bolinhas e DPR 2, tanto no caso com queda quanto no caso sem queda. Os hashes que apareceram são os da v2.7 sem a pausa real de 200 ms na F47. O A/A ritmado e o modo desligado coincidiram entre si. [Primeira matriz RTX](evidencias-f74/controle-rtx.jsonl)
 
 Restringir a limpeza por cena de queda resolveu o caso sem queda e manteve o desvio no caso com queda. A restrição adicional por espera depois da largada preserva o histórico de desenho quando os retratos já estão prontos e zerou as duas fitas da Maratona. Na Tudo Caro, a primeira espera aconteceu no primeiro quadro após Largar. [Somente queda](evidencias-f74/piloto-rtx.jsonl) · [Queda e espera](evidencias-f74/piloto-espera-rtx.jsonl)
+
+Na Tudo Caro em 1.280 × 720, limpar a partir da primeira espera ainda deixou o quadro 78 diferente. Foi preciso limpar também os três desenhos 3D iniciais. Limpar todos os quadros anteriores à largada trouxe de volta as duas divergências da Maratona. A diferença está no estado inicial. Na Tudo Caro, os três quadros foram no passo zero. Na Maratona, foram nos passos 1, 2 e 3. Limitar a limpeza inicial ao passo zero preservou o RGBA das duas fitas da Maratona. [Sondas da abertura 3D](evidencias-f74/sonda-porteira.jsonl.gz) · [Retoque antes da largada](evidencias-f74/piloto-antes-rtx.jsonl) · [Retoque no passo zero](evidencias-f74/piloto-final-rtx.jsonl)
 
 ## Prova da Tudo Caro com cortes
 
@@ -85,7 +87,7 @@ Na branch `aud/worker-v27-2`, cada etapa roda em uma unidade. O Chromium abre um
 Para a F52, altere o perfil e a etapa conforme a tomada. Use `pixel` nos dois perfis, e `tempo`, `ciclo` e `fisica` em software. O lançador mantém os 200 ms reais por quadro da F52 na RTX.
 
 ```bash
-sha_f74=85bcb9142ba482b06922a991a9b7d315f845c726
+sha_f74=f792ce3a423721745ef99808569ab68cb1ba1508
 saida_f74=$(mktemp -d /tmp/gude-f74-repro.XXXXXXXX)
 systemd-run --user --wait --collect --unit=gude-f74-repro-f52 \
   --working-directory="$PWD" \
