@@ -102,7 +102,19 @@ async function emPagina(browser, id, caso, medir, somenteAbertura = modo === "ab
   try {
     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
     await context.addInitScript(relogio, modo === "prova" || somenteAbertura);
-    await pagina.goto(origem + "/" + id + "/index.html" + (worker ? "?worker=1" : ""));
+    const endereco = origem + "/" + id + "/index.html" + (worker ? "?worker=1" : "");
+    for (let tentativa = 0; ; tentativa++) {
+      try {
+        await pagina.goto(endereco);
+        await pagina.waitForFunction(() => window.f69 && window.testeDoEditor, undefined, { polling: 20, timeout: 15000 });
+        break;
+      } catch (erro) {
+        if (tentativa) throw new Error(`O módulo do Testar não inicializou em ${id} (${caso.nome}). ${erros.join(" ")}`, { cause: erro });
+        emitir({ tipo: "repeticao", caso, id, motivo: "O módulo do Testar ainda não inicializou", erros: [...erros] });
+        erros.length = 0;
+        workers = 0;
+      }
+    }
     const config = await pagina.evaluate(abrir, { ...caso, worker, espalhar: process.env.F73_DENSO !== "1", somenteAbertura });
     if (somenteAbertura) {
       assert.deepEqual(erros, []);
