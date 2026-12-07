@@ -39,8 +39,9 @@ Foram 90 quadros 3D por combinação, com três quadros antes da largada, câmer
 | Raster | Worker ligado | Worker desligado | Aberturas iguais |
 | --- | ---: | ---: | ---: |
 | RTX | 900/900 | 900/900 | 10/10 por modo |
+| Software | 900/900 | 900/900 | 10/10 por modo |
 
-Na RTX, a candidata passou também nos dois tamanhos em DPR 2 onde a F73b encontrou a divergência. A assinatura da física e as poses coincidiram em todos os quadros. O A/A gravado da v2.7 estava estável nesses dez cenários, incluindo a abertura. [Tomadas na RTX](evidencias-f74/queda-rtx.jsonl.gz)
+Na RTX, a candidata passou também nos dois tamanhos em DPR 2 onde a F73b encontrou a divergência. As assinaturas da física e as poses coincidiram em todos os quadros dos dois perfis. O A/A gravado da v2.7 estava estável nesses cenários, incluindo a abertura. [Tomadas na RTX](evidencias-f74/queda-rtx.jsonl.gz) · [Tomadas em software](evidencias-f74/queda-b.jsonl.gz)
 
 ## Conflitos nos heads locais
 
