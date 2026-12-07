@@ -67,6 +67,37 @@ Os perfis B a 4× e C a 6× usam `?worker=1`, 1.000 bolinhas, câmera seguindo, 
 
 A fita repete 18 quadros medidos, com cadência de desenho de 100 ms e sincronização por leitura de um pixel. A janela roda o Testar por ao menos 6,2 s após o aquecimento. Na janela B, dois controles cercam cada candidata. Na C, cinco candidatas alternam com seis controles e cada controle interno participa de dois pares adjacentes.
 
+### Fita, tempo por quadro
+
+| Perfil | Pista | Base → candidata (ms) | Redução mediana | A/A máx. | Pares melhores |
+| --- | --- | ---: | ---: | ---: | ---: |
+| B | Maratona | 130,19 → 81,14 | **40,8%** | 3,1% | 5/5 |
+| B | Tudo Caro | 166,91 → 100,08 | **39,9%** | 2,1% | 5/5 |
+| C | Maratona | 210,94 → 128,51 | **39,2%** | 3,5% | 5/5 |
+| C | Tudo Caro | 255,03 → 159,83 | **38,6%** | 3,6% | 5/5 |
+
+### Janela, quadros por segundo
+
+| Perfil | Pista | Base → candidata (FPS) | Ganho mediano | A/A máx. | Pares melhores |
+| --- | --- | ---: | ---: | ---: | ---: |
+| B | Maratona | 6,35 → 12,25 | **99,7%** | 10,6% | 5/5 |
+| B | Tudo Caro | 5,70 → 10,90 | **75,7%** | 20,1% | 5/5 |
+| C | Maratona | 4,36 → 7,34 | **66,2%** | 14,2% | 5/5 |
+| C | Tudo Caro | 3,91 → 7,17 | **77,0%** | 25,1% | 5/5 |
+
+### Janela, p95 do intervalo entre quadros
+
+| Perfil | Pista | Base → candidata (ms) | Redução mediana | A/A máx. | Pares melhores |
+| --- | --- | ---: | ---: | ---: | ---: |
+| B | Maratona | 219,25 → 99,40 | **59,2%** | 38,5% | 5/5 |
+| B | Tudo Caro | 234,10 → 114,20 | 45,3% | 49,5% | 5/5 |
+| C | Maratona | 296,70 → 221,80 | **28,6%** | 24,4% | 5/5 |
+| C | Tudo Caro | 323,15 → 162,80 | **50,7%** | 29,3% | 5/5 |
+
+O negrito marca medianas acima do A/A máximo. Na Tudo Caro em B, o p95 caiu nos cinco pares e a mediana ficou dentro do A/A. Os valores da base e da candidata mostram as medianas em seus próprios conjuntos. O ganho é calculado dentro de cada par antes de tirar a mediana.
+
+[Fita B](evidencias/fita-b.jsonl.gz) · [Fita C](evidencias/fita-c.jsonl.gz) · [Janela B](evidencias/janela-b.jsonl.gz) · [Janela C](evidencias/janela-c.jsonl.gz) · [Resumo B](evidencias/tempo-b-resumo.jsonl) · [Resumo C](evidencias/tempo-c-resumo.jsonl)
+
 ## Como reproduzir
 
 O `executar.sh` verifica a fila comum do GUDE e `load1 ≤ 60`. O Node usa a CPU 28. O Chromium roda num escopo de 4 GiB, em janela X11 no Xvfb, com CPUs 20–27 em software e 4–11 na RTX. O servidor local lê o código pelo SHA. O navegador bloqueia as requisições externas.
