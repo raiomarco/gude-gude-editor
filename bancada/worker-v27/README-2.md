@@ -47,11 +47,11 @@ Foram 90 quadros 3D por combinação, com três quadros antes da largada, câmer
 | RTX | 900/900 | 900/900 | 10/10 por modo |
 | Software | 900/900 | 900/900 | 10/10 por modo |
 
-Na RTX, a revisão final com Worker passou também nos dois tamanhos em DPR 2 onde a F73b encontrou a divergência. O A/A gravado da v2.7 estava estável nesses cenários, incluindo a abertura. As tomadas com Worker desligado vêm da primeira rodada. A condição de limpeza é falsa nesse caminho em ambas as revisões. [RTX com a revisão final](evidencias-f74/queda-final-rtx.jsonl.gz) · [Primeira rodada RTX](evidencias-f74/queda-rtx.jsonl.gz) · [Primeira rodada em software](evidencias-f74/queda-b.jsonl.gz)
+As assinaturas da física e as poses coincidiram em todos os quadros. Na RTX, a revisão final com Worker passou também nos dois tamanhos em DPR 2 onde a F73b encontrou a divergência. O A/A gravado da v2.7 estava estável nesses cenários, incluindo a abertura. As tomadas com Worker desligado vêm da primeira rodada. A condição de limpeza é falsa nesse caminho em ambas as revisões. [Revisão final na RTX](evidencias-f74/queda-final-rtx.jsonl.gz) · [Revisão final em software](evidencias-f74/queda-final-b.jsonl.gz) · [Primeira rodada RTX](evidencias-f74/queda-rtx.jsonl.gz) · [Primeira rodada em software](evidencias-f74/queda-b.jsonl.gz)
 
 ## Conferência independente da física
 
-**43/43 assinaturas iguais**, incluindo 16 cenários com cortes. A saída completa é idêntica à da F52. `fisica.js`, `blocos.js` e o módulo do Rapier coincidem byte a byte com a v2.7. [Saída do conferidor](evidencias-f74/fisica.txt)
+**43/43 assinaturas iguais**, incluindo 16 cenários com cortes. A saída completa é idêntica à da F52. `fisica.js`, `blocos.js` e o módulo do Rapier coincidem byte a byte entre a v2.7, a revisão que rodou o conferidor e a revisão final. [Saída do conferidor](evidencias-f74/fisica.txt)
 
 ## Matriz da F52
 
