@@ -43,6 +43,10 @@ Foram 90 quadros 3D por combinação, com três quadros antes da largada, câmer
 
 Na RTX, a candidata passou também nos dois tamanhos em DPR 2 onde a F73b encontrou a divergência. As assinaturas da física e as poses coincidiram em todos os quadros dos dois perfis. O A/A gravado da v2.7 estava estável nesses cenários, incluindo a abertura. [Tomadas na RTX](evidencias-f74/queda-rtx.jsonl.gz) · [Tomadas em software](evidencias-f74/queda-b.jsonl.gz)
 
+## Conferência independente da física
+
+**43/43 assinaturas iguais**, incluindo 16 cenários com cortes. A saída completa é idêntica à da F52. `fisica.js`, `blocos.js` e o módulo do Rapier coincidem byte a byte com a v2.7. [Saída do conferidor](evidencias-f74/fisica.txt)
+
 ## Conflitos nos heads locais
 
 Simulação com `git merge-tree --write-tree` nos 15 outros PRs abertos no snapshot local de 05/12/2026 às 03h48. Onze combinam. Os PRs 1, 6 e 15 já conflitam com a v2.7, em `editor.js`, `fisica.js` e `desenho.js`, respectivamente. O PR 16 combina com a v2.7 e conflita em `externo.js` com `b1aacce` e com a F74. [Heads e resultado](evidencias-f74/conflitos.txt)
