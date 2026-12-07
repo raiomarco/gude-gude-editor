@@ -55,11 +55,15 @@ function substituirTrechoDoDesenho(texto, sonda) {
     const cego = original.slice(original.indexOf("const SO_PINTA"), original.indexOf("function recorteDaTela("));
     texto = texto.replace("function recorteDaTela(", cego + "function recorteDaTela(");
   }
-  if (sonda === "pincel-v27" || sonda === "quadro-v27") {
+  if (sonda === "canhao-pouso-v27") {
+    texto = substituirTrechoDoDesenho(texto, "canhao-v27");
+    return trocar(texto, "  for (const c of pista.canhoes || []) {", "// PORTAL: o lado de trás");
+  }
+  if (["pincel-v27", "quadro-v27", "canhao-rotores-v27"].includes(sonda)) {
     texto = trocar(texto, "function desenharRotor(", "// CANHÃO (refeito em 28/11");
     if (sonda === "quadro-v27") return trocar(texto, "export function desenharQuadro(", "// A PLATAFORMA (tudo o que");
     texto = substituirTrechoDoDesenho(texto, "canhao-v27");
-    texto = trocar(texto, "  for (const c of pista.canhoes || []) {", "// PORTAL: o lado de trás");
+    if (sonda === "pincel-v27") texto = trocar(texto, "  for (const c of pista.canhoes || []) {", "// PORTAL: o lado de trás");
     texto = trocar(texto, "const rotores = sim.rotores || []", "// BUMPER e CAIXA: as laterais");
     const topo = /^  rotores\.forEach\(.*"topo".*$/m;
     assert.match(texto, topo); assert.match(original, topo);
