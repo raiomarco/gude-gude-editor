@@ -615,20 +615,108 @@ function bandeiraNoTeste(cx, cy) {
 }
 // SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
 const camadasDoTeste = fazerCamadas();
+function regioesDosTurbos(turbos, z, tx, ty, largura, altura) {
+  const regioes = [];
+  for (const t of turbos) {
+    // A caixa da placa e de todas as posições da seta durante seu ciclo.
+    const [ox, oy] = t.origem, c = Math.cos(t.angulo), s = Math.sin(t.angulo);
+    const pontos = t.poligono.concat([[6, -12], [6, 12], [t.comprimento - 4, -12], [t.comprimento - 4, 12]]
+      .map(([x, y]) => [ox + x * c - y * s, oy + x * s + y * c]));
+    const xs = pontos.map(([x]) => x * z + tx), ys = pontos.map(([, y]) => y * z + ty);
+    const x = Math.max(0, Math.floor(Math.min(...xs)) - 3), y = Math.max(0, Math.floor(Math.min(...ys)) - 3);
+    const w = Math.min(largura, Math.ceil(Math.max(...xs)) + 3) - x;
+    const h = Math.min(altura, Math.ceil(Math.max(...ys)) + 3) - y;
+    if (w > 0 && h > 0) regioes.push({ x, y, w, h });
+  }
+  return regioes;
+}
+
+const basesDoSimples = new WeakMap();
+const rasterDeCobertura = new WeakMap();
+
+// Nesse raster, a composição intermediária já está resolvida em pixels.
+// Outros backends podem alterar o RGBA ao copiar o fundo para outra superfície.
+function usaRasterDeCobertura(documento) {
+  if (rasterDeCobertura.has(documento)) return rasterDeCobertura.get(documento);
+  const tela = documento.createElement("canvas");
+  tela.width = 340; tela.height = 32;
+  const g = tela.getContext("2d");
+  const copia = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
+  function alfa(retanguloRemoto) {
+    g.reset();
+    const p = new Path2D("M 2.125 4.125 L 5.25 24.5 L 25 24.5 L 25 4.125 Z");
+    p.rect(290, 23, 5, 1.25);
+    if (retanguloRemoto) p.rect(200, 8.25, 10, 1.25);
+    g.clip(p);
+    g.fillRect(0, 0, 30, 30);
+    copia.globalCompositeOperation = "copy";
+    copia.drawImage(tela, 2, 9, 1, 1, 0, 0, 1, 1);
+    return copia.getImageData(0, 0, 1, 1).data[3];
+  }
+  // A variação de alfa com um contorno distante identifica o raster de software
+  // verificado na bancada. Sem essa assinatura, usa o desenho direto.
+  const conhecido = !!(g?.reset && copia && alfa(false) === 12 && alfa(true) === 16);
+  rasterDeCobertura.set(documento, conhecido);
+  return conhecido;
+}
+
+function prepararBaseFixa(ctx, p, paleta, camadas, z, tx, ty) {
+  if (ctx.globalAlpha !== 1 || !ctx.imageSmoothingEnabled || ctx.imageSmoothingQuality !== "low") return null;
+  const { width: w, height: h, ownerDocument: documento } = ctx.canvas;
+  let estado = basesDoSimples.get(ctx);
+  if (estado?.p !== p || estado.camadas !== camadas || estado.tema !== p.tema ||
+      estado.w !== w || estado.h !== h || estado.z !== z || estado.tx !== tx || estado.ty !== ty) {
+    basesDoSimples.set(ctx, { p, tema: p.tema, camadas, w, h, z, tx, ty });
+    return null;
+  }
+  if (estado.base !== undefined) return estado.base;
+  estado.base = null;
+  if (!camadas || w * h > 2100000 || typeof OffscreenCanvas !== "function" ||
+      !p.turbos.length || p.pisos.length < 80 || !usaRasterDeCobertura(documento)) return null;
+  const regioes = regioesDosTurbos(p.turbos, z, tx, ty, w, h);
+  const areaDosTurbos = regioes.reduce((area, r) => area + r.w * r.h, 0);
+  if (areaDosTurbos > w * h / 5) return null;
+  const criar = () => {
+    const tela = documento.createElement("canvas");
+    tela.width = w; tela.height = h;
+    return tela.getContext("2d");
+  };
+  const chao = criar(), fundo = criar();
+  if (!chao || !fundo) return null;
+  chao.fillStyle = css(paleta.terreno);
+  chao.fillRect(0, 0, w, h);
+  chao.setTransform(z, 0, 0, z, tx, ty);
+  chao.drawImage(camadas.chao, camadas.x, camadas.y, camadas.w, camadas.h);
+  fundo.drawImage(chao.canvas, 0, 0);
+  fundo.setTransform(z, 0, 0, z, tx, ty);
+  fundo.drawImage(camadas.paredes, camadas.x, camadas.y, camadas.w, camadas.h);
+  const recorte = new Path2D();
+  for (const { x, y, w, h } of regioes) recorte.rect(x, y, w, h);
+  estado.base = { chao: chao.canvas, fundo: fundo.canvas, regioes, recorte };
+  return estado.base;
+}
+
 function desenharSimples(sim, fracao, dpr, agora, cam = teste.cam) {
   const p = teste.pista, paleta = paletaDoTema(p.tema), z = cam.zoom * dpr, w = tela.width, h = tela.height;
+  const tx = w / 2 - cam.x * z, ty = h / 2 - cam.y * z;
+  const caminhos = caminhosDaPista(p), camadas = camadasDoTeste(p, paleta, p.tema, cam.zoom, dpr, agora);
+  const base = prepararBaseFixa(ctx, p, paleta, camadas, z, tx, ty);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
-  ctx.fillStyle = css(paleta.terreno); ctx.fillRect(0, 0, w, h);
-  ctx.setTransform(z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z);
+  if (base) {
+    // Cobre a tela com o fundo pronto e reabre o chão só onde o turbo será pintado.
+    ctx.drawImage(base.fundo, 0, 0);
+    for (const { x, y, w, h } of base.regioes) ctx.drawImage(base.chao, x, y, w, h, x, y, w, h);
+  } else {
+    ctx.fillStyle = css(paleta.terreno);
+    ctx.fillRect(0, 0, w, h);
+  }
+  ctx.setTransform(z, 0, 0, z, tx, ty);
   ctx.lineJoin = "round"; ctx.lineCap = "round";
-  // TESTE LEVE (03/12, pedido do usuário: "bem leve para PCs mais fracos"): o chão
-  // e as paredes vêm PRONTOS, como no editor (fazerCamadas/caminhosDaPista em
-  // editor.js) — antes o chão era montado 2 vezes por quadro (pintar e recortar
-  // o turbo) e as paredes pintadas de novo a cada quadro
-  const caminhos = caminhosDaPista(p), camadas = camadasDoTeste(p, paleta, p.tema, cam.zoom, dpr, agora);
-  if (camadas) { ctx.drawImage(camadas.chao, camadas.x, camadas.y, camadas.w, camadas.h); ctx.lineJoin = "round"; ctx.lineCap = "round"; }
-  else desenharChaoDaPista(ctx, caminhos, paleta);
+  if (!base) {
+    if (camadas) ctx.drawImage(camadas.chao, camadas.x, camadas.y, camadas.w, camadas.h);
+    else desenharChaoDaPista(ctx, caminhos, paleta);
+  }
   const segundos = agora / 1000;
   // (o turbo só aparece onde tem pista: recortado pelo chão — pedido do usuário, 30/11)
   if (p.turbos.length) { ctx.save(); ctx.clip(caminhos.pisos); }
@@ -642,7 +730,18 @@ function desenharSimples(sim, fracao, dpr, agora, cam = teste.cam) {
     ctx.restore();
   }
   if (p.turbos.length) ctx.restore();
-  if (camadas) ctx.drawImage(camadas.paredes, camadas.x, camadas.y, camadas.w, camadas.h);
+  // O caminho do piso recorta os turbos como antes. As paredes voltam por cima
+  // só nos retângulos de pixels físicos que receberam o chão e os turbos.
+  if (base) {
+    if (base.regioes.length) {
+      ctx.save();
+      ctx.resetTransform();
+      ctx.clip(base.recorte);
+      ctx.setTransform(z, 0, 0, z, tx, ty);
+      ctx.drawImage(camadas.paredes, camadas.x, camadas.y, camadas.w, camadas.h);
+      ctx.restore();
+    }
+  } else if (camadas) ctx.drawImage(camadas.paredes, camadas.x, camadas.y, camadas.w, camadas.h);
   else desenharParedesDaPista(ctx, caminhos, paleta, 1.5 / cam.zoom);
   // BUMPER e CAIXA: a caixa só até quebrar; depois, os pedaços (como a física)
   const inteiras = (p.caixas || []).filter((_, i) => !sim.caixas || !sim.caixas[i] || sim.caixas[i].quebrou === null);
