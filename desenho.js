@@ -1708,12 +1708,13 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
     g.save();
     if (usaRasterDeCobertura(sp.canvas.ownerDocument)) {
       const margem = Math.ceil((Math.max(BEIRADA, raio * 1.5) + raio * 6) * s) + 2;
-      const x1 = Math.max(0, Math.floor((c.x1 + ox - sp.x0) * s) - margem);
-      const y1 = Math.max(0, Math.floor((c.y1 + oy - sp.y0) * s) - margem);
       const x2 = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
       const y2 = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
       // A máscara foi validada até o desvio de 1,53 px na camada.
-      if (Number(desvio) >= 0 && Number(desvio) <= 1.53) {
+      const desvioEmPixels = Number(desvio);
+      if (desvioEmPixels >= 0 && desvioEmPixels <= 1.53) {
+        const x1 = Math.max(0, Math.floor((c.x1 + ox - sp.x0) * s) - margem);
+        const y1 = Math.max(0, Math.floor((c.y1 + oy - sp.y0) * s) - margem);
         apagarSombraComMascara(sp, g, doBloco, { x1, y1, x2, y2, s, ox, oy, raio, filtro });
         g.restore();
         return;
