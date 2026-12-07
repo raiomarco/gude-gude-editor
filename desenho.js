@@ -1703,13 +1703,15 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
     const raio = 8 + v.plataforma * 0.35;
     g.save();
     if (usaRasterDeCobertura(sp.canvas.ownerDocument)) {
-      // Conserva a origem e a folga do borrado. O recorte muda a resposta
-      // de outros rasters, que continuam com a camada inteira.
+      // Limita o borrado à caixa do bloco em pixels da camada. A margem
+      // cobre os traços, o alcance do filtro e o arredondamento.
       const margem = Math.ceil((Math.max(BEIRADA, raio * 1.5) + raio * 6) * s) + 2;
-      const x = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
-      const y = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
+      const x1 = Math.max(0, Math.floor((c.x1 + ox - sp.x0) * s) - margem);
+      const y1 = Math.max(0, Math.floor((c.y1 + oy - sp.y0) * s) - margem);
+      const x2 = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
+      const y2 = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
       const recorte = new Path2D();
-      recorte.rect(0, 0, Math.max(0, x), Math.max(0, y));
+      recorte.rect(x1, y1, Math.max(0, x2 - x1), Math.max(0, y2 - y1));
       g.resetTransform();
       g.clip(recorte);
     }
