@@ -1,0 +1,38 @@
+--- medir.mjs
++++ medir.mjs
+@@ -9,7 +9,7 @@
+ import { abrir, janela, provar, relogio } from "./pagina.mjs";
+ 
+ const [modo, perfil, candidata, filtro] = process.argv.slice(2);
+-const base = "bede5e5", v27 = "0741412";
++const base = "bede5e5", v27 = "f63c372";
+ const taxa = { b: 4, c: 6, rtx: 1 }[perfil];
+ const gpu = perfil === "rtx";
+ const raiz = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
+@@ -45,7 +45,7 @@
+           ler(base, "bancada/" + nome);
+         if (arquivo === "queda/queda.mjs") corpo = corpo.toString() + "\nexport { lugaresEspalhados };\n";
+       } else {
+-        corpo = ler(copias[id], arquivo);
++        corpo = ler(copias[id], (id === "v27" ? "original/" : id === "candidata" ? "otimizado/" : "") + arquivo);
+         if (id === "candidata" && arquivo === "editor.js" && process.env.F71_CACHE_MUNDO === "1") {
+           const escala = "const escala = Math.pow(2, Math.ceil(Math.log2(zoom * dpr)));";
+           assert(corpo.includes(escala));
+@@ -203,7 +203,7 @@
+ async function prova(browser, caso) {
+   const originais = [];
+   // O carregamento da Maratona na RTX já variou na F65.
+-  let minimo = gpu && caso.pista === "cima4" ? 5 : 2;
++  let minimo = 5;
+   while (originais.length < minimo) {
+     originais.push(await emPagina(browser, "v27", caso, provar));
+     if (originais.at(-1).abertura !== originais[0].abertura) minimo = 5;
+@@ -253,7 +253,7 @@
+   const memory = execFileSync("systemctl", ["--user", "show", escopo + ".scope", "-p", "MemoryMax", "--value"], { encoding: "utf8" }).trim();
+   assert.equal(memory, "4294967296");
+   emitir({ tipo: "ambiente", taxa, canvas, raster, renderer, memory, base, v27, candidata,
+-    cpus: process.env.F71_CPUS, cpuNode: 28, chromium: browser.version(), node: process.version, data: new Date().toISOString() });
++    cpus: process.env.F71_CPUS, cpuNode: 2, chromium: browser.version(), node: process.version, data: new Date().toISOString() });
+   if (modo === "perfil") {
+     for (const caso of casos) emitir({ tipo: "tomada", caso, ...await emPagina(browser, "base", caso, janela) });
+   } else if (modo === "janela") {

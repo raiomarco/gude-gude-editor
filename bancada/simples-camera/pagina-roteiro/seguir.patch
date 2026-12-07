@@ -1,0 +1,45 @@
+--- testar.mjs
++++ testar.mjs
+@@ -56,8 +56,8 @@
+     } else {
+       if (teste.motor) { const espera = teste.motor.avancar(); if (espera && !await espera) throw Error('Worker não avançou'); }
+       else fisica.passo(sim);
+-      if (passo >= 4 && passo <= 8) teste.cam.zoom *= 1.15;
+-      if (passo >= 7) { teste.cam.x += 21.375; teste.cam.y -= 10.625; }
++      const alvo = sim.bolinhas.find(b => b.viva) || sim.bolinhas[0];
++      teste.cam.x = alvo.x; teste.cam.y = alvo.y; teste.cam.zoom = 0.45;
+     }
+     teste.pausado = true; teste.acumulado = fisica.PASSO * 0.375; teste.ultimo = agora;
+     w.performance.now = () => agora;
+@@ -74,7 +74,7 @@
+     pixels += Number(delta !== 0); maxCanal = Math.max(delta, maxCanal);
+   }
+   const hashes = await Promise.all(capturas.map(async ({ rgba }) => new Uint8Array(await crypto.subtle.digest('SHA-256', rgba)).toHex()));
+-  return { passo: a.passo, tela: a.tela, pixels, maxCanal, hashes, poseIgual: a.pose === b.pose };
++  return { passo: a.passo, tela: a.tela, pixels, maxCanal, hashes, poseIgual: a.pose === b.pose, faixas: lados[1].f71bFaixas || 0 };
+ }
+ 
+ try {
+@@ -98,7 +98,7 @@
+       const memoryMax = execFileSync('systemctl', ['--user', 'show', `${nome}-${id}.scope`, '-p', 'MemoryMax', '--value'], { encoding: 'utf8' }).trim();
+       assert.equal(memoryMax, '4294967296');
+       for (const pista of ['cima4']) for (const modo of ['simples', '3d']) for (const worker of [false, true]) for (const queda of [false, true]) {
+-        const pagina = await navegador.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: dpr });
++        const pagina = await navegador.newPage({ viewport: { width: Number(process.env.F71B_LARGURA || 1280), height: Number(process.env.F71B_ALTURA || 800) }, deviceScaleFactor: dpr });
+         const erros = [];
+         const tomadas = [];
+         try {
+@@ -108,7 +108,12 @@
+             if (!endereco.startsWith(url)) return rota.abort();
+             if (!endereco.endsWith('/externo.js')) return rota.continue();
+             const resposta = await rota.fetch();
+-            const js = await resposta.text();
++            let js = await resposta.text();
++            if (endereco.includes('/otimizado/')) {
++              const chamada = 'traco = tracoDeParedesNaFaixa(p, traco,';
++              if (!js.includes(chamada)) throw Error('Sonda da faixa não encontrada');
++              js = js.replace(chamada, '(globalThis.f71bFaixas = (globalThis.f71bFaixas || 0) + 1), traco = tracoDeParedesNaFaixa(p, traco,');
++            }
+             return rota.fulfill({ response: resposta, body: js + `\nwindow.f45 = { desenhar: desenharQuadroDoTeste, desenharWorker: typeof desenharQuadroDoWorker === "function" ? desenharQuadroDoWorker : null,\n` +
+               `  fisica: await import('./fisica.js'), blocos: await import('./blocos.js') };\n` });
+           });
