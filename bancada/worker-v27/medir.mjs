@@ -26,6 +26,7 @@ const chaveDePixel = caso => [caso.pista, caso.n, caso.modo, +caso.queda, caso.d
 const referencia = process.env.F74_CONTROLES && readFileSync(process.env.F74_CONTROLES, "utf8")
   .split("\n").filter(Boolean).map(linha => JSON.parse(linha));
 const controles = referencia && new Map(referencia.filter(r => r.tipo === "pixel").map(r => [chaveDePixel(r), r]));
+const perfilDosControles = referencia ? referencia.find(r => r.tipo === "perfil") : null;
 
 class FilaOcupada extends Error {}
 function conferirFilaDaRTX() {
@@ -177,8 +178,6 @@ async function pixels(browser) {
       if (controles?.has(chave)) {
         // A v2.7 é a mesma revisão e a limpeza continua inativa sem Worker.
         // Rejoga a candidata ligada e compara a série inteira com as três tomadas já validadas.
-        const perfil = referencia.find(r => r.tipo === "perfil");
-        assert.equal(perfil.base, fonte.original);
         const { hashes: [a, aa, , off], detalhe, ...anterior } = controles.get(chave);
         assert(anterior.controle && anterior.aa === 0 && anterior.off === 0 && a === aa && a === off);
         const b = await tomar("candidato");
@@ -189,7 +188,7 @@ async function pixels(browser) {
         const igual = a === hash;
         anotar({ ...anterior, corte: b.cortes, esperas: b.esperas, recuos: b.recuos,
           passos: b.passos, cobertura: b.cobertura, hashes: [a, aa, hash, off],
-          rgba: igual ? 0 : null, divergencias: igual ? 0 : null, igual, revisaoControles: perfil.revisao });
+          rgba: igual ? 0 : null, divergencias: igual ? 0 : null, igual, revisaoControles: perfilDosControles.revisao });
         if (!igual) falhas++;
         continue;
       }
@@ -339,6 +338,15 @@ try {
   assert.equal(canvas, recurso);
   assert.equal(raster, recurso);
   assert.match(renderer, gpuAtiva ? /NVIDIA/i : /SwiftShader/i);
+  if (controles) {
+    assert.equal(perfilDosControles.base, fonte.original);
+    assert.equal(perfilDosControles.canvas, canvas);
+    assert.equal(perfilDosControles.raster, raster);
+    assert.equal(perfilDosControles.renderer, renderer);
+    assert.equal(perfilDosControles.chromium, browser.version());
+    assert.equal(perfilDosControles.cpusChromium, process.env.F52_BROWSER_CPUS);
+    assert.equal(perfilDosControles.cdp, cdpTaxa);
+  }
   anotar({ tipo: "perfil", etapa, canvas, raster, renderer, chromium: browser.version(), escopo, node: process.version,
     base: fonte.original, revisao, cpusChromium: process.env.F52_BROWSER_CPUS, cpuNode: 19, cdp: cdpTaxa, data: new Date().toISOString() });
   await { pixel: pixels, tempo: tempos, ciclo }[etapa](browser);
