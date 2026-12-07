@@ -47,6 +47,18 @@ Na RTX, a candidata passou também nos dois tamanhos em DPR 2 onde a F73b encont
 
 **43/43 assinaturas iguais**, incluindo 16 cenários com cortes. A saída completa é idêntica à da F52. `fisica.js`, `blocos.js` e o módulo do Rapier coincidem byte a byte com a v2.7. [Saída do conferidor](evidencias-f74/fisica.txt)
 
+## Matriz da F52
+
+Cima1 e Maratona, 200 e 1.000 bolinhas, Simples e 3D, com e sem queda induzida, em DPR 1 e 2. São 32 casos de 66 quadros que cobrem Largar, zoom, câmera lenta, pausa, Recomeçar e Voltar. Cada caso roda duas tomadas da v2.7 e uma da candidata em cada modo do Worker.
+
+| Raster | A/A | Worker ligado | Worker desligado |
+| --- | ---: | ---: | ---: |
+| Software | 2.112/2.112 | 2.112/2.112 | 2.112/2.112 |
+
+A comparação inclui todos os bytes RGBA, assinatura da física, poses, passo, fração, placar e eventos. Os 16 casos de queda confirmaram o corte e o recuo da previsão. [Matriz em software](evidencias-f74/software.jsonl)
+
+Os quatro testes de ciclo passaram em software. A página voltou a avançar a física após falha na criação do Worker, falha durante a corrida, Recomeçar com uma resposta pendente e Voltar com uma resposta pendente. [Ciclo](evidencias-f74/ciclo.jsonl)
+
 ## Conflitos nos heads locais
 
 Simulação com `git merge-tree --write-tree` nos 15 outros PRs abertos no snapshot local de 05/12/2026 às 03h48. Onze combinam. Os PRs 1, 6 e 15 já conflitam com a v2.7, em `editor.js`, `fisica.js` e `desenho.js`, respectivamente. O PR 16 combina com a v2.7 e conflita em `externo.js` com `b1aacce` e com a F74. [Heads e resultado](evidencias-f74/conflitos.txt)
