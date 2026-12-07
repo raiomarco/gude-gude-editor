@@ -20,6 +20,8 @@ No trace da F75 (`afd9089:bancada/3d-perfil-2/README.md`), a chamada de cópia c
 
 Na sonda, o recorte fechado mudou até seis pixels de alfa em uma camada de cerca de 9 milhões de pixels. Uma âncora de 1 × 1 no `(0, 0)`, somada à caixa recortada, também repetiu o alfa dos oito cortes. Ela conservou a caixa delimitadora da F72. Foi descartada pelo custo observado na cópia da sonda.
 
+Na rodada ampliada, a faixa vertical repetiu o RGBA bruto nos 32 cortes da Maratona e nos 17 primeiros da Tudo Caro. O bloco 85 da Tudo Caro mudou 16 valores de alfa em uma unidade. Aplicado sozinho, repetiu a diferença com o topo alinhado desde 16 até 1.024 pixels. A âncora em `(0, 0)` repetiu o controle e conservou a maior parte do custo. A diferença do bloco 85 persistiu nos cortes seguintes da sequência. [Sonda ampliada](evidencias/sonda-ampla.jsonl.gz) · [Isolamento do bloco 85](evidencias/sonda-85.jsonl.gz)
+
 ## Prova de RGBA e física
 
 A matriz reaplica a cadência da F75 em 320 × 239, 585 × 464, 911 × 697, 1.280 × 720 e 1.920 × 1.080 CSS, em DPR 1 e 2, na Maratona e na Tudo Caro. Cada caso inclui a porteira, 48 quadros seguindo a corrida a 29,125 ms, 12 de câmera parada com a corrida em curso e 12 enquadramentos em turbos. Os casos com queda incluem quatro cortes, um deles com a câmera parada, e mais 15 quadros após o corte de um piso ocupado. A decisão interna de pintar ladrilhos alterna custos fixos de 2 e 9 ms.
@@ -44,6 +46,19 @@ A fita reaplica 18 quadros com relógio fixo de 100 ms, incluindo dois cortes po
 O negrito indica ganho acima do A/A daquele caso. As colunas de tempo usam a mediana de cada lado. A redução usa a mediana das comparações dentro de cada par.
 
 [Fita B](evidencias/fita-b.jsonl.gz) · [Fita C](evidencias/fita-c.jsonl.gz) · [Resumo dos cortes](evidencias/cortes-resumo.jsonl)
+
+### Janela
+
+| Perfil | Pista | FPS, base → candidata | Ganho de FPS | A/A de FPS | p95, base → candidata | Redução do p95 | A/A do p95 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B | Maratona | 3,28 → 4,68 | **46,2%** | 25,9% | 1.428 → 844 ms | 42,3% | 45,2% |
+| B | Tudo Caro | 2,79 → 4,06 | **42,5%** | 11,5% | 1.950 → 910 ms | **54,5%** | 17,5% |
+| C | Maratona | 2,44 → 3,72 | **59,3%** | 28,8% | 1.980 → 721 ms | **66,5%** | 15,0% |
+| C | Tudo Caro | 2,00 → 3,57 | **75,3%** | 19,8% | 2.427 → 846 ms | **64,1%** | 15,2% |
+
+Os 20 pares da faixa vertical ganharam FPS e reduziram o p95. As quatro medianas de FPS superaram o A/A. Os resultados são do protótipo `722f778`, que teve discrepância no bloco 85 na sonda ampliada.
+
+[Janela B](evidencias/janela-b.jsonl.gz) · [Janela C](evidencias/janela-c.jsonl.gz) · [Resumo das tomadas](evidencias/tempo-resumo.jsonl)
 
 ## Como repetir
 
