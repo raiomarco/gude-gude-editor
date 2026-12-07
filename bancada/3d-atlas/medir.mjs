@@ -35,6 +35,11 @@ const ler = (ref, caminho) => execFileSync("git", ["show", ref + ":" + caminho],
 const emitir = d => console.log(JSON.stringify({ modo, perfil, ...d }));
 
 function substituirTrechoDoDesenho(texto, sonda) {
+  if (sonda === "piso-v27") {
+    const trecho = "const caminho = caminhoDoPisoDoLadrilho(cacheDoPiso, pisos);";
+    assert(texto.includes(trecho), sonda);
+    return texto.replace(trecho, "const caminho = null;");
+  }
   if (sonda === "postes-tudo-v27") {
     return substituirTrechoDoDesenho(substituirTrechoDoDesenho(texto, "postes-v27"), "postes-laco-v27");
   }
@@ -43,6 +48,7 @@ function substituirTrechoDoDesenho(texto, sonda) {
     "turbo-v27": ["function turboNoChao(", "// AS SETAS DO TURBO"],
     "postes-v27": ["function topoDoPoste(", "// ---------- Um quadro"],
     "postes-laco-v27": ["const [qx, qy] = alto(v.poste)", "rotores.forEach((r, i)"],
+    "plataforma-v27": ["function desenharPlataforma(", "// ---------- LADRILHOS"],
   }[sonda];
   const trocar = (fonte, substituto) => {
     const de = fonte.indexOf(inicio), ate = fonte.indexOf(fim, de);
