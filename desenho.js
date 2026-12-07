@@ -702,6 +702,7 @@ function preparar(d) {
   d.atlas = null;
   d.atlasPorZoom = new Map();
   d.skinsDoAtlas = null;
+  d.usaPincelCegoNoCanhao = !usaRasterDeCobertura(document);
   // O topo de um pino (feito uma vez por tamanho)
   d.topos = new Map();
 }
@@ -740,6 +741,20 @@ const NADA = new Set();
 // (com MARGEM_DO_RECORTE de folga, mais que a altura e a espessura de tudo):
 // o que fica de fora não aparece na tela, então o quadro sai igual.
 const RECORTE = 1024, MARGEM_DO_RECORTE = 500;
+// No raster acelerado, os canhões seguem a sequência de comandos da v2.7.
+const PINTA = new Set(["fill", "stroke", "fillRect", "strokeRect", "clearRect", "drawImage", "fillText", "strokeText", "putImageData", "clip",
+                       "beginPath", "moveTo", "lineTo", "arc", "arcTo", "closePath", "rect", "roundRect", "ellipse", "bezierCurveTo", "quadraticCurveTo"]);
+const pinceisCegos = new WeakMap();
+function pincelCego(ctx) {
+  if (!pinceisCegos.has(ctx)) pinceisCegos.set(ctx, new Proxy(ctx, {
+    get: (alvo, nome) => {
+      const valor = alvo[nome];
+      return typeof valor === "function" ? (PINTA.has(nome) ? () => {} : valor.bind(alvo)) : valor;
+    },
+    set: (alvo, nome, valor) => { alvo[nome] = valor; return true; },
+  }));
+  return pinceisCegos.get(ctx);
+}
 function recorteDaTela(d, vis) {
   const q = (n) => Math.floor(n / RECORTE) * RECORTE;
   const x1 = q(vis.x1 - MARGEM_DO_RECORTE), y1 = q(vis.y1 - MARGEM_DO_RECORTE), x2 = q(vis.x2 + MARGEM_DO_RECORTE) + RECORTE, y2 = q(vis.y2 + MARGEM_DO_RECORTE) + RECORTE;
@@ -851,6 +866,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     if (caidos?.has(c.bloco)) continue;
     const L = c.velocidade * 30 * c.duracao;
     if (rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400)) desenharPouso(d, ctx, c);
+    else if (d.usaPincelCegoNoCanhao) desenharPouso(d, pincelCego(ctx), c);
   }
   // PORTAL: o lado de trás do portão azul e a sombra do rosa (embaixo das bolinhas)
   if (pista.portais && pista.portais.length) desenharPortais(ctx, d, alto, agora, vis, "atras", caidos, queda, cam.zoom);
@@ -1035,6 +1051,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     // (o clarão é só do canhão que atirou: antes todos piscavam juntos — visto pelo usuário, 30/11)
     for (const [b] of voando) if (b.voo.canhao === c) disparo = Math.min(disparo, sim.passos + fracao - b.voo.inicio);
     const naTela = rec.perto(c.de[0], c.de[1], 500);
+    const pincel = !naTela && d.usaPincelCegoNoCanhao ? pincelCego(ctx) : ctx;
     // (QUEDA DE BLOCOS: treme com o bloco; caído, some em FADE_DO_CANHAO s)
     let sumindo = 1;
     if (caidos && caidos.has(c.bloco)) {
@@ -1042,9 +1059,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       if (sumindo <= 0) continue;
     }
     const tremor = tremorDoQuadro && tremorDoQuadro.get(c.bloco);
-    ctx.save();
-    if (tremor) ctx.translate(tremor[0], tremor[1]);
-    if (sumindo < 1) ctx.globalAlpha = sumindo;
+    pincel.save();
+    if (tremor) pincel.translate(tremor[0], tremor[1]);
+    if (sumindo < 1) pincel.globalAlpha = sumindo;
     // (a bolinha dele que ainda não saiu para o lado da câmera fica atrás do
     // corpo: de costas = todas, pois vão para longe; de frente = só as que
     // ainda estão dentro do cano, antes da boca)
@@ -1055,7 +1072,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     for (const v of voando) if (v[0].voo.canhao === c && v[1] * lx + v[2] * ly <= limite) { desenharVoando(...v); jaDesenhadas.add(v[0]); }
     // As bolinhas ainda usam a transformação do canhão. O corpo fora
     // da tela não precisa ajustar o pincel, pois o restore já encerra o grupo.
-    if (!naTela) { ctx.restore(); continue; }
+    if (!naTela && !d.usaPincelCegoNoCanhao) { pincel.restore(); continue; }
     // (as bolinhas da esteira que estão ENTRANDO: o canhão as desenha de novo
     // dentro da abertura — pedido do usuário, 30/11: pareciam passar por baixo)
     const dentro = (g, ok) => {
@@ -1070,10 +1087,10 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       g.globalAlpha = 1;
     };
     if (deCostas) {
-      desenharCanhao(ctx, c, d, alto, disparo, "clarao");
-      desenharCanhao(ctx, c, d, alto, disparo, "corpo", false, dentro);
-    } else desenharCanhao(ctx, c, d, alto, disparo, null, false, dentro);
-    ctx.restore();
+      desenharCanhao(pincel, c, d, alto, disparo, "clarao");
+      desenharCanhao(pincel, c, d, alto, disparo, "corpo", false, dentro);
+    } else desenharCanhao(pincel, c, d, alto, disparo, null, false, dentro);
+    pincel.restore();
   }
   // CHOQUE NO AR: o pulso leve onde a destacada pousou (0,5 s)
   {
