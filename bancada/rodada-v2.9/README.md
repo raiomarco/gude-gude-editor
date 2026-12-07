@@ -7,21 +7,21 @@ Base `a174470d51e4f44d5e3caeb6bd2ff93d963ee6b9`, lançada em 07/12/2026 às 18h3
 <!-- resultado:inicio -->
 | PR ou rascunho | Conflito | SHA rebaseado | Física | Imagem | Ganho | Recomendação |
 | --- | --- | --- | --- | --- | --- | --- |
-| 4 · codificar | Limpo | `6e05594` | 44/44¹ | 0/32 RGBA | Pendente | Segurar até medir |
-| 5 · portais | Limpo | `e8d8357` | 44/44 | 0/56 RGBA | Pendente | Segurar até medir |
-| 7 · leituras Rapier | Sim | `8a11e7d` | 44/44 | 0/24 RGBA | Pendente | Segurar até medir |
-| 8 · grade fina | Limpo | `63ac6c3` | 44/44 | 0/24 RGBA | Pendente | Segurar até medir |
-| 9 · preparar pista | Sim | `a184a0d` | 44/44 | 0/24 RGBA | Pendente | Segurar até medir |
-| 10 · ímã no editor | Limpo | `d5e7015` | 44/44¹ | 0/160 RGBA | Pendente | Segurar até medir |
-| 11 · montagem do editor | Sim | `054852b` | 44/44 | 0/192 RGBA | Pendente | Segurar até medir |
-| 13 · cache de desenho | Sim | `5bb16ba` | 44/44¹ | 0/200 RGBA | Pendente | Segurar até medir |
-| 14 · reuso no editor | Sim | `a92af8c` | 44/44 | 0/264 RGBA | Pendente | Segurar até medir |
-| 16 · diagnóstico do Testar | Sim | `e3722c9` | 44/44¹ | 0/600 RGBA | Pendente | Segurar até medir |
-| 17 · Worker do Testar | Sim | `5595e94` | 44/44¹ | 0/1200 RGBA | Pendente | Segurar até medir |
-| Conexões visíveis | Limpo | `ee1fdcd` | 44/44¹ | 0/436 RGBA | Pendente | Segurar até medir |
-| Índice de seleção | Limpo | `ea66c25` | 44/44¹ | 0/92 RGBA | Pendente | Segurar até medir |
-| Funis JS | Limpo | `581eafd` | 44/44 | 0/56 RGBA | Pendente | Segurar até medir |
-| Setas do editor | Sim | `ad78690` | 44/44 | 0/608 RGBA | Pendente | Segurar até medir |
+| 4 · codificar | Limpo | `6e05594` | 44/44¹ | 0/32 RGBA | Sim, 89,6% | Manter |
+| 5 · portais | Limpo | `e8d8357` | 44/44 | 0/56 RGBA | Sim, 9,9% com 33 portais | Manter |
+| 7 · leituras Rapier | Sim | `8a11e7d` | 44/44 | 0/24 RGBA | Sim, 5% | Manter |
+| 8 · grade fina | Limpo | `63ac6c3` | 44/44 | 0/24 RGBA | Sim, 92,6% | Manter |
+| 9 · preparar pista | Sim | `a184a0d` | 44/44 | 0/24 RGBA | Sim, 99,5% | Manter |
+| 10 · ímã no editor | Limpo | `d5e7015` | 44/44¹ | 0/160 RGBA | Sim, 21% | Manter |
+| 11 · montagem do editor | Sim | `054852b` | 44/44 | 0/192 RGBA | Sim, 51,9% | Manter |
+| 13 · cache de desenho | Sim | `5bb16ba` | 44/44¹ | 0/200 RGBA | Sim, 95,9% em miniaturas | Manter |
+| 14 · reuso no editor | Sim | `a92af8c` | 44/44 | 0/264 RGBA | Sim, 2 → 0 montagens | Manter |
+| 16 · diagnóstico do Testar | Sim | `e3722c9` | 44/44¹ | 0/600 RGBA | Sim, 2 → 1 mundos | Manter |
+| 17 · Worker do Testar | Sim | `5595e94` | 44/44¹ | 0/1200 RGBA | Sim, +123,8% em FPS | Manter |
+| Conexões visíveis | Limpo | `ee1fdcd` | 44/44¹ | 0/436 RGBA | Sim, 5,4% | Manter como rascunho |
+| Índice de seleção | Limpo | `ea66c25` | 44/44¹ | 0/92 RGBA | Sim, 12,8% | Manter como rascunho |
+| Funis JS | Limpo | `581eafd` | 44/44 | 0/56 RGBA | Não, +13,7% de tempo | Segurar pela perda medida |
+| Setas do editor | Sim | `ad78690` | 44/44 | 0/608 RGBA | Sim, 11,1% | Manter como rascunho |
 <!-- resultado:fim -->
 
 ¹ Porta conferida diretamente. Os 43 casos restantes usam a prova da base quando os quatro módulos carregados pelo conferidor têm os mesmos bytes no SHA da branch. Para o PR 14, a prova Node vale nos dois SHAs do porte porque o ajuste depois do primeiro commit só alterou as camadas do editor e do Testar.
@@ -62,6 +62,12 @@ Cada recorte tem três pares e controle A/A. A tabela marca ganho quando a media
 - **Física.** `ab.mjs` mede o tempo por passo nas pistas de portal, Maratona e Funis. A grade fina usa a primeira criação da Maratona. O preparo de pista usa a segunda criação sobre a mesma montagem.
 - **Editor.** Codificação e montagem usam 200 peças. Ímã, conexões, seleção e setas usam o tempo medido na fita do gesto. Reuso e diagnóstico usam os fluxos do Testar.
 - **Desenho e Worker.** O cache mede preparo do 3D, quadro com zoom e miniatura repetida da Maratona. A sonda do Worker mede quadros e avanço da física com raster em software, 1.000 bolinhas e renderizador desacelerado 4×.
+
+Com um portal, o PR 5 mudou o tempo em 1,8%, dentro do A/A de 14,9%. No teste de escala, a pista recebeu mais 32 entradas com saídas fora do percurso. O tempo mediano foi de 595,9 para 536,9 ms em 1.500 passos, com as mesmas travessias. A redução pareada mediana foi de 9,9%, acima do A/A de 4,9%.
+
+No PR 13, a miniatura repetida da Maratona foi de 14,7 para 0,6 ms. Preparo do 3D e quadro com zoom ficaram dentro do A/A. No PR 17, o Testar em Simples foi de 20,6 para 39,1 FPS nas medianas de cada lado. O ganho pareado mediano foi de 123,8%, com ritmo mediano de 70,7% para 98,3% do tempo real.
+
+O rascunho Funis JS preservou as assinaturas e os quadros. Na pista Funis com 1.000 bolinhas e 8 s, o tempo por passo aumentou 13,7% na mediana pareada. Dois dos três pares foram mais lentos que a diferença do seu controle A/A.
 
 ## Reprodução
 

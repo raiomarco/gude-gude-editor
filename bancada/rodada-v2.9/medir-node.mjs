@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { loadavg } from "node:os";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { montarPistaDaBancada, SEMENTE } from "../pista.mjs";
+import { definicaoDaPista, montarPistaDaBancada, SEMENTE } from "../pista.mjs";
 
 const [raiz, nome] = process.argv.slice(2);
-assert(raiz && ["codificar", "montagem-editor", "grade-fina", "preparar-pista"].includes(nome));
+assert(raiz && ["codificar", "montagem-editor", "grade-fina", "preparar-pista", "portais"].includes(nome));
 const versoes = {};
 for (const lado of ["orig", "orig2", nome]) {
   const imp = arquivo => import(pathToFileURL(resolve(raiz, lado, arquivo)));
@@ -25,7 +25,32 @@ function montarCaso(B) {
   return { nome: "Bancada", tema: "classico", blocos };
 }
 const def = montarCaso(versoes.orig.B);
+function medirPortais({ B, F, R }) {
+  const pistaTeste = definicaoDaPista(B, "portal-e-encontro");
+  const blocos = [...pistaTeste.blocos];
+  for (let i = 0; i < 32; i++) {
+    const x = 4000 + (i % 8) * 850, y = 4000 + Math.floor(i / 8) * 850, canal = 100 + i;
+    const entrada = B.blocoNovo("portal", 100 + 2 * i, x, y, 0);
+    const saida = B.blocoNovo("portal_saida", 101 + 2 * i, x + 300, y, 0);
+    Object.assign(entrada.params, { numero: canal, canal });
+    saida.params.canal = canal;
+    blocos.push(entrada, saida);
+  }
+  const analise = B.montarPista({ ...pistaTeste, blocos });
+  assert(analise.ok, JSON.stringify(analise.erros));
+  const sim = F.criarSimulacao(R, analise.pista, { quantas: 200, semente: SEMENTE });
+  assert.equal(sim.faltaram, 0);
+  sim.anotarPortais = true;
+  F.largar(sim);
+  const inicio = performance.now();
+  for (let i = 0; i < 1500; i++) F.passo(sim);
+  const ms = performance.now() - inicio, prova = [F.assinatura(sim), sim.portadas];
+  assert(sim.portadas?.length > 0);
+  F.liberar(sim);
+  return { ms: arredondar(ms), prova };
+}
 function medir({ B, C, F, R }) {
+  if (nome === "portais") return medirPortais({ B, F, R });
   if (nome === "codificar") {
     const inicio = performance.now(), codigo = C.codificar(def, "Bancada");
     return { ms: arredondar(performance.now() - inicio), prova: codigo };
