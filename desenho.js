@@ -1928,21 +1928,12 @@ function copiarLadrilho(ctx, t, z, dpr) {
   if (c === null) return;
   // passa 1 px da tela de cada lado (a borda tem o desenho de verdade): sem fresta entre ladrilhos
   const e = Math.min(BORDA, t.S / z), u = e / t.S;
-  let recortou = false;
-  if (c && (c.x2 < (t.i + 1) * t.W || c.y2 < (t.j + 1) * t.W)) {
-    const M = ctx.getTransform();
-    if (M.a > 0 && M.d > 0 && M.b === 0 && M.c === 0) {
-      const x2 = Math.ceil(c.x2 * M.a + M.e) + 2, y2 = Math.ceil(c.y2 * M.d + M.f) + 2;
-      const path = new Path2D();
-      // A janela conserva a origem do canvas, como no recorte do borrado da queda.
-      path.rect(0, 0, Math.max(0, x2), Math.max(0, y2));
-      ctx.save();
-      ctx.resetTransform(); ctx.clip(path); ctx.setTransform(M);
-      recortou = true;
-    }
-  }
-  ctx.drawImage(t.canvas, BORDA - e, BORDA - e, LADRILHO + 2 * e, LADRILHO + 2 * e, t.i * t.W - u, t.j * t.W - u, t.W + 2 * u, t.W + 2 * u);
-  if (recortou) ctx.restore();
+  const lado = LADRILHO + 2 * e;
+  const largura = c ? Math.min(lado, Math.ceil((c.x2 - t.i * t.W) * t.S) + e + 4) : lado;
+  const altura = c ? Math.min(lado, Math.ceil((c.y2 - t.j * t.W) * t.S) + e + 4) : lado;
+  if (largura <= 0 || altura <= 0) return;
+  ctx.drawImage(t.canvas, BORDA - e, BORDA - e, largura, altura, t.i * t.W - u, t.j * t.W - u,
+    largura === lado ? t.W + 2 * u : largura / t.S, altura === lado ? t.W + 2 * u : altura / t.S);
 }
 // A PISTA TODA GUARDADA (03/12, pedido do usuário: no modo M, a troca para a
 // cena da pista toda travava 100–220 ms a cada ~17 s numa pista de 199 blocos —
