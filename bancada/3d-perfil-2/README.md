@@ -70,6 +70,8 @@ A v2.7 repetiu o RGBA em duas corridas novas. `3d3cd1d` coincidiu com as duas. N
 
 A revisão `c7d8e5e` aplica o recorte somente em software com DPR 1. Todo ladrilho é pintado por inteiro. Assim, o cache também pode abastecer a cópia integral quando a janela muda de densidade.
 
+Um piloto adicional em software, a 1.280 × 720 e DPR 1, comparou duas variantes. Encurtar os argumentos de `drawImage` (`882f425`) mudou 51 dos 330 quadros. Recortar só quando a área visível cai mais de um quinto (`3d4ea98`) repetiu os 330 quadros. Em dois pares de fita B, esse limiar ganhou 2,7 pontos percentuais sobre `c7d8e5e` na Tudo Caro com queda. Nos outros três cenários o ganho variou em até 0,5 ponto percentual. O ramo local ficou com `c7d8e5e`, que tem a matriz completa e cinco pares por cenário. [RGBA do piloto](evidencias/alternativas-prova.jsonl.gz) · [Fita do piloto](evidencias/alternativas-fita-b-resumo.jsonl)
+
 ## Prova de RGBA e física
 
 A matriz usa 320 × 239, 585 × 464, 911 × 697, 1.280 × 720 e 1.920 × 1.080 CSS, DPR 1 e 2, com e sem cortes nas duas pistas. Cada caso inclui a porteira, 48 quadros seguindo a 29,125 ms, 12 quadros de câmera parada e 12 enquadramentos de turbos. As cenas com cortes acrescentam 15 quadros após o corte de um piso ocupado. A decisão interna de pintar ladrilhos alterna custos fixos de 2 e 9 ms.
