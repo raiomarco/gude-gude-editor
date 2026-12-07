@@ -19,7 +19,7 @@
 // junta ele, o editor e o resto numa pasta pronta para o GitHub.
 
 import "./marca.js";   // (TEM de ser o primeiro: liga o modo externo do editor)
-import { abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas, temMudancaSemCodigo } from "./editor.js";
+import { abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas, temMudancaSemCodigo, tracoDeParedesNaFaixa } from "./editor.js";
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
@@ -742,7 +742,16 @@ function desenharSimples(sim, fracao, dpr, agora, cam = teste.cam) {
       ctx.restore();
     }
   } else if (camadas) ctx.drawImage(camadas.paredes, camadas.x, camadas.y, camadas.w, camadas.h);
-  else desenharParedesDaPista(ctx, caminhos, paleta, 1.5 / cam.zoom);
+  else {
+    const minimo = 1.5 / cam.zoom;
+    let traco = caminhos.paredes;
+    if (p.paredes.length >= 400 && h > 0 && Number.isFinite(z) && z > 0 && usaRasterDeCobertura(tela.ownerDocument)) {
+      // Mesmo fora da tela, segmentos próximos podem afetar a cobertura do traço.
+      const folga = Math.max(10, minimo) / 2 + 2048 / z;
+      traco = tracoDeParedesNaFaixa(p, traco, -ty / z - folga, (h - ty) / z + folga);
+    }
+    desenharParedesDaPista(ctx, caminhos, paleta, minimo, traco);
+  }
   // BUMPER e CAIXA: a caixa só até quebrar; depois, os pedaços (como a física)
   const inteiras = (p.caixas || []).filter((_, i) => !sim.caixas || !sim.caixas[i] || sim.caixas[i].quebrou === null);
   desenharSoltosSimples(ctx, { bumpers: p.bumpers, caixas: inteiras }, paleta, cam.zoom, false);
