@@ -6,7 +6,22 @@ function antes(texto, ponto, linha) {
 }
 
 export function instrumentar(arquivo, texto, modo, sonda) {
-  if (arquivo === "externo.js") {
+  if (arquivo === "bolinhas.js" && process.env.F73_SKINS === "1") {
+    texto += `
+      for (let indice = 1; indice <= 5; indice++) {
+        const amostra = document.createElement("canvas");
+        amostra.width = amostra.height = 128;
+        const g = amostra.getContext("2d");
+        g.arc(64, 64, 63, 0, Math.PI * 2); g.clip();
+        g.fillStyle = CORES[indice]; g.fillRect(0, 0, 128, 128);
+        for (let i = 0; i < 128; i += 3) {
+          g.fillStyle = i % 2 === 0 ? "#fff" : "#11111b";
+          g.fillRect(i, 0, 1, 128);
+        }
+        adesivosDeImagem[indice] = amostra;
+      }
+    `;
+  } else if (arquivo === "externo.js") {
     texto += "\nwindow.f69 = { aoTestar, verPistaToda };\n";
     texto = texto.replace("if (!podeTestar(analise))", "window.f69.analise = analise;\n    $&");
     const seguirCamera = "if (window.f69.acompanhar) ";
@@ -56,7 +71,8 @@ export function instrumentar(arquivo, texto, modo, sonda) {
             let copias = 0, invisiveis = 0, escaladas = 0;
             const celulas = new Set();`);
           texto = texto.replace(copiaDoAtlas, fora + `
-            copias++; invisiveis += Number(fora); escaladas += Number(z * atlas.lado * esc !== atlas.s);
+            copias++; invisiveis += Number(fora);
+            escaladas += Number(Math.abs(z * atlas.lado * esc - atlas.s) > 1e-6);
             if (!fora) celulas.add(skin * GIROS + f);
             $&`);
           texto = antes(texto, "// QUEM CHEGOU some", `
@@ -73,7 +89,6 @@ export function instrumentar(arquivo, texto, modo, sonda) {
         atlas,
         "atlas-skin": [atlas[0]],
         "atlas-luz": [atlas[1]],
-        "montagem-filtro-baixo": ['g.imageSmoothingQuality = "high";'],
         rampa: ["desenharRampa(ctx, pista, indicesDasParedes, pisos);"],
         copia: ["ctx.drawImage(t.canvas, BORDA - e,"],
         plataforma: ["desenharPlataforma(d, g, S / dpr, NADA,"],
@@ -91,7 +106,8 @@ export function instrumentar(arquivo, texto, modo, sonda) {
         "cenario": ['if (v.cenario !== "nenhum" && !pula.has("cenario") && nitidez > 0)'],
         "queda": ["if (queda) desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, cam.zoom);"],
       };
-      for (const alvo of sonda === "montagem-filtro-baixo" ? [] : (sondas[sonda] ?? [])) {
+      assert(!sonda || sonda === "montagem-filtro-baixo" || sonda in sondas, `Sonda desconhecida: ${sonda}`);
+      for (const alvo of sondas[sonda] ?? []) {
         assert(texto.includes(alvo), alvo);
         if (sonda === "borrado-queda") {
           const i = texto.indexOf('encherPiso(g, doBloco, "#000");');

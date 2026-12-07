@@ -103,6 +103,7 @@ export async function janela({ ms, queda, perfil }) {
   await new Promise(requestAnimationFrame);
   teste.acumulado = 0;
   teste.ultimo = nativo();
+  if (window.f73Atlas) window.f73Atlas.length = 0;
   const inicio = nativo(), passos = teste.sim.passos;
   f69.quadro = (raf, sim) => {
     if (teste.modo !== "3d") throw Error("O Testar saiu do 3D");
@@ -129,10 +130,10 @@ export async function janela({ ms, queda, perfil }) {
   const intervalos = quadros.slice(1).map(({ fim }, i) => fim - quadros[i].fim).sort((a, b) => a - b);
   return { ms: decorrido, quadros, cortes, fps: quadros.length * 1000 / decorrido,
     p95: intervalos[Math.ceil(intervalos.length * .95) - 1], passos: quadros.at(-1).passo - passos,
-    pausou: Boolean(teste.pausouSozinho), erro: Boolean(teste.erro) };
+    pausou: Boolean(teste.pausouSozinho), erro: Boolean(teste.erro), atlas: window.f73Atlas };
 }
 
-export async function provar({ worker, queda, corteOcupado }) {
+export async function provar({ worker, queda, corteOcupado, dt }) {
   function blocoComBolinhas(teste, B) {
     const { sim, pista } = teste;
     const ocupacao = new Map();
@@ -222,7 +223,7 @@ export async function provar({ worker, queda, corteOcupado }) {
         ? [{ id: f69.cortes[indice].id, forca: 1 - falta / 8, h: indice * 0.618 }]
         : [];
     }
-    await quadro("segue a frente da corrida", [6.25, 16.6667, 29.125, 8.5, 21.125, 67, 11.75, 12.5][i % 8]);
+    await quadro("segue a frente da corrida", dt ?? [6.25, 16.6667, 29.125, 8.5, 21.125, 67, 11.75, 12.5][i % 8]);
   }
   if (quedasAntesDoCorteOcupado !== undefined) {
     for (let i = 0; i < 15; i++) await quadro("após corte em piso ocupado", 33.3333);

@@ -53,8 +53,9 @@ const servidor = createServer((req, res) => {
         if (arquivo === "queda/queda.mjs") corpo = corpo.toString() + "\nexport { lugaresEspalhados };\n";
       } else {
         corpo = ler(copias[id], arquivo);
-        if (["externo.js", "desenho.js", "teste-no-worker.js", "teste-worker.js"].includes(arquivo)) {
-          const sonda = id.startsWith("sonda-") ? id.slice(6) : id === "candidata" ? process.env.F73_SONDA : undefined;
+        if (["externo.js", "desenho.js", "teste-no-worker.js", "teste-worker.js", "bolinhas.js"].includes(arquivo)) {
+          const sonda = id.startsWith("sonda-") ? id.slice(6) : id === "candidata" ? process.env.F73_SONDA :
+            id === "base" && modo === "perfil" ? process.env.F73_SONDA_BASE : undefined;
           corpo = instrumentar(arquivo, corpo.toString(), modo === "pixel" ? "fita" : modo, sonda);
           if (modo === "abertura" && arquivo === "externo.js" && id !== "v27") {
             const leitura = "usaRasterDeCobertura(tela.ownerDocument)";
@@ -102,7 +103,8 @@ async function emPagina(browser, id, caso, medir) {
     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
     await context.addInitScript(relogio, modo === "prova" || modo === "abertura");
     await pagina.goto(origem + "/" + id + "/index.html" + (worker ? "?worker=1" : ""));
-    const config = await pagina.evaluate(abrir, { ...caso, worker, espalhar: true, somenteAbertura: modo === "abertura" });
+    const config = await pagina.evaluate(abrir, { ...caso, worker, espalhar: process.env.F73_DENSO !== "1",
+      somenteAbertura: modo === "abertura" });
     if (modo === "abertura") {
       assert.deepEqual(erros, []);
       return config;
@@ -116,7 +118,8 @@ async function emPagina(browser, id, caso, medir) {
       await cdp.send("Tracing.start", { categories: "devtools.timeline,disabled-by-default-devtools.timeline,cc,viz,benchmark" +
         (process.env.F73_SKIA ? ",disabled-by-default-skia,disabled-by-default-blink.graphics" : ""), transferMode: "ReturnAsStream" });
     }
-    const r = await pagina.evaluate(medir, { ...caso, worker, perfil: modo === "perfil", ms: Number(process.env.F73_MS ?? 6200), corteOcupado: process.env.F73_PROVA_PISO_OCUPADO === "1" });
+    const r = await pagina.evaluate(medir, { ...caso, worker, perfil: modo === "perfil", ms: Number(process.env.F73_MS ?? 6200),
+      corteOcupado: process.env.F73_PROVA_PISO_OCUPADO === "1", dt: Number(process.env.F73_PROVA_DT) || undefined });
     if (completo) {
       await cdp.send("Tracing.end");
       const { stream } = await completo;
@@ -154,14 +157,14 @@ async function fita(browser, caso) {
     const config = await pagina.evaluate(async opcoes => (await import("/apoio/quadros.mjs")).preparar(opcoes), opcoes);
     assert.match(config.assinatura, /^[a-f0-9]{8}$/);
     assert(caso.queda ? config.cobertura.cortes >= 2 : config.cobertura.cortes === 0);
-    const contarAtlas = () => sondas.includes("contagem") ? pagina.evaluate(() => globalThis.f73Atlas) : undefined;
+    const contarAtlas = () => sondas.includes("contagem") ? pagina.evaluate(() => globalThis.f73Atlas.splice(0)) : undefined;
     if (modo === "pixel") {
       const hashes = {};
       for (const id of ids) hashes[id] = await pagina.evaluate(id => f40Prova(id), id);
       const diffs = Object.fromEntries(ids.slice(1).map(id => [id, hashes.base.flatMap(
         (hash, i) => hashes[id][i] === hash ? [] : [i - config.cobertura.aquecimento])]));
       assert.deepEqual(erros, []);
-      const exemplo = diffs.candidata.length && process.env.F73_AMOSTRAR === "1"
+      const exemplo = diffs.candidata?.length && process.env.F73_AMOSTRAR === "1"
         ? await pagina.evaluate(i => f71PrimeiroDiff("candidata", i), diffs.candidata[0] + config.cobertura.aquecimento)
         : undefined;
       emitir({ tipo: "tomada", caso, config, diffs, hashes, exemplo });
@@ -287,7 +290,7 @@ try {
         continue;
       }
       for (let par = 1; par <= pares; par++) {
-        const ordem = par % 2 ? ["base", "aa", "candidata"] : ["candidata", "aa", "base"];
+        const ordem = par % 2 ? ["base", "candidata", "aa"] : ["aa", "candidata", "base"];
         for (const id of ordem) {
           emitir({ tipo: "tomada", caso, par, id, ...await emPagina(browser, id, caso, janela) });
         }
