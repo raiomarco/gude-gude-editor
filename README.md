@@ -19,7 +19,7 @@ python3 -m http.server 48726 --bind 127.0.0.1
 Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_MODULE` para a instalação local de Playwright e passe o endereço acima para `node bancada/pages.mjs`. O teste roda a Maratona com 1.000 bolinhas em simples e 3D e confere a largada e as assinaturas de **Ao vivo**.
 
 `original/` usa a v2.9 em `a174470` com o [gancho da demo](bancada/gancho-original-v2.9.diff).
-`otimizado/` usa `20cd481` com os ganchos da demo no Testar e no Worker.
+`otimizado/` usa `d88dcea` com os ganchos da demo no Testar e no Worker.
 Os caminhos relativos permitem servir a página sob um subdiretório.
 
 ## Histórico

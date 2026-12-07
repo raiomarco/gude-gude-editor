@@ -176,6 +176,8 @@ function aoTestar(def, aoVoltar, montada) {
     chaveDaPistaDoTeste = chave;
   }
   teste.def = def; teste.voltar = aoVoltar; teste.desenho = null;
+  // Cada abertura passa pela mesma espera da camada do Simples.
+  teste.aberturaDaCamada = {};
   teste.checkpoints = (Array.isArray(def.checkpoints) ? def.checkpoints : []).filter((q) => Array.isArray(q)).slice(0, 3)
     .sort((a, b) => distanciaNoCaminho(teste.pista, a) - distanciaNoCaminho(teste.pista, b));   // (na ordem da pista)
   teste.comeco = !demo && teste.checkpoints.length ? 0 : -1;
@@ -684,7 +686,7 @@ function prepararBaseFixa(ctx, p, paleta, camadas, z, tx, ty) {
 function desenharSimples(sim, fracao, dpr, agora, cam = teste.cam) {
   const p = teste.pista, paleta = paletaDoTema(p.tema), z = cam.zoom * dpr, w = tela.width, h = tela.height;
   const tx = w / 2 - cam.x * z, ty = h / 2 - cam.y * z;
-  const caminhos = caminhosDaPista(p), camadas = camadasDoTeste(p, paleta, p.tema, cam.zoom, dpr, agora);
+  const caminhos = caminhosDaPista(p), camadas = camadasDoTeste(p, paleta, p.tema, cam.zoom, dpr, agora, teste.aberturaDaCamada);
   const base = prepararBaseFixa(ctx, p, paleta, camadas, z, tx, ty);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
