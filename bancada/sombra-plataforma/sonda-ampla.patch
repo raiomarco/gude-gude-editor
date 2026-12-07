@@ -1,0 +1,50 @@
+--- medir.mjs
++++ medir.mjs
+@@ -336,9 +336,11 @@
+         const { ok, pista } = montarPista(definicao, { quantas: 1000 });
+         if (!ok) throw Error("Pista inválida");
+         const saida = [], originais = [];
++        const donos = [...new Set(pista.blocoDoPiso)];
++        const pontos = Array.from({ length: 28 }, (_, i) => donos[Math.floor(i * (donos.length - 1) / 27)]);
++        ids = [...new Set([...ids, ...pontos])];
+         const variantes = {
+-          base: [false, false, false, 1], caixa: [true, true, false, 1], alinhado: [true, true, false, 128],
+-          horizontal: [true, false, false, 1], vertical: [false, true, false, 1], ancora: [true, true, true, 1],
++          base: [false, false, false, 1], vertical: [false, true, false, 1],
+         };
+         for (const [variante, recorte] of Object.entries(variantes)) {
+           window.f76Recorte = recorte;
+@@ -348,22 +350,21 @@
+           const copia = new OffscreenCanvas(width, height).getContext("2d", { willReadFrequently: true });
+           const cortar = id => tirarBlocoDoDesenho(d, id, 1, 1, null, false);
+           for (const [ordem, id] of ids.entries()) {
++            copia.globalCompositeOperation = "copy";
++            if (ordem === 0) {
++              copia.drawImage(canvas, 0, 0);
++              copia.getImageData(0, 0, 1, 1);
++            }
+             const comeco = performance.now();
+             cortar(id);
+-            copia.globalCompositeOperation = "copy";
++            const aposComandos = performance.now();
+             copia.drawImage(canvas, 0, 0);
+-            const tempo = performance.now() - comeco;
++            const aposCopia = performance.now();
+             const imagem = copia.getImageData(0, 0, width, height).data;
+-            if (variante === "base") originais[ordem] = imagem;
+-            let total = 0;
+-            const exemplos = [];
+-            for (let i = 3; i < imagem.length; i += 4) {
+-              const a = originais[ordem][i];
+-              if (a === imagem[i]) continue;
+-              total++;
+-              if (exemplos.length < 5) exemplos.push({ x: (i >> 2) % width, y: Math.floor((i >> 2) / width), a, b: imagem[i] });
+-            }
+-            saida.push({ variante, id, width, height, tempo, total, area: window.f76Area, exemplos });
++            const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", imagem)).toHex();
++            if (variante === "base") originais[ordem] = hash;
++            saida.push({ variante, id, width, height, comandosMs: aposComandos - comeco,
++              copiaMs: aposCopia - aposComandos, igual: hash === originais[ordem], hash, area: window.f76Area });
+           }
+           canvas.width = 0;
+         }

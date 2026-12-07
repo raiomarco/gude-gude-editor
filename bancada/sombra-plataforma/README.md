@@ -10,7 +10,9 @@ O primeiro quadro que recebe um ID de bloco recém-caído fotografa o bloco se c
 
 Na v2.7, as operações de corte usam o canvas inteiro como limite. A F72 já limita a área em software, de `(0, 0)` até depois da borda direita e inferior do bloco, com folga para o maior traço e seis vezes o raio do filtro. A RTX continua usando a camada integral. A F73b preserva a sequência de composição na RTX e limpa o canvas do quadro a partir do primeiro corte, inclusive na Tudo Caro.
 
-No trace da F75 (`afd9089:bancada/3d-perfil-2/README.md`), a chamada de cópia concentrou 43,4% da CPU rastreada da Maratona e 47,2% da Tudo Caro, com cortes. Sem cortes ficou perto de 0,1% nas duas pistas. Na fita, retirar a cópia eliminou de 20,2% a 28,4% do tempo por quadro no perfil B. Retirar só os comandos de borrado eliminou 8,9% e 5,9% nos testes com cortes. Os valores se sobrepõem. A interpretação é que o `drawImage` solicita os pixels da origem e paga parte do borrado pendente, enquanto a leitura de um pixel no fim da fita sincroniza a composição do quadro. A margem entre esses ensaios inclui diferenças de agenda e quantidade de cortes.
+No trace da F75 (`afd9089:bancada/3d-perfil-2/README.md`), a chamada de cópia concentrou 43,4% da CPU rastreada da Maratona e 47,2% da Tudo Caro, com cortes. Sem cortes ficou perto de 0,1% nas duas pistas. Na fita, retirar a cópia eliminou de 20,2% a 28,4% do tempo por quadro no perfil B. Retirar só os comandos de borrado eliminou 8,9% e 5,9% nos testes com cortes. Os valores se sobrepõem e o trace e a fita usam agendas de corte diferentes.
+
+A sonda ampliada da F76 aqueceu a camada e separou os cronômetros. Com a base, a emissão dos comandos de corte levou 0,7 ms de mediana na Maratona e 1,0 ms na Tudo Caro. O `drawImage` seguinte levou 123,0 ms e 116,2 ms, antes da leitura dos pixels. Foi nessa cópia que os comandos pendentes do canvas da sombra tiveram de produzir pixels. O código histórico do Chromium também registra o clipe inteiro como área alterada quando há filtro. [Sonda ampliada](evidencias/sonda-ampla.jsonl.gz) · [Código do Chromium](https://chromium.googlesource.com/chromium/src/+/8e12d2c62671c1c8a4002dff6a6e7fdbd1f3a97d/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.h#570)
 
 ## A faixa vertical preservou a cobertura nos cortes isolados
 
@@ -20,7 +22,9 @@ No trace da F75 (`afd9089:bancada/3d-perfil-2/README.md`), a chamada de cópia c
 
 Na sonda, o recorte fechado mudou até seis pixels de alfa em uma camada de cerca de 9 milhões de pixels. Uma âncora de 1 × 1 no `(0, 0)`, somada à caixa recortada, também repetiu o alfa dos oito cortes. Ela conservou a caixa delimitadora da F72. Foi descartada pelo custo observado na cópia da sonda.
 
-Na rodada ampliada, a faixa vertical repetiu o RGBA bruto nos 32 cortes da Maratona e nos 17 primeiros da Tudo Caro. O bloco 85 da Tudo Caro mudou 16 valores de alfa em uma unidade. Aplicado sozinho, repetiu a diferença com o topo alinhado desde 16 até 1.024 pixels. A âncora em `(0, 0)` repetiu o controle e conservou a maior parte do custo. A diferença do bloco 85 persistiu nos cortes seguintes da sequência. [Sonda ampliada](evidencias/sonda-ampla.jsonl.gz) · [Isolamento do bloco 85](evidencias/sonda-85.jsonl.gz)
+Na rodada ampliada, a faixa vertical repetiu o RGBA bruto nos 32 cortes da Maratona e nos 17 primeiros da Tudo Caro. O bloco 85 da Tudo Caro mudou 16 valores de alfa em uma unidade. Aplicado sozinho, repetiu a diferença com o topo alinhado desde 16 até 1.024 pixels. A âncora em `(0, 0)` repetiu o controle e conservou a maior parte do custo. A diferença do bloco 85 persistiu nos cortes seguintes da sequência. A F22 também observou 16 pixels diferentes em outro corte quando fixou só o eixo X na v2.0 (`eee6abc:bancada/prs/queda-sombra.md`). [Sonda ampliada](evidencias/sonda-ampla.jsonl.gz) · [Isolamento do bloco 85](evidencias/sonda-85.jsonl.gz)
+
+No bloco 85 da v2.7, o preenchimento e o primeiro traço repetiram o alfa com a faixa vertical. A diferença apareceu no terceiro passo, o traço de largura `3 × raio`. [Isolamento dos três passos](evidencias/sonda-passos.jsonl.gz)
 
 ## Prova de RGBA e física
 
@@ -98,6 +102,8 @@ rodar_f76 fisica fisica b HEAD
 
 patch -s -d "$roteiro_f76" -p0 < "$dir_f76/sonda.patch"
 rodar_f76 sonda-sombra sombra b 3d3cd1d
+patch -s -d "$roteiro_f76" -p0 < "$dir_f76/sonda-ampla.patch"
+rodar_f76 sonda-ampla sombra b 3d3cd1d
 
 python3 -I "$roteiro_f76/resumir.py" tempo "$tmp_f76"/{fita,janela}-{b,c}.jsonl
 python3 -I "$dir_f76/resumir-cortes.py" "$tmp_f76"/fita-{b,c}.jsonl
