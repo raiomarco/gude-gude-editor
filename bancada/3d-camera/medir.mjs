@@ -238,6 +238,18 @@ async function prova(browser, caso) {
   return [...aa, b, cand].every(r => r.aberturaIgual && !r.rgba.length && !r.estados.length);
 }
 
+async function janelaComControlesAdjacentes(browser, caso, pares) {
+  let anterior = await emPagina(browser, "base", caso, janela);
+  for (let par = 1; par <= pares; par++) {
+    const alvo = await emPagina(browser, "candidata", caso, janela);
+    const posterior = await emPagina(browser, "base", caso, janela);
+    emitir({ tipo: "tomada", caso, par, id: "base", controle: par - 1, ...anterior });
+    emitir({ tipo: "tomada", caso, par, id: "candidata", ...alvo });
+    emitir({ tipo: "tomada", caso, par, id: "aa", controle: par, ...posterior });
+    anterior = posterior;
+  }
+}
+
 let browser;
 try {
   const args = gpu
@@ -269,8 +281,13 @@ try {
     for (const caso of casos) emitir({ tipo: "tomada", caso, ...await emPagina(browser, "base", caso, janela) });
   } else if (modo === "janela") {
     assert(candidata);
+    const pares = Number(process.env.F72_PARES ?? 5);
     for (const caso of casos) {
-      for (let par = 1; par <= Number(process.env.F72_PARES ?? 5); par++) {
+      if (perfil === "c") {
+        await janelaComControlesAdjacentes(browser, caso, pares);
+        continue;
+      }
+      for (let par = 1; par <= pares; par++) {
         const ordem = par % 2 ? ["base", "aa", "candidata"] : ["candidata", "aa", "base"];
         for (const id of ordem) {
           emitir({ tipo: "tomada", caso, par, id, ...await emPagina(browser, id, caso, janela) });
