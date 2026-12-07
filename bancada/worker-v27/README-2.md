@@ -1,6 +1,6 @@
-# F74 · A espera entre quadros muda a composição do 3D na RTX
+# F74 · O Worker do Testar bate com a v2.7 nas duas matrizes
 
-Em 07/12/2026 no surge, a F74 reproduziu o desvio de `b1aacce` e preparou a correção local `f792ce3a423721745ef99808569ab68cb1ba1508` em `fix/pr-worker-testar-v27-2`.
+Em 07/12/2026 no surge, a revisão local `f792ce3a423721745ef99808569ab68cb1ba1508` em `fix/pr-worker-testar-v27-2` zerou o desvio de `b1aacce` e passou nas matrizes da F52 e da F73b. O push aguarda aprovação desse SHA.
 
 ## A sequência até o quadro 78
 
@@ -74,12 +74,12 @@ Maratona com 1.000 bolinhas, DPR 1, Chromium com janela, raster em software e CP
 
 | Modo | FPS v2.7 → Worker | Ganho pareado | Maior diferença A/A | Pares acima do A/A | Ritmo v2.7 → Worker | p95 v2.7 → Worker |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Simples | 12,18 → 22,81 | +10,64 FPS (+87,4%) | 0,74 FPS | 5/5 | 37,0% → 98,8% | 100,0 → 50,1 ms |
-| 3D | 4,87 → 7,99 | +2,75 FPS (+60,2%) | 0,67 FPS | 5/5 | 14,3% → 53,3% | 200,0 → 150,0 ms |
+| Simples | 8,61 → 11,76 | +3,54 FPS (+40,6%) | 1,54 FPS | 5/5 | 15,3% → 74,2% | 166,6 → 133,3 ms |
+| 3D | 2,45 → 3,91 | +1,34 FPS (+65,8%) | 1,11 FPS | 4/5 | 4,6% → 26,1% | 1.883,2 → 300,0 ms |
 
-Cada FPS da tabela é a mediana de um lado do A/B. O ganho é a mediana das diferenças dentro dos pares. O load1 ficou entre 5,06 e 14,78 nas 40 tomadas. [Tomadas de FPS](evidencias-f74/tempo-software.jsonl)
+Cada FPS da tabela é a mediana de um lado do A/B. O ganho é a mediana das diferenças dentro dos pares. No Simples, as 20 tomadas vieram de uma série completa, com load1 entre 26,77 e 33,98. [Tomadas consolidadas](evidencias-f74/tempo-software.jsonl)
 
-Na medição da revisão final, o load1 chegou a 99,11 durante o 3D. A v2.7 pausou por lentidão e a bancada abortou essa série. As 20 tomadas do Simples já estavam completas. A repetição usa só o 3D. [Série interrompida](evidencias-f74/tempo-carga-alta.jsonl) · [Saída da interrupção](evidencias-f74/tempo-carga-alta.txt)
+No 3D, a v2.7 pausou por lentidão nas duas séries e a bancada interrompeu as medições. A tabela usa os três pares completos da primeira série e os dois da repetição. Cada par tem seu próprio A/A e A/B. O load1 ficou entre 26,75 e 95,83 nas tomadas incluídas e chegou a 99,11 na primeira série. [Primeira série](evidencias-f74/tempo-carga-alta.jsonl) · [Saída da primeira interrupção](evidencias-f74/tempo-carga-alta.txt) · [Repetição](evidencias-f74/tempo-repeticao-3d.jsonl) · [Saída da segunda interrupção](evidencias-f74/tempo-repeticao-3d.txt)
 
 ## Conflitos nos heads locais
 
