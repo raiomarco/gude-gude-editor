@@ -1572,6 +1572,25 @@ const LADRILHO = 512, BORDA = 4, MAXIMO_DE_LADRILHOS = 96, NOVOS_POR_QUADRO = 2,
 // zoom mudando menos que isto (log2: 0,02 ≈ 1,4%) a cada ESPERA_DO_ZOOM ms = "parado" (ex.: a pista toda do modo visual)
 const ZOOM_DEVAGAR = 0.02;
 const TELAS_LIVRES = 8;   // (telas de ladrilho guardadas para reaproveitar; ver ladrilho)
+function limitesDeAlfaDoLadrilho(d, canvas) {
+  const { width: w, height: h } = canvas;
+  const g = d.leitorDoLadrilho ??= new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true });
+  g.globalCompositeOperation = "copy";
+  g.drawImage(canvas, 0, 0);
+  const { data } = g.getImageData(0, 0, w, h);
+  let x1 = w, y1 = h, x2 = 0, y2 = 0;
+  for (let y = 0; y < h; y++) {
+    const linha = 4 * y * w + 3;
+    let x = 0;
+    while (x < w && !data[linha + 4 * x]) x++;
+    if (x === w) continue;
+    x1 = Math.min(x1, x); y1 = Math.min(y1, y); y2 = y + 1;
+    let direita = w;
+    while (!data[linha + 4 * (direita - 1)]) direita--;
+    x2 = Math.max(x2, direita);
+  }
+  return x1 === w ? null : { x1: x1 - 4, y1: y1 - 4, x2: x2 + 4, y2: y2 + 4 };
+}
 function ladrilho(d, k, i, j, dpr, fazer) {
   const chave = `${k}|${i}|${j}`, m = d.ladrilhos, fixos = d.ladrilhosFixos;
   // (os GUARDADOS da pista toda — ver guardarPistaToda — nunca saem pelo limite)
@@ -1602,6 +1621,7 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   if (pisos.size > 12) pisos.delete(pisos.keys().next().value);
   desenharPlataforma(d, g, S / dpr, NADA, { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b }, cacheDoPiso);
   t = { canvas: c, S, W, i, j };
+  if (d.rasterDeCobertura) t.limites = limitesDeAlfaDoLadrilho(d, c);
   m.set(chave, t);
   while (m.size > MAXIMO_DE_LADRILHOS) { const k0 = m.keys().next().value, velho = m.get(k0); m.delete(k0); saindo.push(velho.canvas); }
   return t;
@@ -1883,9 +1903,30 @@ function desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, z
   }
 }
 function copiarLadrilho(ctx, t, z) {
+  if (t.limites === null) return;
   // passa 1 px da tela de cada lado (a borda tem o desenho de verdade): sem fresta entre ladrilhos
   const e = Math.min(BORDA, t.S / z), u = e / t.S;
+  const { limites } = t;
+  let recortou = false;
+  if (limites) {
+    const lado = LADRILHO + BORDA * 2;
+    const M = ctx.getTransform();
+    if (M.a > 0 && M.d > 0 && M.b === 0 && M.c === 0 &&
+        (limites.x2 - limites.x1) * (limites.y2 - limites.y1) < lado * lado * 0.85) {
+      const x = t.i * t.W + (limites.x1 - BORDA) / t.S;
+      const y = t.j * t.W + (limites.y1 - BORDA) / t.S;
+      const x1 = Math.floor(x * M.a + M.e) - 2, y1 = Math.floor(y * M.d + M.f) - 2;
+      const x2 = Math.ceil((t.i * t.W + (limites.x2 - BORDA) / t.S) * M.a + M.e) + 2;
+      const y2 = Math.ceil((t.j * t.W + (limites.y2 - BORDA) / t.S) * M.d + M.f) + 2;
+      const path = new Path2D();
+      path.rect(x1, y1, x2 - x1, y2 - y1);
+      ctx.save();
+      ctx.resetTransform(); ctx.clip(path); ctx.setTransform(M);
+      recortou = true;
+    }
+  }
   ctx.drawImage(t.canvas, BORDA - e, BORDA - e, LADRILHO + 2 * e, LADRILHO + 2 * e, t.i * t.W - u, t.j * t.W - u, t.W + 2 * u, t.W + 2 * u);
+  if (recortou) ctx.restore();
 }
 // A PISTA TODA GUARDADA (03/12, pedido do usuário: no modo M, a troca para a
 // cena da pista toda travava 100–220 ms a cada ~17 s numa pista de 199 blocos —
