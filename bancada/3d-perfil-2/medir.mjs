@@ -260,6 +260,7 @@ async function revalidar(browser, caso) {
   let passou = true;
   for (const id of candidatos) {
     const alvo = await emPagina(browser, id, caso, provar);
+    assert.equal(alvo.rasterDeCobertura, !gpu);
     const hashes = alvo.quadros.map(({ rgba, assinatura, fisica }) => [rgba, assinatura, fisica]);
     assert.equal(hashes.length, ref.quadros);
     assert.deepEqual(alvo.cortes, ref.cortes);
@@ -273,7 +274,7 @@ async function revalidar(browser, caso) {
     }
     const aberturaIgual = ref.variantesPrimeiro.includes(alvo.abertura);
     emitir({ tipo: "revalidacao", caso, id, ref: copias[id], quadros: hashes.length, fases, cortes: alvo.cortes,
-      abertura: alvo.abertura, aberturaIgual, rgba, fisica, hashes });
+      rasterDeCobertura: alvo.rasterDeCobertura, abertura: alvo.abertura, aberturaIgual, rgba, fisica, hashes });
     passou &&= aberturaIgual && !rgba.length && !fisica.length;
   }
   return passou;

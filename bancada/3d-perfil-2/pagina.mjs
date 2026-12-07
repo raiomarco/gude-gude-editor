@@ -260,5 +260,6 @@ export async function provar({ worker, queda, corteOcupado, dt, capturar }) {
       await quadro("turbo de perto", 17.125);
     }
   }
-  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao };
+  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao,
+    rasterDeCobertura: teste.desenho?.rasterDeCobertura };
 }
