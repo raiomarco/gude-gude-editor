@@ -523,7 +523,14 @@ function medirLentidao(ms) {
 }
 function desenharQuadroDoTeste(agora) {
   if (!teste.sim) {   // (a física ainda carregando: só a pista, sem bolinhas)
-    if (teste.pista) { const dpr = Math.min(2, window.devicePixelRatio || 1); desenharSimples(SIM_VAZIO, 0, dpr, agora); desenharBandeirasDoTeste(SIM_VAZIO, dpr); }
+    if (teste.pista) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      // A leitura da sonda entre comandos de desenho mudava o RGBA
+      // do primeiro quadro na RTX. Guarda a resposta antes de pintar.
+      if (teste.pista.paredes.length >= 400) usaRasterDeCobertura(tela.ownerDocument);
+      desenharSimples(SIM_VAZIO, 0, dpr, agora);
+      desenharBandeirasDoTeste(SIM_VAZIO, dpr);
+    }
     return;
   }
   const sim = teste.sim;

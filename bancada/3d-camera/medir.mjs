@@ -18,6 +18,10 @@ const { chromium } = await import(process.env.PLAYWRIGHT_CORE ??
 const escopo = process.env.F72_SCOPE;
 const copias = { base, aa: base, candidata, v27 };
 if (process.env.F72_COMPARAR) copias.extra = process.env.F72_COMPARAR;
+const idsAbertura = process.env.F72_ISOLAR_ABERTURA === "1"
+  ? ["base", "sem-sonda", "abertura-antes"]
+  : ["v27", "base", "candidata"];
+if (idsAbertura.includes("sem-sonda")) copias["sem-sonda"] = copias["abertura-antes"] = base;
 const sondas = (process.env.F72_SONDAS ?? "").split(",").filter(Boolean);
 for (const sonda of sondas) copias["sonda-" + sonda] = base;
 const tamanhos = (process.env.F72_TAMANHOS ?? "1280x720").split(",").map(t => t.split("x").map(Number));
@@ -52,6 +56,15 @@ const servidor = createServer((req, res) => {
         if (["externo.js", "desenho.js", "teste-no-worker.js", "teste-worker.js"].includes(arquivo)) {
           const sonda = id.startsWith("sonda-") ? id.slice(6) : id === "candidata" ? process.env.F72_SONDA : undefined;
           corpo = instrumentar(arquivo, corpo.toString(), modo === "pixel" ? "fita" : modo, sonda);
+          if (modo === "abertura" && arquivo === "externo.js" && id !== "v27") {
+            const leitura = "usaRasterDeCobertura(tela.ownerDocument)";
+            if (id === "sem-sonda") corpo = corpo.replace(leitura, "false");
+            else {
+              corpo = corpo.replace(leitura, `(window.f69.assinaturaRaster = ${leitura})`);
+              if (id === "abertura-antes") corpo = corpo.replace("desenharSimples(SIM_VAZIO,",
+                `${leitura}; desenharSimples(SIM_VAZIO,`);
+            }
+          }
         }
       }
       cache.set(url, corpo);
@@ -69,7 +82,7 @@ const launcher = fileURLToPath(new URL("chromium.sh", import.meta.url));
 const casos = [];
 for (const [w, h] of tamanhos) for (const pista of ["cima4", "tudo-caro"]) {
   for (const queda of [false, true]) {
-    for (const dpr of ["prova", "pixel"].includes(modo) ? dprs : [1]) {
+    for (const dpr of ["prova", "pixel", "abertura"].includes(modo) ? dprs : [1]) {
       const nome = [pista, queda ? "queda" : "normal", dpr].join("-");
       if (!filtro || new RegExp(filtro).test(nome)) casos.push({ pista, queda, dpr, nome, w, h });
     }
@@ -87,9 +100,13 @@ async function emPagina(browser, id, caso, medir) {
   const worker = !id.startsWith("v27");
   try {
     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
-    await context.addInitScript(relogio, modo === "prova");
+    await context.addInitScript(relogio, modo === "prova" || modo === "abertura");
     await pagina.goto(origem + "/" + id + "/index.html" + (worker ? "?worker=1" : ""));
-    const config = await pagina.evaluate(abrir, { ...caso, worker, espalhar: true });
+    const config = await pagina.evaluate(abrir, { ...caso, worker, espalhar: true, somenteAbertura: modo === "abertura" });
+    if (modo === "abertura") {
+      assert.deepEqual(erros, []);
+      return config;
+    }
     assert.equal(workers, Number(worker));
     const cdp = await context.newCDPSession(pagina);
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: modo === "prova" ? 1 : taxa });
@@ -226,7 +243,15 @@ try {
   assert.equal(memory, "4294967296");
   emitir({ tipo: "ambiente", taxa, canvas, raster, renderer, memory, base, v27, candidata,
     cpus: process.env.F72_CPUS, cpuNode: 28, chromium: browser.version(), node: process.version, data: new Date().toISOString() });
-  if (modo === "perfil") {
+  if (modo === "abertura") {
+    for (const caso of casos) {
+      for (let repeticao = 1; repeticao <= Number(process.env.F72_REPRODUCOES_V27 ?? 5); repeticao++) {
+        for (const id of idsAbertura) {
+          emitir({ tipo: "tomada", caso, id, repeticao, ...await emPagina(browser, id, caso) });
+        }
+      }
+    }
+  } else if (modo === "perfil") {
     for (const caso of casos) emitir({ tipo: "tomada", caso, ...await emPagina(browser, "base", caso, janela) });
   } else if (modo === "janela") {
     assert(candidata);

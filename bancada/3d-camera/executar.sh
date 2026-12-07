@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 set -euo pipefail
-modo=${1:?Informe perfil, fita, janela, pixel, prova ou fisica}
+modo=${1:?Informe perfil, fita, janela, pixel, prova, abertura ou fisica}
 perfil=${2:?Informe b, c ou rtx}
 export TMPDIR=${3:?Informe o diretório temporário existente}
 shift 3

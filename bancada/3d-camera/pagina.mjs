@@ -18,7 +18,7 @@ export function relogio(fixo) {
   };
 }
 
-export async function abrir({ pista, worker, dpr, espalhar, queda }) {
+export async function abrir({ pista, worker, dpr, espalhar, queda, somenteAbertura }) {
   await document.fonts.ready;
   const [B, F, Q, A] = await Promise.all([
     import("./blocos.js"), import("./fisica.js"),
@@ -46,6 +46,10 @@ export async function abrir({ pista, worker, dpr, espalhar, queda }) {
     cx.drawImage(tela, 0, 0);
     const bytes = cx.getImageData(0, 0, tela.width, tela.height).data;
     f69.rgbaAbertura = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)).toHex();
+    if (somenteAbertura) {
+      return { rgba: f69.rgbaAbertura, cam: { ...teste.cam }, w: tela.width, h: tela.height,
+        assinaturaRaster: f69.assinaturaRaster };
+    }
   }
   const inicio = Date.now();
   while (!teste.sim || $("teste-largar").disabled) {
