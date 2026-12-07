@@ -34,6 +34,19 @@ const ler = (ref, caminho) => execFileSync("git", ["show", ref + ":" + caminho],
 });
 const emitir = d => console.log(JSON.stringify({ modo, perfil, ...d }));
 
+function substituirTrechoDoDesenho(texto, sonda) {
+  const [inicio, fim] = {
+    "atlas-v27": ["function atlasDasBolinhas(", "// TURBO: o mesmo visual"],
+    "turbo-v27": ["function turboNoChao(", "// AS SETAS DO TURBO"],
+  }[sonda];
+  const trocar = (fonte, substituto) => {
+    const de = fonte.indexOf(inicio), ate = fonte.indexOf(fim, de);
+    assert(de >= 0 && ate > de, sonda);
+    return substituto === undefined ? fonte.slice(de, ate) : fonte.slice(0, de) + substituto + fonte.slice(ate);
+  };
+  return trocar(texto, trocar(ler(v27, "desenho.js").toString()));
+}
+
 const servidor = createServer((req, res) => {
   const url = new URL(req.url, "http://localhost").pathname;
   if (url === "/") return res.setHeader("Content-Type", "text/html").end("<!doctype html><body>");
@@ -54,8 +67,12 @@ const servidor = createServer((req, res) => {
       } else {
         corpo = ler(copias[id], arquivo);
         if (["externo.js", "desenho.js", "teste-no-worker.js", "teste-worker.js", "bolinhas.js"].includes(arquivo)) {
-          const sonda = id.startsWith("sonda-") ? id.slice(6) : id === "candidata" ? process.env.F73_SONDA :
-            id === "base" && modo === "perfil" ? process.env.F73_SONDA_BASE : undefined;
+          let sonda = id.startsWith("sonda-") ? id.slice(6) : id === "candidata" ? process.env.F73_SONDA :
+            id === "extra" ? process.env.F73_SONDA_EXTRA : id === "base" && modo === "perfil" ? process.env.F73_SONDA_BASE : undefined;
+          if (arquivo === "desenho.js" && ["atlas-v27", "turbo-v27"].includes(sonda)) {
+            corpo = substituirTrechoDoDesenho(corpo.toString(), sonda);
+            sonda = undefined;
+          }
           corpo = instrumentar(arquivo, corpo.toString(), modo === "pixel" ? "fita" : modo, sonda);
           if (modo === "abertura" && arquivo === "externo.js" && id !== "v27") {
             const leitura = "usaRasterDeCobertura(tela.ownerDocument)";
