@@ -38,3 +38,47 @@ O cache da base já reaproveita o atlas enquanto o tamanho arredondado se manté
 ## Prova das bordas das células
 
 O teste isolado comparou **16.560 cópias sem diferença RGBA** em software contra o atlas integral de `2e26feb`. Cobre os 46 lados possíveis de célula, dois zooms por lado, giros nas divisas da malha, quatro escalas de cópia e skins sintéticas com linhas claras e escuras até a borda do círculo. Exercitou 274 usos de atlas parcial, com 182 repinturas. [Evidência](evidencias/malha-b.jsonl)
+
+## Prova de imagem e física no Testar 3D
+
+A matriz cruza as duas pistas, cinco tamanhos CSS, DPR 1 e 2 e cenas com e sem cortes. Compara a candidata `1434640` com a v2.7 (`0741412`). A v2.7 faz a física na página. A candidata e o controle `2e26feb` usam `?worker=1`.
+
+O relógio fixa a cadência em cada fase e alterna custos de 2 e 9 ms na decisão sobre novos ladrilhos. Depois de três quadros na porteira, são 48 quadros seguindo a 29,125 ms, 12 com a câmera parada e 12 com os turbos enquadrados em quatro níveis de zoom. A cena com cortes acrescenta 15 quadros depois do corte de um piso ocupado.
+
+Cada quadro compara SHA-256 do RGBA inteiro, assinatura da física, hash das poses, eventos de queda, placar e câmera. A abertura passa por uma comparação própria. Duas execuções completas da v2.7 formam o A/A. Na RTX, a abertura da Maratona tem cinco repetições da v2.7 por configuração, conforme a regra da bancada para variação nessa etapa.
+
+Em software, os **3.300 quadros em 40 casos** e as 40 aberturas coincidiram com a v2.7. O A/A e o controle também coincidiram. A matriz exercitou 80 cortes e até 126 bolinhas caindo simultaneamente. [Prova](evidencias/prova-b.jsonl.gz) · [Resumo](evidencias/prova-b-resumo.jsonl)
+
+## Como reproduzir
+
+O `executar.sh` verifica a fila comum do GUDE e `load1 ≤ 60`. O Node usa a CPU 28. O Chromium roda num escopo de 4 GiB, em janela X11 no Xvfb, com CPUs 20–27 em software e 4–11 na RTX. O servidor local lê o código pelo SHA. O navegador bloqueia as requisições externas.
+
+```bash
+tmp_f73=$(mktemp -d /tmp/gude-f73-repetir.XXXXXXXX)
+ref_f73=1434640
+rodar_f73() {
+  local etapa=$1 modo=$2 perfil=$3 ref=$4
+  shift 4
+  systemd-run --user --wait --collect --unit="gude-f73-repetir-$etapa" \
+    --working-directory="$PWD" "$@" \
+    --property="StandardOutput=append:$tmp_f73/$etapa.jsonl" \
+    /usr/bin/bash bancada/3d-atlas/executar.sh "$modo" "$perfil" "$tmp_f73" "$ref"
+}
+rodar_f73 sondas fita b 2e26feb --setenv=F73_FILTRO=normal --setenv=F73_PARES=3 \
+  --setenv=F73_SONDAS=atlas,atlas-skin,atlas-luz,uma-copia,copia-sem-filtro,fora-da-vista,montagem-filtro-baixo,contagem
+rodar_f73 malha-b malha b "$ref_f73" --setenv=F73_SKINS=1
+for perfil_f73 in b rtx; do
+  rodar_f73 "prova-$perfil_f73" prova "$perfil_f73" "$ref_f73" \
+    --setenv=F73_TAMANHOS=320x239,585x464,911x697,1280x720,1920x1080 \
+    --setenv=F73_PROVA_PISO_OCUPADO=1 --setenv=F73_PROVA_DT=29.125
+done
+for perfil_f73 in b c; do
+  for modo_f73 in fita janela; do
+    rodar_f73 "$modo_f73-$perfil_f73" "$modo_f73" "$perfil_f73" "$ref_f73" \
+      --setenv=F73_FILTRO=normal --setenv=F73_PARES=5 --setenv=F73_QUADROS=18 --setenv=F73_MS=6200
+  done
+done
+python3 -I bancada/3d-atlas/resumir.py sondas "$tmp_f73/sondas.jsonl"
+python3 -I bancada/3d-atlas/resumir.py prova "$tmp_f73"/prova-{b,rtx}.jsonl
+python3 -I bancada/3d-atlas/resumir.py tempo "$tmp_f73"/{fita,janela}-{b,c}.jsonl
+```
