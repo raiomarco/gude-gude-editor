@@ -128,3 +128,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 49. (feito, F72/F72b: publicado) Testar 3D com a câmera seguindo no PC fraco com Worker: perfil do Skia e alvo acima de 15%, com imagem idêntica, limite de 3 h.
 50. (feito, F73/F73b: atlas publicado; canhão corrigido; PR 17 e canhoes-fora afetados) Atlas dos ladrilhos no 3D sem queda com a câmera seguindo (38–42% do quadro no PC fraco): sondas e corte com imagem idêntica, limite de 3 h.
 51. (feito, F74: SHA 9c5ccc2 pronto para o PR 17) PR 17 (b1aacce) diverge no quadro 78 da Tudo Caro na RTX (composição acelerada dependente do histórico): correção limpa sobre a v2.7, provas e texto.
+52. (em voo, F75) Novo perfil com sondas do 3D no PC fraco depois do borrado e do atlas: novo maior custo e corte com imagem idêntica, limite de 3 h.
