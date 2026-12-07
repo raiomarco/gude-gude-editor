@@ -25,7 +25,9 @@ Medianas de três pares. Percentual positivo indica redução no tempo por quadr
 
 Em ambas as pistas, o atlas ativo mudou em 17 dos 24 quadros. A Tudo Caro fez dez cópias por quadro para cinco células do atlas. A Maratona fez uma. Nenhuma dessas cópias ficou inteiramente fora da vista com a folga de quatro pixels.
 
-[Sondas por tomada](evidencias/sondas.jsonl.gz) · [Resumo](evidencias/sondas-resumo.jsonl)
+Em três pares adicionais, uma cópia de 1 × 1 pixel fora da tela pediu o snapshot do atlas e substituiu as cópias de bolinhas para a tela. A redução mediana foi de −0,3% na Maratona e 0,7% na Tudo Caro. Os A/A máximos foram 5,7% e 3,2%.
+
+[Sondas por tomada](evidencias/sondas.jsonl.gz) · [Resumo](evidencias/sondas-resumo.jsonl) · [Cópia de 1 pixel](evidencias/sonda-copia.jsonl.gz) · [Resumo da cópia](evidencias/sonda-copia-resumo.jsonl)
 
 ## Ideias testadas
 
@@ -33,7 +35,7 @@ Em ambas as pistas, o atlas ativo mudou em 17 dos 24 quadros. A Tudo Caro fez de
 2. **Eliminar cópias inteiramente fora da tela.** A sonda conserva as bordas da imagem, com folga de quatro pixels. O teste já descarta bolinhas distantes antes dessa etapa. Nas duas fitas, todas as cópias restantes atingiram a área de interesse.
 3. **Reaproveitar o atlas quando o zoom volta.** A base já faz isso nos dois últimos zooms exatos. Ampliar o cache pouparia a montagem em retornos ao mesmo zoom, preservando a resolução original. O custo observado na fita se concentra no primeiro percurso pelos tamanhos, por isso a seleção de células veio primeiro.
 
-A sonda de suavização troca `high` por `low` só no canvas do atlas. O custo dessa amostragem faz parte da montagem da skin e da luz. A candidata usa `high` nos dois desenhos.
+A sonda de suavização troca `high` por `low` só no canvas do atlas. Isso alterou os 24 quadros medidos de cada pista, com A/A RGBA estável. O custo da amostragem faz parte da montagem da skin e da luz. A candidata usa `high` nos dois desenhos. [Prova da troca de filtro](evidencias/testa-filtro.jsonl.gz)
 
 O cache da base já reaproveita o atlas enquanto o tamanho arredondado se mantém e guarda dois zooms exatos. A candidata registra as células usadas em cada atlas parcial. Quando precisa acrescentar uma célula, reconstrói a seleção numa superfície vazia. O total dessas pinturas parciais fica limitado a um quarto das 640 células. Acima do limite, monta o atlas inteiro. Na RTX, a candidata usa o atlas inteiro desde a primeira montagem.
 
@@ -108,6 +110,8 @@ O negrito marca medianas acima do A/A máximo. Na Tudo Caro em B, o p95 caiu nos
 
 O `executar.sh` verifica a fila comum do GUDE e `load1 ≤ 60`. O Node usa a CPU 28. O Chromium roda num escopo de 4 GiB, em janela X11 no Xvfb, com CPUs 20–27 em software e 4–11 na RTX. O servidor local lê o código pelo SHA. O navegador bloqueia as requisições externas.
 
+A prova da RTX reporta as divergências listadas acima com status 1. A prova separada de suavização também sai com status 1, porque detecta a mudança de RGBA.
+
 ```bash
 tmp_f73=$(mktemp -d /tmp/gude-f73-repetir.XXXXXXXX)
 ref_f73=1434640
@@ -121,6 +125,10 @@ rodar_f73() {
 }
 rodar_f73 sondas fita b 2e26feb --setenv=F73_FILTRO=normal --setenv=F73_PARES=3 \
   --setenv=F73_SONDAS=atlas,atlas-skin,atlas-luz,uma-copia,copia-sem-filtro,fora-da-vista,montagem-filtro-baixo,contagem
+rodar_f73 sonda-copia fita b 2e26feb --setenv=F73_FILTRO=normal --setenv=F73_PARES=3 \
+  --setenv=F73_SONDAS=snapshot-atlas
+rodar_f73 testa-filtro pixel b 2e26feb --setenv='F73_FILTRO=normal-1$' \
+  --setenv=F73_SONDA=montagem-filtro-baixo
 rodar_f73 malha-b malha b "$ref_f73" --setenv=F73_SKINS=1
 for perfil_f73 in b rtx; do
   rodar_f73 "prova-$perfil_f73" prova "$perfil_f73" "$ref_f73" \
