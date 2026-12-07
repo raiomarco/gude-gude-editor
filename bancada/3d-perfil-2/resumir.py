@@ -1,6 +1,7 @@
-"""Resume a CPU rastreada e os pares de desempenho da F73."""
+"""Resume os rastros, os pares e as provas da F75."""
 
 import argparse
+import gzip
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -8,9 +9,11 @@ from statistics import median
 
 
 def registros(arquivo):
-    for linha in arquivo.read_text().splitlines():
-        if linha:
-            yield json.loads(linha)
+    abrir = gzip.open if arquivo.suffix == ".gz" else open
+    with abrir(arquivo, "rt", encoding="utf-8") as fonte:
+        for linha in fonte:
+            if linha.strip():
+                yield json.loads(linha)
 
 
 def intervalos(eventos, nomes):
@@ -196,7 +199,26 @@ def sondas(arquivos):
 
 def prova(arquivos):
     for arquivo in arquivos:
-        casos = [d for d in registros(arquivo) if d["tipo"] == "tomada"]
+        dados = list(registros(arquivo))
+        revalidacoes = defaultdict(list)
+        for d in dados:
+            if d["tipo"] == "revalidacao":
+                revalidacoes[d.get("ref", "piloto")].append(d)
+        for ref, casos in revalidacoes.items():
+            fases = Counter()
+            for d in casos:
+                fases.update(d.get("fases", {}))
+            print(json.dumps({
+                "arquivo": arquivo.name, "perfil": casos[0]["perfil"], "ref": ref,
+                "casos": len(casos), "quadros": sum(d["quadros"] for d in casos),
+                "matriz": sorted({(d["caso"]["w"], d["caso"]["h"], d["caso"]["dpr"]) for d in casos}),
+                "cortes": sum(len(d.get("cortes", [])) for d in casos), "fases": fases,
+                "rgba": sum(len(d["rgba"]) for d in casos), "fisica": sum(len(d["fisica"]) for d in casos),
+                "aberturas_diferentes": sum(not d["aberturaIgual"] for d in casos),
+            }, ensure_ascii=False))
+        if revalidacoes:
+            continue
+        casos = [d for d in dados if d["tipo"] == "tomada"]
         print(json.dumps({
             "arquivo": arquivo.name,
             "casos": len(casos),
