@@ -2,10 +2,11 @@
 // O Worker transfere os buffers sem copiar. Cada bolinha continua sendo o mesmo
 // objeto aqui, inclusive a que já cruzou a linha de chegada.
 const JANELA_DE_PASSOS = 8;
-const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino", "choques"];
+const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino"];
 
 function aplicarRetrato(sim, m) {
   for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos", "totalDeChoques"]) sim[k] = m[k];
+  sim.choques = m.choques;
   const { numeros, extras, eventos } = m;
   if ("gradeDosPisos" in m) sim.gradeDosPisos = m.gradeDosPisos;
   if (m.blocosCaidos) {
