@@ -32,11 +32,11 @@ Consulta de leitura ao GitHub em 06/12. F44: «igual» significa zero diferença
 | PR 14 | Reaproveita montagem no editor | Igual | Manter |
 | PR 15 | Reduz custo dos ladrilhos na queda | RTX diverge 24/24 na base histórica | Fechar: obsoleto e conflita com v2.7 |
 | PR 16 | Recupera Testar após falha de canvas ou 3D | Igual | Manter |
-| PR 17 | Física do Testar em Worker opcional | Head aberto diverge 56/96; correção F52 passa em RTX e software | Atualizar para `b1aacce`, após aprovação do push desse SHA (force push: passa da base v2.5 para a v2.7); conflita com o PR 16 em `externo.js` |
+| PR 17 | Física do Testar em Worker opcional | Head aberto diverge 56/96; a correção F52 `b1aacce` ainda diverge num caso de queda na RTX (F73b, 07/12: 288 px no quadro 78 da Tudo Caro) | SEGURAR: a F74 prepara a correção; depois, atualizar com o SHA novo (force push: passa da base v2.5 para a v2.7); conflita com o PR 16 em `externo.js` |
 | Rascunho `pr/editor-conexoes-visiveis` | Ignora marcas de conexão fora da tela | Igual, 0/133 por perfil | Abrir se Marco aprovar: `9183ca2` |
 | Rascunho `pr/indice-selecao-editor` | Indexa seleção por ID | Igual, 0/44 por perfil | Abrir se Marco aprovar: `230f10b`; ganho F43 de 10,2% contra A/A 9,6%, margem pequena |
 
-Não abrir `pr/caminhos-simples-queda`: muda 7/40 quadros. Não abrir `pr/editor-cache-arrasto` agora: conflita com PRs 10 e 11 e não foi medido isolado. Os demais protótipos sem ganho acima do ruído ficam na bancada; propostas ao Felps passam pelo Marco.
+Não abrir `pr/caminhos-simples-queda`: muda 7/40 quadros. Não abrir `pr/canhoes-fora`: muda um quadro de canhão na RTX (F73b, 07/12). Não abrir `pr/editor-cache-arrasto` agora: conflita com PRs 10 e 11 e não foi medido isolado. Os demais protótipos sem ganho acima do ruído ficam na bancada; propostas ao Felps passam pelo Marco.
 
 ## O que aprendemos
 
@@ -56,7 +56,7 @@ Não abrir `pr/caminhos-simples-queda`: muda 7/40 quadros. Não abrir `pr/editor
 ## Decisões do Marco
 
 1. Aprovar o fechamento dos PRs 3, 6, 12 e 15?
-2. Aprovar o push do SHA `b1aacce` para atualizar o PR 17?
+2. Aprovar o push que atualiza o PR 17 (SHA novo depois da F74; o `b1aacce` ficou superado em 07/12)?
 3. Aprovar a atualização do texto de medição do PR 13?
 4. Aprovar a abertura do rascunho `pr/editor-conexoes-visiveis` em `9183ca2`?
 5. Abrir `pr/indice-selecao-editor` em `230f10b`, mesmo com ganho de margem pequena?
