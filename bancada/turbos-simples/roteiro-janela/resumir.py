@@ -1,0 +1,168 @@
+"""Resume a CPU rastreada e os pares de desempenho da F69."""
+
+import argparse
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+from statistics import median
+
+
+def registros(arquivo):
+    for linha in arquivo.read_text().splitlines():
+        if linha:
+            yield json.loads(linha)
+
+
+def intervalos(eventos, nomes):
+    por_thread = defaultdict(list)
+    for e in eventos:
+        if e["name"] in nomes and e.get("tdur", 0) > 0:
+            por_thread[e["pid"], e["tid"]].append((e["tts"], e["tts"] + e["tdur"]))
+    return por_thread
+
+
+def total_ms(por_thread):
+    total = 0
+    for items in por_thread.values():
+        fim = 0
+        for inicio, ate in sorted(items):
+            total += max(0, ate - max(fim, inicio))
+            fim = max(fim, ate)
+    return total / 1000
+
+
+def perfil(arquivo):
+    for linha in registros(arquivo):
+        if linha["tipo"] != "tomada":
+            continue
+        nome = linha["caso"]["nome"]
+        origem = arquivo.with_name(f"trace-{nome}.json")
+        bruto = json.loads(origem.read_text())["traceEvents"]
+        def marca(e):
+            return e.get("args", {}).get("data", {}).get("message", "")[4:]
+
+        tss = sorted(
+            (e for e in bruto if e["name"] == "TimeStamp" and
+             e.get("args", {}).get("data", {}).get("message", "").startswith("f69-")),
+            key=lambda e: e["ts"],
+        )
+        inicio = next(e for e in tss if marca(e) == "coletaInicio")
+        fim = next(e for e in tss if marca(e) == "coletaFim")
+        chave = inicio["pid"], inicio["tid"]
+        t0, t1 = inicio["ts"], fim["ts"]
+        completas = [e for e in bruto if e["ph"] == "X" and
+                     t0 <= e["ts"] and e["ts"] + e["dur"] <= t1]
+        principal = [e for e in completas if chave == (e["pid"], e["tid"])]
+        trabalhadores = {(e["pid"], e["tid"]) for e in bruto if e["ph"] == "M" and
+                          e["name"] == "thread_name" and "DedicatedWorker" in e["args"]["name"]}
+        trabalhador = [e for e in completas if (e["pid"], e["tid"]) in trabalhadores]
+        fatias = Counter()
+        prev = None
+        quadro = []
+        janela_do_worker = 0
+        for e in tss:
+            if not t0 < e["ts"] < t1:
+                continue
+            rotulo = marca(e)
+            if rotulo == "copiaCamara":
+                quadro = [e]
+            elif quadro:
+                quadro.append(e)
+            if rotulo != "fim" or not quadro:
+                continue
+            marcas = {marca(evento): evento for evento in quadro}
+            janela_do_worker += (marcas["workerFim"]["ts"] - marcas["workerInicio"]["ts"]) / 1000
+            for a, b in zip(quadro, quadro[1:]):
+                etapa = marca(a)
+                if etapa.startswith(("worker", "retrato")):
+                    continue
+                fatias[etapa] += (b["tts"] - a["tts"]) / 1000
+            quadro = []
+        for e in tss:
+            if not t0 < e["ts"] < t1:
+                continue
+            if marca(e) == "retratoInicio":
+                prev = e
+            elif marca(e) == "retratoFim" and prev:
+                fatias["retratos"] += (e["tts"] - prev["tts"]) / 1000
+                prev = None
+        cpu_principal = total_ms(intervalos(principal, {"RunTask"}))
+        cpu_worker = total_ms(intervalos(trabalhador, {"RunTask"}))
+        composicao = total_ms(intervalos(completas, {"Display::DrawAndSwap", "ProxyImpl::ScheduledActionDraw"}))
+        raster = total_ms(intervalos(completas, {"RasterTask"}))
+        commit = total_ms(intervalos(principal, {"Commit"}))
+        ciclo = total_ms(intervalos(principal, {"LocalFrameView::RunStyleAndLayoutLifecyclePhases",
+                                               "LocalFrameView::RunPaintLifecyclePhase", "PrePaint"}))
+        skia = total_ms(intervalos(principal, {e["name"] for e in principal if
+                                              "disabled-by-default-skia" in e.get("cat", "")}))
+        grupos = {
+            "pista": sum(fatias[k] for k in ("fundoInicio", "camadas", "chao", "turbos", "paredes",
+                      "soltos", "portais", "pedacos", "rotores", "funis", "canhoes", "final")),
+            "bolinhas": sum(fatias[k] for k in ("bolinhasCaminho", "bolinhasPreencher", "bolinhasArInicio",
+                           "sombraFim")),
+            "sombras": fatias["sombraInicio"],
+            "placar": fatias["placar"],
+            "camera": sum(fatias[k] for k in ("camaraInicio", "camaraFim", "copiaCamara", "bandeiras")),
+            "retratos": fatias["retratos"],
+            "commit": commit, "ciclo": ciclo, "composicao": composicao, "raster": raster,
+            "skia_inclusivo": skia,
+        }
+        cpu = cpu_principal + composicao + raster
+        assert cpu > 0 and len(linha["quadros"]) > 1
+        print(json.dumps({
+            "caso": nome, "n": len(linha["quadros"]) - 1, "fps": linha["fps"],
+            "cortes": len(linha["cortes"]), "passos": linha["passos"],
+            "parede_ms_quadro": (t1 - t0) / 1000 / (len(linha["quadros"]) - 1),
+            "cpu_principal_mais_viz_e_raster_ms": cpu, "fatias_ms": fatias,
+            "worker_cpu_ms_quadro": cpu_worker / (len(linha["quadros"]) - 1),
+            "worker_ate_desenho_parede_ms_quadro": janela_do_worker / (len(linha["quadros"]) - 1),
+            "cpu_ms_por_grupo": grupos, "percentual": {k: 100 * ms / cpu for k, ms in grupos.items()},
+        }, ensure_ascii=False))
+
+
+def tempo(arquivos):
+    pares = defaultdict(dict)
+    for arquivo in arquivos:
+        for d in registros(arquivo):
+            if d["tipo"] != "tomada":
+                continue
+            k = d["modo"], d["perfil"], d["caso"]["nome"], d["par"]
+            if d["modo"] == "fita":
+                pares[k].update(zip(d["ids"], d["tomadas"], strict=True))
+            else:
+                pares[k][d["id"]] = d
+    series = defaultdict(list)
+    for (*serie, rodada), lados in sorted(pares.items()):
+        if set(lados) == {"base", "aa", "candidata"}:
+            series[tuple(serie)].append(lados)
+    for (modo, perfil, nome), rodadas in sorted(series.items()):
+        metricas = ("paredeMs", "emitirMs", "flushMs") if modo == "fita" else ("fps", "p95", "passos")
+        for metrica in metricas:
+            a, aa, b = [[r[lado][metrica] for r in rodadas] for lado in ("base", "aa", "candidata")]
+            aas, abs_aas, ganhos, base = [], [], [], []
+            sentido = 1 if metrica in ("fps", "passos") else -1
+            for x, y, z in zip(a, aa, b, strict=True):
+                controle = (x + y) / 2
+                base.append(controle)
+                ruido = 100 * (y - x) / controle if controle else 0
+                aas.append(ruido)
+                abs_aas.append(abs(ruido))
+                ganhos.append(sentido * 100 * (z - controle) / controle if controle else 0)
+            escala = 24 if modo == "fita" else 1
+            print(json.dumps({"modo": modo, "perfil": perfil, "caso": nome, "metrica": metrica,
+                "pares": len(rodadas), "base": median(base) / escala, "candidata": median(b) / escala,
+                "ganho": median(ganhos), "ganhos": ganhos, "aa": aas, "max_aa": max(abs_aas),
+                "melhores": sum(g > 0 for g in ganhos),
+            }))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("modo", choices=("perfil", "tempo"))
+    ap.add_argument("arquivos", type=Path, nargs="+")
+    opcoes = ap.parse_args()
+    if opcoes.modo == "perfil":
+        for arquivo in opcoes.arquivos:
+            perfil(arquivo)
+    else:
+        tempo(opcoes.arquivos)
