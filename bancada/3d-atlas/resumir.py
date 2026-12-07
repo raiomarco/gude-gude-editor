@@ -166,6 +166,7 @@ def tempo(arquivos):
 
 
 def sondas(arquivos):
+    series = defaultdict(list)
     for arquivo in arquivos:
         for d in registros(arquivo):
             if d["tipo"] != "tomada":
@@ -178,12 +179,19 @@ def sondas(arquivos):
             for k, tomada in lados.items():
                 if k in ("base", "aa"):
                     continue
-                print(json.dumps({
-                    "caso": nome, "sonda": k.removeprefix("sonda-") if k.startswith("sonda-") else arquivo.stem,
+                sonda = k.removeprefix("sonda-") if k.startswith("sonda-") else arquivo.stem
+                series[nome, sonda].append({
                     "n": n, "base_ms": controle / n, "sonda_ms": tomada["paredeMs"] / n,
                     "percentual": 100 * (controle - tomada["paredeMs"]) / controle,
                     "aa": 100 * abs(a - aa) / controle,
-                }))
+                })
+    for (nome, sonda), pares in sorted(series.items()):
+        ganhos = [p["percentual"] for p in pares]
+        print(json.dumps({
+            "caso": nome, "sonda": sonda, "pares": len(pares), "n": pares[0]["n"],
+            "base_ms": median(p["base_ms"] for p in pares), "sonda_ms": median(p["sonda_ms"] for p in pares),
+            "percentual": median(ganhos), "ganhos": ganhos, "aa_max": max(p["aa"] for p in pares),
+        }))
 
 
 def prova(arquivos):
