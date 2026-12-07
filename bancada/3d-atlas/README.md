@@ -61,6 +61,12 @@ As 40 aberturas da candidata coincidiram com a v2.7. Na abertura da Maratona a 5
 
 No quadro 67, a repetição confirmou três pixels com diferença máxima de um nível por canal. Eles cobrem o canhão do bloco 121 e a parede junto a ele. Restaurar o atlas, os turbos, os postes e a montagem do piso da v2.7 em sondas separadas manteve a mesma divergência. [Pixels](evidencias/quadro-67.json) · [Atlas e turbos](evidencias/isola-quadro.jsonl.gz) · [Postes](evidencias/isola-postes.jsonl.gz) · [Piso](evidencias/isola-piso.jsonl.gz)
 
+## Desempenho contra `2e26feb`
+
+Os perfis B a 4× e C a 6× usam `?worker=1`, 1.000 bolinhas, câmera seguindo, sem cortes, DPR 1 e 1.280 × 720. Cada par compara a candidata com a média de dois controles. O A/A máximo é a maior diferença relativa entre os controles de um par.
+
+A fita repete 18 quadros medidos, com cadência de desenho de 100 ms e sincronização por leitura de um pixel. A janela roda o Testar por ao menos 6,2 s após o aquecimento. Na janela B, dois controles cercam cada candidata. Na C, cinco candidatas alternam com seis controles e cada controle interno participa de dois pares adjacentes.
+
 ## Como reproduzir
 
 O `executar.sh` verifica a fila comum do GUDE e `load1 ≤ 60`. O Node usa a CPU 28. O Chromium roda num escopo de 4 GiB, em janela X11 no Xvfb, com CPUs 20–27 em software e 4–11 na RTX. O servidor local lê o código pelo SHA. O navegador bloqueia as requisições externas.
