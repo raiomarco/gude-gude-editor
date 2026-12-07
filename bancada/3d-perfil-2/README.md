@@ -31,11 +31,16 @@ As três ideias foram recortar a cópia pelo alfa lido do ladrilho, delimitar o 
 
 O primeiro piloto comparou cada variante com a v2.7 em 330 quadros, sempre a 1.280 × 720 CSS. Usou DPR 1 sem queda e DPR 2 com queda nas duas pistas. As assinaturas e poses da física e as aberturas coincidiram em todas as variantes.
 
-| Variante | SHA | Quadros com RGBA diferente |
-| --- | --- | ---: |
-| Recorte na cópia do ladrilho pelo alfa | `a64f462` | 39 |
-| Recorte na cópia pela geometria | `4bc05c3` | 6 |
-| Recorte da pintura no canvas de origem | `ed4172d` | 41 |
-| Recorte por faixas na cópia da sombra | `d9b14b4` | 129 |
+| Variante | SHA | Quadros com RGBA diferente | Redução na fita B, dois pares |
+| --- | --- | ---: | ---: |
+| Recorte na cópia do ladrilho pelo alfa | `a64f462` | 39 | — |
+| Recorte na cópia pela geometria | `4bc05c3` | 6 | 6,7% a 11,8% |
+| Recorte da pintura no canvas de origem | `ed4172d` | 41 | −2,1% a 4,5% |
+| Recorte por faixas na cópia da sombra | `d9b14b4` | 129 | 5,0% a 10,3% |
+| Criação e cópia só dos ladrilhos com cobertura | `941700c` | 1 | −1,5% a 1,7% |
+| Recorte da pintura mantendo a origem do canvas | `82c9224` | 17 | −0,3% a 1,7% |
+| **Recorte da cópia mantendo a origem do canvas** | `9e6e6a4` | **0** | **3,5% a 11,7%** |
 
-[Prova com alfa](evidencias/piloto-alfa.jsonl.gz) · [Prova dos outros recortes](evidencias/pilotos-prova.jsonl.gz)
+[Prova com alfa](evidencias/piloto-alfa.jsonl.gz) · [Primeira série de RGBA](evidencias/pilotos-prova.jsonl.gz) · [Segunda série de RGBA](evidencias/pilotos-2-prova.jsonl.gz) · [Primeira fita](evidencias/pilotos-fita-b-resumo.jsonl) · [Segunda fita](evidencias/pilotos-2-fita-b-resumo.jsonl)
+
+A variante selecionada calcula os limites direito e inferior da geometria do ladrilho com folga para a amostragem. Aplica um recorte em pixels inteiros desde `(0, 0)` e conserva a transformação e o `drawImage` original, inclusive a borda que cobre as emendas. A revisão `d384fc1` remove o cálculo dos dois limites que essa cópia já dispensava.
