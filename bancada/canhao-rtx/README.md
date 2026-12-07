@@ -53,6 +53,23 @@ A matriz cruza Maratona e Tudo Caro, DPR 1 e 2 e cinco tamanhos CSS de 320 × 23
 
 A referência da F73 inclui duas corridas da v2.7 por caso e ao menos cinco aberturas por caso da Maratona na RTX. [Software](evidencias/atlas-b.jsonl.gz) · [RTX](evidencias/atlas-rtx.jsonl.gz) · [Protocolo da F73](../3d-atlas/README.md#prova-de-imagem-e-física-no-testar-3d)
 
+A bateria longa do atlas passou nas **43/43 referências**, incluindo estresse e queda. [Assinaturas](evidencias/fisica-atlas.log)
+
+## Página local
+
+A página `1a14923`, sobre `f3d40b2`, foi servida com os roteiros da F72b. O Testar exercita os dois iframes em Simples e 3D, com Worker ligado ou desligado, com e sem queda. O editor cobre geração, zoom e movimento de peças, em cenários de recorte, choque e peças longe.
+
+| Prova | Software DPR 1 | Software DPR 2 | RTX DPR 1 | RTX DPR 2 |
+| --- | ---: | ---: | ---: | ---: |
+| Testar com câmera parada, zoom e arrasto | 128/128 | 48/128, retomada pendente | 128/128 | 128/128 |
+| Testar com câmera seguindo | 128/128 | 128/128 | 128/128 | 128/128 |
+| Editor | 892/892 | 892/892 | 892/892 | 892/892 |
+| Quadros após a abertura | 252/252 | 252/252 | 252/252 | 252/252 |
+
+As 16 aberturas da candidata coincidiram com o A/A. Cada cenário teve cinco referências da v2.7. A prova de abertura serve as duas árvores da página em Maratona e Tudo Caro, a 585 × 464 e 1.280 × 720 CSS. Em todas as combinações, as cinco referências deram o mesmo RGBA inicial.
+
+[Câmera seguindo em software](evidencias/pagina/software-seguir.jsonl.gz) · [Testar na RTX](evidencias/pagina/rtx-testar.jsonl.gz) · [Câmera seguindo na RTX](evidencias/pagina/rtx-seguir.jsonl.gz) · [Editor em software](evidencias/pagina/software-editor.tar.gz) · [Editor na RTX](evidencias/pagina/rtx-editor.tar.gz) · [Abertura em software](evidencias/pagina/software-abertura.jsonl.gz) · [Abertura na RTX](evidencias/pagina/rtx-abertura.jsonl.gz)
+
 ## Reprodução local
 
 Na branch do relatório, `executar.sh` da F73 registra a unidade na fila do GUDE e usa o Chromium com limite de 4 GiB. O Node roda na CPU 28. O Chromium usa as CPUs 4–11 na RTX e 20–27 em software.
