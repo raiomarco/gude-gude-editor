@@ -8,6 +8,7 @@ function antes(texto, ponto, linha) {
 export function instrumentar(arquivo, texto, modo, sonda) {
   if (arquivo === "externo.js") {
     texto += "\nwindow.f69 = { aoTestar, verPistaToda };\n";
+    texto = texto.replace("if (!podeTestar(analise))", "window.f69.analise = analise;\n    $&");
     const seguirCamera = "if (window.f69.acompanhar) ";
     if (texto.includes("function pintarQuadroDoTeste")) {
       texto = texto.replace("function pintarQuadroDoTeste(sim, agora, cam, modo) {",

@@ -65,7 +65,7 @@ export async function abrir({ pista, worker, dpr, espalhar, queda, somenteAbertu
   f69.verPistaToda();
   teste.pausado = true;
   teste.aceitouLento = true;
-  const analise = B.montarPista(definicao, { quantas: 1000 });
+  const analise = f69.analise ?? B.montarPista(definicao, { quantas: 1000 });
   if (!analise.ok) throw Error("Sem agenda de quedas");
   const foco = f69.camera(teste.sim, teste.cam, 1000);
   const distancia = ({ foco: [x, y] }) => Math.hypot(x - foco.x, y - foco.y);
