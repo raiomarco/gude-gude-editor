@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { instrumentar, usarWorkerNaFita } from "./instrumentar.mjs";
 import { abrir, janela, provar, relogio } from "./pagina.mjs";
 
-const [modo, perfil, candidata, filtro] = process.argv.slice(2);
+const [modo, perfil, candidata, filtro = process.env.F72_FILTRO] = process.argv.slice(2);
 const base = "2fce95f", v27 = "0741412";
 const taxa = { b: 4, c: 6, rtx: 1 }[perfil];
 const gpu = perfil === "rtx";
@@ -20,7 +20,7 @@ const copias = { base, aa: base, candidata, v27 };
 if (process.env.F72_COMPARAR) copias.extra = process.env.F72_COMPARAR;
 const idsAbertura = process.env.F72_ISOLAR_ABERTURA === "1"
   ? ["base", "sem-sonda", "abertura-antes"]
-  : ["v27", "base", "candidata"];
+  : (process.env.F72_IDS_ABERTURA ?? "v27,base,candidata").split(",");
 if (idsAbertura.includes("sem-sonda")) copias["sem-sonda"] = copias["abertura-antes"] = base;
 const sondas = (process.env.F72_SONDAS ?? "").split(",").filter(Boolean);
 for (const sonda of sondas) copias["sonda-" + sonda] = base;
@@ -146,8 +146,9 @@ async function fita(browser, caso) {
     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
     await pagina.goto(origem);
     const ids = ["base", "aa", ...(sondas.length ? sondas.map(s => "sonda-" + s) : ["candidata"])];
+    const quadros = modo === "pixel" || sondas.length || process.env.F72_SONDA ? 24 : 18;
     const opcoes = { base: "base", ids, w: caso.w, h: caso.h, dpr: caso.dpr, n: 1000,
-      quadros: Number(process.env.F72_QUADROS ?? 24), flush: "pixel", modo: "3d",
+      quadros: Number(process.env.F72_QUADROS ?? quadros), flush: "pixel", modo: "3d",
       cena: caso.pista === "cima4" ? "f35" : "a8",
       vista: caso.queda ? "toda" : "toda-normal", pista: caso.pista };
     const config = await pagina.evaluate(async opcoes => (await import("/apoio/quadros.mjs")).preparar(opcoes), opcoes);
