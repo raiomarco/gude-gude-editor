@@ -769,8 +769,8 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   }
   // O cenário (o chão da sala, lá embaixo)
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  // Na cena com queda, a espera do Worker pode mudar a composição acelerada.
-  // Limpa desde o início da cena, depois de preparar o reuso dos ladrilhos.
+  // A partir da primeira espera na corrida com queda, limpa antes do fundo.
+  // A pintura opaca sozinha pode conservar diferenças do raster acelerado.
   if (d.queda && d.limparSuperficie) ctx.clearRect(0, 0, w, h);
   // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
   ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);

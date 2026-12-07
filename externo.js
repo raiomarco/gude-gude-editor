@@ -522,6 +522,7 @@ async function desenharQuadroDoWorker(agora) {
   const cam = { ...teste.cam }, { width, height } = tela;
   const dt = teste.pausado ? 0 : ((agora - teste.ultimo) / 1000) * (teste.lenta ? 0.2 : 1);
   const acao = motor.esperarAcao();
+  let esperou = !!acao;
   if (acao && !await acao) return;
   if (teste.sim !== sim) return;
 
@@ -532,6 +533,7 @@ async function desenharQuadroDoWorker(agora) {
   while (teste.acumulado >= PASSO) {
     if (sim.largou || !noCheckpoint()) {
       const espera = motor.avancar();
+      esperou ||= !!espera;
       if (espera && !await espera) return;
       if (teste.sim !== sim) return;
     }
@@ -540,6 +542,7 @@ async function desenharQuadroDoWorker(agora) {
   }
   motor.adiantar();
   medirLentidao(performance.now() - inicio);
+  if (sim.largou && esperou) motor.esperouEmCorrida = true;
   if (width !== tela.width || height !== tela.height) return;
   pintarQuadroDoTeste(sim, agora, cam, modo);
 }
@@ -547,7 +550,7 @@ function pintarQuadroDoTeste(sim, agora, cam, modo) {
   const fracao = teste.acumulado / PASSO, dpr = Math.min(2, window.devicePixelRatio || 1);
   if (modo === "3d") {
     if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
-    teste.desenho.limparSuperficie = !!teste.motor;
+    teste.desenho.limparSuperficie = !!teste.motor?.esperouEmCorrida;
     desenharQuadro(teste.desenho, ctx, cam, tela.width, tela.height, dpr, sim, fracao, agora);
   } else desenharSimples(sim, fracao, dpr, agora, cam);
   desenharBandeirasDoTeste(sim, dpr, cam);
