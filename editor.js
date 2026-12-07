@@ -2970,17 +2970,44 @@ export function caminhosDaPista(p) {
   caminhosGuardados.set(p, c);
   return c;
 }
-export function desenharChaoDaPista(g, c, paleta) {
+const faixasDosTracos = new WeakMap();
+export function tracosNaFaixaDoTeste(pista, y1, y2) {
+  // A faixa inclui toda a largura da pista. Só os traços usam o recorte.
+  const passo = 256, inicio = Math.floor(y1 / passo), fim = Math.ceil(y2 / passo);
+  let faixas = faixasDosTracos.get(pista);
+  if (!faixas) {
+    faixas = { pisos: pista.pisos.map(q => {
+      const ys = q.map(([, y]) => y);
+      return { q, min: Math.min(...ys), max: Math.max(...ys) };
+    }), cache: new Map() };
+    faixasDosTracos.set(pista, faixas);
+  }
+  const chave = inicio + ":" + fim;
+  let tracos = faixas.cache.get(chave);
+  if (tracos) return tracos;
+  const piso = new Path2D(), paredes = new Path2D();
+  for (const { q, min, max } of faixas.pisos) {
+    if (max >= inicio * passo && min <= fim * passo) porPiso(piso, q);
+  }
+  for (const w of pista.paredes) {
+    if (Math.max(w[1], w[3]) >= inicio * passo && Math.min(w[1], w[3]) <= fim * passo) porParede(paredes, w);
+  }
+  tracos = { piso, paredes };
+  if (faixas.cache.size >= 24) faixas.cache.delete(faixas.cache.keys().next().value);
+  faixas.cache.set(chave, tracos);
+  return tracos;
+}
+export function desenharChaoDaPista(g, c, paleta, traco = c.pisos) {
   g.lineJoin = "round"; g.lineCap = "round";
   g.fillStyle = css(paleta.chao); g.strokeStyle = css(paleta.chao); g.lineWidth = 24;
-  g.fill(c.pisos); g.stroke(c.pisos);
+  g.fill(c.pisos); g.stroke(traco);
 }
-export function desenharParedesDaPista(g, c, paleta, minimo) {
+export function desenharParedesDaPista(g, c, paleta, minimo, traco = c.paredes) {
   g.lineJoin = "round"; g.lineCap = "round";
   g.fillStyle = css(paleta.paredeTopo);
   for (const o of c.obstaculos) g.fill(o);
   g.strokeStyle = css(paleta.paredeTopo); g.lineWidth = Math.max(10, minimo);
-  g.stroke(c.paredes);
+  g.stroke(traco);
   g.fillStyle = css(paleta.posteTopo);
   g.fill(c.postes);
 }
