@@ -157,7 +157,7 @@ def tempo(arquivos):
                 aas.append(ruido)
                 abs_aas.append(abs(ruido))
                 ganhos.append(sentido * 100 * (z - controle) / controle if controle else 0)
-            escala = 24 if modo == "fita" else 1
+            escala = len(rodadas[0]["base"]["quadrosMs"]) if modo == "fita" else 1
             print(json.dumps({"modo": modo, "perfil": perfil, "caso": nome, "metrica": metrica,
                 "pares": len(rodadas), "base": median(base) / escala, "candidata": median(b) / escala,
                 "ganho": median(ganhos), "ganhos": ganhos, "aa": aas, "max_aa": max(abs_aas),
