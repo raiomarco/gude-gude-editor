@@ -769,9 +769,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   }
   // O cenário (o chão da sala, lá embaixo)
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  // A limpeza começa antes da largada. Com a corrida em curso, só a cena
-  // com queda pode precisar dela para preservar a composição acelerada.
-  if (d.limparSuperficie && (!sim.largou || d.queda)) ctx.clearRect(0, 0, w, h);
+  // A superfície começa limpa enquanto a física está no passo zero.
+  // Depois, só a cena com queda pode precisar disso após esperar pelo Worker.
+  if (d.limparSuperficie && (sim.passos === 0 || d.queda)) ctx.clearRect(0, 0, w, h);
   // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
   ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);
   const z = cam.zoom * dpr;

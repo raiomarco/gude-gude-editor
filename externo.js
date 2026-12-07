@@ -550,7 +550,7 @@ function pintarQuadroDoTeste(sim, agora, cam, modo) {
   const fracao = teste.acumulado / PASSO, dpr = Math.min(2, window.devicePixelRatio || 1);
   if (modo === "3d") {
     if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
-    teste.desenho.limparSuperficie = !!teste.motor && (!sim.largou || teste.motor.esperouEmCorrida);
+    teste.desenho.limparSuperficie = !!teste.motor && (sim.passos === 0 || teste.motor.esperouEmCorrida);
     desenharQuadro(teste.desenho, ctx, cam, tela.width, tela.height, dpr, sim, fracao, agora);
   } else desenharSimples(sim, fracao, dpr, agora, cam);
   desenharBandeirasDoTeste(sim, dpr, cam);
