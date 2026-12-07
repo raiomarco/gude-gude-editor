@@ -694,6 +694,7 @@ function preparar(d) {
   d.caixasDosPisos = pisos.map(caixaDe);
   d.caixasDosObstaculos = (pista.obstaculos || []).map(caixaDe);
   d.indiceDaPlataforma = null;
+  d.indiceDaCobertura = null;
   // onde há plataforma (com a lateral e a beirada): fora disso, ladrilho vazio
   const folga = v.plataforma * (1 + v.lateral + v.camera) + BEIRADA + ESPESSURA + 60;
   d.caixaDaPlataforma = { x1: pista.caixa.x1 - folga, y1: pista.caixa.y1 - folga, x2: pista.caixa.x2 + folga, y2: pista.caixa.y2 + folga };
@@ -1572,25 +1573,43 @@ const LADRILHO = 512, BORDA = 4, MAXIMO_DE_LADRILHOS = 96, NOVOS_POR_QUADRO = 2,
 // zoom mudando menos que isto (log2: 0,02 ≈ 1,4%) a cada ESPERA_DO_ZOOM ms = "parado" (ex.: a pista toda do modo visual)
 const ZOOM_DEVAGAR = 0.02;
 const TELAS_LIVRES = 8;   // (telas de ladrilho guardadas para reaproveitar; ver ladrilho)
-function limitesDeAlfaDoLadrilho(d, canvas) {
-  const { width: w, height: h } = canvas;
-  const g = d.leitorDoLadrilho ??= new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true });
-  g.globalCompositeOperation = "copy";
-  g.drawImage(canvas, 0, 0);
-  const { data } = g.getImageData(0, 0, w, h);
-  let x1 = w, y1 = h, x2 = 0, y2 = 0;
-  for (let y = 0; y < h; y++) {
-    const linha = 4 * y * w + 3;
-    let x = 0;
-    while (x < w && !data[linha + 4 * x]) x++;
-    if (x === w) continue;
-    x1 = Math.min(x1, x); y1 = Math.min(y1, y); y2 = y + 1;
-    let direita = w;
-    while (!data[linha + 4 * (direita - 1)]) direita--;
-    x2 = Math.max(x2, direita);
+function indiceDaCoberturaDosLadrilhos(d) {
+  const { pista } = d;
+  const caixa = ([x1, y1, x2, y2]) => ({
+    x1: Math.min(x1, x2), y1: Math.min(y1, y2), x2: Math.max(x1, x2), y2: Math.max(y1, y2),
+  });
+  const circulo = ([x, y, r]) => ({ x1: x - r, y1: y - r, x2: x + r, y2: y + r });
+  const caixas = [
+    ...d.caixasDosPisos, ...d.caixasDosObstaculos, ...pista.paredes.map(caixa),
+    ...(pista.postes || []).map(circulo),
+  ];
+  for (const f of pista.funis || []) {
+    caixas.push(circulo([...f.centro, f.raio]), circulo([...f.boca, tamanhoDaBoca(f)]), caixa([...f.centro, ...f.boca]));
   }
-  return x1 === w ? null : { x1: x1 - 4, y1: y1 - 4, x2: x2 + 4, y2: y2 + 4 };
+  if (pista.chegada) caixas.push(caixa(pista.chegada));
+  return { caixas, buscar: indiceDeCaixas(caixas) };
 }
+
+function coberturaDoLadrilho(d, janela, escala) {
+  const { visual: v } = d;
+  const altura = Math.max(Math.abs(v.plataforma) + 10, Math.abs(v.poste), Math.abs(v.parede));
+  // Inclui até os canos sob a plataforma, os traços, as faixas da chegada e as bordas rasterizadas.
+  const sombra = d.sombrasDoPiso;
+  const margem = altura * (Math.abs(v.lateral) + Math.abs(v.camera)) + BEIRADA * 2 +
+    Math.max(v.larguraParede || ESPESSURA, RAMPA_VISUAL.faixa, 80) +
+    4 * Math.max(1 / escala, sombra.w / sombra.canvas.width, sombra.h / sombra.canvas.height);
+  const { caixas, buscar } = d.indiceDaCobertura ??= indiceDaCoberturaDosLadrilhos(d);
+  const perto = buscar(janela, margem, () => true);
+  if (!perto.length) return null;
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  for (const i of perto) {
+    const c = caixas[i];
+    x1 = Math.min(x1, c.x1); y1 = Math.min(y1, c.y1);
+    x2 = Math.max(x2, c.x2); y2 = Math.max(y2, c.y2);
+  }
+  return { x1: x1 - margem, y1: y1 - margem, x2: x2 + margem, y2: y2 + margem };
+}
+
 function ladrilho(d, k, i, j, dpr, fazer) {
   const chave = `${k}|${i}|${j}`, m = d.ladrilhos, fixos = d.ladrilhosFixos;
   // (os GUARDADOS da pista toda — ver guardarPistaToda — nunca saem pelo limite)
@@ -1619,9 +1638,10 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   pisos.delete(chave); pisos.set(chave, cacheDoPiso);
   // Guarda o caminho do piso de até 12 ladrilhos por pista.
   if (pisos.size > 12) pisos.delete(pisos.keys().next().value);
-  desenharPlataforma(d, g, S / dpr, NADA, { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b }, cacheDoPiso);
-  t = { canvas: c, S, W, i, j };
-  if (d.rasterDeCobertura) t.limites = limitesDeAlfaDoLadrilho(d, c);
+  const janela = { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b };
+  const cobertura = d.rasterDeCobertura ? coberturaDoLadrilho(d, janela, S) : undefined;
+  if (cobertura !== null) desenharPlataforma(d, g, S / dpr, NADA, janela, cacheDoPiso);
+  t = { canvas: c, S, W, i, j, cobertura };
   m.set(chave, t);
   while (m.size > MAXIMO_DE_LADRILHOS) { const k0 = m.keys().next().value, velho = m.get(k0); m.delete(k0); saindo.push(velho.canvas); }
   return t;
@@ -1903,21 +1923,16 @@ function desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, z
   }
 }
 function copiarLadrilho(ctx, t, z) {
-  if (t.limites === null) return;
+  if (t.cobertura === null) return;
   // passa 1 px da tela de cada lado (a borda tem o desenho de verdade): sem fresta entre ladrilhos
   const e = Math.min(BORDA, t.S / z), u = e / t.S;
-  const { limites } = t;
+  const c = t.cobertura;
   let recortou = false;
-  if (limites) {
-    const lado = LADRILHO + BORDA * 2;
+  if (c && (c.x1 > t.i * t.W || c.x2 < (t.i + 1) * t.W || c.y1 > t.j * t.W || c.y2 < (t.j + 1) * t.W)) {
     const M = ctx.getTransform();
-    if (M.a > 0 && M.d > 0 && M.b === 0 && M.c === 0 &&
-        (limites.x2 - limites.x1) * (limites.y2 - limites.y1) < lado * lado * 0.85) {
-      const x = t.i * t.W + (limites.x1 - BORDA) / t.S;
-      const y = t.j * t.W + (limites.y1 - BORDA) / t.S;
-      const x1 = Math.floor(x * M.a + M.e) - 2, y1 = Math.floor(y * M.d + M.f) - 2;
-      const x2 = Math.ceil((t.i * t.W + (limites.x2 - BORDA) / t.S) * M.a + M.e) + 2;
-      const y2 = Math.ceil((t.j * t.W + (limites.y2 - BORDA) / t.S) * M.d + M.f) + 2;
+    if (M.a > 0 && M.d > 0 && M.b === 0 && M.c === 0) {
+      const x1 = Math.floor(c.x1 * M.a + M.e) - 2, y1 = Math.floor(c.y1 * M.d + M.f) - 2;
+      const x2 = Math.ceil(c.x2 * M.a + M.e) + 2, y2 = Math.ceil(c.y2 * M.d + M.f) + 2;
       const path = new Path2D();
       path.rect(x1, y1, x2 - x1, y2 - y1);
       ctx.save();
