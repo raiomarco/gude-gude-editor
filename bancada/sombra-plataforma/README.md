@@ -63,6 +63,17 @@ As duas pistas rodam com 1.000 bolinhas, câmera seguindo, 1.280 × 720 CSS, DPR
 
 A fita reaplica 18 quadros com relógio fixo de 100 ms, incluindo dois cortes por tomada. Os tempos incluem a leitura de um pixel para sincronizar o desenho. O recorte por quadro com corte usa os índices da própria fita. Na janela, cada tomada roda pelo menos 6,2 s após o aquecimento e confirma pelo menos dois cortes. No perfil B há dois controles novos por par. No perfil C, seis controles intercalam as cinco tomadas da candidata. A corrida pode alcançar mais cortes no mesmo tempo de coleta se avançar mais rápido.
 
+### Janela da revisão final `1fd1c5f`
+
+| Perfil | Pista | FPS, base → candidata | Ganho de FPS | A/A de FPS | p95, base → candidata | Redução do p95 | A/A do p95 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B | Maratona | 4,25 → 5,81 | **40,4%** | 28,0% | 1.109 → 711 ms | **36,9%** | 19,4% |
+| B | Tudo Caro | 3,12 → 4,84 | **67,3%** | 23,3% | 1.628 → 833 ms | **53,8%** | 27,4% |
+| C | Maratona | 2,73 → 4,52 | **65,6%** | 15,9% | 1.675 → 654 ms | **60,4%** | 16,1% |
+| C | Tudo Caro | 1,99 → 3,68 | **85,9%** | 50,8% | 2.486 → 856 ms | **67,7%** | 25,5% |
+
+Todos os 20 pares melhoraram o FPS e o p95. As quatro medianas de cada métrica superaram o A/A dos respectivos casos. [Janela B](evidencias/janela-area-b.jsonl.gz) · [Janela C](evidencias/janela-area-c.jsonl.gz)
+
 ### Fita da faixa vertical descartada
 
 | Perfil | Pista | Tempo por quadro, base → candidata | Redução | A/A | Redução nos quadros com corte | A/A nos cortes |
@@ -130,6 +141,14 @@ for fase_f76 in queda normal; do
   done
 done
 rodar_f76 fisica fisica b HEAD
+
+patch -s -d "$roteiro_f76" -p0 < "$dir_f76/prova-abertura.patch"
+rodar_f76 aberturas-tudo-caro abertura rtx "$alvo_f76" \
+  --setenv=F75_FILTRO=tudo-caro-queda-2 --setenv=F75_TAMANHOS=911x697
+patch -s -R -d "$roteiro_f76" -p0 < "$dir_f76/prova-abertura.patch"
+rodar_f76 rechecagem-abertura-completa prova rtx "$alvo_f76" \
+  --setenv=F75_FILTRO=tudo-caro-queda-2 --setenv=F75_TAMANHOS=911x697 \
+  --setenv=F75_REPRODUCOES_V27=5 --setenv=F75_PROVA_PISO_OCUPADO=1 --setenv=F75_PROVA_DT=29.125
 
 patch -s -d "$roteiro_f76" -p0 < "$dir_f76/prova-camada.patch"
 rodar_f76 prova-camada sombra b "$alvo_f76"
