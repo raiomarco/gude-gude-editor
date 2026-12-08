@@ -1,6 +1,6 @@
 # F76 · A máscara local aumenta o FPS com cortes no Testar 3D
 
-A revisão `1fd1c5f` ganhou **40,4% a 85,9% de FPS em janela** nos perfis B e C. O tempo da fita inteira ficou dentro do A/A. A sonda limita a máscara ao software conhecido, com desvio de até 1,53 px e recorte original de pelo menos 10% da camada.
+A revisão `1fd1c5f` ganhou **40,4% a 85,9% de FPS em janela** nos perfis B e C. O tempo da fita inteira ficou dentro do A/A. A sonda limita a máscara ao software conhecido, com desvio de até 1,53 px e recorte original de pelo menos 10% da camada. O commit local `a7521bf` em `fix/otimizado-sombra-plataforma` aplica o mesmo `desenho.js` diretamente sobre `3d3cd1d`.
 
 Bancada de 07/12/2026 no surge. A referência visual e física é a v2.7 (`0741412`). A base de desempenho é `otimizado-2.7` (`3d3cd1d`), com `?worker=1` nos dois lados.
 
@@ -57,9 +57,11 @@ Cada quadro da candidata com `?worker=1` é comparado com o SHA-256 do RGBA inte
 
 A Tudo Caro com cortes na RTX repetiu os 900 quadros das dez combinações de tamanho e DPR. O Chromium 159.0.8154.6 confirmou Canvas 2D e raster acelerados na RTX e software nas outras tomadas. [Prova com cortes em software](evidencias/prova-mascara-b-queda.jsonl.gz) · [Prova com cortes na RTX](evidencias/prova-mascara-rtx-queda.jsonl.gz) · [Resumo da matriz com cortes](evidencias/prova-mascara-queda-resumo.jsonl)
 
-A revisão com limite de área (`1fd1c5f`) repetiu os 1.800 quadros com cortes em cada raster, com RGBA, assinatura, poses e agenda de cortes idênticos. Na primeira tomada da RTX a abertura em modo Simples da Tudo Caro em 911 × 697 e DPR 2 produziu o hash `06fc2e39…`, enquanto o controle histórico tinha `f8b66c82…`. O quadro precede a criação do desenho 3D e todos os 90 quadros 3D do caso coincidiram. Em seguida, as 36 aberturas isoladas produziram `f8b66c82…`, com 12 tomadas em cada versão (`0741412`, `3d3cd1d` e `1fd1c5f`). [Revisão final em software](evidencias/prova-area-b-queda.jsonl.gz) · [Revisão final na RTX](evidencias/prova-area-rtx-queda.jsonl.gz) · [Repetições da abertura](evidencias/aberturas-tudo-caro.jsonl.gz)
+A revisão com limite de área (`1fd1c5f`) repetiu os 1.800 quadros com cortes em cada raster, com RGBA, assinatura, poses e agenda de cortes idênticos. Na primeira tomada da RTX a abertura em modo Simples da Tudo Caro em 911 × 697 e DPR 2 produziu o hash `06fc2e39…`, enquanto o controle histórico tinha `f8b66c82…`. O quadro precede a criação do desenho 3D e todos os 90 quadros 3D do caso coincidiram. Em seguida, as 36 aberturas isoladas produziram `f8b66c82…`, com 12 tomadas em cada versão (`0741412`, `3d3cd1d` e `1fd1c5f`). A rechecagem completa repetiu a abertura e os 90 quadros 3D nas duas corridas da v2.7, no controle e na candidata, com cinco aberturas concordantes da v2.7. [Revisão final em software](evidencias/prova-area-b-queda.jsonl.gz) · [Revisão final na RTX](evidencias/prova-area-rtx-queda.jsonl.gz) · [Repetições da abertura](evidencias/aberturas-tudo-caro.jsonl.gz) · [Rechecagem completa](evidencias/rechecagem-abertura-completa.jsonl.gz)
 
 Os controles sem cortes da revisão final repetiram outros 1.500 quadros em cada raster, com as 40 aberturas iguais. A matriz somou **6.600 quadros 3D idênticos em RGBA e física**, 3.300 em software e 3.300 na RTX. [Controles em software](evidencias/prova-area-b-normal.jsonl.gz) · [Controles na RTX](evidencias/prova-area-rtx-normal.jsonl.gz) · [Resumo da matriz](evidencias/prova-area-resumo.jsonl)
+
+A bateria longa em Node na CPU 28 confirmou as 43 assinaturas históricas, incluindo as pistas de estresse e os casos de queda. [Bateria longa de física](evidencias/fisica-node.log.gz)
 
 ## Desempenho com cortes
 
