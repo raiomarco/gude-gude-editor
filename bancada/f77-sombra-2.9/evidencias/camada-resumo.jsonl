@@ -1,0 +1,4 @@
+{"pista": "cima4", "visual": "alternativo", "cortes": 45, "iguais": 45, "diffs": 0, "mascara_usada": 0, "base_med_ms": 73.0, "cand_med_ms": 70.2}
+{"pista": "cima4", "visual": "padrao", "cortes": 45, "iguais": 45, "diffs": 0, "mascara_usada": 42, "base_med_ms": 85.1, "cand_med_ms": 14.2}
+{"pista": "tudo-caro", "visual": "alternativo", "cortes": 44, "iguais": 44, "diffs": 0, "mascara_usada": 0, "base_med_ms": 66.6, "cand_med_ms": 62.1}
+{"pista": "tudo-caro", "visual": "padrao", "cortes": 44, "iguais": 44, "diffs": 0, "mascara_usada": 33, "base_med_ms": 62.2, "cand_med_ms": 13.0}
