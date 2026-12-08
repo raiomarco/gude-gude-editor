@@ -864,11 +864,13 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       if (manchas) manchas.setTransform(new DOMMatrix().rotateSelf(0, 0, GIRO_DAS_MANCHAS));
       d.padroesDoChao = { ctx, base: d.arte && d.arte.chao ? padraoDaArte(ctx, d.arte.chao) : ctx.createPattern(d.texturaDoCenario, "repeat"), manchas };
     }
+    const m = d.rasterDeCobertura ? 2 : 600, ox = d.rasterDeCobertura ? cx : 0, oy = d.rasterDeCobertura ? cy : 0;
+    const cw = vis.x2 - vis.x1 + m * 2, ch = vis.y2 - vis.y1 + m * 2;
     ctx.fillStyle = d.arte && d.arte.chao ? padraoDaArte(ctx, d.arte.chao) : d.padroesDoChao.base;
-    ctx.fillRect(vis.x1 - 600, vis.y1 - 600, vis.x2 - vis.x1 + 1200, vis.y2 - vis.y1 + 1200);
+    ctx.fillRect(vis.x1 - ox - m, vis.y1 - oy - m, cw, ch);
     if (d.padroesDoChao.manchas) {
       ctx.fillStyle = d.padroesDoChao.manchas;
-      ctx.fillRect(vis.x1 - 600, vis.y1 - 600, vis.x2 - vis.x1 + 1200, vis.y2 - vis.y1 + 1200);
+      ctx.fillRect(vis.x1 - ox - m, vis.y1 - oy - m, cw, ch);
     }
     ctx.restore();
   }
@@ -1643,6 +1645,25 @@ const LADRILHO = 512, BORDA = 4, MAXIMO_DE_LADRILHOS = 96, NOVOS_POR_QUADRO = 2,
 // zoom mudando menos que isto (log2: 0,02 ≈ 1,4%) a cada ESPERA_DO_ZOOM ms = "parado" (ex.: a pista toda do modo visual)
 const ZOOM_DEVAGAR = 0.02;
 const TELAS_LIVRES = 8;   // (telas de ladrilho guardadas para reaproveitar; ver ladrilho)
+function coberturaDoLadrilho(d, janela, escala) {
+  const { pista, visual: v } = d;
+  if (!d.indiceDaCobertura) {
+    const cx = ([a, b, c, e]) => ({ x1: Math.min(a, c), y1: Math.min(b, e), x2: Math.max(a, c), y2: Math.max(b, e) });
+    const cc = ([x, y, r]) => ({ x1: x - r, y1: y - r, x2: x + r, y2: y + r });
+    const caixas = [...d.caixasDosPisos, ...d.caixasDosObstaculos, ...pista.paredes.map(cx), ...(pista.postes || []).map(cc)];
+    for (const f of pista.funis || []) caixas.push(cc([...f.centro, f.raio]), cc([...f.boca, tamanhoDaBoca(f)]), cx([...f.centro, ...f.boca]));
+    if (pista.chegada) caixas.push(cx(pista.chegada));
+    d.indiceDaCobertura = { caixas, buscar: indiceDeCaixas(caixas) };
+  }
+  const alt = Math.max(Math.abs(v.plataforma) + 10, Math.abs(v.poste), Math.abs(v.parede)), sb = d.sombrasDoPiso;
+  const m = alt * (Math.abs(v.lateral) + Math.abs(v.camera)) + BEIRADA * 2 +
+    Math.max(v.larguraParede || ESPESSURA, RAMPA_VISUAL.faixa, 80) + 4 * Math.max(1 / escala, sb.w / sb.canvas.width, sb.h / sb.canvas.height);
+  const perto = d.indiceDaCobertura.buscar(janela, m, () => true);
+  if (!perto.length) return null;
+  let x2 = -Infinity, y2 = -Infinity;
+  for (const i of perto) { const c = d.indiceDaCobertura.caixas[i]; x2 = Math.max(x2, c.x2); y2 = Math.max(y2, c.y2); }
+  return { x2: x2 + m, y2: y2 + m };
+}
 function ladrilho(d, k, i, j, dpr, fazer) {
   const chave = `${k}|${i}|${j}`, m = d.ladrilhos, fixos = d.ladrilhosFixos;
   // (os GUARDADOS da pista toda — ver guardarPistaToda — nunca saem pelo limite)
@@ -1671,8 +1692,10 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   pisos.delete(chave); pisos.set(chave, cacheDoPiso);
   // Guarda o caminho do piso de até 12 ladrilhos por pista.
   if (pisos.size > 12) pisos.delete(pisos.keys().next().value);
-  desenharPlataforma(d, g, S / dpr, NADA, { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b }, cacheDoPiso);
-  t = { canvas: c, S, W, i, j };
+  const janela = { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b };
+  const cobertura = d.rasterDeCobertura ? coberturaDoLadrilho(d, janela, S) : undefined;
+  desenharPlataforma(d, g, S / dpr, NADA, janela, cacheDoPiso);
+  t = { canvas: c, S, W, i, j, cobertura };
   m.set(chave, t);
   while (m.size > MAXIMO_DE_LADRILHOS) { const k0 = m.keys().next().value, velho = m.get(k0); m.delete(k0); saindo.push(velho.canvas); }
   return t;
@@ -1711,8 +1734,10 @@ function pintarCenario(d, ctx, alto, vis) {
   ctx.fillRect(vis.x1 - 100, vis.y1 - 100, vis.x2 - vis.x1 + 200, vis.y2 - vis.y1 + 200);
   if (d.padroesDoChao && d.padroesDoChao.ctx === ctx) {
     ctx.translate(cx, cy);
-    ctx.fillStyle = d.padroesDoChao.base; ctx.fillRect(vis.x1 - 700, vis.y1 - 700, vis.x2 - vis.x1 + 1400, vis.y2 - vis.y1 + 1400);
-    if (d.padroesDoChao.manchas) { ctx.fillStyle = d.padroesDoChao.manchas; ctx.fillRect(vis.x1 - 700, vis.y1 - 700, vis.x2 - vis.x1 + 1400, vis.y2 - vis.y1 + 1400); }
+    const m = d.rasterDeCobertura ? 2 : 700, ox = d.rasterDeCobertura ? cx : 0, oy = d.rasterDeCobertura ? cy : 0;
+    const cw = vis.x2 - vis.x1 + m * 2, ch = vis.y2 - vis.y1 + m * 2;
+    ctx.fillStyle = d.padroesDoChao.base; ctx.fillRect(vis.x1 - ox - m, vis.y1 - oy - m, cw, ch);
+    if (d.padroesDoChao.manchas) { ctx.fillStyle = d.padroesDoChao.manchas; ctx.fillRect(vis.x1 - ox - m, vis.y1 - oy - m, cw, ch); }
   }
   ctx.restore();
 }
@@ -1999,10 +2024,23 @@ function desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, z
     ctx.restore();
   }
 }
-function copiarLadrilho(ctx, t, z) {
+function copiarLadrilho(ctx, t, z, dpr) {
+  const c = t.cobertura;
+  if (c === null) return;
   // passa 1 px da tela de cada lado (a borda tem o desenho de verdade): sem fresta entre ladrilhos
   const e = Math.min(BORDA, t.S / z), u = e / t.S;
+  let recortou = false;
+  if (c && dpr === 1 && (c.x2 < (t.i + 1) * t.W || c.y2 < (t.j + 1) * t.W)) {
+    const M = ctx.getTransform();
+    if (M.a > 0 && M.d > 0 && M.b === 0 && M.c === 0) {
+      const path = new Path2D();
+      path.rect(0, 0, Math.max(0, Math.ceil(c.x2 * M.a + M.e) + 2), Math.max(0, Math.ceil(c.y2 * M.d + M.f) + 2));
+      ctx.save(); ctx.resetTransform(); ctx.clip(path); ctx.setTransform(M);
+      recortou = true;
+    }
+  }
   ctx.drawImage(t.canvas, BORDA - e, BORDA - e, LADRILHO + 2 * e, LADRILHO + 2 * e, t.i * t.W - u, t.j * t.W - u, t.W + 2 * u, t.W + 2 * u);
+  if (recortou) ctx.restore();
 }
 // A PISTA TODA GUARDADA (03/12, pedido do usuário: no modo M, a troca para a
 // cena da pista toda travava 100–220 ms a cada ~17 s numa pista de 199 blocos —
@@ -2123,11 +2161,11 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
     }
     // o de menos detalhe primeiro (4×, depois 2×), os mais nítidos por cima;
     // os velhos embaixo de tudo (só aparecem onde nada novo cobriu)
-    for (const t of velhos) copiarLadrilho(ctx, t, z);
-    for (const t of [...porBaixo.values()].sort((a, b) => a.S - b.S)) copiarLadrilho(ctx, t, z);
-    for (const t of porCima.values()) copiarLadrilho(ctx, t, z);
+    for (const t of velhos) copiarLadrilho(ctx, t, z, dpr);
+    for (const t of [...porBaixo.values()].sort((a, b) => a.S - b.S)) copiarLadrilho(ctx, t, z, dpr);
+    for (const t of porCima.values()) copiarLadrilho(ctx, t, z, dpr);
   }
-  for (const t of prontos) copiarLadrilho(ctx, t, z);
+  for (const t of prontos) copiarLadrilho(ctx, t, z, dpr);
   // adianta os vizinhos
   if (novos > 0 && !faltou && !mexendo) {
     const [r1, r2, s1, s2] = faixa(k, 1);
