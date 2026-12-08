@@ -879,7 +879,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   const sp = d.sombraDaPlataforma;
   if (!pula.has("sombraPlataforma")) ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);
   // Quem caiu: desce para o cenário (atrás da plataforma) e some
-  desenharQuedas(d, ctx, sim, alto, false, fracao);
+  desenharQuedas(d, ctx, sim, alto, false, fracao, vis);
   // A PLATAFORMA (lateral, piso, material, sombras no piso, chegada e as
   // laterais das paredes, pedras e pinos) não se mexe: vem pronta dos
   // LADRILHOS (desempenho, 28/11: redesenhá-la a cada quadro custava ~20 ms
@@ -890,7 +890,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   if (queda) desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, cam.zoom);
   // Quem cai pelo lado da FRENTE (o lado da lateral que a câmera vê) desce
   // por cima da plataforma, junto da lateral dela: dá para ver caindo
-  desenharQuedas(d, ctx, sim, alto, true, fracao);
+  desenharQuedas(d, ctx, sim, alto, true, fracao, vis);
   // Os turbos (no piso; as setas andam, então não vão nos ladrilhos)
   const caidos = queda && queda.caidos && queda.caidos.size ? queda.caidos : null;
   if (pista.turbos && pista.turbos.length) {
@@ -1711,8 +1711,10 @@ function pintarCenario(d, ctx, alto, vis) {
   ctx.fillRect(vis.x1 - 100, vis.y1 - 100, vis.x2 - vis.x1 + 200, vis.y2 - vis.y1 + 200);
   if (d.padroesDoChao && d.padroesDoChao.ctx === ctx) {
     ctx.translate(cx, cy);
-    ctx.fillStyle = d.padroesDoChao.base; ctx.fillRect(vis.x1 - 700, vis.y1 - 700, vis.x2 - vis.x1 + 1400, vis.y2 - vis.y1 + 1400);
-    if (d.padroesDoChao.manchas) { ctx.fillStyle = d.padroesDoChao.manchas; ctx.fillRect(vis.x1 - 700, vis.y1 - 700, vis.x2 - vis.x1 + 1400, vis.y2 - vis.y1 + 1400); }
+    const m = d.rasterDeCobertura ? 2 : 700, ox = d.rasterDeCobertura ? cx : 0, oy = d.rasterDeCobertura ? cy : 0;
+    const cw = vis.x2 - vis.x1 + m * 2, ch = vis.y2 - vis.y1 + m * 2;
+    ctx.fillStyle = d.padroesDoChao.base; ctx.fillRect(vis.x1 - ox - m, vis.y1 - oy - m, cw, ch);
+    if (d.padroesDoChao.manchas) { ctx.fillStyle = d.padroesDoChao.manchas; ctx.fillRect(vis.x1 - ox - m, vis.y1 - oy - m, cw, ch); }
   }
   ctx.restore();
 }
@@ -1942,27 +1944,30 @@ function desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, z
     const sumindo = [];   // ([foto, 0→1])
     const fundo = css(d.corDoCenario || d.paleta.terreno), vermelho = "rgba(239, 68, 68, 0.38)";
     if (!d.caminhoDosCaidos || d.caminhoDosCaidos.n !== queda.caidos.size) {
-      const miolo = new Path2D(), contorno = new Path2D();
-      let algum = false;
+      const miolo = new Path2D(), contorno = new Path2D(), caixas = [];
       for (const id of queda.caidos) {
         const f = formasDoBloco(d, id);
         if (!f) continue;
-        miolo.addPath(f.chao); contorno.addPath(f.paredes); algum = true;   // (o contorno = as paredes do bloco: a borda de fora, sem as linhas de dentro)
+        miolo.addPath(f.chao); contorno.addPath(f.paredes); caixas.push(f.caixa);   // (o contorno = as paredes do bloco: a borda de fora, sem as linhas de dentro)
       }
-      d.caminhoDosCaidos = { n: queda.caidos.size, miolo, contorno, algum };
+      d.caminhoDosCaidos = { n: queda.caidos.size, miolo, contorno, caixas };
     }
-    const { miolo, contorno, algum } = d.caminhoDosCaidos;
+    const { miolo, contorno, caixas } = d.caminhoDosCaidos;
     if (d.fotos) for (const [id, foto] of d.fotos) {
       const passou = queda.agora - (queda.hora.get(id) ?? -99);
       if (passou < FADE_DO_BLOCO) sumindo.push([foto, Math.max(0, passou / FADE_DO_BLOCO)]); else d.fotos.delete(id);
     }
 
-    if (algum) {
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    for (const c of caixas) if (naTela(c, vis)) { x1 = Math.min(x1, c.x1); y1 = Math.min(y1, c.y1); x2 = Math.max(x2, c.x2); y2 = Math.max(y2, c.y2); }
+    if (x1 <= x2) {
+      const fx1 = Math.max(vis.x1 - 100, x1 - 40), fy1 = Math.max(vis.y1 - 100, y1 - 40), fx2 = Math.min(vis.x2 + 100, x2 + 40), fy2 = Math.min(vis.y2 + 100, y2 + 40);
+      const visCaidos = { x1: fx1, y1: fy1, x2: fx2, y2: fy2 };
       ctx.save();
       ctx.clip(miolo, "nonzero");
       ctx.fillStyle = fundo;
       ctx.fillRect(vis.x1 - 100, vis.y1 - 100, vis.x2 - vis.x1 + 200, vis.y2 - vis.y1 + 200);
-      desenharQuedas(d, ctx, sim, alto, false, fracao);   // (quem cai por ali aparece descendo, POR BAIXO do vermelho)
+      desenharQuedas(d, ctx, sim, alto, false, fracao, visCaidos);   // (quem cai por ali aparece descendo, POR BAIXO do vermelho)
       ctx.fillStyle = vermelho;
       ctx.fillRect(vis.x1 - 100, vis.y1 - 100, vis.x2 - vis.x1 + 200, vis.y2 - vis.y1 + 200);
       ctx.restore();
@@ -2804,21 +2809,29 @@ export function posicaoDaQueda(d, sim, q, fracao = 0) {
   // (fica inteira no começo da queda e some no fim)
   return { x: x0 + q.vx * anda + ox, y: y0 + q.vy * anda + oy, alfa: Math.max(0, Math.min(1, 1.6 * (1 - t / DURACAO_DA_QUEDA))) };
 }
-function desenharQuedas(d, ctx, sim, alto, frente, fracao = 0) {
-  const v = d.visual;
-  for (const q of sim.quedas) {
+function desenharQuedas(d, ctx, sim, alto, frente, fracao = 0, vis = null) {
+  const v = d.visual, quedas = sim.quedas;
+  if (!quedas || !quedas.length) return;
+  if (d.simDasQuedas !== sim) { d.simDasQuedas = sim; d.inicioDasQuedas = 0; }
+  const limite = sim.passos + fracao - DURACAO_DA_QUEDA * 60;
+  let ini = d.inicioDasQuedas;
+  while (ini < quedas.length && quedas[ini].passo < limite) ini++;
+  d.inicioDasQuedas = ini;
+  for (let i = ini; i < quedas.length; i++) {
+    const q = quedas[i];
     // SEM TRAVADINHA (30/11, visto pelo usuário e medido): a queda continua de
     // onde a bolinha estava DESENHADA (as vivas são desenhadas um passo atrás:
     // ax → x), com a fração do passo e na mesma velocidade, freando aos poucos
     // (antes: pulava 1 passo à frente, ficava parada até o passo seguinte e
     // caía para 60% da velocidade de uma vez — a 144 Hz, quadros com 0 px)
-    if ((sim.passos + fracao - q.passo) / 60 > DURACAO_DA_QUEDA) continue;
+    if (q.passo < limite) continue;
     if (q.frente === undefined) q.frente = !caiuComOBloco(d, q) && caiPelaFrente(sim, q, v);
     if (q.frente !== frente) continue;
     if (d.sumiramNoAr && d.sumiramNoAr.has(q.id)) continue;   // (CHOQUE NO AR: já sumiu no fade)
     const b = sim.bolinhas[q.id], p = posicaoDaQueda(d, sim, q, fracao);
     if (!p) continue;
     const { x, y } = p;
+    if (vis && (x < vis.x1 - RAIO * 2 || x > vis.x2 + RAIO * 2 || y < vis.y1 - RAIO * 2 || y > vis.y2 + RAIO * 2)) continue;
     ctx.globalAlpha = p.alfa;
     // (no giro em que estava — pedido do usuário, 30/11: caía "de pé", na
     // posição original da skin; a luz fica parada por cima, como nas vivas)
