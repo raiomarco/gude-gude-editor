@@ -1,0 +1,4 @@
+{"perfil": "b", "caso": "cima4-queda-1", "pares": 5, "base_ms": 171.32499998807907, "candidata_ms": 167.05000007152557, "ganho": 2.495257502904395, "aa_max": 6.588735441062733, "melhores": 5}
+{"perfil": "b", "caso": "tudo-caro-queda-1", "pares": 5, "base_ms": 129.0, "candidata_ms": 126.45000004768372, "ganho": 1.095033223228053, "aa_max": 17.906976670257805, "melhores": 3}
+{"perfil": "c", "caso": "cima4-queda-1", "pares": 5, "base_ms": 293.54999989271164, "candidata_ms": 296.5500000715256, "ganho": -1.0219724680328366, "aa_max": 11.849328016332153, "melhores": 2}
+{"perfil": "c", "caso": "tudo-caro-queda-1", "pares": 5, "base_ms": 275.64999997615814, "candidata_ms": 274.25, "ganho": -2.827509610795258, "aa_max": 2.465606481551307, "melhores": 1}

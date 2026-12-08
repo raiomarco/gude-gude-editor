@@ -1,4 +1,6 @@
-# F76 · Sombra da plataforma nos cortes do Testar 3D
+# F76 · A máscara local aumenta o FPS com cortes no Testar 3D
+
+A revisão `1fd1c5f` ganhou **40,4% a 85,9% de FPS em janela** nos perfis B e C. O tempo da fita inteira ficou dentro do A/A. A sonda limita a máscara ao software conhecido, com desvio de até 1,53 px e recorte original de pelo menos 10% da camada.
 
 Bancada de 07/12/2026 no surge. A referência visual e física é a v2.7 (`0741412`). A base de desempenho é `otimizado-2.7` (`3d3cd1d`), com `?worker=1` nos dois lados.
 
@@ -73,6 +75,17 @@ A fita reaplica 18 quadros com relógio fixo de 100 ms, incluindo dois cortes po
 | C | Tudo Caro | 1,99 → 3,68 | **85,9%** | 50,8% | 2.486 → 856 ms | **67,7%** | 25,5% |
 
 Todos os 20 pares melhoraram o FPS e o p95. As quatro medianas de cada métrica superaram o A/A dos respectivos casos. [Janela B](evidencias/janela-area-b.jsonl.gz) · [Janela C](evidencias/janela-area-c.jsonl.gz)
+
+### Fita da revisão final `1fd1c5f`
+
+| Perfil | Pista | Tempo por quadro, base → candidata | Redução | A/A | Redução nos quadros com corte | A/A nos cortes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| B | Maratona | 95,7 → 95,5 ms | +1,2% | 3,0% | +2,5% | 6,6% |
+| B | Tudo Caro | 103,8 → 99,3 ms | +1,9% | 6,8% | +1,1% | 17,9% |
+| C | Maratona | 168,8 → 160,4 ms | −0,4% | 6,6% | −1,0% | 11,8% |
+| C | Tudo Caro | 202,0 → 217,1 ms | −0,4% | 11,6% | −2,8% | 2,5% |
+
+Os dois cortes cronometrados de cada pista na fita ocupam menos de 5% da camada antes do ajuste. A redução de tempo é a mediana dentro dos pares. Na Tudo Caro em C, a mediana dos dois quadros com corte foi 2,8% mais lenta, 0,3 ponto percentual acima do A/A. Na Maratona em B, os cinco pares dos quadros com corte melhoraram após o limite de área. [Fita B](evidencias/fita-area-b.jsonl.gz) · [Fita C](evidencias/fita-area-c.jsonl.gz) · [Resumo dos cortes](evidencias/cortes-area-resumo.jsonl) · [Resumo dos tempos](evidencias/tempo-area-resumo.jsonl)
 
 ### Fita da faixa vertical descartada
 
