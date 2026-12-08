@@ -1,7 +1,9 @@
 // TESTE no worker (03/12): remontar a parte da simulação que o desenho lê.
 // O Worker transfere os buffers sem copiar. Cada bolinha continua sendo o mesmo
 // objeto aqui, inclusive a que já cruzou a linha de chegada.
-const JANELA_DE_PASSOS = 8;
+import { usaRasterDeCobertura } from "./raster.js";
+
+const JANELA_DE_PASSOS = 8, JANELA_ACELERADA = 4;
 const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino"];
 
 function aplicarRetrato(sim, m) {
@@ -104,6 +106,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
     portas: (pista.portas || []).map(() => ({ inicio: null, deslize: 0, anterior: 0 })),
   };
   const fila = new Map();
+  let emSoftware = true, janela = JANELA_DE_PASSOS;
   let revisao = 0, pedidoAte = 0, abriu = false, fechou = false;
   let faltaPasso, pendente;
   let resolver, rejeitar;
@@ -111,7 +114,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
   const motor = {
     sim, pronto, esperouEmCorrida: false,
     adiantar() {
-      if (sim.largou) pedir(sim.passos + JANELA_DE_PASSOS);
+      if (sim.largou) pedir(sim.passos + janela);
     },
     avancar() {
       const alvo = sim.passos + 1;
@@ -157,12 +160,16 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
     if (fechou) return Promise.resolve(false);
     if (pendente) return pendente.pronto.then(ok => ok && mudar(acao, ids));
     if (faltaPasso) throw new Error("A ação deve ficar entre dois quadros do Testar.");
+    if (acao === "largar") {
+      emSoftware = typeof document !== "object" || usaRasterDeCobertura(document);
+      janela = emSoftware ? JANELA_DE_PASSOS : JANELA_ACELERADA;
+    }
     fila.clear();
     pedidoAte = sim.passos;
     const enviados = Object.fromEntries(LISTAS.map(k => [k, sim[k].length]));
     pendente = {};
     pendente.pronto = new Promise(ok => { pendente.ok = ok; });
-    worker.postMessage({ acao, rodada, revisao: ++revisao, passo: sim.passos, ids, enviados });
+    worker.postMessage({ acao, rodada, revisao: ++revisao, passo: sim.passos, ids, enviados, marcos: !emSoftware });
     return pendente.pronto;
   }
   function receber(m) {
