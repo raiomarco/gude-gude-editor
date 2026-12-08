@@ -1,0 +1,15 @@
+{"nome":"fisica","passou":true,"casos":44}
+{"nome":"editor-b","passou":true,"quadros":1296,"reaproveitados":true,"fases":{"editor-abrir":16,"editor-arrasto":96,"editor-arrasto-soltou":16,"editor-desfazer":32,"editor-grupo":96,"editor-grupo-soltou":16,"editor-zoom":200,"editor-deslocamento":72,"testar-carregando-simples":8,"testar-primeiro-3d":8,"abertura-3d":480,"seguindo":96,"borda":32,"zoom":96,"recomecar":24,"voltar":8}}
+{"nome":"r5-b-1","passou":true,"quadros":540,"casos":21,"reaproveitados":540}
+{"nome":"r5-b-2","passou":true,"quadros":540,"casos":21,"reaproveitados":408}
+{"nome":"f73-b-w0","passou":true,"quadros":3300,"aberturas":40}
+{"nome":"f73-b-w1","passou":true,"quadros":3300,"aberturas":40}
+{"nome":"pagina-b","passou":true,"quadros":512,"casos":32}
+{"nome":"editor-rtx","passou":true,"quadros":1296,"reaproveitados":true,"fases":{"editor-abrir":16,"editor-arrasto":96,"editor-arrasto-soltou":16,"editor-desfazer":32,"editor-grupo":96,"editor-grupo-soltou":16,"editor-zoom":200,"editor-deslocamento":72,"testar-carregando-simples":8,"testar-primeiro-3d":8,"abertura-3d":480,"seguindo":96,"borda":32,"zoom":96,"recomecar":24,"voltar":8}}
+{"nome":"r5-rtx-1","passou":true,"quadros":540,"casos":21,"reaproveitados":0}
+{"nome":"r5-rtx-2","passou":true,"quadros":540,"casos":21,"reaproveitados":0}
+{"nome":"f73-rtx-w0","passou":true,"quadros":3300,"aberturas":40}
+{"nome":"f73-rtx-w1","passou":true,"quadros":3300,"aberturas":40}
+{"nome":"pagina-rtx","passou":true,"quadros":512,"casos":32}
+{"nome":"abertura-1280x720-dpr1","passou":true,"aberturas":300,"hash":"152027431dd859e1a3a5a73684bd5f42a1d79daced40dab67d832407895f9a13"}
+{"nome":"abertura-911x697-dpr2","passou":true,"aberturas":300,"hash":"f8b66c8208616e881e39b1110519513b06d97ca42cdd602a2b62291c6169aed0"}
