@@ -1,0 +1,36 @@
+--- a/3d/medir-paralelo.mjs
++++ b/3d/medir-paralelo.mjs
+@@ -429,11 +429,28 @@
+     assert(candidata);
+     const inicio = Number(process.env.F73_INICIO_CASO ?? 1);
+     assert(Number.isInteger(inicio) && inicio >= 1 && inicio <= casos.length);
+-    for (const caso of casos.slice(inicio - 1)) {
+-      if (await (referenciaGravada ? revalidar : prova)(browser, caso)) continue;
+-      process.exitCode = 1;
+-      if (process.env.F73_PARAR_PROVA === "1") break;
+-    }
++    const chave = caso => `${caso.nome}:${caso.w}x${caso.h}`;
++    const feitas = new Set(process.env.R5B_RETOMAR
++      ? readFileSync(process.env.R5B_RETOMAR, "utf8").trim().split("\n").map(l => JSON.parse(l))
++          .filter(d => d.tipo === "tomada").map(d => chave(d.caso))
++      : []);
++    const restantes = casos.slice(inicio - 1).filter(caso => !feitas.has(chave(caso)));
++    const tomar = async () => {
++      while (restantes.length) {
++        const caso = restantes.shift();
++        try {
++          if (await (referenciaGravada ? revalidar : prova)(browser, caso)) continue;
++          process.exitCode = 1;
++          if (process.env.F73_PARAR_PROVA === "1") return;
++        } catch (erro) {
++          emitir({ tipo: "erro", caso, erro: erro.stack });
++          process.exitCode = 1;
++        }
++      }
++    };
++    const concorrencia = gpu ? 1 : Number(process.env.R5B_CONCORRENCIA ?? 1);
++    assert([1, 2].includes(concorrencia));
++    await Promise.all(Array.from({ length: concorrencia }, () => tomar()));
+   } else throw Error("Modo desconhecido: " + modo);
+ } finally {
+   await browser?.close();

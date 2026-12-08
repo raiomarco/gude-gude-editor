@@ -1,0 +1,313 @@
+--- a/3d/medir.mjs
++++ b/3d/medir.mjs
+@@ -9,7 +9,7 @@
+ import { abrir, janela, malhaDoAtlas, provar, relogio } from "./pagina.mjs";
+
+ const [modo, perfil, candidata, filtro = process.env.F73_FILTRO] = process.argv.slice(2);
+-const base = "2e26feb", v27 = "0741412";
++const base = "a174470", v27 = base;
+ const taxa = { b: 4, c: 6, rtx: 1 }[perfil];
+ const gpu = perfil === "rtx";
+ const raiz = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
+@@ -17,6 +17,8 @@
+   join(homedir(), ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs"));
+ const escopo = process.env.F73_SCOPE;
+ const copias = { base, aa: base, candidata, v27 };
++const paginaRef = process.env.R5B_PAGES;
++if (paginaRef) Object.assign(copias, { original: paginaRef, otimizado: paginaRef });
+ if (process.env.F73_COMPARAR) copias.extra = process.env.F73_COMPARAR;
+ const idsAbertura = process.env.F73_ISOLAR_ABERTURA === "1"
+   ? ["base", "sem-sonda", "abertura-antes"]
+@@ -99,10 +101,10 @@
+         const nome = arquivo === "quadros.mjs" ? "desenho-deterministico/quadros.mjs" : arquivo;
+         corpo = arquivo === "camera.mjs" ? readFileSync(new URL("./camera.mjs", import.meta.url)) :
+           arquivo === "quadros.mjs" ? usarWorkerNaFita(readFileSync(join(process.env.TMPDIR, "quadros.mjs"), "utf8")) :
+-          ler(base, "bancada/" + nome);
++          ler("bancada-2.9", "bancada/" + nome);
+         if (arquivo === "queda/queda.mjs") corpo = corpo.toString() + "\nexport { lugaresEspalhados };\n";
+       } else {
+-        corpo = ler(copias[id], arquivo);
++        corpo = ler(copias[id], (paginaRef && ["original", "otimizado"].includes(id) ? id + "/" : "") + arquivo);
+         if (["externo.js", "desenho.js", "teste-no-worker.js", "teste-worker.js", "bolinhas.js"].includes(arquivo)) {
+           let sonda = id.startsWith("sonda-") ? id.slice(6) : id === "candidata" ? process.env.F73_SONDA :
+             id === "extra" ? process.env.F73_SONDA_EXTRA : id === "base" && modo === "perfil" ? process.env.F73_SONDA_BASE : undefined;
+@@ -170,7 +172,7 @@
+   let workers = 0;
+   pagina.on("pageerror", erro => erros.push(erro.message));
+   pagina.on("worker", () => workers++);
+-  const worker = !id.startsWith("v27") && !process.env.F73_SEM_WORKER?.split(",").includes(id);
++  const worker = ["candidata", "otimizado"].includes(id) && !process.env.F73_SEM_WORKER?.split(",").includes(id);
+   try {
+     await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
+     await context.addInitScript(relogio, modo === "prova" || somenteAbertura);
+@@ -302,8 +304,8 @@
+     aberturas.push((await emPagina(browser, "v27", caso, null, true)).rgba);
+     if (aberturas.at(-1) !== aberturas[0]) minimo = Math.max(5, minimo);
+   }
+-  const controle = await emPagina(browser, "base", caso, provar);
+-  const alvo = await emPagina(browser, "candidata", caso, provar);
++  const controle = paginaRef ? await emPagina(browser, "original", caso, provar) : originais[1];
++  const alvo = await emPagina(browser, paginaRef ? "otimizado" : "candidata", caso, provar);
+   const extra = copias.extra ? await emPagina(browser, "extra", caso, provar) : null;
+   const esperado = originais[0];
+   const variantesPrimeiro = new Set(aberturas);
+@@ -333,13 +335,13 @@
+   // A abertura é no Simples, antes de o atlas existir. A referência e a
+   // candidata precisam coincidir. A variação do controle fica no registro.
+   return [...aa, cand].every(r => r.aberturaIgual && !r.rgba.length && !r.estados.length) &&
+-    !b.rgba.length && !b.estados.length;
++    b.aberturaIgual && !b.rgba.length && !b.estados.length;
+ }
+
+ async function revalidar(browser, caso) {
+   const ref = referenciaGravada.get(chaveDoCaso(caso));
+   assert(ref && ref.aa.every(r => !r.rgba.length && !r.estados.length));
+-  const alvo = await emPagina(browser, "candidata", caso, provar);
++  const alvo = await emPagina(browser, paginaRef ? "otimizado" : "candidata", caso, provar);
+   const hashes = alvo.quadros.map(({ rgba, assinatura, fisica }) => [rgba, assinatura, fisica]);
+   assert.equal(hashes.length, ref.quadros);
+   assert.deepEqual(alvo.cortes, ref.cortes);
+--- a/3d/pagina.mjs
++++ b/3d/pagina.mjs
+@@ -112,7 +112,8 @@
+     quadros.push({ raf, fim, passo: sim.passos, cam: f69.camaraFinal });
+     if (queda && proximo < 6 && sim.passos - passos >= f69.cortes[proximo].fim && !cortando) {
+       const { id, fim: previsto } = f69.cortes[proximo++];
+-      cortando = teste.motor.derrubarBlocos(new Set([id])).then(ok => {
++      cortando = (teste.motor ? teste.motor.derrubarBlocos(new Set([id])) :
++        Promise.resolve(f69.F.derrubarBlocos(sim, new Set([id]))).then(() => true)).then(ok => {
+         if (!ok || !sim.blocosCaidos.has(id)) throw Error("O corte foi perdido");
+         f69.registrarQueda(sim, id);
+         cortes.push({ id, previsto, passo: sim.passos });
+--- a/bancada/rodada-v2.9/navegador.sh
++++ b/bancada/rodada-v2.9/navegador.sh
+@@ -2,4 +2,4 @@
+ set -euo pipefail
+ awk 'NR == 1 { exit ($1 > 60) }' /proc/loadavg
+ exec systemd-run --user --scope --quiet --collect --unit="$R5_SCOPE" -p MemoryMax=4G -- \
+-  taskset -c 4-11 env DBUS_SESSION_BUS_ADDRESS="unix:path=$R5_TMP/sem-barramento" "$R5_CHROMIUM" "$@"
++  taskset -c "$R5_CPUS" env DBUS_SESSION_BUS_ADDRESS="unix:path=$R5_TMP/sem-barramento" "$R5_CHROMIUM" "$@"
+--- a/bancada/rodada-v2.9/pagina.mjs
++++ b/bancada/rodada-v2.9/pagina.mjs
+@@ -291,11 +291,17 @@
+     tinta.fillRect(0, 0, 64, 64);
+     tinta.fillStyle = "#78a48c";
+     tinta.fillRect(0, 0, 32, 32);
++    // A base do Felps não inclui arquivos de arte. Decodifica um PNG local
++    // com transparência para exercitar a mesma entrada de imagem do tema.
++    tinta.clearRect(40, 10, 16, 30);
++    const png = new Image();
++    png.src = surpresa.toDataURL("image/png");
++    await png.decode();
+     const desenho = D.criarDesenho(pista, { tema: pista.tema });
+     F.largar(sim);
+     for (let i = 0; i < 13; i++) {
+       if (i === 4) {
+-        for (const nome of ["chao", "piso", "parede"]) A.usarPrevia(pista.tema, nome, A.telaDaImagem(surpresa, nome));
++        for (const nome of ["chao", "piso", "parede", "parede_lado", "lateral", "pino", "rotor", "turbo", "pouso", "canhao"]) A.usarPrevia(pista.tema, nome, A.telaDaImagem(png, nome));
+       }
+       if (i === 8) A.verTradicional(true);
+       if (i === 10) { A.limparPrevias(); A.verTradicional(false); }
+@@ -321,3 +327,19 @@
+   }
+   return quadros;
+ }
++
++export async function medirPreparo() {
++  const { B } = window.f46;
++  const teste = window.testeDoEditor;
++  const $ = id => document.getElementById(id);
++  window.f42Ed.abrirDefinicao(B.PISTAS_OFICIAIS.cima4);
++  $("teste-quantas").value = 1000;
++  await new Promise(ok => setTimeout(ok, 1100));
++  const inicio = performance.now();
++  $("ed-testar").click();
++  while (!teste.sim || $("teste-largar").disabled) {
++    if (teste.erro || performance.now() - inicio > 45000) throw Error("O Testar não ficou pronto");
++    await new Promise(ok => setTimeout(ok, 4));
++  }
++  return { ms: performance.now() - inicio };
++}
+--- a/bancada/rodada-v2.9/pixels.mjs
++++ b/bancada/rodada-v2.9/pixels.mjs
+@@ -5,7 +5,7 @@
+ import { homedir, loadavg } from "node:os";
+ import { join } from "node:path";
+ import { fileURLToPath } from "node:url";
+-import { medirFluxo, medirDesenho, provarPorta, provarDesenho, provarAbertura, provarParNoEditor, provarEvento, relogio } from "./pagina.mjs";
++import { medirFluxo, medirPreparo, medirDesenho, provarPorta, provarDesenho, provarAbertura, provarParNoEditor, provarEvento, relogio } from "./pagina.mjs";
+
+ const [perfil, dprArg, filtro = "", etapa = "pixel"] = process.argv.slice(2);
+ const dpr = Number(dprArg), rtx = perfil === "rtx";
+@@ -13,11 +13,12 @@
+ const { chromium } = await import(process.env.PLAYWRIGHT_CORE ??
+   join(homedir(), ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs"));
+ const obter = (ref, nome) => execFileSync("git", ["show", ref + ":" + nome], { maxBuffer: 8 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
++const paginaRef = process.env.R5B_PAGES;
+ const f60 = obter("2e87137", "bancada/editor-otimizado/pagina.mjs").toString()
+   .replace("ctx.getImageData(0, 0, el.width, el.height).data", "window.r5Pixels(el)");
+ const f52 = await import("data:text/javascript;base64," + obter("57958d7", "bancada/worker-rtx/pagina.mjs").toString("base64"));
+ const orig = execFileSync("git", ["rev-parse", "a174470"], { encoding: "utf8" }).trim();
+-const grupos = [
++let grupos = [
+   { cena: "portas", nomes: ["portais", "leituras-rapier", "grade-fina", "preparar-pista", "funis-js", "diagnostico-testar", "reuso-editor", "desenho-cache", "worker-testar"], modo: "3d" },
+   { cena: "portas", nomes: ["diagnostico-testar", "reuso-editor", "worker-testar"], modo: "simples" },
+   { cena: "evento", nomes: ["portais"], pista: "portal-e-encontro" },
+@@ -34,9 +35,12 @@
+   { cena: "f52", nomes: ["diagnostico-testar", "worker-testar"], pista: "cima1", n: 200, modo: "simples", queda: true },
+   { cena: "f52", nomes: ["diagnostico-testar", "worker-testar"], pista: "cima4", n: 1000, modo: "3d", queda: true },
+ ];
++if (process.env.R5B_REF) {
++  grupos = grupos.map(g => ({ ...g, nomes: ["integrada"] }));
++}
+ const versoes = new Map([["base", orig]]);
+ for (const nome of new Set(grupos.flatMap(g => g.nomes))) {
+-  versoes.set(nome, execFileSync("git", ["rev-parse", "v29/" + nome], { encoding: "utf8" }).trim());
++  versoes.set(nome, execFileSync("git", ["rev-parse", nome === "integrada" ? process.env.R5B_REF : "v29/" + nome], { encoding: "utf8" }).trim());
+ }
+ const porta = readFileSync(new URL("../pistas-teste/botao-e-porta.json", import.meta.url));
+ const pistasDeEvento = new Map(["portal-e-encontro", "funil-com-pinos"].map(id => [
+@@ -88,7 +92,9 @@
+     const chave = id + "/" + nome;
+     if (!cache.has(chave)) {
+       const dado = nome === "r5-editor.mjs" ? f60 : nome === "r5-porta.json" ? porta :
+-        pistasDeEvento.get(nome) ?? obter(versoes.get(id), nome);
++        pistasDeEvento.get(nome) ?? (paginaRef
++          ? obter(paginaRef, (id === "base" ? "original/" : "otimizado/") + nome)
++          : obter(versoes.get(id), nome));
+       cache.set(chave, nome.endsWith(".js") ? instrumentar(nome, dado.toString()) : dado);
+     }
+     res.setHeader("Content-Type", tipos[nome.split(".").at(-1)] ?? "application/octet-stream").end(cache.get(chave));
+@@ -123,8 +129,12 @@
+       }
+       return rota.continue();
+     });
++    if (etapa === "tempo" && !rtx) {
++      const cdp = await pagina.context().newCDPSession(pagina);
++      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
++    }
+     if (cena === "f52") await pagina.addInitScript(f52.instalarRelogio, true);
+-    await pagina.addInitScript(relogio, { custo, instalarRAF: cena !== "f52" && cena !== "tempo-worker" });
++    await pagina.addInitScript(relogio, { custo, instalarRAF: cena !== "f52" && !["tempo-worker", "tempo-preparo"].includes(cena) });
+     await pagina.goto(url + "/" + id + "/index.html" + (worker ? "?worker=1" : ""));
+     await pagina.evaluate(async () => {
+       await document.fonts.ready;
+@@ -145,6 +155,8 @@
+       }, gesto);
+     } else if (cena === "tempo-fluxo") {
+       return await pagina.evaluate(medirFluxo, gesto);
++    } else if (cena === "tempo-preparo") {
++      return await pagina.evaluate(medirPreparo);
+     } else if (cena === "tempo-desenho") {
+       return await pagina.evaluate(medirDesenho);
+     } else if (cena === "tempo-worker") {
+@@ -212,11 +224,14 @@
+   assert(processos.some(p => p.type.toLowerCase() === "browser"));
+   for (const { id } of processos) {
+     assert(readFileSync(`/proc/${id}/cgroup`, "utf8").includes("/" + escopo + ".scope"));
+-    assert.match(readFileSync(`/proc/${id}/status`, "utf8"), /^Cpus_allowed_list:\s+4-11$/m);
+-  }
+-  anotar({ tipo: "perfil", base: orig, canvas, raster, renderer, limite, cpus: "4-11", chromium: browser.version() });
++    assert.match(readFileSync(`/proc/${id}/status`, "utf8"), new RegExp("^Cpus_allowed_list:\\s+" + process.env.R5_CPUS + "$", "m"));
++  }
++  anotar({ tipo: "perfil", base: orig, canvas, raster, renderer, limite, cpus: process.env.R5_CPUS, chromium: browser.version() });
+   if (etapa === "tempo") {
+-    const ensaios = [
++    const ensaios = process.env.R5B_REF ? [
++      ["arrasto", "tempo-editor", "peca"],
++      ["preparo", "tempo-preparo", "abrir"],
++    ] : [
+       ["ima-editor", "tempo-editor", "peca"],
+       ["editor-setas", "tempo-editor", "peca"],
+       ["editor-conexoes-visiveis", "tempo-editor", "camera"],
+@@ -233,7 +248,7 @@
+         const ordem = par === 2 ? ["B", "A2", "A"] : ["A", "A2", "B"];
+         const resultados = {};
+         try {
+-          for (const lado of ordem) resultados[lado] = await tomar(lado === "B" ? nome : "base", caso, lado === "B" && nome === "worker-testar");
++          for (const lado of ordem) resultados[lado] = await tomar(lado === "B" ? process.env.R5B_REF ? "integrada" : nome : "base", caso, lado === "B" && nome === "worker-testar");
+           anotar({ tipo: "tempo", nome, par, resultados, carga: loadavg() });
+         } catch (e) {
+           anotar({ tipo: "erro-tempo", nome, par, erro: e.stack });
+@@ -259,20 +274,23 @@
+       const controle = controles.every(tomada => tomada.length === a.length && tomada.every((q, i) =>
+         estado(q) === estado(a[i]) && (imagem(q) === imagem(a[i]) || (elegivel && i === 0))));
+       for (const nome of candidatas) {
+-        for (const worker of nome === "worker-testar" ? [true, false] : [false]) {
++        for (const worker of ["worker-testar", "integrada"].includes(nome) && ["portas", "f52", "abertura"].includes(caso.cena) ? [true, false] : [false]) {
+           try {
+             const b = await tomar(nome, caso, worker);
+             assert.equal(b.length, a.length);
+             const rgba = b.flatMap((q, i) => controles.some(r => imagem(r[i]) === imagem(q)) ? [] : [i]);
+             const estados = b.flatMap((q, i) => estado(a[i]) === estado(q) ? [] : [i]);
++            if (!controle || rgba.length || estados.length) process.exitCode = 1;
+             anotar({ tipo: "prova", caso: campo, nome, sha: versoes.get(nome), worker, controle, quadros: b.length,
+               instaveis, rgba, estados, controles: controles.map(r => r.map(imagem)), quadrosB: b.map(imagem) });
+           } catch (e) {
+-            anotar({ tipo: "erro", caso: campo, nome, worker, erro: e.stack });
++            process.exitCode = 1;
++      anotar({ tipo: "erro", caso: campo, nome, worker, erro: e.stack });
+           }
+         }
+       }
+     } catch (e) {
++      process.exitCode = 1;
+       anotar({ tipo: "erro", caso: campo, nomes: candidatas, erro: e.stack });
+     }
+   }
+--- a/iframes/testar.mjs
++++ b/iframes/testar.mjs
+@@ -37,7 +37,7 @@
+ await new Promise(resolve => servidor.listen(0, '127.0.0.1', resolve));
+ const url = `http://127.0.0.1:${servidor.address().port}${urlBase}`;
+
+-async function comparar({ passo, agora, cortar }) {
++async function comparar({ passo, agora, cortar, seguir }) {
+   const lados = [...document.querySelectorAll('iframe')].map(el => el.contentWindow);
+   const capturas = [];
+   for (const w of lados) {
+@@ -56,8 +56,13 @@
+     } else {
+       if (teste.motor) { const espera = teste.motor.avancar(); if (espera && !await espera) throw Error('Worker não avançou'); }
+       else fisica.passo(sim);
+-      if (passo >= 4 && passo <= 8) teste.cam.zoom *= 1.15;
+-      if (passo >= 7) { teste.cam.x += 21.375; teste.cam.y -= 10.625; }
++      if (seguir) {
++        const alvo = sim.bolinhas.find(b => b.viva) || sim.bolinhas[0];
++        teste.cam.x = alvo.x; teste.cam.y = alvo.y; teste.cam.zoom = 0.45;
++      } else {
++        if (passo >= 4 && passo <= 8) teste.cam.zoom *= 1.15;
++        if (passo >= 7) { teste.cam.x += 21.375; teste.cam.y -= 10.625; }
++      }
+     }
+     teste.pausado = true; teste.acumulado = fisica.PASSO * 0.375; teste.ultimo = agora;
+     w.performance.now = () => agora;
+@@ -97,7 +102,7 @@
+       assert.match(renderer, gpu ? /NVIDIA/i : /SwiftShader/i);
+       const memoryMax = execFileSync('systemctl', ['--user', 'show', `${nome}-${id}.scope`, '-p', 'MemoryMax', '--value'], { encoding: 'utf8' }).trim();
+       assert.equal(memoryMax, '4294967296');
+-      for (const pista of ['cima4']) for (const modo of ['simples', '3d']) for (const worker of [false, true]) for (const queda of [false, true]) {
++      for (const pista of ['cima4']) for (const modo of ['simples', '3d']) for (const worker of [false, true]) for (const queda of [false, true]) for (const seguir of [false, true]) {
+         const pagina = await navegador.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: dpr });
+         const erros = [];
+         const tomadas = [];
+@@ -138,16 +143,16 @@
+           const workerAtivo = await pagina.evaluate(() => [...document.querySelectorAll('iframe')].map(q => !!q.contentWindow.testeDoEditor.motor));
+           assert.deepEqual(workerAtivo, [false, worker]);
+           for (let i = 0; i < 16; i++) {
+-            tomadas.push(await pagina.evaluate(comparar, { passo: i, agora: 2000 + i * 1000 / 60, cortar: queda && i === 10 }));
++            tomadas.push(await pagina.evaluate(comparar, { passo: i, agora: 2000 + i * 1000 / 60, cortar: queda && i === 10, seguir }));
+           }
+           assert.deepEqual(erros, []);
+         } finally {
+           appendFileSync(saida, JSON.stringify({ ref, perfil, dpr, canvas, raster, renderer, chromium: navegador.version(),
+-            memoryMax, cpus, pista, modo, worker, queda, erros, tomadas }) + '\n');
++            memoryMax, cpus, pista, modo, worker, queda, seguir, erros, tomadas }) + '\n');
+           await pagina.close();
+         }
+         assert.equal(tomadas.length, 16);
+-        assert(tomadas.every(t => t.pixels === 0 && t.poseIgual), `${perfil}-${dpr} ${pista}/${modo}`);
++        if (!tomadas.every(t => t.pixels === 0 && t.poseIgual)) process.exitCode = 1;
+       }
+     } finally { await navegador.close(); }
+   }
