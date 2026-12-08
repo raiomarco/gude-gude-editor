@@ -1,0 +1,28 @@
+--- medir.mjs
++++ medir.mjs
+@@ -78,7 +78,7 @@
+ const casos = [];
+ for (const [w, h] of tamanhos) for (const pista of ["cima4", "tudo-caro"]) {
+   for (const queda of [false, true]) {
+-    for (const dpr of ["prova", "pixel"].includes(modo) ? dprs : [1]) {
++    for (const dpr of ["prova", "pixel", "abertura"].includes(modo) ? dprs : [1]) {
+       const nome = [pista, queda ? "queda" : "normal", dpr].join("-");
+       if (!filtro || new RegExp(filtro).test(nome)) casos.push({ pista, queda, dpr, nome, w, h });
+     }
+@@ -311,7 +311,15 @@
+   assert.equal(memory, "4294967296");
+   emitir({ tipo: "ambiente", taxa, canvas, raster, renderer, memory, base, v27, candidata, alternativas,
+     cpus: process.env.F75_CPUS, cpuNode: 28, chromium: browser.version(), node: process.version, data: new Date().toISOString() });
+-  if (modo === "perfil") {
++  if (modo === "abertura") {
++    for (const caso of casos) for (let tomada = 1; tomada <= 12; tomada++) {
++      const ids = tomada % 2 ? ["v27", "base", "candidata"] : ["candidata", "base", "v27"];
++      for (const id of ids) {
++        const abertura = await emPagina(browser, id, caso, null, true);
++        emitir({ tipo: "abertura", caso, tomada, id, ref: copias[id], ...abertura });
++      }
++    }
++  } else if (modo === "perfil") {
+     for (const caso of casos) emitir({ tipo: "tomada", caso, ...await emPagina(browser, "base", caso, janela) });
+   } else if (modo === "janela") {
+     assert(candidata);
