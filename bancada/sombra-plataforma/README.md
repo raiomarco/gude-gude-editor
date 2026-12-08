@@ -59,6 +59,8 @@ A Tudo Caro com cortes na RTX repetiu os 900 quadros das dez combinações de ta
 
 A revisão com limite de área (`1fd1c5f`) repetiu os 1.800 quadros com cortes em cada raster, com RGBA, assinatura, poses e agenda de cortes idênticos. Na primeira tomada da RTX a abertura em modo Simples da Tudo Caro em 911 × 697 e DPR 2 produziu o hash `06fc2e39…`, enquanto o controle histórico tinha `f8b66c82…`. O quadro precede a criação do desenho 3D e todos os 90 quadros 3D do caso coincidiram. Em seguida, as 36 aberturas isoladas produziram `f8b66c82…`, com 12 tomadas em cada versão (`0741412`, `3d3cd1d` e `1fd1c5f`). [Revisão final em software](evidencias/prova-area-b-queda.jsonl.gz) · [Revisão final na RTX](evidencias/prova-area-rtx-queda.jsonl.gz) · [Repetições da abertura](evidencias/aberturas-tudo-caro.jsonl.gz)
 
+Os controles sem cortes da revisão final repetiram outros 1.500 quadros em cada raster, com as 40 aberturas iguais. A matriz somou **6.600 quadros 3D idênticos em RGBA e física**, 3.300 em software e 3.300 na RTX. [Controles em software](evidencias/prova-area-b-normal.jsonl.gz) · [Controles na RTX](evidencias/prova-area-rtx-normal.jsonl.gz) · [Resumo da matriz](evidencias/prova-area-resumo.jsonl)
+
 ## Desempenho com cortes
 
 As duas pistas rodam com 1.000 bolinhas, câmera seguindo, 1.280 × 720 CSS, DPR 1 e `?worker=1`. O perfil B usa CPU a 4× e o C a 6×, ambos em software. O ganho é a mediana dos cinco deltas relativos à média dos dois controles de cada par. O A/A máximo é a maior diferença relativa observada entre esses controles.
