@@ -51,6 +51,12 @@ elif [[ $1 == prova || $1 == retomada ]]; then
   for dpr in 1 2; do
     rodar "$perfil" "r5-$rotulo-$perfil-$dpr.jsonl" "$pasta/bancada/rodada-v2.9/pixels.mjs" "$perfil_r5" "$dpr" || falhou=1
   done
+elif [[ $1 == paredes ]]; then
+  export R5B_REF=$2
+  rodar b "r5-paredes-b-2.jsonl" "$pasta/bancada/rodada-v2.9/pixels.mjs" software 2 'f52/cima1|abertura'
+  export F73_DPRS=2 F73_TAMANHOS=1280x720,320x239,585x464,911x697,1920x1080
+  export F73_REPRODUCOES_V27=2 F73_IDS_ABERTURA=v27,candidata
+  rodar b "abertura-paredes-b.jsonl" "$pasta/3d/medir.mjs" abertura b "$2" normal
 elif [[ $1 == iframes ]]; then
   export F45_TEMP="$pasta"
   for perfil in rtx b; do

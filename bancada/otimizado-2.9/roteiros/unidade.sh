@@ -8,7 +8,7 @@ fila="$HOME/liderancas/carga.tsv"
 chave="gude-r5b-$modo-$$"
 registrar() {
   flock -x 9
-  awk 'NR == 1 { exit ($1 > 60) }' /proc/loadavg || exit 61
+  awk 'NR == 1 { exit ($1 > 60) }' /proc/loadavg || return 61
   while read -r pid; do
     if kill -0 "$pid" 2>/dev/null; then
       echo "Outra unidade GUDE está ativa ($pid)." >&2
