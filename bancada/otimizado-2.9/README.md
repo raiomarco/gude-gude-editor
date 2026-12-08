@@ -1,6 +1,6 @@
 # A v2.9 otimizada preservou os 44 casos de física
 
-A integração foi feita no surge em 07/12/2026 sobre `a174470`, com os resultados abaixo por SHA. O aplicativo passou nos 44 casos de física e nos 8.760 quadros da bancada, somando a matriz 3D e as fitas complementares. A página e a medição seguem na bancada.
+A integração foi feita no surge em 07/12/2026 sobre `a174470`, com os resultados abaixo por SHA. O aplicativo passou nos 44 casos de física e nos 8.760 quadros da bancada, somando a matriz 3D e as fitas complementares. A página também passou. A medição segue na bancada.
 
 | Entrega | Branch | Base |
 | --- | --- | --- |
@@ -29,6 +29,20 @@ A integração foi feita no surge em 07/12/2026 sobre `a174470`, com os resultad
 ## Página
 
 A raiz mantém o comparador. `/original/` usa `a174470` com o gancho da demo em `externo.js`. `/otimizado/` usa a árvore otimizada com os ganchos da demo no Testar e nos dois módulos do Worker. Os demais arquivos dos dois lados batem byte a byte com suas respectivas árvores.
+
+| Prova | RTX DPR 1 | RTX DPR 2 | Software DPR 1 | Software DPR 2 |
+| --- | ---: | ---: | ---: | ---: |
+| Testar nos iframes, câmera parada com zoom e arrasto | 128/128 | 128/128 | 128/128 | 128/128 |
+| Testar nos iframes, câmera seguindo | 128/128 | 128/128 | 128/128 | 128/128 |
+| Fitas de editor e carregamento | 186/186 | 186/186 | 186/186 | 186/186 |
+| Abertura e corrida 3D nos dois endpoints | 300/300 | 300/300 | 300/300 | 300/300 |
+
+Os iframes cobriram Simples e 3D, com e sem Worker e com e sem queda. As aberturas e a corrida 3D usaram 585 × 464 e 1280 × 720 CSS, com cinco tomadas do original para cada primeiro quadro. Os ensaios separados da página em RTX deram assinaturas iguais no passo 420 em Simples e 3D. No modo ao vivo, coincidiram no passo 60.
+
+[Iframes em RTX](iframes-rtx.jsonl.gz) · [Iframes em software](iframes-b.jsonl.gz) · [Aberturas em RTX](f73-pagina-rtx.jsonl.gz) · [Aberturas em software](f73-pagina-b.jsonl.gz) · [Fluxo real da demo](pages-smoke.jsonl.gz)
+
+[Editor RTX DPR 1](r5-pagina-rtx-1.jsonl.gz) · [Editor RTX DPR 2](r5-pagina-rtx-2.jsonl.gz) · [Editor software DPR 1](r5-pagina-b-1.jsonl.gz) · [Editor software DPR 2](r5-pagina-b-2.jsonl.gz)
+
 
 ## Reprodução
 
