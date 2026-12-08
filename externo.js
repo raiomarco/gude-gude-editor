@@ -727,7 +727,9 @@ function desenharSimples(sim, fracao, dpr, agora, cam = teste.cam) {
   else {
     const minimo = 1.5 / cam.zoom;
     let traco = caminhos.paredes;
-    if (p.paredes.length >= 400 && h > 0 && Number.isFinite(z) && z > 0 && usaRasterDeCobertura(tela.ownerDocument)) {
+    // Em DPR alto, o raster em software pode mudar pixels ao traçar só
+    // uma faixa. A prova em DPR 1 confirmou a mesma cobertura.
+    if (dpr === 1 && p.paredes.length >= 400 && h > 0 && Number.isFinite(z) && z > 0 && usaRasterDeCobertura(tela.ownerDocument)) {
       // Mesmo fora da tela, segmentos próximos podem afetar a cobertura do traço.
       const folga = Math.max(10, minimo) / 2 + 2048 / z;
       traco = tracoDeParedesNaFaixa(p, traco, -ty / z - folga, (h - ty) / z + folga);
