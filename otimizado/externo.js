@@ -528,7 +528,6 @@ function medirLentidao(ms) {
 function desenharQuadroDoTeste(agora) {
   if (!teste.sim) {   // (a física ainda carregando: só a pista, sem bolinhas)
     if (teste.pista) {
-      if (teste.pista.paredes.length >= 400) usaRasterDeCobertura(tela.ownerDocument);
       const dpr = Math.min(2, window.devicePixelRatio || 1); desenharSimples(SIM_VAZIO, 0, dpr, agora); desenharBandeirasDoTeste(SIM_VAZIO, dpr); }
     return;
   }
@@ -687,7 +686,7 @@ function desenharSimples(sim, fracao, dpr, agora, cam = teste.cam) {
   const p = teste.pista, paleta = paletaDoTema(p.tema), z = cam.zoom * dpr, w = tela.width, h = tela.height;
   const tx = w / 2 - cam.x * z, ty = h / 2 - cam.y * z;
   const caminhos = caminhosDaPista(p), camadas = camadasDoTeste(p, paleta, p.tema, cam.zoom, dpr, agora, teste.aberturaDaCamada);
-  const base = prepararBaseFixa(ctx, p, paleta, camadas, z, tx, ty);
+  const base = sim === SIM_VAZIO ? null : prepararBaseFixa(ctx, p, paleta, camadas, z, tx, ty);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
   if (base) {
@@ -734,7 +733,7 @@ function desenharSimples(sim, fracao, dpr, agora, cam = teste.cam) {
     let traco = caminhos.paredes;
     // Em DPR alto, o raster em software pode mudar pixels ao traçar só
     // uma faixa. A prova em DPR 1 confirmou a mesma cobertura.
-    if (dpr === 1 && p.paredes.length >= 400 && h > 0 && Number.isFinite(z) && z > 0 && usaRasterDeCobertura(tela.ownerDocument)) {
+    if (sim !== SIM_VAZIO && dpr === 1 && p.paredes.length >= 400 && h > 0 && Number.isFinite(z) && z > 0 && usaRasterDeCobertura(tela.ownerDocument)) {
       // Mesmo fora da tela, segmentos próximos podem afetar a cobertura do traço.
       const folga = Math.max(10, minimo) / 2 + 2048 / z;
       traco = tracoDeParedesNaFaixa(p, traco, -ty / z - folga, (h - ty) / z + folga);

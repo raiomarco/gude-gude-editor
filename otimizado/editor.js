@@ -3118,17 +3118,37 @@ function caminhoDoObstaculo(o) {
   caminho.closePath();
   return caminho;
 }
-export function caminhosDaPista(p) {
+function juntarCaminhosDoArrasto(geometrias, acrescentar, trechos) {
+  const caminho = new Path2D(), tamanho = 64;
+  for (let inicio = 0, i = 0; inicio < geometrias.length; inicio += tamanho, i++) {
+    const fim = Math.min(inicio + tamanho, geometrias.length);
+    let trecho = trechos[i];
+    if (!trecho || trecho.geometrias.length !== fim - inicio ||
+        trecho.geometrias.some((g, j) => g !== geometrias[inicio + j])) {
+      const partes = geometrias.slice(inicio, fim), traco = new Path2D();
+      for (const g of partes) acrescentar(traco, g);
+      trecho = trechos[i] = { geometrias: partes, traco };
+    }
+    caminho.addPath(trecho.traco);
+  }
+  trechos.length = Math.ceil(geometrias.length / tamanho);
+  return caminho;
+}
+function comporCaminho(geometrias, acrescentar, trechos) {
+  if (trechos) return juntarCaminhosDoArrasto(geometrias, acrescentar, trechos);
+  const caminho = new Path2D();
+  for (const g of geometrias) acrescentar(caminho, g);
+  return caminho;
+}
+export function caminhosDaPista(p, cache) {
   let c = caminhosGuardados.get(p);
   if (c) return c;
-  const pisos = new Path2D();
   // (todos no MESMO sentido — 02/12, ENCONTRO DE PISTAS: pisos de sentidos
   // contrários se sobrepondo se anulavam no preenchimento e ficava um buraco)
-  for (const q of p.pisos) porPiso(pisos, q);
+  const pisos = comporCaminho(p.pisos, porPiso, cache?.pisos);
   // (os obstáculos, cada um no seu caminho, como antes: um preenchimento por obstáculo)
   const obstaculos = p.obstaculos.map(caminhoDoObstaculo);
-  const paredes = new Path2D();
-  for (const parede of p.paredes) porParede(paredes, parede);
+  const paredes = comporCaminho(p.paredes, porParede, cache?.paredes);
   const postes = new Path2D();
   for (const poste of p.postes) porPoste(postes, poste);
   c = { pisos, obstaculos, paredes, postes };
@@ -3315,8 +3335,12 @@ function quadro(agora = performance.now()) {
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     // (o chão e as paredes vêm PRONTOS — ver camadasDaPista: 03/12, editor leve)
     const camadas = camadasDaPista(p, paleta, agora);
+    // A montagem devolve as mesmas referências para os pisos e as paredes que
+    // não mudaram. Os trechos continuam num único preenchimento e traço.
+    const cache = arraste?.formasParadas ? (arraste.caminhos ??= { pisos: [], paredes: [] }) : null;
+    const caminhos = camadas ? null : caminhosDaPista(p, cache);
     if (camadas) ctx.drawImage(camadas.chao, camadas.x, camadas.y, camadas.w, camadas.h);
-    else desenharChaoDaPista(ctx, caminhosDaPista(p), paleta);
+    else desenharChaoDaPista(ctx, caminhos, paleta);
     if (p.vistaDaLargada) { /* (a caixa da largada já é piso) */ }
     const destacar = (id, cor, linha) => {
       const b = infoDe(id);
@@ -3352,7 +3376,7 @@ function quadro(agora = performance.now()) {
       ctx.restore();
     }
     if (camadas) ctx.drawImage(camadas.paredes, camadas.x, camadas.y, camadas.w, camadas.h);
-    else desenharParedesDaPista(ctx, caminhosDaPista(p), paleta, minimo);
+    else desenharParedesDaPista(ctx, caminhos, paleta, minimo);
     // BUMPER e CAIXA (com a área dos pedaços tracejada)
     desenharSoltosSimples(ctx, p, paleta, cam.zoom, true);
     desenharPortaisSimples(ctx, p, cam.zoom, segundos, arraste && arraste.juntarCom != null ? arraste.juntarCom : null);
