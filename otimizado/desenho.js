@@ -761,13 +761,22 @@ const PINTA = new Set(["fill", "stroke", "fillRect", "strokeRect", "clearRect", 
                        "beginPath", "moveTo", "lineTo", "arc", "arcTo", "closePath", "rect", "roundRect", "ellipse", "bezierCurveTo", "quadraticCurveTo"]);
 const pinceisCegos = new WeakMap();
 function pincelCego(ctx) {
-  if (!pinceisCegos.has(ctx)) pinceisCegos.set(ctx, new Proxy(ctx, {
-    get: (alvo, nome) => {
-      const valor = alvo[nome];
-      return typeof valor === "function" ? (PINTA.has(nome) ? () => {} : valor.bind(alvo)) : valor;
-    },
-    set: (alvo, nome, valor) => { alvo[nome] = valor; return true; },
-  }));
+  if (!pinceisCegos.has(ctx)) {
+    const nada = () => {}, salvo = {
+      canvas: ctx.canvas,
+      save: () => ctx.save(), restore: () => ctx.restore(), translate: (x, y) => ctx.translate(x, y),
+      rotate: (a) => ctx.rotate(a), scale: (x, y) => ctx.scale(x, y), transform: (a, b, c, d, e, f) => ctx.transform(a, b, c, d, e, f),
+      getTransform: () => ctx.getTransform(),
+      createRadialGradient: (...args) => ctx.createRadialGradient(...args),
+      createLinearGradient: (...args) => ctx.createLinearGradient(...args),
+      createPattern: (...args) => ctx.createPattern(...args),
+    };
+    for (const m of PINTA) salvo[m] = nada;
+    for (const k of ["fillStyle", "strokeStyle", "lineWidth", "lineCap", "lineJoin", "globalAlpha"]) {
+      Object.defineProperty(salvo, k, { get: () => ctx[k], set: (v) => { ctx[k] = v; } });
+    }
+    pinceisCegos.set(ctx, salvo);
+  }
   return pinceisCegos.get(ctx);
 }
 function recorteDaTela(d, vis) {
@@ -1123,7 +1132,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     for (const v of voando) if (v[0].voo.canhao === c && v[1] * lx + v[2] * ly <= limite) { desenharVoando(...v); jaDesenhadas.add(v[0]); }
     // As bolinhas ainda usam a transformação do canhão. O corpo fora
     // da tela não precisa ajustar o pincel, pois o restore já encerra o grupo.
-    if (!naTela && d.rasterDeCobertura) { pincel.restore(); continue; }
+    if (!naTela) { pincel.restore(); continue; }
     // (as bolinhas da esteira que estão ENTRANDO: o canhão as desenha de novo
     // dentro da abertura — pedido do usuário, 30/11: pareciam passar por baixo)
     const dentro = (g, ok) => {
