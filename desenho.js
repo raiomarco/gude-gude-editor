@@ -786,6 +786,7 @@ export function liberarDesenho(d) {
   for (const m of [d.ladrilhos, d.ladrilhosFixos, d.atlasPorZoom, d.pisosDosLadrilhos]) if (m) { for (const t of m.values()) zerar(t.canvas); m.clear(); }
   for (const l of [d.telasLivres, d.telasSaindo]) if (l) { for (const c of l) zerar(c); l.length = 0; }
   for (const camada of [d.sombraDaPlataforma, d.sombrasDoPiso, d.sombraDeContato, d.atlas]) if (camada) zerar(camada.canvas);
+  if (d.sombraDaPlataforma?.mascara) zerar(d.sombraDaPlataforma.mascara);
   if (d.fotos) { for (const f of d.fotos.values()) zerar(f && f.canvas); d.fotos.clear(); }
   if (d.topos) {
     for (const topo of d.topos.values()) { if (topo.close) topo.close(); else zerar(topo); }
@@ -1701,28 +1702,74 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
     const g = sp.canvas.getContext("2d"), s = sp.canvas.width / sp.w, L = d.L;
     const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera;
     const raio = 8 + v.plataforma * 0.35;
+    const desvio = (raio * s).toFixed(2);
+    const filtro = `blur(${desvio}px)`;
+    const doBloco = d.pisos.filter((_, i) => P.blocoDoPiso[i] === id);
     g.save();
     if (usaRasterDeCobertura(sp.canvas.ownerDocument)) {
-      // Conserva a origem e a folga do borrado. O recorte muda a resposta
-      // de outros rasters, que continuam com a camada inteira.
       const margem = Math.ceil((Math.max(BEIRADA, raio * 1.5) + raio * 6) * s) + 2;
-      const x = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
-      const y = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
+      const x2 = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
+      const y2 = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
+      // A máscara foi validada até o desvio de 1,53 px na camada.
+      const desvioEmPixels = Number(desvio);
+      const { width, height } = sp.canvas;
+      const larguraOriginal = Math.max(0, x2), alturaOriginal = Math.max(0, y2);
+      const areaOriginal = Math.min(width, larguraOriginal) * Math.min(height, alturaOriginal);
+      // O caminho original é mais barato quando o recorte já é pequeno.
+      if (desvioEmPixels >= 0 && desvioEmPixels <= 1.53 && areaOriginal >= width * height / 10) {
+        const x1 = Math.max(0, Math.floor((c.x1 + ox - sp.x0) * s) - margem);
+        const y1 = Math.max(0, Math.floor((c.y1 + oy - sp.y0) * s) - margem);
+        apagarSombraComMascara(sp, g, doBloco, { x1, y1, x2, y2, s, ox, oy, raio, filtro });
+        g.restore();
+        return;
+      }
       const recorte = new Path2D();
-      recorte.rect(0, 0, Math.max(0, x), Math.max(0, y));
+      recorte.rect(0, 0, larguraOriginal, alturaOriginal);
       g.resetTransform();
       g.clip(recorte);
     }
     g.setTransform(s, 0, 0, s, -sp.x0 * s, -sp.y0 * s);
     g.globalCompositeOperation = "destination-out";
-    g.filter = `blur(${(raio * s).toFixed(2)}px)`;
+    g.filter = filtro;
     g.translate(ox, oy);
-    // (com uma borda grossa: o borrado da sombra vai além do chão, e apagar só o
-    // chão borrado deixava um resto na beirada)
-    const doBloco = d.pisos.filter((_, i) => P.blocoDoPiso[i] === id);
+    // A borda grossa apaga também o borrado que passa da beirada do chão.
     encherPiso(g, doBloco, "#000");
     caminhoDosPisos(g, doBloco); g.lineJoin = "round"; g.lineWidth = raio * 3; g.strokeStyle = "#000"; g.stroke();
     g.restore();
+  }
+}
+
+function apagarSombraComMascara(sp, g, pisos, { x1, y1, x2, y2, s, ox, oy, raio, filtro }) {
+  const { width, height } = sp.canvas;
+  const largura = Math.min(x2, width) - x1, altura = Math.min(y2, height) - y1;
+  if (largura <= 0 || altura <= 0) return;
+  const mascara = sp.mascara ??= camadaBranca(null, width, height);
+  const m = mascara.getContext("2d");
+  // A máscara rasteriza a geometria com a origem do canvas inteiro.
+  // O recorte pequeno entra depois, no borrado da cópia em pixels inteiros.
+  const recorteOriginal = new Path2D();
+  recorteOriginal.rect(0, 0, x2, y2);
+  const recorteLocal = new Path2D();
+  recorteLocal.rect(x1, y1, largura, altura);
+  g.resetTransform();
+  g.clip(recorteLocal);
+  g.globalCompositeOperation = "destination-out";
+  g.filter = filtro;
+  g.imageSmoothingEnabled = false;
+  for (const larguraDoTraco of [0, BEIRADA * 2, raio * 3]) {
+    m.save();
+    m.clearRect(0, 0, width, height);
+    m.clip(recorteOriginal);
+    m.setTransform(s, 0, 0, s, -sp.x0 * s, -sp.y0 * s);
+    m.translate(ox, oy);
+    caminhoDosPisos(m, pisos);
+    if (larguraDoTraco) {
+      m.lineJoin = m.lineCap = "round";
+      m.lineWidth = larguraDoTraco;
+      m.stroke();
+    } else m.fill();
+    m.restore();
+    g.drawImage(mascara, x1, y1, largura, altura, x1, y1, largura, altura);
   }
 }
 // a bolinha caiu porque o chão dela sumiu (QUEDA DE BLOCOS)? então cai por baixo de tudo
