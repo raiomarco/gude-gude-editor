@@ -184,9 +184,31 @@ function pontasSoltas(todas) {
 // cortava reto a sombra na divisa entre dois blocos.)
 const ALCANCE_DA_SOMBRA = 48;
 let camadaDasPontas = null;
+function lotearPontas(linhasComPontas, escala) {
+  const folga = 4 / escala, margemDaRampa = ALCANCE_DA_SOMBRA * 2 + folga, margemDaPonta = FADE_ANTES + 20 + folga;
+  const lotes = [];
+  for (const linhaComPontas of linhasComPontas) {
+    const [grupos, pontas] = linhaComPontas;
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    const incluir = (x, y, margem) => {
+      x1 = Math.min(x1, x - margem); y1 = Math.min(y1, y - margem);
+      x2 = Math.max(x2, x + margem); y2 = Math.max(y2, y + margem);
+    };
+    for (const [, linhas] of grupos) for (const linha of linhas) for (const [x, y] of linha) incluir(x, y, margemDaRampa);
+    for (const [[x, y]] of pontas) incluir(x, y, margemDaPonta);
+    let lote = lotes.find(({ limites }) => !limites.some(o => x1 <= o.x2 && x2 >= o.x1 && y1 <= o.y2 && y2 >= o.y1));
+    if (!lote) {
+      lote = { linhas: [], limites: [] };
+      lotes.push(lote);
+    }
+    lote.linhas.push(linhaComPontas);
+    lote.limites.push({ x1, y1, x2, y2 });
+  }
+  return lotes.map(({ linhas }) => linhas);
+}
 // Os caminhos correntes e a ordem da composição da v2.7 preservam o RGBA
 // da rampa quando o Chromium amplia os ladrilhos auxiliares na RTX.
-function desenharRampa(ctx, pista, indices, pisos) {
+function desenharRampa(ctx, pista, indices, pisos, podeLotear) {
   if (!indices.length) return;
   // PONTA DA PAREDE (28/11, o usuário viu uma "sombra estranha" na entrada
   // das pontes): com a ponta redonda inteira, onde a parede ACABA (o chão
@@ -352,16 +374,21 @@ function desenharRampa(ctx, pista, indices, pisos) {
     g.restore();
   };
   for (const [lado, linhas, fechada] of emPedacos(grupos)) desenharPedaco(g, lado, linhas, fechada);
-  for (const [gruposDaLinha, soltas] of queEsmaecem) {
+  // Em software, linhas com rampas e degradês separados
+  // compartilham a camada. Na GPU, mantém uma composição por linha.
+  const lotes = podeLotear ? lotearPontas(queEsmaecem, T.a) : queEsmaecem.map(linha => [linha]);
+  for (const lote of lotes) {
     const h = camadaLimpa();
-    for (const [lado, linhas, fechada] of emPedacos(gruposDaLinha)) desenharPedaco(h, lado, linhas, fechada);
-    // o degradê: branco (sem sombra) chegando aos poucos até a ponta
-    h.globalCompositeOperation = "source-over";
-    for (const [[x, y], [ux, uy]] of soltas) {
-      const grad = h.createLinearGradient(x - ux * FADE_ANTES, y - uy * FADE_ANTES, x + ux * FADE_DEPOIS, y + uy * FADE_DEPOIS);
-      grad.addColorStop(0, "rgba(255, 255, 255, 0)"); grad.addColorStop(0.55, "rgba(255, 255, 255, 0.45)"); grad.addColorStop(1, "rgba(255, 255, 255, 1)");
-      h.fillStyle = grad;
-      h.beginPath(); h.arc(x, y, FADE_ANTES + 20, 0, Math.PI * 2); h.fill();
+    for (const [gruposDaLinha, soltas] of lote) {
+      for (const [lado, linhas, fechada] of emPedacos(gruposDaLinha)) desenharPedaco(h, lado, linhas, fechada);
+      // o degradê: branco (sem sombra) chegando aos poucos até a ponta
+      h.globalCompositeOperation = "source-over";
+      for (const [[x, y], [ux, uy]] of soltas) {
+        const grad = h.createLinearGradient(x - ux * FADE_ANTES, y - uy * FADE_ANTES, x + ux * FADE_DEPOIS, y + uy * FADE_DEPOIS);
+        grad.addColorStop(0, "rgba(255, 255, 255, 0)"); grad.addColorStop(0.55, "rgba(255, 255, 255, 0.45)"); grad.addColorStop(1, "rgba(255, 255, 255, 1)");
+        h.fillStyle = grad;
+        h.beginPath(); h.arc(x, y, FADE_ANTES + 20, 0, Math.PI * 2); h.fill();
+      }
     }
     g.save();
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "darken";
@@ -1613,7 +1640,7 @@ function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDoPiso) {
     if (fora || so !== undefined) ctx.restore();
   }
   // A rampa junto das paredes (o chão escurecendo até a parede)
-  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos);
+  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos, !!cacheDoPiso && d.rasterDeCobertura);
   // FUNIL 3D: a bacia afundando, o buraco e a boca da saída
   if (pista.funis && pista.funis.length && !pula.has("piso")) desenharFunis(ctx, d, janela, alto);
   // A chegada (no piso)
