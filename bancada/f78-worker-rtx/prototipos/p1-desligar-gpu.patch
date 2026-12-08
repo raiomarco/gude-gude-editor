@@ -1,0 +1,26 @@
+From cfb5bee419bc383f3342882769cb32f7c6d8b7af Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Marco=20Antonio=20Leal=20Lob=C3=A3o?=
+ <marco.lobao@raio.tech>
+Date: Tue, 8 Dec 2026 01:00:37 -0300
+Subject: [PATCH] Desliga o Worker opcional fora do raster de software
+
+---
+ externo.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/externo.js b/externo.js
+index 17d4b41..6684644 100644
+--- a/externo.js
++++ b/externo.js
+@@ -233,7 +233,7 @@ async function recomecar(manterCamera = false) {
+   teste.erro = false; teste.lentidao = 0;
+   if (teste.pausouSozinho) { teste.pausouSozinho = false; pausarTeste(false); }   // (a pausa da lentidão não fica para o próximo teste)
+   fecharMotorDoTeste();
+-  if (querWorker && !teste.workerIndisponivel) return recomecarNoWorker(manterCamera, vez);
++  if (querWorker && !teste.workerIndisponivel && usaRasterDeCobertura(tela.ownerDocument)) return recomecarNoWorker(manterCamera, vez);
+   if (!RAPIER) $("teste-largar").disabled = true;   // (até a física chegar)
+   if (!teste.rodando) { teste.rodando = true; pedirQuadroDoTeste(); }   // (a pista já aparece enquanto a física carrega)
+   if (!RAPIER) {
+-- 
+2.56.1
+

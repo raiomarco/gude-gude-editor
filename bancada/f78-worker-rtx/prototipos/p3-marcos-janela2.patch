@@ -1,0 +1,246 @@
+From 65c472c9cf277b0a80b054ff629932b20357f76e Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Marco=20Antonio=20Leal=20Lob=C3=A3o?=
+ <marco.lobao@raio.tech>
+Date: Tue, 8 Dec 2026 01:01:27 -0300
+Subject: [PATCH] =?UTF-8?q?Evita=20reconstruir=20a=20simula=C3=A7=C3=A3o?=
+ =?UTF-8?q?=20nos=20cortes=20do=20Worker?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ teste-no-worker.js |  20 ++++++-
+ teste-worker.js    | 128 +++++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 141 insertions(+), 7 deletions(-)
+
+diff --git a/teste-no-worker.js b/teste-no-worker.js
+index 517dce0..20c0f8d 100644
+--- a/teste-no-worker.js
++++ b/teste-no-worker.js
+@@ -1,7 +1,9 @@
+ // TESTE no worker (03/12): remontar a parte da simulação que o desenho lê.
+ // O Worker transfere os buffers sem copiar. Cada bolinha continua sendo o mesmo
+ // objeto aqui, inclusive a que já cruzou a linha de chegada.
+-const JANELA_DE_PASSOS = 8;
++import { usaRasterDeCobertura } from "./raster.js";
++
++const JANELA_DE_PASSOS = 8, JANELA_ACELERADA = 2;
+ const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino"];
+ 
+ function aplicarRetrato(sim, m) {
+@@ -103,14 +105,27 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
+     portas: (pista.portas || []).map(() => ({ inicio: null, deslize: 0, anterior: 0 })),
+   };
+   const fila = new Map();
++  const emSoftware = typeof document !== "object" || usaRasterDeCobertura(document);
++  const janela = emSoftware ? JANELA_DE_PASSOS : JANELA_ACELERADA;
++  const canal = emSoftware ? null : new MessageChannel();
++  let adiantarAgendado = false;
+   let revisao = 0, pedidoAte = 0, abriu = false, fechou = false;
+   let faltaPasso, pendente;
+   let resolver, rejeitar;
+   const pronto = new Promise((ok, falha) => { resolver = ok; rejeitar = falha; });
++  if (canal) canal.port1.onmessage = () => {
++    adiantarAgendado = false;
++    if (sim.largou) pedir(sim.passos + janela);
++  };
+   const motor = {
+     sim, pronto, esperouEmCorrida: false,
+     adiantar() {
+-      if (sim.largou) pedir(sim.passos + JANELA_DE_PASSOS);
++      if (!sim.largou) return;
++      if (!canal) pedir(sim.passos + janela);
++      else if (!adiantarAgendado && !fechou && !pendente) {
++        adiantarAgendado = true;
++        canal.port2.postMessage(0);
++      }
+     },
+     avancar() {
+       const alvo = sim.passos + 1;
+@@ -143,6 +158,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
+   };
+   function encerrar() {
+     fechou = true;
++    if (canal) { canal.port1.close(); canal.port2.close(); }
+     fila.clear();
+     faltaPasso?.ok(false);
+     pendente?.ok(false);
+diff --git a/teste-worker.js b/teste-worker.js
+index 1289778..7f07c2e 100644
+--- a/teste-worker.js
++++ b/teste-worker.js
+@@ -2,8 +2,35 @@
+ // calcular passos futuros entre quadros.
+ import { assinatura, criarSimulacao, derrubarBlocos, DURACAO_DO_QUIQUE, largar, liberar, passo } from "./fisica.js";
+ 
+-let sim, pista, rapierPronto, pedido, revisao, acoes;
++const PASSO_DO_MARCO_ATIVO = 16, PASSO_DO_MARCO_OCIOSO = 32;
++const LISTAS_SIM = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino", "portadas", "batidas"];
++let sim, pista, rapierPronto, pedido, revisao, acoes, ateAlvo = 0, produzindo = false, marcos = [], temCorte = false;
+ const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, saltos: 0, toquesNoPino: 0 };
++const canal = new MessageChannel();
++
++function agendarPasso() {
++  if (produzindo || !sim || sim.passos >= ateAlvo) return;
++  produzindo = true;
++  canal.port2.postMessage(0);
++}
++
++canal.port1.onmessage = () => {
++  produzindo = false;
++  if (!pedido || !sim || sim.passos >= ateAlvo) return;
++  try {
++    const intervalo = temCorte ? PASSO_DO_MARCO_ATIVO : PASSO_DO_MARCO_OCIOSO;
++    if (sim.largou && sim.passos - (marcos.at(-1)?.passos ?? 0) >= intervalo) {
++      marcos.push(salvarMarco());
++      if (marcos.length > 2) marcos.shift();
++    }
++    passo(sim);
++    retrato("passo");
++    agendarPasso();
++  } catch (erro) {
++    ateAlvo = 0;
++    postMessage({ acao: "falhou", rodada: pedido.rodada, mensagem: String(erro) });
++  }
++};
+ 
+ function retrato(acao, enviarGrade = false, cortou = false) {
+   const tamanho = 7 * sim.bolinhas.length + 2 * sim.rotores.length + sim.caixas.length + sim.bumpers.length +
+@@ -77,9 +104,94 @@ function aplicarAcao(acao) {
+   else derrubarBlocos(sim, new Set(acao.ids));
+ }
+ 
++function salvarMarco() {
++  const fila = sim.celulasPorRefazer;
++  return {
++    passos: sim.passos, tempo: sim.tempo, largou: sim.largou, tempoDaLargada: sim.tempoDaLargada,
++    totalDeChoques: sim.totalDeChoques, faltaApertar: sim.faltaApertar, pecasPertoProntas: sim.pecasPertoProntas,
++    mundo: sim.mundo.takeSnapshot(), porteira: sim.porteira ? sim.porteira.handle : null,
++    pecasEstado: Uint8Array.from(sim.pecas, (p) => (p.ligada ? 1 : 0) | (p.caida ? 2 : 0)),
++    pecasCol: Float64Array.from(sim.pecas, (p) => p.colisor.handle),
++    bolinhas: sim.bolinhas.map((b) => ({
++      ...b, corpo: b.corpo ? b.corpo.handle : null, colisor: b.colisor.handle,
++      chegada: b.chegada && { ...b.chegada }, quique: b.quique && { ...b.quique },
++      tubo: b.tubo && { ...b.tubo }, voo: b.voo && { ...b.voo, livre: b.voo.livre && { ...b.voo.livre } },
++    })),
++    bumpers: Float64Array.from(sim.bumpers, (u) => u.batida),
++    caixas: sim.caixas.map((c) => ({ quebrou: c.quebrou, quem: c.quem, colisor: c.colisor ? c.colisor.handle : null })),
++    pedacos: sim.pedacos.map((p) => ({ ...p, corpo: p.corpo ? p.corpo.handle : null, colisor: p.corpo ? p.colisor.handle : null })),
++    rotores: sim.rotores.map((r) => ({ corpo: r.corpo.handle, angulo: r.angulo, anterior: r.anterior })),
++    botoes: sim.botoes.map((u) => u.apertado),
++    portas: sim.portas.map((p) => ({ corpo: p.corpo.handle, inicio: p.inicio, parou: p.parou, deslize: p.deslize, anterior: p.anterior })),
++    celulas: fila ? { fila: fila.slice(), feitas: sim.celulasFeitas || 0, valores: sim.celulas.valores.slice() } : null,
++    listas: LISTAS_SIM.map((k) => sim[k] ? sim[k].length : -1),
++    choques: sim.choques?.slice(), enviados: { ...enviados },
++  };
++}
++
++function restaurarMarco(m) {
++  sim.mundo.free();
++  const mundo = sim.mundo = sim.RAPIER.World.restoreSnapshot(m.mundo);
++  sim.passos = m.passos; sim.tempo = m.tempo; sim.largou = m.largou; sim.tempoDaLargada = m.tempoDaLargada;
++  sim.totalDeChoques = m.totalDeChoques;
++  if (m.faltaApertar === undefined) delete sim.faltaApertar; else sim.faltaApertar = m.faltaApertar;
++  if (m.pecasPertoProntas === undefined) delete sim.pecasPertoProntas; else sim.pecasPertoProntas = m.pecasPertoProntas;
++  sim.porteira = m.porteira !== null ? mundo.getCollider(m.porteira) : null;
++  for (let i = 0; i < sim.pecas.length; i++) {
++    const p = sim.pecas[i], est = m.pecasEstado[i];
++    p.colisor = mundo.getCollider(m.pecasCol[i]); p.ligada = (est & 1) !== 0;
++    if (est & 2) p.caida = true; else delete p.caida;
++  }
++  for (let i = 0; i < sim.bolinhas.length; i++) {
++    const alvo = sim.bolinhas[i], orig = m.bolinhas[i], col = alvo.colisor;
++    for (const k of Object.keys(alvo)) if (!(k in orig)) delete alvo[k];
++    Object.assign(alvo, orig);
++    alvo.corpo = orig.corpo !== null ? mundo.getRigidBody(orig.corpo) : null;
++    alvo.colisor = orig.corpo !== null ? mundo.getCollider(orig.colisor) : col;
++    if (orig.chegada) alvo.chegada = { ...orig.chegada };
++    if (orig.quique) alvo.quique = { ...orig.quique };
++    if (orig.tubo) alvo.tubo = { ...orig.tubo };
++    if (orig.voo) alvo.voo = { ...orig.voo, livre: orig.voo.livre && { ...orig.voo.livre } };
++  }
++  for (let i = 0; i < sim.bumpers.length; i++) sim.bumpers[i].batida = m.bumpers[i];
++  for (let i = 0; i < sim.caixas.length; i++) {
++    const c = sim.caixas[i], mc = m.caixas[i];
++    c.quebrou = mc.quebrou; if (mc.quem === undefined) delete c.quem; else c.quem = mc.quem;
++    c.colisor = mc.colisor !== null ? mundo.getCollider(mc.colisor) : null;
++  }
++  sim.pedacos = m.pedacos.map((p) => ({
++    ...p, corpo: p.corpo !== null ? mundo.getRigidBody(p.corpo) : null, colisor: p.corpo !== null ? mundo.getCollider(p.colisor) : null,
++  }));
++  for (let i = 0; i < sim.rotores.length; i++) {
++    const r = sim.rotores[i], mr = m.rotores[i];
++    r.corpo = mundo.getRigidBody(mr.corpo); r.angulo = mr.angulo; r.anterior = mr.anterior;
++  }
++  for (let i = 0; i < sim.botoes.length; i++) sim.botoes[i].apertado = m.botoes[i];
++  for (let i = 0; i < sim.portas.length; i++) {
++    const p = sim.portas[i], mp = m.portas[i];
++    p.corpo = mundo.getRigidBody(mp.corpo); p.inicio = mp.inicio;
++    if (mp.parou === undefined) delete p.parou; else p.parou = mp.parou;
++    p.deslize = mp.deslize; p.anterior = mp.anterior;
++  }
++  if (m.celulas) {
++    sim.celulasPorRefazer = m.celulas.fila.slice(); sim.celulasFeitas = m.celulas.feitas;
++    sim.celulas.valores.set(m.celulas.valores);
++  } else { sim.celulasPorRefazer = null; sim.celulasFeitas = 0; }
++  LISTAS_SIM.forEach((k, i) => { if (m.listas[i] < 0) delete sim[k]; else if (sim[k]) sim[k].length = m.listas[i]; });
++  if (m.choques === undefined) delete sim.choques; else sim.choques = m.choques.slice();
++  sim.posicoesDoPasso = -1; sim.pertoDaBoca?.clear();
++  Object.assign(enviados, m.enviados);
++}
++
+ // Um corte interativo vale na fronteira já mostrada. Se a previsão
+ // atravessou essa fronteira, refaz o caminho determinístico até ela.
+ function voltarAoPasso(alvo) {
++  const marco = marcos.findLast((q) => q.passos <= alvo);
++  if (marco) {
++    restaurarMarco(marco);
++    while (sim.passos < alvo) passo(sim);
++    return;
++  }
+   const rapier = sim.RAPIER;
+   liberar(sim);
+   sim = criarSimulacao(rapier, pista, pedido.opcoes);
+@@ -104,7 +216,10 @@ self.onmessage = async ({ data: m }) => {
+       if (sim) liberar(sim);
+       for (const lista of Object.keys(enviados)) enviados[lista] = 0;
+       revisao = 0;
++      ateAlvo = 0;
+       acoes = [];
++      marcos = [];
++      temCorte = false;
+       sim = criarSimulacao(rapier, pista, m.opcoes);
+       retrato("pronto", m.enviarGrade);
+       return;
+@@ -112,14 +227,15 @@ self.onmessage = async ({ data: m }) => {
+     if (!pedido || m.rodada !== pedido.rodada) return;
+     if (m.acao === "liberar") {
+       pedido = null;
++      ateAlvo = 0;
++      marcos = [];
+       if (sim) liberar(sim);
+       sim = null;
+     } else if (m.acao === "produzir" && sim && m.revisao === revisao) {
+-      while (sim.passos < m.ate) {
+-        passo(sim);
+-        retrato("passo");
+-      }
++      ateAlvo = Math.max(ateAlvo, m.ate);
++      agendarPasso();
+     } else if ((m.acao === "largar" || m.acao === "corte") && sim) {
++      ateAlvo = 0;
+       const cortou = m.acao === "corte";
+       const recuou = sim.passos > m.passo;
+       if (recuou) voltarAoPasso(m.passo);
+@@ -127,6 +243,8 @@ self.onmessage = async ({ data: m }) => {
+       acoes.push({ acao: m.acao, ids: m.ids, passo: m.passo });
+       aplicarAcao(m);
+       Object.assign(enviados, m.enviados);
++      if (cortou) { temCorte = true; marcos = [salvarMarco()]; }
++      else marcos = [];
+       retrato("acao", m.enviarGrade || cortou || recuou, cortou || recuou);
+     } else if (m.acao === "assinatura" && sim) {
+       postMessage({ acao: "assinatura", rodada: pedido.rodada, passos: sim.passos, assinatura: assinatura(sim) });
+-- 
+2.56.1
+
