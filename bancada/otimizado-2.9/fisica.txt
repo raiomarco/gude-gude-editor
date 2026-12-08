@@ -1,6 +1,6 @@
 surge · 07/12/2026 · Node v26.13.1 · CPU 28
 Versão da prova de física: 20cd481efc989ae5193f66c502b40ad77df2ad9c
-Os módulos de física são idênticos em d88dceaa41e8a7ff17baf12b5b17ffea75cadde5.
+Os módulos de física são idênticos em 0fb1ad8478dbef6dec6044bc2eb44fbaa6590951.
 
 IGUAL     cima1/200/60s assinatura f8f5ec39 (ref f8f5ec39)
 IGUAL     cima1/1000/60s assinatura eaa79da6 (ref eaa79da6)

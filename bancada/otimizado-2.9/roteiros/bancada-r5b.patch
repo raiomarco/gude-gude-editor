@@ -108,7 +108,7 @@
        }
        if (i === 8) A.verTradicional(true);
        if (i === 10) { A.limparPrevias(); A.verTradicional(false); }
-@@ -321,3 +327,19 @@
+@@ -321,3 +327,22 @@
    }
    return quadros;
  }
@@ -117,8 +117,11 @@
 +  const { B } = window.f46;
 +  const teste = window.testeDoEditor;
 +  const $ = id => document.getElementById(id);
-+  window.f42Ed.abrirDefinicao(B.PISTAS_OFICIAIS.cima4);
-+  $("teste-quantas").value = 1000;
++  const { preparar } = await import("./r5-editor.mjs");
++  window.f42Ed.abrirDefinicao(preparar(200, B));
++  const analise = window.editorDeCima.analise;
++  if (!B.podeTestar(analise)) throw Error(analise.erros.map(e => e.texto).join(" "));
++  $("teste-quantas").value = 200;
 +  await new Promise(ok => setTimeout(ok, 1100));
 +  const inicio = performance.now();
 +  $("ed-testar").click();

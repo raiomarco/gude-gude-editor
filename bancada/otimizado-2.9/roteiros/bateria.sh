@@ -88,6 +88,9 @@ elif [[ $1 == medida ]]; then
     if [[ "$perfil" == rtx ]]; then perfil_r5=rtx; fi
     rodar "$perfil" "medida-editor-$perfil.jsonl" "$pasta/bancada/rodada-v2.9/pixels.mjs" "$perfil_r5" 1 'arrasto|preparo' tempo || falhou=1
   done
+elif [[ $1 == medida-rtx-principal ]]; then
+  export F73_PARES=3 F73_MS=2500 F73_SEM_WORKER=candidata
+  rodar rtx medida-rtx-principal.jsonl "$pasta/3d/medir.mjs" janela rtx "$2" 'cima4-queda-1|tudo-caro-queda-1' || falhou=1
 else
   exit 2
 fi

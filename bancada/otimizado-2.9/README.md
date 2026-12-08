@@ -1,6 +1,6 @@
-# A v2.9 otimizada preservou os 44 casos de física
+# A v2.9 otimizada passou nas provas de física e imagem
 
-A integração foi feita no surge em 07/12/2026 sobre `a174470`, com os resultados abaixo por SHA. O aplicativo passou nos 44 casos de física e nos 8.760 quadros da bancada, somando a matriz 3D e as fitas complementares. A página também passou. A medição segue na bancada.
+A integração foi feita no surge em 07/12/2026 sobre `a174470`. O aplicativo passou nos 44 casos de física e nos 8.760 quadros da bancada. A página lado a lado passou em 2.968 quadros. As duas branches estão prontas para publicação pela liderança.
 
 | Entrega | Branch | Base |
 | --- | --- | --- |
@@ -43,6 +43,38 @@ Os iframes cobriram Simples e 3D, com e sem Worker e com e sem queda. As abertur
 
 [Editor RTX DPR 1](r5-pagina-rtx-1.jsonl.gz) · [Editor RTX DPR 2](r5-pagina-rtx-2.jsonl.gz) · [Editor software DPR 1](r5-pagina-b-1.jsonl.gz) · [Editor software DPR 2](r5-pagina-b-2.jsonl.gz)
 
+## Medição curta
+
+Cada cenário teve três pares no mesmo perfil, comparando `0fb1ad8` à média de duas tomadas de `a174470` por par. A tabela mostra as medianas dos valores de cada lado e das variações calculadas por par. A última coluna conta os pares em que o ganho excedeu a variação entre os dois controles (A/A). Para FPS e ritmo, maior é melhor. Para tempos, menor é melhor.
+
+O 3D rodou com DPR 1, janela de 1280 × 720, câmera seguindo e 1.000 bolinhas já espalhadas. A janela nominal foi de 2,5 s e foi estendida quando necessário para incluir pelo menos dois cortes nas pistas com queda. A primeira rodada da otimizada usou o Worker. O perfil B usa rasterização por software e CPU desacelerada 4×. Ritmo mede o avanço físico em relação a 60 passos por segundo de tempo real.
+
+No editor, o arrasto reproduz a fita F60 e mede o tempo por quadro. O preparo usa a pista sintética da F60 com 200 bolinhas e mede do clique em Testar até o botão Largar ficar habilitado, após 1,1 s de espera no editor. A primeira tentativa usou a Maratona, que excede o limite do campo do editor, e foi descartada.
+
+| Perfil | Cenário e métrica | Original → otimizada | Ganho | A/A | Pares acima do A/A |
+| --- | --- | ---: | ---: | ---: | ---: |
+| B | Maratona sem queda, FPS | 4,68 → 10,91 | +132,4% | 5,9% | 3/3 |
+| B | Maratona sem queda, intervalo p95 | 269,20 → 161,40 ms | +49,3% | 16,7% | 3/3 |
+| B | Maratona com cortes, FPS | 4,01 → 4,07 | +1,5% | 9,6% | 1/3 |
+| B | Maratona com cortes, ritmo | 6,69% → 24,24% | +274,9% | 7,9% | 3/3 |
+| B | Tudo Caro com cortes, FPS | 3,22 → 3,49 | +9,5% | 15,1% | 0/3 |
+| B | Tudo Caro com cortes, ritmo | 5,29% → 20,63% | +282,9% | 15,1% | 3/3 |
+| B | Arrasto, mediana por quadro | 194,57 → 117,10 ms | +39,7% | 4,1% | 3/3 |
+| B | Testar até Largar após o preparo ocioso | 872,60 → 193,00 ms | +78,1% | 8,2% | 3/3 |
+| RTX | Maratona sem queda com Worker, FPS | 58,88 → 59,96 | +1,8% | 2,2% | 2/3 |
+| RTX | Maratona sem queda com Worker, intervalo p95 | 27,60 → 21,70 ms | +21,4% | 0,3% | 2/3 |
+| RTX | Maratona com cortes e Worker, FPS | 59,06 → 39,60 | −33,1% | 0,8% | 0/3 |
+| RTX | Tudo Caro com cortes e Worker, FPS | 53,10 → 29,60 | −43,4% | 19,5% | 0/3 |
+| RTX | Maratona com cortes, modo padrão, FPS | 58,64 → 58,66 | −0,7% | 1,5% | 0/3 |
+| RTX | Tudo Caro com cortes, modo padrão, FPS | 50,97 → 52,66 | −8,5% | 28,0% | 0/3 |
+| RTX | Arrasto, mediana por quadro | 34,93 → 19,40 ms | +43,5% | 3,8% | 3/3 |
+| RTX | Testar até Largar após o preparo ocioso | 135,65 → 32,60 ms | +75,1% | 3,6% | 3/3 |
+
+As pistas com cortes avançaram mais passos de física no perfil B, com FPS dentro da variação dos controles. A Maratona com cortes teve p95 mais alto nessa amostra curta, de 392,00 para 1.069,20 ms. O maior intervalo por tomada caiu de 2.103,75 para 1.069,20 ms, com ganho acima do A/A em dois pares. O número de quadros por tomada muda bastante nesse cenário, o que torna o p95 sensível à inclusão da pausa do corte.
+
+Na RTX, os cortes com Worker tiveram pausas mais longas. Quando um corte chega depois de o Worker simular o passo exibido, o código reconstrói a simulação e repete os passos até o corte. No modo padrão, com o Worker desligado, a variação mediana de FPS ficou dentro do A/A nas duas pistas.
+
+[3D perfil B](medida-b.jsonl.gz) · [Arrasto perfil B](medida-editor-b.jsonl.gz) · [Preparo perfil B](medida-preparo-b.jsonl.gz) · [3D RTX com Worker](medida-rtx.jsonl.gz) · [Cortes RTX no modo padrão](medida-rtx-principal.jsonl.gz) · [Editor RTX](medida-editor-rtx.jsonl.gz)
 
 ## Reprodução
 
@@ -69,6 +101,7 @@ rodar_r5b app-software bateria "$pasta_r5b/bateria.sh" prova d88dcea b
 rodar_r5b paredes bateria "$pasta_r5b/bateria.sh" paredes 0fb1ad8
 rodar_r5b pagina bateria "$pasta_r5b/bateria.sh" iframes 93d2b32 0fb1ad8
 rodar_r5b medida bateria "$pasta_r5b/bateria.sh" medida 0fb1ad8
+rodar_r5b medida-rtx-principal bateria "$pasta_r5b/bateria.sh" medida-rtx-principal 0fb1ad8
 python3 "$pasta_r5b/resumo.py" "$pasta_r5b"
 ```
 

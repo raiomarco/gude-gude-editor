@@ -60,8 +60,12 @@ for arq in sorted(pasta.glob('medida-*.jsonl')):
     metricas=collections.defaultdict(list)
     for (nome,par), ds in grupos.items():
         if set(ds)=={'base','candidata','aa'}:
-            for medida in ['fps','p95']:
-                metricas[nome,medida].append(resumir(*(ds[k][medida] for k in ['base','candidata','aa']),medida=='fps'))
+            for d in ds.values():
+                d['ritmo'] = d['passos']/(d['ms']*0.06)*100
+                fins = [q['fim'] for q in d['quadros']]
+                d['maior_intervalo'] = max(b-a for a,b in zip(fins,fins[1:]))
+            for medida in ['fps','p95','ritmo','maior_intervalo']:
+                metricas[nome,medida].append(resumir(*(ds[k][medida] for k in ['base','candidata','aa']),medida in ['fps','ritmo']))
         if set(ds)=={'A','B','A2'}:
             med='ms' if 'ms' in ds['A'] else 'amostras'
             valores=[ds[k][med] for k in ['A','B','A2']]
