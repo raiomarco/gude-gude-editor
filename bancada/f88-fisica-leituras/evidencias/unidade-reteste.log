@@ -1,0 +1,2 @@
+2026-12-09T08:04:10-03:00 surge systemd[1513]: Started [systemd-run] /usr/bin/bash /tmp/gude-f88.1TgfYr/roteiros/unidade.sh reteste bash -c "exec bash \"\$F88_TMP/roteiros/reteste-controlado.sh\" > \"\$F88_TMP/evidencias/etapas-reteste.log\" 2>&1".
+2026-12-09T08:16:35-03:00 surge systemd[1513]: gude-f88-reteste.service: Consumed 7.594s CPU time over 12min 24.483s wall clock time, 427.6M memory peak, 69.7M memory swap peak.
