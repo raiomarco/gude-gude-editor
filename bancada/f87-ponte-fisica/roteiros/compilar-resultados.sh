@@ -19,9 +19,13 @@ if [[ -s $e/reteste-software.jsonl ]]; then
   done
 fi
 if [[ -s $e/isolamento-software.jsonl ]]; then
-  for id in candidata leituras motor; do
-    jq -c --arg id "$id" 'select(.tipo=="tomada" and (.id=="base" or .id=="aa" or .id==$id)) |
-      if .id==$id then .id="candidata" else . end' "$e/isolamento-software.jsonl" > "$e/isolamento-$id.jsonl"
-    node "$calc" "$e/isolamento-$id.jsonl" > "$e/resumo-isolamento-$id.jsonl"
+  node "$raiz/roteiros/janela-comum.mjs" "$e/isolamento-software.jsonl" cima4-normal-dpr1-w0 > "$e/isolamento-comum.jsonl"
+  for origem in software comum; do
+    for id in candidata leituras motor; do
+      nome="isolamento-$origem-$id"
+      jq -c --arg id "$id" 'select(.tipo=="tomada" and (.id=="base" or .id=="aa" or .id==$id)) |
+        if .id==$id then .id="candidata" else . end' "$e/isolamento-$origem.jsonl" > "$e/$nome.jsonl"
+      node "$calc" "$e/$nome.jsonl" > "$e/resumo-$nome.jsonl"
+    done
   done
 fi

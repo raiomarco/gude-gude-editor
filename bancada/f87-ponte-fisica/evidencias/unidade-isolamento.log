@@ -1,0 +1,2 @@
+2026-12-09T06:23:29-03:00 surge systemd[1513]: Started [systemd-run] /usr/bin/bash /tmp/gude-f87.NFdDab/roteiros/unidade.sh isolamento /usr/bin/bash -c "exec bash \"\$F87_TMP/roteiros/diagnosticar-software.sh\" > \"\$F87_TMP/evidencias/etapas-isolamento.log\" 2>&1".
+2026-12-09T06:39:09-03:00 surge systemd[1513]: gude-f87-isolamento.service: Consumed 16.879s CPU time over 15min 40.366s wall clock time, 456.3M memory peak, 120.5M memory swap peak.
