@@ -1,0 +1,6 @@
+{"etapa":"camera-bruta","caso":"cima4-queda-2","quadros":93,"rgba":[48,88,89,90,91,92],"camerasDistintas":[48],"primeiraDiferenca":{"quadro":48,"v29":[-2994.4174899818854,44586.268875402704,0.3700386406236456],"otimizada":[-4365.7035,22290.23541018978,0.012406605562353177]}}
+{"etapa":"camera-bruta","caso":"tudo-caro-queda-1","quadros":93,"rgba":[48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92],"camerasDistintas":[48],"primeiraDiferenca":{"quadro":48,"v29":[14835.959591308594,6275.6800537109375,0.3700386406236456],"otimizada":[1388.3580000000002,-3226.692426584235,0.02497105364724045]}}
+{"etapa":"camera-congelada","caso":"cima4-queda-2","quadros":93,"rgba":[]}
+{"etapa":"camera-congelada","caso":"tudo-caro-queda-1","quadros":93,"rgba":[]}
+{"etapa":"camera-gancho-antigo","caso":"cima4-queda-2","quadros":93,"rgba":[]}
+{"etapa":"camera-gancho-antigo","caso":"tudo-caro-queda-1","quadros":93,"rgba":[]}

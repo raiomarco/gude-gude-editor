@@ -1,0 +1,13 @@
+[stdin]:237
+  const vez = teste.vez;
+        ^
+
+SyntaxError: Identifier 'vez' has already been declared
+    at checkSyntax (node:internal/main/check_syntax:84:5)
+    at node:internal/main/check_syntax:45:5
+    at Socket.<anonymous> (node:internal/process/execution:239:5)
+    at Socket.emit (node:events:526:24)
+    at endReadableNT (node:internal/streams/readable:2147:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+Node.js v26.13.1

@@ -25,6 +25,8 @@ O editor é do Felps (upstream FelpsFelpsFelps/gude-gude-editor, só leitura); a
 - Quadro em que a própria v2.7 não repete a si mesma, mesmo com tudo fixo (F65: primeiro quadro de carregamento da Maratona na RTX), entra na prova assim (decisão da liderança, 06/12):
   - o quadro da candidata tem de ser igual a uma das variantes que a v2.7 produziu nas suas repetições, coletando pelo menos 5 repetições da v2.7;
   - todos os quadros seguintes têm de ser idênticos.
+- Na v2.9, a prova inclui a bateria de seis cortes da Maratona e da Tudo Caro, com câmera seguindo e parada, início, meio e fim do tremor e queda. Rode nos dois rasters, DPR 1 e 2, com e sem Worker e com custo fixo de 2 e 9 ms. Compare também a câmera que o desenho recebeu em cada quadro. [Roteiro F85](f85-seis-cortes/README.md)
+- **Desvio que só a candidata produz não passa por precedente** (correção da liderança, 08/12, depois da F82). Um hash exclusivo da candidata reprova mesmo quando retestes voltam à referência ou quando o quadro vem antes do código alterado. Para atribuir o hash à variabilidade da v2.9, faça ao menos 300 tomadas do mesmo caso na v2.9 e confirme que ela produz a variante.
 
 **Série longa roda como unidade systemd (05/12, depois do T3 5766):** medição que passa de alguns minutos vai em `systemd-run --user --unit=gude-<frente>-<o-quê> --collect …`, gravando em disco a cada tomada, e não como processo solto do turno. Processo solto morre quando o turno ou o CLI sai, e foi isso que interrompeu a F36. Navegador continua com `systemd-run --user --scope -p MemoryMax=4G`; se a unidade falhar, `systemctl --user reset-failed`.
 

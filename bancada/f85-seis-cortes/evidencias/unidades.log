@@ -1,0 +1,4 @@
+2026-12-09T00:06:31-03:00 surge systemd[1513]: Started [systemd-run] /tmp/gude-f85.rUqVQP/prova/f81/unidade-f85.sh provas cmd bash /tmp/gude-f85.rUqVQP/prova/provas-f85.sh fbe8957 6f3d86e.
+2026-12-09T02:07:45-03:00 surge systemd[1513]: Started [systemd-run] /tmp/gude-f85.rUqVQP/prova/f81/unidade-f85.sh custo cmd bash /tmp/gude-f85.rUqVQP/prova/medir-custo-f85.sh.
+2026-12-09T02:07:46-03:00 surge systemd[1513]: gude-f85-provas.service: Consumed 13min 30.768s CPU time over 2h 1min 14.198s wall clock time, 501.5M memory peak, 135.4M memory swap peak.
+2026-12-09T02:26:53-03:00 surge systemd[1513]: gude-f85-custo.service: Consumed 15.720s CPU time over 19min 7.547s wall clock time, 468.9M memory peak, 111.9M memory swap peak.
