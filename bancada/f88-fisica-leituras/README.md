@@ -34,6 +34,12 @@ A v2.9 pura em Worker do Node e a otimizada em Node reproduzem 44/44 assinaturas
 
 Em 360 passos da Maratona, `linvel()` cai de 1.080.000 para 721.000 chamadas. Em Tudo Caro, cai de 1.090.421 para 731.517. As contagens de `translation()` e `rotation()` coincidem. Todas as bolinhas vivas estavam ativas nos quatro passos amostrados de cada pista. Por isso, a iteração de corpos ativos não oferece uma lista menor de bolinhas nessa carga. [Contagens e assinaturas](evidencias/chamadas-rapier.jsonl)
 
+## Câmera na medição de navegador
+
+Na série exploratória da RTX, a Maratona da v2.9 pura deu p95 50,07% maior, com A/A de 7,06%. O roteiro da F79 combinava o passo e o tempo absoluto do documento na fase do zoom. No primeiro par, as três cópias estavam no passo zero, com o mesmo centro de câmera. O zoom inicial era 0,427 e 0,371 nos controles e 0,682 na candidata.
+
+O reteste usa só o número do passo para calcular a fase do zoom. Ele abre novas tomadas de A/A para o mesmo cenário. No reteste, a candidata ganha 6,22% em FPS, com A/A de 28,38%, e o p95 sobe 3,53%, com A/A de 21,71%. Os planos de câmera coincidem em todos os passos comparáveis. As tomadas A/A do SwiftShader já usam essa fase fixa desde o início. [Série exploratória v2.9 RTX](evidencias/resumo-v29-a.jsonl) · [Reteste RTX](evidencias/resumo-camera-v29-a-cima4-normal-dpr1-w0.jsonl)
+
 ## Repetir
 
 Prepare uma pasta nova em `/tmp` a partir da raiz do fork. O roteiro da F85 traz os controles de câmera e as referências dos fluxos de imagem. As medições de navegador usam a janela X11 do Chromium em escopo de 4 GiB, com CDP em CPU 4×. São três pares por cenário, janelas de pelo menos 4,5 s e dois cortes mínimos em Tudo Caro. Os perfis usam as CPUs 4–11 e 20–27, com a CPU 28 para o piloto. A v2.9 pura usa o Testar original sem Worker no navegador.
@@ -47,8 +53,11 @@ systemd-run --user --unit=gude-f88-triagem --collect --setenv="F88_TMP=$F88_TMP"
 until ! systemctl --user is-active --quiet gude-f88-triagem.service; do sleep 5; done
 bash "$rot/resumir-triagem.sh"
 bash "$rot/preparar-revisoes.sh" combinada
-systemd-run --user --unit=gude-f88-qualificar --collect --setenv="F88_TMP=$F88_TMP" \
+systemd-run --user --unit=gude-f88-qualificar --collect --setenv="F88_TMP=$F88_TMP" --setenv=F88_PERFIS=a \
   --working-directory="$PWD" bash "$rot/unidade.sh" qualificar bash "$rot/qualificar.sh" combinada
+until ! systemctl --user is-active --quiet gude-f88-qualificar.service; do sleep 5; done
+systemd-run --user --unit=gude-f88-camera --collect --setenv="F88_TMP=$F88_TMP" \
+  --working-directory="$PWD" bash "$rot/unidade.sh" camera bash "$rot/navegador-controlado.sh"
 bash "$rot/lancar-imagem.sh" "$(date -d '+120 minutes' +%s)"
 ```
 

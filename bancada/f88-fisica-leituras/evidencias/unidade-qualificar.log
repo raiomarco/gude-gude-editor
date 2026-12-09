@@ -1,0 +1,7 @@
+2026-12-09T06:55:45-03:00 surge systemd[1513]: Started [systemd-run] /usr/bin/bash /tmp/gude-f88.1TgfYr/roteiros/unidade.sh qualificar bash -c "exec bash \"\$F88_TMP/roteiros/qualificar.sh\" combinada > \"\$F88_TMP/evidencias/etapas-qualificar.log\" 2>&1".
+2026-12-09T07:34:16-03:00 surge systemd[1513]: Stopping [systemd-run] /usr/bin/bash /tmp/gude-f88.1TgfYr/roteiros/unidade.sh qualificar bash -c "exec bash \"\$F88_TMP/roteiros/qualificar.sh\" combinada > \"\$F88_TMP/evidencias/etapas-qualificar.log\" 2>&1"...
+2026-12-09T07:34:16-03:00 surge bash[364915]: Terminado                  "$@"
+2026-12-09T07:34:16-03:00 surge systemd[1513]: gude-f88-qualificar.service: Main process exited, code=exited, status=143/n/a
+2026-12-09T07:34:16-03:00 surge systemd[1513]: gude-f88-qualificar.service: Failed with result 'exit-code'.
+2026-12-09T07:34:16-03:00 surge systemd[1513]: Stopped [systemd-run] /usr/bin/bash /tmp/gude-f88.1TgfYr/roteiros/unidade.sh qualificar bash -c "exec bash \"\$F88_TMP/roteiros/qualificar.sh\" combinada > \"\$F88_TMP/evidencias/etapas-qualificar.log\" 2>&1".
+2026-12-09T07:34:16-03:00 surge systemd[1513]: gude-f88-qualificar.service: Consumed 27min 22.731s CPU time over 38min 31.181s wall clock time, 670.6M memory peak, 182.7M memory swap peak.
