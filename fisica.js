@@ -368,7 +368,7 @@ export function colocarBolinhas(sim, { quantas = 100, semente = 1, lugares: luga
       .setCcdEnabled(true).setLinearDamping(a.atrito).setAngularDamping(a.giro));
     const colisor = mundo.createCollider(RAPIER.ColliderDesc.ball(m(RAIO)).setRestitution(a.quiqueBolinha).setFriction(0.05).setDensity(1), corpo);
     sim.bolinhas.push({ id: i, corpo, colisor, massa: corpo.mass(), x: x + tx, y: y + ty, ax: x + tx, ay: y + ty, g: 0, ag: 0,
-                        viva: true, chegou: false, tempo: null, parada: 0, lenta: 0 });
+                        viva: true, chegou: false, tempo: null, parada: 0, lenta: 0, velocidadeDoPasso: null });
   }
   sim.faltaram = quantas - n;  // (a largada não coube: o laboratório avisa)
   return sim;
@@ -481,7 +481,10 @@ export function largar(sim) {
   sim.largou = true;
   sim.tempoDaLargada = sim.tempo;
   if (sim.porteira) { sim.mundo.removeCollider(sim.porteira, true); sim.porteira = null; }
-  for (const b of sim.bolinhas) b.corpo.wakeUp();
+  for (const b of sim.bolinhas) {
+    b.velocidadeDoPasso = null;
+    b.corpo.wakeUp();
+  }
 }
 
 // Cruzou a linha (de (ax, ay) até (x, y) neste passo)? Devolve a fração do passo ou null
@@ -878,6 +881,7 @@ function apertarBotao(sim, u) {
 }
 export function passo(sim) {
   const { mundo, ajuste: a, pista } = sim;
+  const impulso = sim.impulsoDoPasso ??= { x: 0, y: 0 };
   if (!sim.pecasPertoProntas) prepararPecasPerto(sim);
   if (sim.celulasPorRefazer) refazerCelulas(sim);
   if (DESLIGAR_PECAS_LONGE && sim.passos % PASSOS_DAS_PECAS === 0) ligarPecasPerto(sim);
@@ -892,7 +896,7 @@ export function passo(sim) {
     // (v0 = a velocidade deste começo de passo; vale também para o atrito de
     // lado abaixo se nada a mudou no meio — o turbo muda: `v0 = null`)
     let v0 = null;
-    if (SALTO_DA_PAREDE.ligado) { v0 = b.corpo.linvel(); b.vx0 = v0.x; b.vy0 = v0.y; }
+    if (SALTO_DA_PAREDE.ligado) { v0 = b.velocidadeDoPasso ?? b.corpo.linvel(); b.vx0 = v0.x; b.vy0 = v0.y; }
     // TURBO: dentro dele, um empurrão a mais (forca, m/s²) na direção dele —
     // que é a do trecho em que ele está (regra de direção). Igual ao turbo da
     // corrida original: força constante enquanto a bolinha está dentro.
@@ -900,7 +904,11 @@ export function passo(sim) {
       const lista = sim.gradeDosTurbos.get(Math.floor(b.x / CELULA) * 65536 + Math.floor(b.y / CELULA));
       if (lista) for (const i of lista) {
         const t = pista.turbos[i];
-        if (dentroDoPoligono(b.x, b.y, t.poligono)) { const kt = t.forca * b.massa * PASSO; b.corpo.applyImpulse({ x: t.dir[0] * kt, y: t.dir[1] * kt }, true); v0 = null; break; }
+        if (dentroDoPoligono(b.x, b.y, t.poligono)) {
+          const kt = t.forca * b.massa * PASSO;
+          impulso.x = t.dir[0] * kt; impulso.y = t.dir[1] * kt;
+          b.corpo.applyImpulse(impulso, true); v0 = null; break;
+        }
       }
     }
     const cel = sim.celulas ? celula(sim.celulas, b.x, b.y) : -1, zi = cel >= 0 ? sim.celulas.zona[cel] : -1;
@@ -958,7 +966,9 @@ export function passo(sim) {
       const v = v0 || b.corpo.linvel(), frente = v.x * d.ux + v.y * d.uy, lx = v.x - frente * d.ux, ly = v.y - frente * d.uy;
       const c = ((1 - fatorDeLado) * a.atrito - freio) * PASSO * b.massa;
       ex += lx * c; ey += ly * c;
-    }    b.corpo.applyImpulse({ x: d.ux * k + ex, y: d.uy * k + ey }, true);
+    }
+    impulso.x = d.ux * k + ex; impulso.y = d.uy * k + ey;
+    b.corpo.applyImpulse(impulso, true);
     // Anti-travamento: devagar no sentido da zona? Primeiro um empurrão a mais
     // para a frente; se continuar devagar por meio segundo (encostada atrás de
     // um pino ou de outra bolinha), o empurrão vira ~70° para um lado, para ela
@@ -974,7 +984,8 @@ export function passo(sim) {
           ux = d.ux * c - d.uy * s; uy = d.ux * s + d.uy * c;
         }
         k = Math.min(a.forcaDoMinimo, (a.minimo - noSentido) * 4) * b.massa * PASSO;
-        b.corpo.applyImpulse({ x: ux * k, y: uy * k }, true);
+        impulso.x = ux * k; impulso.y = uy * k;
+        b.corpo.applyImpulse(impulso, true);
       } else b.lenta = 0;
     }
   }
@@ -993,6 +1004,7 @@ export function passo(sim) {
   for (let n = 0; n < bs.length; n++) {
     const b = bs[n];
     if (!b.viva) continue;
+    b.velocidadeDoPasso = null;
     if (pos && !b.voo && !b.tubo) { b.x = pos[2 * n] * ESCALA; b.y = pos[2 * n + 1] * ESCALA; }   // (o mesmo número do translation(): ver varrerPasRapidas)
     else { const p = b.corpo.translation(); b.x = p.x * ESCALA; b.y = p.y * ESCALA; }
     b.g = b.corpo.rotation();
@@ -1108,6 +1120,7 @@ export function passo(sim) {
       if (entrou) continue;
     }
     // CANHÃO: voando, não cai nem bate em nada; no fim do voo, pousa
+    let velocidade = null;
     if (b.voo) {
       if (b.voo.livre) {
         // CHOQUE NO AR: caindo solta na direção do choque, até o chão
@@ -1142,10 +1155,10 @@ export function passo(sim) {
           const noFundo = atras > 0 && atras <= (a.fundo || 0) + RAIO && Math.abs(-rx * a.dir[1] + ry * a.dir[0]) <= a.W / 2;
           if (!noFundo) {
             if (cruzou(b.ax, b.ay, b.x, b.y, a.linha) === null) continue;
-            const v0 = b.corpo.linvel();
-            if (v0.x * a.dir[0] + v0.y * a.dir[1] <= 0) continue;
+            velocidade ??= b.corpo.linvel();
+            if (velocidade.x * a.dir[0] + velocidade.y * a.dir[1] <= 0) continue;
           }
-          atravessarPortal(sim, b, a, pista.saidasDePortal[a.saida]);
+          atravessarPortal(sim, b, a, pista.saidasDePortal[a.saida], velocidade);
           foi = true;
           break;
         }
@@ -1154,8 +1167,8 @@ export function passo(sim) {
       for (const c of sim.canhoesPerto(b.x, b.y)) {
         if (sim.blocosCaidos && sim.blocosCaidos.has(c.bloco)) continue;   // (QUEDA DE BLOCOS; pista.canhoes é da pista: não marcar nele)
         if (cruzou(b.ax, b.ay, b.x, b.y, c.gatilho) === null) continue;
-        const v0 = b.corpo.linvel();
-        if (v0.x * c.dir[0] + v0.y * c.dir[1] <= 0) continue;  // (só quem sai pela boca)
+        velocidade ??= b.corpo.linvel();
+        if (velocidade.x * c.dir[0] + velocidade.y * c.dir[1] <= 0) continue;  // (só quem sai pela boca)
         // MIRA NUMA ÁREA (28/11): o ponto do pouso é sorteado dentro de
         // c.area (ver canhao() em tartaruga.js) com a semente, o número da
         // bolinha e o passo — nada de Math.random: igual em todas as páginas.
@@ -1176,7 +1189,7 @@ export function passo(sim) {
       }
       if (b.voo) continue;
     }
-    const v = b.corpo.linvel();
+    const v = velocidade ?? b.corpo.linvel();
     if (sim.largou && sim.bumpers.length) {
       for (const u of sim.bumpersPerto(b.x, b.y)) {
         if (u.caiu) continue;
@@ -1229,6 +1242,9 @@ export function passo(sim) {
     }
     b.parada = Math.hypot(v.x, v.y) < PARADA ? b.parada + 1 : 0;
     if (SALTO_DA_PAREDE.ligado && sim.largou) talvezPularAParede(sim, b);
+    // No começo do próximo passo ainda vale a última leitura, se a bolinha
+    // ficou no chão e o bumper não mudou a velocidade depois dela.
+    if (!b.voo && b.passoDoBumper !== sim.passos) b.velocidadeDoPasso = v;
   }
   if (CHOQUE_NO_AR.ligado && sim.canhoes.length > 1) choquesNoAr(sim);
 }
@@ -1237,8 +1253,8 @@ export function passo(sim) {
 // do MESMO LADO (a esquerda do azul vira a esquerda do rosa), logo à frente
 // do portão, e CAI dele: voo solto de s.altura px (como depois de um choque no
 // ar), sem bater em nada até o chão; pousou numa parede ou fora da pista = cai.
-function atravessarPortal(sim, b, a, s) {
-  const v = b.corpo.linvel(), giro = Math.atan2(s.dir[1], s.dir[0]) - Math.atan2(a.dir[1], a.dir[0]), c = Math.cos(giro), si = Math.sin(giro), k = s.velocidade;
+function atravessarPortal(sim, b, a, s, velocidade) {
+  const v = velocidade ?? b.corpo.linvel(), giro = Math.atan2(s.dir[1], s.dir[0]) - Math.atan2(a.dir[1], a.dir[0]), c = Math.cos(giro), si = Math.sin(giro), k = s.velocidade;
   const lado = (b.x - a.centro[0]) * -a.dir[1] + (b.y - a.centro[1]) * a.dir[0];
   const l = Math.max(-1, Math.min(1, lado / Math.max(1, a.W / 2))) * Math.max(0, s.W / 2 - RAIO - 2), frente = s.tunel + RAIO;
   const x = s.centro[0] + s.dir[0] * frente - s.dir[1] * l, y = s.centro[1] + s.dir[1] * frente + s.dir[0] * l;
