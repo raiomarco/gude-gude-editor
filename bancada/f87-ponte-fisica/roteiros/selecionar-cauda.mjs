@@ -7,7 +7,7 @@ const [medidasArquivo, pastaTraces, pastaSaida] = process.argv.slice(2);
 const medidas = fs.readFileSync(medidasArquivo, "utf8").trim().split("\n").map(JSON.parse);
 fs.mkdirSync(pastaSaida, { recursive: true });
 for (const tomada of medidas) {
-  const nome = `trace-a-${tomada.caso}-${tomada.par}-${tomada.id}.json`;
+  const nome = `trace-${tomada.perfil ?? "a"}-${tomada.caso}-${tomada.par}-${tomada.id}.json`;
   const dados = JSON.parse(fs.readFileSync(path.join(pastaTraces, nome), "utf8"));
   assert(dados.traceEvents.length > 0);
   const janelas = tomada.cauda.map(q => ({

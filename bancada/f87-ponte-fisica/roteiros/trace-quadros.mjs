@@ -38,8 +38,8 @@ function uniao(eventos, de, ate) {
   return ms(soma);
 }
 for (const trace of traces) {
-  const [_, c, par, id] = basename(trace).match(/^trace-a-(.+)-(\d+)-(base|aa|candidata)\.json$/);
-  const tomada = tomadas.find(t => t.caso.nome === c && t.par === Number(par) && t.id === id);
+  const [_, perfil, c, par, id] = basename(trace).match(/^trace-([ab])-(.+)-(\d+)-(base|aa|candidata)\.json$/);
+  const tomada = tomadas.find(t => t.perfil === perfil && t.caso.nome === c && t.par === Number(par) && t.id === id);
   assert(tomada, trace);
   const eventos = JSON.parse(readFileSync(trace)).traceEvents;
   const marcas = eventos.filter(e => e.name === "TimeStamp").sort((a, b) => a.ts - b.ts);
@@ -90,7 +90,7 @@ for (const trace of traces) {
   const cauda = medidas.filter(q => q.intervalo >= p95);
   const centro = frames => Object.fromEntries(["intervalo", "fisica", "motor", "desenho", "raster", "composicao", "gc", "callback"]
     .map(k => [k, mediana(frames.map(q => q[k]))]));
-  console.log(JSON.stringify({ caso:c, par:Number(par), id, p95, passos:tomada.passos, quadros:medidas.length,
+  console.log(JSON.stringify({ perfil, caso:c, par:Number(par), id, p95, passos:tomada.passos, quadros:medidas.length,
     peloMenosDoisPassos: medidas.filter(t => t.passos.length >= 2).length,
     total: centro(medidas), centroCauda: centro(cauda), cauda: cauda.toSorted((a,b) => b.intervalo-a.intervalo), medidas }));
 }

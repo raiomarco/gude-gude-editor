@@ -23,7 +23,7 @@ for (const arquivo of arqs) {
       for (const q of t.tomadas) par.set(q.nome === "finalista" ? "candidata" : q.nome, q);
     } else if (t.tipo === "tomada") separar(t.perfil + ":" + t.caso.nome, t.par).set(t.id, t);
   }
-  const custos = arquivo.includes("ganho-node") ? ["media", "p50", "p95"] : ["fps", "p95"];
+  const custos = arquivo.includes("ganho-node") ? ["media", "cpu", "p50", "p95"] : ["fps", "p95"];
   for (const [caso, pares] of cenarios) for (const metrica of custos) {
     const direcao = metrica === "fps" ? 1 : -1;
     const deltas = [], ruidos = [];

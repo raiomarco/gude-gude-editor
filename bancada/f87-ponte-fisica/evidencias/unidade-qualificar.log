@@ -1,0 +1,6 @@
+2026-12-09T05:18:28-03:00 surge systemd[1513]: Started [systemd-run] /usr/bin/bash /tmp/gude-f87.NFdDab/roteiros/unidade.sh qualificar /usr/bin/bash -c "exec bash \"\$F87_TMP/roteiros/qualificar.sh\" > \"\$F87_TMP/evidencias/etapas-qualificar.log\" 2>&1".
+2026-12-09T06:23:28-03:00 surge systemd[1513]: gude-f87-qualificar.service: Service reached runtime time limit. Stopping.
+2026-12-09T06:23:28-03:00 surge bash[2129119]: Terminado                  "$@"
+2026-12-09T06:23:28-03:00 surge systemd[1513]: gude-f87-qualificar.service: Main process exited, code=exited, status=143/n/a
+2026-12-09T06:23:28-03:00 surge systemd[1513]: gude-f87-qualificar.service: Failed with result 'timeout'.
+2026-12-09T06:23:28-03:00 surge systemd[1513]: gude-f87-qualificar.service: Consumed 13min 1.185s CPU time over 1h 5min 126ms wall clock time, 725.8M memory peak, 207.6M memory swap peak.
