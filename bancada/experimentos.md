@@ -153,3 +153,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 61. (feito, F83: publicado fbe8957) fechar fbe8957 (adiar sonda de raster e base fixa no carregamento + cache de trechos) com bateria completa e ≥300 tomadas das aberturas divergentes, e publicar, porque a página publicada diverge na 1ª abertura em Simples na RTX.
 62. (feito, F84: nada entrou; achou divergência de seis cortes) Queda em software: compor o bloco tremendo uma vez por tremor (hoje redesenha a cada quadro sob clip) e recortar o drawImage da sombra da plataforma à vista; imagem idêntica.
 63. (feito, F85: era o roteiro; publicada íntegra) bisseção da divergência de seis cortes na versão publicada (a174470..fbe8957), correção mínima, bateria de seis cortes obrigatória, publicar.
+64. (em voo, F86) Física: cortar a ponte JS↔Wasm e as alocações no passo (Rapier 30–44% na RTX), com física bit a bit igual; também em `v29/ponte-fisica` para um PR futuro.
