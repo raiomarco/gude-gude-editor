@@ -159,3 +159,5 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 64. (feito, F86: protótipo; p95 RTX ambíguo, não publicado) Física: cortar a ponte JS↔Wasm e as alocações no passo (Rapier 30–44% na RTX), com física bit a bit igual; também em `v29/ponte-fisica` para um PR futuro.
 65. (feito, F87: spike; Rapier recompilado não vai ao Felps) Ponte da física: dizer se a piora do p95 na RTX é real (6 a 9 pares e trace), isolar e corrigir, e entregar só se ganhar limpo; inclui o candidato a PR `v29/ponte-fisica`.
 66. (feito, F88: marginal, não publicado) Física com o WASM original do Rapier: leituras em lote ou menos chamadas por passo usando só a API pública 0.14 (sem recompilar), física bit a bit igual; candidata a PR.
+
+**Frota parada de 09/12 09h15 a 10/12 04h37** (aviso do RaioLab): codex, codex-hub, Antigravity e cursor esgotados; o Claude fica reservado às lideranças. Sem frente nova até um provider de executora voltar. A próxima da fila é uma ideia do perfil F79 ainda não tentada: setters redundantes de `globalAlpha` no laço das 1.000 bolinhas, ou o `getBoundingClientRect` no `ajustarTela`.
