@@ -27,3 +27,37 @@ A combinação também reduz o tempo de CPU na Maratona e em Tudo Caro em 2,32% 
 | Página | `6f3d86e` | `647f605` | 70 |
 
 A candidata v2.9 muda somente `fisica.js`. A base otimizada tinha 29 linhas de JS adicionadas ao bundle, com o mesmo Wasm embutido. O porte e a página restauram o arquivo inteiro da v2.9 para cumprir a igualdade byte a byte. A página recebe o diff em `otimizado/` com `git apply -3 --directory=otimizado`. [SHAs completos](evidencias/revisoes.tsv) · [Contagem](evidencias/linhas-alteradas.tsv) · [SHA-256 do bundle](evidencias/wasm-origem.sha256)
+
+## Física e contagem de chamadas
+
+A v2.9 pura em Worker do Node e a otimizada em Node reproduzem 44/44 assinaturas e todos os resumos periódicos das cinco referências de `a174470`. Os logs usam os dois SHAs em teste. [v2.9](evidencias/fisica-v29-worker.log) · [Otimizada](evidencias/fisica-otimizada.log) · [Referências](evidencias/referencias-a174470.sha256)
+
+Em 360 passos da Maratona, `linvel()` cai de 1.080.000 para 721.000 chamadas. Em Tudo Caro, cai de 1.090.421 para 731.517. As contagens de `translation()` e `rotation()` coincidem. Todas as bolinhas vivas estavam ativas nos quatro passos amostrados de cada pista. Por isso, a iteração de corpos ativos não oferece uma lista menor de bolinhas nessa carga. [Contagens e assinaturas](evidencias/chamadas-rapier.jsonl)
+
+## Repetir
+
+Prepare uma pasta nova em `/tmp` a partir da raiz do fork. O roteiro da F85 traz os controles de câmera e as referências dos fluxos de imagem. As medições de navegador usam a janela X11 do Chromium em escopo de 4 GiB, com CDP em CPU 4×. São três pares por cenário, janelas de pelo menos 4,5 s e dois cortes mínimos em Tudo Caro. Os perfis usam as CPUs 4–11 e 20–27, com a CPU 28 para o piloto. A v2.9 pura usa o Testar original sem Worker no navegador.
+
+```bash
+export F88_TMP=$(mktemp -d /tmp/gude-f88.XXXXXX)
+bash bancada/f88-fisica-leituras/roteiros/preparar-bancada.sh
+rot="$F88_TMP/roteiros"
+systemd-run --user --unit=gude-f88-triagem --collect --setenv="F88_TMP=$F88_TMP" \
+  --working-directory="$PWD" bash "$rot/unidade.sh" triagem bash "$rot/triagem.sh"
+until ! systemctl --user is-active --quiet gude-f88-triagem.service; do sleep 5; done
+bash "$rot/resumir-triagem.sh"
+bash "$rot/preparar-revisoes.sh" combinada
+systemd-run --user --unit=gude-f88-qualificar --collect --setenv="F88_TMP=$F88_TMP" \
+  --working-directory="$PWD" bash "$rot/unidade.sh" qualificar bash "$rot/qualificar.sh" combinada
+bash "$rot/lancar-imagem.sh" "$(date -d '+120 minutes' +%s)"
+```
+
+Depois da imagem, confira a câmera efetiva e cruze os hashes com os controles.
+
+```bash
+e="$F88_TMP/prova/f81/evidencias"
+ref="$F88_TMP/controles-seis"
+read -r v29 otimizada pagina < "$F88_TMP/evidencias/revisoes.tsv"
+node "$F88_TMP/conferir-fluxos.mjs" "$e" "$F88_TMP/prova/f81" "$otimizada" "$pagina" "$ref"
+node "$F88_TMP/conferir-camera.mjs" "$e" "$ref" --pagina
+```
