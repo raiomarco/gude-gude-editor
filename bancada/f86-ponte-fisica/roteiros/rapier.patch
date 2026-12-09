@@ -1,0 +1,49 @@
+--- a/src/dynamics/rigid_body.rs
++++ b/src/dynamics/rigid_body.rs
+@@ -10,4 +10,46 @@
+ #[wasm_bindgen]
+ impl RawRigidBodySet {
++    /// Copia a velocidade e, quando pedido, também a pose, na ordem dos handles.
++    #[cfg(feature = "dim2")]
++    pub unsafe fn rbMovimento(&self, ids: usize, out: usize, n: usize, pose: bool) {
++        let ids = std::slice::from_raw_parts(ids as *const FlatHandle, n);
++        let largura = if pose { 5 } else { 2 };
++        let out = std::slice::from_raw_parts_mut(out as *mut f32, n * largura);
++        for (&id, dados) in ids.iter().zip(out.chunks_exact_mut(largura)) {
++            if id == -1.0 { continue; } // bolinha removida
++            self.map(id, |rb| {
++                let v = rb.linvel();
++                if pose {
++                    let p = rb.position();
++                    dados.copy_from_slice(&[p.translation.x, p.translation.y, p.rotation.angle(), v.x, v.y]);
++                } else {
++                    dados.copy_from_slice(&[v.x, v.y]);
++                }
++            });
++        }
++    }
++
++    /// Aplica os giros na mesma ordem da pista.
++    #[cfg(feature = "dim2")]
++    pub unsafe fn rbGiros(&mut self, giros: usize, n: usize) {
++        let giros = std::slice::from_raw_parts(giros as *const f64, n * 2);
++        for giro in giros.chunks_exact(2) {
++            self.rbSetNextKinematicRotation(giro[0], giro[1] as f32);
++        }
++    }
++
++    /// Aplica o impulso e, se o anti-travamento precisar, lê a velocidade resultante.
++    #[cfg(feature = "dim2")]
++    pub unsafe fn rbImpulso(&mut self, id: FlatHandle, x: f32, y: f32, out: usize) {
++        self.map_mut(id, |rb| {
++            rb.apply_impulse(na::Vector2::new(x, y), true);
++            if out != 0 {
++                let v = rb.linvel();
++                let dados = std::slice::from_raw_parts_mut(out as *mut f32, 2);
++                dados.copy_from_slice(&[v.x, v.y]);
++            }
++        });
++    }
++
+     /// The world-space translation of this rigid-body.
+     pub fn rbTranslation(&self, handle: FlatHandle) -> RawVector {

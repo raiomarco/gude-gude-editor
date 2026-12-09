@@ -1,0 +1,726 @@
+[
+  {
+    "arquivo": "trace-a-cima4-normal-dpr1-w0.json",
+    "janela_ms": 4582.0,
+    "quadros": 64,
+    "fps_efetivo": 13.97,
+    "cpu_total_ms": 5612.87,
+    "cpu_ms_por_quadro": 87.7,
+    "main_ms": 4572.65,
+    "worker_ms": 0.0,
+    "categorias": {
+      "JS do jogo": {
+        "total_ms": 1298.31,
+        "ms_por_quadro": 20.29,
+        "pct_cpu": 23.1
+      },
+      "Rapier": {
+        "total_ms": 2244.95,
+        "ms_por_quadro": 35.08,
+        "pct_cpu": 40.0
+      },
+      "Canvas/raster": {
+        "total_ms": 1252.04,
+        "ms_por_quadro": 19.56,
+        "pct_cpu": 22.3
+      },
+      "GC": {
+        "total_ms": 15.54,
+        "ms_por_quadro": 0.24,
+        "pct_cpu": 0.3
+      },
+      "Composição": {
+        "total_ms": 802.03,
+        "ms_por_quadro": 12.53,
+        "pct_cpu": 14.3
+      }
+    },
+    "top5": [
+      {
+        "operacao": "Rapier Wasm (physics step)",
+        "categoria": "Rapier",
+        "total_ms": 2153.22,
+        "ms_por_quadro": 33.64,
+        "pct_cpu": 38.4
+      },
+      {
+        "operacao": "CrGpuMain (Swap/Composição)",
+        "categoria": "Composição",
+        "total_ms": 701.14,
+        "ms_por_quadro": 10.96,
+        "pct_cpu": 12.5
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::desenharQuadro",
+        "categoria": "Canvas/raster",
+        "total_ms": 439.38,
+        "ms_por_quadro": 6.87,
+        "pct_cpu": 7.8
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::(anon)",
+        "categoria": "Canvas/raster",
+        "total_ms": 318.19,
+        "ms_por_quadro": 4.97,
+        "pct_cpu": 5.7
+      },
+      {
+        "operacao": "CrGpuMain (GPUTask/Canvas)",
+        "categoria": "Canvas/raster",
+        "total_ms": 229.54,
+        "ms_por_quadro": 3.59,
+        "pct_cpu": 4.1
+      }
+    ],
+    "top15": [
+      {
+        "operacao": "Rapier Wasm (physics step)",
+        "categoria": "Rapier",
+        "total_ms": 2153.22,
+        "ms_por_quadro": 33.64,
+        "pct_cpu": 38.4
+      },
+      {
+        "operacao": "CrGpuMain (Swap/Composição)",
+        "categoria": "Composição",
+        "total_ms": 701.14,
+        "ms_por_quadro": 10.96,
+        "pct_cpu": 12.5
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::desenharQuadro",
+        "categoria": "Canvas/raster",
+        "total_ms": 439.38,
+        "ms_por_quadro": 6.87,
+        "pct_cpu": 7.8
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::(anon)",
+        "categoria": "Canvas/raster",
+        "total_ms": 318.19,
+        "ms_por_quadro": 4.97,
+        "pct_cpu": 5.7
+      },
+      {
+        "operacao": "CrGpuMain (GPUTask/Canvas)",
+        "categoria": "Canvas/raster",
+        "total_ms": 229.54,
+        "ms_por_quadro": 3.59,
+        "pct_cpu": 4.1
+      },
+      {
+        "operacao": "fisica.js::passo",
+        "categoria": "JS do jogo",
+        "total_ms": 223.13,
+        "ms_por_quadro": 3.49,
+        "pct_cpu": 4.0
+      },
+      {
+        "operacao": "externo.js::desenharQuadroDoTeste",
+        "categoria": "JS do jogo",
+        "total_ms": 164.72,
+        "ms_por_quadro": 2.57,
+        "pct_cpu": 2.9
+      },
+      {
+        "operacao": "desenho.js::desenharQuadro",
+        "categoria": "JS do jogo",
+        "total_ms": 153.34,
+        "ms_por_quadro": 2.4,
+        "pct_cpu": 2.7
+      },
+      {
+        "operacao": "Paint/PrePaint (Blink)",
+        "categoria": "Canvas/raster",
+        "total_ms": 86.43,
+        "ms_por_quadro": 1.35,
+        "pct_cpu": 1.5
+      },
+      {
+        "operacao": "Layout/Style (DOM)",
+        "categoria": "JS do jogo",
+        "total_ms": 69.56,
+        "ms_por_quadro": 1.09,
+        "pct_cpu": 1.2
+      },
+      {
+        "operacao": "(program) Main/IPC",
+        "categoria": "JS do jogo",
+        "total_ms": 69.13,
+        "ms_por_quadro": 1.08,
+        "pct_cpu": 1.2
+      },
+      {
+        "operacao": "fisica.js::empurraoDasParedes",
+        "categoria": "JS do jogo",
+        "total_ms": 56.24,
+        "ms_por_quadro": 0.88,
+        "pct_cpu": 1.0
+      },
+      {
+        "operacao": "Commit (Canvas2D flush/raster)",
+        "categoria": "Canvas/raster",
+        "total_ms": 56.19,
+        "ms_por_quadro": 0.88,
+        "pct_cpu": 1.0
+      },
+      {
+        "operacao": "fisica.js::indiceDaCelula",
+        "categoria": "JS do jogo",
+        "total_ms": 55.58,
+        "ms_por_quadro": 0.87,
+        "pct_cpu": 1.0
+      },
+      {
+        "operacao": "Compositor (thread)",
+        "categoria": "Composição",
+        "total_ms": 55.34,
+        "ms_por_quadro": 0.86,
+        "pct_cpu": 1.0
+      }
+    ]
+  },
+  {
+    "arquivo": "trace-a-cima4-normal-dpr1-w1.json",
+    "janela_ms": 4494.4,
+    "quadros": 167,
+    "fps_efetivo": 37.16,
+    "cpu_total_ms": 10459.89,
+    "cpu_ms_por_quadro": 62.63,
+    "main_ms": 4049.6,
+    "worker_ms": 3865.6,
+    "categorias": {
+      "JS do jogo": {
+        "total_ms": 2744.69,
+        "ms_por_quadro": 16.44,
+        "pct_cpu": 26.2
+      },
+      "Rapier": {
+        "total_ms": 2880.26,
+        "ms_por_quadro": 17.25,
+        "pct_cpu": 27.5
+      },
+      "Canvas/raster": {
+        "total_ms": 2700.04,
+        "ms_por_quadro": 16.17,
+        "pct_cpu": 25.8
+      },
+      "GC": {
+        "total_ms": 56.26,
+        "ms_por_quadro": 0.34,
+        "pct_cpu": 0.5
+      },
+      "Composição": {
+        "total_ms": 2078.63,
+        "ms_por_quadro": 12.45,
+        "pct_cpu": 19.9
+      }
+    },
+    "top5": [
+      {
+        "operacao": "Rapier Wasm (physics step)",
+        "categoria": "Rapier",
+        "total_ms": 2666.52,
+        "ms_por_quadro": 15.97,
+        "pct_cpu": 25.5
+      },
+      {
+        "operacao": "CrGpuMain (Swap/Composição)",
+        "categoria": "Composição",
+        "total_ms": 1877.67,
+        "ms_por_quadro": 11.24,
+        "pct_cpu": 18.0
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::desenharQuadro",
+        "categoria": "Canvas/raster",
+        "total_ms": 877.2,
+        "ms_por_quadro": 5.25,
+        "pct_cpu": 8.4
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::(anon)",
+        "categoria": "Canvas/raster",
+        "total_ms": 718.48,
+        "ms_por_quadro": 4.3,
+        "pct_cpu": 6.9
+      },
+      {
+        "operacao": "desenho.js::desenharQuadro",
+        "categoria": "JS do jogo",
+        "total_ms": 448.07,
+        "ms_por_quadro": 2.68,
+        "pct_cpu": 4.3
+      }
+    ],
+    "top15": [
+      {
+        "operacao": "Rapier Wasm (physics step)",
+        "categoria": "Rapier",
+        "total_ms": 2666.52,
+        "ms_por_quadro": 15.97,
+        "pct_cpu": 25.5
+      },
+      {
+        "operacao": "CrGpuMain (Swap/Composição)",
+        "categoria": "Composição",
+        "total_ms": 1877.67,
+        "ms_por_quadro": 11.24,
+        "pct_cpu": 18.0
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::desenharQuadro",
+        "categoria": "Canvas/raster",
+        "total_ms": 877.2,
+        "ms_por_quadro": 5.25,
+        "pct_cpu": 8.4
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::(anon)",
+        "categoria": "Canvas/raster",
+        "total_ms": 718.48,
+        "ms_por_quadro": 4.3,
+        "pct_cpu": 6.9
+      },
+      {
+        "operacao": "desenho.js::desenharQuadro",
+        "categoria": "JS do jogo",
+        "total_ms": 448.07,
+        "ms_por_quadro": 2.68,
+        "pct_cpu": 4.3
+      },
+      {
+        "operacao": "CrGpuMain (GPUTask/Canvas)",
+        "categoria": "Canvas/raster",
+        "total_ms": 433.11,
+        "ms_por_quadro": 2.59,
+        "pct_cpu": 4.1
+      },
+      {
+        "operacao": "(program) Main/IPC",
+        "categoria": "JS do jogo",
+        "total_ms": 272.26,
+        "ms_por_quadro": 1.63,
+        "pct_cpu": 2.6
+      },
+      {
+        "operacao": "Paint/PrePaint (Blink)",
+        "categoria": "Canvas/raster",
+        "total_ms": 260.4,
+        "ms_por_quadro": 1.56,
+        "pct_cpu": 2.5
+      },
+      {
+        "operacao": "Layout/Style (DOM)",
+        "categoria": "JS do jogo",
+        "total_ms": 218.13,
+        "ms_por_quadro": 1.31,
+        "pct_cpu": 2.1
+      },
+      {
+        "operacao": "fisica.js::misturar",
+        "categoria": "JS do jogo",
+        "total_ms": 206.88,
+        "ms_por_quadro": 1.24,
+        "pct_cpu": 2.0
+      },
+      {
+        "operacao": "fisica.js::passo",
+        "categoria": "JS do jogo",
+        "total_ms": 172.15,
+        "ms_por_quadro": 1.03,
+        "pct_cpu": 1.6
+      },
+      {
+        "operacao": "Commit (Canvas2D flush/raster)",
+        "categoria": "Canvas/raster",
+        "total_ms": 135.08,
+        "ms_por_quadro": 0.81,
+        "pct_cpu": 1.3
+      },
+      {
+        "operacao": "Compositor (thread)",
+        "categoria": "Composição",
+        "total_ms": 115.05,
+        "ms_por_quadro": 0.69,
+        "pct_cpu": 1.1
+      },
+      {
+        "operacao": "Canvas.setTransform <- desenho.js::(anon)",
+        "categoria": "Canvas/raster",
+        "total_ms": 113.97,
+        "ms_por_quadro": 0.68,
+        "pct_cpu": 1.1
+      },
+      {
+        "operacao": "externo.js::pintarQuadroDoTeste",
+        "categoria": "JS do jogo",
+        "total_ms": 106.39,
+        "ms_por_quadro": 0.64,
+        "pct_cpu": 1.0
+      }
+    ]
+  },
+  {
+    "arquivo": "trace-a-tudo-caro-normal-dpr1-w0.json",
+    "janela_ms": 4477.3,
+    "quadros": 36,
+    "fps_efetivo": 8.04,
+    "cpu_total_ms": 5176.89,
+    "cpu_ms_por_quadro": 143.8,
+    "main_ms": 4471.68,
+    "worker_ms": 0.0,
+    "categorias": {
+      "JS do jogo": {
+        "total_ms": 1464.66,
+        "ms_por_quadro": 40.68,
+        "pct_cpu": 28.3
+      },
+      "Rapier": {
+        "total_ms": 2192.97,
+        "ms_por_quadro": 60.92,
+        "pct_cpu": 42.4
+      },
+      "Canvas/raster": {
+        "total_ms": 985.23,
+        "ms_por_quadro": 27.37,
+        "pct_cpu": 19.0
+      },
+      "GC": {
+        "total_ms": 23.51,
+        "ms_por_quadro": 0.65,
+        "pct_cpu": 0.5
+      },
+      "Composição": {
+        "total_ms": 510.53,
+        "ms_por_quadro": 14.18,
+        "pct_cpu": 9.9
+      }
+    },
+    "top5": [
+      {
+        "operacao": "Rapier Wasm (physics step)",
+        "categoria": "Rapier",
+        "total_ms": 2107.31,
+        "ms_por_quadro": 58.54,
+        "pct_cpu": 40.7
+      },
+      {
+        "operacao": "CrGpuMain (Swap/Composição)",
+        "categoria": "Composição",
+        "total_ms": 436.37,
+        "ms_por_quadro": 12.12,
+        "pct_cpu": 8.4
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::desenharQuadro",
+        "categoria": "Canvas/raster",
+        "total_ms": 349.73,
+        "ms_por_quadro": 9.71,
+        "pct_cpu": 6.8
+      },
+      {
+        "operacao": "fisica.js::passo",
+        "categoria": "JS do jogo",
+        "total_ms": 263.31,
+        "ms_por_quadro": 7.31,
+        "pct_cpu": 5.1
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::(anon)",
+        "categoria": "Canvas/raster",
+        "total_ms": 255.86,
+        "ms_por_quadro": 7.11,
+        "pct_cpu": 4.9
+      }
+    ],
+    "top15": [
+      {
+        "operacao": "Rapier Wasm (physics step)",
+        "categoria": "Rapier",
+        "total_ms": 2107.31,
+        "ms_por_quadro": 58.54,
+        "pct_cpu": 40.7
+      },
+      {
+        "operacao": "CrGpuMain (Swap/Composição)",
+        "categoria": "Composição",
+        "total_ms": 436.37,
+        "ms_por_quadro": 12.12,
+        "pct_cpu": 8.4
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::desenharQuadro",
+        "categoria": "Canvas/raster",
+        "total_ms": 349.73,
+        "ms_por_quadro": 9.71,
+        "pct_cpu": 6.8
+      },
+      {
+        "operacao": "fisica.js::passo",
+        "categoria": "JS do jogo",
+        "total_ms": 263.31,
+        "ms_por_quadro": 7.31,
+        "pct_cpu": 5.1
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::(anon)",
+        "categoria": "Canvas/raster",
+        "total_ms": 255.86,
+        "ms_por_quadro": 7.11,
+        "pct_cpu": 4.9
+      },
+      {
+        "operacao": "CrGpuMain (GPUTask/Canvas)",
+        "categoria": "Canvas/raster",
+        "total_ms": 186.4,
+        "ms_por_quadro": 5.18,
+        "pct_cpu": 3.6
+      },
+      {
+        "operacao": "externo.js::desenharQuadroDoTeste",
+        "categoria": "JS do jogo",
+        "total_ms": 152.18,
+        "ms_por_quadro": 4.23,
+        "pct_cpu": 2.9
+      },
+      {
+        "operacao": "desenho.js::(anon)",
+        "categoria": "JS do jogo",
+        "total_ms": 122.62,
+        "ms_por_quadro": 3.41,
+        "pct_cpu": 2.4
+      },
+      {
+        "operacao": "desenho.js::desenharQuadro",
+        "categoria": "JS do jogo",
+        "total_ms": 104.53,
+        "ms_por_quadro": 2.9,
+        "pct_cpu": 2.0
+      },
+      {
+        "operacao": "fisica.js::varrerPasRapidas",
+        "categoria": "JS do jogo",
+        "total_ms": 102.51,
+        "ms_por_quadro": 2.85,
+        "pct_cpu": 2.0
+      },
+      {
+        "operacao": "camera.mjs::projetar",
+        "categoria": "JS do jogo",
+        "total_ms": 59.48,
+        "ms_por_quadro": 1.65,
+        "pct_cpu": 1.1
+      },
+      {
+        "operacao": "(program) Main/IPC",
+        "categoria": "JS do jogo",
+        "total_ms": 57.34,
+        "ms_por_quadro": 1.59,
+        "pct_cpu": 1.1
+      },
+      {
+        "operacao": "Paint/PrePaint (Blink)",
+        "categoria": "Canvas/raster",
+        "total_ms": 51.11,
+        "ms_por_quadro": 1.42,
+        "pct_cpu": 1.0
+      },
+      {
+        "operacao": "Canvas.setTransform <- desenho.js::(anon)",
+        "categoria": "Canvas/raster",
+        "total_ms": 48.17,
+        "ms_por_quadro": 1.34,
+        "pct_cpu": 0.9
+      },
+      {
+        "operacao": "fisica.js::get",
+        "categoria": "JS do jogo",
+        "total_ms": 46.37,
+        "ms_por_quadro": 1.29,
+        "pct_cpu": 0.9
+      }
+    ]
+  },
+  {
+    "arquivo": "trace-a-tudo-caro-normal-dpr1-w1.json",
+    "janela_ms": 4463.8,
+    "quadros": 77,
+    "fps_efetivo": 17.25,
+    "cpu_total_ms": 9218.59,
+    "cpu_ms_por_quadro": 119.72,
+    "main_ms": 3594.2,
+    "worker_ms": 4282.88,
+    "categorias": {
+      "JS do jogo": {
+        "total_ms": 3032.25,
+        "ms_por_quadro": 39.38,
+        "pct_cpu": 32.9
+      },
+      "Rapier": {
+        "total_ms": 3034.8,
+        "ms_por_quadro": 39.41,
+        "pct_cpu": 32.9
+      },
+      "Canvas/raster": {
+        "total_ms": 2123.48,
+        "ms_por_quadro": 27.58,
+        "pct_cpu": 23.0
+      },
+      "GC": {
+        "total_ms": 89.6,
+        "ms_por_quadro": 1.16,
+        "pct_cpu": 1.0
+      },
+      "Composição": {
+        "total_ms": 938.47,
+        "ms_por_quadro": 12.19,
+        "pct_cpu": 10.2
+      }
+    },
+    "top5": [
+      {
+        "operacao": "Rapier Wasm (physics step)",
+        "categoria": "Rapier",
+        "total_ms": 2856.57,
+        "ms_por_quadro": 37.1,
+        "pct_cpu": 31.0
+      },
+      {
+        "operacao": "CrGpuMain (Swap/Composição)",
+        "categoria": "Composição",
+        "total_ms": 827.38,
+        "ms_por_quadro": 10.75,
+        "pct_cpu": 9.0
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::desenharQuadro",
+        "categoria": "Canvas/raster",
+        "total_ms": 728.22,
+        "ms_por_quadro": 9.46,
+        "pct_cpu": 7.9
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::(anon)",
+        "categoria": "Canvas/raster",
+        "total_ms": 595.82,
+        "ms_por_quadro": 7.74,
+        "pct_cpu": 6.5
+      },
+      {
+        "operacao": "CrGpuMain (GPUTask/Canvas)",
+        "categoria": "Canvas/raster",
+        "total_ms": 360.6,
+        "ms_por_quadro": 4.68,
+        "pct_cpu": 3.9
+      }
+    ],
+    "top15": [
+      {
+        "operacao": "Rapier Wasm (physics step)",
+        "categoria": "Rapier",
+        "total_ms": 2856.57,
+        "ms_por_quadro": 37.1,
+        "pct_cpu": 31.0
+      },
+      {
+        "operacao": "CrGpuMain (Swap/Composição)",
+        "categoria": "Composição",
+        "total_ms": 827.38,
+        "ms_por_quadro": 10.75,
+        "pct_cpu": 9.0
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::desenharQuadro",
+        "categoria": "Canvas/raster",
+        "total_ms": 728.22,
+        "ms_por_quadro": 9.46,
+        "pct_cpu": 7.9
+      },
+      {
+        "operacao": "Canvas.drawImage <- desenho.js::(anon)",
+        "categoria": "Canvas/raster",
+        "total_ms": 595.82,
+        "ms_por_quadro": 7.74,
+        "pct_cpu": 6.5
+      },
+      {
+        "operacao": "CrGpuMain (GPUTask/Canvas)",
+        "categoria": "Canvas/raster",
+        "total_ms": 360.6,
+        "ms_por_quadro": 4.68,
+        "pct_cpu": 3.9
+      },
+      {
+        "operacao": "desenho.js::desenharQuadro",
+        "categoria": "JS do jogo",
+        "total_ms": 282.41,
+        "ms_por_quadro": 3.67,
+        "pct_cpu": 3.1
+      },
+      {
+        "operacao": "fisica.js::passo",
+        "categoria": "JS do jogo",
+        "total_ms": 253.8,
+        "ms_por_quadro": 3.3,
+        "pct_cpu": 2.8
+      },
+      {
+        "operacao": "desenho.js::(anon)",
+        "categoria": "JS do jogo",
+        "total_ms": 249.23,
+        "ms_por_quadro": 3.24,
+        "pct_cpu": 2.7
+      },
+      {
+        "operacao": "teste-no-worker.js::(anon)",
+        "categoria": "JS do jogo",
+        "total_ms": 197.82,
+        "ms_por_quadro": 2.57,
+        "pct_cpu": 2.1
+      },
+      {
+        "operacao": "(program) Main/IPC",
+        "categoria": "JS do jogo",
+        "total_ms": 177.16,
+        "ms_por_quadro": 2.3,
+        "pct_cpu": 1.9
+      },
+      {
+        "operacao": "fisica.js::varrerPasRapidas",
+        "categoria": "JS do jogo",
+        "total_ms": 164.72,
+        "ms_por_quadro": 2.14,
+        "pct_cpu": 1.8
+      },
+      {
+        "operacao": "fisica.js::misturar",
+        "categoria": "JS do jogo",
+        "total_ms": 143.64,
+        "ms_por_quadro": 1.87,
+        "pct_cpu": 1.6
+      },
+      {
+        "operacao": "teste-no-worker.js::aplicarRetrato",
+        "categoria": "JS do jogo",
+        "total_ms": 143.5,
+        "ms_por_quadro": 1.86,
+        "pct_cpu": 1.6
+      },
+      {
+        "operacao": "Paint/PrePaint (Blink)",
+        "categoria": "Canvas/raster",
+        "total_ms": 119.36,
+        "ms_por_quadro": 1.55,
+        "pct_cpu": 1.3
+      },
+      {
+        "operacao": "camera.mjs::projetar",
+        "categoria": "JS do jogo",
+        "total_ms": 111.87,
+        "ms_por_quadro": 1.45,
+        "pct_cpu": 1.2
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{"pista":"cima4","versao":"base","inicio":"2026-12-09T02:42:59-03:00"}
+{"pista":"cima4","n":1000,"amostras":780,"media":9.442717584615385,"p50":8.816529999999148,"p95":13.314229999999952,"assinatura":"9e35cddf"}
+{"pista":"cima4","versao":"estendido","inicio":"2026-12-09T02:43:09-03:00"}
+{"pista":"cima4","n":1000,"amostras":780,"media":9.34979972179486,"p50":8.513840999999957,"p95":13.502348999999867,"assinatura":"9e35cddf"}
+{"pista":"cima4","versao":"base","inicio":"2026-12-09T02:43:19-03:00"}
+{"pista":"cima4","n":1000,"amostras":780,"media":12.127748873076916,"p50":11.541753999999855,"p95":16.718486000000212,"assinatura":"9e35cddf"}
+{"pista":"tudo-caro","versao":"base","inicio":"2026-12-09T02:43:31-03:00"}
+{"pista":"tudo-caro","n":1000,"amostras":780,"media":13.84936953076918,"p50":10.041833999999653,"p95":31.132111999999324,"assinatura":"eb814138"}
+{"pista":"tudo-caro","versao":"estendido","inicio":"2026-12-09T02:43:45-03:00"}
+{"pista":"tudo-caro","n":1000,"amostras":780,"media":16.40186776025642,"p50":11.600524999999834,"p95":46.569627000000764,"assinatura":"eb814138"}
+{"pista":"tudo-caro","versao":"base","inicio":"2026-12-09T02:44:02-03:00"}
+{"pista":"tudo-caro","n":1000,"amostras":780,"media":18.394001292307752,"p50":13.13765400000193,"p95":67.01534899999933,"assinatura":"eb814138"}

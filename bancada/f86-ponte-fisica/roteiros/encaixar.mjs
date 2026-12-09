@@ -1,0 +1,16 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const [arquivo, wasm, destino, cola] = process.argv.slice(2);
+const s = fs.readFileSync(arquivo, "utf8");
+const campo = /["'](AGFzbQE[A-Za-z0-9+/=]+)["']/;
+const origem = s.match(campo);
+assert(origem, "Wasm embutido");
+const binario = fs.readFileSync(wasm);
+const atual = new WebAssembly.Module(binario);
+const original = new WebAssembly.Module(Buffer.from(origem[1], "base64"));
+const nomes = itens => itens.map(x => JSON.stringify(x)).sort();
+assert.deepEqual(nomes(WebAssembly.Module.imports(atual)), nomes(WebAssembly.Module.imports(original)));
+const presentes = new Set(nomes(WebAssembly.Module.exports(atual)));
+for (const x of nomes(WebAssembly.Module.exports(original))) assert(presentes.has(x), x);
+const apoio = cola ? fs.readFileSync(cola, "utf8") + "\n" : "";
+fs.writeFileSync(destino, s.replace(campo, '"' + binario.toString("base64") + '"').replace(/\/\/# sourceMappingURL=/, apoio + "//# sourceMappingURL="));
