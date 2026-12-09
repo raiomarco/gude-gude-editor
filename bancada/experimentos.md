@@ -155,3 +155,4 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 62. (feito, F84: nada entrou; achou divergência de seis cortes) Queda em software: compor o bloco tremendo uma vez por tremor (hoje redesenha a cada quadro sob clip) e recortar o drawImage da sombra da plataforma à vista; imagem idêntica.
 63. (feito, F85: era o roteiro; publicada íntegra) bisseção da divergência de seis cortes na versão publicada (a174470..fbe8957), correção mínima, bateria de seis cortes obrigatória, publicar.
 64. (feito, F86: protótipo; p95 RTX ambíguo, não publicado) Física: cortar a ponte JS↔Wasm e as alocações no passo (Rapier 30–44% na RTX), com física bit a bit igual; também em `v29/ponte-fisica` para um PR futuro.
+65. (em voo, F87) Ponte da física: dizer se a piora do p95 na RTX é real (6 a 9 pares e trace), isolar e corrigir, e entregar só se ganhar limpo; inclui o candidato a PR `v29/ponte-fisica`.
