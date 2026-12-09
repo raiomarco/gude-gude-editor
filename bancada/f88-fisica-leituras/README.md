@@ -63,6 +63,12 @@ Na matriz final, as 24 comparações de FPS e p95 ficam dentro da faixa A/A ou m
 | v2.9 | SwiftShader | Maratona | Desligado | 6 | −2,67% / 4,92% | +7,56% / 12,04% |
 | v2.9 | SwiftShader | Tudo Caro | Desligado | 6 | +6,30% / 9,88% | +7,77% / 14,70% |
 
+## Imagem
+
+Os seis cortes passam com 1.488/1.488 quadros RGBA idênticos e 16/16 aberturas por raster, na RTX e no SwiftShader. Foram 744 quadros e oito aberturas por modo do Worker. Cada raster cobre os custos internos de 2 e 9 ms, nos dois DPRs, com a câmera efetiva, as poses e a sequência de cortes conferidas. [Câmeras e hashes](evidencias/conferencia-seis-cortes.jsonl) · [Tomadas](evidencias/imagem) · [Controles F85](evidencias/controles-seis.sha256)
+
+A F73 passa com 3.300/3.300 quadros e 40/40 aberturas em cada combinação de raster e modo do Worker. Cada hash de abertura pertence às variantes que a v2.9 produziu nos controles. [RTX sem Worker](evidencias/imagem/f73-rtx-w0.jsonl.gz) · [RTX com Worker](evidencias/imagem/f73-rtx-w1.jsonl.gz) · [SwiftShader sem Worker](evidencias/imagem/f73-b-w0.jsonl.gz) · [SwiftShader com Worker](evidencias/imagem/f73-b-w1.jsonl.gz)
+
 ## Repetir
 
 Prepare uma pasta nova em `/tmp` a partir da raiz do fork. O roteiro da F85 traz os controles de câmera e as referências dos fluxos de imagem. As medições de navegador usam a janela X11 do Chromium em escopo de 4 GiB, com CDP em CPU 4×. São três pares por cenário, janelas de pelo menos 4,5 s e dois cortes mínimos em Tudo Caro. Os perfis usam as CPUs 4–11 e 20–27, com a CPU 28 para o piloto. A v2.9 pura usa o Testar original sem Worker no navegador.
