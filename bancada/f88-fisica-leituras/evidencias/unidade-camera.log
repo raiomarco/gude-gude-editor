@@ -1,0 +1,4 @@
+2026-12-09T07:34:16-03:00 surge systemd[1513]: Started [systemd-run] /usr/bin/bash /tmp/gude-f88.1TgfYr/roteiros/unidade.sh camera bash -c "exec bash \"\$F88_TMP/roteiros/navegador-controlado.sh\" > \"\$F88_TMP/evidencias/etapas-camera.log\" 2>&1".
+2026-12-09T08:03:32-03:00 surge systemd[1513]: gude-f88-camera.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+2026-12-09T08:03:33-03:00 surge systemd[1513]: gude-f88-camera.service: Failed with result 'exit-code'.
+2026-12-09T08:03:33-03:00 surge systemd[1513]: gude-f88-camera.service: Consumed 15.898s CPU time over 29min 16.819s wall clock time, 446.4M memory peak, 70.3M memory swap peak.

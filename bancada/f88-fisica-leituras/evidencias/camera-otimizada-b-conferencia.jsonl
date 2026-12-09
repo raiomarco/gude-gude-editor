@@ -1,0 +1,12 @@
+{"arquivo":"otimizada-b.jsonl","caso":"cima4-normal-dpr1-w0","par":1,"tomadas":3,"passos":21,"coincidencias":38,"divergencias":0}
+{"arquivo":"otimizada-b.jsonl","caso":"cima4-normal-dpr1-w0","par":2,"tomadas":3,"passos":24,"coincidencias":45,"divergencias":0}
+{"arquivo":"otimizada-b.jsonl","caso":"cima4-normal-dpr1-w0","par":3,"tomadas":3,"passos":27,"coincidencias":46,"divergencias":0}
+{"arquivo":"otimizada-b.jsonl","caso":"cima4-normal-dpr1-w1","par":1,"tomadas":3,"passos":91,"coincidencias":37,"divergencias":0}
+{"arquivo":"otimizada-b.jsonl","caso":"cima4-normal-dpr1-w1","par":2,"tomadas":3,"passos":94,"coincidencias":37,"divergencias":0}
+{"arquivo":"otimizada-b.jsonl","caso":"cima4-normal-dpr1-w1","par":3,"tomadas":3,"passos":116,"coincidencias":6,"divergencias":0}
+{"arquivo":"otimizada-b.jsonl","caso":"tudo-caro-queda-dpr2-w0","par":1,"tomadas":3,"passos":37,"coincidencias":72,"divergencias":0}
+{"arquivo":"otimizada-b.jsonl","caso":"tudo-caro-queda-dpr2-w0","par":2,"tomadas":3,"passos":37,"coincidencias":72,"divergencias":0}
+{"arquivo":"otimizada-b.jsonl","caso":"tudo-caro-queda-dpr2-w0","par":3,"tomadas":3,"passos":37,"coincidencias":73,"divergencias":0}
+{"arquivo":"otimizada-b.jsonl","caso":"tudo-caro-queda-dpr2-w1","par":1,"tomadas":3,"passos":28,"coincidencias":34,"divergencias":0}
+{"arquivo":"otimizada-b.jsonl","caso":"tudo-caro-queda-dpr2-w1","par":2,"tomadas":3,"passos":16,"coincidencias":16,"divergencias":0}
+{"arquivo":"otimizada-b.jsonl","caso":"tudo-caro-queda-dpr2-w1","par":3,"tomadas":3,"passos":10,"coincidencias":20,"divergencias":0}

@@ -40,6 +40,8 @@ Na série exploratória da RTX, a Maratona da v2.9 pura deu p95 50,07% maior, co
 
 O reteste usa só o número do passo para calcular a fase do zoom. Ele abre novas tomadas de A/A para o mesmo cenário. No reteste, a candidata ganha 6,22% em FPS, com A/A de 28,38%, e o p95 sobe 3,53%, com A/A de 21,71%. Os planos de câmera coincidem em todos os passos comparáveis. As tomadas A/A do SwiftShader já usam essa fase fixa desde o início. [Série exploratória v2.9 RTX](evidencias/resumo-v29-a.jsonl) · [Reteste RTX](evidencias/resumo-camera-v29-a-cima4-normal-dpr1-w0.jsonl)
 
+Uma edição no roteiro de orquestração durante a execução interrompeu a consolidação automática do SwiftShader. As 36 tomadas da otimizada e as 18 da v2.9 pura estavam gravadas. Recalculei as métricas e conferi as câmeras sobre esses registros, com zero divergência de posição e zoom nos passos comparáveis de cada caso. [Log da etapa](evidencias/etapas-camera.log) · [Conferência](evidencias/conferencia-camera-web.jsonl)
+
 ## Repetir
 
 Prepare uma pasta nova em `/tmp` a partir da raiz do fork. O roteiro da F85 traz os controles de câmera e as referências dos fluxos de imagem. As medições de navegador usam a janela X11 do Chromium em escopo de 4 GiB, com CDP em CPU 4×. São três pares por cenário, janelas de pelo menos 4,5 s e dois cortes mínimos em Tudo Caro. Os perfis usam as CPUs 4–11 e 20–27, com a CPU 28 para o piloto. A v2.9 pura usa o Testar original sem Worker no navegador.
