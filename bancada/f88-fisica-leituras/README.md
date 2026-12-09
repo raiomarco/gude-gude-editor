@@ -69,6 +69,8 @@ Os seis cortes passam com 1.488/1.488 quadros RGBA idênticos e 16/16 aberturas 
 
 A F73 passa com 3.300/3.300 quadros e 40/40 aberturas em cada combinação de raster e modo do Worker. Cada hash de abertura pertence às variantes que a v2.9 produziu nos controles. [RTX sem Worker](evidencias/imagem/f73-rtx-w0.jsonl.gz) · [RTX com Worker](evidencias/imagem/f73-rtx-w1.jsonl.gz) · [SwiftShader sem Worker](evidencias/imagem/f73-b-w0.jsonl.gz) · [SwiftShader com Worker](evidencias/imagem/f73-b-w1.jsonl.gz)
 
+O editor passa com 1.296/1.296 quadros em cada raster, 648 por modo do Worker. O recorte da página em `otimizado/` passa com 186/186 quadros por raster, a 2 ms e sem Worker, com a câmera efetiva conferida. [Editor na RTX](evidencias/imagem/editor-f82-a.jsonl.gz) · [Editor no SwiftShader](evidencias/imagem/editor-f82-b.jsonl.gz) · [Câmera da página](evidencias/conferencia-camera.jsonl)
+
 ## Repetir
 
 Prepare uma pasta nova em `/tmp` a partir da raiz do fork. O roteiro da F85 traz os controles de câmera e as referências dos fluxos de imagem. As medições de navegador usam a janela X11 do Chromium em escopo de 4 GiB, com CDP em CPU 4×. São três pares por cenário, janelas de pelo menos 4,5 s e dois cortes mínimos em Tudo Caro. Os perfis usam as CPUs 4–11 e 20–27, com a CPU 28 para o piloto. A v2.9 pura usa o Testar original sem Worker no navegador.
