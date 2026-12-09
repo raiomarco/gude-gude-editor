@@ -1,0 +1,47 @@
+diff --git a/desenho.js b/desenho.js
+index a08a0dd..f15e457 100644
+--- a/desenho.js
++++ b/desenho.js
+@@ -211 +211,8 @@ function lotearPontas(linhasComPontas, escala) {
+-function desenharRampa(ctx, pista, indices, pisos, podeLotear) {
++function comporRampa(ctx, canvas) {
++  ctx.save();
++  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply";
++  ctx.drawImage(canvas, 0, 0);
++  ctx.restore();
++}
++
++function desenharRampa(ctx, pista, indices, pisos, podeLotear, cache) {
+@@ -212,0 +220,5 @@ function desenharRampa(ctx, pista, indices, pisos, podeLotear) {
++  // O bloco que caiu pode sujar um vizinho sem retirar nenhum piso ou parede dele.
++  if (cache?.rampa && cache.rampa.piso === cache.piso && mesmasPecas(cache.rampa.indices, indices)) {
++    comporRampa(ctx, cache.canvas);
++    return;
++  }
+@@ -301,2 +313,3 @@ function desenharRampa(ctx, pista, indices, pisos, podeLotear) {
+-  camadaDaRampa = camadaBranca(camadaDaRampa, W, H);
+-  const g = camadaDaRampa.getContext("2d");
++  const canvas = cache ? (cache.canvas = camadaBranca(cache.canvas, W, H))
++    : (camadaDaRampa = camadaBranca(camadaDaRampa, W, H));
++  const g = canvas.getContext("2d");
+@@ -408,4 +421,2 @@ function desenharRampa(ctx, pista, indices, pisos, podeLotear) {
+-  ctx.save();
+-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply";
+-  ctx.drawImage(camadaDaRampa, 0, 0);
+-  ctx.restore();
++  if (cache) cache.rampa = { piso: cache.piso, indices };
++  comporRampa(ctx, canvas);
+@@ -1643 +1654,4 @@ function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDoPiso) {
+-  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos, !!cacheDoPiso && d.rasterDeCobertura);
++  if (!pula.has("rampa")) {
++    const podeLotear = !!cacheDoPiso && d.rasterDeCobertura;
++    desenharRampa(ctx, pista, indicesDasParedes, pisos, podeLotear, podeLotear && d.queda ? cacheDoPiso : null);
++  }
+@@ -1730 +1744,6 @@ function ladrilho(d, k, i, j, dpr, fazer) {
+-  if (pisos.size > 12) pisos.delete(pisos.keys().next().value);
++  if (pisos.size > 12) {
++    const menosUsado = pisos.keys().next().value;
++    const canvas = pisos.get(menosUsado).canvas;
++    if (canvas) { canvas.width = 0; canvas.height = 0; }
++    pisos.delete(menosUsado);
++  }

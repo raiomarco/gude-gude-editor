@@ -1,0 +1,5 @@
+Started [systemd-run] /tmp/gude-f84.rzjruu/prova/f81/unidade-f84.sh imagem-diagnostico cmd bash /tmp/gude-f84.rzjruu/prova/imagem-diagnostico.sh b34738d 2f54f09.
+gude-f84-imagem-diagnostico.service: Service reached runtime time limit. Stopping.
+gude-f84-imagem-diagnostico.service: Main process exited, code=exited, status=143/n/a
+gude-f84-imagem-diagnostico.service: Failed with result 'timeout'.
+gude-f84-imagem-diagnostico.service: Consumed 1min 35.447s CPU time over 1h 22min 17.165s wall clock time, 506.9M memory peak, 154.5M memory swap peak.

@@ -1,0 +1,15 @@
+diff --git a/desenho.js b/desenho.js
+index a08a0dd..8949c7b 100644
+--- a/desenho.js
++++ b/desenho.js
+@@ -2882,0 +2883 @@ function desenharQuedas(d, ctx, sim, alto, frente, fracao = 0) {
++  let matriz;
+@@ -2899 +2900,3 @@ function desenharQuedas(d, ctx, sim, alto, frente, fracao = 0) {
+-    ctx.save(); ctx.translate(x, y); if (v.giro === "motor") ctx.rotate(b.g || 0);
++    if (d.rasterDeCobertura) matriz ??= ctx.getTransform();
++    else ctx.save();
++    ctx.translate(x, y); if (v.giro === "motor") ctx.rotate(b.g || 0);
+@@ -2901 +2904,2 @@ function desenharQuedas(d, ctx, sim, alto, frente, fracao = 0) {
+-    ctx.restore();
++    if (matriz) ctx.setTransform(matriz.a, matriz.b, matriz.c, matriz.d, matriz.e, matriz.f);
++    else ctx.restore();

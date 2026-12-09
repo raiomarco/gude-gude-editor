@@ -1,0 +1,78 @@
+início f73-rtx 2026-12-08T22:31:13-03:00
+fim f73-rtx 2026-12-08T22:40:50-03:00 saída=0
+início f73-b 2026-12-08T22:40:50-03:00
+fim f73-b 2026-12-08T22:51:35-03:00 saída=0
+início extra 2026-12-08T22:51:35-03:00
+2026-12-08T22:51:35-03:00 b w0 2 b34738d
+2026-12-08T22:56:20-03:00 b w1 2 b34738d
+2026-12-08T22:57:38-03:00 b w0 9 b34738d
+2026-12-08T23:03:05-03:00 b w1 9 b34738d
+2026-12-08T23:04:18-03:00 rtx w0 2 b34738d
+2026-12-08T23:06:52-03:00 rtx w1 2 b34738d
+2026-12-08T23:07:34-03:00 rtx w0 9 b34738d
+2026-12-08T23:10:08-03:00 rtx w1 9 b34738d
+fim extra 2026-12-08T23:10:57-03:00 saída=1
+início editor-a 2026-12-08T23:10:57-03:00
+início controle extra de fbe8957 b 2026-12-08T23:10:57-03:00
+fim controle extra de fbe8957 b 2026-12-08T23:12:38-03:00 saída=1
+início controle extra de fbe8957 rtx 2026-12-08T23:12:38-03:00
+fim controle extra de fbe8957 rtx 2026-12-08T23:13:17-03:00 saída=1
+fim editor-a 2026-12-08T23:18:19-03:00 saída=0
+início editor-b 2026-12-08T23:18:19-03:00
+fim editor-b 2026-12-08T23:24:36-03:00 saída=0
+início pagina 2026-12-08T23:24:36-03:00
+fim pagina 2026-12-08T23:37:13-03:00 saída=0
+início r5-rtx 2026-12-08T23:37:13-03:00
+início R5 rtx DPR 1 2026-12-08T23:37:13-03:00
+fim R5 rtx DPR 1 2026-12-08T23:39:50-03:00
+início R5 b DPR 1 2026-12-08T23:39:50-03:00
+fim R5 b DPR 1 2026-12-08T23:42:03-03:00
+início R5 rtx DPR 2 2026-12-08T23:42:03-03:00
+fim R5 rtx DPR 2 2026-12-08T23:45:12-03:00
+fim r5-rtx 2026-12-08T23:45:12-03:00 saída=0
+início r5-b 2026-12-08T23:45:12-03:00
+início página a 9 ms 2026-12-08T23:48:36-03:00
+Terminado                  "$@"
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /tmp/gude-f84.rzjruu/prova/f81/chromium.sh --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --disable-gpu --disable-accelerated-2d-canvas --disable-gpu-rasterization --ozone-platform=x11 --window-size=1366,850 --user-data-dir=/tmp/gude-f84.rzjruu/prova/f81/playwright_chromiumdev_profile-7ZJ4PL --remote-debugging-pipe --no-startup-window
+<launched> pid=3990311
+[pid=3990311][err] [3990311:3990382:1208/235039.508170:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990382:1208/235039.599545:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990382:1208/235039.599934:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990432:1208/235039.601718:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990432:1208/235039.601764:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990432:1208/235039.601802:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990382:1208/235039.621366:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990311:1208/235039.634751:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[pid=3990311][err] [3990311:3990311:1208/235039.634964:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[pid=3990311][err] [3990311:3990382:1208/235039.636239:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990382:1208/235039.636792:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990311:1208/235039.639777:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[pid=3990311][err] [3990311:3990311:1208/235039.641477:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[pid=3990311][err] [3990311:3990311:1208/235039.641554:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[pid=3990311][err] [3990311:3990382:1208/235039.643165:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990311:1208/235039.644786:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[pid=3990311][err] [3990311:3990382:1208/235039.644871:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990311:1208/235039.646782:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[pid=3990311][err] [3990311:3990382:1208/235039.648303:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990311:1208/235039.648480:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:
+[pid=3990311][err] [3990311:3990382:1208/235039.690346:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990382:1208/235039.690382:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f84.rzjruu/prova/f81/sem-barramento: Arquivo ou diretório inexistente
+[pid=3990311][err] [3990311:3990311:1208/235250.041911:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:188] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.
+[pid=3990311] <gracefully close start>
+[pid=3990311][err] [3990444:3990523:1208/235330.347912:ERROR:ui/gfx/x/connection.cc:64] X connection error received.
+[pid=3990311][err] [3990444:3990444:1208/235330.347887:ERROR:ui/gfx/x/connection.cc:64] X connection error received.
+[pid=3990311] <forcefully close>
+[pid=3990311] <kill>
+[pid=3990311] <will force kill>
+    at /tmp/gude-f84.rzjruu/prova/f81/iframes/testar.mjs:143:24 {
+  log: []
+}
+
+Node.js v26.13.1

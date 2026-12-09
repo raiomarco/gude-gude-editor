@@ -1,0 +1,40 @@
+diff --git a/desenho.js b/desenho.js
+index a08a0dd..98c1510 100644
+--- a/desenho.js
++++ b/desenho.js
+@@ -914,0 +915,3 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
++  if (d.fotosDoTremor) for (const id of d.fotosDoTremor.keys()) {
++    if (!tremorDoQuadro?.has(id)) d.fotosDoTremor.delete(id);
++  }
+@@ -1995,0 +1999,27 @@ const naTela = (c, vis) => !(c.x2 < vis.x1 || c.x1 > vis.x2 || c.y2 < vis.y1 ||
++function desenharPlataformaTremendo(d, ctx, id, f, z, dpr, caixa) {
++  const m = ctx.getTransform();
++  const x = Math.floor((f.caixa.x1 - 20) * z + m.e);
++  const y = Math.floor((f.caixa.y1 - 20) * z + m.f);
++  const w = Math.ceil((f.caixa.x2 + 20) * z + m.e) - x;
++  const h = Math.ceil((f.caixa.y2 + 20) * z + m.f) - y;
++  if (w <= 0 || h <= 0 || Math.max(w, h) > 1536) {
++    desenharLadrilhos(d, ctx, z, dpr, caixa);
++    return;
++  }
++  const fotos = d.fotosDoTremor ??= new Map();
++  let foto = fotos.get(id);
++  if (foto?.z !== z) {
++    const canvas = document.createElement("canvas");
++    canvas.width = w;
++    canvas.height = h;
++    const g = canvas.getContext("2d");
++    g.setTransform(z, 0, 0, z, m.e - x, m.f - y);
++    desenharLadrilhos(d, g, z, dpr, caixa);
++    foto = { canvas, z, x: x - m.e, y: y - m.f };
++    fotos.set(id, foto);
++  }
++  ctx.resetTransform();
++  ctx.drawImage(foto.canvas, foto.x + m.e, foto.y + m.f);
++  ctx.setTransform(m);
++}
++
+@@ -2057 +2087,2 @@ function desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, z
+-    desenharLadrilhos(d, ctx, z, dpr, caixa);
++    if (d.rasterDeCobertura) desenharPlataformaTremendo(d, ctx, id, f, z, dpr, caixa);
++    else desenharLadrilhos(d, ctx, z, dpr, caixa);

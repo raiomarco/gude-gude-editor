@@ -1,0 +1,20 @@
+diff --git a/desenho.js b/desenho.js
+index a08a0dd..90da217 100644
+--- a/desenho.js
++++ b/desenho.js
+@@ -918 +918,4 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
+-  if (!pula.has("sombraPlataforma")) ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);
++  if (!pula.has("sombraPlataforma")) {
++    if (d.rasterDeCobertura) copiarSombraDaPlataforma(ctx, sp, vis);
++    else ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);
++  }
+@@ -1872,0 +1876,9 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
++function copiarSombraDaPlataforma(ctx, { canvas, x0, y0, w, h }, vis) {
++  const sx = w / canvas.width, sy = h / canvas.height;
++  // Mantém uma margem para a filtragem nas bordas da janela.
++  const x1 = Math.max(0, Math.floor((vis.x1 - x0) / sx) - 2), y1 = Math.max(0, Math.floor((vis.y1 - y0) / sy) - 2);
++  const x2 = Math.min(canvas.width, Math.ceil((vis.x2 - x0) / sx) + 2), y2 = Math.min(canvas.height, Math.ceil((vis.y2 - y0) / sy) + 2);
++  if (x2 <= x1 || y2 <= y1) return;
++  ctx.drawImage(canvas, x1, y1, x2 - x1, y2 - y1, x0 + x1 * sx, y0 + y1 * sy, (x2 - x1) * sx, (y2 - y1) * sy);
++}
++

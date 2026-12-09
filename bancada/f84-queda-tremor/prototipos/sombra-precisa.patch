@@ -1,0 +1,31 @@
+diff --git a/desenho.js b/desenho.js
+index a08a0dd..6548bbf 100644
+--- a/desenho.js
++++ b/desenho.js
+@@ -918 +918,4 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
+-  if (!pula.has("sombraPlataforma")) ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);
++  if (!pula.has("sombraPlataforma")) {
++    if (d.rasterDeCobertura) copiarSombraDaPlataforma(ctx, sp, vis);
++    else ctx.drawImage(sp.canvas, sp.x0, sp.y0, sp.w, sp.h);
++  }
+@@ -1872,0 +1876,20 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
++function copiarSombraDaPlataforma(ctx, { canvas, x0, y0, w, h }, vis) {
++  const eixo = (origem, tamanho, pixels, inicio, fim) => {
++    const f = Math.fround, o = f(origem), e = f(f(tamanho) / pixels);
++    const larguraEfetiva = (x, w) => f(f(x + w) - x);
++    const efetiva = f(larguraEfetiva(o, f(tamanho)) / pixels);
++    // Mantém uma margem de amostragem e só aceita a mesma matriz do raster.
++    const a = Math.max(0, Math.floor((inicio - o) / e) - 3);
++    const b = Math.min(pixels, Math.ceil((fim - o) / e) + 3);
++    const n = b - a, deslocamento = f(a * e), d = f(o + deslocamento), t = f(n * e);
++    if (n <= 0 || n === pixels || f(t / n) !== e || f(larguraEfetiva(d, t) / n) !== efetiva ||
++        f(d - deslocamento) !== o || f(d - a * e) !== o || f(d - a * efetiva) !== o ||
++        f(d - f(a * efetiva)) !== o) return [0, pixels, origem, tamanho];
++    return [a, n, d, t];
++  };
++  const [x, largura, dx, dw] = eixo(x0, w, canvas.width, vis.x1, vis.x2);
++  const [y, altura, dy, dh] = eixo(y0, h, canvas.height, vis.y1, vis.y2);
++  if (largura === canvas.width && altura === canvas.height) ctx.drawImage(canvas, x0, y0, w, h);
++  else ctx.drawImage(canvas, x, y, largura, altura, dx, dy, dw, dh);
++}
++
