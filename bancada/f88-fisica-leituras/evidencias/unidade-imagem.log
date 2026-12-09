@@ -1,0 +1,6 @@
+2026-12-09T08:16:37-03:00 surge systemd[1513]: Started [systemd-run] /usr/bin/bash /tmp/gude-f88.1TgfYr/roteiros/unidade.sh imagem bash -c "exec bash \"\$F88_TMP/roteiros/provas-imagem.sh\" \"\$1\" \"\$2\" > \"\$F88_TMP/evidencias/etapas-imagem.log\" 2>&1" f88 d59465b64386f7764819da7e3361defdda7074b4 647f6053db1a7f006064d383aec65a303d0349d3.
+2026-12-09T09:10:00-03:00 surge systemd[1513]: gude-f88-imagem.service: Service reached runtime time limit. Stopping.
+2026-12-09T09:10:00-03:00 surge bash[2095700]: Terminado                  "$@"
+2026-12-09T09:10:00-03:00 surge systemd[1513]: gude-f88-imagem.service: Main process exited, code=exited, status=143/n/a
+2026-12-09T09:10:00-03:00 surge systemd[1513]: gude-f88-imagem.service: Failed with result 'timeout'.
+2026-12-09T09:10:00-03:00 surge systemd[1513]: gude-f88-imagem.service: Consumed 1min 7.833s CPU time over 53min 23.280s wall clock time, 463.4M memory peak, 122.1M memory swap peak.
