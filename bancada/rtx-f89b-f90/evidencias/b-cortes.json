@@ -1,0 +1,69 @@
+{
+  "etapa": "b-cortes",
+  "renderers": {
+    "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.85.2.0)": 36
+  },
+  "erros": [],
+  "grupos": [
+    {
+      "dpr": 1,
+      "worker": false,
+      "custo": 2,
+      "esperados": 186,
+      "total": 186,
+      "iguais": 186,
+      "aa_total": 186,
+      "aa_iguais": 186,
+      "aberturas_total": 2,
+      "aberturas_iguais": 2,
+      "aa_aberturas": 7,
+      "aa_aberturas_variantes": 2,
+      "camera_igual": 2
+    },
+    {
+      "dpr": 1,
+      "worker": false,
+      "custo": 9,
+      "esperados": 186,
+      "total": 186,
+      "iguais": 186,
+      "aa_total": 186,
+      "aa_iguais": 186,
+      "aberturas_total": 2,
+      "aberturas_iguais": 2,
+      "aa_aberturas": 7,
+      "aa_aberturas_variantes": 2,
+      "camera_igual": 2
+    },
+    {
+      "dpr": 2,
+      "worker": false,
+      "custo": 2,
+      "esperados": 186,
+      "total": 186,
+      "iguais": 186,
+      "aa_total": 186,
+      "aa_iguais": 186,
+      "aberturas_total": 2,
+      "aberturas_iguais": 2,
+      "aa_aberturas": 7,
+      "aa_aberturas_variantes": 2,
+      "camera_igual": 2
+    },
+    {
+      "dpr": 2,
+      "worker": false,
+      "custo": 9,
+      "esperados": 186,
+      "total": 186,
+      "iguais": 186,
+      "aa_total": 186,
+      "aa_iguais": 186,
+      "aberturas_total": 2,
+      "aberturas_iguais": 2,
+      "aa_aberturas": 7,
+      "aa_aberturas_variantes": 2,
+      "camera_igual": 2
+    }
+  ]
+}
