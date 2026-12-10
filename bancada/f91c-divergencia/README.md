@@ -32,6 +32,25 @@ Com o Node fixado na CPU 28 por `taskset`, a sequência original executou as nov
 
 O controle repetiu o mesmo prelúdio e trocou somente a terceira tomada do trio com Worker por outra da base. Os hashes foram `4293f1c0…`, `4293f1c0…` e `8c93400a…`, nos três casos com o mesmo SHA de base, mesma câmera efetiva, mesmo checkpoint e zero passos. Os outros 42 quadros também coincidiram com a base histórica. A variante aparece na base no caso exato da falha. [Controle com três bases](evidencias/terceira-base.jsonl.gz) · [Contagens do controle](evidencias/terceira-base-resumo.jsonl)
 
+As 396 tomadas novas com Worker e sem sonda ficaram assim. A execução original de `e7ced43` fica fora destes totais.
+
+| Condição | Versão | `4293f1c0…` | `8c93400a…` | Outros no quadro 31 |
+| --- | --- | ---: | ---: | ---: |
+| Caso isolado, afinidade padrão | Base | 330/330 | 0/330 | 0/330 |
+| Caso isolado, afinidade padrão | Candidata | 60/60 | 0/60 | 0/60 |
+| Sequência original, CPU 28 | Base | 4/5 | 1/5 | 0/5 |
+| Sequência original, CPU 28 | Candidata | 0/1 | 1/1 | 0/1 |
+
+As quatro primeiras posições do par de trios deram o hash de referência. A terceira posição reproduziu a variante uma vez por versão. Essas contagens descrevem a sequência executada, com amostras pequenas nos dois trios.
+
+## Canvas e retrato do Worker
+
+A sonda completa capturou as 1.726 chamadas do Canvas, incluindo cópia e leitura, no quadro 31. As três tomadas tiveram a mesma sequência e o mesmo retrato `sim`, com posição e ordem das 30 bolinhas iguais. A ordem observada foi clique → opções → `pronto` → RAF → `desenharQuadro`. O `clearRect` ocorreu no quadro 31 em todas. Nos quadros 18 a 20, o histórico de limpeza variou entre tomadas conforme a espera do Worker, inclusive entre as duas tomadas da base. O roteiro chama o RAF manualmente após publicar `sim` e habilitar Largar. [Resumo da sonda](evidencias/sonda-resumo.json) · [Tomadas](evidencias/sonda.jsonl.gz) · [Chamadas e retratos](evidencias/canvas-e-sim.tar.gz)
+
+As duas sondas mudaram o resultado da terceira tomada para `4293f1c0…`. A captura leve confirmou que o raster de cobertura estava desligado. Em uma tomada da base com Worker desligado, os bytes lidos produziram `8c93400a…`, o mesmo SHA-256 da variante observada com Worker. A comparação bruta encontrou 12 pixels diferentes no contorno da plaquinha do checkpoint ativo, de (1267, 596) a (1317, 637) na tela física. Cada canal alterado variou um único nível em RGB e o alfa ficou igual. Na câmera do teste, a base do mastro fica em (640, 360) CSS, e a plaquinha ocupa (634, 298) a (658, 320) CSS antes do traço. [Tomadas leves com Worker](evidencias/sonda-leve.jsonl.gz) · [Tomada sem Worker](evidencias/rgba-sem-worker.jsonl.gz) · [Diferença por pixel](evidencias/rgba-diferenca.json) · [RGBA de referência](evidencias/rgba-referencia.bin.gz) · [RGBA da variante](evidencias/rgba-variante.bin.gz)
+
+O controle com três bases localiza o desvio na execução do raster acelerado. A localização e a diferença de um nível são compatíveis com arredondamento na composição da borda, como na F73b. O ponto interno do raster e o efeito isolado da afinidade de CPU continuam sem confirmação. O `teste-worker.js` do caso continua chamando `criarSimulacao` nos dois SHAs. A liderança fica com o aceite da F91 otimizada. A branch de correção e a matriz de reteste da correção não se aplicam ao veredito de ambiente.
+
 ## Roteiro
 
 Em um checkout contendo as referências, prepare o diretório de trabalho e execute a unidade. O perfil original usa Chromium do sistema e Playwright Core do runtime Codex. O corpus vem de `240b787` e a fita de `e7ced43`.
@@ -44,7 +63,7 @@ git archive b514e0a | tar -x -C /tmp/gude-f91c-prova/d
 git archive 240b787 bancada | tar -x -C /tmp/gude-f91c-prova/refs
 cp bancada/f91-checkpoint-grades/roteiros/{pagina,pistas}.mjs /tmp/gude-f91c-prova/scripts/
 cp bancada/f91-checkpoint-grades/rtx/checkpoints/perfil.mjs /tmp/gude-f91c-prova/scripts/
-cp bancada/f91c-divergencia/roteiros/{browser.mjs,chromium.sh,pagina-prefixo.mjs,pagina-sonda.mjs,sonda.mjs,rodada.sh} /tmp/gude-f91c-prova/scripts/
+cp bancada/f91c-divergencia/roteiros/{browser.mjs,chromium.sh,pagina-prefixo.mjs,pagina-sonda.mjs,pagina-leve.mjs,sonda.mjs,rodada.sh} /tmp/gude-f91c-prova/scripts/
 node /tmp/gude-f91c-prova/scripts/pistas.mjs > /tmp/gude-f91c-prova/logs/pistas.jsonl
 systemd-run --user --unit=gude-f91c-repro --collect \
   --property=StandardOutput=append:/tmp/gude-f91c-prova/logs/repro.jsonl \
@@ -57,3 +76,5 @@ Para a série ampliada, use a mesma unidade com nome `gude-f91c-base`, logs pró
 Para repetir a sequência original, use uma unidade própria com argumentos `historico taskset -c 28 node /tmp/gude-f91c-prova/scripts/browser.mjs pixels historico 1` após `rodada.sh`.
 
 O argumento adicional `c` após `historico 1` troca a terceira tomada pela base e preserva o prelúdio.
+
+As etapas `historico-sonda` e `historico-leve` repetem o prelúdio e instrumentam só o trio final. Use `rgba-sem-worker` para capturar a variante na base sem Worker. Os brutos são RGBA de 2.560 × 1.440, sem cabeçalho, empacotados em gzip.

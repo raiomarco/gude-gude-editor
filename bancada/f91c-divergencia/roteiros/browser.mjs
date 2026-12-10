@@ -13,7 +13,7 @@ const {chromium} = await import(process.env.PLAYWRIGHT_CORE ??
 const catalogo = JSON.parse(readFileSync(new URL("../pistas.json", import.meta.url)));
 const [modo, etapa, quantidade, terceiro = "d"] = process.argv.slice(2);
 assert(["pixels","tempos"].includes(modo));
-let comSonda = etapa === "sonda";
+let comSonda = etapa === "sonda", sondaLeve = false;
 const tipos = {js:"text/javascript",mjs:"text/javascript",html:"text/html",css:"text/css",svg:"image/svg+xml",woff2:"font/woff2"};
 function instrumentar(nome, fonte) {
   if (process.env.F91_REDE) {
@@ -44,7 +44,9 @@ function instrumentar(nome, fonte) {
   }
   if (modo === "pixels" && nome === "desenho.js") return fonte.replace(
     /^export function desenharQuadro\(d, ctx, cam, .+\) \{/m,
-    "$&\n  if (ctx.canvas.id === 'teste-tela') window.f91CapturarCamera(cam);"+ (comSonda ? "\n  if (ctx.canvas.id === 'teste-tela') window.f91Sonda.desenhar(d, sim, fracao, agora);" : ""));
+    "$&\n  if (ctx.canvas.id === 'teste-tela') window.f91CapturarCamera(cam);"
+    + (comSonda ? "\n  if (ctx.canvas.id === 'teste-tela') window.f91Sonda.desenhar(d, sim, fracao, agora);" : "")
+    + (sondaLeve ? "\n  if (ctx.canvas.id === 'teste-tela') window.f91MetaQuadro = {limparSuperficie: d.limparSuperficie, rasterDeCobertura: d.rasterDeCobertura, esperou: window.testeDoEditor.motor?.esperouEmCorrida, fracao, agora};" : ""));
   if (modo === "pixels" && nome === "blocos.js") return fonte.replace(
     "pista.msDosEncontros = encontros ? performance.now() - t0 : 0;",
     "pista.msDosEncontros = encontros ? (window.r5Custo ?? performance.now() - t0) : 0;");
@@ -56,7 +58,7 @@ const servidor = createServer((req, res) => {
     const [, dir, ...partes] = new URL(req.url, "http://localhost").pathname.split("/");
     assert(/^[abcd]$/.test(dir) && !partes.includes("..") && partes.every(p => /^[\w.-]+$/.test(p)));
     const nome = partes.join("/");
-    const referente = nome === "f91.mjs" ? new URL(comSonda ? "pagina-sonda.mjs" : etapa === "base" ? "pagina-prefixo.mjs" : "pagina.mjs", import.meta.url) : new URL("../" + dir + "/" + nome, import.meta.url);
+    const referente = nome === "f91.mjs" ? new URL(comSonda ? "pagina-sonda.mjs" : sondaLeve ? "pagina-leve.mjs" : etapa === "base" ? "pagina-prefixo.mjs" : "pagina.mjs", import.meta.url) : new URL("../" + dir + "/" + nome, import.meta.url);
     let conteudo = readFileSync(referente);
     if (nome.endsWith(".js")) conteudo = instrumentar(nome, conteudo.toString());
     res.setHeader("Content-Type", tipos[nome.split(".").at(-1)] ?? "application/octet-stream").end(conteudo);
@@ -131,12 +133,15 @@ async function medir(dir, numero, opcao = alvo, tipo = "tomada") {
     const {estado, comandos, eventos} = quadro.sonda;
     writeFileSync(new URL("../logs/sonda-" + etapa + "-" + dir + "-" + numero + ".json", import.meta.url),
       JSON.stringify({estado, comandos, eventos}));
-    writeFileSync(new URL("../logs/rgba-" + etapa + "-" + dir + "-" + numero + ".bin.gz", import.meta.url),
-      Buffer.from(quadro.dadosComprimidos, "base64"));
-    delete quadro.dadosComprimidos;
+
     delete quadro.sonda.estado;
     delete quadro.sonda.comandos;
     delete quadro.sonda.eventos;
+  }
+  if (comSonda || sondaLeve) {
+    writeFileSync(new URL("../logs/rgba-" + etapa + "-" + dir + "-" + numero + ".bin.gz", import.meta.url),
+      Buffer.from(quadro.dadosComprimidos, "base64"));
+    delete quadro.dadosComprimidos;
   }
   log({tipo, etapa, numero, dir, versao:versoes[dir], ...opcao, quadro, dados});
 }
@@ -154,11 +159,15 @@ try {
       const opcao = {dpr,custo,modo:visual,worker,fimDaPista:false};
       const caso = dpr === 2 && custo === 2 && visual === "3d" && worker;
       comSonda = caso && etapa === "historico-sonda";
+      sondaLeve = caso && etapa === "historico-leve";
       const terceira = caso ? terceiro : candidata;
       assert([base,candidata].includes(terceira));
       for (const [i,dir] of [base,base,terceira].entries()) await medir(dir,i + 1,opcao,caso ? "tomada" : "preparo");
       if (caso) break historico;
     }
+  } else if (etapa === "rgba-sem-worker") {
+    sondaLeve = true;
+    await medir(base, 1, {...alvo, worker:false});
   } else {
     for (let numero = 1; numero <= Number(quantidade); numero++) {
       const lados = etapa === "base"
