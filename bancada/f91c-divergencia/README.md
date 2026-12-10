@@ -1,4 +1,4 @@
-# F91c · A sequência original reproduziu a divergência do quadro 31
+# F91c · A base também produziu a variante do quadro 31 com Worker
 
 RTX 4090 Laptop no surge em 10/12/2026. Chromium 159.0.8154.58 em janela X11 no Xvfb, ANGLE NVIDIA Vulkan 1.4.357, driver 620.85.02. O CDP confirmou Canvas 2D, rasterização e composição acelerados antes da série e em cada tomada. A sonda também conferiu a leitura de um pixel em Canvas 2D com e sem leitura frequente. [Perfil e leitura](evidencias/perfil.log)
 
@@ -28,7 +28,9 @@ Nas duas séries sem sonda, a frequência de qualquer variante até o quadro 31 
 
 ## Repetição da sequência original
 
-Com o Node fixado na CPU 28 por `taskset`, a sequência original executou as nove combinações anteriores de Cima1, em base/base/candidata, antes do trio com Worker, DPR 2 e custo de 2 ms. O quadro 31 da base saiu `4293f1c0…` nas duas tomadas, e a candidata voltou a dar `8c93400a…`. Os outros 42 quadros do trio coincidiram com a referência. Na combinação imediatamente anterior, com o Worker desligado e todo o resto igual, as três tomadas deram `8c93400a…` no quadro 31. As duas bases históricas sem Worker em `e7ced43` já tinham esse mesmo hash. O caso com Worker segue sob investigação. [Sequência completa](evidencias/historico.jsonl.gz) · [Contagens do trio](evidencias/historico-resumo.jsonl)
+Com o Node fixado na CPU 28 por `taskset`, a sequência original executou as nove combinações anteriores de Cima1, em base/base/candidata, antes do trio com Worker, DPR 2 e custo de 2 ms. O quadro 31 da base saiu `4293f1c0…` nas duas tomadas, e a candidata voltou a dar `8c93400a…`. Os outros 42 quadros do trio coincidiram com a referência. Na combinação imediatamente anterior, com o Worker desligado e todo o resto igual, as três tomadas deram `8c93400a…` no quadro 31. As duas bases históricas sem Worker em `e7ced43` já tinham esse mesmo hash. [Sequência completa](evidencias/historico.jsonl.gz) · [Contagens do trio](evidencias/historico-resumo.jsonl)
+
+O controle repetiu o mesmo prelúdio e trocou somente a terceira tomada do trio com Worker por outra da base. Os hashes foram `4293f1c0…`, `4293f1c0…` e `8c93400a…`, nos três casos com o mesmo SHA de base, mesma câmera efetiva, mesmo checkpoint e zero passos. Os outros 42 quadros também coincidiram com a base histórica. A variante aparece na base no caso exato da falha. [Controle com três bases](evidencias/terceira-base.jsonl.gz) · [Contagens do controle](evidencias/terceira-base-resumo.jsonl)
 
 ## Roteiro
 
@@ -42,7 +44,7 @@ git archive b514e0a | tar -x -C /tmp/gude-f91c-prova/d
 git archive 240b787 bancada | tar -x -C /tmp/gude-f91c-prova/refs
 cp bancada/f91-checkpoint-grades/roteiros/{pagina,pistas}.mjs /tmp/gude-f91c-prova/scripts/
 cp bancada/f91-checkpoint-grades/rtx/checkpoints/perfil.mjs /tmp/gude-f91c-prova/scripts/
-cp bancada/f91c-divergencia/roteiros/{browser.mjs,chromium.sh,pagina-prefixo.mjs,rodada.sh} /tmp/gude-f91c-prova/scripts/
+cp bancada/f91c-divergencia/roteiros/{browser.mjs,chromium.sh,pagina-prefixo.mjs,pagina-sonda.mjs,sonda.mjs,rodada.sh} /tmp/gude-f91c-prova/scripts/
 node /tmp/gude-f91c-prova/scripts/pistas.mjs > /tmp/gude-f91c-prova/logs/pistas.jsonl
 systemd-run --user --unit=gude-f91c-repro --collect \
   --property=StandardOutput=append:/tmp/gude-f91c-prova/logs/repro.jsonl \
@@ -53,3 +55,5 @@ systemd-run --user --unit=gude-f91c-repro --collect \
 Para a série ampliada, use a mesma unidade com nome `gude-f91c-base`, logs próprios e argumentos `base node /tmp/gude-f91c-prova/scripts/browser.mjs pixels base 300` após `rodada.sh`.
 
 Para repetir a sequência original, use uma unidade própria com argumentos `historico taskset -c 28 node /tmp/gude-f91c-prova/scripts/browser.mjs pixels historico 1` após `rodada.sh`.
+
+O argumento adicional `c` após `historico 1` troca a terceira tomada pela base e preserva o prelúdio.

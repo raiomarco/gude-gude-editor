@@ -1,17 +1,19 @@
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFileSync, writeFileSync} from "node:fs";
 import {createServer} from "node:http";
 import {homedir} from "node:os";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {conferirPerfil, flagsRTX, flagsSwiftShader} from "./perfil.mjs";
+import {instalarSonda} from "./sonda.mjs";
 import {relogio} from "../refs/bancada/rodada-v2.9/pagina.mjs";
 
 const {chromium} = await import(process.env.PLAYWRIGHT_CORE ??
   join(homedir(), ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs"));
 const catalogo = JSON.parse(readFileSync(new URL("../pistas.json", import.meta.url)));
-const [modo, etapa, quantidade] = process.argv.slice(2);
+const [modo, etapa, quantidade, terceiro = "d"] = process.argv.slice(2);
 assert(["pixels","tempos"].includes(modo));
+let comSonda = etapa === "sonda";
 const tipos = {js:"text/javascript",mjs:"text/javascript",html:"text/html",css:"text/css",svg:"image/svg+xml",woff2:"font/woff2"};
 function instrumentar(nome, fonte) {
   if (process.env.F91_REDE) {
@@ -25,6 +27,12 @@ function instrumentar(nome, fonte) {
         'console.info("F91 antes do Canvas ' + nome + '");\n$1\nconsole.info("F91 depois do Canvas ' + nome + '");');
     }
   }
+  if (comSonda && nome === "externo.js") {
+    fonte = fonte.replace("const opcoes = opcoesDaSimulacaoDoTeste();\n    const motor",
+      'const opcoes = opcoesDaSimulacaoDoTeste();\n    window.f91Sonda.marcar("opcoes", opcoes);\n    const motor');
+    fonte = fonte.replace("await motor.pronto;", 'await motor.pronto; window.f91Sonda.marcar("worker-pronto", motor.sim.passos);');
+    fonte = fonte.replace("function quadro(agora) {", '$&\n  window.f91Sonda.marcar("raf", Boolean(teste.sim));');
+  }
   if (nome === "externo.js") {
     fonte = fonte.replace(/^( +)\$\("teste-tempo"\)\.textContent = .+;$/m,
       "$&\n$1window.f91Quadro?.(sim);");
@@ -36,7 +44,7 @@ function instrumentar(nome, fonte) {
   }
   if (modo === "pixels" && nome === "desenho.js") return fonte.replace(
     /^export function desenharQuadro\(d, ctx, cam, .+\) \{/m,
-    "$&\n  if (ctx.canvas.id === 'teste-tela') window.f91CapturarCamera(cam);");
+    "$&\n  if (ctx.canvas.id === 'teste-tela') window.f91CapturarCamera(cam);"+ (comSonda ? "\n  if (ctx.canvas.id === 'teste-tela') window.f91Sonda.desenhar(d, sim, fracao, agora);" : ""));
   if (modo === "pixels" && nome === "blocos.js") return fonte.replace(
     "pista.msDosEncontros = encontros ? performance.now() - t0 : 0;",
     "pista.msDosEncontros = encontros ? (window.r5Custo ?? performance.now() - t0) : 0;");
@@ -48,7 +56,7 @@ const servidor = createServer((req, res) => {
     const [, dir, ...partes] = new URL(req.url, "http://localhost").pathname.split("/");
     assert(/^[abcd]$/.test(dir) && !partes.includes("..") && partes.every(p => /^[\w.-]+$/.test(p)));
     const nome = partes.join("/");
-    const referente = nome === "f91.mjs" ? new URL(etapa === "base" ? "pagina-prefixo.mjs" : "pagina.mjs", import.meta.url) : new URL("../" + dir + "/" + nome, import.meta.url);
+    const referente = nome === "f91.mjs" ? new URL(comSonda ? "pagina-sonda.mjs" : etapa === "base" ? "pagina-prefixo.mjs" : "pagina.mjs", import.meta.url) : new URL("../" + dir + "/" + nome, import.meta.url);
     let conteudo = readFileSync(referente);
     if (nome.endsWith(".js")) conteudo = instrumentar(nome, conteudo.toString());
     res.setHeader("Content-Type", tipos[nome.split(".").at(-1)] ?? "application/octet-stream").end(conteudo);
@@ -84,6 +92,7 @@ async function tomar(dir, def, opcao) {
       return local ? r.continue() : r.abort();
     });
     await page.addInitScript(relogio, {custo:opcao.custo, instalarRAF:modo === "pixels"});
+    if (comSonda) await page.addInitScript({content:(instalarSonda.toString()) + "\ninstalarSonda();"});
     if (modo === "tempos") {
       const session = await page.context().newCDPSession(page);
       await session.send("Emulation.setCPUThrottlingRate", {rate:4});
@@ -118,6 +127,17 @@ async function medir(dir, numero, opcao = alvo, tipo = "tomada") {
     assert.equal(quadro.checkpoint, 0);
     assert.equal(quadro.passos, 0);
   }
+  if (comSonda) {
+    const {estado, comandos, eventos} = quadro.sonda;
+    writeFileSync(new URL("../logs/sonda-" + etapa + "-" + dir + "-" + numero + ".json", import.meta.url),
+      JSON.stringify({estado, comandos, eventos}));
+    writeFileSync(new URL("../logs/rgba-" + etapa + "-" + dir + "-" + numero + ".bin.gz", import.meta.url),
+      Buffer.from(quadro.dadosComprimidos, "base64"));
+    delete quadro.dadosComprimidos;
+    delete quadro.sonda.estado;
+    delete quadro.sonda.comandos;
+    delete quadro.sonda.eventos;
+  }
   log({tipo, etapa, numero, dir, versao:versoes[dir], ...opcao, quadro, dados});
 }
 try {
@@ -129,11 +149,14 @@ try {
   await renderer();
   await inicial.close();
   log({tipo:"ambiente", etapa, chromium:browser.version(), ...await renderer()});
-  if (etapa === "historico") {
+  if (etapa.startsWith("historico")) {
     historico: for (const dpr of [1,2]) for (const custo of [2,9]) for (const visual of ["3d","simples"]) for (const worker of [false,true]) {
       const opcao = {dpr,custo,modo:visual,worker,fimDaPista:false};
       const caso = dpr === 2 && custo === 2 && visual === "3d" && worker;
-      for (const [i,dir] of [base,base,candidata].entries()) await medir(dir,i + 1,opcao,caso ? "tomada" : "preparo");
+      comSonda = caso && etapa === "historico-sonda";
+      const terceira = caso ? terceiro : candidata;
+      assert([base,candidata].includes(terceira));
+      for (const [i,dir] of [base,base,terceira].entries()) await medir(dir,i + 1,opcao,caso ? "tomada" : "preparo");
       if (caso) break historico;
     }
   } else {
