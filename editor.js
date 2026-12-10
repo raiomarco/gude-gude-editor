@@ -694,9 +694,40 @@ function voosDoCanhao(c) {
   for (let q = 0; q < pts.length; q += 3) { const kk = Math.floor(pts[q] / C) * 65536 + Math.floor(pts[q + 1] / C); const l = grade.get(kk); if (l) l.push(q); else grade.set(kk, [q]); }
   return { pts, P, n, caixa: [x1, y1, x2, y2], grade };
 }
+// Cada piso entra nas células da sua caixa. O teste de chão ainda usa o polígono.
+const CELULA_PISOS_DOS_CHOQUES = 256;
+function gradeDePisosDosChoques(pisos) {
+  const grade = new Map(), C = CELULA_PISOS_DOS_CHOQUES;
+  for (const piso of pisos) {
+    if (!piso.length) continue;
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    for (const [x, y] of piso) {
+      x1 = Math.min(x1, x); y1 = Math.min(y1, y);
+      x2 = Math.max(x2, x); y2 = Math.max(y2, y);
+    }
+    // A folga em x cobre arredondamentos no cruzamento da borda do polígono.
+    x1 = Math.floor((x1 - 1) / C); x2 = Math.floor((x2 + 1) / C);
+    y1 = Math.floor(y1 / C); y2 = Math.floor(y2 / C);
+    // Caixas enormes ou coordenadas fora da faixa da grade usam a busca original.
+    if (!(Math.max(-x1, -y1, x2, y2) <= 2 ** 30) || (x2 - x1 + 1) * (y2 - y1 + 1) > 256) return null;
+    for (let x = x1; x <= x2; x++) {
+      let coluna = grade.get(x);
+      if (!coluna) grade.set(x, coluna = new Map());
+      for (let y = y1; y <= y2; y++) {
+        const l = coluna.get(y);
+        if (l) l.push(piso); else coluna.set(y, [piso]);
+      }
+    }
+  }
+  return grade;
+}
 function choquesDosCanhoes(p) {
   const canhoes = (p && p.canhoes) || [];
   if (canhoes.length < 2) return [];
+  const pisos = p.pisos || [];
+  // Em pistas pequenas a busca direta evita o custo de montar a grade.
+  const indexarPisos = canhoes.length >= 4 && pisos.length >= 48;
+  let gradeDosPisos;
   const voos = canhoes.map(voosDoCanhao), C = CHOQUE.celula, D2 = (2 * RAIO) ** 2, lista = [];
   for (let a = 0; a < canhoes.length; a++) for (let b = a + 1; b < canhoes.length; b++) {
     const A = voos[a], Bv = voos[b], ca = A.caixa, cb = Bv.caixa;
@@ -721,7 +752,13 @@ function choquesDosCanhoes(p) {
     }
     if (!pontos.size) continue;
     const pts = [...pontos.values()], forca = Math.sqrt((deA.size / A.n) * (deB.size / Bv.n));
-    const comChao = pts.filter(([x, y]) => (p.pisos || []).some((q) => dentroDoPoligono(x, y, q))).length / pts.length;
+    // Monta a grade só no primeiro choque desta análise.
+    if (indexarPisos && gradeDosPisos === undefined) gradeDosPisos = gradeDePisosDosChoques(pisos);
+    const celula = CELULA_PISOS_DOS_CHOQUES;
+    const comChao = pts.filter(([x, y]) => {
+      const candidatos = gradeDosPisos ? gradeDosPisos.get(Math.floor(x / celula))?.get(Math.floor(y / celula)) : pisos;
+      return candidatos?.some((q) => dentroDoPoligono(x, y, q));
+    }).length / pts.length;
     const cx = pts.reduce((s, q) => s + q[0], 0) / pts.length, cy = pts.reduce((s, q) => s + q[1], 0) / pts.length;
     lista.push({ a: canhoes[a], b: canhoes[b], pontos: pts, centro: [cx, cy], contorno: contornoDeGosma(pts, cx, cy, canhoes[a].bloco * 7 + canhoes[b].bloco),
                  chance: forca >= 0.35 ? "alta" : forca >= 0.15 ? "média" : "baixa",
