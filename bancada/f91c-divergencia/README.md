@@ -1,4 +1,4 @@
-# F91c · O quadro 31 coincidiu nas primeiras 60 tomadas
+# F91c · O quadro 31 coincidiu em 390 novas tomadas
 
 RTX 4090 Laptop no surge em 10/12/2026. Chromium 159.0.8154.58 em janela X11 no Xvfb, ANGLE NVIDIA Vulkan 1.4.357, driver 620.85.02. O CDP confirmou Canvas 2D, rasterização e composição acelerados antes da série e em cada tomada. A sonda também conferiu a leitura de um pixel em Canvas 2D com e sem leitura frequente. [Perfil e leitura](evidencias/perfil.log)
 
@@ -13,7 +13,18 @@ Cima1, 1.280 × 720 CSS, DPR 2, 3D, Worker ativo e custo dos encontros fixado em
 
 Em uma tomada da base, o quadro 16 (`bandeira/1`, zero passos) produziu `5da7aa93…`. O histórico traz `bed80d47…` para esse quadro. A variante ocorreu em outro checkpoint e é diferente do desvio original. Nas outras 59 tomadas, os 43 hashes coincidiram com a referência histórica da base. [Tomadas](evidencias/repro.jsonl.gz) · [Contagens](evidencias/repro-resumo.jsonl) · [Desvio original](../f91-checkpoint-grades/rtx/checkpoints/divergencia.json)
 
-A rodada original fixou o processo Node na CPU 28. A reprodução repetida manteve a afinidade padrão, com as mesmas flags do Chromium e a mesma fita. A série ampliada verifica a frequência das variantes. A regra da bancada ainda exige encontrar a variante do quadro 31 na base para liberar a candidata por equivalência.
+A rodada original fixou o processo Node na CPU 28. A reprodução repetida manteve a afinidade padrão, com as mesmas flags do Chromium e a mesma fita. A regra da bancada ainda exige encontrar a variante do quadro 31 na base para liberar a candidata por equivalência.
+
+## Série ampliada
+
+O navegador executou a mesma fita da abertura até o quadro 31, incluindo todas as leituras RGBA dos quadros anteriores. Foram 300 tomadas da base e, a cada dez, uma da candidata, em páginas novas no mesmo Chromium. Nos 10.230 quadros da série, a câmera, a fase, o checkpoint, os passos e o RGBA coincidiram com a base histórica. [Tomadas](evidencias/base.jsonl.gz) · [Contagens](evidencias/base-resumo.jsonl)
+
+| Versão | `4293f1c0…` | `8c93400a…` | Outros no quadro 31 |
+| --- | ---: | ---: | ---: |
+| Base otimizada `fbe8957` | 300/300 | 0/300 | 0/300 |
+| Candidata `b514e0a` | 30/30 | 0/30 | 0/30 |
+
+Nas duas séries sem sonda, a frequência de qualquer variante até o quadro 31 foi 1/330 na base (quadro 16) e 0/60 na candidata. A variante histórica do quadro 31 segue exclusiva do registro da candidata em `e7ced43`.
 
 ## Roteiro
 
@@ -27,10 +38,12 @@ git archive b514e0a | tar -x -C /tmp/gude-f91c-prova/d
 git archive 240b787 bancada | tar -x -C /tmp/gude-f91c-prova/refs
 cp bancada/f91-checkpoint-grades/roteiros/{pagina,pistas}.mjs /tmp/gude-f91c-prova/scripts/
 cp bancada/f91-checkpoint-grades/rtx/checkpoints/perfil.mjs /tmp/gude-f91c-prova/scripts/
-cp bancada/f91c-divergencia/roteiros/{browser.mjs,chromium.sh,rodada.sh} /tmp/gude-f91c-prova/scripts/
+cp bancada/f91c-divergencia/roteiros/{browser.mjs,chromium.sh,pagina-prefixo.mjs,rodada.sh} /tmp/gude-f91c-prova/scripts/
 node /tmp/gude-f91c-prova/scripts/pistas.mjs > /tmp/gude-f91c-prova/logs/pistas.jsonl
 systemd-run --user --unit=gude-f91c-repro --collect \
   --property=StandardOutput=append:/tmp/gude-f91c-prova/logs/repro.jsonl \
   --property=StandardError=append:/tmp/gude-f91c-prova/logs/repro.err \
   /tmp/gude-f91c-prova/scripts/rodada.sh repro node /tmp/gude-f91c-prova/scripts/browser.mjs pixels repro 30
 ```
+
+Para a série ampliada, use a mesma unidade com nome `gude-f91c-base`, logs próprios e argumentos `base node /tmp/gude-f91c-prova/scripts/browser.mjs pixels base 300` após `rodada.sh`.

@@ -48,7 +48,7 @@ const servidor = createServer((req, res) => {
     const [, dir, ...partes] = new URL(req.url, "http://localhost").pathname.split("/");
     assert(/^[abcd]$/.test(dir) && !partes.includes("..") && partes.every(p => /^[\w.-]+$/.test(p)));
     const nome = partes.join("/");
-    const referente = nome === "f91.mjs" ? new URL("pagina.mjs", import.meta.url) : new URL("../" + dir + "/" + nome, import.meta.url);
+    const referente = nome === "f91.mjs" ? new URL(etapa === "base" ? "pagina-prefixo.mjs" : "pagina.mjs", import.meta.url) : new URL("../" + dir + "/" + nome, import.meta.url);
     let conteudo = readFileSync(referente);
     if (nome.endsWith(".js")) conteudo = instrumentar(nome, conteudo.toString());
     res.setHeader("Content-Type", tipos[nome.split(".").at(-1)] ?? "application/octet-stream").end(conteudo);
@@ -112,7 +112,7 @@ async function medir(dir, numero, opcao = alvo, tipo = "tomada") {
   const {dados} = await tomar(dir, def, opcao);
   const quadro = dados[30];
   if (tipo === "tomada") {
-    assert.equal(dados.length, 43);
+    assert.equal(dados.length, etapa === "base" ? 31 : 43);
     assert.equal(quadro.fase, "recomeçar/0");
     assert.deepEqual(quadro.camera, [1651.859, 1738.898, 0.48]);
     assert.equal(quadro.checkpoint, 0);
@@ -138,7 +138,9 @@ try {
     }
   } else {
     for (let numero = 1; numero <= Number(quantidade); numero++) {
-      const lados = etapa === "base" ? [base] : numero % 2 ? [base,candidata] : [candidata,base];
+      const lados = etapa === "base"
+        ? (numero % 10 ? [base] : [base,candidata])
+        : (numero % 2 ? [base,candidata] : [candidata,base]);
       for (const dir of lados) await medir(dir,numero);
     }
   }
