@@ -1,0 +1,6 @@
+{"versao": "ab", "dpr": 1, "worker": false, "quadros": 230, "rgba": 230, "aa": 230, "camera": 230, "cameraAA": 230, "excecoes": 0, "tomadas": 6}
+{"versao": "ab", "dpr": 2, "worker": false, "quadros": 202, "rgba": 202, "aa": 202, "camera": 202, "cameraAA": 202, "excecoes": 0, "tomadas": 6}
+{"versao": "cd", "dpr": 1, "worker": false, "quadros": 172, "rgba": 172, "aa": 172, "camera": 172, "cameraAA": 172, "excecoes": 0, "tomadas": 4}
+{"versao": "cd", "dpr": 1, "worker": true, "quadros": 172, "rgba": 172, "aa": 172, "camera": 172, "cameraAA": 172, "excecoes": 0, "tomadas": 4}
+{"versao": "cd", "dpr": 2, "worker": false, "quadros": 202, "rgba": 202, "aa": 202, "camera": 202, "cameraAA": 202, "excecoes": 0, "tomadas": 6}
+{"versao": "cd", "dpr": 2, "worker": true, "quadros": 202, "rgba": 202, "aa": 202, "camera": 202, "cameraAA": 202, "excecoes": 1, "tomadas": 6}
