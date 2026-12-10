@@ -2,10 +2,11 @@
 // O Worker transfere os buffers sem copiar. Cada bolinha continua sendo o mesmo
 // objeto aqui, inclusive a que já cruzou a linha de chegada.
 const JANELA_DE_PASSOS = 8;
-const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino", "choques"];
+const PRAZO_DA_RESPOSTA = 20_000;
+const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "choques"];
 
 function aplicarRetrato(sim, m) {
-  for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos", "totalDeChoques"]) sim[k] = m[k];
+  for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos"]) sim[k] = m[k];
   const { numeros, extras, eventos } = m;
   if ("gradeDosPisos" in m) sim.gradeDosPisos = m.gradeDosPisos;
   if (m.acao === "pronto") {
@@ -98,12 +99,9 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
   };
   const fila = new Map();
   let revisao = 0, pedidoAte = 0, abriu = false, fechou = false;
-  let faltaPasso, pendente;
+  let faltaPasso, pendente, temporizador;
   let resolver, rejeitar;
   const pronto = new Promise((ok, falha) => { resolver = ok; rejeitar = falha; });
-  const temporizador = setTimeout(() => {
-    if (estado.atual?.rodada === rodada) estado.falhou("A física em segundo plano não ficou pronta em 20 segundos.");
-  }, 20_000);
   const motor = {
     sim, pronto,
     adiantar() {
@@ -119,6 +117,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
       }
       if (fechou) return Promise.resolve(false);
       pedir(alvo);
+      limitarEspera("A física em segundo plano não enviou o próximo passo.");
       return new Promise(ok => { faltaPasso = { alvo, ok }; });
     },
     largar() {
@@ -135,6 +134,12 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
       worker.postMessage({ acao: "liberar", rodada });
     },
   };
+  function limitarEspera(mensagem, prazo = PRAZO_DA_RESPOSTA) {
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => {
+      if (estado.atual?.rodada === rodada) estado.falhou(mensagem);
+    }, prazo);
+  }
   function encerrar() {
     clearTimeout(temporizador);
     fechou = true;
@@ -156,9 +161,14 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
     pendente = {};
     pendente.pronto = new Promise(ok => { pendente.ok = ok; });
     worker.postMessage({ acao: "largar", rodada, revisao: ++revisao });
+    limitarEspera("A física em segundo plano não confirmou a largada.");
     return pendente.pronto;
   }
   function receber(m) {
+    if (m.acao === "iniciou") {
+      limitarEspera("A física em segundo plano não ficou pronta em 20 segundos.");
+      return;
+    }
     if (m.revisao !== revisao) return;
     if (m.acao === "pronto") {
       if ("gradeDosPisos" in m) estado.grade = m.gradeDosPisos;
@@ -169,6 +179,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
       resolver();
     } else if (m.acao === "acao") {
       aplicarRetrato(sim, m);
+      clearTimeout(temporizador);
       const { ok } = pendente;
       pendente = null;
       motor.adiantar();
@@ -176,6 +187,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
     } else if (m.acao === "passo") {
       if (faltaPasso?.alvo === m.passos) {
         aplicarRetrato(sim, m);
+        clearTimeout(temporizador);
         const { ok } = faltaPasso;
         faltaPasso = null;
         ok(true);
@@ -193,6 +205,8 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
   // A grade da pista montada é imutável na página e é reaproveitada ao recomeçar.
   const mudou = estado.pista !== pista;
   try {
+    // Prazo separado para um Worker que nem acusa a chegada de "criar".
+    limitarEspera("A física em segundo plano não iniciou a rodada.", 60_000);
     worker.postMessage({ acao: "criar", rodada, ...(mudou && { pista }), opcoes, enviarGrade: mudou || estado.grade === undefined });
     if (mudou) estado.grade = undefined;
     estado.pista = pista;

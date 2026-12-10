@@ -804,9 +804,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   }
   // O cenário (o chão da sala, lá embaixo)
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  // No 3D com Worker, limpa antes do fundo no passo zero. Nos ensaios com
-  // queda, também era preciso limpar após a primeira espera pelo Worker:
-  // na GPU, a composição dessas cenas dependia dos quadros anteriores.
+  // No 3D com Worker, começar a cena com a superfície limpa evita diferenças
+  // de tom em pixels do canhão e da parede durante a queda de blocos na RTX.
+  // A composição acelerada desses quadros depende dos anteriores.
   if (d.limparSuperficie && sim.passos === 0) ctx.clearRect(0, 0, w, h);
   // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
   ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);

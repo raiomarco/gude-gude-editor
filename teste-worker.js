@@ -3,7 +3,7 @@
 import { assinatura, criarSimulacao, DURACAO_DO_QUIQUE, largar, liberar, passo } from "./fisica.js";
 
 let sim, pista, rapierPronto, pedido, revisao;
-const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, saltos: 0, toquesNoPino: 0, choques: 0 };
+const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, choques: 0 };
 
 function retrato(acao, enviarGrade = false) {
   const tamanho = 7 * sim.bolinhas.length + 2 * sim.rotores.length + sim.caixas.length + sim.bumpers.length +
@@ -60,10 +60,9 @@ function retrato(acao, enviarGrade = false) {
     }
   }
   const { passos, tempo, tempoDaLargada, largou } = sim;
-  const totalDeChoques = sim.choques?.length ?? 0;
   postMessage({
     acao, rodada: pedido.rodada, revisao, passos, tempo, tempoDaLargada, largou, porteira: !!sim.porteira,
-    numeros, extras, eventos, pedacos, totalDeChoques,
+    numeros, extras, eventos, pedacos,
     ...(enviarGrade && { gradeDosPisos: sim.gradeDosPisos }),
   }, [numeros.buffer]);
 }
@@ -72,6 +71,7 @@ self.onmessage = async ({ data: m }) => {
   try {
     if (m.acao === "criar") {
       pedido = m;
+      postMessage({ acao: "iniciou", rodada: m.rodada });
       if (m.pista) pista = m.pista;
       rapierPronto ??= import("./rapier2d-compat-0.14.0.es.js").then(async ({ default: rapier }) => {
         await rapier.init();

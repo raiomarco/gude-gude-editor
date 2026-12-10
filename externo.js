@@ -249,6 +249,7 @@ async function recomecarNoWorker(manterCamera, vez) {
     const motor = abrirMotorDoTeste(teste.pista, opcoes, () => {
       if (vez !== teste.vez) return;
       teste.workerIndisponivel = true;
+      teste.erro = false;   // (a falha da física substitui um erro de desenho)
       mostrarErroDoTeste(new Error("A física em segundo plano parou. Recomeçar usa o modo normal."), "avançar a física");
     });
     teste.motor = motor;
@@ -328,7 +329,9 @@ $("teste-voltar").addEventListener("click", sairDoTeste);
 for (const b of document.querySelectorAll("[data-modo]")) {
   b.addEventListener("click", () => {
     teste.modo = b.dataset.modo;
-    if (teste.sim && teste.erro) { teste.erro = false; situacaoDoTeste(""); }   // (trocou o visual: tenta desenhar de novo)
+    if (teste.sim && teste.erro && !(teste.motor && teste.workerIndisponivel)) {
+      teste.erro = false; situacaoDoTeste("");   // (trocou o visual: tenta desenhar de novo)
+    }
     for (const x of document.querySelectorAll("[data-modo]")) x.classList.toggle("escolhido", x === b);
     if (teste.modo === "3d") mostrarAviso3d(); else esconderAviso3d();
   });
@@ -541,7 +544,7 @@ async function desenharQuadroDoWorker(agora) {
   }
   motor.adiantar();
   medirLentidao(performance.now() - inicio);
-  if (width !== tela.width || height !== tela.height) return;
+  if (modo !== teste.modo || width !== tela.width || height !== tela.height) return;
   pintarQuadroDoTeste(sim, agora, cam, modo);
 }
 function pintarQuadroDoTeste(sim, agora, cam, modo) {
