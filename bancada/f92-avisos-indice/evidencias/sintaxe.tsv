@@ -1,0 +1,13 @@
+v26.15.0
+ab	node --check OK
+ab	fisica.js	cmp OK
+ab	blocos.js	cmp OK
+ab	desenho.js	cmp OK
+ab	externo.js	cmp OK
+ab	rapier2d-compat-0.14.0.es.js	cmp OK
+cd	node --check OK
+cd	fisica.js	cmp OK
+cd	blocos.js	cmp OK
+cd	desenho.js	cmp OK
+cd	externo.js	cmp OK
+cd	rapier2d-compat-0.14.0.es.js	cmp OK
