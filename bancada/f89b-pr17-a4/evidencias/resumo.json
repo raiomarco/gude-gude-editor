@@ -1,0 +1,126 @@
+{
+  "revisao": "6b9c0c9c20068d0d2e88ef1b19021d774e7af05d",
+  "v29": "a174470d51e4f44d5e3caeb6bd2ff93d963ee6b9",
+  "anterior": "b0408a664ca9bb97fdaac4adc48465f0fdafe2be",
+  "fisica": [
+    44,
+    44
+  ],
+  "matriz": [
+    {
+      "dpr": 1,
+      "worker": false,
+      "fluxo": 214,
+      "cortes": [
+        {
+          "custo": 2,
+          "quadros": 186
+        },
+        {
+          "custo": 9,
+          "quadros": 186
+        }
+      ],
+      "rgbaDiferente": 0,
+      "cameraIgual": true
+    },
+    {
+      "dpr": 1,
+      "worker": true,
+      "fluxo": 214,
+      "cortes": [
+        {
+          "custo": 2,
+          "quadros": 186
+        },
+        {
+          "custo": 9,
+          "quadros": 186
+        }
+      ],
+      "rgbaDiferente": 0,
+      "cameraIgual": true
+    },
+    {
+      "dpr": 2,
+      "worker": false,
+      "fluxo": 214,
+      "cortes": [
+        {
+          "custo": 2,
+          "quadros": 186
+        },
+        {
+          "custo": 9,
+          "quadros": 186
+        }
+      ],
+      "rgbaDiferente": 0,
+      "cameraIgual": true
+    },
+    {
+      "dpr": 2,
+      "worker": true,
+      "fluxo": 214,
+      "cortes": [
+        {
+          "custo": 2,
+          "quadros": 186
+        },
+        {
+          "custo": 9,
+          "quadros": 186
+        }
+      ],
+      "rgbaDiferente": 0,
+      "cameraIgual": true
+    }
+  ],
+  "fps": {
+    "amostras": [
+      {
+        "par": 1,
+        "A": 12.130861670925864,
+        "A2": 8.34028357011521,
+        "B0": 13.74203153132843,
+        "B": 16.519400691509798,
+        "aa": 31.2473936612068,
+        "candidatoContraV29": 36.176647130533034,
+        "anteriorContraV29": 13.281578045392028,
+        "candidatoContraAnterior": 20.210761078881646
+      },
+      {
+        "par": 2,
+        "A": 14.217098943323727,
+        "A2": 14.788972735736372,
+        "B0": 18.867924528301888,
+        "B": 23.489131300708674,
+        "aa": 4.022436607442992,
+        "candidatoContraV29": 65.21747083809277,
+        "anteriorContraV29": 32.71290158082611,
+        "candidatoContraAnterior": 24.49239589375596
+      },
+      {
+        "par": 3,
+        "A": 13.433637828632405,
+        "A2": 12.1677630323737,
+        "B0": 29.247855814321987,
+        "B": 28.914156215128642,
+        "aa": 9.423171983694722,
+        "candidatoContraV29": 115.2369788732961,
+        "anteriorContraV29": 117.72103868978228,
+        "candidatoContraAnterior": -1.140936967522732
+      }
+    ],
+    "medianas": {
+      "A": 13.433637828632405,
+      "A2": 12.1677630323737,
+      "B0": 18.867924528301888,
+      "B": 23.489131300708674,
+      "aa": 9.423171983694722,
+      "candidatoContraV29": 65.21747083809277,
+      "anteriorContraV29": 32.71290158082611,
+      "candidatoContraAnterior": 20.210761078881646
+    }
+  }
+}

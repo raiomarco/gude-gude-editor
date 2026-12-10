@@ -1,0 +1,16 @@
+6b9c0c9c20068d0d2e88ef1b19021d774e7af05d
+Corrige prazos e recuperação da física no Worker do Testar
+
+Comparação com b0408a6
+ desenho.js         |  6 +++---
+ externo.js         |  7 +++++--
+ teste-no-worker.js | 26 ++++++++++++++++++++------
+ teste-worker.js    |  6 +++---
+ 4 files changed, 31 insertions(+), 14 deletions(-)
+
+Comparação com a174470
+ desenho.js         |   4 +
+ externo.js         | 184 ++++++++++++++++++++++++++++++++++++++-------
+ teste-no-worker.js | 215 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ teste-worker.js    | 110 +++++++++++++++++++++++++++
+ 4 files changed, 485 insertions(+), 28 deletions(-)

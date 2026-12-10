@@ -1,0 +1,84 @@
+28.71 33.01 32.10 35/12898 1444899
+início dirigido 2026-12-10T06:22:29-03:00
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /SwiftShader/i. Input:
+
+'ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 23.1.4 256 bits) (0x00000000)), llvmpipe-26.2.6)'
+
+    at file:///tmp/gude-f89b-provas/dirigido.mjs:45:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 23.1.4 256 bits) (0x00000000)), llvmpipe-26.2.6)',
+  expected: /SwiftShader/i,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+fim dirigido 2026-12-10T06:22:34-03:00 saída=1
+início fps 2026-12-10T06:22:34-03:00
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /SwiftShader/i. Input:
+
+'ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 23.1.4 256 bits) (0x00000000)), llvmpipe-26.2.6)'
+
+    at file:///tmp/gude-f89b-provas/prova/f81/bancada/rodada-v2.9/pixels.mjs:225:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 23.1.4 256 bits) (0x00000000)), llvmpipe-26.2.6)',
+  expected: /SwiftShader/i,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+fim fps 2026-12-10T06:22:38-03:00 saída=1
+início r5-software-1 2026-12-10T06:22:38-03:00
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /SwiftShader/i. Input:
+
+'ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 23.1.4 256 bits) (0x00000000)), llvmpipe-26.2.6)'
+
+    at file:///tmp/gude-f89b-provas/prova/f81/bancada/rodada-v2.9/pixels.mjs:225:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 23.1.4 256 bits) (0x00000000)), llvmpipe-26.2.6)',
+  expected: /SwiftShader/i,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+fim r5-software-1 2026-12-10T06:22:42-03:00 saída=1
+início r5-software-2 2026-12-10T06:22:42-03:00
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /SwiftShader/i. Input:
+
+'ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 23.1.4 256 bits) (0x00000000)), llvmpipe-26.2.6)'
+
+    at file:///tmp/gude-f89b-provas/prova/f81/bancada/rodada-v2.9/pixels.mjs:225:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 23.1.4 256 bits) (0x00000000)), llvmpipe-26.2.6)',
+  expected: /SwiftShader/i,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+fim r5-software-2 2026-12-10T06:22:47-03:00 saída=1
+início seis-cortes 2026-12-10T06:22:47-03:00
+2026-12-10T06:22:47-03:00 b w0 2 6b9c0c9c20068d0d2e88ef1b19021d774e7af05d
+Terminado                  "$@"

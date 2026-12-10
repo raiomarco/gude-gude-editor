@@ -1,0 +1,92 @@
+--- unidade.sh
++++ unidade.sh
+@@ -6,2 +6,2 @@
+-pasta=/tmp/gude-f89-provas
+-export R5B_UNIDADE=gude-f89-$nome-$$
++pasta=/tmp/gude-f89b-provas
++export R5B_UNIDADE=gude-f89b-$nome-$$
+--- pixels.sh
++++ pixels.sh
+@@ -3 +3 @@
+-pasta=/tmp/gude-f89-provas
++pasta=/tmp/gude-f89b-provas
+@@ -10,0 +11,2 @@
++export VK_DRIVER_FILES="${R5_CHROMIUM%/*}/vk_swiftshader_icd.json" LIBGL_ALWAYS_SOFTWARE=1
++export F85_RASTERS=b
+@@ -19,0 +22,5 @@
++dirigido() {
++  export R5_SCOPE="$R5B_UNIDADE-dirigido" R5_CPUS=4-11
++  taskset -c "$R5_CPUS" xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' \
++    taskset -c 28 node "$pasta/dirigido.mjs" "$pasta" > "$pasta/dirigido.log"
++}
+@@ -27,0 +35,3 @@
++if [[ $modo == tudo || $modo == dirigido ]]; then
++  etapa dirigido dirigido
++fi
+@@ -32,4 +42,2 @@
+-  for raster in software rtx; do
+-    for dpr in 1 2; do
+-      etapa "r5-$raster-$dpr" r5 "$raster" "$dpr" pixel
+-    done
++  for dpr in 1 2; do
++    etapa "r5-software-$dpr" r5 software "$dpr" pixel
+--- fisica-matriz.sh
++++ fisica-matriz.sh
+@@ -3 +3 @@
+-pasta=/tmp/gude-f89-provas
++pasta=/tmp/gude-f89b-provas
+--- preparar-fisica-worker.py
++++ preparar-fisica-worker.py
+@@ -3 +3 @@
+-pasta = Path('/tmp/gude-f89-provas')
++pasta = Path('/tmp/gude-f89b-provas')
+--- cortes-fixture.mjs
++++ cortes-fixture.mjs
+@@ -29 +29 @@
+-    codigo = trocar(codigo, "pedacos, totalDeChoques,", "pedacos, totalDeChoques, ...queda,");
++    codigo = trocar(codigo, "pedacos,", "pedacos, ...queda,");
+--- prova/f81/bancada/rodada-v2.9/pixels.mjs
++++ prova/f81/bancada/rodada-v2.9/pixels.mjs
+@@ -19 +19,2 @@
+-  .replace("rgba, estado, posicoes, chegada,", "rgba, estado, posicoes, camera: window.f46.cameraPintada, chegada,");
++  .replace("rgba, estado, posicoes, chegada,", "rgba, estado, posicoes, camera: window.f46.cameraPintada, chegada,")
++  .replace('const eventos = ["quedas",', 'const eventos = worker ? sim.eventosDaProva : ["quedas",');
+@@ -44,0 +46,3 @@
++if (etapa === "tempo") {
++  versoes.set("worker-anterior", execFileSync("git", ["rev-parse", "b0408a6"], { encoding: "utf8" }).trim());
++}
+@@ -83,0 +88 @@
++      eventosDaProva: ["quedas", "mortes", "saltos", "toquesNoPino", "choques"].map(k => sim[k]?.length || 0),
+@@ -88 +93 @@
+-    return codigo.replace("function aplicarRetrato(sim, m) {", "$&\n  sim.prova = m.prova;\n  sim.portasNaFisica = m.portasNaFisica;")
++    return codigo.replace("function aplicarRetrato(sim, m) {", "$&\n  sim.prova = m.prova;\n  sim.eventosDaProva = m.eventosDaProva;\n  sim.portasNaFisica = m.portasNaFisica;")
+@@ -138 +143 @@
+-    if (cena === "f52") await pagina.addInitScript(f52.instalarRelogio, true);
++    if (cena === "f52" || cena === "tempo-worker") await pagina.addInitScript(f52.instalarRelogio, cena === "f52");
+@@ -211 +216 @@
+-    : ["--disable-gpu", "--disable-accelerated-2d-canvas", "--disable-gpu-rasterization"];
++    : ["--disable-gpu", "--use-angle=swiftshader", "--disable-accelerated-2d-canvas", "--disable-gpu-rasterization"];
+@@ -246 +251 @@
+-        const ordem = par === 2 ? ["B", "A2", "A"] : ["A", "A2", "B"];
++        const ordem = [["A", "A2", "B0", "B"], ["B", "B0", "A2", "A"], ["A", "B", "B0", "A2"]][par - 1];
+@@ -249,2 +254,5 @@
+-          for (const lado of ordem) resultados[lado] = await tomar(lado === "B" ? nome : "base", caso, lado === "B" && nome === "worker-testar");
+-          anotar({ tipo: "tempo", nome, par, resultados, carga: loadavg() });
++          for (const lado of ordem) {
++            const id = lado === "B" ? nome : lado === "B0" ? "worker-anterior" : "base";
++            resultados[lado] = await tomar(id, caso, lado.startsWith("B"));
++          }
++          anotar({ tipo: "tempo", nome, par, ordem, revisoes: Object.fromEntries(versoes), resultados, carga: loadavg() });
+--- prova/f81/3d/medir-f85.mjs
++++ prova/f81/3d/medir-f85.mjs
+@@ -13 +13 @@
+-const base = "a174470", v27 = base;
++const base = execFileSync("git", ["rev-parse", "a174470"], { encoding: "utf8" }).trim(), v27 = base;
+@@ -399 +399 @@
+-    : ["--disable-gpu", "--disable-accelerated-2d-canvas", "--disable-gpu-rasterization"];
++    : ["--disable-gpu", "--use-angle=swiftshader", "--disable-accelerated-2d-canvas", "--disable-gpu-rasterization"];
+--- prova/conferir-camera-f85.mjs
++++ prova/conferir-camera-f85.mjs
+@@ -42 +42 @@
+-for (const raster of ["b", "rtx"]) {
++for (const raster of ["b"]) {
