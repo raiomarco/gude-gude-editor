@@ -1,0 +1,2 @@
+Dec 10 19:57:42 surge systemd[1276]: Started [systemd-run] /tmp/gude-rtx4-test/bin/carga.sh f92-guarda "F92 varredura da guarda e igualdade dos avisos" /tmp/gude-rtx4-test/bin/guarda-f92.sh.
+Dec 10 19:59:00 surge systemd[1276]: gude-rtx4-f92-guarda.service: Consumed 1min 17.642s CPU time over 1min 18.084s wall clock time, 369.1M memory peak.
