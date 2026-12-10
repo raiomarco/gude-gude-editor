@@ -1,0 +1,53 @@
+{
+  "etapa": "b-fluxo",
+  "renderers": {
+    "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.85.2.0)": 48
+  },
+  "erros": [],
+  "grupos": [
+    {
+      "dpr": 1,
+      "worker": false,
+      "casos": [
+        "ciclo/2/longa",
+        "ciclo/2/maratona",
+        "ciclo/9/longa",
+        "ciclo/9/maratona",
+        "portas/2/3d",
+        "portas/2/simples",
+        "portas/9/3d",
+        "portas/9/simples"
+      ],
+      "esperados": 158,
+      "total": 158,
+      "iguais": 158,
+      "aa_exatos": 158,
+      "aa_total": 158,
+      "tomadas_base": 16,
+      "controle_canonico": 8,
+      "cameras_iguais": 8
+    },
+    {
+      "dpr": 2,
+      "worker": false,
+      "casos": [
+        "ciclo/2/longa",
+        "ciclo/2/maratona",
+        "ciclo/9/longa",
+        "ciclo/9/maratona",
+        "portas/2/3d",
+        "portas/2/simples",
+        "portas/9/3d",
+        "portas/9/simples"
+      ],
+      "esperados": 158,
+      "total": 158,
+      "iguais": 158,
+      "aa_exatos": 158,
+      "aa_total": 158,
+      "tomadas_base": 16,
+      "controle_canonico": 8,
+      "cameras_iguais": 8
+    }
+  ]
+}
