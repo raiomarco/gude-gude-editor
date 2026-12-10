@@ -1,0 +1,36 @@
+# F91c · O quadro 31 coincidiu nas primeiras 60 tomadas
+
+RTX 4090 Laptop no surge em 10/12/2026. Chromium 159.0.8154.58 em janela X11 no Xvfb, ANGLE NVIDIA Vulkan 1.4.357, driver 620.85.02. O CDP confirmou Canvas 2D, rasterização e composição acelerados antes da série e em cada tomada. A sonda também conferiu a leitura de um pixel em Canvas 2D com e sem leitura frequente. [Perfil e leitura](evidencias/perfil.log)
+
+## Reprodução
+
+Cima1, 1.280 × 720 CSS, DPR 2, 3D, Worker ativo e custo dos encontros fixado em 2 ms. Cada página nova executou os 43 quadros da fita original. A ordem foi base–candidata nos pares ímpares e candidata–base nos pares pares, em um só Chromium. Todas as câmeras, fases, índices de checkpoint e contagens de passos coincidiram com a fita histórica, quadro a quadro.
+
+| Versão | `4293f1c0…` | `8c93400a…` | Outros no quadro 31 |
+| --- | ---: | ---: | ---: |
+| Base otimizada `fbe8957` | 30/30 | 0/30 | 0/30 |
+| Candidata `b514e0a` | 30/30 | 0/30 | 0/30 |
+
+Em uma tomada da base, o quadro 16 (`bandeira/1`, zero passos) produziu `5da7aa93…`. O histórico traz `bed80d47…` para esse quadro. A variante ocorreu em outro checkpoint e é diferente do desvio original. Nas outras 59 tomadas, os 43 hashes coincidiram com a referência histórica da base. [Tomadas](evidencias/repro.jsonl.gz) · [Contagens](evidencias/repro-resumo.jsonl) · [Desvio original](../f91-checkpoint-grades/rtx/checkpoints/divergencia.json)
+
+A rodada original fixou o processo Node na CPU 28. A reprodução repetida manteve a afinidade padrão, com as mesmas flags do Chromium e a mesma fita. A série ampliada verifica a frequência das variantes. A regra da bancada ainda exige encontrar a variante do quadro 31 na base para liberar a candidata por equivalência.
+
+## Roteiro
+
+Em um checkout contendo as referências, prepare o diretório de trabalho e execute a unidade. O perfil original usa Chromium do sistema e Playwright Core do runtime Codex. O corpus vem de `240b787` e a fita de `e7ced43`.
+
+```bash
+mkdir -p /tmp/gude-f91c-prova/{a,c,d,refs,scripts,logs}
+git archive a174470 | tar -x -C /tmp/gude-f91c-prova/a
+git archive fbe8957 | tar -x -C /tmp/gude-f91c-prova/c
+git archive b514e0a | tar -x -C /tmp/gude-f91c-prova/d
+git archive 240b787 bancada | tar -x -C /tmp/gude-f91c-prova/refs
+cp bancada/f91-checkpoint-grades/roteiros/{pagina,pistas}.mjs /tmp/gude-f91c-prova/scripts/
+cp bancada/f91-checkpoint-grades/rtx/checkpoints/perfil.mjs /tmp/gude-f91c-prova/scripts/
+cp bancada/f91c-divergencia/roteiros/{browser.mjs,chromium.sh,rodada.sh} /tmp/gude-f91c-prova/scripts/
+node /tmp/gude-f91c-prova/scripts/pistas.mjs > /tmp/gude-f91c-prova/logs/pistas.jsonl
+systemd-run --user --unit=gude-f91c-repro --collect \
+  --property=StandardOutput=append:/tmp/gude-f91c-prova/logs/repro.jsonl \
+  --property=StandardError=append:/tmp/gude-f91c-prova/logs/repro.err \
+  /tmp/gude-f91c-prova/scripts/rodada.sh repro node /tmp/gude-f91c-prova/scripts/browser.mjs pixels repro 30
+```
