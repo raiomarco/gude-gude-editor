@@ -1,0 +1,4 @@
+{"versao": "ab", "dpr": 1, "worker": false, "custo": 2, "quadros": 186, "rgba": 186, "aa": 186, "estado": 186, "estadoAA": 186, "aberturas": 2, "abertura": 2, "aberturaAA": 2, "cortes": 12}
+{"versao": "ab", "dpr": 1, "worker": false, "custo": 9, "quadros": 93, "rgba": 93, "aa": 93, "estado": 93, "estadoAA": 93, "aberturas": 1, "abertura": 1, "aberturaAA": 1, "cortes": 6}
+{"versao": "ab", "dpr": 2, "worker": false, "custo": 2, "quadros": 186, "rgba": 186, "aa": 186, "estado": 186, "estadoAA": 186, "aberturas": 2, "abertura": 2, "aberturaAA": 2, "cortes": 12}
+{"versao": "ab", "dpr": 2, "worker": false, "custo": 9, "quadros": 93, "rgba": 90, "aa": 90, "estado": 93, "estadoAA": 93, "aberturas": 1, "abertura": 1, "aberturaAA": 1, "cortes": 6}

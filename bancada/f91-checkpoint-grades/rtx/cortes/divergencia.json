@@ -1,0 +1,78 @@
+{
+  "caso": "cima4-queda-2",
+  "quadros": 93,
+  "controle": {
+    "rgba": [
+      0,
+      1,
+      2
+    ],
+    "estados": [],
+    "aberturaIgual": true
+  },
+  "candidata": {
+    "rgba": [
+      0,
+      1,
+      2
+    ],
+    "estados": [],
+    "aberturaIgual": true
+  },
+  "divergencias": [
+    {
+      "indice": 0,
+      "quadro": 1,
+      "fase": "porteira",
+      "camera": [
+        -4365.7035,
+        22290.23541018978,
+        0.012406605562353177
+      ],
+      "cameraBase": [
+        -4365.7035,
+        22290.23541018978,
+        0.012406605562353177
+      ],
+      "base": "82eac579f314f9d84a9f37725b136bcc44387b0baf07c0806cfb20e8e567642b",
+      "aa": "79c5fef20b7d1598be5b2ff00807164014aa0189ab01f6f643eab9eeef68d575",
+      "candidata": "79c5fef20b7d1598be5b2ff00807164014aa0189ab01f6f643eab9eeef68d575"
+    },
+    {
+      "indice": 1,
+      "quadro": 2,
+      "fase": "porteira",
+      "camera": [
+        -4365.7035,
+        22290.23541018978,
+        0.012406605562353177
+      ],
+      "cameraBase": [
+        -4365.7035,
+        22290.23541018978,
+        0.012406605562353177
+      ],
+      "base": "5c2283067562270019f4a1e9ff87a82e0d3a8f51cf8daeffb55b107095ca72f4",
+      "aa": "3961b3bd7059178208bbe2ff61a7338cdd622c092425b83659a5052b35998905",
+      "candidata": "3961b3bd7059178208bbe2ff61a7338cdd622c092425b83659a5052b35998905"
+    },
+    {
+      "indice": 2,
+      "quadro": 3,
+      "fase": "porteira",
+      "camera": [
+        -4365.7035,
+        22290.23541018978,
+        0.012406605562353177
+      ],
+      "cameraBase": [
+        -4365.7035,
+        22290.23541018978,
+        0.012406605562353177
+      ],
+      "base": "c0c9202cb027fb043e5945b58aa98c37187454580292626f0b62619218d20177",
+      "aa": "7ce131ccf91dacc6671079fa949dfbadb814c887d285b11b2c98ee81096b3c25",
+      "candidata": "7ce131ccf91dacc6671079fa949dfbadb814c887d285b11b2c98ee81096b3c25"
+    }
+  ]
+}

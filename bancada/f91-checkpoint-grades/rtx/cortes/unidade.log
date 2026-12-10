@@ -1,0 +1,4 @@
+Dec 10 19:41:21 surge systemd[1276]: Started [systemd-run] /usr/bin/bash /tmp/gude-rtx3-f92/rtx-scripts/rodada.sh f91-cortes "F91 seis cortes na RTX" /usr/bin/bash /tmp/gude-rtx3-f92/rtx-scripts/cortes.sh /tmp/gude-rtx3-f92 f91.
+Dec 10 19:43:52 surge systemd[1276]: gude-rtx3-f91-cortes.service: Main process exited, code=exited, status=1/FAILURE
+Dec 10 19:43:52 surge systemd[1276]: gude-rtx3-f91-cortes.service: Failed with result 'exit-code'.
+Dec 10 19:43:52 surge systemd[1276]: gude-rtx3-f91-cortes.service: Consumed 5.773s CPU time over 2min 31.093s wall clock time, 271.1M memory peak, 26M memory swap peak.
