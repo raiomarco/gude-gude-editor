@@ -8,12 +8,6 @@ function aplicarRetrato(sim, m) {
   for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos", "totalDeChoques"]) sim[k] = m[k];
   const { numeros, extras, eventos } = m;
   if ("gradeDosPisos" in m) sim.gradeDosPisos = m.gradeDosPisos;
-  if (m.blocosCaidos) {
-    sim.blocosCaidos = m.blocosCaidos;
-    for (const k of ["rotores", "caixas", "bumpers", "botoes", "portas"]) {
-      sim[k].forEach((peca, i) => { peca.caiu = m.pecasCaidas[k][i]; });
-    }
-  }
   if (m.acao === "pronto") {
     const quantas = (numeros.length - 2 * sim.rotores.length - sim.caixas.length - sim.bumpers.length -
       sim.botoes.length - 4 * sim.portas.length) / 7;
@@ -66,6 +60,7 @@ function aplicarRetrato(sim, m) {
   }
 }
 
+// Ao sair do Testar, liberamos o mundo. O Worker fica vivo para reutilizar o Rapier.
 let sessao;
 function abrirSessao() {
   const worker = new Worker(new URL("./teste-worker.js", import.meta.url), { type: "module" });
@@ -106,8 +101,11 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
   let faltaPasso, pendente;
   let resolver, rejeitar;
   const pronto = new Promise((ok, falha) => { resolver = ok; rejeitar = falha; });
+  const temporizador = setTimeout(() => {
+    if (estado.atual?.rodada === rodada) estado.falhou("A física em segundo plano não ficou pronta em 20 segundos.");
+  }, 20_000);
   const motor = {
-    sim, pronto, esperouEmCorrida: false,
+    sim, pronto,
     adiantar() {
       if (sim.largou) pedir(sim.passos + JANELA_DE_PASSOS);
     },
@@ -124,10 +122,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
       return new Promise(ok => { faltaPasso = { alvo, ok }; });
     },
     largar() {
-      if (!sim.largou) return mudar("largar");
-    },
-    derrubarBlocos(ids) {
-      if (ids.size) return mudar("corte", [...ids]);
+      if (!sim.largou) return pedirLargada();
     },
     esperarAcao() {
       return pendente?.pronto;
@@ -141,6 +136,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
     },
   };
   function encerrar() {
+    clearTimeout(temporizador);
     fechou = true;
     fila.clear();
     faltaPasso?.ok(false);
@@ -151,16 +147,15 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
     pedidoAte = ate;
     worker.postMessage({ acao: "produzir", rodada, revisao, ate });
   }
-  function mudar(acao, ids) {
+  function pedirLargada() {
     if (fechou) return Promise.resolve(false);
-    if (pendente) return pendente.pronto.then(ok => ok && mudar(acao, ids));
+    if (pendente) return pendente.pronto;
     if (faltaPasso) throw new Error("A ação deve ficar entre dois quadros do Testar.");
     fila.clear();
     pedidoAte = sim.passos;
-    const enviados = Object.fromEntries(LISTAS.map(k => [k, sim[k].length]));
     pendente = {};
     pendente.pronto = new Promise(ok => { pendente.ok = ok; });
-    worker.postMessage({ acao, rodada, revisao: ++revisao, passo: sim.passos, ids, enviados });
+    worker.postMessage({ acao: "largar", rodada, revisao: ++revisao });
     return pendente.pronto;
   }
   function receber(m) {
@@ -170,6 +165,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
       m.gradeDosPisos = estado.grade;
       aplicarRetrato(sim, m);
       abriu = true;
+      clearTimeout(temporizador);
       resolver();
     } else if (m.acao === "acao") {
       aplicarRetrato(sim, m);
@@ -194,8 +190,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
       else rejeitar(new Error(mensagem));
     },
   };
-  // A grade da pista montada é imutável na página. Uma queda recebe outra
-  // grade no retrato da ação e não altera a grade de uma rodada nova.
+  // A grade da pista montada é imutável na página e é reaproveitada ao recomeçar.
   const mudou = estado.pista !== pista;
   try {
     worker.postMessage({ acao: "criar", rodada, ...(mudou && { pista }), opcoes, enviarGrade: mudou || estado.grade === undefined });

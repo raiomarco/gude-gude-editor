@@ -804,9 +804,10 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   }
   // O cenário (o chão da sala, lá embaixo)
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  // A superfície começa limpa enquanto a física está no passo zero.
-  // Depois, só a cena com queda pode precisar disso após esperar pelo Worker.
-  if (d.limparSuperficie && (sim.passos === 0 || d.queda)) ctx.clearRect(0, 0, w, h);
+  // No 3D com Worker, limpa antes do fundo no passo zero. Nos ensaios com
+  // queda, também era preciso limpar após a primeira espera pelo Worker:
+  // na GPU, a composição dessas cenas dependia dos quadros anteriores.
+  if (d.limparSuperficie && sim.passos === 0) ctx.clearRect(0, 0, w, h);
   // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
   ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);
   const z = cam.zoom * dpr;

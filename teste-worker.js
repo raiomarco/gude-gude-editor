@@ -1,11 +1,11 @@
 // A página escolhe o passo visível. O Worker guarda o mundo real e pode
 // calcular passos futuros entre quadros.
-import { assinatura, criarSimulacao, derrubarBlocos, DURACAO_DO_QUIQUE, largar, liberar, passo } from "./fisica.js";
+import { assinatura, criarSimulacao, DURACAO_DO_QUIQUE, largar, liberar, passo } from "./fisica.js";
 
-let sim, pista, rapierPronto, pedido, revisao, acoes;
+let sim, pista, rapierPronto, pedido, revisao;
 const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, saltos: 0, toquesNoPino: 0, choques: 0 };
 
-function retrato(acao, enviarGrade = false, cortou = false) {
+function retrato(acao, enviarGrade = false) {
   const tamanho = 7 * sim.bolinhas.length + 2 * sim.rotores.length + sim.caixas.length + sim.bumpers.length +
     sim.botoes.length + 4 * sim.portas.length;
   const numeros = new Float64Array(tamanho);
@@ -61,33 +61,11 @@ function retrato(acao, enviarGrade = false, cortou = false) {
   }
   const { passos, tempo, tempoDaLargada, largou } = sim;
   const totalDeChoques = sim.choques?.length ?? 0;
-  const queda = cortou ? {
-    blocosCaidos: sim.blocosCaidos,
-    pecasCaidas: Object.fromEntries(["rotores", "caixas", "bumpers", "botoes", "portas"].map(k => [k, sim[k].map(p => !!p.caiu)])),
-  } : {};
   postMessage({
     acao, rodada: pedido.rodada, revisao, passos, tempo, tempoDaLargada, largou, porteira: !!sim.porteira,
-    numeros, extras, eventos, pedacos, totalDeChoques, ...queda,
+    numeros, extras, eventos, pedacos, totalDeChoques,
     ...(enviarGrade && { gradeDosPisos: sim.gradeDosPisos }),
   }, [numeros.buffer]);
-}
-
-function aplicarAcao(acao) {
-  if (acao.acao === "largar") largar(sim);
-  else derrubarBlocos(sim, new Set(acao.ids));
-}
-
-// Um corte interativo vale na fronteira já mostrada. Se a previsão
-// atravessou essa fronteira, refaz o caminho determinístico até ela.
-function voltarAoPasso(alvo) {
-  const rapier = sim.RAPIER;
-  liberar(sim);
-  sim = criarSimulacao(rapier, pista, pedido.opcoes);
-  let i = 0;
-  for (let n = 0; n <= alvo; n++) {
-    while (acoes[i]?.passo === n) aplicarAcao(acoes[i++]);
-    if (n < alvo) passo(sim);
-  }
 }
 
 self.onmessage = async ({ data: m }) => {
@@ -104,7 +82,6 @@ self.onmessage = async ({ data: m }) => {
       if (sim) liberar(sim);
       for (const lista of Object.keys(enviados)) enviados[lista] = 0;
       revisao = 0;
-      acoes = [];
       sim = criarSimulacao(rapier, pista, m.opcoes);
       retrato("pronto", m.enviarGrade);
       return;
@@ -119,16 +96,12 @@ self.onmessage = async ({ data: m }) => {
         passo(sim);
         retrato("passo");
       }
-    } else if ((m.acao === "largar" || m.acao === "corte") && sim) {
-      const cortou = m.acao === "corte";
-      const recuou = sim.passos > m.passo;
-      if (recuou) voltarAoPasso(m.passo);
+    } else if (m.acao === "largar" && sim) {
       revisao = m.revisao;
-      acoes.push({ acao: m.acao, ids: m.ids, passo: m.passo });
-      aplicarAcao(m);
-      Object.assign(enviados, m.enviados);
-      retrato("acao", m.enviarGrade || cortou || recuou, cortou || recuou);
+      largar(sim);
+      retrato("acao");
     } else if (m.acao === "assinatura" && sim) {
+      // A bancada lê o resumo do mundo Rapier para conferir a física.
       postMessage({ acao: "assinatura", rodada: pedido.rodada, passos: sim.passos, assinatura: assinatura(sim) });
     }
   } catch (erro) {
