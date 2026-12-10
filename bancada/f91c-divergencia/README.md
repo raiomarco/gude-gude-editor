@@ -41,7 +41,7 @@ As 396 tomadas novas com Worker e sem sonda ficaram assim. A execução original
 | Sequência original, CPU 28 | Base | 4/5 | 1/5 | 0/5 |
 | Sequência original, CPU 28 | Candidata | 0/1 | 1/1 | 0/1 |
 
-As quatro primeiras posições do par de trios deram o hash de referência. A terceira posição reproduziu a variante uma vez por versão. Essas contagens descrevem a sequência executada, com amostras pequenas nos dois trios.
+As duas primeiras tomadas de cada trio deram o hash de referência. A terceira posição reproduziu a variante uma vez por versão. Essas contagens descrevem a sequência executada, com amostras pequenas nos dois trios.
 
 ## Canvas e retrato do Worker
 
@@ -50,6 +50,12 @@ A sonda completa capturou as 1.726 chamadas do Canvas, incluindo cópia e leitur
 As duas sondas mudaram o resultado da terceira tomada para `4293f1c0…`. A captura leve confirmou que o raster de cobertura estava desligado. Em uma tomada da base com Worker desligado, os bytes lidos produziram `8c93400a…`, o mesmo SHA-256 da variante observada com Worker. A comparação bruta encontrou 12 pixels diferentes no contorno da plaquinha do checkpoint ativo, de (1267, 596) a (1317, 637) na tela física. Cada canal alterado variou um único nível em RGB e o alfa ficou igual. Na câmera do teste, a base do mastro fica em (640, 360) CSS, e a plaquinha ocupa (634, 298) a (658, 320) CSS antes do traço. [Tomadas leves com Worker](evidencias/sonda-leve.jsonl.gz) · [Tomada sem Worker](evidencias/rgba-sem-worker.jsonl.gz) · [Diferença por pixel](evidencias/rgba-diferenca.json) · [RGBA de referência](evidencias/rgba-referencia.bin.gz) · [RGBA da variante](evidencias/rgba-variante.bin.gz)
 
 O controle com três bases localiza o desvio na execução do raster acelerado. A localização e a diferença de um nível são compatíveis com arredondamento na composição da borda, como na F73b. O ponto interno do raster e o efeito isolado da afinidade de CPU continuam sem confirmação. O `teste-worker.js` do caso continua chamando `criarSimulacao` nos dois SHAs. A liderança fica com o aceite da F91 otimizada. A branch de correção e a matriz de reteste da correção não se aplicam ao veredito de ambiente.
+
+## PR v2.9
+
+A ref `v29/checkpoint-grades` (`ff9bc63`, base `a174470`) tem Testar síncrono. O mesmo callback monta o mundo, usa as grades para escolher os lugares, coloca as bolinhas e só então publica `teste.sim`. O RAF não passa por um retrato intermediário e esse código não tem o caminho `pronto` do Worker. O desenho da bandeira coincide com o da sua base.
+
+A prova de largada comparou os três checkpoints de Cima1 com 30 bolinhas, semente 123456789 e zero passos. Na v2.9 e na otimizada, cada candidata reproduziu as posições ordenadas, a translação dos corpos, a assinatura da física e o SHA-256 do snapshot completo do mundo Rapier da sua base. Isso confirma que a ordem das operações no PR v2.9 preserva o estado inicial. A rodada anterior na RTX passou em 432/432 quadros, incluindo 202/202 em DPR 2. O risco específico do caminho assíncrono do Worker fica fora desse PR. [Largadas verificadas](evidencias/largadas.jsonl) · [Matriz histórica da v2.9](../f91-checkpoint-grades/rtx/checkpoints/resumo-v29.jsonl)
 
 ## Roteiro
 
@@ -78,3 +84,5 @@ Para repetir a sequência original, use uma unidade própria com argumentos `his
 O argumento adicional `c` após `historico 1` troca a terceira tomada pela base e preserva o prelúdio.
 
 As etapas `historico-sonda` e `historico-leve` repetem o prelúdio e instrumentam só o trio final. Use `rgba-sem-worker` para capturar a variante na base sem Worker. Os brutos são RGBA de 2.560 × 1.440, sem cabeçalho, empacotados em gzip.
+
+Para conferir as largadas, extraia `ff9bc63` na pasta `b` ao lado de `a`, `c` e `d`. Copie `conferir-largada.mjs` para a pasta `scripts` e execute com Node depois de gerar `pistas.json`.
