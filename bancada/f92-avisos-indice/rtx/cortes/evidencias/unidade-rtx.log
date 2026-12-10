@@ -1,0 +1,2 @@
+Dec 10 20:02:22 surge systemd[1276]: Started [systemd-run] /tmp/gude-rtx4-test/bin/carga.sh f92-cortes "F92 seis cortes na RTX" /tmp/gude-rtx4-test/bin/cortes.sh f92.
+Dec 10 20:16:44 surge systemd[1276]: gude-rtx4-f92-cortes.service: Consumed 27.866s CPU time over 14min 21.951s wall clock time, 372.3M memory peak, 1.1M memory swap peak.
