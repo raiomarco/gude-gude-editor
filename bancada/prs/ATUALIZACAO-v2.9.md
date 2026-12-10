@@ -14,7 +14,7 @@ O push é forçado (`--force-with-lease` com o head atual) e só acontece com o 
 | PR 13 · cache de desenho | `pr/desenho-cache` | `0ec5ed5` | `5bb16ba` |
 | PR 14 · reuso no editor | `pr/reuso-editor` | `93faaa5` | `a92af8c` |
 | PR 16 · diagnóstico do Testar | `pr/diagnostico-testar` | `7e14183` | `e3722c9` |
-| PR 17 · Worker do Testar | `pr/worker-testar` | `1edac0c` | `5595e94` (substitui `b1aacce` e `9c5ccc2`) |
+| PR 17 · Worker do Testar | `pr/worker-testar` | `1edac0c` | `6b9c0c9` (10/12: substitui `5595e94`, que tinha código morto; revisões A3 e A4, provas F89, F89b e rodada RTX) |
 
 Os PRs 4, 5, 8 e 10 combinam limpo com a v2.9. O merge deles dá exatamente a árvore provada, então não precisam de push. Os PRs 3, 6, 12 e 15 continuam com recomendação de fechar (`FECHAMENTOS-imagem.md`).
 
@@ -24,10 +24,10 @@ Os PRs 4, 5, 8 e 10 combinam limpo com a v2.9. O merge deles dá exatamente a á
 Atualizei pra v2.9. A física continua batendo nos casos de teste, agora incluindo uma pista com botão e porta, e os quadros seguem iguais aos da v2.9, com e sem placa de vídeo.
 ```
 
-## Comentário do PR 17 (depois do push de `5595e94`)
+## Comentário do PR 17 (depois do push de `6b9c0c9`)
 
 ```markdown
-Atualizei o Worker do Testar pra v2.9. Antes, o desenho às vezes pegava o estado de um passo anterior; agora o Worker adianta até oito passos e o desenho espera o passo que o relógio pediu. Com o Worker, o 3D também limpa o canvas antes do fundo no início e, nas cenas com queda, depois da primeira espera, porque na placa de vídeo a composição dependia dos quadros anteriores. Continua opcional com `?worker=1`; sem isso o Testar fica igual ao da v2.9.
+Atualizei o Worker do Testar pra v2.9 e aproveitei pra enxugar. Antes, o desenho às vezes pegava o estado de um passo anterior; agora o Worker adianta até oito passos e o desenho espera o passo que o relógio pediu. Tirei um caminho que nunca rodava no Testar e pus prazo nas esperas: se a física em segundo plano travar ou demorar demais, o Testar avisa e volta pro modo normal. Com o Worker, o 3D limpa o canvas antes do fundo no primeiro quadro, porque na placa de vídeo a composição dependia dos quadros anteriores. Continua opcional com `?worker=1`; sem isso o Testar fica igual ao da v2.9.
 
-Os quadros bateram com a v2.9 em 1.200 de 1.200 comparações, na placa de vídeo e em software, com o Worker ligado e desligado, em DPR 1 e 2, e a física bateu nos 44 casos de teste (incluindo botão e porta). Num PC fraco simulado (CPU 4× mais lenta, desenho em software), a Maratona com 1.000 bolinhas teve 123,8% mais FPS com o Worker.
+Os quadros bateram com a v2.9 em 4.688 de 4.688 comparações, na placa de vídeo e em software, com o Worker ligado e desligado, em DPR 1 e 2, e a física bateu nos 44 casos de teste (incluindo botão e porta). Num PC fraco simulado (CPU 4× mais lenta, desenho em software), a Maratona com 1.000 bolinhas teve por volta de 95% mais FPS com o Worker (mediana de 12 medidas).
 ```
