@@ -1,0 +1,44 @@
+Chromium 157.0.8103.38
+{
+  status: 'rejected',
+  reason: Error: SystemInfo
+      at Timeout.<anonymous> (file:///tmp/gude-f91-provas/scripts/diagnostico-browser.mjs:7:79)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7)
+}
+{
+  status: 'fulfilled',
+  value: {
+    canvas: true,
+    gl: false,
+    gpuBench: true,
+    raster: undefined,
+    device: true
+  }
+}
+{
+  status: 'fulfilled',
+  value: [
+    'Canvas:',
+    'Software only. Hardware acceleration disabled',
+    'Compositing:',
+    'Software only. Hardware acceleration disabled',
+    'OpenGL:',
+    'Rasterization:',
+    'Software only. Hardware acceleration disabled',
+    'Software only. Hardware acceleration disabled',
+    'Software only. Hardware acceleration disabled',
+    'WebGL:',
+    'Software rendering list URL',
+    'GL implementation parts',
+    'GL_RENDERER',
+    'rasterization',
+    'WebGL has been disabled via blocklist or the command line.',
+    'webgl',
+    'Compositor Information'
+  ]
+}
+Canvas 2D criado
+beginPath retornou
+arc retornou
+Error: Pintura de um círculo 2D

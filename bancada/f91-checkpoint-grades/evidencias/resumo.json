@@ -1,0 +1,60 @@
+{
+  "checkpointEsperado": {
+    "pistas": 22,
+    "bandeiras": 56
+  },
+  "ab": {
+    "fisica": 44,
+    "pistas": 22,
+    "bandeiras": 56,
+    "fallback": true,
+    "imagens": {
+      "1": [
+        230,
+        230
+      ],
+      "2": [
+        202,
+        202
+      ]
+    },
+    "seisCortes": {
+      "1": [
+        372,
+        372
+      ],
+      "2": [
+        372,
+        372
+      ]
+    },
+    "tempos": []
+  },
+  "cd": {
+    "fisica": 44,
+    "pistas": 22,
+    "bandeiras": 56,
+    "fallback": true,
+    "imagens": {
+      "1": [
+        404,
+        404
+      ],
+      "2": [
+        404,
+        404
+      ]
+    },
+    "seisCortes": {
+      "1": [
+        744,
+        744
+      ],
+      "2": [
+        744,
+        744
+      ]
+    },
+    "tempos": []
+  }
+}

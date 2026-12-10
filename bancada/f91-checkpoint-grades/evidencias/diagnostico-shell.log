@@ -1,0 +1,51 @@
+Chromium 159.0.8154.6
+{
+  status: 'fulfilled',
+  value: {
+    renderer: 'Disabled',
+    flags: {
+      '2d_canvas': 'disabled_software',
+      direct_rendering_display_compositor: 'disabled_off_ok',
+      gpu_compositing: 'disabled_software',
+      multiple_raster_threads: 'disabled_off',
+      opengl: 'disabled_off',
+      rasterization: 'disabled_software',
+      skia_graphite: 'disabled_off',
+      trees_in_viz: 'disabled_off',
+      video_decode: 'disabled_software',
+      video_encode: 'disabled_software',
+      vulkan: 'disabled_off',
+      webgl: 'disabled_off',
+      webgpu: 'disabled_off',
+      webgpu_on_vk_via_gl_interop: 'disabled_off',
+      webnn: 'disabled_off'
+    }
+  }
+}
+{
+  status: 'fulfilled',
+  value: {
+    canvas: true,
+    gl: false,
+    gpuBench: true,
+    raster: undefined,
+    device: true
+  }
+}
+{
+  status: 'rejected',
+  reason: page.goto: net::ERR_FAILED at chrome://gpu
+  Call log:
+    - navigating to "chrome://gpu", waiting until "load"
+
+      at /tmp/gude-f91-provas/scripts/diagnostico-browser.mjs:37:15
+      at async file:///tmp/gude-f91-provas/scripts/diagnostico-browser.mjs:19:22 {
+    log: [ '  - navigating to "chrome://gpu", waiting until "load"' ],
+    name: 'Error'
+  }
+}
+Canvas 2D criado
+beginPath retornou
+arc retornou
+fill retornou
+{ pixels: [ 96, 165, 250, 255 ] }

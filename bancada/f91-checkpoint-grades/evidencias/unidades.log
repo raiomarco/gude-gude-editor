@@ -1,0 +1,8 @@
+Started [systemd-run] /tmp/gude-f91-provas/scripts/carga.sh fisica-paralela "Conferidor oficial em oito núcleos dentro de uma unidade" /tmp/gude-f91-provas/scripts/fisica-paralela.sh.
+gude-f91-fisica-paralela.service: Consumed 26min 10.848s CPU time over 5min 10.697s wall clock time, 1.5G memory peak, 155.1M memory swap peak.
+Started [systemd-run] /tmp/gude-f91-provas/scripts/carga.sh checkpoints "Posições e 300 passos com e sem Worker" /tmp/gude-f91-provas/scripts/rodar-checkpoints.sh.
+gude-f91-checkpoints.service: Consumed 28min 19.961s CPU time over 8min 24.127s wall clock time, 5.8G memory peak, 2.5G memory swap peak.
+Started [systemd-run] /tmp/gude-f91-provas/scripts/carga.sh pixels-tres-pistas "Paridade RGBA nas três pistas e dois DPRs" env F91_HEADLESS=1 F91_RETOMAR=1 F91_PIXELS_PARALELO=1 F91_CHROMIUM=/home/raiomarco/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell /tmp/gude-f91-provas/scripts/rodar-browser.sh pixels.
+gude-f91-pixels-tres-pistas.service: Consumed 7.569s CPU time over 4min 15.561s wall clock time, 244M memory peak, 60.2M memory swap peak.
+Started [systemd-run] /tmp/gude-f91-provas/scripts/carga.sh f85-gancho "Seis cortes com a mesma distribuição inicial em ambas as árvores" env F91_HEADLESS=1 F73_CHROMIUM=/home/raiomarco/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell /tmp/gude-f91-provas/scripts/rodar-f85.sh.
+gude-f91-f85-gancho.service: Consumed 13.424s CPU time over 14min 10.526s wall clock time, 356M memory peak, 58.7M memory swap peak.
