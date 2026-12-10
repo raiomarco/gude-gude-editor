@@ -5,3 +5,4 @@ Dec 10 20:28:36 surge systemd[1276]: gude-rtx4-f91-janela4.service: Failed with 
 Dec 10 20:28:36 surge systemd[1276]: Stopped [systemd-run] /tmp/gude-rtx4-test/bin/carga.sh f91-janela4 "F91 janela nos quatro SHAs com camera aquecida" /tmp/gude-rtx4-test/bin/janela-f91.sh.
 Dec 10 20:28:36 surge systemd[1276]: gude-rtx4-f91-janela4.service: Consumed 2.200s CPU time over 10min 8.077s wall clock time, 140.9M memory peak, 92M memory swap peak.
 Dec 10 20:28:36 surge systemd[1276]: Started [systemd-run] /tmp/gude-rtx4-test/bin/carga.sh f91-janela5 "F91 janela com controles adjacentes nas pistas grandes" /tmp/gude-rtx4-test/bin/janela-f91-retomar.sh.
+Dec 10 20:53:22 surge systemd[1276]: gude-rtx4-f91-janela5.service: Consumed 10.293s CPU time over 24min 46.023s wall clock time, 345.4M memory peak, 42.7M memory swap peak.

@@ -7,5 +7,3 @@ A montagem inicial e o aquecimento da camada de desenho rodam em CPU 1×. A câm
 O delta usa a média dos dois controles de cada par menos o tempo da candidata. O A/A usa a diferença absoluta entre os controles. A tabela mostra as medianas dos pares. Aceitamos ganho quando a mediana do delta supera a do A/A e o delta supera o próprio A/A na maioria dos pares. [Tabela](tabela.md) · [Resumo com todos os pares](evidencias/resumo.jsonl)
 
 Os pilotos de tempo foram descartados após a conferência dos arquivos do preparo localizar as candidatas da F92 no lugar das candidatas da F91. Esta rodada serviu arquivos exportados dos quatro SHAs da F91, com conferência dos blobs de `externo.js`, `fisica.js` e `editor.js`. Os seis cortes usaram os SHAs corretos desde o início. [Revisões](evidencias/f91-janela-revisoes.tsv)
-
-Este commit assenta o perfil A. O perfil B está em execução.

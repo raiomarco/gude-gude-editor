@@ -16,6 +16,8 @@ tirar_linha() {
     exit 69
   fi
   trap tirar_linha EXIT
+  trap 'exit 143' TERM
+  trap 'exit 130' INT
   printf 'gude\t%s\t%s\t%s\t%s\n' "$nome" "$(date -Is)" "$desc" "$$" >> "$carga"
 } 9>"$carga.lock"
 "$@"
