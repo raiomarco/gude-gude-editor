@@ -1,0 +1,1 @@
+360 ciclos, 12 tomadas SwiftShader, 12 amostras de memória final e 12 reentradas rápidas conferidos.

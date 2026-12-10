@@ -1,0 +1,13 @@
+0 carga-fria False False 1 0
+0 carga-fria True False 1 2
+0 carga-fria False True 0 0
+0 sair-durante-instanciacao None None 1 0
+1 carga-fria False False 1 0
+1 carga-fria True False 1 2
+1 carga-fria False True 0 0
+1 sair-durante-instanciacao None None 1 0
+2 carga-fria False False 0 0
+2 carga-fria True False 1 1
+2 carga-fria False True 0 0
+2 sair-durante-instanciacao None None 1 0
+Cinco diagnósticos iguais.

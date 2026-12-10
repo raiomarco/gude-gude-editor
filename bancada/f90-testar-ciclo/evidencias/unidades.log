@@ -1,0 +1,12 @@
+2026-12-10T07:56:12-03:00 surge systemd[1513]: Started [systemd-run] /tmp/gude-f90-prova/unidade.sh fisica-paralela /tmp/gude-f90-prova/fisica-paralela.sh.
+2026-12-10T07:58:27-03:00 surge systemd[1513]: gude-f90-fisica-paralela.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-10T07:58:27-03:00 surge systemd[1513]: gude-f90-fisica-paralela.service: Failed with result 'exit-code'.
+2026-12-10T07:58:27-03:00 surge systemd[1513]: gude-f90-fisica-paralela.service: Consumed 16min 52.105s CPU time over 2min 15.305s wall clock time, 1.8G memory peak, 39.9M memory swap peak.
+2026-12-10T07:58:29-03:00 surge systemd[1513]: Started [systemd-run] /tmp/gude-f90-prova/unidade.sh carga-fria /tmp/gude-f90-prova/cold-and-smoke.sh.
+2026-12-10T08:02:35-03:00 surge systemd[1513]: gude-f90-carga-fria.service: Consumed 10.769s CPU time over 4min 6.829s wall clock time, 407.5M memory peak, 52.6M memory swap peak.
+2026-12-10T08:07:28-03:00 surge systemd[1513]: Started [systemd-run] /tmp/gude-f90-prova/unidade.sh r5-ciclo env "F90_FILTRO=^(portas|ciclo)/" /tmp/gude-f90-prova/pixels.sh.
+2026-12-10T08:21:00-03:00 surge systemd[1513]: gude-f90-r5-ciclo.service: Consumed 8.672s CPU time over 13min 31.340s wall clock time, 462.7M memory peak, 142.7M memory swap peak.
+2026-12-10T08:21:45-03:00 surge systemd[1513]: Started [systemd-run] /tmp/gude-f90-prova/unidade.sh seis-cortes /tmp/gude-f90-prova/seis-cortes.sh.
+2026-12-10T08:38:32-03:00 surge systemd[1513]: gude-f90-seis-cortes.service: Consumed 7.176s CPU time over 16min 46.789s wall clock time, 398.1M memory peak, 79.4M memory swap peak.
+2026-12-10T08:38:34-03:00 surge systemd[1513]: Started [systemd-run] /tmp/gude-f90-prova/unidade.sh memoria /tmp/gude-f90-prova/medidas.sh principal --repetir 3.
+2026-12-10T09:43:09-03:00 surge systemd[1513]: gude-f90-memoria.service: Consumed 13.243s CPU time over 1h 4min 34.890s wall clock time, 251.2M memory peak, 88M memory swap peak.

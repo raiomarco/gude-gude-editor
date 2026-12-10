@@ -1,0 +1,4 @@
+R5 DPR 1 {'portas': 30, 'ciclo': 128}. Total 158 quadros idênticos.
+R5 DPR 2 {'portas': 30, 'ciclo': 128}. Total 158 quadros idênticos.
+F85 2 ms. 372 quadros e 4 aberturas idênticos.
+F85 9 ms. 372 quadros e 4 aberturas idênticos.

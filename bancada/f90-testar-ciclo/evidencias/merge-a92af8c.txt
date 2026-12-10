@@ -1,0 +1,5 @@
+9b45598a03d0e480e60e4359f329a69bb33f8ed9
+externo.js
+
+Auto-merging externo.js
+CONFLICT (content): Merge conflict in externo.js
