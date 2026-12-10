@@ -1,0 +1,2 @@
+Dec 10 20:16:45 surge systemd[1276]: Started [systemd-run] /tmp/gude-rtx4-test/bin/carga.sh f92-arrasto "F92 prova RGBA do arrasto em janela na RTX" /tmp/gude-rtx4-test/bin/janela-f92.sh pixels.
+Dec 10 20:17:40 surge systemd[1276]: gude-rtx4-f92-arrasto.service: Consumed 6.363s CPU time over 55.549s wall clock time, 189.8M memory peak.
