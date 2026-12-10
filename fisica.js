@@ -335,13 +335,29 @@ export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
 // até 5 lado a lado, da bandeira para TRÁS, seguindo a direção da pista (numa
 // curva as fileiras acompanham a curva); só onde há chão e longe das paredes.
 // Só o lugar onde nascem muda: a física é a de sempre.
-export function lugaresNoCheckpoint(pista, ponto, quantas = 30) {
-  const direcao = direcoesDaPista(pista), passoDaFila = RAIO * 2.4, folga = RAIO + ESPESSURA / 2 + 2;
-  const noChao = (x, y) => (pista.pisos || []).some((q) => dentroDoPoligono(x, y, q));
-  const longeDasParedes = (x, y) => !(pista.paredes || []).some(([x1, y1, x2, y2]) => {
-    const dx = x2 - x1, dy = y2 - y1, n = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / n));
-    return Math.hypot(x - x1 - t * dx, y - y1 - t * dy) < folga;
-  });
+export function lugaresNoCheckpoint(pista, ponto, quantas = 30, grades = null) {
+  const dadosDaDirecao = { pista, grade: grades?.grade };
+  const direcao = dadosDaDirecao.grade ? (x, y) => direcaoNoPonto(dadosDaDirecao, x, y) : direcoesDaPista(pista);
+  const passoDaFila = RAIO * 2.4, folga = RAIO + ESPESSURA / 2 + 2;
+  const pisos = pista.pisos || [], paredes = pista.paredes || [];
+  const gradeDosPisos = grades?.gradeDosPisos;
+  // A grade pode ter sido montada com uma rampa mais estreita que a folga da fila.
+  const gradeDasParedes = folga <= CONTATO + RAMPA.faixa + 1 ? grades?.gradeDasParedes : null;
+  const noChao = (x, y) => {
+    const dentro = (q) => dentroDoPoligono(x, y, q);
+    if (!gradeDosPisos) return pisos.some(dentro);
+    const lista = gradeDosPisos.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA));
+    return lista?.some((i) => dentro(pisos[i])) ?? false;
+  };
+  const longeDasParedes = (x, y) => {
+    const perto = ([x1, y1, x2, y2]) => {
+      const dx = x2 - x1, dy = y2 - y1, n = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / n));
+      return Math.hypot(x - x1 - t * dx, y - y1 - t * dy) < folga;
+    };
+    if (!gradeDasParedes) return !paredes.some(perto);
+    const lista = gradeDasParedes.get(Math.floor(x / CELULA_DAS_PAREDES) * 65536 + Math.floor(y / CELULA_DAS_PAREDES));
+    return !lista?.some((i) => perto(paredes[i]));
+  };
   const lugares = [], perto = (x, y) => lugares.some(([a, b]) => Math.hypot(a - x, b - y) < RAIO * 2.2);
   let c = [ponto[0], ponto[1]];
   for (let fila = 0; fila < 80 && lugares.length < quantas; fila++) {
