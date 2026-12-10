@@ -6,6 +6,8 @@ A janela X11 roda sob Xvfb com Chromium 159.0.8154.6. O único ICD Vulkan nas pr
 
 A prova inicial de janela, raster e `fill()` está em [sonda.txt](evidencias/sonda.txt). Cada etapa tem log, tomadas em JSONL compactado e conferência em JSON. As provas acrescentam arquivos apenas nesta pasta.
 
+O lançador do primeiro R5 retornou código diferente de zero depois das duas séries porque o arquivo do lançador foi editado com a unidade em execução. Os arquivos registraram as 60 tomadas esperadas, 856 quadros, os controles A/A e as câmeras. A validação dos dois arquivos está em [a-fluxo.json](evidencias/a-fluxo.json). As rodadas seguintes usam o lançador estável.
+
 ## Reprodução no surge
 
 A partir da raiz do repositório, com as refs de bancada usadas no preparo disponíveis:

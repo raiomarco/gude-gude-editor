@@ -35,8 +35,11 @@ if etapa == "a-fps":
     base, aa, alvo = ([r["resultados"][id]["fps"] for r in pares] for id in ("A", "A2", "B"))
     ganhos = [100 * (b / median([a, a2]) - 1) for a, a2, b in zip(base, aa, alvo)]
     variacao = [100 * abs(a - a2) / median([a, a2]) for a, a2 in zip(base, aa)]
+    legados = [100 * (b / a - 1) for a, b in zip(base, alvo)]
+    variacao_legada = [100 * abs(a2 / a - 1) for a, a2 in zip(base, aa)]
     resumo.update(base_fps=intervalo(base + aa), candidata_fps=intervalo(alvo),
                   ganho_pareado_pct=intervalo(ganhos), aa_pareado_pct=intervalo(variacao),
+                  ganho_metodo_anterior_pct=intervalo(legados), aa_metodo_anterior_pct=intervalo(variacao_legada),
                   carga1=intervalo([v["carga"][0] for r in pares for v in r["resultados"].values()]))
 elif etapa.endswith("fluxo"):
     esperado = 214 if etapa == "a-fluxo" else 158
@@ -85,6 +88,10 @@ elif etapa.endswith("fluxo"):
     ]
 elif etapa.endswith("cortes"):
     por_grupo = defaultdict(Counter)
+    fases = {"porteira": 3}
+    for camera in ("seguindo", "parada"):
+        for fase, quantidade in [("antes", 3), ("queda", 15), ("tremor/início", 9), ("tremor/meio", 9), ("tremor/fim", 9)]:
+            fases[f"{camera}/{fase}"] = quantidade
     for r in dados:
         if r["tipo"] != "tomada":
             continue
@@ -93,7 +100,7 @@ elif etapa.endswith("cortes"):
         chave = dpr, worker, r["custo"]
         grupo = por_grupo[chave]
         assert len({c["id"] for c in r["cortes"]}) == 6
-        assert {"seguindo/queda", "parada/queda"} <= {f[0] for f in r["fases"]}
+        assert Counter(f[0] for f in r["fases"]) == fases
         assert all(all(isinstance(n, (int, float)) for n in c) and len(c) == 3 for c in r["camerasOriginais"])
         assert len(r["camerasPintadas"]) == len(r["camerasOriginais"]) == 93
         cand = r["candidata"]
