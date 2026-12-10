@@ -1,0 +1,54 @@
+{
+  "id": "cima1",
+  "dpr": 2,
+  "modo": "3d",
+  "custo": 2,
+  "worker": true,
+  "base": "fbe895713ca1d4327ae7a0debdc2e9db6a1837b2",
+  "candidata": "b514e0a6e8d1a8e2336cceabc35e691ee859b4d6",
+  "diferencas": [
+    {
+      "indice": 30,
+      "quadro": 31,
+      "base": {
+        "fase": "recomeçar/0",
+        "camera": [
+          1651.859,
+          1738.898,
+          0.48
+        ],
+        "checkpoint": 0,
+        "passos": 0,
+        "rgba": "4293f1c01e07ac5651fa86d92f1c8cc452a9a455af6dc3d131ff68f157fa2e09"
+      },
+      "aa": {
+        "fase": "recomeçar/0",
+        "camera": [
+          1651.859,
+          1738.898,
+          0.48
+        ],
+        "checkpoint": 0,
+        "passos": 0,
+        "rgba": "4293f1c01e07ac5651fa86d92f1c8cc452a9a455af6dc3d131ff68f157fa2e09"
+      },
+      "candidata": {
+        "fase": "recomeçar/0",
+        "camera": [
+          1651.859,
+          1738.898,
+          0.48
+        ],
+        "checkpoint": 0,
+        "passos": 0,
+        "rgba": "8c93400aa507d894ec7e8484c31cc94e16cc478fee91def475f3e1f9cfa46401"
+      }
+    }
+  ],
+  "perfil": {
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.85.2.0)",
+    "canvas": "enabled",
+    "raster": "enabled",
+    "composicao": "enabled"
+  }
+}

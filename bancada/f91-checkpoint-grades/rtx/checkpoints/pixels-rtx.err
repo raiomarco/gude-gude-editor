@@ -1,0 +1,637 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Imagem, câmera ou estado divergente
++ actual - expected
+... Skipped lines
+
+  [
+    {
+      camera: [
+        1689.6589999999997,
+        1585.8183448081527,
+...
+      passos: 0,
++     rgba: '4293f1c01e07ac5651fa86d92f1c8cc452a9a455af6dc3d131ff68f157fa2e09'
+-     rgba: '8c93400aa507d894ec7e8484c31cc94e16cc478fee91def475f3e1f9cfa46401'
+    },
+    {
+      camera: [
+        1651.859,
+        1738.898,
+
+    at file:///tmp/gude-rtx2-f91/scripts/browser.mjs:146:20 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [
+    {
+      fase: 'abertura',
+      camera: [ 1689.6589999999997, 1585.8183448081527, 0.4759035397092656 ],
+      checkpoint: 0,
+      passos: 0,
+      rgba: '4264d60e86d6b3cc08931a22205801b4a07c5e728a10784eab808274ab3aa5f3'
+    },
+    {
+      fase: 'bandeira/2',
+      camera: [ 1455.038, 3599.802, 0.48 ],
+      checkpoint: 2,
+      passos: 0,
+      rgba: 'd1f7ffef24b48e1caf75a76897ad9b63b86fe05314a43e255a545faf823113b7'
+    },
+    {
+      fase: 'recomeçar/2',
+      camera: [ 1455.038, 3599.802, 0.48 ],
+      checkpoint: 2,
+      passos: 0,
+      rgba: 'e624a718bafbbf8ca043f26551759aab07eaff23f478d69d0429d8277932c062'
+    },
+    {
+      fase: 'largou/2/0',
+      camera: [ 1455.038, 3599.802, 0.48 ],
+      checkpoint: 2,
+      passos: 1,
+      rgba: '5ee4eea2a0ea44353f70f25040a7ac36670d2061a1b1161ed86d1b27a4d2fecb'
+    },
+    {
+      fase: 'largou/2/1',
+      camera: [ 1455.038, 3599.802, 0.48 ],
+      checkpoint: 2,
+      passos: 2,
+      rgba: '9ddea1ba0a2934eeeee45021868cdedbdb12c4b46d0d8c78115e828e896ecc2c'
+    },
+    {
+      fase: 'largou/2/2',
+      camera: [ 1472.429304347826, 3619.3672173913046, 0.5519999999999999 ],
+      checkpoint: 2,
+      passos: 3,
+      rgba: '5eb2cb47e0ce877f99f466beb2b9d31d23c9917a3fc4a27bb46543203d00a96b'
+    },
+    {
+      fase: 'largou/2/3',
+      camera: [ 1487.5521776937617, 3636.3804499054822, 0.6347999999999999 ],
+      checkpoint: 2,
+      passos: 4,
+      rgba: '96c52fe32d63b1e0783b5ad2a77801c736e10e6644c03c9bd041255496903283'
+    },
+    {
+      fase: 'largou/2/4',
+      camera: [ 1500.7025023424014, 3651.174565135202, 0.7300199999999999 ],
+      checkpoint: 2,
+      passos: 5,
+      rgba: '30c5211878abee72f96593839d993365227d45b54121de12dafde37238cafe25'
+    },
+    {
+      fase: 'largou/2/5',
+      camera: [ 1487.5521776937617, 3636.3804499054822, 0.6347999999999999 ],
+      checkpoint: 2,
+      passos: 6,
+      rgba: '359fa98cca4c89eb795894b51b4b125d92864d9fba89c79166a7dd7709747f2a'
+    },
+    {
+      fase: 'largou/2/6',
+      camera: [ 1472.429304347826, 3619.3672173913046, 0.5519999999999999 ],
+      checkpoint: 2,
+      passos: 7,
+      rgba: '0896d3c89633b2d336b7fb0d1367e4e8d3c92893910dbb84d675fdd8e047a798'
+    },
+    {
+      fase: 'largou/2/7',
+      camera: [ 1455.038, 3599.802, 0.48 ],
+      checkpoint: 2,
+      passos: 8,
+      rgba: '97a16a851f93e1b778fd397db92a8a3db4c66ff5ab0f567669ceb1d6eafc9f9c'
+    },
+    {
+      fase: 'largou/2/8',
+      camera: [ 1459.038, 3597.802, 0.48 ],
+      checkpoint: 2,
+      passos: 9,
+      rgba: 'e453ae524aa87be98bff650ad971c6c5a75703730a44229d9e12633415703038'
+    },
+    {
+      fase: 'largou/2/9',
+      camera: [ 1463.038, 3595.802, 0.48 ],
+      checkpoint: 2,
+      passos: 10,
+      rgba: 'd6d39524ea2fac0b8cc6641138e7f68f9a81609561855c180c5f06e459d5a6e2'
+    },
+    {
+      fase: 'largou/2/10',
+      camera: [ 1467.038, 3593.802, 0.48 ],
+      checkpoint: 2,
+      passos: 11,
+      rgba: 'bc9086a1673e4c5c6b4d63d7e18d649da7dc8e87e48fc4a817bbbaf7e8ab4015'
+    },
+    {
+      fase: 'largou/2/11',
+      camera: [ 1471.038, 3591.802, 0.48 ],
+      checkpoint: 2,
+      passos: 12,
+      rgba: 'fadf0e3d3f5944e050cf9d41fc31e1cdb9da6d86cda0360912d70dba1bee684c'
+    },
+    {
+      fase: 'bandeira/1',
+      camera: [ 341.859, 4007.885, 0.48 ],
+      checkpoint: 1,
+      passos: 0,
+      rgba: 'bed80d47f336f7c8fab2b879de6df1744829da04ae4729f53cce9216c94e255f'
+    },
+    {
+      fase: 'recomeçar/1',
+      camera: [ 341.859, 4007.885, 0.48 ],
+      checkpoint: 1,
+      passos: 0,
+      rgba: '95f5e5e812a61cafee17750d0427bb4d96403a023aa3609dac0bc548f3a26344'
+    },
+    {
+      fase: 'largou/1/0',
+      camera: [ 341.859, 4007.885, 0.48 ],
+      checkpoint: 1,
+      passos: 1,
+      rgba: 'efac47f2a26f6812a58dbee8b57301b6dfa6426cb426432876c6f3696ac8f8b3'
+    },
+    {
+      fase: 'largou/1/1',
+      camera: [ 341.859, 4007.885, 0.48 ],
+      checkpoint: 1,
+      passos: 2,
+      rgba: '709039c39c77fe5954d4bfc23515ad1a9d7647b8c81cda068809cf646717c2d1'
+    },
+    {
+      fase: 'largou/1/2',
+      camera: [ 359.25030434782605, 4027.4502173913047, 0.5519999999999999 ],
+      checkpoint: 1,
+      passos: 3,
+      rgba: 'f64cfd41e85f1062be0e2c4106d3662f96ad86cd97298e883e47f3a817fb3e20'
+    },
+    {
+      fase: 'largou/1/3',
+      camera: [ 374.37317769376176, 4044.4634499054823, 0.6347999999999999 ],
+      checkpoint: 1,
+      passos: 4,
+      rgba: '07accfb43dbe980e4a3db9c9798571c4f808cfca317e1ba6d69f004ecd5ced37'
+    },
+    {
+      fase: 'largou/1/4',
+      camera: [ 387.5235023424015, 4059.257565135202, 0.7300199999999999 ],
+      checkpoint: 1,
+      passos: 5,
+      rgba: 'cdaf4bc1823fbcb75aaace4faab2ad8d00cd0c784b23209e4f9482db6351b1f8'
+    },
+    {
+      fase: 'largou/1/5',
+      camera: [ 374.37317769376176, 4044.4634499054823, 0.6347999999999999 ],
+      checkpoint: 1,
+      passos: 6,
+      rgba: '0aad490d530e2da4a8a11df726eb0e689ae436312a919b2d23d06450a53c7ede'
+    },
+    {
+      fase: 'largou/1/6',
+      camera: [ 359.25030434782605, 4027.4502173913047, 0.5519999999999999 ],
+      checkpoint: 1,
+      passos: 7,
+      rgba: 'bfc7b8ca0221c2f31795c75a8be781df73f331cbadc8fb2c60d6cc2b21c03ada'
+    },
+    {
+      fase: 'largou/1/7',
+      camera: [ 341.859, 4007.885, 0.48 ],
+      checkpoint: 1,
+      passos: 8,
+      rgba: '96abc44227f0e526328f3ef80e18cfe1f9e6e964043b04a8e0bbebfc24cd71ca'
+    },
+    {
+      fase: 'largou/1/8',
+      camera: [ 345.859, 4005.885, 0.48 ],
+      checkpoint: 1,
+      passos: 9,
+      rgba: '8fbe1321c48d7dda87c6a56659f75eccf2725e59ffd4b2d48bf5fe3903db1e94'
+    },
+    {
+      fase: 'largou/1/9',
+      camera: [ 349.859, 4003.885, 0.48 ],
+      checkpoint: 1,
+      passos: 10,
+      rgba: 'fcdff17a6050be1113026ab375d5c1b868776042048298b2ddb67390d6d7892e'
+    },
+    {
+      fase: 'largou/1/10',
+      camera: [ 353.859, 4001.885, 0.48 ],
+      checkpoint: 1,
+      passos: 11,
+      rgba: 'e5d6b180867083273b26c974ffb506abfeaa9ccb334f0f4fb9d347ee8778739f'
+    },
+    {
+      fase: 'largou/1/11',
+      camera: [ 357.859, 3999.885, 0.48 ],
+      checkpoint: 1,
+      passos: 12,
+      rgba: '9b3cac10f3d8c231813666217144f9a8be4d62a8a8f7ed353aa5e347b39777f7'
+    },
+    {
+      fase: 'bandeira/0',
+      camera: [ 1651.859, 1738.898, 0.48 ],
+      checkpoint: 0,
+      passos: 0,
+      rgba: 'e42d004857e7b3ce8e8152c8281548b2e1f1112fc41bfebd69d7e2a4ae8ee7a2'
+    },
+    {
+      fase: 'recomeçar/0',
+      camera: [ 1651.859, 1738.898, 0.48 ],
+      checkpoint: 0,
+      passos: 0,
+      rgba: '4293f1c01e07ac5651fa86d92f1c8cc452a9a455af6dc3d131ff68f157fa2e09'
+    },
+    {
+      fase: 'largou/0/0',
+      camera: [ 1651.859, 1738.898, 0.48 ],
+      checkpoint: 0,
+      passos: 1,
+      rgba: 'e0d5827a037a5a8182a7dd0ec53633b5bab2e3b068908d72b1bc9c29fa5bd05a'
+    },
+    {
+      fase: 'largou/0/1',
+      camera: [ 1651.859, 1738.898, 0.48 ],
+      checkpoint: 0,
+      passos: 2,
+      rgba: '9117bc5627da70ec3204e70537a554d2e8698ac926149c168096c13d720d92c6'
+    },
+    {
+      fase: 'largou/0/2',
+      camera: [ 1669.250304347826, 1758.4632173913042, 0.5519999999999999 ],
+      checkpoint: 0,
+      passos: 3,
+      rgba: '0ce7c4832a657815b0fc5bb1818a0bdd12b4696365a44376837cf941f81467e5'
+    },
+    {
+      fase: 'largou/0/3',
+      camera: [ 1684.3731776937616, 1775.4764499054818, 0.6347999999999999 ],
+      checkpoint: 0,
+      passos: 4,
+      rgba: '18b670e973186683c2a7c59a76e0fb4b4682492dccd13d7780d3aff9a3bd78fc'
+    },
+    {
+      fase: 'largou/0/4',
+      camera: [ 1697.5235023424013, 1790.2705651352014, 0.7300199999999999 ],
+      checkpoint: 0,
+      passos: 5,
+      rgba: 'd54e5a54187f40093fe253525d077991622caf2dcee72ae82912cd7f67021bc8'
+    },
+    {
+      fase: 'largou/0/5',
+      camera: [ 1684.3731776937616, 1775.4764499054818, 0.6347999999999999 ],
+      checkpoint: 0,
+      passos: 6,
+      rgba: '98bf568a40b2b31a5adb04f964a76a20f0bb9e204d13a537e26f9839600adeb6'
+    },
+    {
+      fase: 'largou/0/6',
+      camera: [ 1669.250304347826, 1758.4632173913042, 0.5519999999999999 ],
+      checkpoint: 0,
+      passos: 7,
+      rgba: '583e3dc6c0d8330d5a23a11ca113129bd6db7184169b25d68c88d7e0306a263d'
+    },
+    {
+      fase: 'largou/0/7',
+      camera: [ 1651.859, 1738.898, 0.48 ],
+      checkpoint: 0,
+      passos: 8,
+      rgba: '3c539278c9d43b81ebd52ea4fc253da5da44b6a6005905013fa9c960b3157c26'
+    },
+    {
+      fase: 'largou/0/8',
+      camera: [ 1655.859, 1736.898, 0.48 ],
+      checkpoint: 0,
+      passos: 9,
+      rgba: '5fa03a6a9812f2e92b1a3048b940895c3d8cb27f7d6edccd177d4b33f59b8083'
+    },
+    {
+      fase: 'largou/0/9',
+      camera: [ 1659.859, 1734.898, 0.48 ],
+      checkpoint: 0,
+      passos: 10,
+      rgba: 'd321aa13c05ecea504ba67ac28f9f4e40ccc17eaff5b675bb82937529cef5d5d'
+    },
+    {
+      fase: 'largou/0/10',
+      camera: [ 1663.859, 1732.898, 0.48 ],
+      checkpoint: 0,
+      passos: 11,
+      rgba: '148e7d1b30c28aa4f3c5ba7f6dc1455904e99ff66c631b69c4bf6d49d837ef95'
+    },
+    {
+      fase: 'largou/0/11',
+      camera: [ 1667.859, 1730.898, 0.48 ],
+      checkpoint: 0,
+      passos: 12,
+      rgba: '3f0edc27a730186e397c903dd846d3150ea11632e9d0c1b72e2865f01e6b6900'
+    }
+  ],
+  expected: [
+    {
+      fase: 'abertura',
+      camera: [ 1689.6589999999997, 1585.8183448081527, 0.4759035397092656 ],
+      checkpoint: 0,
+      passos: 0,
+      rgba: '4264d60e86d6b3cc08931a22205801b4a07c5e728a10784eab808274ab3aa5f3'
+    },
+    {
+      fase: 'bandeira/2',
+      camera: [ 1455.038, 3599.802, 0.48 ],
+      checkpoint: 2,
+      passos: 0,
+      rgba: 'd1f7ffef24b48e1caf75a76897ad9b63b86fe05314a43e255a545faf823113b7'
+    },
+    {
+      fase: 'recomeçar/2',
+      camera: [ 1455.038, 3599.802, 0.48 ],
+      checkpoint: 2,
+      passos: 0,
+      rgba: 'e624a718bafbbf8ca043f26551759aab07eaff23f478d69d0429d8277932c062'
+    },
+    {
+      fase: 'largou/2/0',
+      camera: [ 1455.038, 3599.802, 0.48 ],
+      checkpoint: 2,
+      passos: 1,
+      rgba: '5ee4eea2a0ea44353f70f25040a7ac36670d2061a1b1161ed86d1b27a4d2fecb'
+    },
+    {
+      fase: 'largou/2/1',
+      camera: [ 1455.038, 3599.802, 0.48 ],
+      checkpoint: 2,
+      passos: 2,
+      rgba: '9ddea1ba0a2934eeeee45021868cdedbdb12c4b46d0d8c78115e828e896ecc2c'
+    },
+    {
+      fase: 'largou/2/2',
+      camera: [ 1472.429304347826, 3619.3672173913046, 0.5519999999999999 ],
+      checkpoint: 2,
+      passos: 3,
+      rgba: '5eb2cb47e0ce877f99f466beb2b9d31d23c9917a3fc4a27bb46543203d00a96b'
+    },
+    {
+      fase: 'largou/2/3',
+      camera: [ 1487.5521776937617, 3636.3804499054822, 0.6347999999999999 ],
+      checkpoint: 2,
+      passos: 4,
+      rgba: '96c52fe32d63b1e0783b5ad2a77801c736e10e6644c03c9bd041255496903283'
+    },
+    {
+      fase: 'largou/2/4',
+      camera: [ 1500.7025023424014, 3651.174565135202, 0.7300199999999999 ],
+      checkpoint: 2,
+      passos: 5,
+      rgba: '30c5211878abee72f96593839d993365227d45b54121de12dafde37238cafe25'
+    },
+    {
+      fase: 'largou/2/5',
+      camera: [ 1487.5521776937617, 3636.3804499054822, 0.6347999999999999 ],
+      checkpoint: 2,
+      passos: 6,
+      rgba: '359fa98cca4c89eb795894b51b4b125d92864d9fba89c79166a7dd7709747f2a'
+    },
+    {
+      fase: 'largou/2/6',
+      camera: [ 1472.429304347826, 3619.3672173913046, 0.5519999999999999 ],
+      checkpoint: 2,
+      passos: 7,
+      rgba: '0896d3c89633b2d336b7fb0d1367e4e8d3c92893910dbb84d675fdd8e047a798'
+    },
+    {
+      fase: 'largou/2/7',
+      camera: [ 1455.038, 3599.802, 0.48 ],
+      checkpoint: 2,
+      passos: 8,
+      rgba: '97a16a851f93e1b778fd397db92a8a3db4c66ff5ab0f567669ceb1d6eafc9f9c'
+    },
+    {
+      fase: 'largou/2/8',
+      camera: [ 1459.038, 3597.802, 0.48 ],
+      checkpoint: 2,
+      passos: 9,
+      rgba: 'e453ae524aa87be98bff650ad971c6c5a75703730a44229d9e12633415703038'
+    },
+    {
+      fase: 'largou/2/9',
+      camera: [ 1463.038, 3595.802, 0.48 ],
+      checkpoint: 2,
+      passos: 10,
+      rgba: 'd6d39524ea2fac0b8cc6641138e7f68f9a81609561855c180c5f06e459d5a6e2'
+    },
+    {
+      fase: 'largou/2/10',
+      camera: [ 1467.038, 3593.802, 0.48 ],
+      checkpoint: 2,
+      passos: 11,
+      rgba: 'bc9086a1673e4c5c6b4d63d7e18d649da7dc8e87e48fc4a817bbbaf7e8ab4015'
+    },
+    {
+      fase: 'largou/2/11',
+      camera: [ 1471.038, 3591.802, 0.48 ],
+      checkpoint: 2,
+      passos: 12,
+      rgba: 'fadf0e3d3f5944e050cf9d41fc31e1cdb9da6d86cda0360912d70dba1bee684c'
+    },
+    {
+      fase: 'bandeira/1',
+      camera: [ 341.859, 4007.885, 0.48 ],
+      checkpoint: 1,
+      passos: 0,
+      rgba: 'bed80d47f336f7c8fab2b879de6df1744829da04ae4729f53cce9216c94e255f'
+    },
+    {
+      fase: 'recomeçar/1',
+      camera: [ 341.859, 4007.885, 0.48 ],
+      checkpoint: 1,
+      passos: 0,
+      rgba: '95f5e5e812a61cafee17750d0427bb4d96403a023aa3609dac0bc548f3a26344'
+    },
+    {
+      fase: 'largou/1/0',
+      camera: [ 341.859, 4007.885, 0.48 ],
+      checkpoint: 1,
+      passos: 1,
+      rgba: 'efac47f2a26f6812a58dbee8b57301b6dfa6426cb426432876c6f3696ac8f8b3'
+    },
+    {
+      fase: 'largou/1/1',
+      camera: [ 341.859, 4007.885, 0.48 ],
+      checkpoint: 1,
+      passos: 2,
+      rgba: '709039c39c77fe5954d4bfc23515ad1a9d7647b8c81cda068809cf646717c2d1'
+    },
+    {
+      fase: 'largou/1/2',
+      camera: [ 359.25030434782605, 4027.4502173913047, 0.5519999999999999 ],
+      checkpoint: 1,
+      passos: 3,
+      rgba: 'f64cfd41e85f1062be0e2c4106d3662f96ad86cd97298e883e47f3a817fb3e20'
+    },
+    {
+      fase: 'largou/1/3',
+      camera: [ 374.37317769376176, 4044.4634499054823, 0.6347999999999999 ],
+      checkpoint: 1,
+      passos: 4,
+      rgba: '07accfb43dbe980e4a3db9c9798571c4f808cfca317e1ba6d69f004ecd5ced37'
+    },
+    {
+      fase: 'largou/1/4',
+      camera: [ 387.5235023424015, 4059.257565135202, 0.7300199999999999 ],
+      checkpoint: 1,
+      passos: 5,
+      rgba: 'cdaf4bc1823fbcb75aaace4faab2ad8d00cd0c784b23209e4f9482db6351b1f8'
+    },
+    {
+      fase: 'largou/1/5',
+      camera: [ 374.37317769376176, 4044.4634499054823, 0.6347999999999999 ],
+      checkpoint: 1,
+      passos: 6,
+      rgba: '0aad490d530e2da4a8a11df726eb0e689ae436312a919b2d23d06450a53c7ede'
+    },
+    {
+      fase: 'largou/1/6',
+      camera: [ 359.25030434782605, 4027.4502173913047, 0.5519999999999999 ],
+      checkpoint: 1,
+      passos: 7,
+      rgba: 'bfc7b8ca0221c2f31795c75a8be781df73f331cbadc8fb2c60d6cc2b21c03ada'
+    },
+    {
+      fase: 'largou/1/7',
+      camera: [ 341.859, 4007.885, 0.48 ],
+      checkpoint: 1,
+      passos: 8,
+      rgba: '96abc44227f0e526328f3ef80e18cfe1f9e6e964043b04a8e0bbebfc24cd71ca'
+    },
+    {
+      fase: 'largou/1/8',
+      camera: [ 345.859, 4005.885, 0.48 ],
+      checkpoint: 1,
+      passos: 9,
+      rgba: '8fbe1321c48d7dda87c6a56659f75eccf2725e59ffd4b2d48bf5fe3903db1e94'
+    },
+    {
+      fase: 'largou/1/9',
+      camera: [ 349.859, 4003.885, 0.48 ],
+      checkpoint: 1,
+      passos: 10,
+      rgba: 'fcdff17a6050be1113026ab375d5c1b868776042048298b2ddb67390d6d7892e'
+    },
+    {
+      fase: 'largou/1/10',
+      camera: [ 353.859, 4001.885, 0.48 ],
+      checkpoint: 1,
+      passos: 11,
+      rgba: 'e5d6b180867083273b26c974ffb506abfeaa9ccb334f0f4fb9d347ee8778739f'
+    },
+    {
+      fase: 'largou/1/11',
+      camera: [ 357.859, 3999.885, 0.48 ],
+      checkpoint: 1,
+      passos: 12,
+      rgba: '9b3cac10f3d8c231813666217144f9a8be4d62a8a8f7ed353aa5e347b39777f7'
+    },
+    {
+      fase: 'bandeira/0',
+      camera: [ 1651.859, 1738.898, 0.48 ],
+      checkpoint: 0,
+      passos: 0,
+      rgba: 'e42d004857e7b3ce8e8152c8281548b2e1f1112fc41bfebd69d7e2a4ae8ee7a2'
+    },
+    {
+      fase: 'recomeçar/0',
+      camera: [ 1651.859, 1738.898, 0.48 ],
+      checkpoint: 0,
+      passos: 0,
+      rgba: '8c93400aa507d894ec7e8484c31cc94e16cc478fee91def475f3e1f9cfa46401'
+    },
+    {
+      fase: 'largou/0/0',
+      camera: [ 1651.859, 1738.898, 0.48 ],
+      checkpoint: 0,
+      passos: 1,
+      rgba: 'e0d5827a037a5a8182a7dd0ec53633b5bab2e3b068908d72b1bc9c29fa5bd05a'
+    },
+    {
+      fase: 'largou/0/1',
+      camera: [ 1651.859, 1738.898, 0.48 ],
+      checkpoint: 0,
+      passos: 2,
+      rgba: '9117bc5627da70ec3204e70537a554d2e8698ac926149c168096c13d720d92c6'
+    },
+    {
+      fase: 'largou/0/2',
+      camera: [ 1669.250304347826, 1758.4632173913042, 0.5519999999999999 ],
+      checkpoint: 0,
+      passos: 3,
+      rgba: '0ce7c4832a657815b0fc5bb1818a0bdd12b4696365a44376837cf941f81467e5'
+    },
+    {
+      fase: 'largou/0/3',
+      camera: [ 1684.3731776937616, 1775.4764499054818, 0.6347999999999999 ],
+      checkpoint: 0,
+      passos: 4,
+      rgba: '18b670e973186683c2a7c59a76e0fb4b4682492dccd13d7780d3aff9a3bd78fc'
+    },
+    {
+      fase: 'largou/0/4',
+      camera: [ 1697.5235023424013, 1790.2705651352014, 0.7300199999999999 ],
+      checkpoint: 0,
+      passos: 5,
+      rgba: 'd54e5a54187f40093fe253525d077991622caf2dcee72ae82912cd7f67021bc8'
+    },
+    {
+      fase: 'largou/0/5',
+      camera: [ 1684.3731776937616, 1775.4764499054818, 0.6347999999999999 ],
+      checkpoint: 0,
+      passos: 6,
+      rgba: '98bf568a40b2b31a5adb04f964a76a20f0bb9e204d13a537e26f9839600adeb6'
+    },
+    {
+      fase: 'largou/0/6',
+      camera: [ 1669.250304347826, 1758.4632173913042, 0.5519999999999999 ],
+      checkpoint: 0,
+      passos: 7,
+      rgba: '583e3dc6c0d8330d5a23a11ca113129bd6db7184169b25d68c88d7e0306a263d'
+    },
+    {
+      fase: 'largou/0/7',
+      camera: [ 1651.859, 1738.898, 0.48 ],
+      checkpoint: 0,
+      passos: 8,
+      rgba: '3c539278c9d43b81ebd52ea4fc253da5da44b6a6005905013fa9c960b3157c26'
+    },
+    {
+      fase: 'largou/0/8',
+      camera: [ 1655.859, 1736.898, 0.48 ],
+      checkpoint: 0,
+      passos: 9,
+      rgba: '5fa03a6a9812f2e92b1a3048b940895c3d8cb27f7d6edccd177d4b33f59b8083'
+    },
+    {
+      fase: 'largou/0/9',
+      camera: [ 1659.859, 1734.898, 0.48 ],
+      checkpoint: 0,
+      passos: 10,
+      rgba: 'd321aa13c05ecea504ba67ac28f9f4e40ccc17eaff5b675bb82937529cef5d5d'
+    },
+    {
+      fase: 'largou/0/10',
+      camera: [ 1663.859, 1732.898, 0.48 ],
+      checkpoint: 0,
+      passos: 11,
+      rgba: '148e7d1b30c28aa4f3c5ba7f6dc1455904e99ff66c631b69c4bf6d49d837ef95'
+    },
+    {
+      fase: 'largou/0/11',
+      camera: [ 1667.859, 1730.898, 0.48 ],
+      checkpoint: 0,
+      passos: 12,
+      rgba: '3f0edc27a730186e397c903dd846d3150ea11632e9d0c1b72e2865f01e6b6900'
+    }
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.0
