@@ -6,7 +6,7 @@ Demonstração não oficial do fork do editor de pistas, com as duas versões na
 - **Ao vivo** mostra os dois testes lado a lado com largada simultânea. Os dois iframes dividem a thread principal da aba. Use este modo para acompanhar as corridas.
 Por padrão, as duas cópias executam o Testar na thread principal. A opção **Worker no otimizado** muda o motor de física desse lado.
 
-A tabela informa FPS, tempo de trabalho no callback de cada quadro (média e p95), percentual de tempo real, duração do trecho e assinatura. 100% de tempo real equivale a 60 passos por segundo. O Worker calcula a assinatura no passo exato. Uma divergência nas assinaturas descarta a medição. Trocar de aba ou redimensionar a janela durante a medição pede uma nova rodada.
+A tabela informa FPS, tempo de trabalho no callback de cada quadro (média e p95), percentual de tempo real, duração do trecho e assinatura. 100% de tempo real equivale a 60 passos por segundo. O Worker calcula a assinatura no passo exato. Uma divergência nas assinaturas descarta a medição. Com **Worker no otimizado**, a assinatura desse lado é calculada dentro do Worker, enquanto o original a calcula na thread principal, dentro do tempo de cada quadro. Essa diferença favorece um pouco o otimizado na comparação de tempo, sem mudar o desenho nem a física. Para comparar só o tempo, use as duas cópias na thread principal. Trocar de aba ou redimensionar a janela durante a medição pede uma nova rodada.
 
 ## Rodar localmente
 
@@ -19,7 +19,7 @@ python3 -m http.server 48726 --bind 127.0.0.1
 Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_MODULE` para a instalação local de Playwright e passe o endereço acima para `node bancada/pages.mjs`. O teste roda a Maratona com 1.000 bolinhas em simples e 3D e confere a largada e as assinaturas de **Ao vivo**.
 
 `original/` usa a v2.9 em `a174470` com o [gancho da demo](bancada/gancho-original-v2.9.diff).
-`otimizado/` usa `0fb1ad8` com os ganchos da demo no Testar e no Worker.
+`otimizado/` usa `fbe8957` (branch `otimizado-2.9`) com os ganchos da demo no Testar e no Worker. Desde `0fb1ad8`, entraram a máscara da sombra da plataforma, o recuo curto do Worker na placa de vídeo, o pincel cego sem `Proxy` e a cópia do cenário, a abertura do Testar 3D, o cache de trechos no arrasto e a sonda de raster adiada para depois do carregamento.
 Os caminhos relativos permitem servir a página sob um subdiretório.
 
 ## Histórico
