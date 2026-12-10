@@ -1,0 +1,3 @@
+OK: o prazo encerra o Worker e rejeita pronto com mensagem clara
+OK: sair durante a abertura cancela o prazo e libera a rodada
+OK: a resposta certa cancela o prazo e o Worker vivo é reutilizado

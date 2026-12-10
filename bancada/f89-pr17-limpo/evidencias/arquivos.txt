@@ -1,0 +1,4 @@
+desenho.js
+externo.js
+teste-no-worker.js
+teste-worker.js

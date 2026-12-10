@@ -1,0 +1,75 @@
+32.87 26.23 14.28 66/11553 2667325
+início fps 2026-12-10T04:49:12-03:00
+fim fps 2026-12-10T04:52:54-03:00 saída=0
+início r5-software-1 2026-12-10T04:52:54-03:00
+fim r5-software-1 2026-12-10T04:55:19-03:00 saída=0
+início r5-software-2 2026-12-10T04:55:19-03:00
+fim r5-software-2 2026-12-10T04:58:37-03:00 saída=0
+início r5-rtx-1 2026-12-10T04:58:37-03:00
+fim r5-rtx-1 2026-12-10T05:05:27-03:00 saída=0
+início r5-rtx-2 2026-12-10T05:05:27-03:00
+fim r5-rtx-2 2026-12-10T05:14:01-03:00 saída=0
+início seis-cortes 2026-12-10T05:14:01-03:00
+2026-12-10T05:14:01-03:00 b w0 2 b0408a6
+2026-12-10T05:23:19-03:00 b w1 2 b0408a6
+2026-12-10T05:30:38-03:00 b w0 9 b0408a6
+2026-12-10T05:39:22-03:00 b w1 9 b0408a6
+2026-12-10T05:46:23-03:00 rtx w0 2 b0408a6
+2026-12-10T05:53:03-03:00 rtx w1 2 b0408a6
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /NVIDIA/i. Input:
+
+'ANGLE (Intel, Vulkan 1.4.354 (Intel(R) Graphics (RPL-S) (0x0000A788)), Intel open-source Mesa driver-26.2.6)'
+
+    at file:///tmp/gude-f89-provas/prova/f81/3d/medir-f85.mjs:409:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'ANGLE (Intel, Vulkan 1.4.354 (Intel(R) Graphics (RPL-S) (0x0000A788)), Intel open-source Mesa driver-26.2.6)',
+  expected: /NVIDIA/i,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+2026-12-10T05:53:07-03:00 rtx w0 9 b0408a6
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /NVIDIA/i. Input:
+
+'ANGLE (Intel, Vulkan 1.4.354 (Intel(R) Graphics (RPL-S) (0x0000A788)), Intel open-source Mesa driver-26.2.6)'
+
+    at file:///tmp/gude-f89-provas/prova/f81/3d/medir-f85.mjs:409:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'ANGLE (Intel, Vulkan 1.4.354 (Intel(R) Graphics (RPL-S) (0x0000A788)), Intel open-source Mesa driver-26.2.6)',
+  expected: /NVIDIA/i,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+2026-12-10T05:53:11-03:00 rtx w1 9 b0408a6
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /NVIDIA/i. Input:
+
+'ANGLE (Intel, Vulkan 1.4.354 (Intel(R) Graphics (RPL-S) (0x0000A788)), Intel open-source Mesa driver-26.2.6)'
+
+    at file:///tmp/gude-f89-provas/prova/f81/3d/medir-f85.mjs:409:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'ANGLE (Intel, Vulkan 1.4.354 (Intel(R) Graphics (RPL-S) (0x0000A788)), Intel open-source Mesa driver-26.2.6)',
+  expected: /NVIDIA/i,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+fim seis-cortes 2026-12-10T05:53:17-03:00 saída=1

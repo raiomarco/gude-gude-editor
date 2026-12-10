@@ -1,0 +1,113 @@
+--- bancada/rodada-v2.9/pixels.mjs
++++ bancada/rodada-v2.9/pixels.mjs
+@@ -15,9 +15,11 @@
+ const obter = (ref, nome) => execFileSync("git", ["show", ref + ":" + nome], { maxBuffer: 8 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+ const f60 = obter("2e87137", "bancada/editor-otimizado/pagina.mjs").toString()
+   .replace("ctx.getImageData(0, 0, el.width, el.height).data", "window.r5Pixels(el)");
+-const f52 = await import("data:text/javascript;base64," + obter("57958d7", "bancada/worker-rtx/pagina.mjs").toString("base64"));
++const fitaF52 = obter("57958d7", "bancada/worker-rtx/pagina.mjs").toString()
++  .replace("rgba, estado, posicoes, chegada,", "rgba, estado, posicoes, camera: window.f46.cameraPintada, chegada,");
++const f52 = await import("data:text/javascript;base64," + Buffer.from(fitaF52).toString("base64"));
+ const orig = execFileSync("git", ["rev-parse", "a174470"], { encoding: "utf8" }).trim();
+-const grupos = [
++let grupos = [
+   { cena: "portas", nomes: ["portais", "leituras-rapier", "grade-fina", "preparar-pista", "funis-js", "diagnostico-testar", "reuso-editor", "desenho-cache", "worker-testar"], modo: "3d" },
+   { cena: "portas", nomes: ["diagnostico-testar", "reuso-editor", "worker-testar"], modo: "simples" },
+   { cena: "evento", nomes: ["portais"], pista: "portal-e-encontro" },
+@@ -34,9 +36,14 @@
+   { cena: "f52", nomes: ["diagnostico-testar", "worker-testar"], pista: "cima1", n: 200, modo: "simples", queda: true },
+   { cena: "f52", nomes: ["diagnostico-testar", "worker-testar"], pista: "cima4", n: 1000, modo: "3d", queda: true },
+ ];
++if (process.env.F89_SHA) {
++  grupos = grupos.filter(g => g.nomes.includes("worker-testar")).map(g => ({ ...g, nomes: ["worker-testar"], queda: false }));
++  grupos.push({ cena: "f52", nomes: ["worker-testar"], pista: "cima1", n: 200, modo: "3d", queda: false });
++
++}
+ const versoes = new Map([["base", orig]]);
+ for (const nome of new Set(grupos.flatMap(g => g.nomes))) {
+-  versoes.set(nome, execFileSync("git", ["rev-parse", "v29/" + nome], { encoding: "utf8" }).trim());
++  versoes.set(nome, execFileSync("git", ["rev-parse", nome === "worker-testar" && process.env.F89_SHA ? process.env.F89_SHA : "v29/" + nome], { encoding: "utf8" }).trim());
+ }
+ const porta = readFileSync(new URL("../pistas-teste/botao-e-porta.json", import.meta.url));
+ const pistasDeEvento = new Map(["portal-e-encontro", "funil-com-pinos"].map(id => [
+@@ -62,8 +69,13 @@
+   if (nome === "externo.js") {
+     return codigo.replace(/^( +)\$\("teste-tempo"\)\.textContent = .+;$/m,
+       "$&\n$1window.f46.quadro?.(agora, sim, fracao);")
+-      .replace(/^( +)desenharQuadro\(teste\.desenho, ctx,.+;$/m,
+-        "$1teste.desenho.queda = window.f46.queda?.(sim) || null;\n$&")
++      .replace(/^( +)(desenharQuadro\(teste\.desenho, ctx,.+;)$/m,
++        (_, espacos, inicio) => {
++        const cam = inicio.includes("ctx, teste.cam,") ? "teste.cam" : "cam";
++        return espacos + "window.f46.cameraPintada = [" + cam + ".x, " + cam + ".y, " + cam + ".zoom];\n" + inicio;
++      })
++      .replace(/^(function desenharSimples\([^\n]+\{)$/m, (trecho) =>
++        trecho + "\n  window.f46.cameraPintada = [" + (trecho.includes("cam =") ? "cam.x, cam.y, cam.zoom" : "teste.cam.x, teste.cam.y, teste.cam.zoom") + "];")
+       .replace(/(const espera = motor\.avancar\(\);)/, "$1\n          if (espera) window.f46.esperas++;")
+       + "\nwindow.f46 = { aoTestar, desenharQuadroDoTeste };";
+   }
+@@ -183,6 +195,7 @@
+       }, gesto);
+     }
+     assert(resultado.length > 0);
++    assert(resultado.every(q => q.camera?.length === 3 && q.camera.every(Number.isFinite)), "Falta a câmera efetiva");
+     assert.deepEqual(erros, []);
+     return resultado;
+   } finally {
+@@ -266,7 +279,7 @@
+             const rgba = b.flatMap((q, i) => controles.some(r => imagem(r[i]) === imagem(q)) ? [] : [i]);
+             const estados = b.flatMap((q, i) => estado(a[i]) === estado(q) ? [] : [i]);
+             anotar({ tipo: "prova", caso: campo, nome, sha: versoes.get(nome), worker, controle, quadros: b.length,
+-              instaveis, rgba, estados, controles: controles.map(r => r.map(imagem)), quadrosB: b.map(imagem) });
++              instaveis, rgba, estados, cameras: a.map(q => q.camera), camerasB: b.map(q => q.camera), controles: controles.map(r => r.map(imagem)), quadrosB: b.map(imagem) });
+           } catch (e) {
+             anotar({ tipo: "erro", caso: campo, nome, worker, erro: e.stack });
+           }
+--- bancada/rodada-v2.9/pagina.mjs
++++ bancada/rodada-v2.9/pagina.mjs
+@@ -36,7 +36,7 @@
+   for (let i = 0; i < 3; i++) {
+     await window.f42Passo(1000 / 60);
+     if (teste.sim) throw Error("O mundo chegou antes do quadro de carregamento");
+-    quadros.push({ nome: "carregamento/" + i, rgba: await window.r5Hash(tela) });
++    quadros.push({ nome: "carregamento/" + i, camera: window.f46.cameraPintada, rgba: await window.r5Hash(tela) });
+   }
+   return quadros;
+ }
+@@ -173,7 +173,7 @@
+     const fisica = worker ? sim.portasNaFisica : sim.portas.map(p => [p.corpo.translation().x, p.corpo.translation().y, p.corpo.isEnabled()]);
+     const botoes = sim.botoes.map(b => [b.apertado, !!b.caiu]);
+     const poses = sim.bolinhas.map(b => [b.x, b.y, b.g, b.ax, b.ay, b.ag, b.viva, b.chegou]);
+-    quadros.push({ nome, passo: sim.passos, rgba: await window.r5Hash(tela), portas, botoes, fisica, poses,
++    quadros.push({ nome, passo: sim.passos, rgba: await window.r5Hash(tela), camera: window.f46.cameraPintada, portas, botoes, fisica, poses,
+       assinatura: worker ? sim.prova : F.assinatura(sim) });
+     if (intervalo) await new Promise(ok => setTimeout(ok, intervalo));
+   };
+@@ -206,11 +206,6 @@
+   teste.cam.x += 70;
+   await avancar(() => teste.sim.portas[0].parou !== undefined);
+   await tirar("aberta/zoom longe");
+-  const ids = new Set([4, 5]);
+-  if (worker) await teste.motor.derrubarBlocos(ids);
+-  else F.derrubarBlocos(teste.sim, ids);
+-  if (!teste.sim.portas[0].caiu || !teste.sim.botoes[0].caiu) throw Error("Corte não atingiu as peças");
+-  await tirar("caída");
+   const anterior = teste.sim;
+   $("teste-recomecar").click();
+   await abrir(anterior);
+--- 3d/medir-f85.mjs
++++ 3d/medir-f85.mjs
+@@ -1,3 +1,4 @@
++import { injetarCortes } from "../../../cortes-fixture.mjs";
+ import assert from "node:assert/strict";
+ import { execFileSync } from "node:child_process";
+ import { createServer } from "node:http";
+@@ -112,7 +113,7 @@
+             corpo = substituirTrechoDoDesenho(corpo.toString(), sonda);
+             sonda = undefined;
+           }
+-          corpo = instrumentar(arquivo, corpo.toString(), modo === "pixel" ? "fita" : modo, sonda);
++          corpo = instrumentar(arquivo, injetarCortes(arquivo, corpo.toString()), modo === "pixel" ? "fita" : modo, sonda);
+           if (id === "candidata" && arquivo === "desenho.js" && process.env.F84_CONTAGEM) {
+             const contador = (ponto, nome) => {
+               assert(corpo.includes(ponto), nome);

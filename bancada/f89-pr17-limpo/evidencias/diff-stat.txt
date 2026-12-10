@@ -1,0 +1,5 @@
+ desenho.js         |  7 ++++---
+ externo.js         |  8 +++-----
+ teste-no-worker.js | 29 ++++++++++++-----------------
+ teste-worker.js    | 43 ++++++++-----------------------------------
+ 4 files changed, 27 insertions(+), 60 deletions(-)

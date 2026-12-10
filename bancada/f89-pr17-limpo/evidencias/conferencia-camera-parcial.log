@@ -1,0 +1,25 @@
+início conferir-camera 2026-12-10T05:53:17-03:00
+{"nome":"extra-b-w0-2","casos":4,"quadros":372,"passou":true}
+{"nome":"extra-b-w1-2","casos":4,"quadros":372,"passou":true}
+{"nome":"extra-b-w0-9","casos":4,"quadros":372,"passou":true}
+{"nome":"extra-b-w1-9","casos":4,"quadros":372,"passou":true}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tudo-caro-queda-2
+    at conferir (file:///tmp/gude-f89-provas/prova/conferir-camera-f85.mjs:27:5)
+    at file:///tmp/gude-f89-provas/prova/conferir-camera-f85.mjs:47:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+fim conferir-camera 2026-12-10T05:53:17-03:00 saída=1

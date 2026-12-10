@@ -1,0 +1,6 @@
+Dec 10 05:50:20 surge kernel: NVRM: Xid (PCI:0000:01:00): 119, Timeout after 48s of waiting for RPC response from GPU0 GSP! Expected function 0 (NOP) sequence 0 (0x0 0x0).
+Dec 10 05:51:07 surge kernel: NVRM: Xid (PCI:0000:01:00): 119, Timeout after 45s of waiting for RPC response from GPU0 GSP! Expected function 76 (GSP_RM_CONTROL) sequence 6677857 (0x20802092 0x4).
+Dec 10 05:51:52 surge kernel: NVRM: Xid (PCI:0000:01:00): 119, Timeout after 45s of waiting for RPC response from GPU0 GSP! Expected function 76 (GSP_RM_CONTROL) sequence 6677858 (0x20800a81 0x4).
+Dec 10 05:51:54 surge kernel: NVRM: Xid (PCI:0000:01:00): 154, GPU recovery action changed from 0x0 (None) to 0x1 (PF FLR)
+name, driver_version, gpu_recovery_action
+NVIDIA GeForce RTX 4090 Laptop GPU, 620.70.06, Reset
