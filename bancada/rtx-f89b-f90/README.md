@@ -8,6 +8,28 @@ A prova inicial de janela, raster e `fill()` está em [sonda.txt](evidencias/son
 
 O lançador do primeiro R5 retornou código diferente de zero depois das duas séries porque o arquivo do lançador foi editado com a unidade em execução. Os arquivos registraram as 60 tomadas esperadas, 856 quadros, os controles A/A e as câmeras. A validação dos dois arquivos está em [a-fluxo.json](evidencias/a-fluxo.json). As rodadas seguintes usam o lançador estável.
 
+## Imagem na RTX
+
+| Revisão | Fluxo | Seis cortes | Aberturas dos cortes | Controle A/A |
+|---|---:|---:|---:|---|
+| F89b `6b9c0c9` | 856/856 | 1.488/1.488 | 16/16 | Exato |
+| F90 `7097c4f` | 316/316 | 744/744 | 8/8 | Exato |
+
+Os quatro conjuntos foram conferidos quadro a quadro, incluindo a câmera efetiva, o hash RGBA e o estado da simulação. A F90 inclui o retorno ao editor e a reentrada. O A/A reproduziu cada fluxo e cada abertura. [Fluxo F89b](evidencias/a-fluxo.json) · [Cortes F89b](evidencias/a-cortes.json) · [Fluxo F90](evidencias/b-fluxo.json) · [Cortes F90](evidencias/b-cortes.json)
+
+## FPS com carga ambiente
+
+Na Maratona com 1.000 bolinhas, no modo Simples, DPR 1, CPU 4× e ANGLE SwiftShader, foram 12 blocos de três tomadas alternadas. O ganho de cada bloco compara a candidata à média das duas tomadas da v2.9. A faixa mostra o mínimo e o máximo observados.
+
+| Medida | Mediana | Faixa |
+|---|---:|---:|
+| v2.9 | 13,16 FPS | 11,49–17,59 FPS |
+| F89b com Worker | 25,82 FPS | 18,96–31,03 FPS |
+| Ganho pareado | +94,47% | +48,94% a +131,33% |
+| Diferença A/A | 8,41% | 0,95% a 26,87% |
+
+A sondagem de 15 minutos terminou sem uma janela que atendesse ao critério de ociosidade abaixo. A rodada com carga ambiente teve load1 entre 21,74 e 33,03. Ela mediu um ganho acima do A/A em todos os blocos. A confirmação com o surge ocioso segue pendente. [FPS](evidencias/a-fps.json) · [Sondagem de carga](evidencias/a-fps.log)
+
 ## Reprodução no surge
 
 A partir da raiz do repositório, com as refs de bancada usadas no preparo disponíveis:
@@ -18,8 +40,8 @@ evidencias="$PWD/bancada/rtx-f89b-f90/evidencias"
 
 bash "$roteiros/preparar.sh" a
 bash "$roteiros/preparar.sh" b
-# Execute uma etapa de cada vez. Confira o log e a saída da unidade.
-etapa=a-fluxo # a-cortes, a-fps, b-fluxo ou b-cortes
+# Execute uma etapa de imagem por vez. Confira o log e a saída da unidade.
+etapa=a-fluxo # a-cortes, b-fluxo ou b-cortes
 cat /proc/loadavg
 awk -F '\t' '$1 == "gude" {print; encontrou=1} END {exit encontrou}' ~/liderancas/carga.tsv
 systemd-run --user --unit="gude-rtx-$etapa" --collect --working-directory="$PWD" \
@@ -27,5 +49,7 @@ systemd-run --user --unit="gude-rtx-$etapa" --collect --working-directory="$PWD"
   bash "$roteiros/unidade.sh" "$etapa" bash "$roteiros/rodar.sh" "$etapa"
 python3 -I "$roteiros/resumir.py" "$etapa" "$evidencias"
 ~~~
+
+Para rodar o FPS, espere a janela de ociosidade com `python3 -I "$roteiros/esperar-ocio.py"` e faça a mesma chamada com a etapa `a-fps` e `--setenv=GUDE_CARGA_MAX=16`. O critério de início usa pelo menos 70% de ociosidade no host e nas CPUs 4–11 durante 10 s, com carga de um minuto de até 16.
 
 Ao reproduzir a partir da branch de evidências, copie os resultados da nova execução para outra pasta antes de compactar; o lançador usa o nome fixo da etapa no JSONL. Para recontar os resultados já gravados, rode só o sumarizador.

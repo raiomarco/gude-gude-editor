@@ -17,7 +17,7 @@ trocar('    let resultado;', '''    const rasterDaTomada = await conferirRendere
 trocar('  versoes.set("worker-anterior", execFileSync("git", ["rev-parse", "b0408a6"], { encoding: "utf8" }).trim());',
        '  assert(process.env.F89_SHA, "Informe a revisão em F89_SHA");')
 trocar('if (!teste.sim || Boolean(teste.motor) !== worker) throw Error("O Testar não abriu com o motor esperado");',
-       'if (!teste.sim || Boolean(teste.motor) !== worker || teste.modo !== "simples") throw Error("O Testar não abriu em Simples com o motor esperado");')
+       'if (!teste.sim || Boolean(teste.motor) !== worker || teste.modo !== "simples" || teste.sim.bolinhas.length !== 1000) throw Error("O Testar não abriu em Simples com 1.000 bolinhas e o motor esperado");')
 trocar('for (let par = 1; par <= 3; par++) {', 'for (let par = 1; par <= Number(process.env.GUDE_PARES ?? 12); par++) {')
 trocar('const ordem = [["A", "A2", "B0", "B"], ["B", "B0", "A2", "A"], ["A", "B", "B0", "A2"]][par - 1];',
        'const ordem = [["A", "B", "A2"], ["B", "A2", "A"], ["A2", "A", "B"]][(par - 1) % 3];')
