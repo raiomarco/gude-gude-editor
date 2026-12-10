@@ -1,0 +1,2 @@
+Dec 10 19:49:04 surge systemd[1276]: Started [systemd-run] /tmp/gude-rtx4-test/bin/carga.sh f91-cortes "F91 seis cortes restantes" /tmp/gude-rtx4-test/bin/cortes.sh f91.
+Dec 10 19:53:32 surge systemd[1276]: gude-rtx4-f91-cortes.service: Consumed 15.043s CPU time over 4min 27.772s wall clock time, 216.2M memory peak.
