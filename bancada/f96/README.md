@@ -71,3 +71,15 @@ A memória foi medida em três trios alternados de processos Node novos por pist
 As pistas sintéticas cobriram 32.767, 32.768 e 32.769 zonas em todas as representações. O roteiro comparou a grade inteira, o piso, o sentinela, a maior zona e 300 passos com uma bolinha na última zona. A densa manteve 16 bits após passar de 32.767 para 32.768 zonas. A esparsa já usou 32 bits com 32.768. Ambas usaram 32 bits com 32.769.
 
 [Memória com A/A](evidencias/grade-memoria.tsv) · [Tipos e hashes no limite](evidencias/grade-limite.tsv)
+
+## Checkpoints e Recomeçar na otimizada
+
+A grade de 16 bits repetiu os 56 checkpoints em 22 pistas, com 30 bolinhas por checkpoint. O motor principal e o Worker coincidiram no estado inicial e nos 300 passos seguintes. O Recomeçar repetiu 20 vezes por combinação de pista, cenário e motor, com 1.320 reinícios em cada motor. Foram comparados 415.800 passos por motor, incluindo as corridas iniciais.
+
+[56 checkpoints](evidencias/checkpoints.jsonl) · [Recomeçar nos dois motores](evidencias/recomecar.jsonl)
+
+## Seis cortes na otimizada
+
+O preload e a grade de 16 bits passaram com 2.976/2.976 quadros cada. Foram seis cortes por abertura, em 32 aberturas por candidata, com Maratona e Tudo Caro, RTX e SwiftShader, DPR 1 e 2, Worker ligado e desligado e custo fixo de 2 e 9 ms. As duas candidatas usaram os mesmos controles, comparados com a câmera efetivamente recebida pelo desenho, as poses, a física e o RGBA. Os controles repetiram todos os hashes.
+
+[Resumo dos cortes](evidencias/cortes-grade-otim-preload.txt)
