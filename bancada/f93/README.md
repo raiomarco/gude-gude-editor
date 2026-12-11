@@ -127,3 +127,18 @@ Os 64 casos fecharam em 1.856/1.856 quadros, com 928 em cada raster. A fita cobr
 Os 32 casos fecharam em 512/512 quadros, 128 por combinação de raster e configuração de Worker. A fita arrasta canhões em Canhões Cruzados e Canhões 16, nos dois DPRs e a 2 e 9 ms. Câmera, estado das peças, avisos e RGBA coincidiram nos dois rasters.
 
 [Resumo do arrasto](evidencias/arrasto-resumo.txt)
+
+## Demo e promoção
+
+A demo local em janela Xvfb passou em Simples, 3D e Ao vivo. Com ou sem Worker no otimizado, original e candidata tiveram a assinatura `c8c55954` no passo 420 da Maratona com 1.000 bolinhas. Ao vivo, as assinaturas coincidiram no passo 60.
+
+| Ref | SHA confirmado no fork |
+| --- | --- |
+| `otimizado-2.9-antes-f93` | `5962194110a50d59a8161118c8683b69fc7222bc` |
+| `pages-2.9-antes-f93` | `760717b9694c11b7b8f00cbdf0aa2b7c4cb1dba1` |
+| `otimizado-2.9` | `ad3970fbfad830a624c7cbb2f41cfcb91eff49da` |
+| `pages-2.9` | `100c702c0fc5bfca66d068f946a893397e9dc7a8` |
+
+Os backups foram publicados e conferidos antes dos dois avanços por fast-forward. A atualização da demo altera seis arquivos (+109/−20), mantém a coleta de assinaturas e cita o SHA `ad3970f` no README.
+
+[Fumaça da demo](evidencias/pages-smoke-unidade.log) · [Backups](evidencias/backup-readback.tsv) · [Avanços](evidencias/promocao-readback.tsv)
