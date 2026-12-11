@@ -3,12 +3,13 @@ import sys
 from pathlib import Path
 
 pasta = Path(sys.argv[1])
+revisao = sys.argv[2] if len(sys.argv) >= 3 else "5595e94"
 def git_show(spec):
     return subprocess.check_output(["git", "show", spec], text=True)
 
 # A árvore de teste mantém o motor Worker publicado em 5595e94. O arquivo
 # externo recebe o ciclo de vida da candidata com os caminhos do Worker.
-base = git_show("5595e94:externo.js")
+base = git_show(f"{revisao}:externo.js")
 f90 = git_show("2723077:externo.js")
 
 def trocar(antes, depois):
@@ -49,4 +50,4 @@ trocar("  const id = requestAnimationFrame(quadro);\n  if (querWorker) teste.qua
        "  teste.quadro = requestAnimationFrame(quadro);")
 trocar("  pedirQuadroDoTeste();\n}\nasync function quadroNoWorker",
        "  if (teste.rodando) pedirQuadroDoTeste();\n}\nasync function quadroNoWorker")
-(pasta / "externo-worker-f90.js").write_text(base)
+(pasta / f"externo-worker-f90-{revisao}.js").write_text(base)

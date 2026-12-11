@@ -82,6 +82,13 @@ case "$etapa" in
       done
     done
     ;;
+  cortes-a4)
+    define_perfil rtx
+    export F73_TAMANHOS=1280x720 F73_DPRS=1,2 F92_BASE=6b9c0c9 F92_WORKER=1 F84_CUSTO=2
+    export F94_ACIONADOR_F89=1 F92_CHROMIUM="$F73_CHROMIUM"
+    produto=$(cat "$p/arvore-ciclo-worker-a4")
+    rodar "cortes-ciclo-rtx-a4-w1-2" "$p/cortes/rtx/medir-f85-a4.mjs" prova rtx "$produto" "${F94_CASO:-queda}"
+    ;;
   oficial)
     export F73_PROVA_PISO_OCUPADO=1 F73_TAMANHOS=1280x720,320x239,585x464,911x697,1920x1080 F73_DPRS=1,2
     for perfil in ${F94_PERFIS:-rtx software}; do
