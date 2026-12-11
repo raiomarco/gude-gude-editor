@@ -155,8 +155,8 @@ let rapierPronto = null;
 async function carregarRapier(vez) {
   if (!rapierPronto) {
     const { default: rapier } = await import("./rapier2d-compat-0.14.0.es.js");
-    // (05/12) Se voltou ao editor durante a primeira carga, nem liga o
-    // Rapier. A tela que ficou aberta é a única que pode montar a corrida.
+    // Se saiu antes de init(), esta abertura nem inicia o Rapier.
+    // Se init() já começou, a próxima abertura reaproveita a promessa.
     if (vez !== teste.vez) return;
     rapierPronto ??= rapier.init().then(() => { RAPIER = rapier; })
       .catch((e) => { rapierPronto = null; throw e; });
@@ -267,7 +267,7 @@ function sairDoTeste() {
   teste.desenho = teste.def = teste.checkpoints = null;
   tela.width = tela.height = 0;
   teste.pista = null;
-  camadasDoTeste = fazerCamadas();
+  camadasDoTeste.liberar();
   const voltar = teste.voltar; teste.voltar = null;
   if (voltar) voltar();
 }
@@ -482,7 +482,7 @@ function bandeiraNoTeste(cx, cy) {
   return null;
 }
 // SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
-let camadasDoTeste = fazerCamadas();
+const camadasDoTeste = fazerCamadas();
 function desenharSimples(sim, fracao, dpr, agora) {
   const p = teste.pista, paleta = paletaDoTema(p.tema), cam = teste.cam, z = cam.zoom * dpr, w = tela.width, h = tela.height;
   ctx.setTransform(1, 0, 0, 1, 0, 0);

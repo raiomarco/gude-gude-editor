@@ -3054,7 +3054,7 @@ const LADO_DA_CAMADA = 2048, ESPERA_DA_CAMADA = 150;
 // editor público, que importa daqui; 03/12)
 export function fazerCamadas() {
   let feita = null, vista = { p: null, desde: 0 };
-  return (p, paleta, tema, zoom, dpr, agora) => {
+  const obter = (p, paleta, tema, zoom, dpr, agora) => {
     if (vista.p !== p) vista = { p, desde: agora };
     const cx = p.caixa;
     if (!cx || !p.blocos || !p.blocos.length) return null;
@@ -3075,6 +3075,12 @@ export function fazerCamadas() {
     feita = { p, tema, escala, chao, paredes, x, y, w, h };
     return feita;
   };
+  obter.liberar = () => {
+    if (feita) feita.chao.width = feita.chao.height = feita.paredes.width = feita.paredes.height = 0;
+    feita = null;
+    vista = { p: null, desde: 0 };
+  };
+  return obter;
 }
 const camadasDoEditor = fazerCamadas();
 const camadasDaPista = (p, paleta, agora) => camadasDoEditor(p, paleta, rascunho.tema, cam.zoom, dpr, agora);
