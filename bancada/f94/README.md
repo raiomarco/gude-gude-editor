@@ -20,3 +20,16 @@ O Testar zera as superfícies temporárias da rampa e os canvases dos turbos ant
 | Avisos em `dab653f` contra `fbe8957` | 60/60, inclusive caixa gigante no último piso |
 
 As provas dos avisos usaram o conferidor de F92 em `d3f2e6d`, que verifica ordem, contornos, objetos e medidas via `Object.is`. Os registros brutos ficam em `evidencias/`.
+
+## Física e fluxo do Testar
+
+A física passou 44/44 em `a174470`, `2723077`, `3764bc8`, `fbe8957` e `5962194`, comparada com os cinco arquivos de referência de `240b787`. A prova da candidata integrada e da sua base usou os mesmos 44 cenários e assinaturas.
+
+O fluxo da F90b compara `2723077` com `a174470`. A fita mantém a primeira carga pendente, entra no Testar, volta ao editor e reentra, inclusive depois do prazo do aviso de 3D. Inclui Botão e Porta, Maratona e Longa, com o relógio fixado nos casos de 2 e 9 ms. A concordância inclui câmera efetiva, pose, estado e RGBA. O A/A repetiu todos os quadros.
+
+| Raster | DPR 1 | DPR 2 |
+| --- | ---: | ---: |
+| RTX | 158/158 | 158/158 |
+| SwiftShader | 158/158 | 158/158 |
+
+A bancada do fluxo veio de `631428a` e `445e912`. A prova ampliou o controle para conjuntos por quadro e salvou hashes e câmeras em cada tomada.
