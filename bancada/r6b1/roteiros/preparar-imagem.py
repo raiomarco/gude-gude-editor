@@ -77,7 +77,13 @@ pixels = trocar(pixels, '''  .replace("ctx.getImageData(0, 0, el.width, el.heigh
         if (peca) break;
         continue;
       }
-      const [u, v] = ed.paraTela(wx, wy);`);
+      const [u, v] = ed.paraTela(wx, wy);`)
+  .replace("perfil ? 59 : 67", "mistura ? 212 : perfil ? 59 : 67")
+  .replace("perfil ? 37 : 52", "mistura ? 132 : perfil ? 37 : 52")
+  .replace("if (original) moveu ||= original.x !== ox || original.y !== oy;", `if (original) {
+    const atual = editor.rascunho.blocos.find(b => b.id === original.id);
+    moveu ||= atual.x !== ox || atual.y !== oy;
+  }`);
 ''')
 pixels = trocar(pixels, "areaLivre, blocoEm, numerosNaTela, arraste:", """areaLivre, blocoEm, numerosNaTela,
         pontoArrastavel: (u, v) => !numeroEm(u, v) && !alcaEm(u, v) && !botaoDoBlocoEm(u, v) && !juntaEm(u, v), arraste:""")
@@ -145,6 +151,14 @@ medir = trocar(medir, '''await context.route("**/*", r => new URL(r.request().ur
       return r.continue();
     });
     await context.addInitScript''')
+medir = trocar(medir, '''          corpo = instrumentar(arquivo, corpo.toString(), modo === "pixel" ? "fita" : modo, sonda);''', '''          corpo = instrumentar(arquivo, corpo.toString(), modo === "pixel" ? "fita" : modo, sonda);
+          if (usarWorker && modo === "prova" && process.env.R6B1_PREVISAO !== "1" &&
+              ["externo.js", "teste-no-worker.js"].includes(arquivo)) {
+            // A fita avança o Worker real até o passo de cada quadro. A
+            // previsão entre quadros não determina em qual passo a fita corta.
+            assert(corpo.includes("motor.adiantar();"));
+            corpo = corpo.replaceAll("motor.adiantar();", "");
+          }''')
 medir = substituir_intervalo(medir, "async function prova(browser, caso)", "async function revalidar", '''async function prova(browser, caso) {
   const nomes = Object.keys(alvos).filter(nome => !bloqueadas.has(nome));
   if (!nomes.length) return false;
