@@ -83,3 +83,11 @@ A grade de 16 bits repetiu os 56 checkpoints em 22 pistas, com 30 bolinhas por c
 O preload e a grade de 16 bits passaram com 2.976/2.976 quadros cada. Foram seis cortes por abertura, em 32 aberturas por candidata, com Maratona e Tudo Caro, RTX e SwiftShader, DPR 1 e 2, Worker ligado e desligado e custo fixo de 2 e 9 ms. As duas candidatas usaram os mesmos controles, comparados com a câmera efetivamente recebida pelo desenho, as poses, a física e o RGBA. Os controles repetiram todos os hashes.
 
 [Resumo dos cortes](evidencias/cortes-grade-otim-preload.txt)
+
+## F73 interrompida após reprovação da grade otimizada
+
+Na RTX sem Worker, passaram 39/40 aberturas e 3.299/3.300 quadros. O quadro 33 da Maratona com cortes em 1920 × 1080 e DPR 2 divergiu. A câmera efetiva, as poses, a assinatura de física e a agenda de cortes coincidiram. O hash da candidata, `8a2d5e240c9e210fa3cc432788e2132954100fb1fe6356d71bbf6b618e28c417`, teve zero ocorrências nas duas tomadas de controle e em 300 tomadas extras de `ad3970f`. O registro de `c31d9cb` também não contém esse hash. A base registrou três variantes para o quadro, com frequências de 300, 1 e 1.
+
+A execução parou conforme a regra do conjunto de hashes da base. Ficaram pendentes as outras combinações da F73, a R5 e os seis cortes das branches v2.9. A abertura dos PRs e a promoção ficaram suspensas. O readback confirmou `otimizado-2.9` em `ad3970f` e `pages-2.9` em `100c702`.
+
+[Frequências e câmera da divergência](evidencias/f73-reprovacao.txt) · [Tomadas e controles da F73](evidencias/f73-rtx-w0-alternado.jsonl.gz) · [Readback da publicação](evidencias/publicacao-readback.tsv)

@@ -1,0 +1,24 @@
+F73 RTX, motor principal, grade otimizada 609548d contra ad3970f.
+39/40 aberturas passaram.
+Caso: {'pista': 'cima4', 'queda': True, 'dpr': 2, 'nome': 'cima4-queda-2', 'w': 1920, 'h': 1080}
+Agendas de corte iguais ao histórico: True
+Quadros aceitos no caso: 89 / 90
+Tomadas extras: 300
+Índice 2 (0 = abertura, 1 = primeiro quadro) candidata 7293249330696432502e44f9510fd58d783de9c7947ca464eaa9cbc9f2054ecb ocorrências 299 / 302 presente em c31d9cb True status aceito
+  base 7293249330696432502e44f9510fd58d783de9c7947ca464eaa9cbc9f2054ecb 299
+  base 2ed3b800950ce8cd65d06596202476692be995fcf1c59f1dc118d3b8f2f2d0dd 2
+  base 686132288c966663ce4e683baed2d86cd55fa09c2e5d65e59f79ccbdd2251453 1
+Índice 3 (0 = abertura, 1 = primeiro quadro) candidata 3eb22afd4caaafe4d8025adf1c36e0acead811c87a5db2fc48c67388272fd2a4 ocorrências 301 / 302 presente em c31d9cb True status aceito
+  base 3eb22afd4caaafe4d8025adf1c36e0acead811c87a5db2fc48c67388272fd2a4 301
+  base ba830631b39c69cc7eb8028a6a7c7a707ab4ebfd8ebdbc033a7db33c3c330dca 1
+Índice 32 (0 = abertura, 1 = primeiro quadro) candidata 624cc56a8b88e7ce3bb23b23860aa5ae4bbaefc740dc045069fe4ecbf32d566d ocorrências 301 / 302 presente em c31d9cb True status aceito
+  base 624cc56a8b88e7ce3bb23b23860aa5ae4bbaefc740dc045069fe4ecbf32d566d 301
+  base 09caab1284b4c3a253432849da17a34375f8fa183c4660c7c9f283cfd95e6a47 1
+Índice 33 (0 = abertura, 1 = primeiro quadro) candidata 8a2d5e240c9e210fa3cc432788e2132954100fb1fe6356d71bbf6b618e28c417 ocorrências 0 / 302 presente em c31d9cb False status fora do conjunto
+  base 04788ecd48a9b7b7de761487867650e48868c5512f36f260fd41de1d7486537c 300
+  base 759e69136bbb608747c7f7eea723bbb632c9ed7c0f738da7347ba2212e74f1cd 1
+  base c9c56cd467613e1692f2c5f2845e6a78659d0874dd7b545e19f5db7b3eba3aed 1
+  câmera efetiva [x, y, zoom] {'x': -2790.752426147461, 'y': 43296.891357421875, 'zoom': 0.32007921102291403}
+Índice 34 (0 = abertura, 1 = primeiro quadro) candidata e2596daaf126f958370b3ce13659c150ba31f098699e155a4b10f1f78e6c4ee1 ocorrências 301 / 302 presente em c31d9cb True status aceito
+  base e2596daaf126f958370b3ce13659c150ba31f098699e155a4b10f1f78e6c4ee1 301
+  base 3cdcec46b0ae8b48cf7b04df3254ab8dbdd53d9e592c1e3d730f029a166f22a6 1
