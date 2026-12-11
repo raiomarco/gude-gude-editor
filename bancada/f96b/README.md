@@ -1,0 +1,30 @@
+# F96b · Grade de 16 bits e preload dos módulos
+
+Abertura da frente em 11/12/2026. A F96 registrou a variante exclusiva da grade otimizada no quadro 33 da Maratona em RTX, 1920 × 1080, DPR 2 e motor principal. [Relatório e hashes da F96](../f96/README.md)
+
+O Chromium em janela Xvfb usa a RTX 4090 Laptop pela ANGLE/Vulkan, com rasterização e canvas 2D acelerados. O teste de desenho escreveu e leu o pixel RGBA `[170, 85, 0, 255]`. [Sonda local](evidencias/renderer.log)
+
+## Leitores das grades
+
+A investigação separa a grade grossa de zonas e pisos (`Map`), a grade fina da física (células, alteradas pela F96) e o índice de blocos caídos do desenho.
+
+| Consumidor | Leitura no código da otimizada `609548d` |
+| --- | --- |
+| `fisica.js:118, 123; 175–194` | Direção e teste de chão consultam os mapas grossos, seguidos de teste geométrico. |
+| `fisica.js:248–315; 338–353` | Montagem e recálculo de células consultam os mapas grossos e armazenam `((zona + 1) << 1) \| piso`. |
+| `fisica.js:317–336; 1253; 1575–1576` | O índice da célula ausente é −1. O valor esparso de célula ausente é zero ou o bit de piso, dependendo do caso. O passo decodifica a zona com `(valor >>> 1) - 1` e o piso com `valor & 1`. |
+| `fisica.js:450–483; 497–499; 562–574` | Preparo guarda as grades. A preparação de checkpoints lê os mapas grossos para direção e espaço sobre o chão. |
+| `fisica.js:1071, 1108, 1544, 1777–1779, 1821–1825` | Direção, pedaços, rampas e pontos de pouso usam as consultas geométricas ou o mapa grosso. |
+| `fisica.js:1948–1977; 2004–2020` | A queda de um bloco copia e atualiza os mapas, faz `slice()` do vetor de células e zera as células afetadas depois de decodificar zona e piso. |
+| `teste-worker.js:89–102, 105–124, 165` | O Worker envia o mapa grosso de chão para o desenho. O checkpoint interno de previsão guarda uma cópia das células por `slice()` e a restaura por `.set()` no vetor da própria corrida. |
+| `teste-no-worker.js:9–13, 184–198` | Reconstrói o mapa grosso recebido no retrato e guarda o mapa do preparo. |
+| `externo.js:303` | Passa a pista preparada aos checkpoints. O desenho recebe o estado da simulação. |
+| `desenho.js:1010, 1230, 2864–2867` | Previsão visual de pouso, sombra de bolinha voando e oclusão da bolinha que cai consultam `emCimaDoPiso`, que lê o mapa grosso. |
+| `desenho.js:790–809, 1578–1587, 1913–1934` | Recorte e sombra/enchimento da plataforma usam a geometria do desenho. O índice de blocos caídos usa seu próprio `Map` por posição. |
+| `editor.js:732–751, 767–797` | A geometria que avisa sobre choque entre canhões tem seu próprio mapa de pisos. |
+
+Na esparsa (`609548d` e `83939d1`), o maior valor possível com 32.767 zonas é 65.535, que representa zona 32.766 com piso. O sentinela −1 da zona só existe depois de decodificar zero ou um. O teste `k < 0` é feito no índice da célula antes de ler o vetor. Não há consumidor convertendo o vetor em `Int32Array`, usando o bit de sinal ou esperando que o próprio vetor retorne −1.
+
+Na densa (`c8f44ae`), `fisica.js:206–243` aloca `Int16Array` com sentinela −1, usa `Uint8Array` separado para piso e devolve o índice da célula ou −1. `fisica.js:908, 1225–1226, 1600–1613` usa comparações de índice e de zona `>= 0`. O sentinela e todos os índices até 32.767 são representáveis sem alteração. Na esparsa v2.9 (`83939d1`), as operações equivalentes estão em `fisica.js:265–343, 1017, 1334, 1708–1723`. As duas v2.9 têm no desenho as mesmas três consultas ao mapa grosso de piso (`desenho.js:930, 1148, 2535`) e um mapa separado de blocos caídos (`desenho.js:1683–1704`).
+
+A inspeção não encontrou erro de sentinela ou leitura direta das células pelo desenho. O resultado visual depende das tomadas e fica registrado nas etapas abaixo.
