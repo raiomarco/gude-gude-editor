@@ -1,0 +1,17 @@
+{
+  "estado": "em execução",
+  "data": "2026-12-11T15:27:20-03:00",
+  "base": "ad3970fbfad830a624c7cbb2f41cfcb91eff49da",
+  "candidata": "3096e5015d67b40df6ef0fe056374746b6c5a28e",
+  "aberturasAceitas": 39,
+  "quadrosAceitos": 3210,
+  "casoAindaEmProva": {
+    "pista": "cima4",
+    "queda": true,
+    "dpr": 2,
+    "nome": "cima4-queda-2",
+    "w": 1920,
+    "h": 1080
+  },
+  "tomadasExtrasDaBase": 106
+}
