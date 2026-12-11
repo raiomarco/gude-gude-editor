@@ -109,4 +109,8 @@ A medição fez 540 ciclos em 18 tomadas isoladas. São três rodadas por pista 
 | Longa, PSS após sair | 570,36 | 516,58 | 510,00 | 10,29 / 12,61 | 9,94 / 10,31 |
 | Longa, PSS liberado ao sair | 6,45 | 54,29 | 52,32 | 3,79 / 4,18 | 2,80 / 5,59 |
 
-Após sair, a mediana de área retida em canvases passou de 28.667.563 na v2.9 e 5.896.816 na F90 para 5.085.616 na F90b na Maratona. Na Longa, foram 24.535.861, 1.538.328 e 997.528 pixels. Contra a F90, as diferenças de heap e PSS ficaram dentro da variação A/A. Contra a v2.9, o heap após sair caiu nas duas pistas. O PSS após sair ficou abaixo do A/A da base apenas na Longa. O PSS liberado dentro do mesmo processo foi maior nas duas pistas. Os dados brutos e o resumo incluem as medições dentro do Testar no ciclo 30 e todas as diferenças pareadas.
+Após sair, a mediana de área retida em canvases passou de 28.667.563 na v2.9 e 5.896.816 na F90 para 5.085.616 na F90b na Maratona. Na Longa, foram 24.535.861, 1.538.328 e 997.528 pixels. Contra a F90, as diferenças de heap e PSS ficaram dentro da variação A/A. Contra a v2.9, o heap após sair caiu nas duas pistas. Na Longa, a redução de PSS após sair superou a variação A/A da v2.9. Na Maratona, a diferença ficou dentro dessa variação. O PSS liberado dentro do mesmo processo foi maior nas duas pistas. Os dados brutos e o resumo incluem as medições dentro do Testar no ciclo 30 e todas as diferenças pareadas.
+
+## Seis cortes da F92b na v2.9
+
+A branch `3764bc8` passou 2.976/2.976 quadros e 192 cortes na Maratona e em Tudo Caro. A fita cobriu RTX e software, DPR 1 e 2, custo de 2 e 9 ms, com e sem Worker. A prova síncrona usou `a174470`. A prova com Worker partiu de `6b9c0c9`, comparando com a árvore transitória `bb2102e` (merge limpo com a F92b) e o mesmo acionador de cortes da F89 nos dois lados. A/A, câmera efetiva, poses e física coincidiram em todos os quadros.

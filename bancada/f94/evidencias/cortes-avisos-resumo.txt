@@ -1,0 +1,8 @@
+avisos rtx 0 2 372/372 quadros 24 cortes 3 quadros com variantes
+avisos rtx 0 9 372/372 quadros 24 cortes 0 quadros com variantes
+avisos rtx 1 2 372/372 quadros 24 cortes 0 quadros com variantes
+avisos rtx 1 9 372/372 quadros 24 cortes 0 quadros com variantes
+avisos software 0 2 372/372 quadros 24 cortes 0 quadros com variantes
+avisos software 0 9 372/372 quadros 24 cortes 0 quadros com variantes
+avisos software 1 2 372/372 quadros 24 cortes 0 quadros com variantes
+avisos software 1 9 372/372 quadros 24 cortes 0 quadros com variantes

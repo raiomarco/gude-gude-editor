@@ -55,6 +55,7 @@ case "$etapa" in
     case "$projeto" in
       ciclo) base=a174470; candidata=2723077 ;;
       avisos) base=a174470; candidata=3764bc8 ;;
+      avisos-otimizada) base=fbe8957; candidata=dab653f ;;
       integrada) base=fbe8957; candidata=5962194 ;;
     esac
     export F73_TAMANHOS=1280x720 F73_DPRS=1,2
@@ -71,7 +72,7 @@ case "$etapa" in
         roteiro=$medir
         rotulo=$perfil
         unset F94_ACIONADOR_F89
-        if [[ $worker == 1 && $projeto != integrada ]]; then
+        if [[ $worker == 1 && ( $projeto == ciclo || $projeto == avisos ) ]]; then
           export F92_BASE=6b9c0c9 F94_ACIONADOR_F89=1
           roteiro="${medir%.mjs}-a4.mjs"
           rotulo="$perfil-a4"
@@ -110,6 +111,14 @@ case "$etapa" in
           done
         done
       done
+    done
+    ;;
+  checkpoints)
+    for perfil in ${F94_PERFIS:-rtx software}; do
+      define_perfil "$perfil"
+      export GUDE_RTX3_PERFIL=a
+      if [[ $perfil == software ]]; then export GUDE_RTX3_PERFIL=b; fi
+      rodar "checkpoints-visual-$perfil" "$p/checkpoints/scripts/browser-f94.mjs" pixels 'cima1|cima4|tudo-caro' 1,2
     done
     ;;
   memoria)
