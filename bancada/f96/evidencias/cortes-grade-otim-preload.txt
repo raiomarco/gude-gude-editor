@@ -1,0 +1,16 @@
+609548d rtx 0 2 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+3096e50 rtx 0 2 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+609548d rtx 0 9 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+3096e50 rtx 0 9 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+609548d rtx 1 2 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+3096e50 rtx 1 2 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+609548d rtx 1 9 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+3096e50 rtx 1 9 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+609548d software 0 2 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+3096e50 software 0 2 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+609548d software 0 9 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+3096e50 software 0 9 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+609548d software 1 2 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+3096e50 software 1 2 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+609548d software 1 9 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
+3096e50 software 1 9 4 aberturas 24 cortes 372/372 quadros 0 quadros com variantes
