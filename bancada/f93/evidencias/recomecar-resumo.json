@@ -1,0 +1,16 @@
+[
+  {
+    "modo": "principal",
+    "pistas": 22,
+    "cenarios": 66,
+    "reinicios": 1320,
+    "passos": 415800
+  },
+  {
+    "modo": "worker",
+    "pistas": 22,
+    "cenarios": 66,
+    "reinicios": 1320,
+    "passos": 415800
+  }
+]

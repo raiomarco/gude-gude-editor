@@ -53,3 +53,16 @@ O ganho passou do A/A na RTX nas três pistas. As diferenças ficaram dentro do 
 `bancada/conferir.mjs` de `240b787` passou 44/44 em `5962194` e 44/44 em `ad3970f` com os mesmos cinco arquivos de referência. A comparação inclui os casos de estresse, checkpoint e queda da bateria v2.9. O roteiro divide as referências em cenários e preserva as assinaturas individuais dos dois lados.
 
 [Base 44/44](evidencias/fisica-base.log) · [Candidata 44/44](evidencias/fisica-ad3970f.log)
+
+## Recomeçar
+
+Quatro pistas oficiais, nove pistas de teste e nove pistas de estresse repetiram os 300 primeiros passos em 132 combinações de pista, motor e cenário. Cada combinação teve uma abertura inicial e 20 reinícios. O início usa 200 bolinhas. O checkpoint usa 30. O ajuste muda o atrito e os quiques da parede e dos postes. O Worker recebeu uma pista preparada em ociosidade antes de abrir a primeira rodada.
+
+| Motor | Pistas | Cenários | Reinícios | Passos iguais |
+| --- | ---: | ---: | ---: | ---: |
+| Principal | 22 | 66 | 1.320 | 415.800/415.800 |
+| Worker | 22 | 66 | 1.320 | 415.800/415.800 |
+
+Os estados do passo 0 também coincidiram. A fita usa `Object.is` para comparar poses, posições e velocidades lineares e angulares, tempos e estados das peças na simulação real. Nas seis pistas acima da guarda, houve 61 restaurações e duas capturas por motor e pista. O segundo snapshot é criado após a mudança de ajuste. Nas demais, houve zero capturas.
+
+[Registros por pista e cenário](evidencias/recomecar.jsonl) · [Resumo](evidencias/recomecar-resumo.json)
