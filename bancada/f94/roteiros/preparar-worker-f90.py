@@ -1,0 +1,52 @@
+import subprocess
+import sys
+from pathlib import Path
+
+pasta = Path(sys.argv[1])
+def git_show(spec):
+    return subprocess.check_output(["git", "show", spec], text=True)
+
+# A árvore de teste mantém o motor Worker publicado em 5595e94. O arquivo
+# externo recebe o ciclo de vida da candidata com os caminhos do Worker.
+base = git_show("5595e94:externo.js")
+f90 = git_show("2723077:externo.js")
+
+def trocar(antes, depois):
+    global base
+    assert base.count(antes) == 1, antes
+    base = base.replace(antes, depois)
+
+trocar("desenharSoltosSimples, paletaDoTema", "desenharSoltosSimples, liberarDesenho, paletaDoTema")
+inicio = f90.index("async function carregarRapier(")
+fim = f90.index("const teste =", inicio)
+trocar("let rapierPronto = null;\n", "let rapierPronto = null;\n" + f90[inicio:fim])
+trocar("teste.voltar = aoVoltar; teste.desenho = null;", "teste.voltar = aoVoltar;")
+trocar('$("teste-externo").hidden = false;\n', '$("teste-externo").hidden = false;\n  retomarAviso3d();\n')
+trocar("  if (querWorker) {\n    const vez = ++teste.vez;\n    fecharMotorDoTeste();",
+       "  const vez = ++teste.vez;\n  if (querWorker) {\n    fecharMotorDoTeste();")
+trocar("  const vez = teste.vez;\n  if (!RAPIER)", "  if (!RAPIER)")
+inicio = base.index("    rapierPronto = rapierPronto")
+fim = base.index('\n  }\n  situacaoDoTeste("");', inicio)
+f90_inicio = f90.index("    try { await carregarRapier(vez); }")
+f90_fim = f90.index('\n  }\n  situacaoDoTeste("");', f90_inicio)
+base = base[:inicio] + f90[f90_inicio:f90_fim] + base[fim:]
+inicio = base.index("  if (querWorker) {\n    teste.vez++;", base.index("function sairDoTeste"))
+fim = base.index("  if (teste.sim)", inicio)
+base = base[:inicio] + """  teste.vez++;
+  cancelAnimationFrame(teste.quadro);
+  teste.quadro = teste.quadroPendente = null;
+  fecharMotorDoTeste();
+""" + base[fim:]
+inicio = f90.index("  clearTimeout(tempoDoAviso3d);", f90.index("function sairDoTeste"))
+fim = f90.index("  const voltar", inicio)
+trocar("  const voltar = teste.voltar;", f90[inicio:fim] + "  const voltar = teste.voltar;")
+inicio = base.index("let tempoDoAviso3d = 0;")
+fim = base.index('$("teste-aviso-fechar").addEventListener', inicio)
+f90_inicio = f90.index("let tempoDoAviso3d = 0,")
+f90_fim = f90.index('$("teste-aviso-fechar").addEventListener', f90_inicio)
+base = base[:inicio] + f90[f90_inicio:f90_fim] + base[fim:]
+trocar("  const id = requestAnimationFrame(quadro);\n  if (querWorker) teste.quadro = id;",
+       "  teste.quadro = requestAnimationFrame(quadro);")
+trocar("  pedirQuadroDoTeste();\n}\nasync function quadroNoWorker",
+       "  if (teste.rodando) pedirQuadroDoTeste();\n}\nasync function quadroNoWorker")
+(pasta / "externo-worker-f90.js").write_text(base)

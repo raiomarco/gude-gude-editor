@@ -60,3 +60,11 @@ A fita de `d3f2e6d` move o canhão indicado em Canhões Cruzados e Canhões 16. 
 | `5962194` contra `fbe8957` | 64/64 | 64/64 | 64/64 | 64/64 |
 
 O arrasto roda no editor e cobre 2 e 9 ms por DPR. A candidata integrada e `dab653f` têm o mesmo blob de `editor.js` (`cce8972`). A primeira rodada em software foi interrompida ao carregar o módulo em uma tomada da base. A rodada completa em um novo processo passou sem erros, sem nova tentativa de carregar módulos e com A/A exato.
+
+## Seis cortes da F90b, posição às 22h43
+
+Na RTX sem Worker, `2723077` passou em 744/744 quadros e 48 cortes combinando Maratona e Tudo Caro, DPR 1 e 2, 2 e 9 ms. Câmera, poses e física coincidiram em todos os quadros, incluindo o A/A.
+
+Para a variante com Worker, a árvore transitória `1d422a8` incorpora a correção de ciclo em `5595e94`, a base com suporte a cortes no Worker usada pela bancada anterior. A árvore mantém o Worker de `5595e94` e recebe o ciclo de vida da F90b nos arquivos da revisão. Essa árvore serve apenas à prova.
+
+Na RTX com Worker a 2 ms, as três primeiras combinações passaram em 279/279 quadros. Em Tudo Caro no DPR 2, o terceiro quadro de porteira apresentou três hashes RGBA com a mesma câmera, poses e física. O A/A inicial da base produziu `7c31f999…` e `9fa9a48e…`. A árvore candidata produziu `de71e468…`. As primeiras 30 tomadas extras completas da base produziram `7c31f999…` em todas as repetições desse quadro. O recibo parcial inclui os hashes completos. A unidade continua a coleta de base até observar a variante ou concluir as 300 tomadas.
