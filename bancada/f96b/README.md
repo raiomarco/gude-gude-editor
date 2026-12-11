@@ -42,3 +42,18 @@ A prova no Node reproduziu a agenda de quatro cortes da F73 na Maratona, nos pas
 | `ad3970f` | `609548d` | `Uint32Array` → `Uint16Array` | 300/300 | 10/10 |
 
 [Resultados por estado](evidencias/grades-apos-cortes.jsonl) · [Roteiro](roteiros/grades-apos-cortes.mjs)
+
+## Caso isolado do quadro 33
+
+Em RTX, com motor principal e janela de 1920 × 1080 em DPR 2, a Maratona usou a agenda da F96, com 1.000 bolinhas e custo alternado de 2 e 9 ms. A ordem base/candidata alternou entre os 30 pares. Cada lado abriu um contexto novo do Chromium. A câmera efetiva, as poses, as assinaturas e a agenda de cortes coincidiram nas 60 tomadas.
+
+| Quadro 33 | `ad3970f` | `609548d` |
+| --- | ---: | ---: |
+| Hash frequente da F96, `04788ecd…` | 30/30 | 30/30 |
+| Variante exclusiva da F96, `8a2d5e24…` | 0/30 | 0/30 |
+
+As 60 aberturas e os 5.400 quadros de corrida produziram um único hash por posição nesta rodada. A variante exclusiva anterior segue com zero ocorrências em 332 tomadas somando os dois controles, as 300 extras e as 30 novas da base. O reteste não revoga a reprovação. Descartamos a grade de 16 bits na otimizada. As variações A/A da F96 tornam plausível uma diferença no histórico de composição acelerada. A causa da variante específica segue sem confirmação.
+
+A edição da rotina de limpeza durante a tomada longa gerou um erro de sintaxe no encerramento da unidade. O roteiro de imagem já tinha gravado todos os 60 registros. A conferência posterior validou as 30 repetições de cada revisão, a câmera efetiva, os hashes e a agenda. A fila recebeu a próxima unidade normalmente.
+
+[Frequências e hashes completos](evidencias/isolada.tsv) · [Tomadas](evidencias/isolada-rtx-w0.jsonl.gz) · [Saída do encerramento](evidencias/isolada-unidade.err)
