@@ -193,3 +193,8 @@ Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima co
 77. (F96: grade 16 bits REPROVADA na F73 da otimizada; F96b investiga e termina o preload) F96: `modulepreload` na abertura (ideia 1 da A9) e grades em 16 bits (ideia 4), como dois PRs pequenos sobre a v2.9 e na otimizada.
 78. F97: interseções dos pares de canhões parados no arrasto (ideia 3 da A9), sobre o PR dos avisos; e filtro por caixa no botão chapado (ideia 5), sobre o PR de montagem.
 79. F98: preparo só no Worker com `?worker=1` (ideia 2 da A9), só na otimizada.
+
+**v2.95 do Felps (`b340a53`, 11/12 19h31)**: 8 arquivos, +700/−85 (código formato 9; física mais leve: parede em pedaços, CCD só nas rápidas, menos lixo; bumper espelho e portal azul em S só em pistas com `pista.jogo` > 2.9; correções de portal, porteira, quedas, Apocalipse e miniatura). Merge textual: PRs 3, 4, 8, 10 e 12 limpos; 5, 7, 9, 11, 13, 14, 16 e 17 em conflito. Na Mesa, a liderança cancelou os pedidos 48, 50, 76 e 86, que traziam SHAs da v2.9. A F96b foi encerrada sem promoção. Tudo o que é sobre a v2.9 e a ad3970f vira histórico.
+80. R6a (em voo): `bancada-2.95` com as referências de física de b340a53 e casos novos (bumper espelho, portal em S, parede em pedaços, CCD); sobreposição da v2.95 com cada PR (obsoleto, ainda ganha, conflito); se os ~20 s do checkpoint ainda existem; ordem de rebase.
+81. R6b: rebasear os PRs vivos sobre b340a53 na ordem da R6a, com a bateria completa da bancada contra a v2.95; reabrir na Mesa os pedidos de push, comentário, PR 17 e PR dos avisos.
+82. R6c: `otimizado-2.95` (rebasear a otimizada sobre b340a53) e `pages-2.95`, com a matriz F73 nova.
