@@ -1,0 +1,18 @@
+
+grade-fina + preparar-pista
+14b023f44a011b3b21e5165360e2cf76ba39a818
+
+grade-fina + codificar
+0c3f37a9f417c44fa714cef06d7d946591f5d56b
+
+grade-fina + ima-editor
+cac660071864e0c4053974deb5d7c90700a00415
+
+preparar-pista + codificar
+2c546498dc37190bad1157166d6b70dca72101c1
+
+preparar-pista + ima-editor
+87c3b8e31284f081ed41f298dd0cff24bb74c9d1
+
+codificar + ima-editor
+d9302fdf882256794b0b88524dcdf3c04f7901c1
