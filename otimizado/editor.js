@@ -491,6 +491,7 @@ function testar() {
   const copia = JSON.parse(JSON.stringify({ nome: rascunho.nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, checkpoints: checkpointsNoMundo() }));
   const erro = aoTestar(copia, (falha) => {
     $("editor").hidden = false;
+    if (montagemCompleta) agendarPreparoDoTeste(montagemCompleta);
     ajustarTela();
     requestAnimationFrame(quadro);
     if (falha) recado(`Para testar: ${falha}`, "erro");
@@ -658,12 +659,20 @@ function reanalisar() {
 function agendarPreparoDoTeste(montagem) {
   if (!EXTERNO || montagem.chave === null || preparoAgendado === montagem || !globalThis.requestIdleCallback) return;
   preparoAgendado = montagem;
+  const revisaoAtual = () => montagemCompleta === montagem && aberto && rascunho && !$("editor").hidden;
+  const cancelar = () => { if (preparoAgendado === montagem) preparoAgendado = null; };
   const esperar = () => {
-    if (montagemCompleta !== montagem || !aberto || $("editor").hidden) return;
+    if (!revisaoAtual()) return cancelar();
     requestIdleCallback((prazo) => {
-      if (montagemCompleta !== montagem || !aberto || $("editor").hidden) return;
-      if (arraste || prazo.timeRemaining() < 8) { setTimeout(esperar, 200); return; }
-      if (podeTestar(montagem.analise)) prepararPista(montagem.analise.pista);
+      if (!revisaoAtual()) return cancelar();
+      if (arraste || arrasteDaBandeira || montagemPendente || prazo.timeRemaining() < 8) { setTimeout(esperar, 200); return; }
+      if (!podeTestar(montagem.analise)) return;
+      prepararPista(montagem.analise.pista);
+      opcoesExternas.aoPrepararTeste?.(montagem, () => {
+        if (revisaoAtual() && !arraste && !arrasteDaBandeira && !montagemPendente) return true;
+        cancelar();
+        return false;
+      });
     });
   };
   setTimeout(esperar, 200);

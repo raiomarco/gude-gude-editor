@@ -23,7 +23,7 @@ import { abrirEditor, caminhosDaPista, tracoDeParedesNaFaixa, desenharCanhaoSimp
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { PISTAS_OFICIAIS, chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
-import { PASSO, RAIO, assinatura, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo, prepararPista } from "./fisica.js";
+import { PASSO, RAIO, assinatura, alturaDoQuique, alturaNoAr, criarSimulacaoDoTeste, largar, liberar, limparMundoVazioDoTeste, lugaresNoCheckpoint, passo, prepararPista } from "./fisica.js";
 import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharBotoesEPortasSimples, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { usaRasterDeCobertura } from "./raster.js";
 import { CORES } from "./bolinhas.js";
@@ -165,6 +165,17 @@ const querWorker = new URLSearchParams(location.search).get("worker") === "1" &&
 const BOLINHAS_NO_CHECKPOINT = 30;
 const noCheckpoint = () => teste.comeco >= 0 && !!(teste.checkpoints || [])[teste.comeco];   // (comeco: -1 = Início; 0, 1, 2 = o checkpoint)
 let chaveDaPistaDoTeste = null;
+async function aoPrepararTeste(montagem, revisaoAtual) {
+  if (!querWorker || teste.workerIndisponivel) return;
+  try {
+    const { prepararPistaNoWorker } = await import("./teste-no-worker.js");
+    if (!revisaoAtual() || teste.workerIndisponivel) return;
+    const pista = montagem.chave === chaveDaPistaDoTeste ? teste.pista : montagem.analise.pista;
+    prepararPistaNoWorker(pista);
+  } catch {
+    // O Testar ainda pode abrir o Worker ou acionar o fallback habitual.
+  }
+}
 function aoTestar(def, aoVoltar, montada) {
   if (typeof globalThis.WebAssembly?.instantiate !== "function")
     return "O navegador está sem WebAssembly. Para testar, abra o editor no Chrome ou no Safari.";
@@ -252,11 +263,11 @@ async function recomecar(manterCamera = false) {
   try { montarSimulacaoDoTeste(manterCamera); }
   catch (e) { mostrarErroDoTeste(e, "montar a pista"); }
 }
-function fecharMotorDoTeste() {
+function fecharMotorDoTeste(sair = false) {
   if (!teste.motor) return;
   const motor = teste.motor;
   teste.motor = teste.sim = null;
-  motor.fechar();
+  motor.fechar(sair);
 }
 async function recomecarNoWorker(manterCamera, vez) {
   $("teste-largar").disabled = true;
@@ -297,7 +308,7 @@ function opcoesDaSimulacaoDoTeste() {
 function montarSimulacaoDoTeste(manterCamera) {
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   const opcoes = opcoesDaSimulacaoDoTeste();
-  const sim = criarSimulacao(RAPIER, teste.pista, opcoes);
+  const sim = criarSimulacaoDoTeste(RAPIER, teste.pista, opcoes);
   mostrarSimulacaoDoTeste(sim, opcoes.lugares, manterCamera);
 }
 function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
@@ -317,7 +328,8 @@ function sairDoTeste() {
   cancelAnimationFrame(teste.quadro);
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
   teste.quadro = teste.quadroPendente = null;
-  fecharMotorDoTeste();
+  fecharMotorDoTeste(true);
+  limparMundoVazioDoTeste();
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   situacaoDoTeste("");
   $("teste-externo").hidden = true;
@@ -827,7 +839,7 @@ window.addEventListener("popstate", () => {
   if (!$("ed-construcao").hidden) { $("ed-sair").click(); ficar(); return; }
   history.back();   // (no começo: sai do site de verdade)
 });
-abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gerarCodigo, aoPedirNomes: pedirNomes, aoTestar, aoSair: () => {} });
+abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gerarCodigo, aoPedirNomes: pedirNomes, aoTestar, aoPrepararTeste, aoSair: () => {} });
 // fechar a página com mudança sem código gerado: o navegador pergunta antes
 window.addEventListener("beforeunload", (e) => { if (temMudancaSemCodigo()) { e.preventDefault(); e.returnValue = ""; } });
 

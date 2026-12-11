@@ -376,6 +376,52 @@ export function criarSimulacao(RAPIER, pista, opcoes = {}) {
   return colocarBolinhas(criarMundo(RAPIER, pista, opcoes), opcoes);
 }
 
+// O Testar guarda só o mundo vazio da rodada atual. A pista montada é
+// imutável e cada corrida recebe novos objetos para as peças que mudam.
+const MINIMO_DE_PECAS_PARA_SNAPSHOT = 4096;
+let mundoVazioDoTeste = null;
+export function limparMundoVazioDoTeste() {
+  mundoVazioDoTeste = null;
+}
+export function criarSimulacaoDoTeste(RAPIER, pista, opcoes = {}) {
+  if (pista.paredes.length + (pista.postes?.length ?? 0) < MINIMO_DE_PECAS_PARA_SNAPSHOT) {
+    limparMundoVazioDoTeste();
+    return criarSimulacao(RAPIER, pista, opcoes);
+  }
+  const ajuste = { ...AJUSTE_PADRAO, ...opcoes.ajuste };
+  const salvo = mundoVazioDoTeste;
+  const chaves = Reflect.ownKeys(ajuste);
+  let sim;
+  if (salvo?.pista === pista && salvo.RAPIER === RAPIER &&
+      chaves.length === Reflect.ownKeys(salvo.ajuste).length &&
+      chaves.every(k => Object.hasOwn(salvo.ajuste, k) && Object.is(ajuste[k], salvo.ajuste[k]))) {
+    const mundo = RAPIER.World.restoreSnapshot(salvo.bytes);
+    sim = iniciarMundo(RAPIER, pista, ajuste, prepararPista(pista), mundo);
+    sim.porteira = salvo.porteira === null ? null : mundo.getCollider(salvo.porteira);
+    sim.pecas = salvo.pecas.map(({ handle, quadrados }) => ({ colisor: mundo.getCollider(handle), quadrados, ligada: true }));
+    sim.caixas = salvo.caixas.map(({ handle, ...c }) => ({ ...c, colisor: mundo.getCollider(handle) }));
+    sim.rotores = salvo.rotores.map(({ handle, ...r }) => ({ ...r, corpo: mundo.getRigidBody(handle) }));
+    sim.portas = salvo.portas.map(({ handle, ...p }) => ({ ...p, corpo: mundo.getRigidBody(handle) }));
+    sim.bumpers = salvo.bumpers.map(u => ({ ...u }));
+    sim.botoes = salvo.botoes.map(u => ({ ...u }));
+    sim.pedacos = [];
+  } else {
+    limparMundoVazioDoTeste();
+    sim = criarMundo(RAPIER, pista, { ajuste });
+    mundoVazioDoTeste = {
+      RAPIER, pista, ajuste, bytes: sim.mundo.takeSnapshot(),
+      porteira: sim.porteira?.handle ?? null,
+      pecas: sim.pecas.map(({ colisor, quadrados }) => ({ handle: colisor.handle, quadrados })),
+      caixas: sim.caixas.map(({ colisor, ...c }) => ({ ...c, handle: colisor.handle })),
+      rotores: sim.rotores.map(({ corpo, ...r }) => ({ ...r, handle: corpo.handle })),
+      portas: sim.portas.map(({ corpo, ...p }) => ({ ...p, handle: corpo.handle })),
+      bumpers: sim.bumpers.map(u => ({ ...u })),
+      botoes: sim.botoes.map(u => ({ ...u })),
+    };
+  }
+  return colocarBolinhas(sim, opcoes);
+}
+
 // 02/12: a pista montada é uma foto do editor. Recomeçar usa a mesma foto;
 // se mexer nos blocos, chega outra. As grades e medidas são só de leitura.
 const dadosDasPistas = new WeakMap();
@@ -443,15 +489,18 @@ export function prepararPista(pista) {
   };
   return dados.preparo;
 }
-export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
-  const a = { ...AJUSTE_PADRAO, ...ajuste };
-  const p = prepararPista(pista);
-  const mundo = new RAPIER.World({ x: 0, y: 0 });
-  const sim = { RAPIER, mundo, pista, ajuste: a, semente: null, passos: 0, tempo: 0, largou: false, tempoDaLargada: null,
+function iniciarMundo(RAPIER, pista, ajuste, p, mundo) {
+  return { RAPIER, mundo, pista, ajuste, semente: null, passos: 0, tempo: 0, largou: false, tempoDaLargada: null,
                 bolinhas: [], chegaram: [], sairam: [], quedas: [], porteira: null, pecas: [],
                 gradeDosPortais: p.gradeDosPortais, grade: p.grade, gradeDosPisos: p.gradeDosPisos, gradeDosTurbos: p.gradeDosTurbos,
                 gradeDasParedes: p.gradeDasParedes, pontasDasParedes: p.pontasDasParedes, ladoDasParedes: p.ladoDasParedes,
                 narizes: p.narizes, celulas: p.celulas, paredeDaRoleta: p.paredeDaRoleta, canhoes: p.canhoes, funis: p.funis, temPinosNoFunil: p.temPinosNoFunil };
+}
+export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
+  const a = { ...AJUSTE_PADRAO, ...ajuste };
+  const p = prepararPista(pista);
+  const mundo = new RAPIER.World({ x: 0, y: 0 });
+  const sim = iniciarMundo(RAPIER, pista, a, p, mundo);
   // Cada mundo põe as peças na MESMA ordem de antes (até os handles importam).
   // Paredes: cápsulas (pontas redondas: sem quina na emenda) e postes: círculos
   for (const { forma, quadrados } of p.paredes) {

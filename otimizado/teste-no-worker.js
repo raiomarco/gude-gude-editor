@@ -94,6 +94,16 @@ function abrirSessao() {
   return estado;
 }
 
+export function prepararPistaNoWorker(pista) {
+  const estado = sessao ??= abrirSessao();
+  if (estado.atual || estado.pista === pista) return;
+  try {
+    estado.worker.postMessage({ acao: "preparar", pista });
+    estado.pista = pista;
+    estado.grade = undefined;
+  } catch (erro) { estado.falhou(String(erro)); }
+}
+
 export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) {
   const estado = sessao ??= abrirSessao();
   const { worker } = estado, rodada = ++estado.rodada;
@@ -137,12 +147,12 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
     esperarAcao() {
       return pendente?.pronto;
     },
-    fechar() {
+    fechar(sair = false) {
       if (estado.atual?.rodada !== rodada) return;
       estado.atual = null;
       encerrar();
       resolver();
-      worker.postMessage({ acao: "liberar", rodada });
+      worker.postMessage({ acao: "liberar", rodada, sair });
     },
   };
   function encerrar() {

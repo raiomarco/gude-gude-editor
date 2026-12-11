@@ -19,8 +19,9 @@ python3 -m http.server 48726 --bind 127.0.0.1
 Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_MODULE` para a instalação local de Playwright e passe o endereço acima para `node bancada/pages.mjs`. O teste roda a Maratona com 1.000 bolinhas em simples e 3D e confere a largada e as assinaturas de **Ao vivo**.
 
 `original/` usa a v2.9 em `a174470` com o [gancho da demo](bancada/gancho-original-v2.9.diff).
-`otimizado/` usa `5962194` (branch `otimizado-2.9`) com os ganchos da demo no Testar e no Worker. Desde `0fb1ad8`, entraram a máscara da sombra da plataforma, o recuo curto do Worker na placa de vídeo, o pincel cego sem `Proxy` e a cópia do cenário, a abertura do Testar 3D, o cache de trechos no arrasto e a sonda de raster adiada para depois do carregamento.
+`otimizado/` usa `ad3970f` (branch `otimizado-2.9`) com os ganchos da demo no Testar e no Worker. Desde `0fb1ad8`, entraram a máscara da sombra da plataforma, o recuo curto do Worker na placa de vídeo, o pincel cego sem `Proxy` e a cópia do cenário, a abertura do Testar 3D, o cache de trechos no arrasto e a sonda de raster adiada para depois do carregamento.
 A F91 reutiliza as grades na largada de checkpoint. A F92b indexa o chão nos avisos de choque entre canhões e valida os pisos antes de montar a grade.
+A F93 restaura o mundo vazio em pistas grandes no Recomeçar e prepara a revisão da pista no Worker quando o editor está ocioso.
 Os caminhos relativos permitem servir a página sob um subdiretório.
 
 ## Histórico
