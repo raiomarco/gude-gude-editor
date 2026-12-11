@@ -1,0 +1,61 @@
+{
+  "ambiente": {
+    "modo": "prova",
+    "perfil": "rtx",
+    "tipo": "ambiente",
+    "taxa": 1,
+    "canvas": "enabled",
+    "raster": "enabled",
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.85.2.0)",
+    "memory": "4294967296",
+    "base": "ad3970f",
+    "v27": "ad3970f",
+    "candidata": "3096e50",
+    "cpus": "4-11",
+    "cpuNode": 28,
+    "chromium": "159.0.8154.6",
+    "node": "v26.15.0",
+    "data": "2026-12-11T18:55:13.532Z"
+  },
+  "aberturasAceitas": 40,
+  "quadrosAceitos": 3299,
+  "caso": {
+    "pista": "cima4",
+    "queda": true,
+    "dpr": 2,
+    "nome": "cima4-queda-2",
+    "w": 1920,
+    "h": 1080
+  },
+  "camera": {
+    "x": -2790.752426147461,
+    "y": 43296.891357421875,
+    "zoom": 0.32007921102291403
+  },
+  "cortes": [
+    {
+      "id": 279,
+      "passo": 9
+    },
+    {
+      "id": 278,
+      "passo": 24
+    },
+    {
+      "id": 241,
+      "passo": 40
+    },
+    {
+      "id": 277,
+      "passo": 95
+    }
+  ],
+  "quadro": 33,
+  "candidata": "8a2d5e240c9e210fa3cc432788e2132954100fb1fe6356d71bbf6b618e28c417",
+  "frequencias": {
+    "04788ecd48a9b7b7de761487867650e48868c5512f36f260fd41de1d7486537c": 301,
+    "c9c56cd467613e1692f2c5f2845e6a78659d0874dd7b545e19f5db7b3eba3aed": 1
+  },
+  "igualAoHashDaGrade609548d": true,
+  "camerasEAgendaIguaisAsDaF96": true
+}

@@ -84,3 +84,25 @@ O readback do fork confirmou `otimizado-2.9` em `ad3970f` e `pages-2.9` em `100c
 A base `ad3970f` produziu o hash `06af7466…` do quadro 36 durante as tomadas extras em RTX **com** Worker. A pista, o viewport e o DPR eram os mesmos. Esse registro estabelece que a variante pode aparecer numa revisão sem preload. A prova de RGBA mantém a reprovação sem Worker porque a ocorrência veio de outro perfil.
 
 [Ocorrência na base com Worker](evidencias/f73-variante-36-perfil-worker.json)
+
+## Perfis e montagens das provas visuais
+
+Cada matriz usa Chromium em janela Xvfb própria, com confirmação do raster no protocolo DevTools. A RTX usa o canvas 2D e a rasterização acelerados. No perfil SwiftShader, ambos estão em software. Cada lado da comparação abre um contexto novo. Os controles da mesma base podem ser compartilhados quando duas candidatas têm o mesmo commit pai.
+
+| Bateria | Cobertura por perfil |
+| --- | --- |
+| F73 | Maratona e Tudo Caro, com e sem cortes, em cinco tamanhos de janela. Cada execução cobre DPR 1 e 2 e alterna o custo interno entre 2 e 9 ms. |
+| R5 | Quinze casos e 370 quadros por raster, configuração de Worker, DPR e custo fixo de 2 ou 9 ms. Inclui editor, Testar, portas, portais, funis e fitas do Worker. |
+| Seis cortes | Maratona e Tudo Caro, 93 quadros por pista, com três cortes acompanhando bolinhas e três com a câmera parada. Os dois DPRs passam pelos custos fixos de 2 e 9 ms. |
+
+As revisões puras da v2.9 desta frente têm motor principal. O perfil com Worker usa o adaptador de bancada da F96, a partir de `6b9c0c9`, com o acionador de cortes da F94. O servidor usa `externo.js`, `desenho.js`, `teste-worker.js` e `teste-no-worker.js` desse adaptador, mantendo o HTML e a física próprios de cada commit em teste. O perfil de motor principal carrega os módulos das revisões originais. Nas provas da otimizada, os dois motores pertencem ao próprio commit em teste.
+
+[Roteiro de preparação](roteiros/preparar.sh) · [Roteiro dos perfis](roteiros/rodar-imagem.sh) · [Verificador das matrizes](roteiros/resumir.py)
+
+## O quadro 33 com grade de 32 bits
+
+Em RTX **com** Worker, `3096e50` passou em 40/40 aberturas e 3.299/3.300 quadros. A divergência ficou no quadro 33 da Maratona com cortes em 1920 × 1080, DPR 2. A base do mesmo perfil gerou o hash comum 301 vezes e uma segunda variante uma vez. O hash da candidata, `8a2d5e240c9e210fa3cc432788e2132954100fb1fe6356d71bbf6b618e28c417`, teve 0/302 ocorrências na base.
+
+Esse é exatamente o SHA-256 que reprovou a grade em 16 bits `609548d` na F96 sem Worker. Os dois casos registraram a mesma câmera efetiva em todos os quadros e a mesma agenda de cortes. Dentro da comparação com Worker, a física e as poses também coincidiram. O preload mantém a grade de 32 bits, portanto a troca do tipo de célula é dispensável para produzir a variante. O ponto exato no caminho de renderização segue sem isolamento.
+
+[Câmera, frequência e hash](evidencias/f73-rtx-worker-reprovacao.json) · [Tomadas RTX com Worker](evidencias/f73-rtx-w1-alternado-preload-otim.jsonl.gz)
