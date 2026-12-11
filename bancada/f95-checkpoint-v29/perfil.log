@@ -1,0 +1,5 @@
+23.39 24.88 25.24 21/6452 3517002
+{"tipo":"ambiente","chromium":"159.0.8154.58","cpuMedicao":4,"cpuPreparo":1,"renderer":"ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.85.2.0)","canvas":"enabled","raster":"enabled","composicao":"enabled"}
+{"tipo":"inicio","versao":"base","par":0,"zoom":0.03125}
+{"tipo":"gesto","versao":"base","par":0,"acao":"bandeira","checkpoint":2,"quadro":25504.10000000149}
+{"tipo":"tempo","versao":"base","par":0,"perfilado":true,"dados":[{"acao":"bandeira","checkpoint":2,"quadro":25504.10000000149}]}

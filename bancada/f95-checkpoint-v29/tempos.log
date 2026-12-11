@@ -1,0 +1,39 @@
+22.39 24.35 25.04 11/6373 3529803
+{"tipo":"ambiente","chromium":"159.0.8154.58","cpuMedicao":4,"cpuPreparo":1,"renderer":"ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.85.2.0)","canvas":"enabled","raster":"enabled","composicao":"enabled"}
+{"tipo":"inicio","versao":"base","par":0,"zoom":0.03125}
+{"tipo":"gesto","versao":"base","par":0,"acao":"bandeira","checkpoint":2,"quadro":19303.5}
+{"tipo":"gesto","versao":"base","par":0,"acao":"recomeçar","checkpoint":2,"quadro":18040}
+{"tipo":"tempo","versao":"base","par":0,"perfilado":false,"dados":[{"acao":"bandeira","checkpoint":2,"quadro":19303.5},{"acao":"recomeçar","checkpoint":2,"quadro":18040}]}
+{"tipo":"inicio","versao":"preparar","par":0,"zoom":0.03125}
+{"tipo":"gesto","versao":"preparar","par":0,"acao":"bandeira","checkpoint":2,"quadro":223.39999999850988}
+{"tipo":"gesto","versao":"preparar","par":0,"acao":"recomeçar","checkpoint":2,"quadro":203.90000000223517}
+{"tipo":"tempo","versao":"preparar","par":0,"perfilado":false,"dados":[{"acao":"bandeira","checkpoint":2,"quadro":223.39999999850988},{"acao":"recomeçar","checkpoint":2,"quadro":203.90000000223517}]}
+{"tipo":"inicio","versao":"grade","par":0,"zoom":0.03125}
+{"tipo":"gesto","versao":"grade","par":0,"acao":"bandeira","checkpoint":2,"quadro":1217.2999999970198}
+{"tipo":"gesto","versao":"grade","par":0,"acao":"recomeçar","checkpoint":2,"quadro":1062.1000000014901}
+{"tipo":"tempo","versao":"grade","par":0,"perfilado":false,"dados":[{"acao":"bandeira","checkpoint":2,"quadro":1217.2999999970198},{"acao":"recomeçar","checkpoint":2,"quadro":1062.1000000014901}]}
+{"tipo":"inicio","versao":"otimizada","par":0,"zoom":0.03125}
+{"tipo":"gesto","versao":"otimizada","par":0,"acao":"bandeira","checkpoint":2,"quadro":256.6000000014901}
+{"tipo":"gesto","versao":"otimizada","par":0,"acao":"recomeçar","checkpoint":2,"quadro":265.0999999977648}
+{"tipo":"tempo","versao":"otimizada","par":0,"perfilado":false,"dados":[{"acao":"bandeira","checkpoint":2,"quadro":256.6000000014901},{"acao":"recomeçar","checkpoint":2,"quadro":265.0999999977648}]}
+{"tipo":"inicio","versao":"base","par":1,"zoom":0.03125}
+{"tipo":"gesto","versao":"base","par":1,"acao":"bandeira","checkpoint":2,"quadro":22002.39999999851}
+{"tipo":"gesto","versao":"base","par":1,"acao":"recomeçar","checkpoint":2,"quadro":24009.199999999255}
+{"tipo":"tempo","versao":"base","par":1,"perfilado":false,"dados":[{"acao":"bandeira","checkpoint":2,"quadro":22002.39999999851},{"acao":"recomeçar","checkpoint":2,"quadro":24009.199999999255}]}
+{"tipo":"inicio","versao":"otimizada","par":1,"zoom":0.03125}
+{"tipo":"gesto","versao":"otimizada","par":1,"acao":"bandeira","checkpoint":2,"quadro":298.1000000014901}
+{"tipo":"gesto","versao":"otimizada","par":1,"acao":"recomeçar","checkpoint":2,"quadro":203.10000000149012}
+{"tipo":"tempo","versao":"otimizada","par":1,"perfilado":false,"dados":[{"acao":"bandeira","checkpoint":2,"quadro":298.1000000014901},{"acao":"recomeçar","checkpoint":2,"quadro":203.10000000149012}]}
+{"tipo":"inicio","versao":"grade","par":1,"zoom":0.03125}
+{"tipo":"gesto","versao":"grade","par":1,"acao":"bandeira","checkpoint":2,"quadro":1508.1000000014901}
+{"tipo":"gesto","versao":"grade","par":1,"acao":"recomeçar","checkpoint":2,"quadro":1725.8999999985099}
+{"tipo":"tempo","versao":"grade","par":1,"perfilado":false,"dados":[{"acao":"bandeira","checkpoint":2,"quadro":1508.1000000014901},{"acao":"recomeçar","checkpoint":2,"quadro":1725.8999999985099}]}
+{"tipo":"inicio","versao":"preparar","par":1,"zoom":0.03125}
+{"tipo":"gesto","versao":"preparar","par":1,"acao":"bandeira","checkpoint":2,"quadro":346.19999999925494}
+{"tipo":"gesto","versao":"preparar","par":1,"acao":"recomeçar","checkpoint":2,"quadro":210.09999999776483}
+{"tipo":"tempo","versao":"preparar","par":1,"perfilado":false,"dados":[{"acao":"bandeira","checkpoint":2,"quadro":346.19999999925494},{"acao":"recomeçar","checkpoint":2,"quadro":210.09999999776483}]}
+{"tipo":"inicio","versao":"base","par":2,"zoom":0.03125}
+{"tipo":"gesto","versao":"base","par":2,"acao":"bandeira","checkpoint":2,"quadro":21377.599999997765}
+{"tipo":"gesto","versao":"base","par":2,"acao":"recomeçar","checkpoint":2,"quadro":18676.099999997765}
+{"tipo":"tempo","versao":"base","par":2,"perfilado":false,"dados":[{"acao":"bandeira","checkpoint":2,"quadro":21377.599999997765},{"acao":"recomeçar","checkpoint":2,"quadro":18676.099999997765}]}
+/tmp/gude-f95-checkpoint/rodar.sh: linha 28: encontrado EOF inesperado enquanto procurava por `'' correspondente

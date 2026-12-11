@@ -1,0 +1,638 @@
+{
+  "perfil": {
+    "ambiente": {
+      "tipo": "ambiente",
+      "chromium": "159.0.8154.58",
+      "cpuMedicao": 4,
+      "cpuPreparo": 1,
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.85.2.0)",
+      "canvas": "enabled",
+      "raster": "enabled",
+      "composicao": "enabled"
+    },
+    "gesto": {
+      "tipo": "tempo",
+      "versao": "base",
+      "par": 0,
+      "perfilado": true,
+      "dados": [
+        {
+          "acao": "bandeira",
+          "checkpoint": 2,
+          "quadro": 25504.10000000149
+        }
+      ]
+    },
+    "janela_ms": 25980.201,
+    "cobertura_ms": 25978.799,
+    "amostras": 22856,
+    "proprio": [
+      {
+        "funcao": "distanciaAoSegmento",
+        "arquivo": "fisica.js",
+        "linha": 157,
+        "ms": 13261.791
+      },
+      {
+        "funcao": "dentroDoPoligono",
+        "arquivo": "fisica.js",
+        "linha": 78,
+        "ms": 5834.298
+      },
+      {
+        "funcao": "preencherCelula",
+        "arquivo": "fisica.js",
+        "linha": 211,
+        "ms": 3009.03
+      },
+      {
+        "funcao": "pertoDoContorno",
+        "arquivo": "fisica.js",
+        "linha": 194,
+        "ms": 1910.135
+      },
+      {
+        "funcao": "montarCelulas",
+        "arquivo": "fisica.js",
+        "linha": 198,
+        "ms": 516.824
+      },
+      {
+        "funcao": "(program)",
+        "arquivo": "",
+        "linha": 0,
+        "ms": 465.704
+      },
+      {
+        "funcao": "(garbage collector)",
+        "arquivo": "",
+        "linha": 0,
+        "ms": 436.273
+      },
+      {
+        "funcao": "(anônima)",
+        "arquivo": "fisica.js",
+        "linha": 90,
+        "ms": 260.686
+      },
+      {
+        "funcao": "(anônima)",
+        "arquivo": "fisica.js",
+        "linha": 341,
+        "ms": 75.527
+      },
+      {
+        "funcao": "montarGrade",
+        "arquivo": "fisica.js",
+        "linha": 88,
+        "ms": 44.236
+      },
+      {
+        "funcao": "createCollider",
+        "arquivo": "rapier2d-compat-0.14.0.es.js",
+        "linha": 1,
+        "ms": 13.779
+      },
+      {
+        "funcao": "longeDasParedes",
+        "arquivo": "fisica.js",
+        "linha": 341,
+        "ms": 12.181
+      },
+      {
+        "funcao": "criarMundo",
+        "arquivo": "fisica.js",
+        "linha": 259,
+        "ms": 10.752
+      },
+      {
+        "funcao": "wasm-function[1528]",
+        "arquivo": "00414d16",
+        "linha": 1,
+        "ms": 9.484
+      },
+      {
+        "funcao": "__destroy_into_raw",
+        "arquivo": "rapier2d-compat-0.14.0.es.js",
+        "linha": 1,
+        "ms": 8.747
+      },
+      {
+        "funcao": "capsule",
+        "arquivo": "rapier2d-compat-0.14.0.es.js",
+        "linha": 1,
+        "ms": 8.298
+      },
+      {
+        "funcao": "criarParede",
+        "arquivo": "fisica.js",
+        "linha": 463,
+        "ms": 6.547
+      },
+      {
+        "funcao": "fromAngle",
+        "arquivo": "rapier2d-compat-0.14.0.es.js",
+        "linha": 1,
+        "ms": 6.011
+      },
+      {
+        "funcao": "js-to-wasm:i:",
+        "arquivo": "00414d16",
+        "linha": 1,
+        "ms": 5.506
+      },
+      {
+        "funcao": "(anônima)",
+        "arquivo": "fisica.js",
+        "linha": 541,
+        "ms": 4.354
+      }
+    ],
+    "inclusivo": [
+      {
+        "funcao": "(root)",
+        "arquivo": "",
+        "linha": 0,
+        "ms": 25978.799
+      },
+      {
+        "funcao": "(anônima)",
+        "arquivo": "f91.mjs",
+        "linha": 108,
+        "ms": 25050.42
+      },
+      {
+        "funcao": "clicarBandeira",
+        "arquivo": "f91.mjs",
+        "linha": 20,
+        "ms": 25050.42
+      },
+      {
+        "funcao": "dispatchEvent",
+        "arquivo": "",
+        "linha": 0,
+        "ms": 25049.231
+      },
+      {
+        "funcao": "montarSimulacaoDoTeste",
+        "arquivo": "externo.js",
+        "linha": 224,
+        "ms": 25046.128
+      },
+      {
+        "funcao": "recomecar",
+        "arquivo": "externo.js",
+        "linha": 208,
+        "ms": 25046.128
+      },
+      {
+        "funcao": "soltarDoTeste",
+        "arquivo": "externo.js",
+        "linha": 308,
+        "ms": 25046.128
+      },
+      {
+        "funcao": "criarSimulacao",
+        "arquivo": "fisica.js",
+        "linha": 256,
+        "ms": 24869.042
+      },
+      {
+        "funcao": "criarMundo",
+        "arquivo": "fisica.js",
+        "linha": 259,
+        "ms": 24868.167
+      },
+      {
+        "funcao": "montarCelulas",
+        "arquivo": "fisica.js",
+        "linha": 198,
+        "ms": 24495.508
+      },
+      {
+        "funcao": "preencherCelula",
+        "arquivo": "fisica.js",
+        "linha": 211,
+        "ms": 23984.682
+      },
+      {
+        "funcao": "pertoDoContorno",
+        "arquivo": "fisica.js",
+        "linha": 194,
+        "ms": 15171.926
+      },
+      {
+        "funcao": "distanciaAoSegmento",
+        "arquivo": "fisica.js",
+        "linha": 157,
+        "ms": 13261.791
+      },
+      {
+        "funcao": "dentroDoPoligono",
+        "arquivo": "fisica.js",
+        "linha": 78,
+        "ms": 5834.298
+      },
+      {
+        "funcao": "(program)",
+        "arquivo": "",
+        "linha": 0,
+        "ms": 465.704
+      },
+      {
+        "funcao": "(garbage collector)",
+        "arquivo": "",
+        "linha": 0,
+        "ms": 436.273
+      },
+      {
+        "funcao": "montarGrade",
+        "arquivo": "fisica.js",
+        "linha": 88,
+        "ms": 307.242
+      },
+      {
+        "funcao": "(anônima)",
+        "arquivo": "fisica.js",
+        "linha": 90,
+        "ms": 263.006
+      },
+      {
+        "funcao": "lugaresNoCheckpoint",
+        "arquivo": "fisica.js",
+        "linha": 338,
+        "ms": 169.538
+      },
+      {
+        "funcao": "montarGradeDasParedes",
+        "arquivo": "fisica.js",
+        "linha": 540,
+        "ms": 141.843
+      },
+      {
+        "funcao": "longeDasParedes",
+        "arquivo": "fisica.js",
+        "linha": 341,
+        "ms": 87.708
+      },
+      {
+        "funcao": "criarParede",
+        "arquivo": "fisica.js",
+        "linha": 463,
+        "ms": 79.621
+      },
+      {
+        "funcao": "createCollider",
+        "arquivo": "rapier2d-compat-0.14.0.es.js",
+        "linha": 1,
+        "ms": 78.356
+      },
+      {
+        "funcao": "(anônima)",
+        "arquivo": "fisica.js",
+        "linha": 341,
+        "ms": 75.527
+      },
+      {
+        "funcao": "direcoesDaPista",
+        "arquivo": "fisica.js",
+        "linha": 105,
+        "ms": 65.959
+      }
+    ],
+    "categorias_ms": {
+      "montarCelulas": 24495.508,
+      "(program)": 465.704,
+      "(garbage collector)": 436.273,
+      "criarMundo": 372.659,
+      "lugaresNoCheckpoint": 169.538,
+      "desenharQuadroDoTeste": 15.698,
+      "liberar": 7.548,
+      "(idle)": 2.758,
+      "preencherCelula": 2.432,
+      "dispatchEvent": 2.211,
+      "innerSerialize": 2.093,
+      "dentroDoPoligono": 1.692,
+      "bandeiraNoTeste": 1.189,
+      "evaluate": 0.99,
+      "prepararEstiloDasOpcoes": 0.892,
+      "colocarBolinhas": 0.875,
+      "tempos": 0.739
+    },
+    "proprio_grade": [
+      {
+        "funcao": "distanciaAoSegmento",
+        "arquivo": "fisica.js",
+        "linha": 157,
+        "ms": 13261.791
+      },
+      {
+        "funcao": "dentroDoPoligono",
+        "arquivo": "fisica.js",
+        "linha": 78,
+        "ms": 5819.063
+      },
+      {
+        "funcao": "preencherCelula",
+        "arquivo": "fisica.js",
+        "linha": 211,
+        "ms": 2987.695
+      },
+      {
+        "funcao": "pertoDoContorno",
+        "arquivo": "fisica.js",
+        "linha": 194,
+        "ms": 1910.135
+      },
+      {
+        "funcao": "montarCelulas",
+        "arquivo": "fisica.js",
+        "linha": 198,
+        "ms": 516.824
+      }
+    ],
+    "linhas_grade": [
+      {
+        "funcao": "distanciaAoSegmento",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 157,
+        "linha_amostrada": 160,
+        "ticks": 10599
+      },
+      {
+        "funcao": "dentroDoPoligono",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 78,
+        "linha_amostrada": 78,
+        "ticks": 5198
+      },
+      {
+        "funcao": "pertoDoContorno",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 194,
+        "linha_amostrada": 195,
+        "ticks": 1689
+      },
+      {
+        "funcao": "preencherCelula",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 211,
+        "linha_amostrada": 215,
+        "ticks": 1015
+      },
+      {
+        "funcao": "distanciaAoSegmento",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 157,
+        "linha_amostrada": 159,
+        "ticks": 901
+      },
+      {
+        "funcao": "preencherCelula",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 211,
+        "linha_amostrada": 224,
+        "ticks": 448
+      },
+      {
+        "funcao": "montarCelulas",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 198,
+        "linha_amostrada": 206,
+        "ticks": 393
+      },
+      {
+        "funcao": "preencherCelula",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 211,
+        "linha_amostrada": 213,
+        "ticks": 391
+      },
+      {
+        "funcao": "distanciaAoSegmento",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 157,
+        "linha_amostrada": 158,
+        "ticks": 367
+      },
+      {
+        "funcao": "preencherCelula",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 211,
+        "linha_amostrada": 227,
+        "ticks": 164
+      },
+      {
+        "funcao": "preencherCelula",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 211,
+        "linha_amostrada": 218,
+        "ticks": 163
+      },
+      {
+        "funcao": "preencherCelula",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 211,
+        "linha_amostrada": 219,
+        "ticks": 109
+      },
+      {
+        "funcao": "preencherCelula",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 211,
+        "linha_amostrada": 212,
+        "ticks": 84
+      },
+      {
+        "funcao": "montarCelulas",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 198,
+        "linha_amostrada": 205,
+        "ticks": 75
+      },
+      {
+        "funcao": "preencherCelula",
+        "arquivo": "fisica.js",
+        "linha_declaracao": 211,
+        "linha_amostrada": 214,
+        "ticks": 73
+      }
+    ]
+  },
+  "medicao": {
+    "ambiente": {
+      "tipo": "ambiente",
+      "chromium": "159.0.8154.58",
+      "cpuMedicao": 4,
+      "cpuPreparo": 1,
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.85.2.0)",
+      "canvas": "enabled",
+      "raster": "enabled",
+      "composicao": "enabled"
+    },
+    "tempos_ms": {
+      "preparar/bandeira": {
+        "pares": [
+          {
+            "base": 20652.949999999255,
+            "controle_antes": 19303.5,
+            "controle_depois": 22002.39999999851,
+            "candidata": 223.39999999850988,
+            "delta": 20429.550000000745,
+            "AA": 2698.89999999851
+          },
+          {
+            "base": 21689.999999998137,
+            "controle_antes": 22002.39999999851,
+            "controle_depois": 21377.599999997765,
+            "candidata": 346.19999999925494,
+            "delta": 21343.799999998882,
+            "AA": 624.8000000007451
+          }
+        ],
+        "medianas": {
+          "base": 21171.474999998696,
+          "candidata": 284.7999999988824,
+          "delta": 20886.674999999814,
+          "AA": 1661.8499999996275
+        },
+        "acima_do_AA": 2
+      },
+      "preparar/recomeçar": {
+        "pares": [
+          {
+            "base": 21024.599999999627,
+            "controle_antes": 18040,
+            "controle_depois": 24009.199999999255,
+            "candidata": 203.90000000223517,
+            "delta": 20820.699999997392,
+            "AA": 5969.199999999255
+          },
+          {
+            "base": 21342.64999999851,
+            "controle_antes": 24009.199999999255,
+            "controle_depois": 18676.099999997765,
+            "candidata": 210.09999999776483,
+            "delta": 21132.550000000745,
+            "AA": 5333.10000000149
+          }
+        ],
+        "medianas": {
+          "base": 21183.62499999907,
+          "candidata": 207.0,
+          "delta": 20976.62499999907,
+          "AA": 5651.1500000003725
+        },
+        "acima_do_AA": 2
+      },
+      "grade/bandeira": {
+        "pares": [
+          {
+            "base": 20652.949999999255,
+            "controle_antes": 19303.5,
+            "controle_depois": 22002.39999999851,
+            "candidata": 1217.2999999970198,
+            "delta": 19435.650000002235,
+            "AA": 2698.89999999851
+          },
+          {
+            "base": 21689.999999998137,
+            "controle_antes": 22002.39999999851,
+            "controle_depois": 21377.599999997765,
+            "candidata": 1508.1000000014901,
+            "delta": 20181.899999996647,
+            "AA": 624.8000000007451
+          }
+        ],
+        "medianas": {
+          "base": 21171.474999998696,
+          "candidata": 1362.699999999255,
+          "delta": 19808.77499999944,
+          "AA": 1661.8499999996275
+        },
+        "acima_do_AA": 2
+      },
+      "grade/recomeçar": {
+        "pares": [
+          {
+            "base": 21024.599999999627,
+            "controle_antes": 18040,
+            "controle_depois": 24009.199999999255,
+            "candidata": 1062.1000000014901,
+            "delta": 19962.499999998137,
+            "AA": 5969.199999999255
+          },
+          {
+            "base": 21342.64999999851,
+            "controle_antes": 24009.199999999255,
+            "controle_depois": 18676.099999997765,
+            "candidata": 1725.8999999985099,
+            "delta": 19616.75,
+            "AA": 5333.10000000149
+          }
+        ],
+        "medianas": {
+          "base": 21183.62499999907,
+          "candidata": 1394.0,
+          "delta": 19789.62499999907,
+          "AA": 5651.1500000003725
+        },
+        "acima_do_AA": 2
+      },
+      "otimizada/bandeira": {
+        "pares": [
+          {
+            "base": 20652.949999999255,
+            "controle_antes": 19303.5,
+            "controle_depois": 22002.39999999851,
+            "candidata": 256.6000000014901,
+            "delta": 20396.349999997765,
+            "AA": 2698.89999999851
+          },
+          {
+            "base": 21689.999999998137,
+            "controle_antes": 22002.39999999851,
+            "controle_depois": 21377.599999997765,
+            "candidata": 298.1000000014901,
+            "delta": 21391.899999996647,
+            "AA": 624.8000000007451
+          }
+        ],
+        "medianas": {
+          "base": 21171.474999998696,
+          "candidata": 277.3500000014901,
+          "delta": 20894.124999997206,
+          "AA": 1661.8499999996275
+        },
+        "acima_do_AA": 2
+      },
+      "otimizada/recomeçar": {
+        "pares": [
+          {
+            "base": 21024.599999999627,
+            "controle_antes": 18040,
+            "controle_depois": 24009.199999999255,
+            "candidata": 265.0999999977648,
+            "delta": 20759.500000001863,
+            "AA": 5969.199999999255
+          },
+          {
+            "base": 21342.64999999851,
+            "controle_antes": 24009.199999999255,
+            "controle_depois": 18676.099999997765,
+            "candidata": 203.10000000149012,
+            "delta": 21139.54999999702,
+            "AA": 5333.10000000149
+          }
+        ],
+        "medianas": {
+          "base": 21183.62499999907,
+          "candidata": 234.09999999962747,
+          "delta": 20949.52499999944,
+          "AA": 5651.1500000003725
+        },
+        "acima_do_AA": 2
+      }
+    }
+  }
+}
