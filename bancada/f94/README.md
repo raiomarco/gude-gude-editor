@@ -113,4 +113,8 @@ Após sair, a mediana de área retida em canvases passou de 28.667.563 na v2.9 e
 
 ## Seis cortes da F92b na v2.9
 
-A branch `3764bc8` passou 2.976/2.976 quadros e 192 cortes na Maratona e em Tudo Caro. A fita cobriu RTX e software, DPR 1 e 2, custo de 2 e 9 ms, com e sem Worker. A prova síncrona usou `a174470`. A prova com Worker partiu de `6b9c0c9`, comparando com a árvore transitória `bb2102e` (merge limpo com a F92b) e o mesmo acionador de cortes da F89 nos dois lados. A/A, câmera efetiva, poses e física coincidiram em todos os quadros.
+A branch `3764bc8` passou 2.976/2.976 quadros e 192 cortes na Maratona e em Tudo Caro. A fita cobriu RTX e software, DPR 1 e 2, custo de 2 e 9 ms, com e sem Worker. A prova síncrona usou `a174470`. A prova com Worker partiu de `6b9c0c9`, comparando com a árvore transitória `bb2102e` (merge limpo com a F92b) e o mesmo acionador de cortes da F89 nos dois lados. Câmera efetiva, poses e física coincidiram em todos os quadros. A RTX sem Worker a 2 ms teve três quadros variáveis no A/A. A candidata reproduziu um hash observado na base em cada quadro.
+
+## Seis cortes da F92b na otimizada
+
+A branch `dab653f` contra `fbe8957` passou 2.976/2.976 quadros e 192 cortes na Maratona e em Tudo Caro, com RTX e software, DPR 1 e 2, custo de 2 e 9 ms, com e sem Worker. No caso Maratona com Worker, RTX DPR 2 e 2 ms, houve 30 tomadas extras completas da base. Cada hash da candidata apareceu no conjunto da base. Os JSONL arquivados preservam os hashes, as frequências, as câmeras e as assinaturas.
