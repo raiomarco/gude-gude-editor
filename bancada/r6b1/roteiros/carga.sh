@@ -6,7 +6,7 @@ carga=~/liderancas/carga.tsv
 id=gude-r6b1-$etapa-$$
 exec 9>"$carga.lock"
 flock -x 9
-cat /proc/loadavg
+cat /proc/loadavg >&2
 awk 'NR == 1 { exit ($1 > 60) }' /proc/loadavg
 awk -F '\t' '$1=="gude" { ocupada=1 } END { exit ocupada }' "$carga"
 limpar() {
