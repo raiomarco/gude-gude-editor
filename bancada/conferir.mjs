@@ -106,7 +106,13 @@ function resumo(sim, extra, atividade) {
   if (v2) {
     H.n(sim.blocosCaidos?.size ?? 0);
     for (const id of sim.blocosCaidos || []) H.n(id);
-    for (const p of sim.pecas) { H.n(!!p.caida); H.n(p.colisor.isEnabled()); }
+    for (const p of sim.pecas) {
+      H.n(!!p.caida);
+      if (p.partes) {
+        H.n(p.partes.length);
+        for (const parte of p.partes) H.n(parte.colisor.isEnabled());
+      } else H.n(p.colisor.isEnabled());
+    }
     for (const u of sim.bumpers) H.n(!!u.caiu);
     for (const c of sim.caixas) H.n(!!c.caiu);
     for (const r of sim.rotores) { H.n(!!r.caiu); H.n(r.anterior); }
