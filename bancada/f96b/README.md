@@ -146,3 +146,7 @@ O hash da candidata, `9327f74af0be6ab8fbf3ae6c7001d9453036c4060c32f8e9daf1eeb640
 | Grade densa `c8f44ae` | `a174470` | 2.960/2.960 | 2.960/2.960 | 5.920/5.920 |
 
 A grade densa passou nos 16 perfis, com os desvios da RTX cobertos pelos controles do perfil. No preload, 239/240 casos passaram. O desvio no editor foi a única reprovação dessa bateria. [Tabela por configuração](evidencias/r5-v29.tsv)
+
+## Seis cortes de `2112c42` e `c8f44ae`
+
+Cada candidata passou em 2.976/2.976 quadros, 32 aberturas e 192 cortes, em RTX e SwiftShader, DPR 1 e 2, motor principal e Worker de bancada, a 2 e 9 ms. As câmeras efetivas, as poses e a física coincidiram com `a174470`. A grade densa passou nas duas baterias previstas para a v2.9. O preload v2.9 tem a reprovação da R5 registrada acima. [Tabela dos seis cortes](evidencias/cortes-v29.tsv)
