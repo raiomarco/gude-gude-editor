@@ -1,0 +1,108 @@
+
+leituras-rapier
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+
+grade-fina
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+
+preparar-pista
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+
+desenho-cache
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+
+worker-testar-a4
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+
+checkpoint-grades
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+
+avisos-indice-2
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+
+testar-ciclo-2
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+
+portais
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+
+f86-ponte-v29
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+
+f88-fisica-leituras-v29
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+DIFERENTE ccd-rapidas/3/1s assinatura acd47a13 (ref bf6ac7a7) — primeiro resumo diferente no passo 2 — prova: observacao
+FALHOU: 1 caso(s) diferente(s)
+
+otimizada
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
