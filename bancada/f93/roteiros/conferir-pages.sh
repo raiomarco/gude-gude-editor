@@ -14,4 +14,5 @@ for nome in "$@"; do
   cmp -s "$p/http/$arquivo" "$p/http/$arquivo.git"
   printf '%s\t%s\t%s\n' "$nome" "$(sha256sum "$p/http/$arquivo" | cut -d' ' -f1)" "$pages"
 done
-rg -qF "`otimizado/` usa `${produto:0:7}`" "$p/http/README.md"
+printf -v marca '`otimizado/` usa `%.7s`' "$produto"
+rg -qF "$marca" "$p/http/README.md"
