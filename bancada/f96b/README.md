@@ -154,3 +154,7 @@ Cada candidata passou em 2.976/2.976 quadros, 32 aberturas e 192 cortes, em RTX 
 ## R5 da grade esparsa v2.9
 
 `83939d1` igualou `63ac6c3` em 240/240 casos e 5.920/5.920 quadros. Cada raster teve 2.960/2.960 quadros. Todos os hashes da RTX foram cobertos pelas tomadas de controle dos respectivos perfis e os controles em software foram exatos. [Tabela por configuração](evidencias/r5-grade-fina.tsv)
+
+## Seis cortes da grade esparsa v2.9
+
+`83939d1` contra `63ac6c3` passou em 2.976/2.976 quadros, nas 32 aberturas e nos 192 cortes. As duas grades v2.9 passaram na R5 e nos seis cortes, incluindo RTX, software, DPR 1 e 2, motor principal e Worker de bancada. Nenhum hash ficou exclusivo dessas grades nas baterias pedidas. [Tabela da grade esparsa](evidencias/cortes-grade-fina.tsv) · [Saída das unidades](evidencias/unidades-matriz.tsv)

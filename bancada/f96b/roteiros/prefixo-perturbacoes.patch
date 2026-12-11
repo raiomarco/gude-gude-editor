@@ -1,0 +1,9 @@
+--- a/oficial/3d/pagina-perturbar.mjs
++++ b/oficial/3d/pagina-perturbar.mjs
+@@ -137 +137 @@
+-export async function provar({ custo, worker, queda, corteOcupado, dt, capturar }) {
++export async function provar({ custo, worker, queda, corteOcupado, dt, capturar, limitePrefixo, alvos }) {
+@@ -233,0 +234,3 @@
++    if (quadros.length === limitePrefixo && !alvos.some(([n, hashAlvo]) => quadros[n - 1].rgba === hashAlvo)) {
++      return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao };
++    }
