@@ -95,3 +95,18 @@ A rodada que já estava em execução terminou em 11/12 às 00h55, depois da int
 | Software | 744/744 | 744/744 |
 
 A verificação das dimensões dos canvases está concluída. A rodada de heap e PSS após 30 ciclos, a bateria de cortes da F92b e a matriz integrada de imagem, R5 e seis cortes continuam pendentes. Em consequência, os backups da promoção ainda não foram criados e as refs públicas continuaram nos SHAs iniciais. Nenhuma versão nova foi conferida no Pages.
+
+## Memória após 30 ciclos na RTX, 11/12
+
+A medição fez 540 ciclos em 18 tomadas isoladas. São três rodadas por pista e revisão, com ordem rotativa, Chromium em janela Xvfb e Canvas 2D acelerado. Cada tomada usou um processo de Chromium novo. O PSS soma os processos do navegador. O heap e o PSS foram coletados antes e depois de Voltar no ciclo 30 após coleta de lixo pelo CDP. Medianas em MiB, com A/A expresso como a mediana e o máximo das diferenças absolutas entre tomadas da mesma revisão.
+
+| Pista e medida | v2.9 a174470 | F90 7097c4f | F90b 2723077 | A/A v2.9 med./máx. | A/A F90 med./máx. |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Maratona, heap após sair | 49,11 | 17,37 | 17,31 | 3,22 / 4,63 | 0,11 / 0,11 |
+| Maratona, PSS após sair | 623,24 | 538,33 | 539,06 | 126,02 / 130,15 | 51,23 / 59,49 |
+| Maratona, PSS liberado ao sair | 12,01 | 92,92 | 86,74 | 5,42 / 10,65 | 7,32 / 8,72 |
+| Longa, heap após sair | 44,65 | 13,22 | 13,22 | 6,88 / 6,95 | 6,94 / 6,94 |
+| Longa, PSS após sair | 570,36 | 516,58 | 510,00 | 10,29 / 12,61 | 9,94 / 10,31 |
+| Longa, PSS liberado ao sair | 6,45 | 54,29 | 52,32 | 3,79 / 4,18 | 2,80 / 5,59 |
+
+Após sair, a mediana de área retida em canvases passou de 28.667.563 na v2.9 e 5.896.816 na F90 para 5.085.616 na F90b na Maratona. Na Longa, foram 24.535.861, 1.538.328 e 997.528 pixels. Contra a F90, as diferenças de heap e PSS ficaram dentro da variação A/A. Contra a v2.9, o heap após sair caiu nas duas pistas. O PSS após sair ficou abaixo do A/A da base apenas na Longa. O PSS liberado dentro do mesmo processo foi maior nas duas pistas. Os dados brutos e o resumo incluem as medições dentro do Testar no ciclo 30 e todas as diferenças pareadas.
