@@ -1,0 +1,16 @@
+rtx 0 2 1 370/370 quadros 0 quadros com variantes
+rtx 0 2 2 370/370 quadros 1 quadros com variantes
+rtx 0 9 1 370/370 quadros 1 quadros com variantes
+rtx 0 9 2 370/370 quadros 1 quadros com variantes
+rtx 1 2 1 370/370 quadros 0 quadros com variantes
+rtx 1 2 2 370/370 quadros 1 quadros com variantes
+rtx 1 9 1 370/370 quadros 0 quadros com variantes
+rtx 1 9 2 370/370 quadros 1 quadros com variantes
+software 0 2 1 370/370 quadros 0 quadros com variantes
+software 0 2 2 370/370 quadros 0 quadros com variantes
+software 0 9 1 370/370 quadros 0 quadros com variantes
+software 0 9 2 370/370 quadros 0 quadros com variantes
+software 1 2 1 370/370 quadros 0 quadros com variantes
+software 1 2 2 370/370 quadros 0 quadros com variantes
+software 1 9 1 370/370 quadros 0 quadros com variantes
+software 1 9 2 370/370 quadros 0 quadros com variantes

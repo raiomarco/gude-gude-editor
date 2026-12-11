@@ -134,3 +134,9 @@ Em software sem Worker a 2 ms, a R5 fechou 740/740 quadros nos dois DPRs. A tent
 Sem Worker, o software fechou as duas séries integradas. A F73 passou 80 aberturas e 6.600/6.600 quadros e a R5 passou 1.480/1.480 quadros nos dois DPRs e nos dois custos. Todos os A/A foram exatos nesse subconjunto.
 
 Em software com Worker a 2 ms, a F73 passou 40 aberturas e 3.300/3.300 quadros e a R5 passou 740/740 quadros nos dois DPRs. O A/A foi exato. A última série de software com Worker a 9 ms está em execução.
+
+## F73 e R5 da candidata integrada concluídas
+
+A F73 teve 320 aberturas e 26.400/26.400 quadros com câmera efetiva, estado e RGBA conferidos para `5962194` contra `fbe8957`. Cada uma das oito combinações de raster, Worker e custo passou 40 aberturas e 3.300 quadros, cobrindo cinco tamanhos, Maratona e Tudo Caro, com e sem cortes e DPR 1 e 2. A grade de casos e as contagens batem com as referências de `c31d9cb`.
+
+A R5 passou 5.920/5.920 quadros. Cada uma das 16 combinações de raster, Worker, custo e DPR passou 370 quadros em 15 casos. Os controles RTX para F52 que precisaram de 30 tomadas extras constam nos JSONL e nos resumos por perfil. Todo o software ficou com A/A exato.
