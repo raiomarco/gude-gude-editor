@@ -144,3 +144,9 @@ A R5 passou 5.920/5.920 quadros. Cada uma das 16 combinações de raster, Worker
 ## Seis cortes da candidata integrada
 
 A fita F85 passou 2.976/2.976 quadros e 192 cortes em `5962194` contra `fbe8957`, cobrindo os dois rasters, DPR 1 e 2, com e sem Worker, a 2 e 9 ms. Foram 30 tomadas extras de base no caso variável em RTX. A candidata repetiu um hash da base em todo quadro.
+
+## Checkpoints visuais e fechamento da matriz integrada
+
+A fita visual de checkpoint passou 1.856/1.856 quadros em 64 casos. Foram 32 casos e 928 quadros em cada raster, cobrindo Circuito Espacial, Maratona e Tudo Caro em DPR 1 e 2, com e sem Worker, a 2 e 9 ms. Câmera efetiva, poses e estado coincidiram. Em dois quadros na RTX, a candidata reproduziu um dos hashes das duas tomadas iniciais da base. A fita complementa os 56/56 checkpoints de física e os 300 passos por caso já assinados nos dois motores.
+
+As provas com as mesmas revisões preservadas das etapas anteriores são física 44/44, arrasto 256/256 na candidata integrada e os 56 checkpoints de física com e sem Worker. A matriz F73, R5, cortes e checkpoints visuais está concluída.
