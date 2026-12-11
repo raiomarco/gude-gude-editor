@@ -84,3 +84,14 @@ Cada tomada de Node abriu 30 corridas com 1.000 bolinhas em um processo novo, al
 | Circuito Espacial | 127,98 | 127,09 | 0,00 | 0,00 |
 
 [Tomadas de memória](evidencias/memoria-unidade.log)
+
+## Seis cortes
+
+A fita da F85 compara `ad3970f` e `5962194` com a câmera efetivamente usada em cada quadro. Em cada combinação, três cortes seguem bolinhas e três usam câmera parada. O corte atravessa o tremor e a queda. A base e o A/A produziram os mesmos hashes em toda a bateria. A candidata repetiu o RGBA, as poses e a física.
+
+| Raster | Sem Worker | Com Worker | Cortes |
+| --- | ---: | ---: | ---: |
+| RTX | 744/744 | 744/744 | 96 |
+| SwiftShader | 744/744 | 744/744 | 96 |
+
+[Resumo por raster, Worker e custo](evidencias/cortes-resumo.txt)

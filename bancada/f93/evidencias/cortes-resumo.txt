@@ -1,0 +1,8 @@
+f93 rtx 0 2 372/372 quadros 24 cortes 0 quadros com variantes
+f93 rtx 0 9 372/372 quadros 24 cortes 0 quadros com variantes
+f93 rtx 1 2 372/372 quadros 24 cortes 0 quadros com variantes
+f93 rtx 1 9 372/372 quadros 24 cortes 0 quadros com variantes
+f93 software 0 2 372/372 quadros 24 cortes 0 quadros com variantes
+f93 software 0 9 372/372 quadros 24 cortes 0 quadros com variantes
+f93 software 1 2 372/372 quadros 24 cortes 0 quadros com variantes
+f93 software 1 9 372/372 quadros 24 cortes 0 quadros com variantes
