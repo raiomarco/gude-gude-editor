@@ -1,0 +1,198 @@
+
+PR 3
+origin/pr/queda-sombra 7051bde29c0f41ccf7deb9f534225265b948aaf3
+586530d00c1e6e8a45b3b18b90003f04842a8477
+
+PR 4
+origin/pr/codificar 163a3d0708e3b84ec80aba04a6d8e1df04b8a572
+05d86888b5a64da2f1011de10d6342e48cf8ffd9
+origin/v29/codificar 6e05594d69135c391af16c65fb3883722b156a4c
+05d86888b5a64da2f1011de10d6342e48cf8ffd9
+
+PR 5
+origin/pr/portais 966c28f7ef614d5aa478620cc051dde2804ef846
+d8b4ee1ef1a8c95e1d751ff35c17c42dd8b3b09b
+100644 eb700a097ee1d566857bbbd84e85616a918d2b89 1	fisica.js
+100644 7743b75d67a34ff2724478b9b0b19dbb645f71d8 2	fisica.js
+100644 4ce8944acc082c2b59b20577d5b21ff1372ca6cb 3	fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+origin/v29/portais e8d835793559c1adb4bd7f049d35238cdbc17c1d
+66528aced26f43358e962cef1eb430ef1eabc748
+100644 4a0caa6505b00523d75f0b22d1e16dac3afdaa26 1	fisica.js
+100644 7743b75d67a34ff2724478b9b0b19dbb645f71d8 2	fisica.js
+100644 d61f5202336d73e879f0c910347d1955992e5754 3	fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+
+PR 7
+origin/pr/leituras-rapier 3e908831a0a4b0969523d48f99e5c2891e14c208
+8cbd16c2b7217192548910c6297e265037091a61
+100644 eb700a097ee1d566857bbbd84e85616a918d2b89 1	fisica.js
+100644 7743b75d67a34ff2724478b9b0b19dbb645f71d8 2	fisica.js
+100644 acbf38f044a389b55f47f75c1f54a4a0f71544db 3	fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+origin/v29/leituras-rapier 8a11e7dce9bd18ee897ce5841b387b83d52e4ec2
+69ca3e15b38b9e3616867d5f8f6321248f92d9a3
+100644 4a0caa6505b00523d75f0b22d1e16dac3afdaa26 1	fisica.js
+100644 7743b75d67a34ff2724478b9b0b19dbb645f71d8 2	fisica.js
+100644 f35af1eb6e988892111b4b6425239014b1040218 3	fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+
+PR 8
+origin/pr/grade-fina df9080107b82e182fc40aca2e77ba9a895caf81d
+e1ba195e6a021f723c1a87ea02fe7aec20744ed2
+origin/v29/grade-fina 63ac6c3fce4909639f32aad0d0e1b69a95218aa5
+e1ba195e6a021f723c1a87ea02fe7aec20744ed2
+
+PR 9
+origin/pr/preparar-pista 73bbd85a172710256c3738f6415149850a8ad409
+7243b67c11b6c9f9d1dca4c9eea9ff8ff7707356
+100644 eb700a097ee1d566857bbbd84e85616a918d2b89 1	fisica.js
+100644 7743b75d67a34ff2724478b9b0b19dbb645f71d8 2	fisica.js
+100644 31f2f3cd8293b2c3764671065b52469c412b99bf 3	fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+origin/v29/preparar-pista a184a0dca5038d6f53fbeff797b47cbf3d38ddcb
+5b71c6814251a8755f7929f8b0c6f7f3a940d4f4
+100644 4a0caa6505b00523d75f0b22d1e16dac3afdaa26 1	fisica.js
+100644 7743b75d67a34ff2724478b9b0b19dbb645f71d8 2	fisica.js
+100644 d79fdfb438898233146ce2a6760326689a75b9d0 3	fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+
+PR 10
+origin/pr/ima-editor d099734095afe130092f48ff6e79df065b17969e
+3bb451886f487c079bf322762f3176f2df21da97
+origin/v29/ima-editor d5e7015b60836cc4d3e070988221d259ff15a025
+3bb451886f487c079bf322762f3176f2df21da97
+
+PR 11
+origin/pr/montagem-editor a422b5fe9602fcb0565bfc64110146c690103e86
+ec2b206d275677a9bbf854575535f867b4fa8b4d
+100644 0f9ee11c1d83c0838fe22b5e4b935f99e27333f5 1	blocos.js
+100644 e74af1e373dbf9285756b4bf64d5ea63655e51ac 2	blocos.js
+100644 f8f4def7143f44c73928f930212b261aeded67e1 3	blocos.js
+
+Auto-merging blocos.js
+CONFLICT (content): Merge conflict in blocos.js
+origin/v29/montagem-editor 054852b742c6ba97eb1575c22fd84e2957bbb167
+fdaf5214628ebe0117cc8d5d65ae8ea52494b77f
+
+PR 12
+origin/pr/queda-rampa 47051c9236da1c9b855c5d7e190c5fc2fa2df398
+a12088a2aac2b60821e121f401f7f4362e819b5b
+
+PR 13
+origin/pr/desenho-cache 0ec5ed520ad854fceb51638509a1d6ae083b56d1
+1d9c1f84c62ba9bc3febf71af00385d94537bdac
+100644 cf4f2cf9bc78cde543143e8d3164ec368cfccb37 1	desenho.js
+100644 5d03469f292b1d1f7ab074d906c99c4e55eb73cc 2	desenho.js
+100644 9d4bc2f960e7ff02086ebe94000c2bcb99668eab 3	desenho.js
+
+Auto-merging desenho.js
+CONFLICT (content): Merge conflict in desenho.js
+Auto-merging editor.js
+origin/v29/desenho-cache 5bb16ba225086ce2de1e0960e1417cf316ab9355
+e70650dc79e93f587e93e3abe1b8997282149264
+
+PR 14
+origin/pr/reuso-editor 93faaa56a8c6d6e32d1021c52c5a99c604955a3c
+fea077730fee171f95e151fd4ff97094adc0bca7
+100644 d563f15ff987fab1115d3bc57f08b80f30f6124e 1	editor.js
+100644 27b484d9b2d4125407f9f21476f3d776b2bd4fa4 2	editor.js
+100644 55be2e91bfd47cf36ebf03d6e445353c57528e40 3	editor.js
+
+Auto-merging blocos.js
+Auto-merging editor.js
+CONFLICT (content): Merge conflict in editor.js
+Auto-merging externo.js
+origin/v29/reuso-editor a92af8c558e0aa85c69bcb60333f3caadc69380f
+da8fd1fe79e952d658012ec91dc54943132fe77e
+100644 d2c5b2e6d75118354dd3dff455b71e928a6110a1 1	editor.js
+100644 27b484d9b2d4125407f9f21476f3d776b2bd4fa4 2	editor.js
+100644 a99bca7433dc23dd20419de06d2377cb41ccc82b 3	editor.js
+
+Auto-merging blocos.js
+Auto-merging editor.js
+CONFLICT (content): Merge conflict in editor.js
+
+PR 16
+origin/pr/diagnostico-testar 7e14183e28515c9a4fe1dd7051522ab324236ea6
+67dbd6acd3532a452bec515c77e8ccac77b5a847
+100644 7e1e92fd458e18f2240fa5e47af87dd378be83ef 1	externo.js
+100644 7ed067c91df937ef76d4641b9b53b1d21c52d61b 2	externo.js
+100644 1b6e140fb7ec8244052cb6be2c28013450705000 3	externo.js
+
+Auto-merging externo.js
+CONFLICT (content): Merge conflict in externo.js
+origin/v29/diagnostico-testar e3722c9ed68eb6ef4b1da39b6c016f5be9c731ed
+0adc475e553b4ac1c2e347047c785dc762b36748
+
+PR 17
+origin/pr/worker-testar 1edac0c17e4404bc5fa09c58087cd1e6f13514d8
+0b9acb750ee55ffa9167391bce6c879b70e5b2b3
+100644 7e1e92fd458e18f2240fa5e47af87dd378be83ef 1	externo.js
+100644 7ed067c91df937ef76d4641b9b53b1d21c52d61b 2	externo.js
+100644 022a064a5ea73463c417be56b4e3279fb1337ee4 3	externo.js
+
+Auto-merging externo.js
+CONFLICT (content): Merge conflict in externo.js
+origin/v29/worker-testar-a4 6b9c0c9c20068d0d2e88ef1b19021d774e7af05d
+3b7afeec37c30af124145144ec2880f76151f517
+
+origin/v29/checkpoint-grades ff9bc635c0f929f585ad9b0162961bdd73b69a9a
+6ce06a452361cd00a08396b553c205f8a840f7e3
+
+origin/v29/avisos-indice-2 3764bc8725a164741452f793dc1ea7b437971959
+3a8ed7e07c65ddb827b141044020523b4a67dc55
+
+origin/v29/testar-ciclo-2 2723077702a851280c905c05d78fbe16eb3e71b5
+77d34ad3d57e367465eb9c7028b3009b7bc52817
+
+origin/spike/f86-ponte-v29 1df7bee6d3256a6825c25fe6249de7051dd346da
+ca5b3dcd0b0130e34399349137307350d6752d50
+100644 4a0caa6505b00523d75f0b22d1e16dac3afdaa26 1	fisica.js
+100644 7743b75d67a34ff2724478b9b0b19dbb645f71d8 2	fisica.js
+100644 a9a29b307d81594f948efbe5f16135e8cd4ab59c 3	fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+
+origin/spike/f88-fisica-leituras-v29 253584fec28a628ceb239b163e433260b1b748e6
+82771882fcf3af787e50913104144289e4087d32
+100644 4a0caa6505b00523d75f0b22d1e16dac3afdaa26 1	fisica.js
+100644 7743b75d67a34ff2724478b9b0b19dbb645f71d8 2	fisica.js
+100644 bbc24957d3d77488ae8318f7f24a2e7f2c92aad3 3	fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+
+ad3970f ad3970fbfad830a624c7cbb2f41cfcb91eff49da
+2dd7ebfcfa861d23880b22f41ad12d60b7d7e6c3
+100644 88db28399df31536bf8f2de6eaf9a8cac1a21296 1	blocos.js
+100644 e74af1e373dbf9285756b4bf64d5ea63655e51ac 2	blocos.js
+100644 b223f56fa1ac73576d4771ca7f6c69689f4b28f3 3	blocos.js
+100644 d2c5b2e6d75118354dd3dff455b71e928a6110a1 1	editor.js
+100644 27b484d9b2d4125407f9f21476f3d776b2bd4fa4 2	editor.js
+100644 a94aa3e5032a2260232b2f3c85cd7413842e660e 3	editor.js
+100644 4a0caa6505b00523d75f0b22d1e16dac3afdaa26 1	fisica.js
+100644 7743b75d67a34ff2724478b9b0b19dbb645f71d8 2	fisica.js
+100644 15cda0f7441ac27b4e2baaba0cebbd53fa234dc1 3	fisica.js
+
+Auto-merging blocos.js
+CONFLICT (content): Merge conflict in blocos.js
+Auto-merging codigo.js
+Auto-merging desenho.js
+Auto-merging editor.js
+CONFLICT (content): Merge conflict in editor.js
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
