@@ -150,3 +150,16 @@ A fita F85 passou 2.976/2.976 quadros e 192 cortes em `5962194` contra `fbe8957`
 A fita visual de checkpoint passou 1.856/1.856 quadros em 64 casos. Foram 32 casos e 928 quadros em cada raster, cobrindo Circuito Espacial, Maratona e Tudo Caro em DPR 1 e 2, com e sem Worker, a 2 e 9 ms. Câmera efetiva, poses e estado coincidiram. Em dois quadros na RTX, a candidata reproduziu um dos hashes das duas tomadas iniciais da base. A fita complementa os 56/56 checkpoints de física e os 300 passos por caso já assinados nos dois motores.
 
 As provas com as mesmas revisões preservadas das etapas anteriores são física 44/44, arrasto 256/256 na candidata integrada e os 56 checkpoints de física com e sem Worker. A matriz F73, R5, cortes e checkpoints visuais está concluída.
+
+## Promoção e publicação, 11/12 às 07h12
+
+| Ref | SHA confirmado no fork |
+| --- | --- |
+| `otimizado-2.9-antes-f91f92` | `fbe895713ca1d4327ae7a0debdc2e9db6a1837b2` |
+| `pages-2.9-antes-f91f92` | `a2ce0a85fc45f4f53d82c5c91149bb680553a528` |
+| `otimizado-2.9` | `5962194110a50d59a8161118c8683b69fc7222bc` |
+| `pages-2.9` | `760717b9694c11b7b8f00cbdf0aa2b7c4cb1dba1` |
+
+Os backups foram publicados e conferidos antes das duas atualizações por fast-forward. A atualização do Pages é filha direta de `a2ce0a8`. O diff altera quatro arquivos, com +71/−11, e mantém os ganchos da demo. O README publicado cita `5962194`.
+
+O GitHub registrou o build de `760717b` como concluído às 07h11min38s. Em seguida, a raiz do site, o README e os três scripts atualizados foram baixados da origem pública. Os cinco arquivos eram idênticos, byte a byte, ao commit publicado. Os SHA-256 ficam em `evidencias/pages-http.tsv`. [Pages](https://raiomarco.github.io/gude-gude-editor/) · [Deploy](https://github.com/raiomarco/gude-gude-editor/actions/runs/48761225521)
