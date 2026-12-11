@@ -27,6 +27,8 @@ Na esparsa (`609548d` e `83939d1`), o maior valor possível com 32.767 zonas é 
 
 Na densa (`c8f44ae`), `fisica.js:206–243` aloca `Int16Array` com sentinela −1, usa `Uint8Array` separado para piso e devolve o índice da célula ou −1. `fisica.js:908, 1225–1226, 1600–1613` usa comparações de índice e de zona `>= 0`. O sentinela e todos os índices até 32.767 são representáveis sem alteração. Na esparsa v2.9 (`83939d1`), as operações equivalentes estão em `fisica.js:265–343, 1017, 1334, 1708–1723`. As duas v2.9 têm no desenho as mesmas três consultas ao mapa grosso de piso (`desenho.js:930, 1148, 2535`) e um mapa separado de blocos caídos (`desenho.js:1683–1704`).
 
+O único `Int32Array` usado para copiar os valores das células aparece no código de prova (`bancada/f96/roteiros/grade.mjs:36–40` e no roteiro desta rodada). Essa normalização guarda os valores numéricos iguais para calcular o mesmo hash.
+
 A inspeção não encontrou erro de sentinela ou leitura direta das células pelo desenho. O resultado visual depende das tomadas e fica registrado nas etapas abaixo.
 
 ## Grade durante as quedas

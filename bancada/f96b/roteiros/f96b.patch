@@ -1,0 +1,79 @@
+--- a/oficial/3d/medir.mjs
++++ b/oficial/3d/medir.mjs
+@@ -377 +377 @@
+-  assert.match(renderer, gpu ? /NVIDIA/i : /SwiftShader/i);
++  assert.match(renderer, gpu ? /^ANGLE \(NVIDIA, Vulkan / : /SwiftShader/i);
+@@ -419,0 +420,15 @@
++  } else if (modo === "prova" && process.env.F96B_ISOLAR === "1") {
++    assert.equal(casos.length, 1);
++    const [caso] = casos;
++    const estado = t => [t.cortes, t.quadros.map(({rgba, ...quadro}) => quadro)];
++    let referencia;
++    for (let repeticao = 1; repeticao <= 30; repeticao++) {
++      const lados = repeticao % 2 ? ["base", "candidata"] : ["candidata", "base"];
++      for (const id of lados) {
++        const tomada = await emPagina(browser, id, caso, provar);
++        referencia ??= estado(tomada);
++        assert.deepEqual(estado(tomada), referencia, "Agenda, câmera, poses ou física divergente");
++        emitir({ tipo: "isolada", id, caso, repeticao, cortes: tomada.cortes,
++          quadro33: tomada.quadros[32], hashes: [tomada.abertura, ...tomada.quadros.map(q => q.rgba)] });
++      }
++    }
+@@ -425 +439,0 @@
+-    let falhou = false;
+@@ -427 +441 @@
+-      while (!falhou && restantes.length) {
++      while (restantes.length) {
+@@ -434 +447,0 @@
+-        falhou = true;
+--- a/oficial/bancada/rodada-v2.9/pixels.mjs
++++ b/oficial/bancada/rodada-v2.9/pixels.mjs
+@@ -46 +46 @@
+-    .map(g => ({ ...g, custo: custo || g.custo, nomes: ["integrada"] }));
++    .map(g => ({ ...g, custo: custo || g.custo, nomes: ["integrada", ...(process.env.F96B_R5_EXTRA ? ["integrada-extra"] : [])] }));
+@@ -50 +50 @@
+-  versoes.set(nome, execFileSync("git", ["rev-parse", nome === "integrada" ? process.env.R5B_REF : "v29/" + nome], { encoding: "utf8" }).trim());
++  versoes.set(nome, execFileSync("git", ["rev-parse", ({ integrada: process.env.R5B_REF, "integrada-extra": process.env.F96B_R5_EXTRA })[nome] ?? "v29/" + nome], { encoding: "utf8" }).trim());
+@@ -249 +249 @@
+-  assert.match(renderer, rtx ? /NVIDIA/i : /SwiftShader/i);
++  assert.match(renderer, rtx ? /^ANGLE \(NVIDIA, Vulkan / : /SwiftShader/i);
+@@ -293,6 +293,6 @@
+-    try {
+-      for (const nome of candidatas) {
+-        const worker = process.env.F93_WORKER === "1" && ["portas", "f52", "abertura"].includes(caso.cena);
+-        const [ref, controle, alvo] = await Promise.all([
+-          tomar("base", caso, worker), tomar("base", caso, worker), tomar(nome, caso, worker),
+-        ]);
++    const worker = process.env.F93_WORKER === "1" && ["portas", "f52", "abertura"].includes(caso.cena);
++    const bases = Promise.all([tomar("base", caso, worker), tomar("base", caso, worker)]);
++    const controles = [];
++    for (const nome of candidatas) {
++      try {
++        const [[ref, controle], alvo] = await Promise.all([bases, tomar(nome, caso, worker)]);
+@@ -304 +304 @@
+-        const controles = [a, aa];
++        if (!controles.length) controles.push(a, aa);
+@@ -309 +309 @@
+-        for (let extra = 1; (falta.length || extra <= extrasMinimas) && extra <= 300; extra++) {
++        for (let extra = controles.length - 1; (falta.length || extra <= extrasMinimas) && extra <= 300; extra++) {
+@@ -325,0 +326,3 @@
++      } catch (e) {
++        process.exitCode = 1;
++        anotar({ tipo: "erro", caso: campo, nome, sha: versoes.get(nome), erro: e.stack });
+@@ -327,4 +329,0 @@
+-    } catch (e) {
+-      process.exitCode = 1;
+-      anotar({ tipo: "erro", caso: campo, nomes: candidatas, erro: e.stack });
+-      throw e;
+--- a/cortes/f85-exec/prova/f81/3d/medir-f85.mjs
++++ b/cortes/f85-exec/prova/f81/3d/medir-f85.mjs
+@@ -442 +442 @@
+-  assert.match(renderer, gpu ? /NVIDIA/i : /SwiftShader/i);
++  assert.match(renderer, gpu ? /^ANGLE \(NVIDIA, Vulkan / : /SwiftShader/i);
+@@ -495 +494,0 @@
+-    let falhou = false;
+@@ -497 +496 @@
+-      while (!falhou && restantes.length) {
++      while (restantes.length) {
+@@ -504 +502,0 @@
+-        falhou = true;
