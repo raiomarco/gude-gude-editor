@@ -15,6 +15,7 @@ import path from "node:path";
 import fs from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { analisarPistaDaBancada, definicaoDaPista, PISTAS_ESTRESSE, PISTAS_PADRAO, SEMENTE } from "./pista.mjs";
+import { sondaV295 } from "./casos-v295.mjs";
 import { agendaDaProva, opcoesDaProva, PISTAS_DE_QUEDA } from "./queda/casos.mjs";
 import { estadoDasGrades, estadoDoDesenho, prepararSondas, provarIsolamento } from "./queda/estado.mjs";
 
@@ -197,9 +198,10 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
   const isolamento = agenda && n === 200
     ? provarIsolamento(F, RAPIER, p, agenda.cortes[0].id, derrubar) : undefined;
   const usaSondasV25 = id === "pecas-v25";
-  const lugares = usaSondasV25 ? lugaresDasPecasV25(p, n) : checkpoint ? lugaresPertoDoFinal(p, n) : null;
-  const sim = F.criarSimulacao(RAPIER, p, agenda ? opcoesDaProva(id, p, F, n, SEMENTE) : { quantas: n, semente: SEMENTE, lugares });
   const eventos = v2 && extra && !agenda ? definicaoDaPista(blocos, id).bancada : null;
+  const sonda = eventos?.sondaV295 && sondaV295(eventos.sondaV295, p, F);
+  const lugares = sonda ? sonda.lugares : usaSondasV25 ? lugaresDasPecasV25(p, n) : checkpoint ? lugaresPertoDoFinal(p, n) : null;
+  const sim = F.criarSimulacao(RAPIER, p, agenda ? opcoesDaProva(id, p, F, n, SEMENTE) : { quantas: n, semente: SEMENTE, lugares });
   if (v2 && extra) { sim.anotarPortais = true; sim.batidas = []; }
   if (sim.faltaram) throw new Error(`${caso}: faltaram ${sim.faltaram} lugares para as bolinhas`);
   if (usaSondasV25) {
@@ -207,6 +209,8 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
     sim.bolinhas[2].parada = F.ESCORREGAR_NO_PINO.espera;
   }
   F.largar(sim);
+  sonda?.preparar(sim);
+  let observacao;
   const resumos = [];
   const cortes = [], desenho = [];
   let proximo = 0;
@@ -218,6 +222,7 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
     const caem = eventos?.quedas?.[k];
     if (caem) F.derrubarBlocos(sim, new Set(caem));
     F.passo(sim);
+    if (sonda && !observacao) observacao = sonda.observar(sim);
     const cortou = agenda?.avancar(sim, { derrubarBlocos: derrubar }, k, true);
     if (cortou) {
       const { id } = agenda.cortes[proximo++];
@@ -280,7 +285,8 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
     if (exercitou[id] === false) throw new Error(`${caso}: a peça que motiva o caso não foi exercitada`);
   }
   const assinatura = F.assinatura(sim);
-  const resultado = { assinatura, resumos, uso, ...(agenda && {
+  if (sonda && !observacao) throw new Error(`${caso}: a sonda não registrou o evento esperado`);
+  const resultado = { assinatura, resumos, uso, ...(sonda && { observacao }), ...(agenda && {
     blocosCaidos: [...sim.blocosCaidos], cortes, desenho, isolamento,
   }) };
   if (extra) saida.casos.push({ pista: id, n, segundos, K, checkpoint, ...resultado });
@@ -291,8 +297,8 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
     if (!r) throw new Error(`Caso ausente na referência: ${caso}`);
     const primeira = r.resumos.findIndex((h, i) => h !== resumos[i]);
     const contadoresDiferentes = Object.keys(uso).filter((k) => r.uso[k] !== uso[k]);
-    const camposDaQueda = agenda ? ["blocosCaidos", "cortes", "desenho", "isolamento"] : [];
-    const diferentes = camposDaQueda.flatMap(campo => {
+    const camposDeProva = agenda ? ["blocosCaidos", "cortes", "desenho", "isolamento"] : sonda ? ["observacao"] : [];
+    const diferentes = camposDeProva.flatMap(campo => {
       if (isDeepStrictEqual(r[campo], resultado[campo])) return [];
       const item = Array.isArray(r[campo]) && r[campo].findIndex((v, j) => !isDeepStrictEqual(v, resultado[campo][j]));
       const passo = typeof item === "number" && item >= 0 && (r[campo][item]?.passo ?? r[campo][item]?.[0]);
@@ -303,7 +309,7 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
     if (!ok) falhas++;
     console.log(`${ok ? "IGUAL    " : "DIFERENTE"} ${caso} assinatura ${assinatura} (ref ${r.assinatura})` +
       (primeira >= 0 ? ` — primeiro resumo diferente no passo ${Math.min(total, (primeira + 1) * K)}` : "") +
-      (diferentes.length ? ` — queda: ${diferentes.join(", ")}` : "") +
+      (diferentes.length ? ` — prova: ${diferentes.join(", ")}` : "") +
       (contadoresDiferentes.length ? ` — contadores: ${contadoresDiferentes.join(", ")}` : "") +
       (r.resumos.length !== resumos.length ? " — quantidade de resumos diferente" : ""));
   } else console.log(caso, assinatura, JSON.stringify(uso));
