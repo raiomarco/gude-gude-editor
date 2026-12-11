@@ -1,0 +1,6 @@
+{"alvo":"preparar-pista","caso":"cima4/bandeira-1","ponto":[4251.874,14128.843],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"6b2c5b8d"}
+{"alvo":"preparar-pista","caso":"cima4/bandeira-2","ponto":[-921.627,27769.609],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"4bc925b8"}
+{"alvo":"preparar-pista","caso":"cima4/bandeira-3","ponto":[-14048.26,41772.298],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"f70cda54"}
+{"alvo":"preparar-pista","caso":"tudo-caro/bandeira-1","ponto":[-12200,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"0267068a"}
+{"alvo":"preparar-pista","caso":"tudo-caro/bandeira-2","ponto":[-12000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"50fe3cae"}
+{"alvo":"preparar-pista","caso":"tudo-caro/bandeira-3","ponto":[-11000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"d564e140"}
