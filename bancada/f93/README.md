@@ -72,3 +72,15 @@ Os estados do passo 0 também coincidiram. A fita usa `Object.is` para comparar 
 A fita em Chromium abriu o Circuito Espacial após a confirmação do preparo no Worker. O pedido de abertura continha a semente e reutilizou a cópia já entregue. Em seguida, editou a pista duas vezes enquanto havia um callback ocioso pendente e abriu o Testar antes de soltá-lo. A abertura recebeu a pista da última edição, com 26 blocos, e o callback antigo não enviou a edição intermediária. Ao abortar o módulo do Worker, Testar e Recomeçar terminaram com o motor principal.
 
 [Mensagens do fluxo](evidencias/fluxo-unidade.log)
+
+## Pico de memória do snapshot
+
+Cada tomada de Node abriu 30 corridas com 1.000 bolinhas em um processo novo, alternando a ordem entre base e candidata. A tabela mostra a mediana do pico de RSS informado pelo sistema nas três tomadas de cada revisão por pista. O pico inclui o WASM do Rapier e seu alocador. A coluna de bytes mede diretamente a cópia vazia guardada.
+
+| Pista | Pico RSS base (MiB) | Pico RSS candidata (MiB) | Snapshot vazio (MiB) | Liberado ao limpar (MiB de ArrayBuffer) |
+| --- | ---: | ---: | ---: | ---: |
+| Maratona | 308,62 | 233,18 | 2,24 | 2,24 |
+| Tudo Caro | 379,29 | 319,54 | 3,85 | 3,85 |
+| Circuito Espacial | 127,98 | 127,09 | 0,00 | 0,00 |
+
+[Tomadas de memória](evidencias/memoria-unidade.log)
