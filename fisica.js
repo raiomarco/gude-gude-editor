@@ -272,7 +272,9 @@ function montarCelulas(sim) {
       linhas.get(by).push({ bx, base, zona: sim.grade.get(chave), piso: sim.gradeDosPisos?.get(chave) });
     }
   }
-  const valores = new Uint32Array(blocos.size * CELULAS_POR_BLOCO);
+  // O bit do piso deixa 15 bits para guardar o índice da zona + 1.
+  const TipoDaCelula = zonas.length <= 32767 ? Uint16Array : Uint32Array;
+  const valores = new TipoDaCelula(blocos.size * CELULAS_POR_BLOCO);
   const pisos = sim.pista.pisos, vazio = sim.gradeDosPisos ? 0 : 1;
   // 02/12: o piso e a zona costumam ser o mesmo polígono. Usam a mesma
   // conta no centro da célula, cada um com a lista da sua própria grade.
