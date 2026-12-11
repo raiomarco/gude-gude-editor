@@ -1,0 +1,25 @@
+base	pista	zonas	métrica	trios	base (MiB)	candidata (MiB)	ganho (MiB)	A/A (MiB)	ganhos > A/A
+base	cima4	866	bytes	3	41.223	24.734	16.489	0.000	3
+base	cima4	866	arrayBuffers	3	41.677	25.188	16.489	0.000	3
+base	cima4	866	rss	3	92.553	79.883	12.799	0.902	3
+base	cima4	866	picoRss	3	248.205	237.363	10.922	0.457	3
+base	tudo-caro	1446	bytes	3	17.363	10.418	6.945	0.000	3
+base	tudo-caro	1446	arrayBuffers	3	18.171	11.226	6.945	0.000	3
+base	tudo-caro	1446	rss	3	71.449	63.879	7.438	3.219	2
+base	tudo-caro	1446	picoRss	3	227.762	220.551	7.457	0.258	3
+fina	cima4	866	bytes	3	6.537	3.269	3.269	0.000	3
+fina	cima4	866	arrayBuffers	3	6.991	3.722	3.269	0.000	3
+fina	cima4	866	rss	3	68.307	65.188	1.904	2.664	0
+fina	cima4	866	picoRss	3	225.906	222.602	4.352	0.695	2
+fina	tudo-caro	1446	bytes	3	4.562	2.281	2.281	0.000	3
+fina	tudo-caro	1446	arrayBuffers	3	5.370	3.089	2.281	0.000	3
+fina	tudo-caro	1446	rss	3	57.076	58.855	-0.439	3.660	1
+fina	tudo-caro	1446	picoRss	3	218.326	215.547	2.641	0.633	2
+otim	cima4	866	bytes	3	6.537	3.269	3.269	0.000	3
+otim	cima4	866	arrayBuffers	3	6.991	3.722	3.269	0.000	3
+otim	cima4	866	rss	3	71.244	67.062	2.926	0.977	3
+otim	cima4	866	picoRss	3	197.391	193.766	2.607	0.879	2
+otim	tudo-caro	1446	bytes	3	4.562	2.281	2.281	0.000	3
+otim	tudo-caro	1446	arrayBuffers	3	5.370	3.085	2.281	0.000	3
+otim	tudo-caro	1446	rss	3	70.535	65.691	4.844	9.848	1
+otim	tudo-caro	1446	picoRss	3	216.557	211.953	4.967	7.188	2
