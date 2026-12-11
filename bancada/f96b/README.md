@@ -78,3 +78,9 @@ Nas 302 tomadas de controle desta rodada da F73, o hash exclusivo do quadro 33 d
 O readback do fork confirmou `otimizado-2.9` em `ad3970f` e `pages-2.9` em `100c702`. O GitHub Pages registrou `100c702` como o último build concluído. A página inicial, o README e `otimizado/index.html` servidos corresponderam byte a byte a esse commit.
 
 [Refs do fork](evidencias/publicacao-readback.tsv) · [Build do Pages](evidencias/pages-build-atual.json) · [Hashes do conteúdo servido](evidencias/pages-http-atual.tsv)
+
+### A mesma variante com outro motor
+
+A base `ad3970f` produziu o hash `06af7466…` do quadro 36 durante as tomadas extras em RTX **com** Worker. A pista, o viewport e o DPR eram os mesmos. Esse registro estabelece que a variante pode aparecer numa revisão sem preload. A prova de RGBA mantém a reprovação sem Worker porque a ocorrência veio de outro perfil.
+
+[Ocorrência na base com Worker](evidencias/f73-variante-36-perfil-worker.json)
