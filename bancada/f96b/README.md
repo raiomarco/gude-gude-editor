@@ -131,3 +131,9 @@ A R5 começou com tomadas extras em sequência. A partir da RTX com Worker, o ro
 ## Seis cortes do preload otimizado
 
 A nova rodada de `3096e50` contra `ad3970f` passou em 2.976/2.976 quadros e 32/32 aberturas. Foram 192 cortes, com RGBA aceito nos 16 perfis. As poses, a assinatura da física e a câmera efetiva coincidiram. A variante da Maratona em RTX, motor principal, DPR 2 e 2 ms reapareceu nas tomadas de controle desse perfil. [Tabela por raster, motor, DPR e custo](evidencias/cortes-preload-otim.tsv)
+
+## Reprovação do preload v2.9 na R5
+
+A R5 de `2112c42` contra `a174470` teve um hash fora do conjunto da base no arrasto de peça `editor/peca/9`, na RTX em DPR 1. O desvio foi no índice 6 da fita. O perfil carrega o adaptador de Worker e o caso de editor usa o motor principal. Os estados e a câmera efetiva coincidiram. As 302 tomadas da base geraram o mesmo hash nesse quadro.
+
+O hash da candidata, `9327f74af0be6ab8fbf3ae6c7001d9453036c4060c32f8e9daf1eeb640579533`, teve 0/302 ocorrências. O preload v2.9 reprovou pelo critério de RGBA. [Tomada, câmeras e frequências](evidencias/r5-preload-v29-reprovacao.json)

@@ -1,0 +1,208 @@
+{
+  "ambiente": {
+    "perfil": "rtx",
+    "dpr": 1,
+    "tipo": "perfil",
+    "base": "a174470d51e4f44d5e3caeb6bd2ff93d963ee6b9",
+    "canvas": "enabled",
+    "raster": "enabled",
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.85.2.0)",
+    "limite": "4294967296",
+    "cpus": "4-11",
+    "chromium": "159.0.8154.6",
+    "loteExtras": 3
+  },
+  "perfilWorker": true,
+  "prova": {
+    "perfil": "rtx",
+    "dpr": 1,
+    "tipo": "prova",
+    "caso": "editor/peca/9",
+    "nome": "integrada",
+    "sha": "2112c4250530c226040e4b2d25253b30aed52a77",
+    "worker": false,
+    "quadros": 20,
+    "variantes": [
+      {
+        "quadro": 6,
+        "candidata": "9327f74af0be6ab8fbf3ae6c7001d9453036c4060c32f8e9daf1eeb640579533",
+        "frequencias": {
+          "b9c3d27161b3b4a243f440b97c780ed67d8151a8c23c622bc67e69965c471d89": 302
+        }
+      }
+    ],
+    "falta": [
+      6
+    ],
+    "controles": [
+      [
+        "899012098830077f09cf5d750f894e815d4b0f2166e7031f39b5ff20860d59a3",
+        "365eff29ae85b6b7db850fadefd6fb4c3a8bc8e3a1f558cf85e722fd01d70695",
+        "6cd9c5c49cadfbac0287fd0b7101df3f0cc51261b16165d541e39290bb537c09",
+        "071268448ca933d45eb1c45edabe411bd9324f52460b54497f5c4c832138b62e",
+        "40c86acf38f189a1fe6a7b84b3f2ef4d3895d1aa30111b5a9e545feb166cba52",
+        "8e8365116b78c33895c1c1720ed050b67d156d7ae08e9debaaaaa22d8b491385",
+        "b9c3d27161b3b4a243f440b97c780ed67d8151a8c23c622bc67e69965c471d89",
+        "76e51383f4261688343bee190ed36a2ea9f3a63604610c87c7e446b884432cc2",
+        "590dbeb9bae0db4bb6a9ebd7ff9acc80f8ccf6cdc66abe69f44427545f6cf536",
+        "f2535cc412eca2ed9eb590929ecfbb8a0bbc12488f2fc6139248d5198470c8b7",
+        "50f74906939f2d9e266033c5b5e7c73d33948be13ef254f24fa2a8e97aaef2ff",
+        "666062350a987a51fb623a5ca9fbdc7810fc3cca690206f1bf2b56db65a0fa4a",
+        "e6d264e2ca80e420bb44cf79a36abf691da33fecf8ac6806ab12462172d6163b",
+        "693800f447ddcd6894497bca89132887f76a69e68c316c9e5ffed4e0587e4317",
+        "66e6e091bc84d85acc4f6c5488ed5c98b5f9d76419a8d7c8b4897b8398ee49df",
+        "9423a2e005482f0e890650bc6767dd2cc70d30676e45e7d0f7d4e9297f7e29c9",
+        "ac00468ea2a4d0459d97776b121b9844792ba12a4f2b119ca098bbce633bcb19",
+        "1ff459c3de72cca6371ea1ae0fd57cd997921465150b555f1ad05f36c092db4c",
+        "36cceb7c4b8a81d5bce9bbc722bd34d3144bfba7f1fb97b39bc9cf6335e74a79",
+        "96f22bfeae6ef5abb97618d02607f983d65ed6b73b716af55eb0bda231a12628"
+      ],
+      [
+        "899012098830077f09cf5d750f894e815d4b0f2166e7031f39b5ff20860d59a3",
+        "365eff29ae85b6b7db850fadefd6fb4c3a8bc8e3a1f558cf85e722fd01d70695",
+        "6cd9c5c49cadfbac0287fd0b7101df3f0cc51261b16165d541e39290bb537c09",
+        "071268448ca933d45eb1c45edabe411bd9324f52460b54497f5c4c832138b62e",
+        "40c86acf38f189a1fe6a7b84b3f2ef4d3895d1aa30111b5a9e545feb166cba52",
+        "8e8365116b78c33895c1c1720ed050b67d156d7ae08e9debaaaaa22d8b491385",
+        "b9c3d27161b3b4a243f440b97c780ed67d8151a8c23c622bc67e69965c471d89",
+        "76e51383f4261688343bee190ed36a2ea9f3a63604610c87c7e446b884432cc2",
+        "590dbeb9bae0db4bb6a9ebd7ff9acc80f8ccf6cdc66abe69f44427545f6cf536",
+        "f2535cc412eca2ed9eb590929ecfbb8a0bbc12488f2fc6139248d5198470c8b7",
+        "50f74906939f2d9e266033c5b5e7c73d33948be13ef254f24fa2a8e97aaef2ff",
+        "666062350a987a51fb623a5ca9fbdc7810fc3cca690206f1bf2b56db65a0fa4a",
+        "e6d264e2ca80e420bb44cf79a36abf691da33fecf8ac6806ab12462172d6163b",
+        "693800f447ddcd6894497bca89132887f76a69e68c316c9e5ffed4e0587e4317",
+        "66e6e091bc84d85acc4f6c5488ed5c98b5f9d76419a8d7c8b4897b8398ee49df",
+        "9423a2e005482f0e890650bc6767dd2cc70d30676e45e7d0f7d4e9297f7e29c9",
+        "ac00468ea2a4d0459d97776b121b9844792ba12a4f2b119ca098bbce633bcb19",
+        "1ff459c3de72cca6371ea1ae0fd57cd997921465150b555f1ad05f36c092db4c",
+        "36cceb7c4b8a81d5bce9bbc722bd34d3144bfba7f1fb97b39bc9cf6335e74a79",
+        "96f22bfeae6ef5abb97618d02607f983d65ed6b73b716af55eb0bda231a12628"
+      ]
+    ],
+    "candidata": [
+      "899012098830077f09cf5d750f894e815d4b0f2166e7031f39b5ff20860d59a3",
+      "365eff29ae85b6b7db850fadefd6fb4c3a8bc8e3a1f558cf85e722fd01d70695",
+      "6cd9c5c49cadfbac0287fd0b7101df3f0cc51261b16165d541e39290bb537c09",
+      "071268448ca933d45eb1c45edabe411bd9324f52460b54497f5c4c832138b62e",
+      "40c86acf38f189a1fe6a7b84b3f2ef4d3895d1aa30111b5a9e545feb166cba52",
+      "8e8365116b78c33895c1c1720ed050b67d156d7ae08e9debaaaaa22d8b491385",
+      "9327f74af0be6ab8fbf3ae6c7001d9453036c4060c32f8e9daf1eeb640579533",
+      "76e51383f4261688343bee190ed36a2ea9f3a63604610c87c7e446b884432cc2",
+      "590dbeb9bae0db4bb6a9ebd7ff9acc80f8ccf6cdc66abe69f44427545f6cf536",
+      "f2535cc412eca2ed9eb590929ecfbb8a0bbc12488f2fc6139248d5198470c8b7",
+      "50f74906939f2d9e266033c5b5e7c73d33948be13ef254f24fa2a8e97aaef2ff",
+      "666062350a987a51fb623a5ca9fbdc7810fc3cca690206f1bf2b56db65a0fa4a",
+      "e6d264e2ca80e420bb44cf79a36abf691da33fecf8ac6806ab12462172d6163b",
+      "693800f447ddcd6894497bca89132887f76a69e68c316c9e5ffed4e0587e4317",
+      "66e6e091bc84d85acc4f6c5488ed5c98b5f9d76419a8d7c8b4897b8398ee49df",
+      "9423a2e005482f0e890650bc6767dd2cc70d30676e45e7d0f7d4e9297f7e29c9",
+      "ac00468ea2a4d0459d97776b121b9844792ba12a4f2b119ca098bbce633bcb19",
+      "1ff459c3de72cca6371ea1ae0fd57cd997921465150b555f1ad05f36c092db4c",
+      "36cceb7c4b8a81d5bce9bbc722bd34d3144bfba7f1fb97b39bc9cf6335e74a79",
+      "96f22bfeae6ef5abb97618d02607f983d65ed6b73b716af55eb0bda231a12628"
+    ],
+    "cameras": [
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ],
+      [
+        6301.705627484772,
+        9438.388603657026,
+        0.02
+      ]
+    ]
+  }
+}
