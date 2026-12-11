@@ -136,12 +136,12 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
     esperarAcao() {
       return pendente?.pronto;
     },
-    fechar() {
+    fechar(sair = false) {
       if (estado.atual?.rodada !== rodada) return;
       estado.atual = null;
       encerrar();
       resolver();
-      worker.postMessage({ acao: "liberar", rodada });
+      worker.postMessage({ acao: "liberar", rodada, sair });
     },
   };
   function encerrar() {

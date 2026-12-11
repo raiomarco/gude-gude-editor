@@ -23,7 +23,7 @@ import { abrirEditor, caminhosDaPista, tracoDeParedesNaFaixa, desenharCanhaoSimp
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
-import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo, prepararPista } from "./fisica.js";
+import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacaoDoTeste, largar, liberar, limparMundoVazioDoTeste, lugaresNoCheckpoint, passo, prepararPista } from "./fisica.js";
 import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharBotoesEPortasSimples, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { usaRasterDeCobertura } from "./raster.js";
 import { CORES } from "./bolinhas.js";
@@ -251,11 +251,11 @@ async function recomecar(manterCamera = false) {
   try { montarSimulacaoDoTeste(manterCamera); }
   catch (e) { mostrarErroDoTeste(e, "montar a pista"); }
 }
-function fecharMotorDoTeste() {
+function fecharMotorDoTeste(sair = false) {
   if (!teste.motor) return;
   const motor = teste.motor;
   teste.motor = teste.sim = null;
-  motor.fechar();
+  motor.fechar(sair);
 }
 async function recomecarNoWorker(manterCamera, vez) {
   $("teste-largar").disabled = true;
@@ -296,7 +296,7 @@ function opcoesDaSimulacaoDoTeste() {
 function montarSimulacaoDoTeste(manterCamera) {
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   const opcoes = opcoesDaSimulacaoDoTeste();
-  const sim = criarSimulacao(RAPIER, teste.pista, opcoes);
+  const sim = criarSimulacaoDoTeste(RAPIER, teste.pista, opcoes);
   mostrarSimulacaoDoTeste(sim, opcoes.lugares, manterCamera);
 }
 function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
@@ -315,7 +315,8 @@ function sairDoTeste() {
   cancelAnimationFrame(teste.quadro);
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
   teste.quadro = teste.quadroPendente = null;
-  fecharMotorDoTeste();
+  fecharMotorDoTeste(true);
+  limparMundoVazioDoTeste();
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   situacaoDoTeste("");
   $("teste-externo").hidden = true;

@@ -1,6 +1,6 @@
 // A página escolhe o passo visível. O Worker guarda o mundo real e pode
 // calcular passos futuros entre quadros.
-import { assinatura, criarSimulacao, derrubarBlocos, DURACAO_DO_QUIQUE, largar, liberar, passo } from "./fisica.js";
+import { assinatura, criarSimulacao, criarSimulacaoDoTeste, derrubarBlocos, DURACAO_DO_QUIQUE, largar, liberar, limparMundoVazioDoTeste, passo } from "./fisica.js";
 
 const PASSO_DO_MARCO_ATIVO = 6, PASSO_DO_MARCO_OCIOSO = 12;
 const LISTAS_SIM = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino", "portadas", "batidas"];
@@ -203,7 +203,7 @@ self.onmessage = async ({ data: m }) => {
       if (sim) liberar(sim);
       for (const lista of Object.keys(enviados)) enviados[lista] = 0;
       revisao = 0; ateAlvo = 0; acoes = []; marcos = []; marcoPendente = false; temRecuo = false;
-      sim = criarSimulacao(rapier, pista, m.opcoes);
+      sim = criarSimulacaoDoTeste(rapier, pista, m.opcoes);
       retrato("pronto", m.enviarGrade);
       return;
     }
@@ -212,6 +212,7 @@ self.onmessage = async ({ data: m }) => {
       pedido = null; ateAlvo = 0; marcos = []; marcoPendente = false;
       if (sim) liberar(sim);
       sim = null;
+      if (m.sair) limparMundoVazioDoTeste();
     } else if (m.acao === "produzir" && sim && m.revisao === revisao) {
       ateAlvo = Math.max(ateAlvo, m.ate);
       agendarPasso();
