@@ -23,7 +23,7 @@ import { abrirEditor, caminhosDaPista, tracoDeParedesNaFaixa, desenharCanhaoSimp
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { PISTAS_OFICIAIS, chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
-import { PASSO, RAIO, assinatura, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
+import { PASSO, RAIO, assinatura, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo, prepararPista } from "./fisica.js";
 import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharBotoesEPortasSimples, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { usaRasterDeCobertura } from "./raster.js";
 import { CORES } from "./bolinhas.js";
@@ -289,7 +289,9 @@ function opcoesDaSimulacaoDoTeste() {
   if (noCheckpoint()) { if (!campo.disabled) campo.dataset.antes = campo.value; campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true; }
   else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
   const semente = demo?.semente ?? (100000000 + Math.floor(Math.random() * 4194967295));
-  const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
+  const lugares = noCheckpoint()
+    ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], quantas, prepararPista(teste.pista))
+    : null;
   return { quantas, semente, lugares };
 }
 function montarSimulacaoDoTeste(manterCamera) {
