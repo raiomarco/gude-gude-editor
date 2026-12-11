@@ -126,4 +126,8 @@ A R5 começou com tomadas extras em sequência. A partir da RTX com Worker, o ro
 
 ## R5 do preload otimizado
 
-`3096e50` igualou `ad3970f` em 240/240 casos e 5.920/5.920 quadros nos 16 perfis. Na RTX, a base reproduziu as cinco variantes contadas no conjunto de hashes. Em software o A/A foi exato e todos os quadros das candidatas coincidiram com a base. [Tabela e contagem por perfil](evidencias/r5-preload-otim.tsv)
+`3096e50` igualou `ad3970f` em 240/240 casos e 5.920/5.920 quadros nos 16 perfis. Na RTX, a base reproduziu as cinco variantes contadas no conjunto de hashes. Em software o A/A foi exato e todos os quadros da candidata coincidiram com a base. [Tabela e contagem por perfil](evidencias/r5-preload-otim.tsv)
+
+## Seis cortes do preload otimizado
+
+A nova rodada de `3096e50` contra `ad3970f` passou em 2.976/2.976 quadros e 32/32 aberturas. Foram 192 cortes, com RGBA aceito nos 16 perfis. As poses, a assinatura da física e a câmera efetiva coincidiram. A variante da Maratona em RTX, motor principal, DPR 2 e 2 ms reapareceu nas tomadas de controle desse perfil. [Tabela por raster, motor, DPR e custo](evidencias/cortes-preload-otim.tsv)
