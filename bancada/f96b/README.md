@@ -158,3 +158,11 @@ Cada candidata passou em 2.976/2.976 quadros, 32 aberturas e 192 cortes, em RTX 
 ## Seis cortes da grade esparsa v2.9
 
 `83939d1` contra `63ac6c3` passou em 2.976/2.976 quadros, nas 32 aberturas e nos 192 cortes. As duas grades v2.9 passaram na R5 e nos seis cortes, incluindo RTX, software, DPR 1 e 2, motor principal e Worker de bancada. Nenhum hash ficou exclusivo dessas grades nas baterias pedidas. [Tabela da grade esparsa](evidencias/cortes-grade-fina.tsv) · [Saída das unidades](evidencias/unidades-matriz.tsv)
+
+## Base perturbada no caso da Maratona
+
+A prova usa `ad3970f` na RTX, com a cena da F73 em 1920 × 1080, DPR 2 e seus cortes. As quatro perturbações são atraso de 40 ou 80 ms por subrecurso, Chromium nos CPUs 16–23 em lugar dos 4–11 e injeção no servidor das 13 linhas de preload no HTML da base. O HTML com overlay coincide byte a byte com o de `3096e50`. Os módulos vêm de `ad3970f`. A meta tem limite de 300 tomadas por perturbação, dividido entre os dois motores.
+
+Cada rodada confirma a câmera contra a execução histórica da F73. Os controles fixam o mesmo relógio, as mesmas poses e assinaturas e a mesma agenda de cortes. O roteiro executa todos os quadros até o 36 sem mudar os desenhos, leituras de RGBA ou passos anteriores. Toda tomada que encontra um dos três hashes segue até o quadro 90, assim como a primeira referência de cada rodada. As novas aberturas usam até dois contextos no mesmo Chromium em janela Xvfb, com o mesmo limite de memória.
+
+No piloto, 40 ms por subrecurso com Worker produziu duas ocorrências do hash procurado no quadro 36 em cinco tomadas. O piloto do preload injetado sem Worker produziu zero ocorrências dos três hashes em cinco tomadas. [Piloto](evidencias/perturbacoes-piloto.tsv) · [Roteiro](roteiros/medir-perturbar.mjs)
