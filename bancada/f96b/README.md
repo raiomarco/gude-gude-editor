@@ -174,3 +174,17 @@ A primeira etapa fechou com 30 tomadas por combinação de perturbação e motor
 O preload injetado encerrou 300 tomadas. O quadro 36 apareceu 1/150 vezes no motor principal e 66/150 no Worker. Os quadros 33 e 35 ficaram em 0/150 nos dois motores. [Motor principal](evidencias/p-ampliada-preload-w0.jsonl.gz) · [Worker](evidencias/p-ampliada-preload-w1.jsonl.gz)
 
 A troca de afinidade do Chromium para os CPUs 16–23 fechou 300 tomadas com o HTML nativo. A variante do quadro 36 apareceu 73/150 vezes no Worker. No motor principal, os três hashes ficaram em 0/150. Os quadros 33 e 35 também ficaram em 0/150 no Worker. [Motor principal](evidencias/p-ampliada-cpu-w0.jsonl.gz) · [Worker](evidencias/p-ampliada-cpu-w1.jsonl.gz)
+
+## Encerramento com a v2.95
+
+A liderança encerrou a F96b após o lançamento da v2.95, `b340a53`. A última unidade fechou o lote em andamento da base com 40 ms sem Worker, que somou 139 tomadas contando a etapa inicial. O total validado foi de 829 tomadas nas quatro perturbações.
+
+| Quadro | Ocorrências do hash procurado |
+| --- | ---: |
+| 33 | 0/829 |
+| 35 | 0/829 |
+| 36 | 159/829 |
+
+O quadro 36 apareceu em 7/469 tomadas sem Worker e 152/360 com Worker. A campanha terminou durante a ampliação dos atrasos, e os totais por perfil estão na tabela de encerramento. Os resultados da F96b descrevem a v2.9. A questão sobre as perturbações de tempo segue para a rodada da v2.95.
+
+O readback final confirmou `otimizado-2.9` em `ad3970f` e `pages-2.9` em `100c702`. [Frequências ao encerrar](evidencias/perturbacoes-encerramento.tsv) · [Unidades da prova](evidencias/perturbacoes-unidades.tsv) · [Refs publicadas](evidencias/publicacao-readback-final.tsv)

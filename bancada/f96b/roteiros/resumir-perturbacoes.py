@@ -5,6 +5,7 @@ from pathlib import Path
 from sys import argv
 
 logs = Path(argv[1])
+incluir_parciais = "--parcial" in argv[2:]
 alvos = {
     "33": "8a2d5e240c9e210fa3cc432788e2132954100fb1fe6356d71bbf6b618e28c417",
     "35": "e61dda097c74ce53917b5e19f8ec7e38b91b468722a6bea3fbed7b73400fb811",
@@ -26,9 +27,12 @@ for caminho in sorted(logs.glob("p-*.jsonl*")):
     abrir = abrir_gzip if caminho.suffix == ".gz" else open
     with abrir(caminho, "rt") as arq:
         dados = [loads(linha) for linha in arq]
-    if not dados or dados[-1]["tipo"] != "resumo-perturbacao":
+    if len(dados) < 2:
         continue
-    ambiente, metadados, *registros, resumo = dados
+    resumo = dados[-1] if dados[-1]["tipo"] == "resumo-perturbacao" else None
+    if resumo is None and not incluir_parciais:
+        continue
+    ambiente, metadados, *registros = dados[:-1] if resumo else dados
     tratamento, worker = metadados["tratamento"], metadados["worker"]
     chave = tratamento, worker
     cpus = "16-23" if tratamento == "cpu" else "4-11"
@@ -39,12 +43,14 @@ for caminho in sorted(logs.glob("p-*.jsonl*")):
     assert metadados["caso"] == caso and metadados["atraso"] == atraso
     assert metadados["overlay"] == (tratamento == "preload")
     assert metadados["html"] == html[metadados["overlay"]]
-    if atraso:
-        atrasos_medianos[chave].append(resumo["atrasoObservado"]["mediana"])
-    else:
-        assert resumo["atrasoObservado"] is None
+    if resumo:
+        if atraso:
+            atrasos_medianos[chave].append(resumo["atrasoObservado"]["mediana"])
+        else:
+            assert resumo["atrasoObservado"] is None
     validos = [r for r in registros if r["tipo"] == "perturbada"]
-    assert {r["ordem"] for r in validos} == set(range(1, resumo["feitas"] + 1))
+    assert [r["ordem"] for r in validos] == list(range(1, len(validos) + 1))
+    assert len(validos) <= metadados["limite"]
     assert all(r["tratamento"] == tratamento and r["worker"] == worker for r in validos)
     assert all(r["quadros"] in (36, 90) for r in validos)
     frequencias = Counter()
@@ -56,8 +62,10 @@ for caminho in sorted(logs.glob("p-*.jsonl*")):
             matches.add((chave, i))
             if r["quadros"] == 90:
                 completos.add((chave, i))
-    assert all(resumo["ocorrencias"][i] == frequencias[i] for i in alvos)
-    tomadas[chave] += resumo["feitas"]
+    if resumo:
+        assert resumo["feitas"] == len(validos)
+        assert all(resumo["ocorrencias"][i] == frequencias[i] for i in alvos)
+    tomadas[chave] += len(validos)
     contagens[chave].update(frequencias)
 
 assert matches <= completos
