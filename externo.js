@@ -165,6 +165,17 @@ const querWorker = new URLSearchParams(location.search).get("worker") === "1" &&
 const BOLINHAS_NO_CHECKPOINT = 30;
 const noCheckpoint = () => teste.comeco >= 0 && !!(teste.checkpoints || [])[teste.comeco];   // (comeco: -1 = Início; 0, 1, 2 = o checkpoint)
 let chaveDaPistaDoTeste = null;
+async function aoPrepararTeste(montagem, revisaoAtual) {
+  if (!querWorker || teste.workerIndisponivel) return;
+  try {
+    const { prepararPistaNoWorker } = await import("./teste-no-worker.js");
+    if (!revisaoAtual() || teste.workerIndisponivel) return;
+    const pista = montagem.chave === chaveDaPistaDoTeste ? teste.pista : montagem.analise.pista;
+    prepararPistaNoWorker(pista);
+  } catch {
+    // O Testar ainda pode abrir o Worker ou acionar o fallback habitual.
+  }
+}
 function aoTestar(def, aoVoltar, montada) {
   if (typeof globalThis.WebAssembly?.instantiate !== "function")
     return "O navegador está sem WebAssembly. Para testar, abra o editor no Chrome ou no Safari.";
@@ -823,6 +834,6 @@ window.addEventListener("popstate", () => {
   if (!$("ed-construcao").hidden) { $("ed-sair").click(); ficar(); return; }
   history.back();   // (no começo: sai do site de verdade)
 });
-abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gerarCodigo, aoPedirNomes: pedirNomes, aoTestar, aoSair: () => {} });
+abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gerarCodigo, aoPedirNomes: pedirNomes, aoTestar, aoPrepararTeste, aoSair: () => {} });
 // fechar a página com mudança sem código gerado: o navegador pergunta antes
 window.addEventListener("beforeunload", (e) => { if (temMudancaSemCodigo()) { e.preventDefault(); e.returnValue = ""; } });

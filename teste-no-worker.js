@@ -93,6 +93,16 @@ function abrirSessao() {
   return estado;
 }
 
+export function prepararPistaNoWorker(pista) {
+  const estado = sessao ??= abrirSessao();
+  if (estado.atual || estado.pista === pista) return;
+  try {
+    estado.worker.postMessage({ acao: "preparar", pista });
+    estado.pista = pista;
+    estado.grade = undefined;
+  } catch (erro) { estado.falhou(String(erro)); }
+}
+
 export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
   const estado = sessao ??= abrirSessao();
   const { worker } = estado, rodada = ++estado.rodada;
