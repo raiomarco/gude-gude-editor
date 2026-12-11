@@ -95,3 +95,11 @@ A fita da F85 compara `ad3970f` e `5962194` com a câmera efetivamente usada em 
 | SwiftShader | 744/744 | 744/744 | 96 |
 
 [Resumo por raster, Worker e custo](evidencias/cortes-resumo.txt)
+
+## F73 na RTX
+
+Os quatro perfis RTX fecharam 160 aberturas e 13.200/13.200 quadros. Cada perfil cobriu os cinco tamanhos, a Maratona e Tudo Caro, com e sem cortes, em DPR 1 e 2. Os casos e as contagens coincidiram com a matriz `c31d9cb`.
+
+Na Maratona em 1.280 × 720, DPR 1, Worker e custo de 9 ms, os três primeiros quadros de porteira da candidata saíram do conjunto inicial. As câmeras, poses, física e agenda de cortes coincidiram. A 92ª tomada extra de `5962194` reproduziu os três hashes. Em cada um desses quadros, o hash comum apareceu 93 vezes e o hash da candidata apareceu uma vez. Os demais quadros da tomada foram iguais. As comparações com e sem Worker usaram contextos independentes. Depois da primeira série, o roteiro rodou até dois casos por vez sob o mesmo escopo de Chromium e manteve a ordem base, A/A e candidata dentro de cada caso.
+
+[Hashes e frequências](evidencias/f73-rtx-variantes.jsonl) · [Tomadas RTX com Worker e custo de 9 ms](evidencias/f73-rtx-w1-9.jsonl.gz)
