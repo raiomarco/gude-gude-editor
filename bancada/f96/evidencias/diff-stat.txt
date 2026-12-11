@@ -1,0 +1,20 @@
+2112c4250530c226040e4b2d25253b30aed52a77 a174470d51e4f44d5e3caeb6bd2ff93d963ee6b9 Antecipar os módulos estáticos do editor
+
+ index.html | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+3096e5015d67b40df6ef0fe056374746b6c5a28e ad3970fbfad830a624c7cbb2f41cfcb91eff49da Antecipar os módulos estáticos do editor
+
+ index.html | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+c8f44aea7733666117319baf3e7db30842537ce5 a174470d51e4f44d5e3caeb6bd2ff93d963ee6b9 Guardar células da grade em 16 bits quando couberem
+
+ fisica.js | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+83939d16d36a86a68be95535be09a204e61f4180 63ac6c3fce4909639f32aad0d0e1b69a95218aa5 Guardar células da grade em 16 bits quando couberem
+
+ fisica.js | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+609548d335fd418ef7717ea38d4e247c8ca41a44 ad3970fbfad830a624c7cbb2f41cfcb91eff49da Guardar células da grade em 16 bits quando couberem
+
+ fisica.js | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
