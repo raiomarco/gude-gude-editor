@@ -109,3 +109,9 @@ Na Maratona em 1.280 × 720, DPR 1, Worker e custo de 9 ms, os três primeiros q
 Os quatro perfis em software fecharam 160 aberturas e 13.200/13.200 quadros, com A/A exato. O total dos dois rasters foi de 320 aberturas e 26.400 quadros de corrida. O roteiro conferiu câmera efetiva, estado, poses, agenda de cortes e o conjunto RGBA da base, com os cinco tamanhos e os 40 casos esperados por combinação de raster, Worker e custo.
 
 [Resumo da matriz completa](evidencias/f73-resumo.txt)
+
+## R5
+
+A bateria passou 5.920/5.920 quadros. Foram 15 casos e 370 quadros por combinação de raster, DPR, Worker e custo. As cenas com motor Worker testam sua passagem de quadros. As cenas de editor e as simulações diretas da bancada são executadas também na página com a opção Worker ligada. A prova conferiu câmera efetiva, estado e RGBA. Os hashes variáveis de cada controle ficam nos JSONL da tomada correspondente.
+
+[Resumo R5](evidencias/r5-resumo.txt)
