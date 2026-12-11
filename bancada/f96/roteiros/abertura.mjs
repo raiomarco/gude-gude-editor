@@ -26,7 +26,11 @@ const servidor = createServer(async (req, res) => {
   try {
     const bytes = await readFile(new URL(estado.lado + "/" + arquivo, import.meta.url));
     if (arquivo !== "index.html" && estado.atraso) await new Promise(ok => setTimeout(ok, estado.atraso));
-    res.writeHead(200, { "Content-Type": tipos[extname(arquivo)] ?? "application/octet-stream" }).end(bytes);
+    res.writeHead(200, {
+      "Content-Type": tipos[extname(arquivo)] ?? "application/octet-stream",
+      "Content-Length": bytes.length,
+      "Connection": medir ? "close" : "keep-alive",
+    }).end(bytes);
   } catch (e) {
     estado.erros.push([arquivo, e.code]);
     res.writeHead(404).end();
@@ -44,8 +48,12 @@ async function tomada(lado, atraso, dpr, testar = false) {
   const contexto = await navegador.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: dpr });
   try {
     const pagina = await contexto.newPage();
-    const erros = [];
+    const erros = [], falhasRede = [];
     pagina.on("pageerror", e => erros.push(e.message));
+    pagina.on("requestfailed", req => falhasRede.push([new URL(req.url()).pathname, req.failure()?.errorText]));
+    pagina.on("response", res => {
+      if (!res.ok()) falhasRede.push([new URL(res.url()).pathname, res.status()]);
+    });
     await pagina.addInitScript(({medir, botao}) => {
       const fillRect = CanvasRenderingContext2D.prototype.fillRect;
       CanvasRenderingContext2D.prototype.fillRect = function(x, y, w, h) {
@@ -58,7 +66,9 @@ async function tomada(lado, atraso, dpr, testar = false) {
         return retorno;
       };
       if (medir) document.addEventListener("DOMContentLoaded", () => {
-        requestAnimationFrame(() => document.querySelector(botao).click());
+        const nova = document.querySelector(botao);
+        if (!nova) throw Error("Nova pista ausente no DOMContentLoaded");
+        nova.click();
       }, {once: true});
     }, {medir, botao});
     await pagina.goto(`${url}/${id}/index.html`, { waitUntil: "domcontentloaded" });
@@ -68,7 +78,21 @@ async function tomada(lado, atraso, dpr, testar = false) {
       hashes.push(await rgba(pagina, dpr));
       await pagina.locator(botao).click();
     }
-    await pagina.waitForFunction(() => Number.isFinite(window.f96PrimeiroQuadro));
+    try {
+      await pagina.waitForFunction(() => Number.isFinite(window.f96PrimeiroQuadro), null,
+        {polling: 20, timeout: 10000});
+    } catch (causa) {
+      const dom = await pagina.evaluate(() => ({
+        click: document.querySelector("#ed-lista").hidden,
+        editor: !document.querySelector("#ed-construcao").hidden,
+        tela: [document.querySelector("#ed-tela").width, document.querySelector("#ed-tela").height],
+        visivel: document.visibilityState
+      }));
+      const dados = {lado, atraso, dpr, erros, falhasRede, dom, pedidos: estado.pedidos};
+      const erro = new Error(JSON.stringify(dados), {cause: causa});
+      if (falhasRede.length && !dom.editor) erro.transporte = dados;
+      throw erro;
+    }
     if (!medir) {
       await pagina.evaluate(() => document.fonts.ready);
       hashes.push(await rgba(pagina, dpr));
@@ -129,9 +153,17 @@ try {
       for (const atraso of [0, 40, 80]) {
         for (let par = 0; par < Number(quantidade); par++) {
           const ordem = par % 2 ? [candidata, base, base] : [base, base, candidata];
-          const tomadas = [];
-          for (const lado of ordem) tomadas.push(await tomada(lado, atraso, 1));
-          emitir({base, atraso, par, tomadas});
+          for (let tentativa = 1; ; tentativa++) {
+            try {
+              const tomadas = [];
+              for (const lado of ordem) tomadas.push(await tomada(lado, atraso, 1));
+              emitir({base, atraso, par, tomadas});
+              break;
+            } catch (erro) {
+              if (!erro.transporte || tentativa >= 3) throw erro;
+              emitir({tipo: "transporte", tentativa, caso: {base, atraso, par}, ...erro.transporte});
+            }
+          }
         }
       }
     }

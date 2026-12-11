@@ -60,15 +60,15 @@ if etapa in ("memoria", "limite"):
         trios[revisoes.get(lado, lado), dado["pista"], dado["zonas"], dado["tomada"]].append(dado)
     grupos = defaultdict(list)
     if etapa == "limite":
-        print("base\tzonas\ttipo da base\ttipo da candidata\túltimo valor\tSHA-256 canônico")
+        print("base\tzonas\ttipo da base\ttipo da candidata\túltimo valor\tSHA-256 canônico\tcorrida de 300 passos")
     for (base, pista, zonas, tomada), dados in trios.items():
         a = [d for d in dados if d["lado"] == base]
         b = next(d for d in dados if d["lado"] != base)
         assert len(a) == (1 if etapa == "limite" else 2)
         assert all(b["hash"] == d["hash"] and b["celulas"] == d["celulas"] for d in a), (base, pista, zonas, tomada)
         if etapa == "limite":
-            assert a[0]["ultimo"] == b["ultimo"]
-            print(base, zonas, a[0]["indices"], b["indices"], b["ultimo"], b["hash"], sep="\t")
+            assert a[0]["ultimo"] == b["ultimo"] and a[0]["corrida"] == b["corrida"]
+            print(base, zonas, a[0]["indices"], b["indices"], b["ultimo"], b["hash"], b["corrida"], sep="\t")
         else:
             grupos[base, pista, zonas].append((a, b))
     if etapa == "limite":
