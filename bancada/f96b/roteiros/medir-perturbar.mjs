@@ -14,11 +14,14 @@ const atraso = Number(process.env.F96B_ATRASO ?? 0);
 const limite = Number(process.env.F96B_REPETICOES ?? 300);
 const tamanhoLote = Number(process.env.F96B_LOTE ?? 2);
 const worker = process.env.F93_WORKER === "1";
+const enxugar = process.env.F96B_ENXUGAR === "1";
+const confirmados = new Set((process.env.F96B_JA_CONFIRMADOS ?? "").split(",").filter(Boolean).map(Number));
 const alvos = new Map([
   [33, "8a2d5e240c9e210fa3cc432788e2132954100fb1fe6356d71bbf6b618e28c417"],
   [35, "e61dda097c74ce53917b5e19f8ec7e38b91b468722a6bea3fbed7b73400fb811"],
   [36, "06af7466b4fc3a570fc1e23f03db1cd1aa7898a08272ff77109477f0353b87c9"],
 ]);
+assert([...confirmados].every(i => alvos.has(i)));
 const cortesEsperados = [{ id: 279, passo: 9 }, { id: 278, passo: 24 }, { id: 241, passo: 40 }, { id: 277, passo: 95 }];
 const overlay = tratamento === "preload";
 assert(["controle", "rede40", "rede80", "cpu", "preload"].includes(tratamento));
@@ -117,7 +120,8 @@ async function emPagina(browser, completo = false) {
     const cdp = await context.newCDPSession(pagina);
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
     const tomada = await pagina.evaluate(provar, { ...caso, worker, corteOcupado: true,
-      limitePrefixo: completo ? null : 36, alvos: [...alvos] });
+      limitePrefixo: completo ? null : 36,
+      alvos: [...alvos].filter(([i]) => !enxugar || !confirmados.has(i)) });
     assert.deepEqual(erros, []);
     return tomada;
   } finally {
@@ -147,6 +151,7 @@ try {
   emitir({ tipo: "ambiente", canvas, raster, renderer, memory, base, cpus: afinidade[1],
     chromium: browser.version(), node: process.version, data: new Date().toISOString() });
   emitir({ tipo: "tratamento", caso, tratamento, atraso, overlay, worker, limite, tamanhoLote,
+    enxugar, confirmadosAntes: [...confirmados],
     base: execFileSync("git", ["rev-parse", base], { encoding: "utf8" }).trim(),
     html: execFileSync("git", ["rev-parse", (overlay ? "3096e50" : base) + ":index.html"], { encoding: "utf8" }).trim() });
 
@@ -171,7 +176,8 @@ try {
       return [i, atual];
     }));
     const bateu = [...alvos].filter(([i, esperado]) => hashes[i] === esperado).map(([i]) => i);
-    assert(!bateu.length || quadros.length === estado.length);
+    assert(!bateu.some(i => !enxugar || !confirmados.has(i)) || quadros.length === estado.length);
+    if (enxugar) bateu.forEach(i => confirmados.add(i));
     emitir({ tipo: "perturbada", ordem, tratamento, worker, hashes, bateu, quadros: quadros.length, cortes,
       checagens: Object.fromEntries([...alvos].map(([i]) => {
         const q = quadros[i - 1];

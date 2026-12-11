@@ -18,6 +18,8 @@ contagens = defaultdict(Counter)
 tomadas = Counter()
 referencias = {}
 atrasos_medianos = defaultdict(list)
+matches = set()
+completos = set()
 caso = {"pista": "cima4", "queda": True, "dpr": 2, "nome": "cima4-queda-2", "w": 1920, "h": 1080}
 
 for caminho in sorted(logs.glob("p-*.jsonl*")):
@@ -44,15 +46,21 @@ for caminho in sorted(logs.glob("p-*.jsonl*")):
     validos = [r for r in registros if r["tipo"] == "perturbada"]
     assert {r["ordem"] for r in validos} == set(range(1, resumo["feitas"] + 1))
     assert all(r["tratamento"] == tratamento and r["worker"] == worker for r in validos)
-    assert all(r["quadros"] == 90 if r["bateu"] else r["quadros"] in (36, 90) for r in validos)
+    assert all(r["quadros"] in (36, 90) for r in validos)
     frequencias = Counter()
     for r in validos:
         assert r["checagens"] == referencias.setdefault(worker, r["checagens"])
         assert sorted(r["bateu"]) == sorted(int(i) for i, alvo in alvos.items() if r["hashes"][i] == alvo)
         frequencias.update(str(i) for i in r["bateu"])
+        for i in r["bateu"]:
+            matches.add((chave, i))
+            if r["quadros"] == 90:
+                completos.add((chave, i))
     assert all(resumo["ocorrencias"][i] == frequencias[i] for i in alvos)
     tomadas[chave] += resumo["feitas"]
     contagens[chave].update(frequencias)
+
+assert matches <= completos
 
 print("tratamento\tworker\ttomadas\tquadro33\tquadro35\tquadro36\tmedianas_de_atraso_ms")
 for tratamento in ("controle", "rede40", "rede80", "cpu", "preload"):
