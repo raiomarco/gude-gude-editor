@@ -118,3 +118,7 @@ A branch `3764bc8` passou 2.976/2.976 quadros e 192 cortes na Maratona e em Tudo
 ## Seis cortes da F92b na otimizada
 
 A branch `dab653f` contra `fbe8957` passou 2.976/2.976 quadros e 192 cortes na Maratona e em Tudo Caro, com RTX e software, DPR 1 e 2, custo de 2 e 9 ms, com e sem Worker. No caso Maratona com Worker, RTX DPR 2 e 2 ms, houve 30 tomadas extras completas da base. Cada hash da candidata apareceu no conjunto da base. Os JSONL arquivados preservam os hashes, as frequências, as câmeras e as assinaturas.
+
+## Início da matriz integrada contra fbe8957
+
+Na RTX, sem Worker e a 2 ms, a F73 passou as 40 aberturas e 3.300/3.300 quadros dos cinco tamanhos, com Maratona e Tudo Caro, com e sem cortes. As duas tomadas da base e a candidata apresentaram a mesma câmera efetiva, física e imagem por quadro. A R5 em DPR 1 passou 370/370 quadros nos 15 casos. O DPR 2 e os demais perfis seguem em execução. A candidata é `5962194`.
