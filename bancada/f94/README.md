@@ -126,3 +126,5 @@ Na RTX, sem Worker e a 2 ms, a F73 passou as 40 aberturas e 3.300/3.300 quadros 
 A série integrada na RTX sem Worker fechou 40 aberturas e 3.300/3.300 quadros para cada custo. A R5 fechou 370/370 quadros em cada combinação de DPR e custo. O caso F52 na Maratona em DPR 2 a 2 ms exigiu 30 tomadas extras da base e confirmou os hashes da candidata no conjunto.
 
 A F73 em RTX fechou 160 aberturas e 13.200/13.200 quadros com a candidata integrada. São 40 aberturas e 3.300 quadros por combinação de Worker e custo, somando cinco tamanhos em DPR 1 e 2. A R5 com Worker confirmou o caso F52 da Maratona a 2 ms em DPR 2 no conjunto da base, com 30 tomadas extras. A última série R5 da RTX e as séries de software seguem na unidade de imagem.
+
+A R5 terminou na RTX com 2.960/2.960 quadros nas oito combinações de Worker, DPR e custo. Em software, a primeira série da F73 sem Worker a 2 ms passou 40 aberturas e 3.300/3.300 quadros. Todos os estados, câmeras e hashes das tomadas desse perfil foram idênticos.
