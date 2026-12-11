@@ -106,3 +106,16 @@ Em RTX **com** Worker, `3096e50` passou em 40/40 aberturas e 3.299/3.300 quadros
 Esse é exatamente o SHA-256 que reprovou a grade em 16 bits `609548d` na F96 sem Worker. Os dois casos registraram a mesma câmera efetiva em todos os quadros e a mesma agenda de cortes. Dentro da comparação com Worker, a física e as poses também coincidiram. O preload mantém a grade de 32 bits, portanto a troca do tipo de célula é dispensável para produzir a variante. O ponto exato no caminho de renderização segue sem isolamento.
 
 [Câmera, frequência e hash](evidencias/f73-rtx-worker-reprovacao.json) · [Tomadas RTX com Worker](evidencias/f73-rtx-w1-alternado-preload-otim.jsonl.gz)
+
+## F73 completa do preload otimizado
+
+| Raster | Motor | Aberturas | Quadros RGBA | Resultado |
+| --- | --- | ---: | ---: | --- |
+| RTX | Principal | 40/40 | 3.298/3.300 | Reprovou em DPR 2 |
+| RTX | Worker | 40/40 | 3.299/3.300 | Reprovou em DPR 2 |
+| SwiftShader | Principal | 40/40 | 3.300/3.300 | Passou |
+| SwiftShader | Worker | 40/40 | 3.300/3.300 | Passou |
+
+Total de 160/160 aberturas e 13.197/13.200 quadros. Em SwiftShader a candidata igualou os controles em todos os quadros e o A/A foi exato. As três divergências na RTX reprovaram a candidata pelo critério do conjunto de hashes da base.
+
+[Tabela por raster, motor e DPR](evidencias/f73-preload-otim.tsv) · [Tomadas em software sem Worker](evidencias/f73-software-w0-alternado-preload-otim.jsonl.gz) · [Tomadas em software com Worker](evidencias/f73-software-w1-alternado-preload-otim.jsonl.gz)

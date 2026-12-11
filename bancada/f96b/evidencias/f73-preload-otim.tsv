@@ -1,0 +1,9 @@
+sha	raster	worker	dpr	custo	casos	quadros	aberturas	cortes	variantes	estado
+3096e50	rtx	0	1	alternado	20/20	1650/1650	20/20	40	0	passou
+3096e50	rtx	0	2	alternado	19/20	1648/1650	20/20	40	10	reprovou
+3096e50	rtx	1	1	alternado	20/20	1650/1650	20/20	40	3	passou
+3096e50	rtx	1	2	alternado	19/20	1649/1650	20/20	40	6	reprovou
+3096e50	software	0	1	alternado	20/20	1650/1650	20/20	40	0	passou
+3096e50	software	0	2	alternado	20/20	1650/1650	20/20	40	0	passou
+3096e50	software	1	1	alternado	20/20	1650/1650	20/20	40	0	passou
+3096e50	software	1	2	alternado	20/20	1650/1650	20/20	40	0	passou
