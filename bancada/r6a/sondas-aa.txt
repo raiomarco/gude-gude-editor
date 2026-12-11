@@ -1,0 +1,7 @@
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
