@@ -28,3 +28,15 @@ Na esparsa (`609548d` e `83939d1`), o maior valor possível com 32.767 zonas é 
 Na densa (`c8f44ae`), `fisica.js:206–243` aloca `Int16Array` com sentinela −1, usa `Uint8Array` separado para piso e devolve o índice da célula ou −1. `fisica.js:908, 1225–1226, 1600–1613` usa comparações de índice e de zona `>= 0`. O sentinela e todos os índices até 32.767 são representáveis sem alteração. Na esparsa v2.9 (`83939d1`), as operações equivalentes estão em `fisica.js:265–343, 1017, 1334, 1708–1723`. As duas v2.9 têm no desenho as mesmas três consultas ao mapa grosso de piso (`desenho.js:930, 1148, 2535`) e um mapa separado de blocos caídos (`desenho.js:1683–1704`).
 
 A inspeção não encontrou erro de sentinela ou leitura direta das células pelo desenho. O resultado visual depende das tomadas e fica registrado nas etapas abaixo.
+
+## Grade durante as quedas
+
+A prova no Node reproduziu a agenda de quatro cortes da F73 na Maratona, nos passos 9, 24, 40 e 95, com 30 bolinhas. Em cada par, conferiu a assinatura da física nos 300 passos e comparou os hashes dos mapas de zonas e piso, o conteúdo numérico das células e a fila de recálculo em dez estados. A fila chegou a 2.483 células e terminou vazia. As três candidatas igualaram suas bases.
+
+| Base | Candidata | Armazenamento | Física | Estados da grade |
+| --- | --- | --- | ---: | ---: |
+| `a174470` | `c8f44ae` | `Int32Array` → `Int16Array` | 300/300 | 10/10 |
+| `63ac6c3` | `83939d1` | `Uint32Array` → `Uint16Array` | 300/300 | 10/10 |
+| `ad3970f` | `609548d` | `Uint32Array` → `Uint16Array` | 300/300 | 10/10 |
+
+[Resultados por estado](evidencias/grades-apos-cortes.jsonl) · [Roteiro](roteiros/grades-apos-cortes.mjs)
