@@ -124,3 +124,5 @@ A branch `dab653f` contra `fbe8957` passou 2.976/2.976 quadros e 192 cortes na M
 Na RTX, sem Worker e a 2 ms, a F73 passou as 40 aberturas e 3.300/3.300 quadros dos cinco tamanhos, com Maratona e Tudo Caro, com e sem cortes. As duas tomadas da base e a candidata apresentaram a mesma câmera efetiva, física e imagem por quadro. A R5 em DPR 1 passou 370/370 quadros nos 15 casos. O DPR 2 e os demais perfis seguem em execução. A candidata é `5962194`.
 
 A série integrada na RTX sem Worker fechou 40 aberturas e 3.300/3.300 quadros para cada custo. A R5 fechou 370/370 quadros em cada combinação de DPR e custo. O caso F52 na Maratona em DPR 2 a 2 ms exigiu 30 tomadas extras da base e confirmou os hashes da candidata no conjunto.
+
+A F73 em RTX fechou 160 aberturas e 13.200/13.200 quadros com a candidata integrada. São 40 aberturas e 3.300 quadros por combinação de Worker e custo, somando cinco tamanhos em DPR 1 e 2. A R5 com Worker confirmou o caso F52 da Maratona a 2 ms em DPR 2 no conjunto da base, com 30 tomadas extras. A última série R5 da RTX e as séries de software seguem na unidade de imagem.
