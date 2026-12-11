@@ -57,3 +57,16 @@ As 60 aberturas e os 5.400 quadros de corrida produziram um único hash por posi
 A edição da rotina de limpeza durante a tomada longa gerou um erro de sintaxe no encerramento da unidade. O roteiro de imagem já tinha gravado todos os 60 registros. A conferência posterior validou as 30 repetições de cada revisão, a câmera efetiva, os hashes e a agenda. A fila recebeu a próxima unidade normalmente.
 
 [Frequências e hashes completos](evidencias/isolada.tsv) · [Tomadas](evidencias/isolada-rtx-w0.jsonl.gz) · [Saída do encerramento](evidencias/isolada-unidade.err)
+
+## Reprovação do preload otimizado na F73
+
+Em RTX sem Worker, `3096e50` passou em todas as 40 aberturas e em 3.298/3.300 quadros. O cenário reprovado é a Maratona com cortes, 1920 × 1080 em DPR 2. A candidata produziu hashes exclusivos nos quadros 35 e 36. O quadro 33 teve o hash mais frequente da base. A câmera efetiva, as poses, a física e a agenda de cortes coincidiram.
+
+| Quadro | Hash da candidata | Ocorrências na base `ad3970f` |
+| ---: | --- | ---: |
+| 35 | `e61dda097c74ce53917b5e19f8ec7e38b91b468722a6bea3fbed7b73400fb811` | 0/302 |
+| 36 | `06af7466b4fc3a570fc1e23f03db1cd1aa7898a08272ff77109477f0353b87c9` | 0/302 |
+
+As duas ocorrências também ficaram ausentes das 302 tomadas da F96. O preload otimizado alterou apenas `index.html`. Pelo critério de RGBA, a promoção de `3096e50` está barrada.
+
+[Frequências e câmeras](evidencias/f73-preload-reprovacao.json) · [Controles e candidata](evidencias/f73-rtx-w0-alternado-preload-otim.jsonl.gz)
