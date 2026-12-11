@@ -142,6 +142,46 @@
 +      if [[ $etapa == f73 && $custo == alternado ]]; then export F93_CUSTO=0; fi
 --- a/conferir-oficial.py
 +++ b/conferir-oficial.py
-@@ -15 +15 @@
+@@ -1 +0,0 @@
+-from collections import Counter
+@@ -8 +7,4 @@
+-identidade = lambda r: tuple(r["caso"][k] for k in ("pista", "queda", "dpr", "w", "h"))
++
++def identidade(r):
++    return tuple(r["caso"][k] for k in ("pista", "queda", "dpr", "w", "h"))
++
+@@ -11,3 +13,4 @@
+-    historico = [loads(linha) for linha in abrir_gzip(caminho, "rt")]
+-    matriz = {identidade(r): r["quadros"] for r in historico if r["tipo"] == "tomada"}
+-    assert len(matriz) == 40 and sum(matriz.values()) == 3300
++    with abrir_gzip(caminho, "rt") as arq:
++        historico = [loads(linha) for linha in arq]
++    matriz = {identidade(r): r for r in historico if r["tipo"] == "tomada"}
++    assert len(matriz) == 40 and sum(r["quadros"] for r in matriz.values()) == 3300
+@@ -15,8 +18,18 @@
 -        for custo in (2, 9):
-+        for custo in ("alternado",):
+-            comparam = [loads(linha) for linha in (raiz / f"log/f73-{perfil}-w{worker}-{custo}.jsonl").read_text().splitlines()]
+-            tomadas = [r for r in comparam if r["tipo"] == "tomada"]
+-            assert len(tomadas) == 40
+-            assert {identidade(r): r["quadros"] for r in tomadas} == matriz
+-            assert all(not r["falta"] and len(r["cameras"]) == r["quadros"] for r in tomadas)
+-            print(perfil, worker, custo, "40 aberturas", sum(r["quadros"] for r in tomadas), "quadros",
+-              sum(len(r["variantes"]) for r in tomadas), "quadros com variantes")
++        comparam = [loads(linha) for linha in (raiz / f"log/f73-{perfil}-w{worker}-alternado.jsonl").read_text().splitlines()]
++        tomadas = [r for r in comparam if r["tipo"] == "tomada"]
++        assert len(tomadas) == 40 and {identidade(r) for r in tomadas} == set(matriz)
++        assert all(not r["falta"] and len(r["cameras"]) == r["quadros"] for r in tomadas)
++        rgba_hist = ab_hist = cortes_hist = quadros = 0
++        for r in tomadas:
++            h = matriz[identidade(r)]
++            assert r["quadros"] == h["quadros"]
++            assert len(r["candidata"]) == 1 + h["quadros"]
++            quadros += r["quadros"]
++            cortes_hist += (r["cortes"] == h["cortes"])
++            aberturas = {*h["variantesPrimeiro"], h["base"]["primeira"], h["candidata"]["primeira"]}
++            ab_hist += (r["candidata"][0] in aberturas)
++            for quadro, imagem in enumerate(r["candidata"][1:]):
++                rgba_hist += any(imagem == q[quadro][0] for q in h["hashes"].values())
++        print(perfil, worker, "40 aberturas", quadros, "quadros",
++              sum(len(r["variantes"]) for r in tomadas), "quadros com variantes",
++              f"referência c31d9cb: {ab_hist}/40 aberturas, {rgba_hist}/{quadros} RGBA, {cortes_hist}/40 agendas de corte")
