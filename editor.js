@@ -721,7 +721,7 @@ function voosDoCanhao(c) {
 // Cada piso entra nas células da sua caixa. O teste de chão ainda usa o polígono.
 const CELULA_PISOS_DOS_CHOQUES = 256;
 function gradeDePisosDosChoques(pisos) {
-  const grade = new Map(), C = CELULA_PISOS_DOS_CHOQUES;
+  const caixas = [], C = CELULA_PISOS_DOS_CHOQUES;
   for (const piso of pisos) {
     if (!piso.length) continue;
     let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
@@ -734,6 +734,10 @@ function gradeDePisosDosChoques(pisos) {
     y1 = Math.floor(y1 / C); y2 = Math.floor(y2 / C);
     // Caixas enormes ou coordenadas fora da faixa da grade usam a busca original.
     if (!(Math.max(-x1, -y1, x2, y2) <= 2 ** 30) || (x2 - x1 + 1) * (y2 - y1 + 1) > 256) return null;
+    caixas.push([piso, x1, y1, x2, y2]);
+  }
+  const grade = new Map();
+  for (const [piso, x1, y1, x2, y2] of caixas) {
     for (let x = x1; x <= x2; x++) {
       let coluna = grade.get(x);
       if (!coluna) grade.set(x, coluna = new Map());
