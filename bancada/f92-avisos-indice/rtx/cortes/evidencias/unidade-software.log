@@ -1,0 +1,2 @@
+Dec 10 20:53:23 surge systemd[1276]: Started [systemd-run] /tmp/gude-rtx4-test/bin/carga.sh f92-cortes-software "F92 seis cortes no raster de software" /tmp/gude-rtx4-test/bin/cortes-f92-software.sh.
+Dec 10 21:13:31 surge systemd[1276]: gude-rtx4-f92-cortes-software.service: Consumed 18.805s CPU time over 20min 8.232s wall clock time, 202.1M memory peak, 1.9M memory swap peak.
