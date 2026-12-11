@@ -1,0 +1,8 @@
+ciclo rtx 0 2 372/372 quadros 24 cortes 0 quadros com variantes
+ciclo rtx 0 9 372/372 quadros 24 cortes 0 quadros com variantes
+ciclo rtx 1 2 372/372 quadros 24 cortes 0 quadros com variantes
+ciclo rtx 1 9 372/372 quadros 24 cortes 0 quadros com variantes
+ciclo software 0 2 372/372 quadros 24 cortes 0 quadros com variantes
+ciclo software 0 9 372/372 quadros 24 cortes 0 quadros com variantes
+ciclo software 1 2 372/372 quadros 24 cortes 0 quadros com variantes
+ciclo software 1 9 372/372 quadros 24 cortes 0 quadros com variantes

@@ -84,3 +84,14 @@ A revisão atual do PR do Worker é `6b9c0c9`. A árvore transitória `1dc6d50` 
 Na RTX com Worker a 2 ms, a rechecagem fechou **372/372 quadros e 24 cortes** em Maratona e Tudo Caro, DPR 1 e 2. O A/A foi exato, e a candidata repetiu integralmente a base. No caso de Tudo Caro em DPR 2, os 93 quadros passaram. O terceiro quadro da porteira teve o hash `7c31f999fc3bbebfba56ab484ebda49378233ddcb1b74c6b482416adf81808e8` nas duas tomadas da base e na candidata.
 
 Para a branch `v29/testar-ciclo-2`, a prova direta é contra `a174470` no motor síncrono da v2.9. As árvores transitórias medem a compatibilidade com o Worker das respectivas revisões. A divergência observada pertence à integração com o Worker antigo. A rechecagem mede separadamente a integração com o Worker atual.
+
+## Seis cortes da F90b concluídos na v2.9 e no Worker atual
+
+A rodada que já estava em execução terminou em 11/12 às 00h55, depois da interrupção do turno. Os seis cortes da Maratona e de Tudo Caro passaram em DPR 1 e 2, a 2 e 9 ms, com A/A exato em todos os perfis da tabela. As tomadas do motor síncrono comparam `2723077` a `a174470`. As tomadas com Worker comparam `1dc6d50` a `6b9c0c9`, adicionando o mesmo acionador F89 a ambos os lados no servidor de teste.
+
+| Raster | Motor síncrono | Worker atual |
+| --- | ---: | ---: |
+| RTX | 744/744 | 744/744 |
+| Software | 744/744 | 744/744 |
+
+A verificação das dimensões dos canvases está concluída. A rodada de heap e PSS após 30 ciclos, a bateria de cortes da F92b e a matriz integrada de imagem, R5 e seis cortes continuam pendentes. Em consequência, os backups da promoção ainda não foram criados e as refs públicas continuaram nos SHAs iniciais. Nenhuma versão nova foi conferida no Pages.

@@ -6,7 +6,8 @@ pasta, frente = Path(sys.argv[1]), sys.argv[2]
 for perfil in ["rtx", "software"]:
     for worker in (0, 1):
         for custo in (2, 9):
-            caminho = pasta / f"cortes-{frente}-{perfil}-w{worker}-{custo}.jsonl"
+            rotulo = perfil + "-a4" if worker and frente != "integrada" else perfil
+            caminho = pasta / f"cortes-{frente}-{rotulo}-w{worker}-{custo}.jsonl"
             dados = [loads(linha) for linha in caminho.read_text().splitlines()]
             tomadas = [r for r in dados if r["tipo"] == "tomada"]
             conjuntos = [r for r in dados if r["tipo"] == "conjunto-base"]

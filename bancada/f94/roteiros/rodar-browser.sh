@@ -68,16 +68,22 @@ case "$etapa" in
       for worker in ${F94_WORKERS:-0 1}; do
         export F92_WORKER=$worker F92_BASE=$base
         produto=$candidata
-        if [[ $worker == 1 && $projeto == ciclo ]]; then
-          export F92_BASE=5595e94
-          produto=$(cat "$p/arvore-ciclo-worker")
-        elif [[ $worker == 1 && $projeto == avisos ]]; then
-          export F92_BASE=5595e94
-          produto=$(git merge-tree --write-tree "$F92_BASE" "$candidata")
+        roteiro=$medir
+        rotulo=$perfil
+        unset F94_ACIONADOR_F89
+        if [[ $worker == 1 && $projeto != integrada ]]; then
+          export F92_BASE=6b9c0c9 F94_ACIONADOR_F89=1
+          roteiro="${medir%.mjs}-a4.mjs"
+          rotulo="$perfil-a4"
+          if [[ $projeto == ciclo ]]; then
+            produto=$(cat "$p/arvore-ciclo-worker-a4")
+          else
+            produto=$(git merge-tree --write-tree "$F92_BASE" "$candidata")
+          fi
         fi
         for custo in ${F94_CUSTOS:-2 9}; do
           export F84_CUSTO=$custo
-          rodar "cortes-$projeto-$perfil-w$worker-$custo" "$medir" prova "$raster" "$produto" queda
+          rodar "cortes-$projeto-$rotulo-w$worker-$custo" "$roteiro" prova "$raster" "$produto" queda
         done
       done
     done
