@@ -137,3 +137,12 @@ A nova rodada de `3096e50` contra `ad3970f` passou em 2.976/2.976 quadros e 32/3
 A R5 de `2112c42` contra `a174470` teve um hash fora do conjunto da base no arrasto de peça `editor/peca/9`, na RTX em DPR 1. O desvio foi no índice 6 da fita. O perfil carrega o adaptador de Worker e o caso de editor usa o motor principal. Os estados e a câmera efetiva coincidiram. As 302 tomadas da base geraram o mesmo hash nesse quadro.
 
 O hash da candidata, `9327f74af0be6ab8fbf3ae6c7001d9453036c4060c32f8e9daf1eeb640579533`, teve 0/302 ocorrências. O preload v2.9 reprovou pelo critério de RGBA. [Tomada, câmeras e frequências](evidencias/r5-preload-v29-reprovacao.json)
+
+## R5 de `2112c42` e `c8f44ae`
+
+| Candidata | Base | RTX | SwiftShader | Total |
+| --- | --- | ---: | ---: | ---: |
+| Preload `2112c42` | `a174470` | 2.959/2.960 | 2.960/2.960 | 5.919/5.920 |
+| Grade densa `c8f44ae` | `a174470` | 2.960/2.960 | 2.960/2.960 | 5.920/5.920 |
+
+A grade densa passou nos 16 perfis, com os desvios da RTX cobertos pelos controles do perfil. No preload, 239/240 casos passaram. O desvio no editor foi a única reprovação dessa bateria. [Tabela por configuração](evidencias/r5-v29.tsv)
