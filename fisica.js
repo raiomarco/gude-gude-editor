@@ -202,7 +202,9 @@ function montarCelulas(sim) {
   for (const z of zonas) for (const [x, y] of z.poligono) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); }
   x1 = Math.floor(x1 / LADO) * LADO; y1 = Math.floor(y1 / LADO) * LADO;
   const nx = Math.ceil((x2 - x1) / LADO) + 1, ny = Math.ceil((y2 - y1) / LADO) + 1;
-  const c = { x1, y1, nx, ny, zona: new Int32Array(nx * ny).fill(-1), piso: new Uint8Array(nx * ny) };
+  // O maior índice precisa caber junto com o sentinela -1.
+  const TipoDaZona = zonas.length <= 32768 ? Int16Array : Int32Array;
+  const c = { x1, y1, nx, ny, zona: new TipoDaZona(nx * ny).fill(-1), piso: new Uint8Array(nx * ny) };
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) preencherCelula(sim, c, i, j);
   return c;
 }
