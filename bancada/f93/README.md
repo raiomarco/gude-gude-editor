@@ -121,3 +121,9 @@ A bateria passou 5.920/5.920 quadros. Foram 15 casos e 370 quadros por combinaç
 Os 64 casos fecharam em 1.856/1.856 quadros, com 928 em cada raster. A fita cobre Circuito Espacial, Maratona e Tudo Caro, os dois DPRs, com e sem Worker e a 2 e 9 ms. Confere câmera efetiva, poses e RGBA na abertura, na troca de bandeira, no Recomeçar e nos quadros depois da largada.
 
 [Resumo dos checkpoints visuais](evidencias/checkpoints-resumo.txt)
+
+## Arrasto do editor
+
+Os 32 casos fecharam em 512/512 quadros, 128 por combinação de raster e configuração de Worker. A fita arrasta canhões em Canhões Cruzados e Canhões 16, nos dois DPRs e a 2 e 9 ms. Câmera, estado das peças, avisos e RGBA coincidiram nos dois rasters.
+
+[Resumo do arrasto](evidencias/arrasto-resumo.txt)

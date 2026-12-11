@@ -1,0 +1,4 @@
+rtx 0 8 casos 128/128 quadros 0 quadros com variantes
+rtx 1 8 casos 128/128 quadros 0 quadros com variantes
+software 0 8 casos 128/128 quadros 0 quadros com variantes
+software 1 8 casos 128/128 quadros 0 quadros com variantes
