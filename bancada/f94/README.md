@@ -132,3 +132,5 @@ A R5 terminou na RTX com 2.960/2.960 quadros nas oito combinações de Worker, D
 Em software sem Worker a 2 ms, a R5 fechou 740/740 quadros nos dois DPRs. A tentativa inicial do DPR 2 chegou à sonda antes de o módulo do Testar montar `window.f46`. O roteiro passou a aguardar o módulo, com uma nova tentativa limitada à navegação. A fita completa passou em seguida. A retomada pulou a F73 e a R5 DPR 1 já confirmadas para esse perfil.
 
 Sem Worker, o software fechou as duas séries integradas. A F73 passou 80 aberturas e 6.600/6.600 quadros e a R5 passou 1.480/1.480 quadros nos dois DPRs e nos dois custos. Todos os A/A foram exatos nesse subconjunto.
+
+Em software com Worker a 2 ms, a F73 passou 40 aberturas e 3.300/3.300 quadros e a R5 passou 740/740 quadros nos dois DPRs. O A/A foi exato. A última série de software com Worker a 9 ms está em execução.
