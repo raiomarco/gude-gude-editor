@@ -1,0 +1,23 @@
+14.60 14.03 16.25 10/6294 518530
+{"id":"cima1","ok":true,"testavel":true,"erros":[],"fixos":475,"blocos":16}
+{"id":"cima2","ok":true,"testavel":true,"erros":[],"fixos":726,"blocos":14}
+{"id":"cima3","ok":true,"testavel":true,"erros":[],"fixos":1112,"blocos":26}
+{"id":"cima4","ok":true,"testavel":true,"erros":[],"fixos":16051,"blocos":276}
+{"id":"apocalipse","ok":true,"testavel":true,"erros":[],"fixos":377,"blocos":10}
+{"id":"botao-e-porta","ok":true,"testavel":true,"erros":[],"fixos":55,"blocos":5}
+{"id":"bumper-e-caixa","ok":true,"testavel":true,"erros":[],"fixos":55,"blocos":5}
+{"id":"canhoes-cruzados","ok":true,"testavel":true,"erros":[],"fixos":336,"blocos":12}
+{"id":"diagonal-200","ok":true,"testavel":true,"erros":[],"fixos":457,"blocos":200}
+{"id":"diagonal-602","ok":true,"testavel":true,"erros":[],"fixos":1261,"blocos":602}
+{"id":"funil-com-pinos","ok":true,"testavel":true,"erros":[],"fixos":248,"blocos":4}
+{"id":"pecas-v25","ok":true,"testavel":true,"erros":[],"fixos":595,"blocos":8}
+{"id":"portal-e-encontro","ok":true,"testavel":true,"erros":[],"fixos":146,"blocos":7}
+{"id":"canhoes-16","ok":true,"testavel":true,"erros":[],"fixos":801,"blocos":34}
+{"id":"canhoes-198","ok":true,"testavel":true,"erros":[],"fixos":8777,"blocos":200}
+{"id":"canhoes-4","ok":true,"testavel":true,"erros":[],"fixos":249,"blocos":10}
+{"id":"canhoes-8","ok":true,"testavel":true,"erros":[],"fixos":433,"blocos":18}
+{"id":"diagonal","ok":true,"testavel":true,"erros":[],"fixos":455,"blocos":200}
+{"id":"funis","ok":true,"testavel":true,"erros":[],"fixos":34223,"blocos":200}
+{"id":"longa","ok":true,"testavel":true,"erros":[],"fixos":21835,"blocos":200}
+{"id":"roletas","ok":true,"testavel":true,"erros":[],"fixos":25167,"blocos":200}
+{"id":"tudo-caro","ok":true,"testavel":true,"erros":[],"fixos":26979,"blocos":200}
