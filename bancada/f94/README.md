@@ -68,3 +68,9 @@ Na RTX sem Worker, `2723077` passou em 744/744 quadros e 48 cortes combinando Ma
 Para a variante com Worker, a árvore transitória `1d422a8` incorpora a correção de ciclo em `5595e94`, a base com suporte a cortes no Worker usada pela bancada anterior. A árvore mantém o Worker de `5595e94` e recebe o ciclo de vida da F90b nos arquivos da revisão. Essa árvore serve apenas à prova.
 
 Na RTX com Worker a 2 ms, as três primeiras combinações passaram em 279/279 quadros. Em Tudo Caro no DPR 2, o terceiro quadro de porteira apresentou três hashes RGBA com a mesma câmera, poses e física. O A/A inicial da base produziu `7c31f999…` e `9fa9a48e…`. A árvore candidata produziu `de71e468…`. As primeiras 30 tomadas extras completas da base produziram `7c31f999…` em todas as repetições desse quadro. O recibo parcial inclui os hashes completos. A unidade continua a coleta de base até observar a variante ou concluir as 300 tomadas.
+
+## Resultado das 300 tomadas na base antiga, 11/12 às 00h31
+
+A fita completa de Tudo Caro teve duas tomadas iniciais da base `5595e94` e 300 complementares. No terceiro quadro da porteira, os hashes da base tiveram frequências de 299, 1, 1 e 1 em 302 tomadas. Nenhuma produziu o SHA-256 `de71e468a25ec026e15f09c761b59654951e4193e231f3cf0920129ab853c41c` da árvore `1d422a8`. Esse foi o único quadro da candidata fora do conjunto para a combinação. Câmera efetiva, estados e poses coincidiram. O índice 3 no resumo F85 conta a abertura como índice 0.
+
+A coleta da base antiga foi encerrada. A rechecagem solicitada pela liderança usa o Worker atual `6b9c0c9` antes da conclusão da F90b. A promoção segue condicionada às provas completas.
