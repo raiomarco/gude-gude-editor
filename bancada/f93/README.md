@@ -142,3 +142,7 @@ A demo local em janela Xvfb passou em Simples, 3D e Ao vivo. Com ou sem Worker n
 Os backups foram publicados e conferidos antes dos dois avanços por fast-forward. A atualização da demo altera seis arquivos (+109/−20), mantém a coleta de assinaturas e cita o SHA `ad3970f` no README.
 
 [Fumaça da demo](evidencias/pages-smoke-unidade.log) · [Backups](evidencias/backup-readback.tsv) · [Avanços](evidencias/promocao-readback.tsv)
+
+O GitHub marcou o build de `100c702` como concluído em 11/12/2026 às 09h35min16s em Maceió. A raiz HTML, o README e os cinco módulos atualizados foram baixados da origem pública. Os sete arquivos correspondiam byte a byte aos blobs do commit `100c702`. O README servido cita `ad3970f`.
+
+[Build](evidencias/pages-build.json) · [SHA-256 dos arquivos servidos](evidencias/pages-http.tsv) · [Pages](https://raiomarco.github.io/gude-gude-editor/)
