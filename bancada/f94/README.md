@@ -74,3 +74,13 @@ Na RTX com Worker a 2 ms, as três primeiras combinações passaram em 279/279 q
 A fita completa de Tudo Caro teve duas tomadas iniciais da base `5595e94` e 300 complementares. No terceiro quadro da porteira, os hashes da base tiveram frequências de 299, 1, 1 e 1 em 302 tomadas. Nenhuma produziu o SHA-256 `de71e468a25ec026e15f09c761b59654951e4193e231f3cf0920129ab853c41c` da árvore `1d422a8`. Esse foi o único quadro da candidata fora do conjunto para a combinação. Câmera efetiva, estados e poses coincidiram. O índice 3 no resumo F85 conta a abertura como índice 0.
 
 A coleta da base antiga foi encerrada. A rechecagem solicitada pela liderança usa o Worker atual `6b9c0c9` antes da conclusão da F90b. A promoção segue condicionada às provas completas.
+
+## Rechecagem com o Worker atual, 11/12 às 00h36
+
+A primeira prova com Worker usou `5595e94` porque a bateria F92 em `d3f2e6d` compara as árvores a partir dessa revisão. Ela traz a operação de corte no próprio Worker. A árvore `1d422a8` aplica a F90b sobre `5595e94`. O merge exige adaptação em `externo.js` para manter a suspensão do quadro e o fechamento do motor com Worker. Os dois módulos do Worker têm os mesmos blobs de `5595e94` antes e depois da aplicação da F90b.
+
+A revisão atual do PR do Worker é `6b9c0c9`. A árvore transitória `1dc6d50` aplica a mesma F90b sobre ela. A fita da rechecagem serve os módulos dos dois lados com o mesmo acionador de cortes da F89, na adaptação A4 de `e6f7f4b`. Os módulos do Worker de `6b9c0c9` são idênticos aos da árvore `1dc6d50` no Git.
+
+Na RTX com Worker a 2 ms, a rechecagem fechou **372/372 quadros e 24 cortes** em Maratona e Tudo Caro, DPR 1 e 2. O A/A foi exato, e a candidata repetiu integralmente a base. No caso de Tudo Caro em DPR 2, os 93 quadros passaram. O terceiro quadro da porteira teve o hash `7c31f999fc3bbebfba56ab484ebda49378233ddcb1b74c6b482416adf81808e8` nas duas tomadas da base e na candidata.
+
+Para a branch `v29/testar-ciclo-2`, a prova direta é contra `a174470` no motor síncrono da v2.9. As árvores transitórias medem a compatibilidade com o Worker das respectivas revisões. A divergência observada pertence à integração com o Worker antigo. A rechecagem mede separadamente a integração com o Worker atual.

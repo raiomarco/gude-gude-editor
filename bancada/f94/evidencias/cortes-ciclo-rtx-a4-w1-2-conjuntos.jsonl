@@ -1,0 +1,4 @@
+{"modo":"prova","perfil":"rtx","tipo":"conjunto-base","caso":{"pista":"cima4","queda":true,"dpr":1,"nome":"cima4-queda-1","w":1280,"h":720},"quadros":93,"variantes":[],"falta":[]}
+{"modo":"prova","perfil":"rtx","tipo":"conjunto-base","caso":{"pista":"cima4","queda":true,"dpr":2,"nome":"cima4-queda-2","w":1280,"h":720},"quadros":93,"variantes":[],"falta":[]}
+{"modo":"prova","perfil":"rtx","tipo":"conjunto-base","caso":{"pista":"tudo-caro","queda":true,"dpr":1,"nome":"tudo-caro-queda-1","w":1280,"h":720},"quadros":93,"variantes":[],"falta":[]}
+{"modo":"prova","perfil":"rtx","tipo":"conjunto-base","caso":{"pista":"tudo-caro","queda":true,"dpr":2,"nome":"tudo-caro-queda-2","w":1280,"h":720},"quadros":93,"variantes":[],"falta":[]}
