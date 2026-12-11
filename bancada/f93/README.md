@@ -115,3 +115,9 @@ Os quatro perfis em software fecharam 160 aberturas e 13.200/13.200 quadros, com
 A bateria passou 5.920/5.920 quadros. Foram 15 casos e 370 quadros por combinação de raster, DPR, Worker e custo. As cenas com motor Worker testam sua passagem de quadros. As cenas de editor e as simulações diretas da bancada são executadas também na página com a opção Worker ligada. A prova conferiu câmera efetiva, estado e RGBA. Os hashes variáveis de cada controle ficam nos JSONL da tomada correspondente.
 
 [Resumo R5](evidencias/r5-resumo.txt)
+
+## Checkpoints visuais
+
+Os 64 casos fecharam em 1.856/1.856 quadros, com 928 em cada raster. A fita cobre Circuito Espacial, Maratona e Tudo Caro, os dois DPRs, com e sem Worker e a 2 e 9 ms. Confere câmera efetiva, poses e RGBA na abertura, na troca de bandeira, no Recomeçar e nos quadros depois da largada.
+
+[Resumo dos checkpoints visuais](evidencias/checkpoints-resumo.txt)
