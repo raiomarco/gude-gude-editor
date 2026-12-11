@@ -1,0 +1,9 @@
+12.89 13.61 16.47 4/7227 482877
+{"id":"cima4","rodada":0,"passos":300,"memoria":2352850,"fixos":16051,"mesmosBytes":true,"salvarMs":4.726,"restaurarMs":18.314,"assinatura":"62e3e9dd"}
+{"id":"cima4","rodada":1,"passos":300,"memoria":2352850,"fixos":16051,"mesmosBytes":true,"salvarMs":4.726,"restaurarMs":7.556,"assinatura":"00e92ca4"}
+{"id":"tudo-caro","rodada":0,"passos":300,"memoria":4039298,"fixos":26997,"mesmosBytes":true,"salvarMs":4.932,"restaurarMs":15.049,"assinatura":"f1d80d08"}
+{"id":"tudo-caro","rodada":1,"passos":300,"memoria":4039298,"fixos":26997,"mesmosBytes":true,"salvarMs":4.932,"restaurarMs":14.475,"assinatura":"738d5403"}
+{"id":"cima1","rodada":0,"passos":300,"memoria":70022,"fixos":475,"mesmosBytes":true,"salvarMs":0.091,"restaurarMs":0.303,"assinatura":"b94f1550"}
+{"id":"cima1","rodada":1,"passos":300,"memoria":70022,"fixos":475,"mesmosBytes":true,"salvarMs":0.091,"restaurarMs":0.48,"assinatura":"e7032994"}
+{"id":"botao-e-porta","rodada":0,"passos":300,"memoria":9206,"fixos":55,"mesmosBytes":true,"salvarMs":0.043,"restaurarMs":0.169,"assinatura":"ae8da1de"}
+{"id":"botao-e-porta","rodada":1,"passos":300,"memoria":9206,"fixos":55,"mesmosBytes":true,"salvarMs":0.043,"restaurarMs":0.214,"assinatura":"2e063591"}
