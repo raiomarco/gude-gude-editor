@@ -70,3 +70,11 @@ Em RTX sem Worker, `3096e50` passou em todas as 40 aberturas e em 3.298/3.300 qu
 As duas ocorrências também ficaram ausentes das 302 tomadas da F96. O preload otimizado alterou apenas `index.html`. Pelo critério de RGBA, a promoção de `3096e50` está barrada.
 
 [Frequências e câmeras](evidencias/f73-preload-reprovacao.json) · [Controles e candidata](evidencias/f73-rtx-w0-alternado-preload-otim.jsonl.gz)
+
+Nas 302 tomadas de controle desta rodada da F73, o hash exclusivo do quadro 33 da grade ficou novamente ausente. Isso soma 634 tomadas da base entre a F96, o isolamento e a F73 do preload.
+
+## Publicação
+
+O readback do fork confirmou `otimizado-2.9` em `ad3970f` e `pages-2.9` em `100c702`. O GitHub Pages registrou `100c702` como o último build concluído. A página inicial, o README e `otimizado/index.html` servidos corresponderam byte a byte a esse commit.
+
+[Refs do fork](evidencias/publicacao-readback.tsv) · [Build do Pages](evidencias/pages-build-atual.json) · [Hashes do conteúdo servido](evidencias/pages-http-atual.tsv)
