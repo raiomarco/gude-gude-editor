@@ -103,3 +103,9 @@ Os quatro perfis RTX fecharam 160 aberturas e 13.200/13.200 quadros. Cada perfil
 Na Maratona em 1.280 × 720, DPR 1, Worker e custo de 9 ms, os três primeiros quadros de porteira da candidata saíram do conjunto inicial. As câmeras, poses, física e agenda de cortes coincidiram. A 92ª tomada extra de `5962194` reproduziu os três hashes. Em cada um desses quadros, o hash comum apareceu 93 vezes e o hash da candidata apareceu uma vez. Os demais quadros da tomada foram iguais. As comparações com e sem Worker usaram contextos independentes. Depois da primeira série, o roteiro rodou até dois casos por vez sob o mesmo escopo de Chromium e manteve a ordem base, A/A e candidata dentro de cada caso.
 
 [Hashes e frequências](evidencias/f73-rtx-variantes.jsonl) · [Tomadas RTX com Worker e custo de 9 ms](evidencias/f73-rtx-w1-9.jsonl.gz)
+
+## F73 em SwiftShader
+
+Os quatro perfis em software fecharam 160 aberturas e 13.200/13.200 quadros, com A/A exato. O total dos dois rasters foi de 320 aberturas e 26.400 quadros de corrida. O roteiro conferiu câmera efetiva, estado, poses, agenda de cortes e o conjunto RGBA da base, com os cinco tamanhos e os 40 casos esperados por combinação de raster, Worker e custo.
+
+[Resumo da matriz completa](evidencias/f73-resumo.txt)

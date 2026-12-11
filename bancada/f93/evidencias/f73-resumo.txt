@@ -1,0 +1,8 @@
+rtx 0 2 40 aberturas 3300 quadros 0 quadros com variantes
+rtx 0 9 40 aberturas 3300 quadros 3 quadros com variantes
+rtx 1 2 40 aberturas 3300 quadros 1 quadros com variantes
+rtx 1 9 40 aberturas 3300 quadros 3 quadros com variantes
+software 0 2 40 aberturas 3300 quadros 0 quadros com variantes
+software 0 9 40 aberturas 3300 quadros 0 quadros com variantes
+software 1 2 40 aberturas 3300 quadros 0 quadros com variantes
+software 1 9 40 aberturas 3300 quadros 0 quadros com variantes
