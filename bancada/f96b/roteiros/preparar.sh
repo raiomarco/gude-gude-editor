@@ -13,6 +13,7 @@ bash "$p/preparar-grade-f96b.sh"
 bash "$p/preparar-imagem-f96b.sh"
 
 patch -d "$p" -p1 < "$roteiros/f96b.patch"
+patch -d "$p" -p1 < "$roteiros/r5-extras.patch"
 cp "$roteiros"/{matriz.sh,lancar.sh,rodar-imagem.sh,unidade.sh,grades-apos-cortes.mjs} "$p/"
 sed -i "s@gude-f96-provas@gude-f96b-provas@g" "$p/gpu.mjs"
 chmod +x "$p"/{lancar,chromium}.sh

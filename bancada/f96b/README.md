@@ -119,3 +119,7 @@ Esse é exatamente o SHA-256 que reprovou a grade em 16 bits `609548d` na F96 se
 Total de 160/160 aberturas e 13.197/13.200 quadros. Em SwiftShader a candidata igualou os controles em todos os quadros e o A/A foi exato. As três divergências na RTX reprovaram a candidata pelo critério do conjunto de hashes da base.
 
 [Tabela por raster, motor e DPR](evidencias/f73-preload-otim.tsv) · [Tomadas em software sem Worker](evidencias/f73-software-w0-alternado-preload-otim.jsonl.gz) · [Tomadas em software com Worker](evidencias/f73-software-w1-alternado-preload-otim.jsonl.gz)
+
+A R5 começou com tomadas extras em sequência. A partir da RTX com Worker, o roteiro guarda o hash fora do controle assim que ele aparece e agrupa as repetições da base em lotes de até três contextos, no mesmo Chromium e no mesmo escopo de memória da rodada. A prova mantém as verificações de estado e câmera e a coleta de até 300 tomadas extras por caso.
+
+[Ajuste do registro e dos lotes da R5](roteiros/r5-extras.patch)

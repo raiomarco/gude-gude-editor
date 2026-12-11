@@ -1,0 +1,29 @@
+--- a/oficial/bancada/rodada-v2.9/pixels.mjs
++++ b/oficial/bancada/rodada-v2.9/pixels.mjs
+@@ -259 +259 @@
+-  anotar({ tipo: "perfil", base: orig, canvas, raster, renderer, limite, cpus: process.env.R5_CPUS, chromium: browser.version() });
++  anotar({ tipo: "perfil", base: orig, canvas, raster, renderer, limite, cpus: process.env.R5_CPUS, chromium: browser.version(), loteExtras: 3 });
+@@ -309,7 +309,16 @@
+-        for (let extra = controles.length - 1; (falta.length || extra <= extrasMinimas) && extra <= 300; extra++) {
+-          const extraBase = await tomar("base", caso, worker);
+-          assert.deepEqual(extraBase.cameras, ref.cameras, "Câmera da tomada extra da R5 divergiu");
+-          const tomada = extraBase.quadros;
+-          assert.deepEqual(tomada.map(estado), a.map(estado), "Estado da R5 divergiu na tomada extra");
+-          controles.push(tomada);
+-          anotar({tipo:"base-extra", caso:campo, worker, extra, hashes:tomada.map(imagem)});
++        if (falta.length) {
++          anotar({ tipo: "fora-do-controle-inicial", caso: campo, nome, sha: versoes.get(nome),
++            worker, falta, hashes: b.map(imagem) });
++        }
++        while (controles.length < 302 && (falta.length || controles.length < 2 + extrasMinimas)) {
++          const tamanho = Math.min(3, 302 - controles.length);
++          const lote = await Promise.allSettled(Array.from({ length: tamanho }, () => tomar("base", caso, worker)));
++          for (const resultado of lote) {
++            if (resultado.status === "rejected") throw resultado.reason;
++            const extraBase = resultado.value;
++            assert.deepEqual(extraBase.cameras, ref.cameras, "Câmera da tomada extra da R5 divergiu");
++            const tomada = extraBase.quadros;
++            assert.deepEqual(tomada.map(estado), a.map(estado), "Estado da R5 divergiu na tomada extra");
++            controles.push(tomada);
++            anotar({tipo:"base-extra", caso:campo, worker, extra:controles.length - 2, hashes:tomada.map(imagem)});
++          }
