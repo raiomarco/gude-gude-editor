@@ -1,0 +1,14 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot convert undefined or null to object
+    at Object.assign (<anonymous>)
+    at eval (eval at evaluate (:311:30), <anonymous>:3:14)
+    at async <anonymous>:337:30
+    at tomar (/tmp/gude-f94-provas/oficial/bancada/rodada-v2.9/pixels.mjs:155:18)
+    at async file:///tmp/gude-f94-provas/oficial/bancada/rodada-v2.9/pixels.mjs:288:39 {
+  log: []
+}
+
+Node.js v26.15.0
