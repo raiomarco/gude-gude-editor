@@ -33,3 +33,15 @@ O fluxo da F90b compara `2723077` com `a174470`. A fita mantém a primeira carga
 | SwiftShader | 158/158 | 158/158 |
 
 A bancada do fluxo veio de `631428a` e `445e912`. A prova ampliou o controle para conjuntos por quadro e salvou hashes e câmeras em cada tomada.
+
+## Superfícies liberadas na saída
+
+Uma sonda abriu Cima1 no editor, materializou as duas camadas do Testar em Simples, mudou para 3D e centralizou no turbo. Mediu os próprios canvases antes e logo depois de clicar em Voltar, mantendo referências apenas para aferir as dimensões nessa tomada. A contagem representa a área das superfícies, em pixels.
+
+| Superfícies da rampa, turbos e Simples | DPR 1, antes → depois | DPR 2, antes → depois |
+| --- | ---: | ---: |
+| v2.9 `a174470`, duas tomadas iguais | 3.339.732 → 3.339.732 | 3.401.065 → 3.401.065 |
+| F90 `7097c4f` | 3.339.732 → 3.339.732 | 3.401.065 → 3.401.065 |
+| F90b `2723077` | 3.339.732 → 0 | 3.401.065 → 0 |
+
+RTX e SwiftShader deram os mesmos totais. Os três canvases temporários da rampa, as fases presentes dos turbos e os dois canvases do Simples foram a zero na saída. As duas camadas do editor conservaram as dimensões, e o RGBA da miniatura foi idêntico antes e depois de sair, entre as três revisões, dentro de cada perfil e DPR. A medição de heap e PSS após 30 ciclos é outra rodada.
