@@ -45,3 +45,7 @@ Uma sonda abriu Cima1 no editor, materializou as duas camadas do Testar em Simpl
 | F90b `2723077` | 3.339.732 → 0 | 3.401.065 → 0 |
 
 RTX e SwiftShader deram os mesmos totais. Os três canvases temporários da rampa, as fases presentes dos turbos e os dois canvases do Simples foram a zero na saída. As duas camadas do editor conservaram as dimensões, e o RGBA da miniatura foi idêntico antes e depois de sair, entre as três revisões, dentro de cada perfil e DPR. A medição de heap e PSS após 30 ciclos é outra rodada.
+
+## Checkpoints da candidata integrada
+
+Contra `fbe8957`, a revisão `5962194` repetiu 56/56 checkpoints com e sem Worker. Foram 300 passos por caso, com igualdade exata de posições iniciais, IDs, posições ao longo da corrida e assinaturas. A sonda do caminho alternativo para a parede próxima fora da célula passou 1/1. A prova reutiliza os roteiros de `c7fc845` para montar o catálogo e executar os módulos de física das duas árvores.

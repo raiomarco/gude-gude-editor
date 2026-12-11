@@ -1,0 +1,1 @@
+56/56 checkpoints, fallback 1/1, 300 passos por caso com e sem Worker
