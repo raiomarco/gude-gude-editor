@@ -33,7 +33,7 @@ O protótipo em Node reproduziu os primeiros 300 passos e restaurou bytes idênt
 
 O commit `ad3970fbfad830a624c7cbb2f41cfcb91eff49da` altera quatro arquivos (+43/−6). Quando o editor está ocioso, envia a pista montada ao Worker. A abertura reutiliza essa cópia se a revisão é a mesma. A página mantém o preparo para checkpoints e fallback. O Worker recebe semente e parâmetros de corrida somente na abertura.
 
-A fita abre a pista com a mesma função que recebe os códigos decodificados, espera dois segundos no editor, clica Testar e clica Largar assim que o botão habilita. Mede até o primeiro quadro desenhado com a corrida largada. A Maratona tem 276 blocos e 51.950 px de altura. A fita abre sua definição diretamente e aumenta só nela o limite do campo do editor de 32.000 para 64.000 px. A comparação usa a mesma fita e os mesmos nove trios alternados nos dois lados.
+A fita abre a pista com a mesma função que recebe os códigos decodificados, espera dois segundos no editor, clica Testar e clica Largar assim que o botão habilita. Mede até o primeiro quadro desenhado com a corrida largada. A Maratona tem 276 blocos e 51.950 px de altura. A fita abre sua definição diretamente e aumenta o limite do campo do editor de 32.000 para 64.000 px. A comparação usa a mesma fita e os mesmos nove trios alternados nos dois lados.
 
 | Perfil | Pista | Base (ms) | Candidata (ms) | Ganho pareado (ms) | A/A (ms) | Pares acima do A/A |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -47,3 +47,9 @@ A fita abre a pista com a mesma função que recebe os códigos decodificados, e
 O ganho passou do A/A na RTX nas três pistas. As diferenças ficaram dentro do A/A em SwiftShader. A candidata dessa medição contém apenas o preparo ocioso, para isolar a contribuição do segundo commit.
 
 [Tempos RTX](evidencias/preparo-a.jsonl.gz) · [Tempos SwiftShader](evidencias/preparo-b.jsonl.gz)
+
+## Conferidor de física
+
+`bancada/conferir.mjs` de `240b787` passou 44/44 em `5962194` e 44/44 em `ad3970f` com os mesmos cinco arquivos de referência. A comparação inclui os casos de estresse, checkpoint e queda da bateria v2.9. O roteiro divide as referências em cenários e preserva as assinaturas individuais dos dois lados.
+
+[Base 44/44](evidencias/fisica-base.log) · [Candidata 44/44](evidencias/fisica-ad3970f.log)
