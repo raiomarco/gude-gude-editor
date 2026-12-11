@@ -49,3 +49,14 @@ RTX e SwiftShader deram os mesmos totais. Os três canvases temporários da ramp
 ## Checkpoints da candidata integrada
 
 Contra `fbe8957`, a revisão `5962194` repetiu 56/56 checkpoints com e sem Worker. Foram 300 passos por caso, com igualdade exata de posições iniciais, IDs, posições ao longo da corrida e assinaturas. A sonda do caminho alternativo para a parede próxima fora da célula passou 1/1. A prova reutiliza os roteiros de `c7fc845` para montar o catálogo e executar os módulos de física das duas árvores.
+
+## Arrasto do editor
+
+A fita de `d3f2e6d` move o canhão indicado em Canhões Cruzados e Canhões 16. Rodou em quatro combinações de DPR e custo para cada pista, com dois controles por caso. O estado da edição, os avisos pintados, a matriz da câmera e os hashes RGBA foram iguais dentro de cada comparação.
+
+| Comparação | RTX DPR 1 | RTX DPR 2 | SwiftShader DPR 1 | SwiftShader DPR 2 |
+| --- | ---: | ---: | ---: | ---: |
+| `3764bc8` contra `a174470` | 64/64 | 64/64 | 64/64 | 64/64 |
+| `5962194` contra `fbe8957` | 64/64 | 64/64 | 64/64 | 64/64 |
+
+O arrasto roda no editor e cobre 2 e 9 ms por DPR. A candidata integrada e `dab653f` têm o mesmo blob de `editor.js` (`cce8972`). A primeira rodada em software foi interrompida ao carregar o módulo em uma tomada da base. A rodada completa em um novo processo passou sem erros, sem nova tentativa de carregar módulos e com A/A exato.
