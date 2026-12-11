@@ -140,3 +140,7 @@ Em software com Worker a 2 ms, a F73 passou 40 aberturas e 3.300/3.300 quadros e
 A F73 teve 320 aberturas e 26.400/26.400 quadros com câmera efetiva, estado e RGBA conferidos para `5962194` contra `fbe8957`. Cada uma das oito combinações de raster, Worker e custo passou 40 aberturas e 3.300 quadros, cobrindo cinco tamanhos, Maratona e Tudo Caro, com e sem cortes e DPR 1 e 2. A grade de casos e as contagens batem com as referências de `c31d9cb`.
 
 A R5 passou 5.920/5.920 quadros. Cada uma das 16 combinações de raster, Worker, custo e DPR passou 370 quadros em 15 casos. Os controles RTX para F52 que precisaram de 30 tomadas extras constam nos JSONL e nos resumos por perfil. Todo o software ficou com A/A exato.
+
+## Seis cortes da candidata integrada
+
+A fita F85 passou 2.976/2.976 quadros e 192 cortes em `5962194` contra `fbe8957`, cobrindo os dois rasters, DPR 1 e 2, com e sem Worker, a 2 e 9 ms. Foram 30 tomadas extras de base no caso variável em RTX. A candidata repetiu um hash da base em todo quadro.

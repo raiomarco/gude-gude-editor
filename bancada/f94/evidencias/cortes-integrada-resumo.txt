@@ -1,0 +1,8 @@
+integrada rtx 0 2 372/372 quadros 24 cortes 0 quadros com variantes
+integrada rtx 0 9 372/372 quadros 24 cortes 0 quadros com variantes
+integrada rtx 1 2 372/372 quadros 24 cortes 4 quadros com variantes
+integrada rtx 1 9 372/372 quadros 24 cortes 0 quadros com variantes
+integrada software 0 2 372/372 quadros 24 cortes 0 quadros com variantes
+integrada software 0 9 372/372 quadros 24 cortes 0 quadros com variantes
+integrada software 1 2 372/372 quadros 24 cortes 0 quadros com variantes
+integrada software 1 9 372/372 quadros 24 cortes 0 quadros com variantes
