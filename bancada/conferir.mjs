@@ -309,7 +309,7 @@ for (const [i, { pista: id, n, segundos, K, checkpoint }] of casos.entries()) {
     if (!ok) falhas++;
     console.log(`${ok ? "IGUAL    " : "DIFERENTE"} ${caso} assinatura ${assinatura} (ref ${r.assinatura})` +
       (primeira >= 0 ? ` — primeiro resumo diferente no passo ${Math.min(total, (primeira + 1) * K)}` : "") +
-      (diferentes.length ? ` — prova: ${diferentes.join(", ")}` : "") +
+      (diferentes.length ? ` — ${agenda ? "queda" : "prova"}: ${diferentes.join(", ")}` : "") +
       (contadoresDiferentes.length ? ` — contadores: ${contadoresDiferentes.join(", ")}` : "") +
       (r.resumos.length !== resumos.length ? " — quantidade de resumos diferente" : ""));
   } else console.log(caso, assinatura, JSON.stringify(uso));
