@@ -123,3 +123,7 @@ Total de 160/160 aberturas e 13.197/13.200 quadros. Em SwiftShader a candidata i
 A R5 começou com tomadas extras em sequência. A partir da RTX com Worker, o roteiro guarda o hash fora do controle assim que ele aparece e agrupa as repetições da base em lotes de até três contextos, no mesmo Chromium e no mesmo escopo de memória da rodada. A prova mantém as verificações de estado e câmera e a coleta de até 300 tomadas extras por caso.
 
 [Ajuste do registro e dos lotes da R5](roteiros/r5-extras.patch)
+
+## R5 do preload otimizado
+
+`3096e50` igualou `ad3970f` em 240/240 casos e 5.920/5.920 quadros nos 16 perfis. Na RTX, a base reproduziu as cinco variantes contadas no conjunto de hashes. Em software o A/A foi exato e todos os quadros das candidatas coincidiram com a base. [Tabela e contagem por perfil](evidencias/r5-preload-otim.tsv)
