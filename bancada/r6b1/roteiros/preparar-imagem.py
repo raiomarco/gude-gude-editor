@@ -46,11 +46,11 @@ pixels = trocar(pixels, '''  .replace("ctx.getImageData(0, 0, el.width, el.heigh
   if (mistura) {
     const reta = def.blocos[27], portal = def.blocos.find(b => b.tipo === "portal");
     if (!portal) throw Error("Fita sem portal");
-    portal.params.corredor = 160;
     reta.tipo = "reta";
     reta.params = B.blocoNovo("reta", reta.id, reta.x, reta.y, 0).params;
     reta.params.corredor = 800;
     B.encaixar(portal, "entrada", 0, B.conexoesDoBloco(reta).saida);
+    portal.params.corredor = 160;
   }`)
   .replace("    if (perto) {", `    if (mistura && gesto === "peca") {
       const p = editor.analise.pista.blocos.find(b => b.tipo === "portal"), { x1, y1, x2, y2 } = p.caixa;
@@ -61,8 +61,26 @@ pixels = trocar(pixels, '''  .replace("ctx.getImageData(0, 0, el.width, el.heigh
       Object.assign(editor.cam, { x: (x1 + x2) / 2, y: (y1 + y2) / 2, zoom: .42 });
     }
     if (perto) {`)
-  .replace("      if (!b.caixa || b.tipo !== 'reta') continue;", "      if (!b.caixa || b.tipo !== (mistura && gesto === 'peca' ? 'portal' : 'reta')) continue;");
+  .replace("      if (!b.caixa || b.tipo !== 'reta') continue;", "      if (!b.caixa || b.tipo !== (mistura && gesto === 'peca' ? 'portal' : 'reta')) continue;")
+  .replace("      const [u, v] = ed.paraTela(wx, wy);",
+    `      if (mistura && gesto === "peca") {
+        for (const dx of [0, -90, 90, -180, 180, -270, 270]) {
+          for (const dy of [0, -55, 55, -110, 110]) {
+            const [u, v] = ed.paraTela(wx + dx, wy + dy);
+            if (naTela(u, v) && ed.blocoEm(wx + dx, wy + dy) === b.id && ed.pontoArrastavel(u, v)) {
+              peca = { x: x + u, y: y + v, id: b.id };
+              break;
+            }
+          }
+          if (peca) break;
+        }
+        if (peca) break;
+        continue;
+      }
+      const [u, v] = ed.paraTela(wx, wy);`);
 ''')
+pixels = trocar(pixels, "areaLivre, blocoEm, numerosNaTela, arraste:", """areaLivre, blocoEm, numerosNaTela,
+        pontoArrastavel: (u, v) => !numeroEm(u, v) && !alcaEm(u, v) && !botaoDoBlocoEm(u, v) && !juntaEm(u, v), arraste:""")
 pixels = trocar(pixels, '''      + "\\nwindow.f46 = { aoTestar, desenharQuadroDoTeste };";''', '''      .replace(/(\\s+)(desenharQuadro\\(teste\\.desenho, ctx, teste\\.cam,)/g,
         "$1window.f46.camera = { ...teste.cam };$1$2")
       .replace(/^(function desenharSimples\\([^\\n]+\\) \\{)$/m, "$1\\n  window.f46.camera = { ...teste.cam };")
@@ -111,6 +129,12 @@ const usarWorker = process.env.R6B1_WORKER === "1";''')
 medir = trocar(medir, 'const copias = { base, aa: base, candidata, v27 };', 'const copias = { base, aa: base, candidata, v27, ...alvos };')
 medir = trocar(medir, 'const worker = ["candidata", "otimizado"].includes(id) && !process.env.F73_SEM_WORKER?.split(",").includes(id);',
                'const worker = usarWorker;')
+medir = trocar(medir, '        if (["externo.js", "desenho.js",', '''        if (usarWorker && ["teste-no-worker.js", "teste-worker.js"].includes(arquivo)) {
+          // Usa o transporte com cortes da bancada em ambos os braços.
+          corpo = ler("130fb73", arquivo);
+        }
+        if (["externo.js", "desenho.js",''')
+
 medir = trocar(medir, '''await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
     await context.addInitScript''', '''await context.route("**/*", async r => {
       const url = new URL(r.request().url());
@@ -127,6 +151,10 @@ medir = substituir_intervalo(medir, "async function prova(browser, caso)", "asyn
   await compararImagem({
     nomes, bloqueadas, rtx: gpu, minimo: gpu && caso.pista === "cima4" ? 5 : 2,
     emitir: dados => emitir({ caso, worker: usarWorker, custo: Number(process.env.F84_CUSTO), ...dados }),
+    tomarAbertura: async () => {
+      const r = await emPagina(browser, "base", caso, null, true);
+      return { hash: r.rgba, estado: JSON.stringify(r.cam) };
+    },
     tomar: async id => {
       const r = await emPagina(browser, id, caso, provar);
       emitir({ tipo: "fita", id, caso, worker: usarWorker, custo: Number(process.env.F84_CUSTO),
@@ -145,6 +173,10 @@ medir = trocar(medir, 'assert.match(renderer, gpu ? /NVIDIA/i : /SwiftShader/i);
                'assert.match(renderer, gpu ? /ANGLE \\(NVIDIA, Vulkan/ : /SwiftShader/i);')
 (f85 / "medir-r6b1.mjs").write_text(medir)
 pagina = (f85 / "pagina-f85.mjs").read_text()
+pagina = trocar(pagina, '  f69.verPistaToda();', '''  if (worker && (teste.pista.botoes?.length || teste.pista.portas?.length)) {
+    throw Error("O transporte de cortes da F85 só é usado em pistas sem botão e porta");
+  }
+  f69.verPistaToda();''')
 pagina = trocar(pagina, "f69.rgbaAbertura = new", "f69.cameraAbertura = { ...teste.cam };\n    f69.aberturaPronta = true;\n    f69.rgbaAbertura = new")
 pagina = trocar(pagina, "abertura: f69.rgbaAbertura,", "abertura: f69.rgbaAbertura, cameraAbertura: f69.cameraAbertura,")
 (f85 / "pagina-f85.mjs").write_text(pagina)
