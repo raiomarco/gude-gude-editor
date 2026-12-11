@@ -28,3 +28,22 @@ As tomadas do Circuito Espacial usaram o protótipo sem o limite de tamanho. A p
 O protótipo em Node reproduziu os primeiros 300 passos e restaurou bytes idênticos na Maratona, Tudo Caro, Circuito Espacial e Botão e Porta. A foto vazia mediu 2.352.850 bytes na Maratona e 4.039.298 bytes em Tudo Caro.
 
 [Tempos RTX](evidencias/snapshot-a.jsonl.gz) · [Tempos SwiftShader](evidencias/snapshot-b.jsonl.gz) · [Protótipo Node](evidencias/prototipo.log)
+
+## Preparo ocioso no Worker
+
+O commit `ad3970fbfad830a624c7cbb2f41cfcb91eff49da` altera quatro arquivos (+43/−6). Quando o editor está ocioso, envia a pista montada ao Worker. A abertura reutiliza essa cópia se a revisão é a mesma. A página mantém o preparo para checkpoints e fallback. O Worker recebe semente e parâmetros de corrida somente na abertura.
+
+A fita abre a pista com a mesma função que recebe os códigos decodificados, espera dois segundos no editor, clica Testar e clica Largar assim que o botão habilita. Mede até o primeiro quadro desenhado com a corrida largada. A Maratona tem 276 blocos e 51.950 px de altura. A fita abre sua definição diretamente e aumenta só nela o limite do campo do editor de 32.000 para 64.000 px. A comparação usa a mesma fita e os mesmos nove trios alternados nos dois lados.
+
+| Perfil | Pista | Base (ms) | Candidata (ms) | Ganho pareado (ms) | A/A (ms) | Pares acima do A/A |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| A | Maratona | 323,7 | 133,2 | 186,1 | 22,2 | 9/9 |
+| A | Tudo Caro | 397,3 | 165,2 | 230,1 | 21,7 | 9/9 |
+| A | Circuito Espacial | 91,4 | 68,5 | 22,6 | 10,0 | 9/9 |
+| B | Maratona | 706,1 | 658,3 | 14,4 | 56,6 | 4/9 |
+| B | Tudo Caro | 870,4 | 893,6 | −2,6 | 74,5 | 1/9 |
+| B | Circuito Espacial | 165,4 | 170,2 | −3,7 | 14,5 | 1/9 |
+
+O ganho passou do A/A na RTX nas três pistas. As diferenças ficaram dentro do A/A em SwiftShader. A candidata dessa medição contém apenas o preparo ocioso, para isolar a contribuição do segundo commit.
+
+[Tempos RTX](evidencias/preparo-a.jsonl.gz) · [Tempos SwiftShader](evidencias/preparo-b.jsonl.gz)

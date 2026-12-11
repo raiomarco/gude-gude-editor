@@ -7,7 +7,6 @@ import { chromium } from "/home/raiomarco/.cache/codex-runtimes/codex-primary-ru
 import { conferirRenderer } from "./renderer.mjs";
 import { definicaoDaPista } from "./bancada/pista.mjs";
 import * as B from "./base/blocos.js";
-import { codificar } from "./base/codigo.js";
 
 const [tipo, perfil, base, candidata, paresTexto = 9] = process.argv.slice(2);
 assert(["snapshot", "preparo"].includes(tipo));
@@ -28,6 +27,11 @@ const server = createServer((req, res) => {
       dados = dados.replace(marco,"$&\n  window.f93Quadro?.(sim);");
       dados += "\nwindow.f93AoTestar = aoTestar;";
     }
+    if (tipo === "preparo" && nome === "blocos.js") {
+      // A Maratona oficial tem 51.950 px de altura. O limite maior é só da fita.
+      dados = dados.toString().replace("export const TAMANHO_DO_CAMPO = 32000;", "export const TAMANHO_DO_CAMPO = 64000;");
+    }
+    if (nome === "editor.js") dados = dados.toString() + "\nwindow.f93AbrirDefinicao = abrirDefinicao;";
     res.setHeader("content-type",tipos[nome.split(".").at(-1)] ?? "application/octet-stream").end(dados);
   } catch {
     res.writeHead(404).end();
@@ -45,7 +49,6 @@ const mediana = a => {const b = a.toSorted((x,y)=>x-y); return (b[(b.length-1)>>
 const p90 = a => a.toSorted((x,y)=>x-y)[Math.ceil(a.length*.9)-1];
 async function tomar(lado, id, worker) {
   const def = definicaoDaPista(B,id);
-  const codigo = tipo === "preparo" ? codificar(def,"Bancada") : null;
   const page = await browser.newPage({viewport:{width:1280,height:720}});
   const erros = [];
   page.on("pageerror", erro => erros.push(erro.message));
@@ -55,11 +58,11 @@ async function tomar(lado, id, worker) {
     await cd.send("Emulation.setCPUThrottlingRate",{rate:4});
     await page.goto(url+"/"+lado+"/index.html"+(worker ? "?worker=1" : ""));
     await page.waitForFunction(()=>window.f93AoTestar,null,{polling:25,timeout:30000});
-    const dados = await page.evaluate(async ({def,codigo,tipo,worker}) => {
+    const dados = await page.evaluate(async ({def,tipo,worker}) => {
       const $ = id => document.getElementById(id);
       await document.fonts.ready;
       const ocorreu = (agir, aceitar) => new Promise((ok, falha) => {
-        const inicio = performance.now(), timeout = setTimeout(()=>falha(Error("Primeiro quadro ausente")),30000);
+        const inicio = performance.now(), timeout = setTimeout(()=>falha(Error("Primeiro quadro ausente: " + $("teste-situacao").textContent + " / " + $("ed-recado")?.textContent)),30000);
         window.f93Quadro = sim => {
           if (!aceitar(sim)) return;
           const fim = performance.now();
@@ -73,9 +76,8 @@ async function tomar(lado, id, worker) {
       const temMotor = () => Boolean(window.testeDoEditor.motor) === worker && window.testeDoEditor.sim?.bolinhas.length > 0;
       $("teste-quantas").value=1000;
       if (tipo === "preparo") {
-        document.querySelector(".ext-campo").value = codigo;
-        document.querySelector(".ext-abrir button").click();
-        if ($("ed-construcao").hidden) throw Error(document.querySelector(".ext-erro")?.textContent);
+        window.f93AbrirDefinicao(def);
+        if ($("ed-construcao").hidden) throw Error("Editor indisponível");
         await esperar(2000);
         let liberado;
         const duracao = await ocorreu(() => {
@@ -102,7 +104,7 @@ async function tomar(lado, id, worker) {
         if (i) amostras.push(ms);
       }
       return { amostras, bolinhas:window.testeDoEditor.sim.bolinhas.length };
-    },{def,codigo,tipo,worker});
+    },{def,tipo,worker});
     assert.deepEqual(erros,[]);
     const heap = await cd.send("Runtime.getHeapUsage");
     return {...dados,heap};

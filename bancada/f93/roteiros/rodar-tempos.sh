@@ -12,5 +12,5 @@ for perfil in a b; do
   fi
   export VK_ICD_FILENAMES="$VK_DRIVER_FILES"
   export GUDE_UNIDADE="gude-f93-$tipo-$perfil-$$"
-  xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' node "$p/tempos.mjs" "$tipo" "$perfil" "$@" > "$p/$tipo-$perfil.jsonl"
+  xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' node "$p/tempos.mjs" "$tipo" "$perfil" "$@" > "$p/$tipo-$perfil.jsonl" 2> "$p/$tipo-$perfil.err"
 done
