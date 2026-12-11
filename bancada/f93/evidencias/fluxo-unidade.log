@@ -1,0 +1,3 @@
+6.52 7.61 8.80 7/3892 708308
+{"tipo":"revisao","aquecido":{"acao":"criar","semente":2412748503,"rodada":1},"edicao":[{"acao":"preparar","nome":"Circuito Espacial","blocos":16},{"acao":"f93-preparou","nome":"Circuito Espacial"},{"acao":"criar","semente":2412748503,"rodada":1},{"acao":"liberar","rodada":1},{"acao":"criar","nome":"Circuito Espacial","blocos":26,"semente":4224348907,"rodada":2}]}
+{"tipo":"fallback","mensagens":[{"acao":"preparar","nome":"Circuito Espacial","blocos":16},{"acao":"criar","nome":"Circuito Espacial","blocos":16,"semente":863458761,"rodada":1}]}

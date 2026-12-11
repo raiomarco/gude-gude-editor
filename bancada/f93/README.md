@@ -66,3 +66,9 @@ Quatro pistas oficiais, nove pistas de teste e nove pistas de estresse repetiram
 Os estados do passo 0 também coincidiram. A fita usa `Object.is` para comparar poses, posições e velocidades lineares e angulares, tempos e estados das peças na simulação real. Nas seis pistas acima da guarda, houve 61 restaurações e duas capturas por motor e pista. O segundo snapshot é criado após a mudança de ajuste. Nas demais, houve zero capturas.
 
 [Registros por pista e cenário](evidencias/recomecar.jsonl) · [Resumo](evidencias/recomecar-resumo.json)
+
+## Abertura, edição e fallback
+
+A fita em Chromium abriu o Circuito Espacial após a confirmação do preparo no Worker. O pedido de abertura continha a semente e reutilizou a cópia já entregue. Em seguida, editou a pista duas vezes enquanto havia um callback ocioso pendente e abriu o Testar antes de soltá-lo. A abertura recebeu a pista da última edição, com 26 blocos, e o callback antigo não enviou a edição intermediária. Ao abortar o módulo do Worker, Testar e Recomeçar terminaram com o motor principal.
+
+[Mensagens do fluxo](evidencias/fluxo-unidade.log)
