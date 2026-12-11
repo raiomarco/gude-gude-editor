@@ -1,0 +1,115 @@
+--- a/cortes/f85-exec/prova/f81/3d/medir-f85.mjs
++++ b/cortes/f85-exec/prova/f81/3d/medir-f85.mjs
+@@ -0,0 +1 @@
++import { injetarCortes } from "./../../../../../cortes-fixture-a4.mjs";
+@@ -104 +105 @@
+-          ler("bancada-2.9", "bancada/" + nome);
++          ler("240b787", "bancada/" + nome);
+@@ -107 +108,7 @@
+-        corpo = ler(copias[id], (paginaRef && ["original", "otimizado"].includes(id) ? id + "/" : "") + arquivo);
++        const ref = process.env.F96_ADAPTADOR === "1" &&
++          ["externo.js", "desenho.js", "teste-worker.js", "teste-no-worker.js"].includes(arquivo)
++          ? "6b9c0c9" : copias[id];
++        corpo = ler(ref, (paginaRef && ["original", "otimizado"].includes(id) ? id + "/" : "") + arquivo);
++        if (process.env.F96_ADAPTADOR === "1" && ["teste-worker.js", "teste-no-worker.js"].includes(arquivo)) {
++          corpo = injetarCortes(arquivo, corpo.toString());
++        }
+@@ -349 +356 @@
+-    final: alvo.quadros.at(-1), ...(extra && { extra: comparar(extra) }),
++    final: alvo.quadros.at(-1), ...(extra && { extra: comparar(extra), camerasPintadasExtra: extra.camerasPintadas }),
+@@ -354 +361 @@
+-    hashes: Object.fromEntries([["v27", esperado], ["base", controle], ["candidata", alvo]].map(([id, r]) =>
++    hashes: Object.fromEntries([["v27", esperado], ["base", controle], ["candidata", alvo], ...(extra ? [["extra", extra]] : [])].map(([id, r]) =>
+@@ -357 +364,5 @@
+-  assert.deepEqual(cand.estados, [], "Física ou câmera divergiu na candidata");
++  const hashesDe = tomada => [tomada.abertura, ...tomada.quadros.map(q => q.rgba)];
++  const alvos = new Map([[candidata, alvo], ...(extra ? [[copias.extra, extra]] : [])]);
++  for (const amostra of alvos.values()) {
++    assert.deepEqual(comparar(amostra).estados, [], "Física ou câmera divergiu na candidata");
++  }
+@@ -359,3 +370,4 @@
+-  const candidataRGBA = [alvo.abertura, ...alvo.quadros.map(q => q.rgba)];
+-  let falta = candidataRGBA.flatMap((hash, i) => conjuntos[i].includes(hash) ? [] : [i]);
+-  for (let extra = 0; (falta.length || (extra > 0 && extra < 30)) && extra < 300; ) {
++  const faltam = hashes => hashes.flatMap((hash, i) => conjuntos[i].includes(hash) ? [] : [i]);
++  const candidatas = [...alvos].map(([ref, amostra]) => [ref, hashesDe(amostra)]);
++  const faltaAlguma = () => candidatas.some(([, hashes]) => faltam(hashes).length);
++  for (let extra = 0; (faltaAlguma() || (extra > 0 && extra < 30)) && extra < 300; ) {
+@@ -365 +377 @@
+-      const hashes = [tomada.abertura, ...tomada.quadros.map(q => q.rgba)];
++      const hashes = hashesDe(tomada);
+@@ -369 +380,0 @@
+-    falta = candidataRGBA.flatMap((hash, i) => conjuntos[i].includes(hash) ? [] : [i]);
+@@ -371,8 +382,11 @@
+-  const variantes = conjuntos.flatMap((hashes, i) => {
+-    const frequencias = Object.fromEntries([...new Set(hashes)].map(hash => [hash, hashes.filter(h => h === hash).length]));
+-    return Object.keys(frequencias).length > 1 || falta.includes(i)
+-      ? [{ quadro: i, candidata: candidataRGBA[i], frequencias }]
+-      : [];
+-  });
+-  emitir({ tipo: "conjunto-base", caso, quadros: esperado.quadros.length, variantes, falta });
+-  return falta.length === 0;
++  for (const [ref, hashes] of candidatas) {
++    const falta = faltam(hashes);
++    const variantes = conjuntos.flatMap((amostras, i) => {
++      const frequencias = Object.fromEntries([...new Set(amostras)].map(hash => [hash, amostras.filter(h => h === hash).length]));
++      return Object.keys(frequencias).length > 1 || falta.includes(i)
++        ? [{ quadro: i, candidata: hashes[i], frequencias }]
++        : [];
++    });
++    emitir({ tipo: "conjunto-base", ref, caso, quadros: esperado.quadros.length, variantes, falta });
++  }
++  return !faltaAlguma();
+--- a/oficial/3d/medir.mjs
++++ b/oficial/3d/medir.mjs
+@@ -12 +12 @@
+-const base = "5962194", v27 = base;
++const base = process.env.F92_BASE ?? "ad3970f", v27 = base;
+--- a/oficial/bancada/rodada-v2.9/pixels.mjs
++++ b/oficial/bancada/rodada-v2.9/pixels.mjs
+@@ -0,0 +1 @@
++import { injetarCortes } from "./../../../cortes-fixture-a4.mjs";
+@@ -23 +24 @@
+-const orig = execFileSync("git", ["rev-parse", "5962194"], { encoding: "utf8" }).trim();
++const orig = execFileSync("git", ["rev-parse", process.env.F92_BASE ?? "ad3970f"], { encoding: "utf8" }).trim();
+@@ -56,0 +58,3 @@
++  if (process.env.F96_ADAPTADOR === "1" && ["teste-worker.js", "teste-no-worker.js"].includes(nome)) {
++    codigo = injetarCortes(nome, codigo);
++  }
+@@ -83 +87,3 @@
+-      "$&\n  window.r5Cameras?.set(tela, [cam.x, cam.y, cam.zoom]);").replace(/^( +)\$\("teste-tempo"\)\.textContent = .+;$/m,
++      "$&\n  window.r5Cameras?.set(tela, [cam.x, cam.y, cam.zoom]);")
++      .replace(/(function desenharSimples\(sim, fracao, dpr, agora\) \{\n[^\n]+cam = teste\.cam[^\n]+;)/,
++        "$&\n  window.r5Cameras?.set(tela, [cam.x, cam.y, cam.zoom]);").replace(/^( +)\$\("teste-tempo"\)\.textContent = .+;$/m,
+@@ -113 +119,3 @@
+-          : obter(versoes.get(id), nome));
++          : obter(process.env.F96_ADAPTADOR === "1" &&
++            ["externo.js", "desenho.js", "teste-worker.js", "teste-no-worker.js"].includes(nome)
++            ? "6b9c0c9" : versoes.get(id), nome));
+@@ -299 +307,3 @@
+-        for (let extra = 1; (falta.length || (extra > 1 && extra <= 30)) && extra <= 300; extra++) {
++        const minimo = a.some((q, i) => imagem(q) !== imagem(aa[i])) ? 5 : 2;
++        const extrasMinimas = falta.length ? 30 : minimo - controles.length;
++        for (let extra = 1; (falta.length || extra <= extrasMinimas) && extra <= 300; extra++) {
+--- a/rodar-imagem.sh
++++ b/rodar-imagem.sh
+@@ -3 +3 @@
+-p=/tmp/gude-f93-provas
++p=/tmp/gude-f96-provas
+@@ -24 +24 @@
+-  xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' taskset -c 28 node "$@" > "$p/log/$nome.jsonl" 2> "$p/log/$nome.err"
++  xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' taskset -c 28 node "$@" > "$p/log/$nome${F96_ROTULO:-}.jsonl" 2> "$p/log/$nome${F96_ROTULO:-}.err"
+@@ -29 +29 @@
+-    export F93_WORKER=$worker F92_WORKER=$worker F92_BASE=5962194
++    export F93_WORKER=$worker F92_WORKER=$worker F92_BASE="${3:-ad3970f}"
+@@ -37,0 +38,2 @@
++    export F96_ADAPTADOR=0
++    if [[ $worker == 1 && $F92_BASE != ad3970f ]]; then F96_ADAPTADOR=1; fi
+@@ -39,0 +42,2 @@
++
++      if [[ $etapa == f73 && $custo == alternado ]]; then export F93_CUSTO=0; fi
+--- a/conferir-oficial.py
++++ b/conferir-oficial.py
+@@ -15 +15 @@
+-        for custo in (2, 9):
++        for custo in ("alternado",):
