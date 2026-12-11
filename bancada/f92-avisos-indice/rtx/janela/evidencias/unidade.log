@@ -1,0 +1,2 @@
+Dec 10 21:13:31 surge systemd[1276]: Started [systemd-run] /tmp/gude-rtx4-test/bin/carga.sh f92-ganho "F92 tempo do quadro de arrasto com CPU 4x" /tmp/gude-rtx4-test/bin/janela-f92.sh ganho.
+Dec 10 21:26:50 surge systemd[1276]: gude-rtx4-f92-ganho.service: Consumed 33.679s CPU time over 13min 19.010s wall clock time, 439.4M memory peak, 37.2M memory swap peak.

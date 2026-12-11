@@ -12,4 +12,4 @@ O delta de cada par é o tempo médio dos dois controles menos o tempo da candid
 - [Resumo com todos os pares](evidencias/resumo.jsonl)
 - [SHAs dos arquivos servidos ao navegador](evidencias/f92-janela-revisoes.tsv)
 
-Este commit assenta o perfil A. O perfil B está em execução.
+Os 68 trios compararam as mesmas câmeras efetivas, posições da peça, dimensões do Canvas, contagens de recálculos e avisos pintados em 572 quadros de movimento por lado. [Conferência do estado](evidencias/estado.json)
