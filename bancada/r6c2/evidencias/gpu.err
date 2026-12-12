@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-gpu.service
+18.48 16.67 15.36 11/6332 1160735
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.585s
+             CPU time consumed: 976ms
+                   Memory peak: 394.6M (swap: 0B)
