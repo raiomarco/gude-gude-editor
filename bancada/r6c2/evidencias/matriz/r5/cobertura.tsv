@@ -1,0 +1,17 @@
+perfil	resultado	casos	esperado	quadros-rgba	fora-do-conjunto
+r5-a-w0-2-dpr1	OK	15	15	370	0
+r5-a-w0-2-dpr2	OK	15	15	370	0
+r5-a-w0-9-dpr1	OK	15	15	370	0
+r5-a-w0-9-dpr2	OK	15	15	370	0
+r5-a-w1-2-dpr1	OK	15	15	370	0
+r5-a-w1-2-dpr2	OK	15	15	370	0
+r5-a-w1-9-dpr1	OK	15	15	370	0
+r5-a-w1-9-dpr2	OK	15	15	370	0
+r5-b-w0-2-dpr1	OK	15	15	370	0
+r5-b-w0-2-dpr2	OK	15	15	370	0
+r5-b-w0-9-dpr1	OK	15	15	370	0
+r5-b-w0-9-dpr2	OK	15	15	370	0
+r5-b-w1-2-dpr1	OK	15	15	370	0
+r5-b-w1-2-dpr2	OK	15	15	370	0
+r5-b-w1-9-dpr1	OK	15	15	370	0
+r5-b-w1-9-dpr2	OK	15	15	370	0

@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-matriz-r5-b-w1-9-dpr2.service
+20.34 18.40 13.52 5/9257 3671743
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 2min 35.823s
+             CPU time consumed: 4.845s
+                   Memory peak: 250.4M (swap: 4K)
