@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-captura-abertura.service
+21.80 20.90 18.37 3/7521 3240295
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 22.030s
+             CPU time consumed: 1.139s
+                   Memory peak: 188.7M (swap: 0B)

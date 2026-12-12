@@ -294,3 +294,20 @@ Sob carga leve com quatro contextos, a candidata intacta produziu `f983f813…` 
 | As duas reversões juntas `9a5502e` | 296 | 4 | 0 |
 
 As reversões isoladas produziram o mesmo PNG de `1709cc59…`. A combinação teve zero ocorrências, assim como a candidata intacta nessa série. Isso não identifica uma correção. As variantes que desativam a detecção de contexto perdido são apenas sondas. [Reversões](evidencias/desvios/ordem.tsv) · [Frequências](evidencias/desvios/frequencias.tsv)
+
+### Abertura · afinidade do navegador e comparação de pixels
+
+Cada série abaixo acrescenta 300 tomadas de `b340a53`. O Chromium usa as CPUs 4 a 11 salvo indicação na tabela. A carga leve, quando presente, ocupa parte do tempo na CPU 6.
+
+| Condição | `f983f813…` | `ff4d4710…` | `1709cc59…` |
+| --- | ---: | ---: | ---: |
+| Quatro contextos sem carga extra | 300 | 0 | 0 |
+| Três contextos com carga | 299 | 1 | 0 |
+| Quatro contextos, carga, CPUs 4 a 9 | 300 | 0 | 0 |
+| Quatro contextos, carga, CPUs 4 a 7 | 300 | 0 | 0 |
+| Quatro contextos, carga, CPUs 16 a 23 | 295 | 5 | 0 |
+| Quatro contextos, carga e preload | 298 | 2 | 0 |
+
+A captura da referência foi feita em uma tomada à parte, fora da contagem dos 3.635 controles. O SHA-256 do RGBA confere nos dois PNGs. Em 3.840 × 2.160 pixels físicos, há 2.252 pixels diferentes, de (1.199, 148) até (2.643, 2.153), com variação de um nível por canal RGB e alfa idêntico. A diferença é compatível com arredondamento no raster acelerado. A medida não identifica a origem interna no Chromium nem dispensa a prova na base.
+
+[Referência](evidencias/desvios/base-f983f813.png) · [Alvo](evidencias/desvios/ordem-1709cc59.png) · [Comparação](evidencias/desvios/pixels-abertura.json)

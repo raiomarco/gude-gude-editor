@@ -1,7 +1,10 @@
 caso	grupo	lado	sha	n	referencia	alvo	outras	fita-inteira
 abertura	atlas	candidata	f91eca4f163875240f8c3e44f8b882a41582de87	12	12	0	0	0
 abertura	base-carga	base	b340a533a79563364de8735aaa85bf66395daf67	300	297	0	3	0
+abertura	base-oito-alternativos	base	b340a533a79563364de8735aaa85bf66395daf67	300	295	0	5	0
+abertura	base-preload-carga	base	b340a533a79563364de8735aaa85bf66395daf67	300	298	0	2	0
 abertura	base-preload	base	b340a533a79563364de8735aaa85bf66395daf67	300	298	0	2	0
+abertura	base-quatro-cpus	base	b340a533a79563364de8735aaa85bf66395daf67	300	300	0	0	0
 abertura	base-quatro	base	b340a533a79563364de8735aaa85bf66395daf67	300	300	0	0	0
 abertura	base-rede40	base	b340a533a79563364de8735aaa85bf66395daf67	300	300	0	0	0
 abertura	base-rede80	base	b340a533a79563364de8735aaa85bf66395daf67	300	300	0	0	0

@@ -1,0 +1,21 @@
+{
+  "base": "f983f813a5bbfa52a854681c0839c07d2c1bef25883d466941920ee476e12bb0",
+  "alvo": "1709cc591bc798618b006f49b2d605bdbe725fd122756c96534ba6cd0f15f288",
+  "tamanho": [
+    3840,
+    2160
+  ],
+  "pixels": 2252,
+  "limitesExclusivos": [
+    1199,
+    148,
+    2644,
+    2154
+  ],
+  "deltaMaximoRGBA": [
+    1,
+    1,
+    1,
+    0
+  ]
+}
