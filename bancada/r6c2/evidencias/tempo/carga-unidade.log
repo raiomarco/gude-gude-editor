@@ -1,0 +1,8 @@
+19.85 15.60 13.23 3/6536 2113103
+Running as unit: gude-r6c2-perturbacao-carga.service
+19.85 15.60 13.23 3/6537 2113115
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6min 7.935s
+             CPU time consumed: 1min 37.455s
+                   Memory peak: 223.7M (swap: 32.3M)
