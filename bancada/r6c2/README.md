@@ -73,3 +73,17 @@ Cada variante deriva de `5299be8` e recebeu dez tomadas em lotes de dois context
 A rotina que desenha a porteira está byte a byte igual nas duas revisões. O hash histórico sobreviveu às reversões da plataforma, das texturas, do preparo ocioso e da física. O atlas original e o piso sem Path2D ainda produziram `9bbd1340…`. As amostras com zero ocorrências servem para selecionar os próximos testes. A candidata sem reversões já havia passado 30/30 no isolamento. Forçar o ramo de cobertura na RTX gerou outros hashes e funciona como controle diagnóstico da sonda.
 
 A primeira tentativa de combinar a física original com a montagem otimizada falhou no carregamento por uma exportação ausente. A variante repetida manteve a API de grade de paredes exigida pela montagem e devolveu a simulação e os getters do Rapier à base. A rodada corrigida validou os dez estados e voltou a produzir os dois hashes. [Reversões e SHAs](evidencias/bissecao/variantes.tsv) · [Frequências completas](evidencias/bissecao/frequencias.tsv) · [Erro da primeira variante de física](evidencias/bissecao/fisica-primeira.err)
+
+## Região do desvio e conjunto da base
+
+A sonda leu o RGBA de cada ladrilho **depois** do hash do primeiro quadro. Os contextos concorrentes podem sobrepor o diagnóstico de uma página ao desenho da outra. A tomada com hash novo percorreu os 75 quadros e comparou os mesmos estados da fita histórica.
+
+| Primeiro quadro | Base `b340a53` | Candidata `5299be8` | Ladrilho que mudou |
+| --- | ---: | ---: | --- |
+| `0f05a1db…` | 28/30 | 22/30 | — |
+| `6d60dedf…` | 1/30 | 1/30 | nível −8, posição (−1, 0), `44e6a82f…` → `e7b4a624…` |
+| `9bbd1340…` | 1/30 | 7/30 | nível −6, posição (−1, 0), `ad05d3eb…` → `c4037d21…` |
+
+Para cada hash da tela, os cinco ladrilhos da base e da candidata tiveram o mesmo RGBA. O PNG de `6d60dedf…` da base é idêntico byte a byte ao da candidata. Os 74 quadros seguintes das duas tomadas com esse SHA coincidiram com a referência. Na outra variante, a base também repetiu os dois hashes posteriores da candidata. A sonda de cobertura da candidata registrou `false` nas 30 tomadas.
+
+O resultado localiza a divergência no conteúdo rasterizado de um ladrilho. A concorrência permitiu observar as mesmas variantes nas duas revisões. A regra da bancada admite esses hashes nos respectivos quadros deste perfil. As reversões e a prova de ladrilho não isolaram uma alteração do produto que exigisse correção. [Conjunto validado](evidencias/ladrilhos/conjunto-base.json) · [Tomadas](evidencias/ladrilhos/tomadas.jsonl.gz) · [PNG da base](evidencias/ladrilhos/base-6d60dedf.png)

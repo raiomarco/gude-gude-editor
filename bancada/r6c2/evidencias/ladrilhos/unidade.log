@@ -1,0 +1,8 @@
+11.11 12.01 14.60 4/6340 1754392
+Running as unit: gude-r6c2-ladrilhos.service
+11.11 12.01 14.60 4/6342 1754421
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 2min 43.290s
+             CPU time consumed: 4.820s
+                   Memory peak: 160.8M (swap: 0B)
