@@ -87,3 +87,16 @@ A sonda leu o RGBA de cada ladrilho **depois** do hash do primeiro quadro. Os co
 Para cada hash da tela, os cinco ladrilhos da base e da candidata tiveram o mesmo RGBA. O PNG de `6d60dedf…` da base é idêntico byte a byte ao da candidata. Os 74 quadros seguintes das duas tomadas com esse SHA coincidiram com a referência. Na outra variante, a base também repetiu os dois hashes posteriores da candidata. A sonda de cobertura da candidata registrou `false` nas 30 tomadas.
 
 O resultado localiza a divergência no conteúdo rasterizado de um ladrilho. A concorrência permitiu observar as mesmas variantes nas duas revisões. A regra da bancada admite esses hashes nos respectivos quadros deste perfil. As reversões e a prova de ladrilho não isolaram uma alteração do produto que exigisse correção. [Conjunto validado](evidencias/ladrilhos/conjunto-base.json) · [Tomadas](evidencias/ladrilhos/tomadas.jsonl.gz) · [PNG da base](evidencias/ladrilhos/base-6d60dedf.png)
+
+## Execução da matriz
+
+O roteiro usa a mesma candidata `5299be8`. O conjunto da observação de ladrilhos entra somente no caso Maratona 911 × 697 da RTX, DPR 1, sem Worker e a 2 ms. O verificador exige o SHA de `b340a53`, a mesma fita de estados e a mesma agenda antes de usar as frequências.
+
+```bash
+t=/tmp/gude-r6c2-matriz-local
+r=bancada/r6c2/roteiros
+bash "$r/preparar.sh" "$t" 5299be8
+bash "$r/matriz.sh" "$t" fisica recomecar f73 cortes r5 checkpoints arrasto \
+  fps tempo-checkpoints tempo-abertura tempo-arrasto
+python3 "$r/conferir-matriz.py" "$t/dados/matriz"
+```

@@ -41,6 +41,30 @@ s = trocar(s, '    if (r.captura) {', '''    if (r.captura && process.env.R6C2_I
       delete r.captura;
     }
     if (r.captura) {''')
+s = trocar(s, '  const conjuntos = ref.map((h, i) => [h, controle[i]]);', '''  const conjuntos = ref.map((h, i) => [h, controle[i]]);
+  if (process.env.R6C2_CONJUNTO) {
+    const externo = JSON.parse(readFileSync(process.env.R6C2_CONJUNTO, "utf8"));
+    const mesmo = chaveDoCaso(externo.caso) === chaveDoCaso(caso) &&
+      externo.perfil === perfil && externo.worker === Number(process.env.F93_WORKER) &&
+      externo.custo === Number(process.env.F93_CUSTO);
+    if (mesmo) {
+      assert.equal(externo.base, base);
+      assert(externo.tomadasBase >= 30);
+      assert.deepEqual(externo.caso, caso);
+      assert.deepEqual(externo.estados, estado(a));
+      assert.deepEqual(externo.cortes, a.cortes);
+      assert.equal(externo.frequencias.length, conjuntos.length);
+      for (const [i, frequencias] of externo.frequencias.entries()) {
+        for (const [hash, n] of Object.entries(frequencias)) {
+          assert.match(hash, /^[a-f0-9]{64}$/);
+          assert(Number.isInteger(n) && n > 0 && n <= externo.tomadasBase);
+          conjuntos[i].push(...Array(n).fill(hash));
+        }
+      }
+      emitir({tipo:"conjunto-externo", caso, origem:"R6c-2 ladrilhos", tomadas:externo.tomadasBase});
+    }
+  }''')
+s = trocar(s, '        falhou = true;', '        falhou = process.env.R6C2_MATRIZ_COMPLETA !== "1";')
 s = trocar(s, '  const candidata = hashes(b);', '''  const candidata = hashes(b);
   if (process.env.R6C2_REGISTRAR_CANDIDATA === "1") emitir({tipo:"candidata-antes-dos-extras", caso, candidata});''')
 s = trocar(s, 'async function revalidar(browser, caso) {', '''async function isolar(browser, caso) {
