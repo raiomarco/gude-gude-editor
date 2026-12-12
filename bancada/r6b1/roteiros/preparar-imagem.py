@@ -141,13 +141,28 @@ medir = trocar(medir, '        if (["externo.js", "desenho.js",', '''        if 
         }
         if (["externo.js", "desenho.js",''')
 
+medir = trocar(medir, "  let workers = 0;", '''  let liberarCarga;
+  const esperaDeCarga = new Promise(resolve => { liberarCarga = resolve; });
+  let workers = 0;''')
+medir = trocar(medir, '''  } finally {
+    await context.close();
+  }
+}
+
+async function fita''', '''  } finally {
+    await context.unrouteAll({ behavior: "ignoreErrors" });
+    liberarCarga();
+    await context.close();
+  }
+}
+
+async function fita''')
 medir = trocar(medir, '''await context.route("**/*", r => new URL(r.request().url()).origin === origem ? r.continue() : r.abort());
-    await context.addInitScript''', '''await context.route("**/*", async r => {
+    await context.addInitScript''', '''await pagina.exposeFunction("f69LiberarCarga", liberarCarga);
+    await context.route("**/*", async r => {
       const url = new URL(r.request().url());
       if (url.origin !== origem) return r.abort();
-      if (url.pathname.includes("/rapier2d-compat-") && !usarWorker) {
-        await pagina.waitForFunction(() => window.f69?.aberturaPronta, undefined, { timeout: 30000 });
-      }
+      if (url.pathname.includes("/rapier2d-compat-") && !usarWorker) await esperaDeCarga;
       return r.continue();
     });
     await context.addInitScript''')
@@ -191,7 +206,7 @@ pagina = trocar(pagina, '  f69.verPistaToda();', '''  if (worker && (teste.pista
     throw Error("O transporte de cortes da F85 só é usado em pistas sem botão e porta");
   }
   f69.verPistaToda();''')
-pagina = trocar(pagina, "f69.rgbaAbertura = new", "f69.cameraAbertura = { ...teste.cam };\n    f69.aberturaPronta = true;\n    f69.rgbaAbertura = new")
+pagina = trocar(pagina, "f69.rgbaAbertura = new", "f69.cameraAbertura = { ...teste.cam };\n    await window.f69LiberarCarga?.();\n    f69.rgbaAbertura = new")
 pagina = trocar(pagina, "rgba: f69.rgbaAbertura, cam: { ...teste.cam },", "rgba: f69.rgbaAbertura, cam: f69.cameraAbertura,")
 pagina = trocar(pagina, "abertura: f69.rgbaAbertura,", "abertura: f69.rgbaAbertura, cameraAbertura: f69.cameraAbertura,")
 (f85 / "pagina-f85.mjs").write_text(pagina)
