@@ -22,6 +22,8 @@ for grupo in "$@"; do
           if [[ ${#alvos[@]} = 0 ]]; then exit 0; fi
           R6B1_ALVOS=$(IFS=,; printf '%s' "${alvos[*]}")
           export R6B1_ALVOS
+          unset R6B3_CONTINUAR
+          if [[ $grupo = r5 && -s "$E/$nome.log" ]]; then export R6B3_CONTINUAR="$E/$nome.log"; fi
           if ! bash "$R/etapa.sh" "$t" "$a" "$nome" bash "$R/navegador.sh" "$t" "$grupo" "$perfil" "$dpr" "$custo" "$worker"; then
             novas=$(jq -r 'select(.tipo=="prova" and ((.rgba|length)>0 or (.estados|length)>0)) | .nome' "$E/$nome.log" | sort -u)
             if [[ -n $novas ]]; then

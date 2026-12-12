@@ -16,6 +16,7 @@ git archive 66a2cea bancada/f85-seis-cortes/roteiros | tar -xf - -C "$t/f85"
 bash "$t/f85/bancada/f85-seis-cortes/roteiros/preparar.sh" "$t/f85"
 python3 -I "$t/refs/bancada/r6b2/roteiros/preparar-imagem.py" "$t"
 python3 -I "$R/preparar-imagem.py" "$t"
+node --no-warnings "$R/gerar-pista-v295.mjs" "$t"
 conflito=$(git merge-tree --write-tree v295/diagnostico-testar v295/worker-testar-a4) || [[ $? = 1 ]]
 arvore=${conflito%%$'\n'*}
 git show "$arvore:externo.js" > "$t/unido-externo.js"

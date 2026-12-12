@@ -120,7 +120,7 @@ p = r5 / "pagina.mjs"
 s = p.read_text()
 inicio = s.index("export async function provarEvento")
 base, eventos = s[:inicio], s[inicio:]
-ajuda = '''async function motorDaFita(worker, pista, quantas, F) {
+ajuda = '''export async function motorDaFita(worker, pista, quantas, F) {
   const opcoes = { quantas, semente: 123456789 };
   if (worker) {
     const { abrirMotorDoTeste } = await import("./teste-no-worker.js");
@@ -162,6 +162,10 @@ for antes, depois, qtd in (
 ):
     assert eventos.count(antes) == qtd, antes
     eventos = eventos.replace(antes, depois)
+eventos = trocar(eventos, 'export async function provarEvento({ pista: id, worker, dpr, intervalo }) {',
+    'export async function provarEvento({ pista: id, worker, dpr, intervalo }) {\n  const { motorDaFita } = await import("./pagina.mjs");')
+eventos = trocar(eventos, 'export async function provarDesenho({ worker, dpr, intervalo }) {',
+    'export async function provarDesenho({ worker, dpr, intervalo }) {\n  const { motorDaFita } = await import("./pagina.mjs");')
 p.write_text(base + ajuda + eventos)
 
 p = r5 / "pixels-r6b3.mjs"
@@ -181,4 +185,51 @@ s = trocar(s, localizar, '''    const endereco = url + "/" + id + "/index.html" 
       }
     }
     await pagina.evaluate(async () => {''')
+p.write_text(s)
+
+p = f85 / "medir-r6b3.mjs"
+s = p.read_text()
+s = trocar(s, 'arquivo === "camera.mjs" ? readFileSync', '''arquivo === "portal-bumper-v295.json" ? readFileSync(process.env.R6B3_PISTA_V295) :
+          arquivo === "camera.mjs" ? readFileSync''')
+s = trocar(s, 'for (const [w, h] of tamanhos) for (const pista of ["cima4", "tudo-caro"]) {',
+    '''const pistasDaProva = ["cima4", "tudo-caro"];
+if (alvos["worker-testar-a4"] && process.env.R6B3_PISTA_V295) pistasDaProva.push("portal-bumper-v295");
+for (const [w, h] of tamanhos) for (const pista of pistasDaProva) {''')
+s = trocar(s, 'const nomes = Object.keys(alvos).filter(nome => !bloqueadas.has(nome));',
+    '''const nomes = Object.keys(alvos).filter(nome => !bloqueadas.has(nome) &&
+    (caso.pista !== "portal-bumper-v295" || nome === "worker-testar-a4"));''')
+p.write_text(s)
+
+p = f85 / "pagina-f85.mjs"
+s = p.read_text()
+s = trocar(s, 'await fetch("/apoio/pistas-estresse/tudo-caro.json")', '''await fetch(pista === "portal-bumper-v295" ?
+      "/apoio/portal-bumper-v295.json" : "/apoio/pistas-estresse/tudo-caro.json")''')
+s = trocar(s, '  f69.verPistaToda();', '''  if (pista === "portal-bumper-v295") {
+    const p = teste.pista, [portal] = p.portais;
+    const { entrada } = p.blocos.find(b => b.id === portal.bloco);
+    const comprimento = Math.hypot(portal.centro[0] - entrada.p[0], portal.centro[1] - entrada.p[1]);
+    const parede = p.paredes.some(([x1, y1, x2, y2]) => Math.hypot(x2 - x1, y2 - y1) >= 900);
+    if (p.jogo !== "2.95" || comprimento !== 710 || p.bumpers.length !== 1 || !parede) {
+      throw Error("A pista dos seis cortes não montou o portal em S, o bumper e a parede longa");
+    }
+  }
+  f69.verPistaToda();''')
+p.write_text(s)
+
+p = r5 / "pixels-r6b3.mjs"
+s = p.read_text()
+s = trocar(s, 'const dado = nome === "r5-editor.mjs" ? f60 :', '''const dado = nome === "pagina.mjs" ? readFileSync(new URL("./pagina.mjs", import.meta.url)) :
+        nome === "r5-editor.mjs" ? f60 :''')
+s = trocar(s, '  for (const { nomes, ...caso } of etapa !== "pixel" ? [] : grupos) {', '''  const anteriores = process.env.R6B3_CONTINUAR ?
+    readFileSync(process.env.R6B3_CONTINUAR, "utf8").trim().split("\\n").filter(Boolean).map(linha => JSON.parse(linha)) : [];
+  for (const { nomes, ...caso } of etapa !== "pixel" ? [] : grupos) {''')
+s = trocar(s, '    if (!candidatas.some(n => !bloqueadas.has(n))) continue;', '''    const feitas = anteriores.filter(r => r.caso === campo && r.tipo === "prova" &&
+      !r.estados.length && !r.rgba.length && candidatas.includes(r.nome));
+    if (feitas.length) {
+      for (const r of anteriores.filter(r => r.caso === campo && r.tipo.startsWith("controle"))) anotar(r);
+      for (const r of feitas) anotar(r);
+    }
+    const restantes = candidatas.filter(nome => !feitas.some(r => r.nome === nome));
+    if (!restantes.some(n => !bloqueadas.has(n))) continue;''')
+s = trocar(s, '        nomes: candidatas,', '        nomes: restantes,')
 p.write_text(s)
