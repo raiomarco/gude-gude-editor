@@ -19,7 +19,7 @@ for (const alvo of ["leituras-rapier", "montagem-editor", "reuso-editor", "aviso
   if (arquivos.includes(checkpoint)) {
     r.checkpoint = Object.fromEntries(jsonl(checkpoint).map(({ caso, passos }) => [caso, passos]));
   }
-  for (const nome of arquivos.filter(n => /^(r5|seis-cortes)-.*\.jsonl$/.test(n))) {
+  for (const nome of arquivos.filter(n => /^(r5|seis-cortes)-(rtx|software)-dpr[12]-(2|9)ms-w[01]\.jsonl$/.test(n))) {
     const dados = jsonl(nome).filter(d => d.tipo === "prova" && d.nome === alvo);
     if (!dados.length) continue;
     const soma = chave => dados.reduce((total, d) => total + d[chave].length, 0);
@@ -28,6 +28,15 @@ for (const alvo of ["leituras-rapier", "montagem-editor", "reuso-editor", "aviso
       rgba: soma("rgba"), estados: soma("estados"), variantes: soma("variantes"),
     };
   }
+  r.cobertura = Object.fromEntries([["r5", alvo === "leituras-rapier" ? 5 : 8], ["seis-cortes", 2]]
+    .map(([nome, casos]) => {
+      const perfis = Object.entries(r.imagem).filter(([perfil]) => perfil.startsWith(nome + "-")).map(([, prova]) => prova);
+      return [nome, {
+        completos: perfis.filter(p => p.casos === casos && p.rgba === 0 && p.estados === 0).length,
+        esperados: 16,
+        quadros: perfis.reduce((n, p) => n + p.quadros, 0),
+      }];
+    }));
 }
 
 function mediana(valores) {
