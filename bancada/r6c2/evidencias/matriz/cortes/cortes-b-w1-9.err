@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-matriz-cortes-b-w1-9.service; invocation ID: d8798f68c41b42439bde716b5f6e6922
+5.04 6.03 7.40 2/6473 3096372
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3min 23.170s
+             CPU time consumed: 3.523s
+                   Memory peak: 228.7M (swap: 43.5M)

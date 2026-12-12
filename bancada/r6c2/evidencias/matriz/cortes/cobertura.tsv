@@ -1,0 +1,9 @@
+perfil	resultado	casos	esperado	quadros-rgba	fora-do-conjunto
+cortes-a-w0-2	OK	6	6	558	0
+cortes-a-w0-9	OK	6	6	558	0
+cortes-a-w1-2	OK	6	6	558	0
+cortes-a-w1-9	OK	6	6	558	0
+cortes-b-w0-2	OK	6	6	558	0
+cortes-b-w0-9	OK	6	6	558	0
+cortes-b-w1-2	OK	6	6	558	0
+cortes-b-w1-9	OK	6	6	558	0
