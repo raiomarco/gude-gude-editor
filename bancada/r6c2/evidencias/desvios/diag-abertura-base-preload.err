@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-abertura-base-preload.service
+15.18 15.17 15.21 8/6948 2561304
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 21.244s
+             CPU time consumed: 14.063s
+                   Memory peak: 292.2M (swap: 0B)
