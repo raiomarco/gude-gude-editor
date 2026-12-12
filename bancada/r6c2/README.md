@@ -164,3 +164,12 @@ Os 16 perfis fecharam com 240/240 casos e 5.920/5.920 quadros. Em cada perfil, o
 Na RTX, a 2 ms, em 1.280 × 720 com DPR 2 e Worker, a candidata deu `4293f1c0…` no quadro 31, o Recomeçar do checkpoint zero. A base deu `8c93400a…` 302 vezes. Coincidiram as poses das 30 bolinhas, o passo zero, o checkpoint e a câmera. Os outros 42 quadros passaram. [Registro do desvio](evidencias/cp31/reprovacao.json)
 
 A F91c encontrou os mesmos hashes na otimizada da v2.9, com diferença de um nível de RGB em 12 pixels da placa da bandeira. O controle histórico tinha Worker dos dois lados. Aqui a base é a v2.95 original, síncrona. Os hashes do controle antigo não entram no conjunto. A reversão sem limpeza tira o clearRect do passo zero no Worker e mantém a limpeza em corrida depois da espera do Worker. A fita de checkpoint confere os 43 quadros de cada tomada.
+
+### Checkpoints e arrasto
+
+| Prova | RTX | SwiftShader | Quadros RGBA aprovados |
+| --- | ---: | ---: | ---: |
+| Checkpoints e Recomeçar | 31/32 | 32/32 | 1.855/1.856 |
+| Arrasto do editor | 16/16 | 16/16 | 512/512 |
+
+O quadro 31 do Circuito Espacial é a única divergência de checkpoint. Os perfis de arrasto cobrem os dois DPRs, os custos de 2 e 9 ms e os dois valores do parâmetro do Worker. O gesto acontece no editor, antes de iniciar uma simulação. [Checkpoints](evidencias/matriz/checkpoints/cobertura.tsv) · [Frequências](evidencias/matriz/checkpoints/variantes.tsv) · [Arrasto](evidencias/matriz/arrasto/cobertura.tsv)
