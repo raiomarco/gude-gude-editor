@@ -1,0 +1,19 @@
+
+v295/leituras-rapier
+ fisica.js                    | 58 ++++++++++++++++++++++++++------------------
+ rapier2d-compat-0.14.0.es.js | 29 ++++++++++++++++++++++
+ 2 files changed, 63 insertions(+), 24 deletions(-)
+
+v295/montagem-editor
+ blocos.js | 154 +++++++++++++++++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 112 insertions(+), 42 deletions(-)
+
+v295/reuso-editor
+ blocos.js  | 15 +++++++++++++++
+ editor.js  | 48 +++++++++++++++++++++++++++++++-----------------
+ externo.js | 25 ++++++++++++++++---------
+ 3 files changed, 62 insertions(+), 26 deletions(-)
+
+v295/avisos-indice
+ editor.js | 43 ++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 42 insertions(+), 1 deletion(-)

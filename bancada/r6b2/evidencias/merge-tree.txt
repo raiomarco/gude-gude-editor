@@ -1,0 +1,84 @@
+
+origin/v295/avisos-indice + origin/v295/codificar	status=0
+0f9df1f268985433a70f502935457b57ec21ca28
+
+origin/v295/avisos-indice + origin/v295/grade-fina	status=0
+74745f739b906280015055232d37a579c3f3ea89
+
+origin/v295/avisos-indice + origin/v295/ima-editor	status=0
+ff6eb0cefa4ff3708b1ef4ad5022395fbe44408a
+
+origin/v295/avisos-indice + origin/v295/leituras-rapier	status=0
+0921a59fe486b8efc887a111217861fd0dc33ab7
+
+origin/v295/avisos-indice + origin/v295/montagem-editor	status=0
+b5690436b391d7206e87ec83fb8e1f98989092d7
+
+origin/v295/avisos-indice + origin/v295/preparar-pista	status=0
+ae6d16e1042ec31b65f653e69c84277cb76b8f9a
+
+origin/v295/avisos-indice + origin/v295/reuso-editor	status=0
+410c5b5a46c657104d5dc854c56c2b0d894527ac
+
+origin/v295/codificar + origin/v295/grade-fina	status=0
+0c3f37a9f417c44fa714cef06d7d946591f5d56b
+
+origin/v295/codificar + origin/v295/ima-editor	status=0
+d9302fdf882256794b0b88524dcdf3c04f7901c1
+
+origin/v295/codificar + origin/v295/leituras-rapier	status=0
+23906a56bb6310034ac72f72e5ba12dcf751c505
+
+origin/v295/codificar + origin/v295/montagem-editor	status=0
+379110ffddbcec1f08ccfa22f4126f955211b139
+
+origin/v295/codificar + origin/v295/preparar-pista	status=0
+2c546498dc37190bad1157166d6b70dca72101c1
+
+origin/v295/codificar + origin/v295/reuso-editor	status=0
+2ff3d1de3345f85634a294e2d4b2f1bdccc8fac5
+
+origin/v295/grade-fina + origin/v295/ima-editor	status=0
+cac660071864e0c4053974deb5d7c90700a00415
+
+origin/v295/grade-fina + origin/v295/leituras-rapier	status=0
+1d5fcca9ba2a5b5d22044b25b1a04b4b627e9310
+
+origin/v295/grade-fina + origin/v295/montagem-editor	status=0
+46e64d4bc02df7af277f0820c51c0d3ecadaa72d
+
+origin/v295/grade-fina + origin/v295/preparar-pista	status=0
+14b023f44a011b3b21e5165360e2cf76ba39a818
+
+origin/v295/grade-fina + origin/v295/reuso-editor	status=0
+876063fc24b8c95affa56d0465d3cc3a9c2bfa0b
+
+origin/v295/ima-editor + origin/v295/leituras-rapier	status=0
+4075f0064fa2dbce63ccd8b179e33dc10c15d07a
+
+origin/v295/ima-editor + origin/v295/montagem-editor	status=0
+024f5b51b556a8a6a8a8e12e50b74ec280b45878
+
+origin/v295/ima-editor + origin/v295/preparar-pista	status=0
+87c3b8e31284f081ed41f298dd0cff24bb74c9d1
+
+origin/v295/ima-editor + origin/v295/reuso-editor	status=0
+f530682e45023e67d99da0890c899a05212f5a64
+
+origin/v295/leituras-rapier + origin/v295/montagem-editor	status=0
+dc12727c4566ce026595bd242b34404a04f4896e
+
+origin/v295/leituras-rapier + origin/v295/preparar-pista	status=0
+5f435c3416bd8d32a26e819d9734fb7653387688
+
+origin/v295/leituras-rapier + origin/v295/reuso-editor	status=0
+1dc68f34adbff13592bcdff268166181c649fec1
+
+origin/v295/montagem-editor + origin/v295/preparar-pista	status=0
+ce16778d7e2781aaf1c111ad8ec4c88d658d4adc
+
+origin/v295/montagem-editor + origin/v295/reuso-editor	status=0
+75b07166dfcc9a6b8a0be92ceb100e12008c7166
+
+origin/v295/preparar-pista + origin/v295/reuso-editor	status=0
+75e5e78a238f4cbfd35eafe59f87a037c5aafee8
