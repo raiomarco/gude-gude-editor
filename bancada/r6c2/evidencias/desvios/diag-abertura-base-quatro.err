@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-abertura-base-quatro.service
+16.10 17.69 16.99 2/6661 2933966
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 17.258s
+             CPU time consumed: 13.666s
+                   Memory peak: 314.2M (swap: 0B)
