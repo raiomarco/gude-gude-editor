@@ -1,5 +1,6 @@
 caso	grupo	lado	sha	n	referencia	alvo	outras	fita-inteira
 abertura	atlas	candidata	f91eca4f163875240f8c3e44f8b882a41582de87	12	12	0	0	0
+abertura	base-carga	base	b340a533a79563364de8735aaa85bf66395daf67	300	297	0	3	0
 abertura	caminhos	candidata	615cd9a3e85e980285e8891a6c56fe52ec1344bb	12	12	0	0	0
 abertura	chamadas	candidata	5299be87ce43086fd786c780f135676cb8c8be94	1	1	0	0	0
 abertura	controles	base	b340a533a79563364de8735aaa85bf66395daf67	30	30	0	0	0

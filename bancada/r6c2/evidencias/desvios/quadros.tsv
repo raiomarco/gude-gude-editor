@@ -1,5 +1,7 @@
 caso	grupo	lado	quadro	sha-rgba	n
 abertura	atlas	candidata	0	f983f813a5bbfa52a854681c0839c07d2c1bef25883d466941920ee476e12bb0	12
+abertura	base-carga	base	0	f983f813a5bbfa52a854681c0839c07d2c1bef25883d466941920ee476e12bb0	297
+abertura	base-carga	base	0	ff4d47103ab941f71d1265b896c22bae0d5c7d046b7f3ded23120006a1bd14c3	3
 abertura	caminhos	candidata	0	f983f813a5bbfa52a854681c0839c07d2c1bef25883d466941920ee476e12bb0	12
 abertura	chamadas	candidata	0	f983f813a5bbfa52a854681c0839c07d2c1bef25883d466941920ee476e12bb0	1
 abertura	controles	base	0	f983f813a5bbfa52a854681c0839c07d2c1bef25883d466941920ee476e12bb0	30

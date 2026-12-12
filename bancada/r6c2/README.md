@@ -246,3 +246,7 @@ As colunas trazem a contagem de cada hash sobre 12 tomadas da respectiva revers�
 | Sem limpeza no passo zero do Worker | — | 12 | 0 | — |
 
 O módulo externo original não tem Worker. A última reversão testa a limpeza específica desse motor. O hash procurado em Tudo Caro sobreviveu inclusive à reversão de todo o desenho e apareceu na base intacta. As reversões são diagnósticos, sem promoção.
+
+### Maratona · carga leve
+
+Em quatro contextos e com a carga periódica de um quarto de núcleo, a base produziu `f983f813…` em 297/300 aberturas e `ff4d4710…` em 3/300. O alvo `1709cc59…` continuou ausente. São 635 controles contando os 305 históricos e as 30 aberturas em pares. [Série](evidencias/desvios/diag-abertura-base-carga.jsonl.gz)
