@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-abertura-texturas.service
+13.81 13.59 13.35 9/7008 1459533
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 10.238s
+             CPU time consumed: 2.234s
+                   Memory peak: 168M (swap: 0B)

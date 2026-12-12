@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-abertura-atlas.service
+14.31 13.69 13.38 12/7100 1455843
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 8.120s
+             CPU time consumed: 1.877s
+                   Memory peak: 159.9M (swap: 0B)

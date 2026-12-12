@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-abertura-desenho.service; invocation ID: dc8a566cbc59404391d7f362bb0702ca
+13.70 13.60 13.36 5/6994 1477904
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 8.530s
+             CPU time consumed: 1.928s
+                   Memory peak: 160.1M (swap: 0B)

@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-abertura-sonda-raster.service
+14.45 13.72 13.40 12/7054 1464354
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 13.356s
+             CPU time consumed: 1.668s
+                   Memory peak: 168.1M (swap: 0B)
