@@ -32,6 +32,23 @@ Dos 55 pares das onze `v295/*`, 53 combinaram diretamente. As duas sobreposiçõ
 
 A R5 e a F85 comparam RGBA, câmera efetiva e estado nos dois rasters, DPR 1 e 2, 2 e 9 ms. A base roda o motor síncrono e cada candidata alterna entre o motor síncrono e o Worker conforme o perfil. A fita da reabertura passa uma cópia nova da definição. Os controles RTX repetem pelo menos cinco aberturas e aplicam o conjunto de hashes da base em cada quadro.
 
-As cenas diretas de portal, funil e troca de arte bypassavam a atribuição das skins do Testar. A primeira rodada com Worker encontrou 13 diferenças ligadas a essa diferença de entrada. As fitas agora atribuem as mesmas skins dos dois lados. O reteste confirmou 92 quadros idênticos, incluindo os que divergiam. [Reteste](evidencias/r5-reteste-cores.log)
+As cenas diretas de portal, funil e troca de arte pulavam a atribuição das skins do Testar. A primeira rodada com Worker encontrou 13 diferenças ligadas a essa diferença de entrada. As fitas agora atribuem as mesmas skins dos dois lados. O reteste confirmou 92 quadros idênticos, incluindo os que divergiam. [Reteste](evidencias/r5-reteste-cores.log)
 
 A pista adicional do A4 tem 200 bolinhas, portal em S, bumper da v2.95 e uma reta de 900 px. O primeiro preflight pediu 1.000 lugares em uma pista com capacidade de 352 na sonda. Com 200, a fita igualou os 94 quadros que incluem os seis cortes, no SwiftShader, DPR 1 e 2 ms. Os perfis da Maratona e Tudo Caro usam 1.000. [Seis cortes na pista v2.95](evidencias/seis-preflight-v295.log)
+
+## Ganho em janela
+
+Cinco pares por recorte. Os valores Base e Porte são medianas das tomadas. A diferença é a mediana dos deltas por par. A/A é a mediana das diferenças absolutas entre duas tomadas da base. [RTX](evidencias/ganho-rtx.log) · [SwiftShader](evidencias/ganho-software.log)
+
+| Porte e operação | Raster | Base | Porte | Diferença pareada | A/A | Pares acima do A/A |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| PR 13 · Miniatura quente | RTX | 14,10 ms | 1,00 ms | −92,9% | 4,3% | 5/5 |
+| PR 13 · Miniatura quente | SwiftShader | 45,50 ms | 0,60 ms | −98,7% | 6,4% | 5/5 |
+| PR 13 · Preparo do 3D | RTX | 30,90 ms | 24,50 ms | −20,7% | 9,4% | 5/5 |
+| PR 13 · Preparo do 3D | SwiftShader | 33,80 ms | 30,00 ms | −8,7% | 8,7% | 1/5 |
+| PR 13 · Abertura do cartão | RTX | 99,40 ms | 65,60 ms | −25,3% | 13,3% | 4/5 |
+| PR 13 · Abertura do cartão | SwiftShader | 107,20 ms | 65,00 ms | −44,4% | 8,4% | 5/5 |
+| PR 17 · Maratona, perfil A | RTX | 33,53 FPS | 60,00 FPS | +78,9% | 2,3% | 5/5 |
+| PR 17 · Maratona, perfil B | SwiftShader | 17,78 FPS | 38,14 FPS | +99,3% | 8,2% | 5/5 |
+
+O preparo do 3D em software ficou dentro da variação do A/A. A miniatura e a abertura do cartão incluem a leitura em CPU para sincronizar o desenho. A abertura do cartão inclui a montagem. Para o FPS, ambos os perfis usaram 1.000 bolinhas, modo Simples, DPR 1 e desaceleração de CPU 4× via CDP no renderizador.
