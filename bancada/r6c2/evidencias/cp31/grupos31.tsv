@@ -1,0 +1,4 @@
+sem-toda-limpeza	0c425b399f08eb4cacb94f5f81e67931f4438a70	false
+sem-espera	a600ae828b8d17e3f702e7ebf1abc10a18be8b69	!!teste.motor && sim.passos === 0
+sem-checkpoint	dd6613ff2b331247365c018d2352b08eedcfbc3d	!!teste.motor && !noCheckpoint() && (sim.passos === 0 || teste.motor.esperouEmCorrida)
+sem-espera-checkpoint	4aab3d7f92a67f36cfe3d1e5d702a70d4a23c444	!!teste.motor && (sim.passos === 0 || (!noCheckpoint() && teste.motor.esperouEmCorrida))

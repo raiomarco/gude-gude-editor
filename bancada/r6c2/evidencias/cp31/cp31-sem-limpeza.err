@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-cp31-sem-limpeza.service
+8.39 13.36 15.63 5/6555 2186214
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 8.132s
+             CPU time consumed: 5.250s
+                   Memory peak: 325.2M (swap: 0B)

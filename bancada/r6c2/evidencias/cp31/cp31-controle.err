@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-cp31-controle.service; invocation ID: ec8a6f38db5448d6a24b010b862c4c35
+14.00 17.15 17.06 5/6741 2147952
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 2min 27.096s
+             CPU time consumed: 9.251s
+                   Memory peak: 331.5M (swap: 0B)

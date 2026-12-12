@@ -254,3 +254,7 @@ Em quatro contextos e com a carga periódica de um quarto de núcleo, a base pro
 ### Tudo Caro · carga leve
 
 A base reproduziu o alvo `807b5f50…` em mais 32 das 300 tomadas. As 32 fitas coincidiram com os 90 quadros da candidata histórica. O conjunto final de 632 controles tem 583 ocorrências de `10872fa6…`, 33 de `807b5f50…`, nove de `1652b3e6…`, cinco de `91bce4a9…` e duas de `b0b350ff…`. O hash `10fe9f8a…` da reversão da sonda ficou fora do conjunto, o que descarta essa variante experimental. [Conjunto final](evidencias/desvios/porteira-final.json) · [Registros](evidencias/desvios/diag-porteira-base-carga.jsonl.gz)
+
+### Recomeçar no Circuito Espacial · repetição e limpeza no passo zero
+
+A base repetiu `8c93400a…` em 30/30 no caso isolado. A candidata intacta e a reversão sem limpeza no passo zero repetiram `4293f1c0…` em 30/30 cada. Em todas as 90 fitas, os outros 42 quadros foram idênticos à referência. As tomadas alternaram a ordem dos pares, com uma página por vez. A limpeza no passo zero, isoladamente, não explica o resultado. [Contagens](evidencias/cp31/frequencias.tsv) · [Frequências](evidencias/cp31/variantes.tsv)
