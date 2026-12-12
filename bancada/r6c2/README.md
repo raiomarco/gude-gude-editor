@@ -130,3 +130,7 @@ A F73 aprovou 39 dos 40 cenários. Na Maratona com cortes, em 1.920 × 1.080 e D
 ### F73 · Quatro perfis RTX
 
 A RTX aprovou 158 dos 160 cenários, 159 das 160 aberturas e 13.199 dos 13.200 quadros seguintes. Além da abertura da Maratona no motor principal a 2 ms, o primeiro quadro 3D de Tudo Caro com cortes em 320 × 239, DPR 1, Worker e 9 ms produziu `807b5f50…`. Esse hash teve 0/302 ocorrências na base, que produziu `10872fa6…` 300 vezes, `1652b3e6…` uma vez e `91bce4a9…` uma vez. Os quadros posteriores coincidiram. [Tabela RTX](evidencias/matriz/f73/rtx.tsv) · [Variantes com Worker a 9 ms](evidencias/matriz/f73/a-w1-9-variantes.tsv) · [Registros](evidencias/matriz/f73/f73-a-w1-9.jsonl.gz)
+
+### F73 · Oito perfis
+
+Os quatro perfis SwiftShader aprovaram 160/160 cenários, 160/160 aberturas e 13.200/13.200 quadros. A F73 fechou com 318/320 cenários, 319/320 aberturas e 26.399/26.400 quadros após a abertura. Os dois hashes reprovados ficaram na RTX. [Cobertura por perfil](evidencias/matriz/f73/cobertura.tsv) · [Frequências por quadro](evidencias/matriz/f73/variantes.tsv)
