@@ -24,3 +24,40 @@ Cada grupo tem uma unidade, Xvfb próprio, Chromium em janela num escopo limitad
 Nas [300 tomadas adicionais](evidencias/candidata.jsonl.gz) da candidata `5299be87ce43086fd786c780f135676cb8c8be94`, 296 aberturas deram `f983f813…` e quatro deram `ff4d4710…`. Zero deram `1709cc59…`. Foram três reaberturas antes da inicialização do Testar, sem RGBA coletado nessas tentativas. A soma com os retestes anteriores dá 919, 11 e zero em 930 retestes. A ocorrência na F73 original continua fora desses totais. [Frequências](evidencias/frequencias.tsv) · [Unidade](evidencias/candidata.log)
 
 O roteiro lê as revisões pelo Git e roda a F73 da R6c-2 sem reversões. A abertura é o RGBA do canvas no fim da primeira chamada a `f69Quadro(16.75)`, antes da física. A busca confere câmera, dimensões e SHA-256. Uma ocorrência do alvo segue na mesma página pelos 90 quadros, com câmera efetiva, poses, assinatura física e agenda de cortes comparadas à referência.
+
+## Tempo até a abertura
+
+As 40 amostras de cada revisão vieram de dez pares de lotes de quatro contextos, com a ordem alternada. O relógio nativo do Chromium (`Performance.prototype.now`) mede desde o início da navegação. A F73 mantém o relógio do produto fixo. O início da pintura precede `desenharSimples(SIM_VAZIO,…)` e o fim sucede `desenharBandeirasDoTeste`. O intervalo termina antes da cópia e do hash. Ele mede o envio dos comandos Canvas na thread principal. A apresentação física do quadro pela GPU fica fora da medida.
+
+| Intervalo em ms | Base p50 | Base p95 | Candidata p50 | Candidata p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Navegação até início da pintura | 534,05 | 596,90 | 501,65 | 596,10 |
+| Navegação até fim da pintura | 561,65 | 622,30 | 526,35 | 620,20 |
+| Fim de load até fim da pintura | 311,40 | 343,10 | 248,30 | 281,10 |
+| Testar até início da pintura | 241,25 | 267,90 | 184,55 | 213,20 |
+| Pintura | 28,10 | 32,50 | 23,70 | 30,50 |
+| Bloco longo até o fim da pintura | 269,60 | 300,30 | 208,20 | 239,50 |
+
+A API Long Tasks registrou um bloco longo da thread principal em cada tomada, abrangendo a montagem e o desenho. Cada tripla em `longas` registra início, duração integral e duração até o fim da pintura. O recorte exclui o trabalho posterior de leitura de pixels. É tempo decorrido com a thread ocupada, sujeito a preempção. O p95 usa a 38ª observação ordenada de 40. Nas duas revisões, 39 amostras deram `f983f813…` e uma deu `ff4d4710…`. As tomadas instrumentadas ficam separadas das séries de frequência.
+
+A candidata terminou **35,30 ms antes** da base na diferença das medianas desde a navegação. Não se confirmou a hipótese de mais trabalho até a abertura. Houve zero chamadas ao atlas até a pintura nas 80 amostras. Uma [sonda separada](evidencias/atlas.jsonl.gz) avançou até o primeiro quadro 3D, conferiu o estado e mediu um atlas de 48 × 120 pixels, com células de 3 × 3.
+
+[Tempos brutos](evidencias/tempos.jsonl.gz) · [Percentis](evidencias/tempos.tsv) · [Parâmetros](evidencias/parametros.json) · [Unidade de tempo](evidencias/tempos.log) · [Unidade do atlas](evidencias/atlas.log)
+
+## Perturbações
+
+A diferença em módulo define as esperas da base. Acrescentar tempo à revisão já mais lenta testa sensibilidade à carga e ao atraso. Não iguala o tempo das duas revisões. O servidor injeta uma função na resposta de `externo.js` da base. O roteiro a chama antes de `aoTestar`, preservando o primeiro quadro sem simulação mesmo no caso assíncrono. A espera ocupada usa o relógio nativo. O canvas separado recebe um preenchimento e uma leitura de um pixel para materializar o buffer, depois tem as duas dimensões zeradas. O temporizador usa `setTimeout` de 35,30 ms. Cada tomada registra a duração efetiva em `trabalho.decorrido`. O campo `ms` guarda o parâmetro de espera e é ignorado no tratamento de canvas. O grupo da candidata intacta precede toda essa instrumentação.
+
+Para continuar a reprodução com o mesmo diretório da seção inicial, execute em ordem.
+
+```bash
+python3 -I "$r/perfil.py" "$t"
+bash "$r/fila.sh" "$t" atlas tempos
+python3 -I "$r/arquivar.py" "$t"
+python3 -I "$r/injetar.py" "$t"
+systemd-run --user --unit=gude-r6c3-fila --collect --working-directory="$PWD" --wait --pipe \
+  bash "$r/fila.sh" "$t" inteira meia dobro canvas timeout
+python3 -I "$r/arquivar.py" "$t"
+```
+
+A reprodução recalcula os atrasos pelas medianas locais. Para conferir apenas o acervo versionado e regenerar as tabelas use `python3 -I bancada/r6c3/roteiros/arquivar.py` sem argumentos.

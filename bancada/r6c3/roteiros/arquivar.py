@@ -72,3 +72,34 @@ with (e/'frequencias.tsv').open('w') as f:
     w = csv.writer(f,delimiter='\t',lineterminator='\n')
     w.writerow(['grupo','sha256-rgba','frequencia','tomadas','duracao-mediana-ms','reaberturas'])
     w.writerows(linhas)
+
+if (d/'tempos.log').exists() and 'Finished with result: success' in (d/'tempos.log').read_text():
+    atlas = ler('atlas')[0][0]['primeiroDesenho']
+    assert atlas['atlas']==[48,120] and atlas['chamadas']==1
+    medidas, _ = ler('tempos')
+    colunas = ['load','testar','preQuadro','inicio','fim','load-fim','testar-inicio',
+               'pintura','testar-fim','longas','soma-longas','maior-longa']
+    linhas = {}
+    for lado in shas:
+        amostra = []
+        for i in medidas:
+            if i['id']!=lado: continue
+            a = i['tempos']
+            assert a['cam']==i['vista']['cam'] and not a['atlasNaAbertura']
+            assert a['load']<=a['testar']<=a['preQuadro']<=a['inicio']<=a['fim']<=a['leitura']
+            longas = [x[2] for x in a['longas']]
+            amostra.append([a[k] for k in colunas[:5]] + [a['fim']-a['load'], a['inicio']-a['testar'],
+                a['fim']-a['inicio'], a['fim']-a['testar'], len(longas),sum(longas),max(longas,default=0)])
+        linhas[lado] = list(zip(*amostra))
+    with (e/'tempos.tsv').open('w') as f:
+        w = csv.writer(f, delimiter='\t',lineterminator='\n')
+        w.writerow(['metrica','base-p50','base-p95','candidata-p50','candidata-p95','delta-p50'])
+        for k,b,c in zip(colunas,*linhas.values()):
+            delta = statistics.median(c)-statistics.median(b)
+            vals = [statistics.median(b),sorted(b)[37],statistics.median(c),sorted(c)[37],delta]
+            w.writerow([k,*[round(v,3) for v in vals]])
+            if k=='fim':
+                parametros = dict(delta=round(abs(delta),3),atlas=atlas['atlas'])
+                assert parametros['delta']>0
+                for local in {d,e}:
+                    (local/'parametros.json').write_text(json.dumps(parametros)+'\n')

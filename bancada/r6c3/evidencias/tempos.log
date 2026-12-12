@@ -1,0 +1,7 @@
+Running as unit: gude-r6c3-tempos.service
+20.84 23.24 21.70 11/8034 3871080
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 30.995s
+             CPU time consumed: 13.042s
+                   Memory peak: 220.6M (swap: 0B)
