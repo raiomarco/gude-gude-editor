@@ -1032,12 +1032,20 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   // BOTÃO NA PAREDE (07/12, pedido do usuário: "se parte dele for na parede, ser
   // um desenho de cima"): o botão que encosta numa parede (depois dos encontros)
   // fica marcado e a corrida desenha ele chapado, por cima da parede
+  const caixas = pista.botoes.length >= 32 && pista.paredes.length >= 512 ? caixasDasParedes(pista.paredes) : null;
   for (const u of pista.botoes) {
     const lim = u.raio + ESPESSURA / 2;
-    u.naParede = pista.paredes.some(([x1, y1, x2, y2]) => {
+    const encosta = ([x1, y1, x2, y2]) => {
       const dx = x2 - x1, dy = y2 - y1, L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((u.centro[0] - x1) * dx + (u.centro[1] - y1) * dy) / L)) : 0;
       const ex = x1 + dx * t - u.centro[0], ey = y1 + dy * t - u.centro[1];
       return ex * ex + ey * ey < lim * lim;
+    };
+    if (!caixas) { u.naParede = pista.paredes.some(encosta); continue; }
+    const [x, y] = u.centro, margem = lim + 1;  // folga para arredondamento na projeção
+    u.naParede = caixas.some(c => {
+      if (x < c.x1 - margem || x > c.x2 + margem || y < c.y1 - margem || y > c.y2 + margem) return false;
+      for (let i = c.inicio; i < c.fim; i++) if (encosta(pista.paredes[i])) return true;
+      return false;
     });
   }
   const pontos = pista.blocos.flatMap((b) => b.formas.flat()).concat(pista.paredes.flatMap(([a, b, c, d]) => [[a, b], [c, d]]));
@@ -1072,6 +1080,23 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   }
   pista.ladoDasParedes = lados ? ladosDasParedes(pista.paredes, pista.blocoDaParede, chaoDosBlocos) : null;
   return { ok: erros.length === 0, pista, erros, avisos, ligacoes, cruzados: pista.cruzados || new Set() };
+}
+
+// Uma caixa por lote de paredes, já depois dos cortes dos encontros.
+const LOTE_DE_PAREDES = 32;
+function caixasDasParedes(paredes) {
+  const caixas = [];
+  for (let inicio = 0; inicio < paredes.length; inicio += LOTE_DE_PAREDES) {
+    const fim = Math.min(inicio + LOTE_DE_PAREDES, paredes.length);
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    for (let i = inicio; i < fim; i++) {
+      const p = paredes[i];
+      x1 = Math.min(x1, p[0], p[2]); y1 = Math.min(y1, p[1], p[3]);
+      x2 = Math.max(x2, p[0], p[2]); y2 = Math.max(y2, p[1], p[3]);
+    }
+    caixas.push({ x1, y1, x2, y2, inicio, fim });
+  }
+  return caixas;
 }
 // ENCONTRO DE PISTAS (02/12, pedido do usuário: "quando uma pista entra
 // dentro da outra [...] somem as paredes que entraram uma nas outras mesmo,
