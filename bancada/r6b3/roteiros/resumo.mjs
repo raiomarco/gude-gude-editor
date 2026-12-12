@@ -15,7 +15,7 @@ const mediana = valores => {
 };
 
 const imagem = {};
-for (const arquivo of arquivos.filter(a => /^(r5|seis-cortes)-(rtx|software)-.*\.log$/.test(a))) {
+for (const arquivo of arquivos.filter(a => /^(r5|seis-cortes)-(rtx|software)-dpr[12]-[29]ms-w[01]\.log$/.test(a))) {
   for (const r of jsonl(arquivo).filter(r => r.tipo === "prova")) {
     const alvo = (imagem[r.nome] ??= {});
     const grupo = arquivo.split(/-(software|rtx)/)[0];

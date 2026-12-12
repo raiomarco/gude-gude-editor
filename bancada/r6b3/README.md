@@ -30,6 +30,17 @@ Dos 55 pares das onze `v295/*`, 53 combinaram diretamente. As duas sobreposiçõ
 
 ## Fitas de janela
 
+| PR | R5 | Seis cortes |
+| --- | ---: | ---: |
+| 13 · Cache de desenho | 6.976/6.976 | 3.008/3.008 |
+| 16 · Diagnóstico | 6.272/6.272 | 3.008/3.008 |
+| 17 · Worker A4 | 6.848/6.848 | 4.512/4.512 |
+| Total | 20.096/20.096 | 10.528/10.528 |
+
+A verificação final leu os 16 perfis da R5 e os 16 perfis dos seis cortes. Os 30.624 quadros coincidiram em RGBA, câmera efetiva e estado. [Verificação](evidencias/verificacao.json) · [Resumo por porte](evidencias/resumo.json) · [Registro das etapas](evidencias/etapas.tsv)
+
+No recorte RTX com DPR 2, 9 ms e Worker, o bumper devolveu a velocidade horizontal de −13,69 m/s no primeiro passo, a bolinha atravessou do azul 3 ao rosa 4 no sexto passo e as três cápsulas da parede passaram de ligadas a desligadas no corte com recuo. [Sondas](evidencias/r5-rtx-dpr2-9ms-w1.log)
+
 A R5 e a F85 comparam RGBA, câmera efetiva e estado nos dois rasters, DPR 1 e 2, 2 e 9 ms. A base roda o motor síncrono e cada candidata alterna entre o motor síncrono e o Worker conforme o perfil. A fita da reabertura passa uma cópia nova da definição. Os controles RTX repetem pelo menos cinco aberturas e aplicam o conjunto de hashes da base em cada quadro.
 
 As cenas diretas de portal, funil e troca de arte pulavam a atribuição das skins do Testar. A primeira rodada com Worker encontrou 13 diferenças ligadas a essa diferença de entrada. As fitas agora atribuem as mesmas skins dos dois lados. O reteste confirmou 92 quadros idênticos, incluindo os que divergiam. [Reteste](evidencias/r5-reteste-cores.log)

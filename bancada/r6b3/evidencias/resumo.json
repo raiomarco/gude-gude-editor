@@ -1,0 +1,581 @@
+{
+  "fisica": {
+    "fisica-worker.log": {
+      "anteriores": 44,
+      "sondas": 6,
+      "diferentes": []
+    },
+    "fisica13.log": {
+      "anteriores": 44,
+      "sondas": 6,
+      "diferentes": []
+    }
+  },
+  "checkpoints": {
+    "checkpoint-sincrono.log": 6,
+    "checkpoint-worker.log": 6
+  },
+  "imagem": {
+    "desenho-cache": {
+      "r5": {
+        "quadros": 6976,
+        "iguais": 6976,
+        "perfis": [
+          "r5-rtx-dpr1-2ms-w0.log",
+          "r5-rtx-dpr1-2ms-w1.log",
+          "r5-rtx-dpr1-9ms-w0.log",
+          "r5-rtx-dpr1-9ms-w1.log",
+          "r5-rtx-dpr2-2ms-w0.log",
+          "r5-rtx-dpr2-2ms-w1.log",
+          "r5-rtx-dpr2-9ms-w0.log",
+          "r5-rtx-dpr2-9ms-w1.log",
+          "r5-software-dpr1-2ms-w0.log",
+          "r5-software-dpr1-2ms-w1.log",
+          "r5-software-dpr1-9ms-w0.log",
+          "r5-software-dpr1-9ms-w1.log",
+          "r5-software-dpr2-2ms-w0.log",
+          "r5-software-dpr2-2ms-w1.log",
+          "r5-software-dpr2-9ms-w0.log",
+          "r5-software-dpr2-9ms-w1.log"
+        ],
+        "divergencias": []
+      },
+      "seis-cortes": {
+        "quadros": 3008,
+        "iguais": 3008,
+        "perfis": [
+          "seis-cortes-rtx-dpr1-2ms-w0.log",
+          "seis-cortes-rtx-dpr1-2ms-w1.log",
+          "seis-cortes-rtx-dpr1-9ms-w0.log",
+          "seis-cortes-rtx-dpr1-9ms-w1.log",
+          "seis-cortes-rtx-dpr2-2ms-w0.log",
+          "seis-cortes-rtx-dpr2-2ms-w1.log",
+          "seis-cortes-rtx-dpr2-9ms-w0.log",
+          "seis-cortes-rtx-dpr2-9ms-w1.log",
+          "seis-cortes-software-dpr1-2ms-w0.log",
+          "seis-cortes-software-dpr1-2ms-w1.log",
+          "seis-cortes-software-dpr1-9ms-w0.log",
+          "seis-cortes-software-dpr1-9ms-w1.log",
+          "seis-cortes-software-dpr2-2ms-w0.log",
+          "seis-cortes-software-dpr2-2ms-w1.log",
+          "seis-cortes-software-dpr2-9ms-w0.log",
+          "seis-cortes-software-dpr2-9ms-w1.log"
+        ],
+        "divergencias": []
+      }
+    },
+    "diagnostico-testar": {
+      "r5": {
+        "quadros": 6272,
+        "iguais": 6272,
+        "perfis": [
+          "r5-rtx-dpr1-2ms-w0.log",
+          "r5-rtx-dpr1-2ms-w1.log",
+          "r5-rtx-dpr1-9ms-w0.log",
+          "r5-rtx-dpr1-9ms-w1.log",
+          "r5-rtx-dpr2-2ms-w0.log",
+          "r5-rtx-dpr2-2ms-w1.log",
+          "r5-rtx-dpr2-9ms-w0.log",
+          "r5-rtx-dpr2-9ms-w1.log",
+          "r5-software-dpr1-2ms-w0.log",
+          "r5-software-dpr1-2ms-w1.log",
+          "r5-software-dpr1-9ms-w0.log",
+          "r5-software-dpr1-9ms-w1.log",
+          "r5-software-dpr2-2ms-w0.log",
+          "r5-software-dpr2-2ms-w1.log",
+          "r5-software-dpr2-9ms-w0.log",
+          "r5-software-dpr2-9ms-w1.log"
+        ],
+        "divergencias": []
+      },
+      "seis-cortes": {
+        "quadros": 3008,
+        "iguais": 3008,
+        "perfis": [
+          "seis-cortes-rtx-dpr1-2ms-w0.log",
+          "seis-cortes-rtx-dpr1-2ms-w1.log",
+          "seis-cortes-rtx-dpr1-9ms-w0.log",
+          "seis-cortes-rtx-dpr1-9ms-w1.log",
+          "seis-cortes-rtx-dpr2-2ms-w0.log",
+          "seis-cortes-rtx-dpr2-2ms-w1.log",
+          "seis-cortes-rtx-dpr2-9ms-w0.log",
+          "seis-cortes-rtx-dpr2-9ms-w1.log",
+          "seis-cortes-software-dpr1-2ms-w0.log",
+          "seis-cortes-software-dpr1-2ms-w1.log",
+          "seis-cortes-software-dpr1-9ms-w0.log",
+          "seis-cortes-software-dpr1-9ms-w1.log",
+          "seis-cortes-software-dpr2-2ms-w0.log",
+          "seis-cortes-software-dpr2-2ms-w1.log",
+          "seis-cortes-software-dpr2-9ms-w0.log",
+          "seis-cortes-software-dpr2-9ms-w1.log"
+        ],
+        "divergencias": []
+      }
+    },
+    "worker-testar-a4": {
+      "r5": {
+        "quadros": 6848,
+        "iguais": 6848,
+        "perfis": [
+          "r5-rtx-dpr1-2ms-w0.log",
+          "r5-rtx-dpr1-2ms-w1.log",
+          "r5-rtx-dpr1-9ms-w0.log",
+          "r5-rtx-dpr1-9ms-w1.log",
+          "r5-rtx-dpr2-2ms-w0.log",
+          "r5-rtx-dpr2-2ms-w1.log",
+          "r5-rtx-dpr2-9ms-w0.log",
+          "r5-rtx-dpr2-9ms-w1.log",
+          "r5-software-dpr1-2ms-w0.log",
+          "r5-software-dpr1-2ms-w1.log",
+          "r5-software-dpr1-9ms-w0.log",
+          "r5-software-dpr1-9ms-w1.log",
+          "r5-software-dpr2-2ms-w0.log",
+          "r5-software-dpr2-2ms-w1.log",
+          "r5-software-dpr2-9ms-w0.log",
+          "r5-software-dpr2-9ms-w1.log"
+        ],
+        "divergencias": []
+      },
+      "seis-cortes": {
+        "quadros": 4512,
+        "iguais": 4512,
+        "perfis": [
+          "seis-cortes-rtx-dpr1-2ms-w0.log",
+          "seis-cortes-rtx-dpr1-2ms-w1.log",
+          "seis-cortes-rtx-dpr1-9ms-w0.log",
+          "seis-cortes-rtx-dpr1-9ms-w1.log",
+          "seis-cortes-rtx-dpr2-2ms-w0.log",
+          "seis-cortes-rtx-dpr2-2ms-w1.log",
+          "seis-cortes-rtx-dpr2-9ms-w0.log",
+          "seis-cortes-rtx-dpr2-9ms-w1.log",
+          "seis-cortes-software-dpr1-2ms-w0.log",
+          "seis-cortes-software-dpr1-2ms-w1.log",
+          "seis-cortes-software-dpr1-9ms-w0.log",
+          "seis-cortes-software-dpr1-9ms-w1.log",
+          "seis-cortes-software-dpr2-2ms-w0.log",
+          "seis-cortes-software-dpr2-2ms-w1.log",
+          "seis-cortes-software-dpr2-9ms-w0.log",
+          "seis-cortes-software-dpr2-9ms-w1.log"
+        ],
+        "divergencias": []
+      }
+    }
+  },
+  "ganho": [
+    {
+      "arquivo": "ganho-rtx.log",
+      "nome": "desenho-cache/miniatura",
+      "base": 14.100000008940697,
+      "candidata": 1,
+      "aa": 0.04255319209647103,
+      "diferenca": -0.9290780142293682,
+      "acimaDoAA": 5,
+      "pares": [
+        {
+          "par": 1,
+          "a": 14.100000008940697,
+          "a2": 13.5,
+          "b": 1,
+          "controle": 0.04255319209647103,
+          "diferenca": -0.9290780142293682
+        },
+        {
+          "par": 2,
+          "a": 12.899999991059303,
+          "a2": 14.299999997019768,
+          "b": 0.9000000059604645,
+          "controle": 0.10852713232021494,
+          "diferenca": -0.9302325576291292
+        },
+        {
+          "par": 3,
+          "a": 13,
+          "a2": 12.800000011920929,
+          "b": 1,
+          "controle": 0.01538461446762085,
+          "diferenca": -0.9230769230769231
+        },
+        {
+          "par": 4,
+          "a": 21.899999991059303,
+          "a2": 14.899999991059303,
+          "b": 1.0999999940395355,
+          "controle": 0.31963470332683824,
+          "diferenca": -0.9497716897493784
+        },
+        {
+          "par": 5,
+          "a": 22.200000002980232,
+          "a2": 21.299999997019768,
+          "b": 3.0999999940395355,
+          "controle": 0.04054054080358758,
+          "diferenca": -0.8603603606475956
+        }
+      ]
+    },
+    {
+      "arquivo": "ganho-rtx.log",
+      "nome": "desenho-cache/abertura",
+      "base": 30.900000005960464,
+      "candidata": 24.5,
+      "aa": 0.09385113286087599,
+      "diferenca": -0.2071197412532665,
+      "acimaDoAA": 5,
+      "pares": [
+        {
+          "par": 1,
+          "a": 38.3999999910593,
+          "a2": 32.29999999701977,
+          "b": 25.200000002980232,
+          "controle": 0.15885416654843235,
+          "diferenca": -0.3437499997695947
+        },
+        {
+          "par": 2,
+          "a": 30.900000005960464,
+          "a2": 28,
+          "b": 24.5,
+          "controle": 0.09385113286087599,
+          "diferenca": -0.2071197412532665
+        },
+        {
+          "par": 3,
+          "a": 31,
+          "a2": 29.799999997019768,
+          "b": 22.399999991059303,
+          "controle": 0.03870967751549136,
+          "diferenca": -0.27741935512711924
+        },
+        {
+          "par": 4,
+          "a": 26.099999994039536,
+          "a2": 26.900000005960464,
+          "b": 27.400000005960464,
+          "controle": 0.030651341459909012,
+          "diferenca": 0.04980842958688928
+        },
+        {
+          "par": 5,
+          "a": 29.099999994039536,
+          "a2": 32.20000000298023,
+          "b": 23.599999994039536,
+          "controle": 0.10652920995105362,
+          "diferenca": -0.18900343646482984
+        }
+      ]
+    },
+    {
+      "arquivo": "ganho-rtx.log",
+      "nome": "desenho-cache/cartao",
+      "base": 99.3999999910593,
+      "candidata": 65.59999999403954,
+      "aa": 0.13253012048192772,
+      "diferenca": -0.2528837621938451,
+      "acimaDoAA": 4,
+      "pares": [
+        {
+          "par": 1,
+          "a": 112.70000000298023,
+          "a2": 92.20000000298023,
+          "b": 84.20000000298023,
+          "controle": 0.18189884649030966,
+          "diferenca": -0.2528837621938451
+        },
+        {
+          "par": 2,
+          "a": 124.5,
+          "a2": 108,
+          "b": 82,
+          "controle": 0.13253012048192772,
+          "diferenca": -0.3413654618473896
+        },
+        {
+          "par": 3,
+          "a": 99.3999999910593,
+          "a2": 93.20000000298023,
+          "b": 64.20000000298023,
+          "controle": 0.062374245358518515,
+          "diferenca": -0.35412474840286917
+        },
+        {
+          "par": 4,
+          "a": 63.900000005960464,
+          "a2": 93.5,
+          "b": 65.59999999403954,
+          "controle": 0.46322378703096256,
+          "diferenca": 0.026604068668552402
+        },
+        {
+          "par": 5,
+          "a": 69.30000001192093,
+          "a2": 62.79999999701977,
+          "b": 57.099999994039536,
+          "controle": 0.09379509399398321,
+          "diferenca": -0.1760461762739215
+        }
+      ]
+    },
+    {
+      "arquivo": "ganho-rtx.log",
+      "nome": "worker-testar-a4/A",
+      "base": 33.53113763208402,
+      "candidata": 60.00178443968594,
+      "aa": 0.02339197340824818,
+      "diferenca": 0.78943479633908,
+      "acimaDoAA": 5,
+      "pares": [
+        {
+          "par": 1,
+          "a": 33.53113763208402,
+          "a2": 33.972336811453545,
+          "b": 60.00178443968593,
+          "controle": 0.013157894736842103,
+          "diferenca": 0.78943479633908
+        },
+        {
+          "par": 2,
+          "a": 32.74869225020879,
+          "a2": 33.012870558319,
+          "b": 60.00178443968594,
+          "controle": 0.008066835343891517,
+          "diferenca": 0.8321887170716992
+        },
+        {
+          "par": 3,
+          "a": 29.11914583838875,
+          "a2": 32.10450570131739,
+          "b": 60.00312283910687,
+          "controle": 0.10252223329274111,
+          "diferenca": 1.0606072434996612
+        },
+        {
+          "par": 4,
+          "a": 34.66743705415675,
+          "a2": 32.10450570131739,
+          "b": 60.00178443968594,
+          "controle": 0.07392906919642195,
+          "diferenca": 0.730782242308608
+        },
+        {
+          "par": 5,
+          "a": 33.876538836241274,
+          "a2": 34.668977931862116,
+          "b": 60.00178443968593,
+          "controle": 0.02339197340824818,
+          "diferenca": 0.7711899296954077
+        }
+      ]
+    },
+    {
+      "arquivo": "ganho-software.log",
+      "nome": "desenho-cache/miniatura",
+      "base": 45.5,
+      "candidata": 0.5999999940395355,
+      "aa": 0.06444444424576229,
+      "diferenca": -0.9868131869441861,
+      "acimaDoAA": 5,
+      "pares": [
+        {
+          "par": 1,
+          "a": 40.79999999701977,
+          "a2": 42.30000001192093,
+          "b": 0.5999999940395355,
+          "controle": 0.03676470625026296,
+          "diferenca": -0.9852941177920744
+        },
+        {
+          "par": 2,
+          "a": 47,
+          "a2": 40.79999999701977,
+          "b": 0.6000000089406967,
+          "controle": 0.13191489368043047,
+          "diferenca": -0.9872340423629639
+        },
+        {
+          "par": 3,
+          "a": 45,
+          "a2": 47.8999999910593,
+          "b": 0.5999999940395355,
+          "controle": 0.06444444424576229,
+          "diferenca": -0.9866666667991214
+        },
+        {
+          "par": 4,
+          "a": 45.5,
+          "a2": 42.70000000298023,
+          "b": 0.5999999940395355,
+          "controle": 0.06153846147296193,
+          "diferenca": -0.9868131869441861
+        },
+        {
+          "par": 5,
+          "a": 47,
+          "a2": 54.599999994039536,
+          "b": 0.5999999940395355,
+          "controle": 0.16170212753275606,
+          "diferenca": -0.9872340426800099
+        }
+      ]
+    },
+    {
+      "arquivo": "ganho-software.log",
+      "nome": "desenho-cache/abertura",
+      "base": 33.79999999701977,
+      "candidata": 30,
+      "aa": 0.0874635563864779,
+      "diferenca": -0.08746355725535027,
+      "acimaDoAA": 1,
+      "pares": [
+        {
+          "par": 1,
+          "a": 30.399999991059303,
+          "a2": 31.900000005960464,
+          "b": 28.900000005960464,
+          "controle": 0.049342105767839275,
+          "diferenca": -0.04934210478749972
+        },
+        {
+          "par": 2,
+          "a": 34.30000001192093,
+          "a2": 37.29999999701977,
+          "b": 31.299999997019768,
+          "controle": 0.0874635563864779,
+          "diferenca": -0.08746355725535027
+        },
+        {
+          "par": 3,
+          "a": 33.79999999701977,
+          "a2": 39.29999999701977,
+          "b": 28.69999998807907,
+          "controle": 0.16272189350547187,
+          "diferenca": -0.15088757424231883
+        },
+        {
+          "par": 4,
+          "a": 31.599999994039536,
+          "a2": 34.29999999701977,
+          "b": 30,
+          "controle": 0.08544303808511115,
+          "diferenca": -0.05063291121333326
+        },
+        {
+          "par": 5,
+          "a": 41,
+          "a2": 36.5,
+          "b": 37.400000005960464,
+          "controle": 0.10975609756097561,
+          "diferenca": -0.0878048779034033
+        }
+      ]
+    },
+    {
+      "arquivo": "ganho-software.log",
+      "nome": "desenho-cache/cartao",
+      "base": 107.20000000298023,
+      "candidata": 65,
+      "aa": 0.083955223878263,
+      "diferenca": -0.44444444449082215,
+      "acimaDoAA": 5,
+      "pares": [
+        {
+          "par": 1,
+          "a": 93,
+          "a2": 109.5,
+          "b": 65,
+          "controle": 0.1774193548387097,
+          "diferenca": -0.3010752688172043
+        },
+        {
+          "par": 2,
+          "a": 113.59999999403954,
+          "a2": 119.5,
+          "b": 66.5,
+          "controle": 0.05193661977350379,
+          "diferenca": -0.4146126760256234
+        },
+        {
+          "par": 3,
+          "a": 107.1000000089407,
+          "a2": 106,
+          "b": 59.5,
+          "controle": 0.010270775059279822,
+          "diferenca": -0.44444444449082215
+        },
+        {
+          "par": 4,
+          "a": 124.5,
+          "a2": 105.20000000298023,
+          "b": 68.19999998807907,
+          "controle": 0.15502008029734754,
+          "diferenca": -0.4522088354371159
+        },
+        {
+          "par": 5,
+          "a": 107.20000000298023,
+          "a2": 98.20000000298023,
+          "b": 56.400000005960464,
+          "controle": 0.083955223878263,
+          "diferenca": -0.4738805969739505
+        }
+      ]
+    },
+    {
+      "arquivo": "ganho-software.log",
+      "nome": "worker-testar-a4/B",
+      "base": 17.77856793635273,
+      "candidata": 38.143249091030754,
+      "aa": 0.08165021098774997,
+      "diferenca": 0.9926048931694896,
+      "acimaDoAA": 5,
+      "pares": [
+        {
+          "par": 1,
+          "a": 18.73661670235546,
+          "a2": 17.206767995411536,
+          "b": 35.425661463522644,
+          "controle": 0.08165021098774997,
+          "diferenca": 0.8907181603960087
+        },
+        {
+          "par": 2,
+          "a": 17.77856793635273,
+          "a2": 18.22303213476153,
+          "b": 35.425661463522644,
+          "controle": 0.0249999999999991,
+          "diferenca": 0.9926048931694896
+        },
+        {
+          "par": 3,
+          "a": 21.698217646407617,
+          "a2": 23.37236218172012,
+          "b": 38.143249091030754,
+          "controle": 0.07715585503815228,
+          "diferenca": 0.7578978012208204
+        },
+        {
+          "par": 4,
+          "a": 15.38529166117191,
+          "a2": 13.506033432968007,
+          "b": 50.002222320992054,
+          "controle": 0.12214641552403038,
+          "diferenca": 2.2500015873721395
+        },
+        {
+          "par": 5,
+          "a": 16.54460425306628,
+          "a2": 19.121719636027954,
+          "b": 49.113293924174414,
+          "controle": 0.15576772605389147,
+          "diferenca": 1.968538453560897
+        }
+      ]
+    }
+  ],
+  "merge": {
+    "combinacoes": 55,
+    "conflitos": [
+      "v295/diagnostico-testar v295/reuso-editor saída=1",
+      "v295/diagnostico-testar v295/worker-testar-a4 saída=1"
+    ]
+  }
+}
