@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from "node:fs";
+import {densa} from "./densas.mjs";
+import assert from "node:assert/strict";
+import * as B from "./e/blocos.js";
+const def=JSON.parse(readFileSync("bancada/pistas-teste/botao-e-porta.json"));
+def.jogo="2.95";
+def.blocos.push(...densa(64,12,true).blocos.slice(3).filter(b=>b.id!==200));
+const a=B.montarPista(def,{quantas:30});
+console.log({ok:a.ok,erros:a.erros,paredes:a.pista.paredes.length,botoes:a.pista.botoes.length,chapados:a.pista.botoes.filter(x=>x.naParede).length});
+assert(a.ok&&a.pista.paredes.length>=512&&a.pista.botoes.length===64);
+writeFileSync("densa.json",JSON.stringify(def));

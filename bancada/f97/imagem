@@ -1,0 +1,21 @@
+set -euo pipefail
+t=/tmp/gude-f97-run
+cd "$(cat "$t/repo")"
+etapa=$1 perfil=$2 dpr=$3 custo=$4 worker=$5
+export F73_CPUS=4-11 F73_DPRS="$dpr" F84_CUSTO="$custo" F73_CHROMIUM="$R5_CHROMIUM" F73_SCOPE="$R5_SCOPE" F73_TAMANHOS=1280x720 R5B_CONCORRENCIA=1
+export R6B1_WORKER="$worker" R6B3_CONTROLE_WORKER=1 R6B1_ALVOS=botao-caixa,avisos-pares F97_DENSA="$t/densa.json"
+arvore(){
+ if [[ $worker = 1 ]]; then git merge-tree --write-tree "$1" 6ff4580; else git rev-parse "$1"; fi
+}
+R6B1_BASE=$(arvore b340a53)
+montagem=$(arvore f350038)
+caixa=$(arvore e4d8a22)
+indice=$(arvore 2964053)
+pares=$(arvore 25e8a3e)
+R6B1_REFS=$(jq -cn --arg i "$indice" --arg p "$pares" --arg m "$montagem" --arg c "$caixa" '[["indice",$i],["avisos-pares",$p],["montagem",$m],["botao-caixa",$c]]')
+export R6B1_REFS R6B1_BASE
+if [[ $etapa = r5 ]]; then
+  exec taskset -c 28 node "$t/bancada295/bancada/rodada-v2.9/pixels-f97.mjs" "$perfil" "$dpr" "${6:-}" pixel
+fi
+[[ $perfil = software ]] && perfil=b
+exec taskset -c 28 node "$t/f85/prova/f81/3d/medir-f97.mjs" prova "$perfil" "$caixa" queda

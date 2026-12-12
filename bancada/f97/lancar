@@ -1,0 +1,6 @@
+set -eu
+cd /tmp/gude-f97-run
+cat /proc/loadavg
+awk 'NR==1 {exit $1>60}' /proc/loadavg
+if grep '^gude' ~/liderancas/carga.tsv; then exit 75; fi
+exec systemd-run --user --unit="gude-f97-matriz-$$" --collect -p "StandardOutput=append:$PWD/matriz.log" -p "StandardError=append:$PWD/matriz.log" bash "$PWD/matriz" "$@"

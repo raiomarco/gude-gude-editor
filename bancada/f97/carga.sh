@@ -8,7 +8,7 @@ registro="$HOME/liderancas/carga.tsv"
 exec 9>"$HOME/liderancas/carga.tsv.lock"
 flock -x 9
 cat /proc/loadavg
-awk 'NR == 1 { exit ($1 > 60) }' /proc/loadavg
+awk 'NR == 1 { exit ($1 > 60 ? 75 : 0) }' /proc/loadavg
 if awk -F '\t' '$1 == "gude" { print; ocupado=1 } END { exit !ocupado }' "$registro"; then exit 75; fi
 printf 'gude\t%s\t%s\t%s\t%s\n' "$linha" "$(date -Is)" "$descricao" "$$" >> "$registro"
 limpar() {

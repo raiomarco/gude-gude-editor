@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+cd /tmp/gude-f97-run
+export TMPDIR=$PWD/tmp R5_TMP=$PWD/tmp R5_CHROMIUM="$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome" R5_LAUNCHER=$PWD/bancada/rodada-v2.9/navegador.sh
+etapa(){
+ local tag=$1; shift
+ if grep -q -Fx "$tag" ev/feitas; then return; fi
+ echo "$(date -Is) $tag"
+ export R5_SCOPE=gude-f97-browser-$tag-$$
+ while true; do
+   status=0
+   bash carga.sh "$tag" "F97 $tag" xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' "$@" > "ev/$tag.log" 2>"ev/$tag.err" || status=$?
+   if [[ $status = 75 ]]; then sleep 30; continue; fi
+   if [[ $status != 0 ]]; then cat "ev/$tag.err" | tail -c 1400; exit "$status"; fi
+   break
+ done
+ gzip -ck "ev/$tag.log" > "ev/$tag.log.gz"
+ bash publicar "Janela · $tag" "ev/$tag.log.gz"
+ echo "$tag" >> ev/feitas
+}
+touch ev/feitas
+for grupo in "$@"; do
+ case $grupo in
+  fisica) etapa fisica-final bash fisica.sh . d; bash publicar "Física final dos pares" ev/fisica-d.log;;
+  ganho|pixels)
+   for perfil in rtx software; do
+    filtro='.'
+    if [[ $grupo = pixels ]]; then filtro='cruzados|canhoes-16|b64|b16'; fi
+    etapa "$grupo-$perfil" env FILTRO="$filtro" taskset -c 28 node arrasto.mjs "$grupo" . "$perfil"
+   done;;
+  r5|cortes)
+   for perfil in software rtx; do for dpr in 1 2; do for custo in 2 9; do for worker in 0 1; do
+    etapa "$grupo-$perfil-$dpr-$custo-$worker" bash imagem "$grupo" "$perfil" "$dpr" "$custo" "$worker"
+   done; done; done; done;;
+ esac
+done
+echo "Concluído $(date -Is)"

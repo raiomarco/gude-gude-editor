@@ -1,0 +1,13 @@
+set -euo pipefail
+cd "$(cat /tmp/gude-f97-run/repo)"
+git fetch origin 'refs/heads/v295/*:refs/remotes/origin/v295/*'
+for ref in v295/avisos-pares v295/botao-caixa; do
+  git show --format="%H %P %s" --stat "$ref"
+  for outro in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/v295/) v295/avisos-pares v295/botao-caixa; do
+    [[ ${outro#origin/} = "$ref" ]] && continue
+    if [[ $outro != origin/* ]] && git show-ref --quiet --verify "refs/remotes/origin/$outro"; then continue; fi
+    estado=0
+    saida=$(git merge-tree --write-tree "$ref" "$outro") || estado=$?
+    echo "$ref $outro $(git rev-parse "$outro") $estado $saida"
+  done
+done
