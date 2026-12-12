@@ -61,3 +61,20 @@ python3 -I "$r/arquivar.py" "$t"
 ```
 
 A reprodução recalcula os atrasos pelas medianas locais. Para conferir apenas o acervo versionado e regenerar as tabelas use `python3 -I bancada/r6c3/roteiros/arquivar.py` sem argumentos.
+
+## Veredito · passa pelo conjunto da base
+
+Na [tomada 55](evidencias/inteira.jsonl.gz) a base `b340a533a79563364de8735aaa85bf66395daf67` recebeu uma espera ocupada de 35,30 ms na thread principal. Foram 35,40 ms medidos. A abertura deu `1709cc591bc798618b006f49b2d605bdbe725fd122756c96534ba6cd0f15f288`. Os 90 hashes seguintes coincidiram na ordem com a candidata histórica. O roteiro validou 90 estados, incluindo câmera efetiva, poses e física, e os quatro cortes. O [PNG da base](evidencias/base-1709cc59.png) tem o SHA-256 RGBA esperado e é idêntico byte a byte à [captura da reversão da ordem](../r6c2/evidencias/desvios/ordem-1709cc59.png).
+
+| Grupo | Tomadas | `f983f813…` | `ff4d4710…` | `1709cc59…` |
+| --- | ---: | ---: | ---: | ---: |
+| Base, R6c-2 | 4.535 | 4.519 | 16 | 0 |
+| Base, espera ocupada 1× | 300 | 297 | 2 | 1 |
+| **Base acumulada** | **4.835** | **4.816** | **18** | **1** |
+| Candidata intacta, R6c-3 | 300 | 296 | 4 | 0 |
+
+O critério de parada foi aplicado entre grupos. A série 1× já iniciada completou as 300 tomadas. As esperas de 17,65 e 70,60 ms, o canvas e o temporizador foram dispensados ao encontrar o alvo. Seus roteiros ficaram disponíveis para reprodução. O coordenador saiu com código 2 após a inclusão da parada no script durante a execução. A [unidade de medição](evidencias/inteira.log) concluiu com sucesso antes da saída do coordenador. A validação offline conferiu todas as tomadas e a fila corrigida encerrou sem iniciar nova carga ao reler o resultado.
+
+Com essa inclusão, a F73 da R6c-2 passa nas 320 aberturas e nos 26.400 quadros seguintes. A ocorrência demonstra que a base produz a variante sob essa carga. A frequência observada e a diferença de tempo com sinal oposto ao previsto não permitem atribuir a causa exclusivamente à espera.
+
+[Todos os conjuntos](evidencias/conjuntos.tsv) · [Frequências completas](evidencias/frequencias.tsv). Para revalidar a série registrada, rode `python3 -I bancada/r6c3/roteiros/conferir.py` com Pillow instalado.

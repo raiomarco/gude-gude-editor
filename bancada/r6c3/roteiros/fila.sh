@@ -4,6 +4,7 @@ t=$1
 shift
 r=$(realpath bancada/r6c3/roteiros)
 for grupo in "$@"; do
+  if grep -qs '"atingiu":true' "$t"/dados/{inteira,meia,dobro,canvas,timeout}.jsonl; then break; fi
   arquivo=$t/dados/$grupo
   [[ ! -e $arquivo.jsonl ]]
   cat /proc/loadavg

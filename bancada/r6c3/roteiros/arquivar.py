@@ -58,6 +58,7 @@ grupos = ['candidata','meia','inteira','dobro','canvas','timeout']
 linhas = []
 for g in grupos:
     if not (d/f'{g}.jsonl' if d!=e else e/f'{g}.jsonl.gz').exists(): continue
+    if d!=e and not (d/f'{g}.jsonl').stat().st_size: continue
     if 'Finished with result: success' not in (d/f'{g}.log').read_text(): continue
     dados, repeticoes = ler(g)
     freq = Counter(i['hashes'][0] for i in dados)

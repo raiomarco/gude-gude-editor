@@ -11,6 +11,10 @@ case "$grupo" in
   meia|inteira|dobro|canvas|timeout) export R6C3_PARAMETROS="$t/dados/parametros.json" ;;
   *) exit 64 ;;
 esac
+if [[ -n ${R6C3_PARAMETROS:-} ]] && grep -qs '"atingiu":true' "$t"/dados/{inteira,meia,dobro,canvas,timeout}.jsonl; then
+  echo 'Alvo já encontrado na base, grupo dispensado.' >&2
+  exit 0
+fi
 taskset -c 6 python3 -I "$t/carga-leve.py" &
 tarefa=$!
 limpar() { kill "$tarefa"; wait "$tarefa" || true; }
