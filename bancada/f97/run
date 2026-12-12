@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+cd /tmp/gude-f97-run
+export TMPDIR=$PWD/tmp R5_TMP=$PWD/tmp R5_CHROMIUM="$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome" R5_LAUNCHER=$PWD/bancada/rodada-v2.9/navegador.sh
+export R5_SCOPE=gude-f97-browser-$1-$$
+tag=$1
+shift
+exec bash carga.sh "$tag" "F97 $tag" xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' "$@" 

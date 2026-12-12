@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+cd /tmp/gude-f97-run
+cat /proc/loadavg
+awk 'NR==1 {exit $1>60}' /proc/loadavg
+if grep '^gude' ~/liderancas/carga.tsv; then exit 75; fi
+exec systemd-run --user --unit="gude-f97-$1-$$" --collect -p "StandardOutput=append:$PWD/ev/$1.log" -p "StandardError=append:$PWD/ev/$1.log" bash "$PWD/run" "$@"

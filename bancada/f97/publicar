@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+t=/tmp/gude-f97-run
+cd "$(cat "$t/repo")"
+export GIT_INDEX_FILE="$t/aud-index"
+ref=refs/heads/aud/f97
+anterior=$(git rev-parse --verify --quiet "$ref" || git rev-parse d6ce88d)
+git read-tree "$anterior"
+msg=$1
+shift
+for f in "$@"; do
+  git update-index --add --cacheinfo "100644,$(git hash-object -w "$t/$f"),bancada/f97/$f"
+done
+sha=$(git commit-tree "$(git write-tree)" -p "$anterior" -m "F97 · $msg")
+git update-ref "$ref" "$sha"
+git push origin "$ref:$ref"
+test "$(git ls-remote --heads origin "$ref"|cut -f1)" = "$sha"
+echo "readback $sha"
