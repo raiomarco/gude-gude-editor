@@ -16,3 +16,16 @@ A janela de teste em Xvfb desenhou com Canvas e raster acelerados na RTX 4090. [
 - **Código.** Cinco montagens em duas versões e cinco modos de codificação deram 50 comparações com bytes idênticos e a mesma decodificação. Foram 10 casos forçando o formato 9, além da leitura de três códigos legados, das versões 1.95 e 2.5. [Evidências](evidencias/codigo.jsonl)
 - **Imagem.** A R5 usa a abertura, a corrida em Simples e 3D, a queda, a porta e os fluxos do editor. A fita de arrasto começa no portal azul montado com um S de 640 px para transição de 800 a 160 px. A F85 usa as duas pistas em RTX e software, DPR 1 e 2, a 2 e 9 ms. Nas tomadas com Worker, o transporte de cortes `130fb73` roda dos dois lados, com passo solicitado por quadro, em vez de previsão entre quadros. O roteiro registra a câmera passada para o desenho, as poses e o conjunto de hashes produzido pelos controles A/A de cada perfil. [Comparador](roteiros/comparar-imagem.mjs) · [Instrumentação](roteiros/preparar-imagem.py)
 - **Ganho.** Três pares quentes em janela Xvfb, na RTX e DPR 1. A referência A/A é a diferença absoluta da mediana de dois braços da base dentro de cada par. O Recomeçar usa a última bandeira de cada pista. A codificação mede o botão de confirmação até o código aparecer. O arrasto inclui o evento, o desenho e a leitura de um pixel para concluir o quadro. [Medição em janela](roteiros/medir-janela.mjs) · [Resumo dos pares](roteiros/resumir.mjs)
+
+## Ganho medido em janela
+
+| PR | Operação | Base → porte | Redução pareada | A/A | Pares acima do A/A |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 8 | Recomeçar na Maratona | 3.009,4 → 203,9 ms | 93,1% | 88,2 ms (3,4%) | 3/3 |
+| 8 | Recomeçar na Tudo Caro | 3.088,9 → 258,1 ms | 91,6% | 88,5 ms (2,9%) | 3/3 |
+| 9 | Recomeçar na Maratona | 2.684,0 → 34,8 ms | 98,7% | 75,4 ms (2,9%) | 3/3 |
+| 9 | Recomeçar na Tudo Caro | 2.609,7 → 45,7 ms | 98,3% | 202,4 ms (7,8%) | 3/3 |
+| 4 | Gerar código com 200 peças | 331,0 → 40,0 ms | 89,0% | 7,5 ms (2,3%) | 3/3 |
+| 10 | Quadro de arrasto com portal | 24,65 → 23,85 ms | 3,2% | 0,80 ms (3,2%) | 1/3 |
+
+No PR 10, a redução medida ficou dentro da variação do controle na fita com portal. Os demais recortes ficaram acima do A/A em todos os pares. [Tomadas](evidencias/ganho.jsonl)
