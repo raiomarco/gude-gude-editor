@@ -110,6 +110,7 @@ export async function abrirEMontar(operacao) {
 export async function medirMaratona(perfil) {
   const $ = id => document.getElementById(id);
   const { B, aoTestar } = window.f46, teste = window.testeDoEditor;
+  Math.random = () => (123456789 - 100000000 + 0.25) / 4194967295;
   $("editor").hidden = true;
   $("teste-quantas").value = 1000;
   const erro = aoTestar(B.PISTAS_OFICIAIS.cima4, () => {});

@@ -63,7 +63,8 @@ pixels = trocar(pixels, 'function instrumentar(nome, codigo) {', '''function tra
 
 function instrumentar(nome, codigo) {''')
 pixels = trocar(pixels, '''      + `\\nwindow.f42Ed = { abrirDefinicao,''', '''      + `\\nwindow.f42Ed = { abrirDefinicao, abrirEditor, testar, gerarCodigo, quadro,''')
-pixels = trocar(pixels, '''      .replace(/^( +)desenharQuadro\\(teste''', '''      .replace("if (sim.largou || !noCheckpoint()) passo(sim);", `if (sim.largou || !noCheckpoint()) {
+pixels = trocar(pixels, '''      .replace(/^( +)desenharQuadro\\(teste''', '''      .replace("if (sim.largou || !noCheckpoint()) passo(sim);", etapa !== "tempo" ?
+        "if (sim.largou || !noCheckpoint()) passo(sim);" : `if (sim.largou || !noCheckpoint()) {
         const inicio = performance.now();
         passo(sim);
         window.f46.temposDePasso?.push(performance.now() - inicio);
