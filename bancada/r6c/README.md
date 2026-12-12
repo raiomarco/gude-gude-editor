@@ -37,3 +37,9 @@ As tomadas de controle usam b340a53. Quando o modo Worker está ativo, quem usa 
 | F85 · pista v2.95 com portal em S, bumper e parede segmentada | 2 | 9 ms | 93/93 quadros, seis cortes e abertura |
 
 As sondas tiveram A/A estável. A matriz completa segue em execução. [F73](evidencias/sonda-f73-rtx.jsonl.gz) · [R5](evidencias/sonda-r5-rtx.jsonl.gz) · [F85](evidencias/sonda-cortes-rtx.jsonl.gz)
+
+## Montagem e primeira rodada da F73
+
+A sonda da montagem alternou a versão nos mesmos objetos de bloco e com o mesmo cache de arrasto. O portal mediu 136,5 → 710 → 136,5 px nas versões v2.9 → v2.95 → v2.9. Os pisos, as paredes, os portais, o bumper, o caminho e a geometria usada pelos avisos coincidiram com a montagem de b340a53. [Sonda da montagem](evidencias/sonda-geo.log)
+
+Na RTX, sem Worker e a 2 ms, 39 dos 40 casos já coincidiram, com 3.225 quadros e 39 aberturas aprovados. O caso Maratona 911 × 697, DPR 1, sem cortes, segue na ampliação do conjunto de hashes da base. A fita guardou duas tomadas inteiras iniciais de b340a53, cinco aberturas de controle e continua coletando a sequência inteira nas tomadas extras. [F73 parcial](evidencias/f73-a-w0-2-parcial.jsonl.gz)
