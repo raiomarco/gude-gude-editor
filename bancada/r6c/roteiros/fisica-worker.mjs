@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { isMainThread, Worker, workerData } from "node:worker_threads";
 
@@ -12,8 +12,8 @@ if (isMainThread) {
   const [raiz, referencia] = process.argv.slice(2);
   const conferencia = join(raiz, "bancada295/bancada");
   const produto = join(raiz, "candidata");
-  const arquivo = join(conferencia, "conferir-r6b3-worker.mjs");
-  const motor = join(produto, "motor-r6b3-fisica.mjs");
+  const arquivo = join(conferencia, `conferir-r6c-worker-${process.pid}.mjs`);
+  const motor = join(produto, `motor-r6c-fisica-${process.pid}.mjs`);
   let fonte = readFileSync(join(produto, "teste-worker.js"), "utf8");
   fonte += `
 let rodadaDaProva = 0;
@@ -56,7 +56,7 @@ export function liberarSimulacao() {
   writeFileSync(motor, "globalThis.self = globalThis;\n" + fonte);
   let conferir = readFileSync(join(conferencia, "conferir.mjs"), "utf8");
   conferir = trocar(conferir, 'const blocos = await imp("blocos.js"), F = await imp("fisica.js");',
-    'const blocos = await imp("blocos.js"), F = await imp("fisica.js");\nconst motor = await imp("motor-r6b3-fisica.mjs");');
+    'const blocos = await imp("blocos.js"), F = await imp("fisica.js");\nconst motor = await imp(`motor-r6c-fisica-${process.pid}.mjs`);');
   conferir = trocar(conferir, "const sim = F.criarSimulacao(RAPIER, p, agenda", "const sim = await motor.criar(p, agenda");
   conferir = trocar(conferir, "  F.largar(sim);\n  sonda?.preparar", "  motor.largarSimulacao();\n  sonda?.preparar");
   conferir = trocar(conferir, "    F.passo(sim);\n    if (sonda", "    await motor.avancar();\n    if (sonda");
@@ -70,10 +70,15 @@ export function liberarSimulacao() {
   const worker = new Worker(new URL(import.meta.url), {
     workerData: argumentos, execArgv: ["--no-warnings"],
   });
-  process.exitCode = await new Promise((ok, falhar) => {
-    worker.once("error", falhar);
-    worker.once("exit", ok);
-  });
+  try {
+    process.exitCode = await new Promise((ok, falhar) => {
+      worker.once("error", falhar);
+      worker.once("exit", ok);
+    });
+  } finally {
+    unlinkSync(arquivo);
+    unlinkSync(motor);
+  }
 } else {
   process.argv = [process.execPath, ...workerData];
   await import(workerData[0]);
