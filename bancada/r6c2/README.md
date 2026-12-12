@@ -186,3 +186,14 @@ A fita coloca 1.000 bolinhas na Maratona sem cortes, em 1.280 × 720, DPR 1. A R
 | B | sim | 7,04 | 16,24 | 7,74 | 0,79 | 5/5 |
 
 O ganho superou o ruído em software, nos dois motores. Na RTX as duas diferenças ficaram dentro do A/A.
+
+### Ganhos em janela · bandeira e Recomeçar
+
+Maratona, 30 bolinhas, 3D, DPR 1. Os dois perfis reduzem a velocidade da CPU da página em 4× e a candidata usa Worker. A medida vai do gesto ao primeiro quadro pronto. Cada tomada alterna bandeiras e mede três ciclos após o aquecimento. As quatro diferenças superaram a variação A/A nos cinco trios.
+
+| Perfil | Ação | Base (ms) | Candidata (ms) | Ganho pareado (ms) | A/A (ms) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| A | Bandeira | 13.649,70 | 42,60 | 13.587,30 | 3.171,20 |
+| A | Recomeçar | 13.120,50 | 43,50 | 13.079,90 | 2.357,00 |
+| B | Bandeira | 12.266,35 | 112,40 | 12.153,95 | 2.289,90 |
+| B | Recomeçar | 12.640,30 | 112,60 | 12.465,90 | 1.121,10 |
