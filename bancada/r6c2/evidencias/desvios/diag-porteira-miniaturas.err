@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-porteira-miniaturas.service
+20.27 15.83 14.18 22/7523 1535611
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 37.361s
+             CPU time consumed: 1.978s
+                   Memory peak: 176.5M (swap: 0B)

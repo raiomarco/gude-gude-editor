@@ -227,3 +227,22 @@ Com dois contextos da mesma revisão e ordem de lotes alternada, a tomada 21 de 
 ### Maratona · bisseção da abertura a 2 ms
 
 A base e a candidata repetiram `f983f813…` em 30/30 tomadas cada, em lotes de dois contextos. As nove reversões isoladas repetiram esse hash em 12/12 cada, num total de 108/108. Os grupos foram preparo ocioso, snapshot, miniaturas, atlas, texturas, sonda de raster, caminhos do editor, desenho inteiro e módulo externo inteiro. Nenhum desses controles distingue a candidata histórica da base. A reprodução em paralelo foi planejada porque, na ordem da F73, a abertura reprovada ocorreu enquanto estavam em andamento as repetições da Maratona sem queda nas mesmas dimensões. [Contagens por grupo](evidencias/desvios/frequencias.tsv) · [Frequências por quadro](evidencias/desvios/quadros.tsv) · [Reversões](evidencias/desvios/grupos.tsv)
+
+### Bisseção dos dois quadros F73 · RTX
+
+As colunas trazem a contagem de cada hash sobre 12 tomadas da respectiva reversão. Na Maratona, o outro hash procurado, `1709cc59…`, não apareceu em nenhuma dessas tomadas. Em Tudo Caro, todas as ocorrências de `807b5f50…` seguiram pelos 90 quadros com os estados conferidos.
+
+| Grupo revertido | Maratona `f983f813…` | Tudo Caro `10872fa6…` | Tudo Caro `807b5f50…` | Outros em Tudo Caro |
+| --- | ---: | ---: | ---: | --- |
+| Preparo ocioso | 12 | 11 | 1 | — |
+| Snapshot | 12 | 12 | 0 | — |
+| Miniaturas | 12 | 9 | 3 | — |
+| Atlas | 12 | 10 | 2 | — |
+| Texturas | 12 | 11 | 1 | — |
+| Sonda de raster | 12 | 11 | 0 | 1 × `10fe9f8a…` |
+| Caminhos do editor | 12 | 11 | 1 | — |
+| Desenho completo | 12 | 10 | 1 | 1 × `91bce4a9…` |
+| Módulo externo completo | 12 | — | — | — |
+| Sem limpeza no passo zero do Worker | — | 12 | 0 | — |
+
+O módulo externo original não tem Worker. A última reversão testa a limpeza específica desse motor. O hash procurado em Tudo Caro sobreviveu inclusive à reversão de todo o desenho e apareceu na base intacta. As reversões são diagnósticos, sem promoção.

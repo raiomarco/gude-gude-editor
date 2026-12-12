@@ -11,6 +11,15 @@ abertura	ocioso	candidata	3764146a18b799791d9f7642e8bba36b56b41a71	12	12	0	0	0
 abertura	snapshot	candidata	ac283bdf4c525deb006389546e09afa6246f106d	12	12	0	0	0
 abertura	sonda-raster	candidata	5e4c7656ec90c94e537af7f072a19fdbca5bba69	12	12	0	0	0
 abertura	texturas	candidata	bb16398d74bbafd48a9df09f6e3bf542a99dae08	12	12	0	0	0
+porteira	atlas	candidata	f91eca4f163875240f8c3e44f8b882a41582de87	12	10	2	0	2
+porteira	caminhos	candidata	615cd9a3e85e980285e8891a6c56fe52ec1344bb	12	11	1	0	1
 porteira	chamadas	candidata	5299be87ce43086fd786c780f135676cb8c8be94	1	1	0	0	0
 porteira	controles	base	b340a533a79563364de8735aaa85bf66395daf67	30	28	1	1	1
 porteira	controles	candidata	5299be87ce43086fd786c780f135676cb8c8be94	30	24	6	0	6
+porteira	desenho	candidata	0fc975c376fb873de6b003df6a738a2137a831d4	12	10	1	1	1
+porteira	miniaturas	candidata	2738673d61dcfd671d1e2af504705f7793b7ecc1	12	9	3	0	3
+porteira	ocioso	candidata	3764146a18b799791d9f7642e8bba36b56b41a71	12	11	1	0	1
+porteira	sem-limpeza	candidata	e0f8563df1e63226080bcfcf5858d220be706c16	12	12	0	0	0
+porteira	snapshot	candidata	ac283bdf4c525deb006389546e09afa6246f106d	12	12	0	0	0
+porteira	sonda-raster	candidata	5e4c7656ec90c94e537af7f072a19fdbca5bba69	12	11	0	1	0
+porteira	texturas	candidata	bb16398d74bbafd48a9df09f6e3bf542a99dae08	12	11	1	0	1

@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-porteira-ocioso.service
+12.96 13.44 13.31 4/7353 1484662
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 40.603s
+             CPU time consumed: 2.101s
+                   Memory peak: 166.8M (swap: 4K)
