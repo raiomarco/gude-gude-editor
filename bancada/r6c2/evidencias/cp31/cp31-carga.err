@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-cp31-carga.service
+7.00 11.95 14.97 10/6295 2201052
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 7min 2.519s
+             CPU time consumed: 2min 25.659s
+                   Memory peak: 334.8M (swap: 44.6M)

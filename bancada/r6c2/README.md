@@ -258,3 +258,7 @@ A base reproduziu o alvo `807b5f50…` em mais 32 das 300 tomadas. As 32 fitas c
 ### Recomeçar no Circuito Espacial · repetição e limpeza no passo zero
 
 A base repetiu `8c93400a…` em 30/30 no caso isolado. A candidata intacta e a reversão sem limpeza no passo zero repetiram `4293f1c0…` em 30/30 cada. Em todas as 90 fitas, os outros 42 quadros foram idênticos à referência. As tomadas alternaram a ordem dos pares, com uma página por vez. A limpeza no passo zero, isoladamente, não explica o resultado. [Contagens](evidencias/cp31/frequencias.tsv) · [Frequências](evidencias/cp31/variantes.tsv)
+
+### Checkpoint aprovado pelo conjunto da v2.95
+
+Com três contextos da base e carga leve, `b340a53` reproduziu `4293f1c0…` no quadro 31 em 257/300 tomadas. Em 63/300, **a fita inteira da base foi idêntica à da candidata**, com as 43 câmeras, poses, fases, checkpoints e passos conferidos. Em 194 tomadas, o quadro 16 também variou para `5da7aa93…`. Outras seis tiveram diferença apenas no quadro 16. As 37 restantes repetiram a referência inicial. No quadro 31, o conjunto de 632 controles tem 375 ocorrências de `8c93400a…` e 257 de `4293f1c0…`. A candidata passa em 64/64 cenários e 1.856/1.856 quadros de checkpoint. [Tomadas da base sob carga](evidencias/cp31/cp31-carga.jsonl.gz) · [Contagens por quadro](evidencias/cp31/variantes.tsv)
