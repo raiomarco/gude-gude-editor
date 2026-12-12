@@ -37,3 +37,11 @@ As 60 aberturas e os 4.500 quadros da fita coincidiram, com a mesma câmera efet
 As duas primeiras reversões, `desenho.js` e `externo.js`, repetiram `0f05a1db…` em 10/10 tomadas cada. A candidata repetiu esse hash em 17/20 e produziu `9bbd1340…` em 3/20 com os mesmos estados. A base repetiu o hash de referência em 20/20. O SHA histórico `6d60dedf…` teve zero ocorrências.
 
 A alternância por tomada colocava dois contextos da candidata juntos, enquanto cada base concorria com a variante. A terceira reversão foi interrompida após detectar essa assimetria. A triagem documenta a ocorrência nova. A comparação controlada alterna a ordem de lotes com dois contextos do mesmo código e usa o mesmo desenho experimental para cada variante. [Frequências](evidencias/triagem/frequencias.tsv) · [Saída da unidade](evidencias/triagem/unidade.log)
+
+## Reprodução com dois contextos
+
+Em lotes de dois contextos da mesma revisão e com a ordem dos lotes alternada, a base repetiu `0f05a1db…` em 30/30 tomadas. A candidata repetiu esse hash em 24/30, produziu o SHA histórico `6d60dedf…` em 2/30 e o SHA `9bbd1340…` em 4/30. As seis tomadas divergentes completaram a fita. O hash histórico divergiu só no primeiro quadro 3D. A outra variante também divergiu nos quadros 2 e 3. A câmera e os demais estados coincidiram com a referência histórica.
+
+A comparação das capturas confirmou 11.858 pixels distintos entre a base e `6d60dedf…`, com diferença máxima de 14 por canal. Todos ficam à esquerda de x=504. Em `9bbd1340…`, os 3.393 pixels divergentes ficam à esquerda de x=504 e acima de y=499. Essas bordas correspondem às emendas dos ladrilhos no zoom usado. O passo zero, por si só, não localiza a diferença na porteira. [Frequências](evidencias/concorrencia/frequencias.tsv) · [Fita](evidencias/concorrencia/tomadas.jsonl.gz) · [Diferenças RGBA](evidencias/concorrencia/pixels.tsv) · [Base](evidencias/concorrencia/base.png) · [Quadro histórico reproduzido](evidencias/concorrencia/candidata-6d60dedf.png)
+
+A unidade de concorrência retornou código 1 depois de concluir e gravar as 60 tomadas. O roteiro do shell foi atualizado durante a execução da unidade. A conferência posterior validou as 30 tomadas por revisão, os estados, as seis fitas completas e o SHA-256 RGBA das duas capturas. [Saída da unidade](evidencias/concorrencia/unidade.log)

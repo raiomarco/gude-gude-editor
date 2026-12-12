@@ -17,6 +17,10 @@ case $etapa in
     export R6C2_PREFIXO=1 R6C2_LOTE=2 R6C2_TOMADAS=30
     f73 > "$t/dados/concorrencia.jsonl" 2> "$t/dados/concorrencia.err"
     ;;
+  captura-controle)
+    export R6C2_PREFIXO=1 R6C2_LADOS=v27 R6C2_TOMADAS=1 F73_CAPTURAR=0
+    f73 > "$t/dados/captura-controle.jsonl" 2> "$t/dados/captura-controle.err"
+    ;;
   bissecao)
     export R6C2_PREFIXO=1 R6C2_LOTE=2 R6C2_TOMADAS=${R6C2_TOMADAS:-10}
     export R6C2_LADOS=extra

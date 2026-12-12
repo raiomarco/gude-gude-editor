@@ -1,0 +1,8 @@
+15.76 17.25 16.38 5/5478 1468855
+Running as unit: gude-r6c2-concorrencia.service
+15.76 17.25 16.38 6/5479 1468867
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 3min 20.215s
+             CPU time consumed: 6.650s
+                   Memory peak: 353.9M (swap: 27.8M)

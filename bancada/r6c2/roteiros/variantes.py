@@ -57,18 +57,17 @@ export function prepararPista() {}
 """
 rapier = "rapier2d-compat-0.14.0.es.js"
 grupos = {
+    "piso-path2d": {nome_d: piso},
+    "plataforma": {nome_d: plataforma},
+    "sonda-raster": {"raster.js": "export function usaRasterDeCobertura() { return false; }\n"},
+    "cobertura-forcada": {"raster.js": "export function usaRasterDeCobertura() { return true; }\n"},
     "desenho": {nome_d: d0},
     "externo": {nome_x: x0},
     "desenho-externo": {nome_d: d0, nome_x: x0},
-    # No perfil ANGLE/Vulkan a sonda deve devolver false. Esta variante conserva
-    # esse ramo e retira apenas a escrita e a leitura do canvas auxiliar.
-    "sonda-raster": {"raster.js": "export function usaRasterDeCobertura() { return false; }\n"},
     "atlas": {nome_d: atlas},
     "miniaturas": {nome_d: miniatura},
     "texturas": {nome_d: texturas},
     "cenario": {nome_d: cenario},
-    "plataforma": {nome_d: plataforma},
-    "piso-path2d": {nome_d: piso},
     "postes": {nome_d: postos},
     "ocioso": {nome_e: sem_preparo},
     "snapshot-checkpoints": {nome_x: sem_snapshot},
