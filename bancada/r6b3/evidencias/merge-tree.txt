@@ -1,0 +1,123 @@
+Base b340a533a79563364de8735aaa85bf66395daf67
+v295/avisos-indice v295/codificar saída=0
+0f9df1f268985433a70f502935457b57ec21ca28
+v295/avisos-indice v295/desenho-cache saída=0
+d6b2e4a110816433ee710bf9fea9bf6a35507cbf
+v295/avisos-indice v295/diagnostico-testar saída=0
+664a5904c863c8c1b9cb556078a8f14716c7a41c
+v295/avisos-indice v295/grade-fina saída=0
+74745f739b906280015055232d37a579c3f3ea89
+v295/avisos-indice v295/ima-editor saída=0
+ff6eb0cefa4ff3708b1ef4ad5022395fbe44408a
+v295/avisos-indice v295/leituras-rapier saída=0
+0921a59fe486b8efc887a111217861fd0dc33ab7
+v295/avisos-indice v295/montagem-editor saída=0
+b5690436b391d7206e87ec83fb8e1f98989092d7
+v295/avisos-indice v295/preparar-pista saída=0
+ae6d16e1042ec31b65f653e69c84277cb76b8f9a
+v295/avisos-indice v295/reuso-editor saída=0
+410c5b5a46c657104d5dc854c56c2b0d894527ac
+v295/avisos-indice v295/worker-testar-a4 saída=0
+6ac535930d56562a50135a4b041238a9cc802c82
+v295/codificar v295/desenho-cache saída=0
+11974162610b9453e25c1bb0af310a7eb105ca5e
+v295/codificar v295/diagnostico-testar saída=0
+b7700b6859237ff5a62297f399ae2162a2a2f083
+v295/codificar v295/grade-fina saída=0
+0c3f37a9f417c44fa714cef06d7d946591f5d56b
+v295/codificar v295/ima-editor saída=0
+d9302fdf882256794b0b88524dcdf3c04f7901c1
+v295/codificar v295/leituras-rapier saída=0
+23906a56bb6310034ac72f72e5ba12dcf751c505
+v295/codificar v295/montagem-editor saída=0
+379110ffddbcec1f08ccfa22f4126f955211b139
+v295/codificar v295/preparar-pista saída=0
+2c546498dc37190bad1157166d6b70dca72101c1
+v295/codificar v295/reuso-editor saída=0
+2ff3d1de3345f85634a294e2d4b2f1bdccc8fac5
+v295/codificar v295/worker-testar-a4 saída=0
+dadf682b463e861ce3c101de72d98a279c9c46aa
+v295/desenho-cache v295/diagnostico-testar saída=0
+d7d335ac2d631eb9ad73a1692ee22118c54ae5e7
+v295/desenho-cache v295/grade-fina saída=0
+f13194683e3641eb10e1636480b9673ea48dae63
+v295/desenho-cache v295/ima-editor saída=0
+04f2ff353c7ce95c87ff2155120b3b046eb5dd97
+v295/desenho-cache v295/leituras-rapier saída=0
+1a4221111feddab4331d316c8ccbab5b3c403190
+v295/desenho-cache v295/montagem-editor saída=0
+3c119e0de53195428598734e6e921852c655e528
+v295/desenho-cache v295/preparar-pista saída=0
+63865b4e63f3b0ed87c17d56ff8e130d842c1f2f
+v295/desenho-cache v295/reuso-editor saída=0
+bbe33af1896a618b8a68c2cb9794f90ee5d8a60b
+v295/desenho-cache v295/worker-testar-a4 saída=0
+58a7c88cae2eb779ef442b357a416666042d31b2
+v295/diagnostico-testar v295/grade-fina saída=0
+a60c3881ffa4852b13d6f01d6ea7ce89f9a364de
+v295/diagnostico-testar v295/ima-editor saída=0
+214370daa40bcc3d07137d2512628a4ce68fe0f9
+v295/diagnostico-testar v295/leituras-rapier saída=0
+baafa909304ad4886c3cc8c8ec18d502b815fb37
+v295/diagnostico-testar v295/montagem-editor saída=0
+b1a62e4b6cbcb8047dcec16cccd03861c90394e9
+v295/diagnostico-testar v295/preparar-pista saída=0
+0b59e71b767ba90aaef7736d3e4b5954dad3ef24
+v295/diagnostico-testar v295/reuso-editor saída=1
+1bda4a834227a6c65bbb88af2c6acd2378432258
+100644 7ed067c91df937ef76d4641b9b53b1d21c52d61b 1	externo.js
+100644 0e030ac980dace42988bef722f217e474c97c6c1 2	externo.js
+100644 3c0e613aad45296bc6889198ee33281fd90ba542 3	externo.js
+
+Auto-merging externo.js
+CONFLICT (content): Merge conflict in externo.js
+v295/diagnostico-testar v295/worker-testar-a4 saída=1
+a24a567aa2ccc898f5b13cf74adee5211c3e778d
+100644 7ed067c91df937ef76d4641b9b53b1d21c52d61b 1	externo.js
+100644 0e030ac980dace42988bef722f217e474c97c6c1 2	externo.js
+100644 f9d96cee3edf8bebd8333bba42dea2f7083117a6 3	externo.js
+
+Auto-merging externo.js
+CONFLICT (content): Merge conflict in externo.js
+v295/grade-fina v295/ima-editor saída=0
+cac660071864e0c4053974deb5d7c90700a00415
+v295/grade-fina v295/leituras-rapier saída=0
+1d5fcca9ba2a5b5d22044b25b1a04b4b627e9310
+v295/grade-fina v295/montagem-editor saída=0
+46e64d4bc02df7af277f0820c51c0d3ecadaa72d
+v295/grade-fina v295/preparar-pista saída=0
+14b023f44a011b3b21e5165360e2cf76ba39a818
+v295/grade-fina v295/reuso-editor saída=0
+876063fc24b8c95affa56d0465d3cc3a9c2bfa0b
+v295/grade-fina v295/worker-testar-a4 saída=0
+14e161053f338c12e363c1c694fc6f89b50c6e89
+v295/ima-editor v295/leituras-rapier saída=0
+4075f0064fa2dbce63ccd8b179e33dc10c15d07a
+v295/ima-editor v295/montagem-editor saída=0
+024f5b51b556a8a6a8a8e12e50b74ec280b45878
+v295/ima-editor v295/preparar-pista saída=0
+87c3b8e31284f081ed41f298dd0cff24bb74c9d1
+v295/ima-editor v295/reuso-editor saída=0
+f530682e45023e67d99da0890c899a05212f5a64
+v295/ima-editor v295/worker-testar-a4 saída=0
+5af1fa524304e07cf92c09885ceb1e310d5eac71
+v295/leituras-rapier v295/montagem-editor saída=0
+dc12727c4566ce026595bd242b34404a04f4896e
+v295/leituras-rapier v295/preparar-pista saída=0
+5f435c3416bd8d32a26e819d9734fb7653387688
+v295/leituras-rapier v295/reuso-editor saída=0
+1dc68f34adbff13592bcdff268166181c649fec1
+v295/leituras-rapier v295/worker-testar-a4 saída=0
+2db46e16da2821e1312495f7449a9ec1cf4aa053
+v295/montagem-editor v295/preparar-pista saída=0
+ce16778d7e2781aaf1c111ad8ec4c88d658d4adc
+v295/montagem-editor v295/reuso-editor saída=0
+75b07166dfcc9a6b8a0be92ceb100e12008c7166
+v295/montagem-editor v295/worker-testar-a4 saída=0
+a69951360b58bb289223b07c6f3e24fa2ec445dc
+v295/preparar-pista v295/reuso-editor saída=0
+75e5e78a238f4cbfd35eafe59f87a037c5aafee8
+v295/preparar-pista v295/worker-testar-a4 saída=0
+da79dc8b822ac7004ce6f66f10a507dfce7b307a
+v295/reuso-editor v295/worker-testar-a4 saída=0
+6b8ba9f289ec3e5182b956fd8471a27a62fb3a29
