@@ -25,11 +25,11 @@
 //  - Pista nova começa VAZIA (28/11); blocos novos vêm com o giro padrão (30°).
 // As pistas ficam no PROGRAMA (pistas_personalizadas.json, com modo "cima").
 
-import { BLOCOS, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
-         TAMANHO_DO_CAMPO, contornoDaPorta, contornoDaSaidaDePortal, geometriaDoBloco, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
+import { BLOCOS, GIRO_PADRAO, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, caixaDaPonta, chaoParaChoques, chaveDaMontagem, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
+         TAMANHO_DO_CAMPO, contornoDaPorta, contornoDaSaidaDePortal, geometriaDoBloco, gradeEspacial, ligarPontas, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
 import { COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { TEMAS } from "./temas.js";
-import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista } from "./fisica.js";
+import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista, prepararPista } from "./fisica.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { MAXIMO_DE_BLOCOS } from "./codigo.js";
 
@@ -83,6 +83,8 @@ let rascunho = null;            // {id, nome, tema, blocos} (+ comunidade, autor
 let travada = false;
 let salvoComo = "";
 let analise = null;             // montarPista(rascunho)
+let preparoAgendado = null;
+let montagemCompleta = null;    // {chave, analise}, sem os avisos de choque do editor
 let marcados = new Set();       // ids dos blocos escolhidos
 let copiados = null;
 let proximoId = 1;
@@ -175,6 +177,7 @@ function fecharEditor() {
   aberto = false;
   $("editor").hidden = true;
   rascunho = null;
+  montagemCompleta = null;
   if (aoSair) aoSair();
 }
 
@@ -241,7 +244,7 @@ function cartaoDaPista(p, oficial) {
     const w = Math.round(previa.clientWidth * dpr), h = Math.round(previa.clientHeight * dpr);
     if (!w || !h || !a.pista) return;
     previa.width = w; previa.height = h;
-    desenharPistaPequena(previa.getContext("2d"), a.pista, w, h, 10 * dpr);
+    desenharPistaPequena(previa.getContext("2d"), a.pista, w, h, 10 * dpr, JSON.stringify([p.jogo ?? null, p.blocos]));
   });
   return cartao;
 }
@@ -258,11 +261,11 @@ function paraMontagemLivre() {
   for (const b of rascunho.blocos) b.params = { ...parametrosDoBloco(b.tipo, b.params), giro: normalizarGiro(Number(b.params && b.params.giro) || 0) };
 }
 // (editor externo) abrir uma pista vinda de um código (decodificar em codigo.js)
-function abrirDefinicao(def) {
+function abrirDefinicao(def, montada) {
   rascunho = { id: null, nome: def.nome, tema: TEMAS[def.tema] ? def.tema : TEMA_DE_CIMA, blocos: JSON.parse(JSON.stringify(def.blocos)), autor: def.autor || "", jogo: def.jogo || null };
   paraMontagemLivre();
   salvoComo = foto();
-  abrirConstrucao();
+  abrirConstrucao(montada);
 }
 // O tema das PISTAS NOVAS (02/12, pedido do usuário: o Natal; as oficiais, as
 // salvas e as abertas por código continuam com o delas). Indisponível = Clássico.
@@ -278,7 +281,8 @@ $("ed-nova").addEventListener("click", () => { if (podeMexer()) novaPista(); });
 $("ed-voltar-selecao").addEventListener("click", fecharEditor);
 
 // ---------- Construção ----------
-function abrirConstrucao() {
+function abrirConstrucao(montada = null) {
+  montagemCompleta = montada;
   $("ed-lista").hidden = true;
   $("ed-construcao").hidden = false;
   proximoId = Math.max(0, ...rascunho.blocos.map((b) => b.id)) + 1;
@@ -485,12 +489,14 @@ function testar() {
   $("editor").hidden = true;
   fecharTemas();
   const copia = JSON.parse(JSON.stringify({ nome: rascunho.nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, jogo: rascunho.jogo, checkpoints: checkpointsNoMundo() }));
-  const erro = aoTestar(copia, () => {
+  const erro = aoTestar(copia, (falha) => {
     $("editor").hidden = false;
+    if (montagemCompleta) agendarPreparoDoTeste(montagemCompleta);
     ajustarTela();
     requestAnimationFrame(quadro);
-    recado("Voltou do teste.", "ok");
-  });
+    if (falha) recado(`Para testar: ${falha}`, "erro");
+    else recado("Voltou do teste.", "ok");
+  }, montagemCompleta);
   if (erro) { $("editor").hidden = false; recado(`Para testar: ${erro}`, "erro"); requestAnimationFrame(quadro); }
 }
 async function salvar() {
@@ -574,7 +580,7 @@ function abrirTemas() {
     const c = b.querySelector("canvas"), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
     if (!w || !h || !analise || !analise.pista) continue;
     c.width = w; c.height = h;
-    desenharPistaPequena(c.getContext("2d"), { ...analise.pista, tema: b.dataset.tema }, w, h, 6 * dpr);
+    desenharPistaPequena(c.getContext("2d"), { ...analise.pista, tema: b.dataset.tema }, w, h, 6 * dpr, analise.pista);
   }
 }
 function fecharTemas() { $("ed-temas").hidden = true; }
@@ -637,12 +643,39 @@ function reanalisar() {
   arrumarPortais();
   arrumarBotoes();
   anotarMudanca();
-  analise = montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO });   // (campo: 02/12, o limite do campo)
+  const chave = chaveDaMontagem(rascunho);
+  if (chave === null || montagemCompleta?.chave !== chave) montagemCompleta = { chave, analise: montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO }) };
+  const montada = montagemCompleta.analise;
+  agendarPreparoDoTeste(montagemCompleta);
+  // (a lista na pista lida e no Testar é a original, sem os avisos do editor)
+  analise = { ...montada, avisos: [...montada.avisos] };
   msDosEncontros = analise.pista.msDosEncontros || 0;
   conferirCampo(analise);
   avisarChoquesNoAr(analise);
   prepararSetas();
   mostrarSituacao();
+}
+// Prepara somente a foto completa usada pelo Testar, enquanto o editor está parado.
+function agendarPreparoDoTeste(montagem) {
+  if (!EXTERNO || montagem.chave === null || preparoAgendado === montagem || !globalThis.requestIdleCallback) return;
+  preparoAgendado = montagem;
+  const revisaoAtual = () => montagemCompleta === montagem && aberto && rascunho && !$("editor").hidden;
+  const cancelar = () => { if (preparoAgendado === montagem) preparoAgendado = null; };
+  const esperar = () => {
+    if (!revisaoAtual()) return cancelar();
+    requestIdleCallback((prazo) => {
+      if (!revisaoAtual()) return cancelar();
+      if (arraste || arrasteDaBandeira || montagemPendente || prazo.timeRemaining() < 8) { setTimeout(esperar, 200); return; }
+      if (!podeTestar(montagem.analise)) return;
+      prepararPista(montagem.analise.pista);
+      opcoesExternas.aoPrepararTeste?.(montagem, () => {
+        if (revisaoAtual() && !arraste && !arrasteDaBandeira && !montagemPendente) return true;
+        cancelar();
+        return false;
+      });
+    });
+  };
+  setTimeout(esperar, 200);
 }
 // ---------- CHOQUE NO AR entre canhões (01/12, pedido do usuário: "se tiver 2
 // canhões onde as bolinhas podem se bater, avisar no editor onde seria e como
@@ -694,9 +727,44 @@ function voosDoCanhao(c) {
   for (let q = 0; q < pts.length; q += 3) { const kk = Math.floor(pts[q] / C) * 65536 + Math.floor(pts[q + 1] / C); const l = grade.get(kk); if (l) l.push(q); else grade.set(kk, [q]); }
   return { pts, P, n, caixa: [x1, y1, x2, y2], grade };
 }
+// Cada piso entra nas células da sua caixa. O teste de chão ainda usa o polígono.
+const CELULA_PISOS_DOS_CHOQUES = 256;
+function gradeDePisosDosChoques(pisos) {
+  const caixas = [], C = CELULA_PISOS_DOS_CHOQUES;
+  for (const piso of pisos) {
+    if (!piso.length) continue;
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    for (const [x, y] of piso) {
+      x1 = Math.min(x1, x); y1 = Math.min(y1, y);
+      x2 = Math.max(x2, x); y2 = Math.max(y2, y);
+    }
+    // A folga em x cobre arredondamentos no cruzamento da borda do polígono.
+    x1 = Math.floor((x1 - 1) / C); x2 = Math.floor((x2 + 1) / C);
+    y1 = Math.floor(y1 / C); y2 = Math.floor(y2 / C);
+    // Caixas enormes ou coordenadas fora da faixa da grade usam a busca original.
+    if (!(Math.max(-x1, -y1, x2, y2) <= 2 ** 30) || (x2 - x1 + 1) * (y2 - y1 + 1) > 256) return null;
+    caixas.push([piso, x1, y1, x2, y2]);
+  }
+  const grade = new Map();
+  for (const [piso, x1, y1, x2, y2] of caixas) {
+    for (let x = x1; x <= x2; x++) {
+      let coluna = grade.get(x);
+      if (!coluna) grade.set(x, coluna = new Map());
+      for (let y = y1; y <= y2; y++) {
+        const l = coluna.get(y);
+        if (l) l.push(piso); else coluna.set(y, [piso]);
+      }
+    }
+  }
+  return grade;
+}
 function choquesDosCanhoes(p) {
   const canhoes = (p && p.canhoes) || [];
   if (canhoes.length < 2) return [];
+  const pisos = p.pisos || [];
+  // Em pistas pequenas a busca direta evita o custo de montar a grade.
+  const indexarPisos = canhoes.length >= 4 && pisos.length >= 48;
+  let gradeDosPisos;
   const voos = canhoes.map(voosDoCanhao), C = CHOQUE.celula, D2 = (2 * RAIO) ** 2, lista = [];
   for (let a = 0; a < canhoes.length; a++) for (let b = a + 1; b < canhoes.length; b++) {
     const A = voos[a], Bv = voos[b], ca = A.caixa, cb = Bv.caixa;
@@ -721,7 +789,13 @@ function choquesDosCanhoes(p) {
     }
     if (!pontos.size) continue;
     const pts = [...pontos.values()], forca = Math.sqrt((deA.size / A.n) * (deB.size / Bv.n));
-    const comChao = pts.filter(([x, y]) => (p.pisos || []).some((q) => dentroDoPoligono(x, y, q))).length / pts.length;
+    // Monta a grade só no primeiro choque desta análise.
+    if (indexarPisos && gradeDosPisos === undefined) gradeDosPisos = gradeDePisosDosChoques(pisos);
+    const celula = CELULA_PISOS_DOS_CHOQUES;
+    const comChao = pts.filter(([x, y]) => {
+      const candidatos = gradeDosPisos ? gradeDosPisos.get(Math.floor(x / celula))?.get(Math.floor(y / celula)) : pisos;
+      return candidatos?.some((q) => dentroDoPoligono(x, y, q));
+    }).length / pts.length;
     const cx = pts.reduce((s, q) => s + q[0], 0) / pts.length, cy = pts.reduce((s, q) => s + q[1], 0) / pts.length;
     lista.push({ a: canhoes[a], b: canhoes[b], pontos: pts, centro: [cx, cy], contorno: contornoDeGosma(pts, cx, cy, canhoes[a].bloco * 7 + canhoes[b].bloco),
                  chance: forca >= 0.35 ? "alta" : forca >= 0.15 ? "média" : "baixa",
@@ -808,10 +882,13 @@ function avisarChoquesNoAr(an, arrastando = false) {
   if (!an) return;
   // (no ARRASTO, no máximo a cada 120 ms: entre uma conta e outra fica a de antes)
   const agora = performance.now();
-  if (arrastando && agora - choquesDoArrasto.quando < 120) an.choques = choquesDoArrasto.lista;
-  else { an.choques = choquesDosCanhoes(an.pista); choquesDoArrasto = { quando: arrastando ? agora : -Infinity, lista: an.choques }; }
+  if (!arrastando || agora - choquesDoArrasto.quando >= 120) choquesDoArrasto = { quando: arrastando ? agora : -Infinity, lista: choquesDosCanhoes(an.pista) };
+  porAvisosDeChoque(an, choquesDoArrasto.lista);
+}
+function porAvisosDeChoque(an, choques) {
+  an.choques = choques;
   // (um aviso por choque, mostrado no painel dos DOIS canhões: blocos)
-  for (const q of an.choques) an.avisos.push({ texto: "Choque no ar", bloco: q.a.bloco, blocos: [q.a.bloco, q.b.bloco], ir: q.centro, choque: true });
+  for (const q of choques) an.avisos.push({ texto: "Choque no ar", bloco: q.a.bloco, blocos: [q.a.bloco, q.b.bloco], ir: q.centro, choque: true });
 }
 // O CONTADOR DE PEÇAS (01/12, pedidos do usuário): ícone de peça + "10/200",
 // AO LADO DA ENGRENAGEM (#ed-gaveta: a engrenagem e ele numa linha, #ed-linha-gaveta);
@@ -855,7 +932,20 @@ $("ed-situacao").addEventListener("click", () => { const c = $("ed-lista-situaca
 
 // ---------- Mexer nos blocos ----------
 const blocoPorId = (id) => rascunho.blocos.find((b) => b.id === id);
-const infoDe = (id) => (analise && analise.pista ? analise.pista.blocos.find((b) => b.id === id) : null);
+// Cada montagem entrega uma lista nova. O índice serve a todos os
+// quadros dessa análise e mantém a primeira ocorrência, como a busca anterior.
+const blocosIndexados = new WeakMap();
+function infoDe(id) {
+  const blocos = analise?.pista?.blocos;
+  if (!blocos) return null;
+  let porId = blocosIndexados.get(blocos);
+  if (!porId) {
+    porId = new Map();
+    for (const b of blocos) if (!porId.has(b.id)) porId.set(b.id, b);
+    blocosIndexados.set(blocos, porId);
+  }
+  return porId.get(id);
+}
 // Os encaixes de agora: [quem sai, quem entra, saída, entrada] (a DIVISÃO
 // tem 2 saídas e a JUNÇÃO 2 entradas)
 function mapaDeEncaixes() { return [...((analise && analise.ligacoes) || [])]; }
@@ -1993,28 +2083,49 @@ function alcaEm(sx, sy) {
 // O ÍMÃ: das conexões livres dos blocos que se mexem, a mais perto de uma
 // conexão livre (de encaixe certo) de um bloco parado. Devolve o giro e o
 // deslocamento que levam o grupo até lá
-function imaPara(movendo) {
+function imaPara(movendo, guardado = {}, daBiblioteca = false) {
   if (!$("ed-ima").checked || !analise || !analise.pista) return null;
   const parados = rascunho.blocos.filter((b) => !movendo.has(b.id));
+  // 02/12: guarda as pontas até mudar alguma peça parada (pode mudar com o
+  // teclado em meio ao gesto). A grade só serve para saber se a ponta já tem
+  // vizinha; a ordem de escolha do ímã continua a da lista, até no empate.
+  const chave = JSON.stringify(parados);
+  if (guardado.chave !== chave) {
+    guardado.chave = chave;
+    const conexoes = new Map(parados.map((q) => [q.id, conexoesDoBloco(q)]));
+    const pontas = gradeEspacial(IMA.tomada);
+    for (const [id, c] of conexoes) for (const p of [...c.entradas, ...c.saidas]) pontas.inserir(caixaDaPonta(p.p), { id, p: p.p });
+    guardado.conexoes = conexoes;
+    guardado.tomadas = new Map();
+    guardado.pontas = pontas;
+    guardado.ligacoes = null;
+  }
+  // A peça da biblioteca entra no FIM: as pontas paradas têm preferência
+  // na montagem. Nenhuma junta entre parados depende da peça que entrou.
+  if (daBiblioteca && !guardado.ligacoes) guardado.ligacoes = ligarPontas(parados, guardado.conexoes);
+  const ligacoes = daBiblioteca ? guardado.ligacoes : analise.ligacoes;
   // (as conexões já ocupadas entre blocos PARADOS não servem)
   const ocupadas = new Set();
-  for (const [a, b, i, j] of analise.ligacoes || []) if (!movendo.has(a) && !movendo.has(b)) { ocupadas.add(`${a}:s${i}`); ocupadas.add(`${b}:e${j}`); }
+  for (const [a, b, i, j] of ligacoes) if (!movendo.has(a) && !movendo.has(b)) { ocupadas.add(`${a}:s${i}`); ocupadas.add(`${b}:e${j}`); }
   // (01/12, o usuário: "o ímã ainda está puxando a curva do meio"): as juntas ENTRE
   // peças que se mexem juntas não são pontas livres — o grupo não encaixa pelo meio
   const internas = new Set();
-  for (const [a, b, i, j] of analise.ligacoes || []) if (movendo.has(a) && movendo.has(b)) { internas.add(`${a}:s${i}`); internas.add(`${b}:e${j}`); }
+  for (const [a, b, i, j] of ligacoes) if (movendo.has(a) && movendo.has(b)) { internas.add(`${a}:s${i}`); internas.add(`${b}:e${j}`); }
   let melhor = null;
   const alcance = IMA.alcance / cam.zoom;   // (px na tela)
   // PONTA JÁ TOMADA (01/12, o usuário: a reta usou o ímã numa curva já
   // conectada): uma ponta livre que tem a ponta de OUTRA peça parada encostada
   // (a menos de IMA.tomada px, mesmo sem encaixe exato) também conta como ocupada
-  const conexoesParadas = new Map(parados.map((q) => [q.id, conexoesDoBloco(q)]));
+  const conexoesParadas = guardado.conexoes;
   const tomada = (q, p) => {
-    for (const [id, k] of conexoesParadas) {
-      if (id === q.id) continue;
-      for (const o of [...k.entradas, ...k.saidas]) if (Math.hypot(o.p[0] - p[0], o.p[1] - p[1]) < IMA.tomada) return true;
+    if (!guardado.tomadas.has(p)) {
+      let sim = false;
+      for (const o of guardado.pontas.buscar(caixaDaPonta(p, IMA.tomada))) {
+        if (o.id !== q.id && Math.hypot(o.p[0] - p[0], o.p[1] - p[1]) < IMA.tomada) { sim = true; break; }
+      }
+      guardado.tomadas.set(p, sim);
     }
-    return false;
+    return guardado.tomadas.get(p);
   };
   for (const id of movendo) {
     const c = conexoesDoBloco(blocoPorId(id));
@@ -2168,7 +2279,7 @@ function comecarAMover(id, wx, wy, shift) {
   mostrarPainel();
   if (!podeMexer()) return;
   const ids = [...marcados], todos = shift || ids.length > 1 ? ids : [...new Set([...ids, ...seguintes(ids), ...ilhaDe(ids)])];
-  arraste = { tipo: "mover", principal: id, ids: todos, inicio: [wx, wy], origens: new Map(todos.map((i) => { const b = blocoPorId(i); return [i, { x: b.x, y: b.y, giro: b.params.giro || 0 }]; })), moveu: false };
+  arraste = { tipo: "mover", principal: id, ids: todos, inicio: [wx, wy], origens: new Map(todos.map((i) => { const b = blocoPorId(i); return [i, { x: b.x, y: b.y, giro: b.params.giro || 0 }]; })), moveu: false, pontasParadas: {}, formasParadas: todos.length === 1 ? new WeakMap() : null };
 }
 tela.addEventListener("pointermove", (e) => {
   if (dedos.has(e.pointerId)) dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -2223,7 +2334,7 @@ tela.addEventListener("pointermove", (e) => {
     // (o ajuste de reta do encaixe duplo é refeito a cada movimento: primeiro
     // volta o comprimento de antes)
     if (arraste.ajuste) { const r = blocoPorId(arraste.ajuste.bloco); if (r) r.params.comprimento = arraste.ajuste.antes; arraste.ajuste = null; }
-    const ima = imaPara(new Set(arraste.ids));
+    const ima = imaPara(new Set(arraste.ids), arraste.pontasParadas);
     arraste.ima = ima;
     if (ima && ima.ajuste) {
       const r = blocoPorId(ima.ajuste.bloco);
@@ -2402,7 +2513,8 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
   const def = BLOCOS[tipo];
   if (jaTem(tipo)) { recado(`A pista só pode ter ${nomeDoUnico(tipo)}.`, "aviso"); return; }
   const x0 = e.clientX, y0 = e.clientY;
-  let novo = null;
+  let novo = null, movendo;
+  const pontasParadas = {};
   document.body.classList.add("ed-soltando");
   const naArea = (ev) => { const r = tela.getBoundingClientRect(), a = areaLivre(); const sx = ev.clientX - r.left, sy = ev.clientY - r.top; return sx > a.x1 && sx < a.x2 && sy > a.y1 && sy < a.y2 + 120; };
   const mover = (ev) => {
@@ -2416,14 +2528,25 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
       prepararBotaoNovo(novo);
       rascunho.blocos.push(novo);
       fecharOpcoesAbertas();
+      movendo = new Set([novo.id]);
       marcados = new Set([novo.id]);
       mostrarContadorDePecas();
+      montagemPendente = "biblioteca";
     }
+    const x = novo.x, y = novo.y, giro = novo.params.giro;
     // o mouse fica no meio do bloco (com o giro padrão, até o ímã encaixar)
     novo.params.giro = GIRO_DO_EDITOR;
     centralizar(novo, wx, wy);
-    reanalisarRapido();
-    const ima = def.solto ? null : imaPara(new Set([novo.id]));
+    // 02/12: os choques ainda olham o chão antes de encaixar. A geometria
+    // desenhada espera o quadro e já é a do lugar depois do ímã.
+    const agora = performance.now();
+    if (!def.solto && agora - choquesDoArrasto.quando >= 120) {
+      const temChoques = rascunho.blocos.filter((b) => b.tipo === "canhao").length > 1;
+      const lista = temChoques ? choquesDosCanhoes(chaoParaChoques(rascunho.blocos, rascunho.jogo)) : [];
+      if (lista.length || choquesDoArrasto.lista.length) montagemPendente = "biblioteca";
+      choquesDoArrasto = { quando: agora, lista };
+    }
+    const ima = def.solto ? null : imaPara(movendo, pontasParadas, true);
     if (ima) {
       const [px, py] = ima.de, a = ima.giro, co = Math.cos(a), si = Math.sin(a), rx = novo.x - px, ry = novo.y - py;
       novo.x = ima.para[0] + rx * co - ry * si; novo.y = ima.para[1] + rx * si + ry * co;
@@ -2432,13 +2555,14 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
       novo.params.giro = normalizarGiro(GIRO_DO_EDITOR + (a * 180) / Math.PI);
     }
     if (def.solto) { novo.x = wx; novo.y = wy; alinharTurbo(novo); }
-    reanalisarRapido();
+    if (novo.x !== x || novo.y !== y || novo.params.giro !== giro) montagemPendente = "biblioteca";
   };
   const soltar = (ev) => {
     window.removeEventListener("pointermove", mover);
     window.removeEventListener("pointerup", soltar);
     window.removeEventListener("pointercancel", soltar);
     document.body.classList.remove("ed-soltando");
+    if (montagemPendente === "biblioteca") montagemPendente = false;
     // (pointercancel = o dedo rolou a barra das peças: não entra bloco)
     if (ev.type === "pointercancel") { if (novo) { rascunho.blocos = rascunho.blocos.filter((b) => b !== novo); marcados.clear(); reanalisar(); mostrarPainel(); } return; }
     if (!novo) { adicionarComClique(tipo, extra); return; }
@@ -2481,8 +2605,14 @@ $("ed-grupo-toque").addEventListener("click", () => { grupoNoToque = !grupoNoToq
 // foi leve — com dezenas de peças umas por cima das outras ela passa de 8 ms e
 // o arrasto ficaria lento; ao soltar, reanalisar() abre tudo)
 let msDosEncontros = 0;
-function reanalisarRapido() { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true); }
-// (arrasto de bloco/alça: a pista é montada no máximo uma vez por quadro, no
+function reanalisarRapido(daBiblioteca) {
+  analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8, cacheDoArrasto: arraste?.formasParadas });
+  if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros;
+  conferirCampo(analise);
+  if (daBiblioteca) porAvisosDeChoque(analise, choquesDoArrasto.lista);
+  else avisarChoquesNoAr(analise, true);
+}
+// (arrasto da biblioteca/de bloco/alça: no máximo uma montagem por quadro, no
 // começo do quadro; ao soltar, reanalisar() monta completa e anota no histórico)
 let montagemPendente = false;
 
@@ -2543,7 +2673,7 @@ function redesenharPrevias() {
     let g = geometriaDoBloco(peca.dataset.tipo, params, 120, peca.dataset.tipo === "funil" ? 300 : null);
     // (o BOTÃO E PORTA: a miniatura mostra os dois, lado a lado — 07/12, pedido do usuário)
     if (peca.dataset.tipo === "botao") g = { ...g, portas: [{ centro: [62, 0], eixo: [0, 1], comprimento: 96, lado: 1, espessura: 16 }], caixa: { x1: -34, y1: -52, x2: 76, y2: 52 } };
-    desenharPistaPequena(c.getContext("2d"), { ...g, tema }, w, h, 6 * dpr);
+    desenharPistaPequena(c.getContext("2d"), { ...g, tema }, w, h, 6 * dpr, g);
   }
 }
 
@@ -2951,22 +3081,27 @@ function prepararSetas() {
 // algo que aparece mudou (câmera, pista, escolha, mouse, arrasto, tamanho,
 // tema, setas) ou quando há peça animada à vista (setas do turbo, pás da
 // roleta, tiro do canhão); por garantia, pelo menos 4 vezes por segundo.
-let ultimoDesenho = { chave: "", quando: 0, analise: null };
+let ultimoDesenho = { chave: "", quando: 0, analise: null, checkpoints: null };
 function animacaoNaTela(p) {
   if (!p) return false;
   const r = tela.getBoundingClientRect(), [x1, y1] = paraMundo(0, 0), [x2, y2] = paraMundo(r.width, r.height);
   const ve = (cx, cy, raio) => cx + raio >= x1 && cx - raio <= x2 && cy + raio >= y1 && cy - raio <= y2;
   for (const t of p.turbos || []) if (ve(t.origem[0], t.origem[1], (t.comprimento || 0) + 60)) return true;
   for (const ro of p.rotores || []) if (ve(ro.centro[0], ro.centro[1], ro.braco + 20)) return true;
-  for (const o of [...(p.portais || []), ...(p.saidasDePortal || [])]) if (ve(o.centro[0], o.centro[1], o.W)) return true;
+  for (const o of p.portais || []) if (ve(o.centro[0], o.centro[1], o.W)) return true;
+  for (const o of p.saidasDePortal || []) if (ve(o.centro[0], o.centro[1], o.W)) return true;
   for (const c of p.canhoes || []) { const L = c.velocidade * 30 * c.duracao; if (ve(c.de[0] + c.dir[0] * L / 2, c.de[1] + c.dir[1] * L / 2, L / 2 + 200)) return true; }
   return false;
 }
 function precisaDesenhar(agora) {
   const a = arraste ? `${arraste.tipo}|${arraste.fim || ""}|${arraste.sx || ""},${arraste.sy || ""}|${arraste.juntarCom ?? ""}` : "";
-  const chave = `${cam.x}|${cam.y}|${cam.zoom}|${tela.width}|${tela.height}|${[...marcados].join(",")}|${pairando}|${a}|${mouseNaTela}|${rascunho.tema}|${$("ed-setas").checked}|${travada}|${JSON.stringify(rascunho.checkpoints || null)}|${bandeiraEscolhida}|${arrasteDaBandeira ? arrasteDaBandeira.sx + "," + arrasteDaBandeira.sy : ""}`;
-  const mudou = chave !== ultimoDesenho.chave || analise !== ultimoDesenho.analise || agora - ultimoDesenho.quando > 250 || animacaoNaTela(analise && analise.pista);
-  if (mudou) ultimoDesenho = { chave, quando: agora, analise };
+  const chave = `${cam.x}|${cam.y}|${cam.zoom}|${tela.width}|${tela.height}|${[...marcados].join(",")}|${pairando}|${a}|${mouseNaTela}|${rascunho.tema}|${$("ed-setas").checked}|${travada}|${bandeiraEscolhida}|${arrasteDaBandeira ? arrasteDaBandeira.sx + "," + arrasteDaBandeira.sy : ""}`;
+  // 02/12: pôr, mover ou tirar bandeira troca a lista inteira. A peça se
+  // mexeu? A análise muda e já manda desenhar a bandeira no lugar novo.
+  const checkpoints = rascunho.checkpoints;
+  const mudou = chave !== ultimoDesenho.chave || analise !== ultimoDesenho.analise || checkpoints !== ultimoDesenho.checkpoints ||
+    agora - ultimoDesenho.quando > 250 || animacaoNaTela(analise && analise.pista);
+  if (mudou) ultimoDesenho = { chave, quando: agora, analise, checkpoints };
   return mudou;
 }
 // O CAMPO (02/12, pedidos do usuário: "as delimitações visuais do limite onde
@@ -3013,24 +3148,59 @@ function conferirCampo(an) {
 //      tela, é barato). A ordem do desenho continua a mesma (chão, destaques,
 //      turbos, paredes...).
 const caminhosGuardados = new WeakMap();
-export function caminhosDaPista(p) {
+function porPiso(caminho, q) {
+  let a = 0;
+  for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]);
+  const r = a < 0 ? [...q].reverse() : q;
+  caminho.moveTo(...r[0]);
+  for (let i = 1; i < r.length; i++) caminho.lineTo(...r[i]);
+  caminho.closePath();
+}
+function porParede(caminho, [x1, y1, x2, y2]) {
+  caminho.moveTo(x1, y1); caminho.lineTo(x2, y2);
+}
+function porPoste(caminho, [x, y, r]) {
+  caminho.moveTo(x + r, y); caminho.arc(x, y, r, 0, Math.PI * 2);
+}
+function caminhoDoObstaculo(o) {
+  const caminho = new Path2D();
+  o.forEach((q, i) => (i ? caminho.lineTo(...q) : caminho.moveTo(...q)));
+  caminho.closePath();
+  return caminho;
+}
+function juntarCaminhosDoArrasto(geometrias, acrescentar, trechos) {
+  const caminho = new Path2D(), tamanho = 64;
+  for (let inicio = 0, i = 0; inicio < geometrias.length; inicio += tamanho, i++) {
+    const fim = Math.min(inicio + tamanho, geometrias.length);
+    let trecho = trechos[i];
+    if (!trecho || trecho.geometrias.length !== fim - inicio ||
+        trecho.geometrias.some((g, j) => g !== geometrias[inicio + j])) {
+      const partes = geometrias.slice(inicio, fim), traco = new Path2D();
+      for (const g of partes) acrescentar(traco, g);
+      trecho = trechos[i] = { geometrias: partes, traco };
+    }
+    caminho.addPath(trecho.traco);
+  }
+  trechos.length = Math.ceil(geometrias.length / tamanho);
+  return caminho;
+}
+function comporCaminho(geometrias, acrescentar, trechos) {
+  if (trechos) return juntarCaminhosDoArrasto(geometrias, acrescentar, trechos);
+  const caminho = new Path2D();
+  for (const g of geometrias) acrescentar(caminho, g);
+  return caminho;
+}
+export function caminhosDaPista(p, cache) {
   let c = caminhosGuardados.get(p);
   if (c) return c;
-  const pisos = new Path2D();
   // (todos no MESMO sentido — 02/12, ENCONTRO DE PISTAS: pisos de sentidos
   // contrários se sobrepondo se anulavam no preenchimento e ficava um buraco)
-  for (const q of p.pisos) {
-    let a = 0;
-    for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]);
-    const r = a < 0 ? [...q].reverse() : q;
-    pisos.moveTo(...r[0]); for (let i = 1; i < r.length; i++) pisos.lineTo(...r[i]); pisos.closePath();
-  }
+  const pisos = comporCaminho(p.pisos, porPiso, cache?.pisos);
   // (os obstáculos, cada um no seu caminho, como antes: um preenchimento por obstáculo)
-  const obstaculos = p.obstaculos.map((o) => { const g = new Path2D(); o.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); g.closePath(); return g; });
-  const paredes = new Path2D();
-  for (const [x1, y1, x2, y2] of p.paredes) { paredes.moveTo(x1, y1); paredes.lineTo(x2, y2); }
+  const obstaculos = p.obstaculos.map(caminhoDoObstaculo);
+  const paredes = comporCaminho(p.paredes, porParede, cache?.paredes);
   const postes = new Path2D();
-  for (const [x, y, r] of p.postes) { postes.moveTo(x + r, y); postes.arc(x, y, r, 0, Math.PI * 2); }
+  for (const poste of p.postes) porPoste(postes, poste);
   c = { pisos, obstaculos, paredes, postes };
   caminhosGuardados.set(p, c);
   return c;
@@ -3040,12 +3210,47 @@ export function desenharChaoDaPista(g, c, paleta) {
   g.fillStyle = css(paleta.chao); g.strokeStyle = css(paleta.chao); g.lineWidth = 24;
   g.fill(c.pisos); g.stroke(c.pisos);
 }
-export function desenharParedesDaPista(g, c, paleta, minimo) {
+const faixasDeParedes = new WeakMap();
+export function tracoDeParedesNaFaixa(pista, caminho, y1, y2) {
+  const lado = 256, inicio = Math.floor(y1 / lado), fim = Math.ceil(y2 / lado);
+  let estado = faixasDeParedes.get(pista);
+  if (!estado) {
+    const extremos = [Infinity, Infinity, -Infinity, -Infinity], donos = [];
+    const paredes = pista.paredes.map((segmento, i) => {
+      const [xa, ya, xb, yb] = segmento;
+      const limites = [Math.min(xa, xb), Math.min(ya, yb), Math.max(xa, xb), Math.max(ya, yb)];
+      for (const [j, valor] of limites.entries()) {
+        if (j < 2 ? valor < extremos[j] : valor > extremos[j]) {
+          extremos[j] = valor;
+          donos[j] = i;
+        }
+      }
+      return { segmento, minimo: limites[1], maximo: limites[3] };
+    });
+    estado = { paredes, extremos, preservar: new Set(donos), faixas: new Map() };
+    faixasDeParedes.set(pista, estado);
+  }
+  const topo = inicio * lado, base = fim * lado;
+  if (topo <= estado.extremos[1] && base >= estado.extremos[3]) return caminho;
+  const chave = inicio + ":" + fim;
+  let traco = estado.faixas.get(chave);
+  if (traco) return traco;
+  traco = new Path2D();
+  // Mantém os limites do Path2D completo e a ordem dos segmentos.
+  for (const [i, { segmento, minimo, maximo }] of estado.paredes.entries()) {
+    if (estado.preservar.has(i) || maximo >= topo && minimo <= base) porParede(traco, segmento);
+  }
+  if (estado.faixas.size >= 16) estado.faixas.delete(estado.faixas.keys().next().value);
+  estado.faixas.set(chave, traco);
+  return traco;
+}
+
+export function desenharParedesDaPista(g, c, paleta, minimo, traco = c.paredes) {
   g.lineJoin = "round"; g.lineCap = "round";
   g.fillStyle = css(paleta.paredeTopo);
   for (const o of c.obstaculos) g.fill(o);
   g.strokeStyle = css(paleta.paredeTopo); g.lineWidth = Math.max(10, minimo);
-  g.stroke(c.paredes);
+  g.stroke(traco);
   g.fillStyle = css(paleta.posteTopo);
   g.fill(c.postes);
 }
@@ -3053,16 +3258,16 @@ const LADO_DA_CAMADA = 2048, ESPERA_DA_CAMADA = 150;
 // (uma "fábrica" de camadas: cada tela tem a sua — o editor e o TESTE 2D do
 // editor público, que importa daqui; 03/12)
 export function fazerCamadas() {
-  let feita = null, vista = { p: null, desde: 0 };
-  return (p, paleta, tema, zoom, dpr, agora) => {
-    if (vista.p !== p) vista = { p, desde: agora };
+  let feita = null, vista = { identidade: null, desde: 0 };
+  return (p, paleta, tema, zoom, dpr, agora, identidade = p) => {
+    if (vista.identidade !== identidade) vista = { identidade, desde: agora };
     const cx = p.caixa;
     if (!cx || !p.blocos || !p.blocos.length) return null;
     const escala = Math.pow(2, Math.ceil(Math.log2(zoom * dpr)));
     const margem = 60, x = cx.x1 - margem, y = cx.y1 - margem, w = cx.x2 - cx.x1 + margem * 2, h = cx.y2 - cx.y1 + margem * 2;
     const W = Math.ceil(w * escala), H = Math.ceil(h * escala);
     if (W > LADO_DA_CAMADA || H > LADO_DA_CAMADA || W < 1 || H < 1) return null;
-    if (feita && feita.p === p && feita.tema === tema && feita.escala === escala) return feita;
+    if (feita && feita.identidade === identidade && feita.tema === tema && feita.escala === escala) return feita;
     if (agora - vista.desde < ESPERA_DA_CAMADA) return null;   // (a pista acabou de mudar: desenha direto)
     const fazer = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"); g.setTransform(escala, 0, 0, escala, -x * escala, -y * escala); return [c, g]; };
     const [chao, gc] = fazer(), [paredes, gp] = fazer();
@@ -3072,17 +3277,77 @@ export function fazerCamadas() {
     // perto, 1,5 px na tela, como no desenho direto)
     desenharParedesDaPista(gp, caminhos, paleta, 1.5 / (escala / dpr / Math.SQRT2));
     if (feita) { feita.chao.width = feita.paredes.width = 0; }   // (libera a memória da anterior)
-    feita = { p, tema, escala, chao, paredes, x, y, w, h };
+    feita = { identidade, tema, escala, chao, paredes, x, y, w, h };
     return feita;
   };
 }
 const camadasDoEditor = fazerCamadas();
-const camadasDaPista = (p, paleta, agora) => camadasDoEditor(p, paleta, rascunho.tema, cam.zoom, dpr, agora);
+// Uma nova análise reinicia a espera da camada, mesmo com a geometria reaproveitada.
+const camadasDaPista = (p, paleta, agora) => camadasDoEditor(p, paleta, rascunho.tema, cam.zoom, dpr, agora, analise);
+const marcasDeConexao = new WeakMap();
+function marcasDaPista(analise) {
+  const guardadas = marcasDeConexao.get(analise);
+  if (guardadas) return guardadas;
+  const ocupadas = new Set();
+  for (const [a, b, i, j] of analise.ligacoes || []) {
+    ocupadas.add(`${a}:s${i}`);
+    ocupadas.add(`${b}:e${j}`);
+  }
+  const marcas = [];
+  function guardar(pontas, id, saida) {
+    const cor = saida ? "#fb923c" : "#6ee7a8";
+    for (const [i, ponta] of pontas.entries()) {
+      if (!ponta) continue;
+      const ligada = ocupadas.has(`${id}:${saida ? "s" : "e"}${i}`);
+      const [x, y] = ponta.p;
+      if (ligada) {
+        if (saida) marcas.push({ x, y, ponto: true });
+        continue;
+      }
+      const seno = Math.sin(ponta.t), cosseno = Math.cos(ponta.t);
+      marcas.push({ x, y, ponto: false, seno, cosseno, metade: ponta.W / 2, cor });
+    }
+  }
+  for (const b of analise.pista.blocos) {
+    guardar(b.entradas, b.id, false);
+    guardar(b.saidas, b.id, true);
+  }
+  marcasDeConexao.set(analise, marcas);
+  return marcas;
+}
+function desenharConexoes(ctx, analise, zoom, dpr, w, h, origemX, origemY) {
+  const z = zoom * dpr, r = 9 / zoom, linha = Math.max(5, 3 / zoom);
+  // A margem inclui raio da marca, ponta da seta, ponta redonda do traço
+  // e uma folga de antialiasing. Na borda, o Canvas faz o corte de sempre.
+  const x1 = -origemX / z, y1 = -origemY / z, x2 = (w - origemX) / z, y2 = (h - origemY) / z;
+  const folga = 2 / z;
+  for (const marca of marcasDaPista(analise)) {
+    const { x, y } = marca;
+    const margem = (marca.ponto ? r * 0.45 : Math.max(marca.metade + linha / 2, r * 2.2)) + folga;
+    if (x + margem < x1 || x - margem > x2 || y + margem < y1 || y - margem > y2) continue;
+    if (marca.ponto) {
+      ctx.fillStyle = "rgba(110, 231, 168, 0.8)";
+      ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, Math.PI * 2); ctx.fill();
+      continue;
+    }
+    const { seno, cosseno, metade, cor } = marca, nx = -seno, ny = cosseno;
+    ctx.strokeStyle = cor; ctx.lineWidth = linha;
+    ctx.beginPath(); ctx.moveTo(x + nx * metade, y + ny * metade); ctx.lineTo(x - nx * metade, y - ny * metade); ctx.stroke();
+    ctx.fillStyle = cor;
+    ctx.beginPath(); ctx.moveTo(x + cosseno * r * 2.2, y + seno * r * 2.2);
+    ctx.lineTo(x + nx * r, y + ny * r); ctx.lineTo(x - nx * r, y - ny * r); ctx.closePath(); ctx.fill();
+  }
+}
 function quadro(agora = performance.now()) {
   if (!aberto || !rascunho || $("ed-construcao").hidden || $("editor").hidden) return;
   andarComAsTeclas(agora);
   andarZoomSuave(agora);
-  if (montagemPendente) { montagemPendente = false; reanalisarRapido(); prepararSetas(); }
+  if (montagemPendente) {
+    const daBiblioteca = montagemPendente === "biblioteca";
+    montagemPendente = false;
+    reanalisarRapido(daBiblioteca);
+    if (!daBiblioteca) prepararSetas();
+  }
   if (!precisaDesenhar(agora)) { requestAnimationFrame(quadro); return; }
   posicionarOpcoesAoLado();
   const segundos = agora / 1000;
@@ -3120,11 +3385,15 @@ function quadro(agora = performance.now()) {
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     // (o chão e as paredes vêm PRONTOS — ver camadasDaPista: 03/12, editor leve)
     const camadas = camadasDaPista(p, paleta, agora);
+    // A montagem devolve as mesmas referências para os pisos e as paredes que
+    // não mudaram. Os trechos continuam num único preenchimento e traço.
+    const cache = arraste?.formasParadas ? (arraste.caminhos ??= { pisos: [], paredes: [] }) : null;
+    const caminhos = camadas ? null : caminhosDaPista(p, cache);
     if (camadas) ctx.drawImage(camadas.chao, camadas.x, camadas.y, camadas.w, camadas.h);
-    else desenharChaoDaPista(ctx, caminhosDaPista(p), paleta);
+    else desenharChaoDaPista(ctx, caminhos, paleta);
     if (p.vistaDaLargada) { /* (a caixa da largada já é piso) */ }
     const destacar = (id, cor, linha) => {
-      const b = p.blocos.find((x) => x.id === id);
+      const b = infoDe(id);
       if (!b) return;
       // (todos os pedaços no MESMO sentido: pedaços em sentidos opostos se
       // anulavam no preenchimento e só parte do bloco ficava pintada — visto na
@@ -3157,7 +3426,7 @@ function quadro(agora = performance.now()) {
       ctx.restore();
     }
     if (camadas) ctx.drawImage(camadas.paredes, camadas.x, camadas.y, camadas.w, camadas.h);
-    else desenharParedesDaPista(ctx, caminhosDaPista(p), paleta, minimo);
+    else desenharParedesDaPista(ctx, caminhos, paleta, minimo);
     // BUMPER e CAIXA (com a área dos pedaços tracejada)
     desenharSoltosSimples(ctx, p, paleta, cam.zoom, true);
     desenharPortaisSimples(ctx, p, cam.zoom, segundos, arraste && arraste.juntarCom != null ? arraste.juntarCom : null);
@@ -3206,22 +3475,7 @@ function quadro(agora = performance.now()) {
     if (p.porteira) { ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = Math.max(12, minimo * 2); ctx.beginPath(); ctx.moveTo(p.porteira[0], p.porteira[1]); ctx.lineTo(p.porteira[2], p.porteira[3]); ctx.stroke(); }
     // As conexões: soltas bem à vista (entrada verde, saída laranja, com a
     // direção); encaixadas, um pontinho
-    const ocupadas = new Set();
-    for (const [a, b, i, j] of analise.ligacoes || []) { ocupadas.add(`${a}:s${i}`); ocupadas.add(`${b}:e${j}`); }
-    const r = 9 / cam.zoom;
-    for (const b of p.blocos) {
-      const todas = [...b.entradas.map((k, j) => [k, `${b.id}:e${j}`, "#6ee7a8"]), ...b.saidas.map((k, i) => [k, `${b.id}:s${i}`, "#fb923c"])];
-      for (const [k, chave, cor] of todas) {
-        if (!k) continue;
-        const [x, y] = k.p;
-        if (ocupadas.has(chave)) { if (chave.includes(":s")) { ctx.fillStyle = "rgba(110, 231, 168, 0.8)"; ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, Math.PI * 2); ctx.fill(); } continue; }
-        const nx = -Math.sin(k.t), ny = Math.cos(k.t), m = k.W / 2;
-        ctx.strokeStyle = cor; ctx.lineWidth = Math.max(5, 3 / cam.zoom);
-        ctx.beginPath(); ctx.moveTo(x + nx * m, y + ny * m); ctx.lineTo(x - nx * m, y - ny * m); ctx.stroke();
-        ctx.fillStyle = cor;
-        ctx.beginPath(); ctx.moveTo(x + Math.cos(k.t) * r * 2.2, y + Math.sin(k.t) * r * 2.2); ctx.lineTo(x + nx * r, y + ny * r); ctx.lineTo(x - nx * r, y - ny * r); ctx.closePath(); ctx.fill();
-      }
-    }
+    desenharConexoes(ctx, analise, cam.zoom, dpr, w, h, w / 2 - cam.x * z, h / 2 - cam.y * z);
     if (setas.length) {
       // (de longe, uma seta a cada 2, 4, 8... pontos da grade, e maior: sempre
       // ~30 px na tela entre elas — antes a pista toda virava uma mancha amarela)
