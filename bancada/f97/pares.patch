@@ -1,0 +1,137 @@
+diff --git a/editor.js b/editor.js
+index e01404a..19222ae 100644
+--- a/editor.js
++++ b/editor.js
+@@ -725,37 +725,60 @@ function gradeDePisosDosChoques(pisos) {
+   }
+   return grade;
+ }
+-function choquesDosCanhoes(p) {
++function intersecaoDosVoos(A, Bv) {
++  const ca = A.caixa, C = CHOQUE.celula, D2 = (2 * RAIO) ** 2;
++  const deA = new Set(), deB = new Set(), pontos = new Map(), pb = Bv.pts, pa = A.pts;
++  for (let q = 0; q < pb.length; q += 3) {
++    const x = pb[q], y = pb[q + 1], h = pb[q + 2];
++    if (x < ca[0] - C || x > ca[2] + C || y < ca[1] - C || y > ca[3] + C) continue;
++    const cx = Math.floor(x / C), cy = Math.floor(y / C);
++    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
++      const l = A.grade.get((cx + i) * 65536 + cy + j);
++      if (!l) continue;
++      for (const o of l) {
++        const dx = x - pa[o], dy = y - pa[o + 1], dh = h - pa[o + 2];
++        if (dx * dx + dy * dy + dh * dh >= D2) continue;
++        deA.add((o / 3 / A.P) | 0); deB.add((q / 3 / Bv.P) | 0);
++        const mx = (x + pa[o]) / 2, my = (y + pa[o + 1]) / 2, km = Math.floor(mx / 12) * 65536 + Math.floor(my / 12);
++        if (!pontos.has(km)) pontos.set(km, [mx, my]);
++        i = j = 2; break;   // (um encontro por ponto basta: para de procurar)
++      }
++    }
++  }
++  if (!pontos.size) return null;
++  return { pts: [...pontos.values()], forca: Math.sqrt((deA.size / A.n) * (deB.size / Bv.n)) };
++}
++// Só a última montagem do gesto. Compare os dados já transformados, inclusive
++// quando é outra peça que muda o voo. O chão não faz parte da interseção.
++function choquesDosCanhoes(p, gesto) {
+   const canhoes = (p && p.canhoes) || [];
++  const anteriores = gesto?.voos;
++  if (gesto) gesto.voos = new Map();
+   if (canhoes.length < 2) return [];
+   const pisos = p.pisos || [];
+   // Em pistas pequenas a busca direta evita o custo de montar a grade.
+   const indexarPisos = canhoes.length >= 4 && pisos.length >= 48;
+   let gradeDosPisos;
+-  const voos = canhoes.map(voosDoCanhao), C = CHOQUE.celula, D2 = (2 * RAIO) ** 2, lista = [];
++  const voos = canhoes.map(c => {
++    if (!gesto) return voosDoCanhao(c);
++    const a = c.area, chave = [...c.gatilho, ...c.de, ...c.dir, c.altura, !!a,
++      ...(a ? [a.perto, a.longe, a.lado] : [c.velocidade, c.duracao])];
++    const antes = anteriores?.get(c.bloco);
++    const voo = antes && chave.every((v, i) => Object.is(v, antes.chave[i])) ? antes.voo : voosDoCanhao(c);
++    gesto.voos.set(c.bloco, { chave, voo, pares: new Map() });
++    return voo;
++  });
++  const C = CHOQUE.celula, lista = [];
+   for (let a = 0; a < canhoes.length; a++) for (let b = a + 1; b < canhoes.length; b++) {
+     const A = voos[a], Bv = voos[b], ca = A.caixa, cb = Bv.caixa;
+     if (ca[2] + C < cb[0] || cb[2] + C < ca[0] || ca[3] + C < cb[1] || cb[3] + C < ca[1]) continue;   // (as faixas nem se tocam)
+-    const deA = new Set(), deB = new Set(), pontos = new Map(), pb = Bv.pts, pa = A.pts;
+-    for (let q = 0; q < pb.length; q += 3) {
+-      const x = pb[q], y = pb[q + 1], h = pb[q + 2];
+-      if (x < ca[0] - C || x > ca[2] + C || y < ca[1] - C || y > ca[3] + C) continue;
+-      const cx = Math.floor(x / C), cy = Math.floor(y / C);
+-      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+-        const l = A.grade.get((cx + i) * 65536 + cy + j);
+-        if (!l) continue;
+-        for (const o of l) {
+-          const dx = x - pa[o], dy = y - pa[o + 1], dh = h - pa[o + 2];
+-          if (dx * dx + dy * dy + dh * dh >= D2) continue;
+-          deA.add((o / 3 / A.P) | 0); deB.add((q / 3 / Bv.P) | 0);
+-          const mx = (x + pa[o]) / 2, my = (y + pa[o + 1]) / 2, km = Math.floor(mx / 12) * 65536 + Math.floor(my / 12);
+-          if (!pontos.has(km)) pontos.set(km, [mx, my]);
+-          i = j = 2; break;   // (um encontro por ponto basta: para de procurar)
+-        }
+-      }
+-    }
+-    if (!pontos.size) continue;
+-    const pts = [...pontos.values()], forca = Math.sqrt((deA.size / A.n) * (deB.size / Bv.n));
++    const antes = anteriores?.get(canhoes[a].bloco);
++    let par = antes?.voo === A ? antes.pares.get(Bv) : undefined;
++    if (par === undefined) par = intersecaoDosVoos(A, Bv);
++    const atual = gesto?.voos.get(canhoes[a].bloco);
++    if (atual?.voo === A) atual.pares.set(Bv, par);
++    if (!par) continue;
++    const { pts, forca } = par;
+     // Monta a grade só no primeiro choque desta análise.
+     if (indexarPisos && gradeDosPisos === undefined) gradeDosPisos = gradeDePisosDosChoques(pisos);
+     const celula = CELULA_PISOS_DOS_CHOQUES;
+@@ -845,12 +868,12 @@ function desenharChoquePossivel(ctx, q, z) {
+ }
+ // os choques vão junto da análise (desenho) e viram avisos na lista da situação
+ let choquesDoArrasto = { quando: -Infinity, lista: [] };
+-function avisarChoquesNoAr(an, arrastando = false) {
++function avisarChoquesNoAr(an, arrastando = false, gesto) {
+   if (!an) return;
+   // (no ARRASTO, no máximo a cada 120 ms: entre uma conta e outra fica a de antes)
+   const agora = performance.now();
+   if (arrastando && agora - choquesDoArrasto.quando < 120) an.choques = choquesDoArrasto.lista;
+-  else { an.choques = choquesDosCanhoes(an.pista); choquesDoArrasto = { quando: arrastando ? agora : -Infinity, lista: an.choques }; }
++  else { an.choques = choquesDosCanhoes(an.pista, gesto); choquesDoArrasto = { quando: arrastando ? agora : -Infinity, lista: an.choques }; }
+   // (um aviso por choque, mostrado no painel dos DOIS canhões: blocos)
+   for (const q of an.choques) an.avisos.push({ texto: "Choque no ar", bloco: q.a.bloco, blocos: [q.a.bloco, q.b.bloco], ir: q.centro, choque: true });
+ }
+@@ -2443,6 +2466,7 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
+   const def = BLOCOS[tipo];
+   if (jaTem(tipo)) { recado(`A pista só pode ter ${nomeDoUnico(tipo)}.`, "aviso"); return; }
+   const x0 = e.clientX, y0 = e.clientY;
++  const gesto = {};
+   let novo = null;
+   document.body.classList.add("ed-soltando");
+   const naArea = (ev) => { const r = tela.getBoundingClientRect(), a = areaLivre(); const sx = ev.clientX - r.left, sy = ev.clientY - r.top; return sx > a.x1 && sx < a.x2 && sy > a.y1 && sy < a.y2 + 120; };
+@@ -2463,7 +2487,7 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
+     // o mouse fica no meio do bloco (com o giro padrão, até o ímã encaixar)
+     novo.params.giro = GIRO_DO_EDITOR;
+     centralizar(novo, wx, wy);
+-    reanalisarRapido();
++    reanalisarRapido(gesto);
+     const ima = def.solto ? null : imaPara(new Set([novo.id]));
+     if (ima) {
+       const [px, py] = ima.de, a = ima.giro, co = Math.cos(a), si = Math.sin(a), rx = novo.x - px, ry = novo.y - py;
+@@ -2473,7 +2497,7 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
+       novo.params.giro = normalizarGiro(GIRO_DO_EDITOR + (a * 180) / Math.PI);
+     }
+     if (def.solto) { novo.x = wx; novo.y = wy; alinharTurbo(novo); }
+-    reanalisarRapido();
++    reanalisarRapido(gesto);
+   };
+   const soltar = (ev) => {
+     window.removeEventListener("pointermove", mover);
+@@ -2522,7 +2546,7 @@ $("ed-grupo-toque").addEventListener("click", () => { grupoNoToque = !grupoNoToq
+ // foi leve — com dezenas de peças umas por cima das outras ela passa de 8 ms e
+ // o arrasto ficaria lento; ao soltar, reanalisar() abre tudo)
+ let msDosEncontros = 0;
+-function reanalisarRapido() { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true); }
++function reanalisarRapido(gesto = arraste) { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true, gesto); }
+ // (arrasto de bloco/alça: a pista é montada no máximo uma vez por quadro, no
+ // começo do quadro; ao soltar, reanalisar() monta completa e anota no histórico)
+ let montagemPendente = false;
