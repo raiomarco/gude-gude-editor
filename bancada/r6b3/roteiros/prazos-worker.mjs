@@ -4,11 +4,10 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 
 const [pasta] = process.argv.slice(2);
 const raiz = join(pasta, "worker-testar-a4");
-const navegador = fileURLToPath(new URL("file://" + join(pasta, "bancada295/bancada/rodada-v2.9/navegador.sh")));
+const navegador = join(pasta, "bancada295/bancada/rodada-v2.9/navegador.sh");
 const { chromium } = await import(join(homedir(), ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs"));
 const servidor = createServer(async (req, res) => {
   try {

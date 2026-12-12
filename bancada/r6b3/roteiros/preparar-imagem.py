@@ -106,3 +106,57 @@ p = r5 / "janela.mjs"
 s = p.read_text().replace('const velocidadeX = worker ? sim.velocidadeNaSonda : b.corpo?.linvel().x;',
                           'const velocidadeX = velocidade ? (worker ? sim.velocidadeNaSonda : b.corpo?.linvel().x) : undefined;')
 p.write_text(s)
+
+p = r5 / "pixels-r6b3.mjs"
+s = p.read_text()
+s = trocar(s, 'provarEvento, { ...caso, dpr, intervalo:', 'provarEvento, { ...caso, worker, dpr, intervalo:')
+s = trocar(s, 'provarDesenho, { dpr, intervalo:', 'provarDesenho, { worker, dpr, intervalo:')
+p.write_text(s)
+
+p = r5 / "pagina.mjs"
+s = p.read_text()
+inicio = s.index("export async function provarEvento")
+base, eventos = s[:inicio], s[inicio:]
+ajuda = '''async function motorDaFita(worker, pista, quantas, F) {
+  const opcoes = { quantas, semente: 123456789 };
+  if (worker) {
+    const { abrirMotorDoTeste } = await import("./teste-no-worker.js");
+    const motor = abrirMotorDoTeste(pista, opcoes, () => {});
+    await motor.pronto;
+    return {
+      sim: motor.sim,
+      largar: () => motor.largar(),
+      passo: async () => {
+        const espera = motor.avancar();
+        if (espera && !await espera) throw Error("O Worker da fita de desenho interrompeu um passo");
+      },
+      assinatura: () => motor.sim.prova,
+      liberar: () => motor.fechar(),
+    };
+  }
+  const { default: R } = await import("./rapier2d-compat-0.14.0.es.js");
+  await R.init();
+  const sim = F.criarSimulacao(R, pista, opcoes);
+  return { sim, largar: () => F.largar(sim), passo: () => F.passo(sim),
+    assinatura: () => F.assinatura(sim), liberar: () => F.liberar(sim) };
+}
+
+'''
+eventos = trocar(eventos, 'provarEvento({ pista: id, dpr, intervalo })', 'provarEvento({ pista: id, worker, dpr, intervalo })')
+eventos = trocar(eventos, 'provarDesenho({ dpr, intervalo })', 'provarDesenho({ worker, dpr, intervalo })')
+rapier = '  const { default: R } = await import("./rapier2d-compat-0.14.0.es.js");\n  await R.init();\n'
+assert eventos.count(rapier) == 2
+eventos = eventos.replace(rapier, "")
+eventos = trocar(eventos, '  const sim = F.criarSimulacao(R, pista, { quantas: 200, semente: 123456789 });',
+    '  const motor = await motorDaFita(worker, pista, 200, F), { sim } = motor;')
+eventos = trocar(eventos, '    const sim = F.criarSimulacao(R, pista, { quantas: 30, semente: 123456789 });',
+    '    const motor = await motorDaFita(worker, pista, 30, F), { sim } = motor;')
+for antes, depois, qtd in (
+    ("F.largar(sim);", "await motor.largar();", 2),
+    ("F.passo(sim);", "await motor.passo();", 3),
+    ("F.assinatura(sim)", "motor.assinatura()", 1),
+    ("F.liberar(sim);", "motor.liberar();", 2),
+):
+    assert eventos.count(antes) == qtd, antes
+    eventos = eventos.replace(antes, depois)
+p.write_text(base + ajuda + eventos)

@@ -13,7 +13,7 @@ writeFileSync(bancada, fonte.replace("const navegador = await chromium.launch({"
   'const navegador = await chromium.launch({ headless: false,').replace('args: ["--enable-gpu"',
   'args: ["--ozone-platform=x11", "--enable-gpu"').replace("    await pagina.close();",
   '    await pagina.context().unrouteAll({ behavior: "ignoreErrors" });\n    await pagina.context().close();'));
-const refs = { base: "b340a53", diag: "v295/diagnostico-testar", worker: "v295/worker-testar-a4" };
+const refs = { base: "b340a53", diag: "v295/diagnostico-testar" };
 const cache = new Map();
 const tipos = { js: "text/javascript", html: "text/html", json: "application/json", svg: "image/svg+xml", woff2: "font/woff2" };
 const server = createServer((req, res) => {

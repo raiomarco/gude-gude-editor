@@ -173,8 +173,12 @@ export async function provarV295({ caso, dpr, worker }) {
   try {
     for (let passo = 0; passo < 12; passo++) {
       if (passo === 4 && indice !== undefined) {
-        if (worker) await motor.derrubarBlocos(new Set([2]));
-        else F.derrubarBlocos(sim, new Set([2]));
+        if (worker) {
+          window.f46.recuos = 0;
+          motor.adiantar();
+          await motor.derrubarBlocos(new Set([2]));
+          if (window.f46.recuos !== 1) throw Error("O corte não voltou ao marco da parede segmentada");
+        } else F.derrubarBlocos(sim, new Set([2]));
       }
       const b = sim.bolinhas[0];
       const velocidadeX = worker ? sim.velocidadeNaSonda : b.corpo?.linvel().x;
