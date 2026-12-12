@@ -104,14 +104,53 @@ function aplicarAcao(acao) {
   else derrubarBlocos(sim, new Set(acao.ids));
 }
 
+function estadoDaPeca(p) {
+  return (p.ligada ? 1 : 0) | (p.caida ? 2 : 0);
+}
+function restaurarEstadoDaPeca(p, estado) {
+  p.ligada = (estado & 1) !== 0;
+  if (estado & 2) p.caida = true; else delete p.caida;
+}
+// A ordem das peças e das cápsulas de cada parede fica fixa por corrida.
+function salvarPecas(pecas) {
+  let total = 0;
+  for (const p of pecas) total += p.partes?.length ?? 1;
+  const handles = new Float64Array(total), estados = new Uint8Array(total);
+  let i = 0;
+  for (const p of pecas) {
+    if (p.partes) {
+      for (const parte of p.partes) {
+        estados[i] = estadoDaPeca(parte);
+        handles[i++] = parte.colisor.handle;
+      }
+    } else {
+      estados[i] = estadoDaPeca(p);
+      handles[i++] = p.colisor.handle;
+    }
+  }
+  return { handles, estados, porPeca: Uint8Array.from(pecas, estadoDaPeca) };
+}
+function restaurarPecas(pecas, mundo, { handles, estados, porPeca }) {
+  let i = 0;
+  for (let j = 0; j < pecas.length; j++) {
+    const p = pecas[j];
+    restaurarEstadoDaPeca(p, porPeca[j]);
+    if (p.partes) {
+      for (const parte of p.partes) {
+        restaurarEstadoDaPeca(parte, estados[i]);
+        parte.colisor = mundo.getCollider(handles[i++]);
+      }
+    } else p.colisor = mundo.getCollider(handles[i++]);
+  }
+}
+
 function salvarMarco() {
   const fila = sim.celulasPorRefazer;
   return {
     passos: sim.passos, tempo: sim.tempo, largou: sim.largou, tempoDaLargada: sim.tempoDaLargada,
     totalDeChoques: sim.totalDeChoques, faltaApertar: sim.faltaApertar, pecasPertoProntas: sim.pecasPertoProntas,
     mundo: sim.mundo.takeSnapshot(), porteira: sim.porteira ? sim.porteira.handle : null,
-    pecasEstado: Uint8Array.from(sim.pecas, (p) => (p.ligada ? 1 : 0) | (p.caida ? 2 : 0)),
-    pecasCol: Float64Array.from(sim.pecas, (p) => p.colisor.handle),
+    pecas: salvarPecas(sim.pecas),
     bolinhas: sim.bolinhas.map((b) => ({
       ...b, corpo: b.corpo ? b.corpo.handle : null, colisor: b.colisor.handle,
       chegada: b.chegada && { ...b.chegada }, quique: b.quique && { ...b.quique },
@@ -136,10 +175,7 @@ function restaurarMarco(m) {
     totalDeChoques: m.totalDeChoques, porteira: m.porteira !== null ? mundo.getCollider(m.porteira) : null,
     posicoesDoPasso: -1 });
   for (const k of ["faltaApertar", "pecasPertoProntas"]) if (m[k] === undefined) delete sim[k]; else sim[k] = m[k];
-  sim.pecas.forEach((p, i) => {
-    p.colisor = mundo.getCollider(m.pecasCol[i]); p.ligada = (m.pecasEstado[i] & 1) !== 0;
-    if (m.pecasEstado[i] & 2) p.caida = true; else delete p.caida;
-  });
+  restaurarPecas(sim.pecas, mundo, m.pecas);
   sim.bolinhas.forEach((alvo, i) => {
     const orig = m.bolinhas[i], col = alvo.colisor;
     for (const k of Object.keys(alvo)) if (!(k in orig)) delete alvo[k];
@@ -202,6 +238,7 @@ self.onmessage = async ({ data: m }) => {
     }
     if (m.acao === "criar") {
       pedido = m;
+      postMessage({ acao: "iniciou", rodada: m.rodada });
       if (m.pista) pista = m.pista;
       rapierPronto ??= import("./rapier2d-compat-0.14.0.es.js").then(async ({ default: rapier }) => {
         await rapier.init();

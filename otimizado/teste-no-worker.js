@@ -4,6 +4,7 @@
 import { usaRasterDeCobertura } from "./raster.js";
 
 const JANELA_DE_PASSOS = 8, JANELA_ACELERADA = 4;
+const PRAZO_DA_RESPOSTA = 20_000;
 const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino"];
 
 function aplicarRetrato(sim, m) {
@@ -118,7 +119,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
   const fila = new Map();
   let emSoftware = true, janela = JANELA_DE_PASSOS;
   let revisao = 0, pedidoAte = 0, abriu = false, fechou = false;
-  let faltaPasso, pendente;
+  let faltaPasso, pendente, temporizador;
   let resolver, rejeitar;
   const pronto = new Promise((ok, falha) => { resolver = ok; rejeitar = falha; });
   const motor = {
@@ -136,6 +137,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
       }
       if (fechou) return Promise.resolve(false);
       pedir(alvo);
+      limitarEspera("A física em segundo plano não enviou o próximo passo.");
       return new Promise(ok => { faltaPasso = { alvo, ok }; });
     },
     largar() {
@@ -155,7 +157,14 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
       worker.postMessage({ acao: "liberar", rodada, sair });
     },
   };
+  function limitarEspera(mensagem, prazo = PRAZO_DA_RESPOSTA) {
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => {
+      if (estado.atual?.rodada === rodada) estado.falhou(mensagem);
+    }, prazo);
+  }
   function encerrar() {
+    clearTimeout(temporizador);
     fechou = true;
     fila.clear();
     faltaPasso?.ok(false);
@@ -180,18 +189,26 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
     pendente = {};
     pendente.pronto = new Promise(ok => { pendente.ok = ok; });
     worker.postMessage({ acao, rodada, revisao: ++revisao, passo: sim.passos, ids, enviados, marcos: !emSoftware });
+    limitarEspera(acao === "largar" ? "A física em segundo plano não confirmou a largada."
+      : "A física em segundo plano não confirmou o corte.");
     return pendente.pronto;
   }
   function receber(m) {
+    if (m.acao === "iniciou") {
+      limitarEspera("A física em segundo plano não ficou pronta em 20 segundos.");
+      return;
+    }
     if (m.revisao !== revisao) return;
     if (m.acao === "pronto") {
       if ("gradeDosPisos" in m) estado.grade = m.gradeDosPisos;
       m.gradeDosPisos = estado.grade;
       aplicarRetrato(sim, m);
       abriu = true;
+      clearTimeout(temporizador);
       resolver();
     } else if (m.acao === "acao") {
       aplicarRetrato(sim, m);
+      clearTimeout(temporizador);
       const { ok } = pendente;
       pendente = null;
       motor.adiantar();
@@ -199,6 +216,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
     } else if (m.acao === "passo") {
       if (faltaPasso?.alvo === m.passos) {
         aplicarRetrato(sim, m);
+        clearTimeout(temporizador);
         const { ok } = faltaPasso;
         faltaPasso = null;
         ok(true);
@@ -217,6 +235,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
   // grade no retrato da ação e não altera a grade de uma rodada nova.
   const mudou = estado.pista !== pista;
   try {
+    limitarEspera("A física em segundo plano não iniciou a rodada.", 60_000);
     worker.postMessage({ acao: "criar", rodada, ...(mudou && { pista }), opcoes, intervaloAssinatura, enviarGrade: mudou || estado.grade === undefined });
     if (mudou) estado.grade = undefined;
     estado.pista = pista;

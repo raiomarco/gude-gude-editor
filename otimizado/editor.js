@@ -231,7 +231,7 @@ function cartaoDaPista(p, oficial) {
     acoes.append(editar, copiar, excluir);
   } else {
     const copiar = botao("Copiar para editar", "copy", "", () => {
-      rascunho = JSON.parse(JSON.stringify({ id: null, nome: `${p.nome} (cópia)`.slice(0, 40), tema: p.tema, blocos: p.blocos }));
+      rascunho = JSON.parse(JSON.stringify({ id: null, nome: `${p.nome} (cópia)`.slice(0, 40), tema: p.tema, blocos: p.blocos, jogo: p.jogo || null }));   // (jogo: a cópia fica com a versão da original — o rebote do BUMPER, 09/12)
       paraMontagemLivre();
       salvoComo = "";
       abrirConstrucao();
@@ -244,13 +244,13 @@ function cartaoDaPista(p, oficial) {
     const w = Math.round(previa.clientWidth * dpr), h = Math.round(previa.clientHeight * dpr);
     if (!w || !h || !a.pista) return;
     previa.width = w; previa.height = h;
-    desenharPistaPequena(previa.getContext("2d"), a.pista, w, h, 10 * dpr, JSON.stringify(p.blocos));
+    desenharPistaPequena(previa.getContext("2d"), a.pista, w, h, 10 * dpr, JSON.stringify([p.jogo ?? null, p.blocos]));
   });
   return cartao;
 }
 function editarPista(p) {
   rascunho = JSON.parse(JSON.stringify({ id: p.id, nome: p.nome, tema: TEMAS[p.tema] ? p.tema : TEMA_DE_CIMA, blocos: p.blocos,
-                                         comunidade: !!p.comunidade, autor: p.autor || "" }));
+                                         comunidade: !!p.comunidade, autor: p.autor || "", jogo: p.jogo || null }));
   paraMontagemLivre();
   salvoComo = foto();
   abrirConstrucao();
@@ -262,7 +262,7 @@ function paraMontagemLivre() {
 }
 // (editor externo) abrir uma pista vinda de um código (decodificar em codigo.js)
 function abrirDefinicao(def, montada) {
-  rascunho = { id: null, nome: def.nome, tema: TEMAS[def.tema] ? def.tema : TEMA_DE_CIMA, blocos: JSON.parse(JSON.stringify(def.blocos)), autor: def.autor || "" };
+  rascunho = { id: null, nome: def.nome, tema: TEMAS[def.tema] ? def.tema : TEMA_DE_CIMA, blocos: JSON.parse(JSON.stringify(def.blocos)), autor: def.autor || "", jogo: def.jogo || null };
   paraMontagemLivre();
   salvoComo = foto();
   abrirConstrucao(montada);
@@ -273,7 +273,7 @@ const TEMA_DAS_PISTAS_NOVAS = "natal";
 function novaPista() {
   // VAZIA (pedido do usuário, 28/11): o COMEÇO e o FINAL vêm da barra de baixo
   const tema = TEMAS[TEMA_DAS_PISTAS_NOVAS] && !TEMAS[TEMA_DAS_PISTAS_NOVAS].indisponivel ? TEMA_DAS_PISTAS_NOVAS : TEMA_DE_CIMA;
-  rascunho = { id: null, nome: "", tema, blocos: [] };   // (sem nome: pedido do usuário, 30/11)
+  rascunho = { id: null, nome: "", tema, blocos: [], jogo: VERSAO_DO_JOGO };   // (sem nome: pedido do usuário, 30/11; jogo: a versão em que foi feita — o rebote do BUMPER, 09/12)
   salvoComo = "";
   abrirConstrucao();
 }
@@ -488,7 +488,7 @@ function testar() {
   arraste = null;
   $("editor").hidden = true;
   fecharTemas();
-  const copia = JSON.parse(JSON.stringify({ nome: rascunho.nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, checkpoints: checkpointsNoMundo() }));
+  const copia = JSON.parse(JSON.stringify({ nome: rascunho.nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, jogo: rascunho.jogo, checkpoints: checkpointsNoMundo() }));
   const erro = aoTestar(copia, (falha) => {
     $("editor").hidden = false;
     if (montagemCompleta) agendarPreparoDoTeste(montagemCompleta);
@@ -509,7 +509,7 @@ async function salvar() {
   reanalisar();
   if (!analise.ok) { recado(`Não dá para salvar: ${contar(analise.erros.length, "problema", "problemas")}: clique na situação, em cima, para ver.`, "erro"); marcados.clear(); mostrarPainel(); return; }
   $("ed-salvar").disabled = true;
-  const r = await enviar({ acao: "salvar", pista: { id: rascunho.id, nome: rascunho.nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos } });
+  const r = await enviar({ acao: "salvar", pista: { id: rascunho.id, nome: rascunho.nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, jogo: rascunho.jogo } });
   $("ed-salvar").disabled = false;
   if (!rascunho) return;
   if (r.ok) {
@@ -531,7 +531,7 @@ function gerarCodigo() {
   reanalisar();
   if (!analise.ok) { recado(`Ainda não dá: ${contar(analise.erros.length, "problema", "problemas")}: clique na situação, em cima, para ver.`, "erro"); marcados.clear(); mostrarPainel(); return; }
   opcoesExternas.aoPedirNomes({ nome: rascunho.nome, autor: rascunho.autor || "" }, (nome, autor) => {
-    const erro = opcoesExternas.aoGerarCodigo({ nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos }, autor);
+    const erro = opcoesExternas.aoGerarCodigo({ nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, jogo: rascunho.jogo }, autor);
     if (erro) return erro;   // (a janela mostra e continua aberta)
     rascunho.nome = nome; rascunho.autor = autor;
     $("ed-nome").value = nome; $("ed-autor-campo").value = autor;
@@ -2542,7 +2542,7 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
     const agora = performance.now();
     if (!def.solto && agora - choquesDoArrasto.quando >= 120) {
       const temChoques = rascunho.blocos.filter((b) => b.tipo === "canhao").length > 1;
-      const lista = temChoques ? choquesDosCanhoes(chaoParaChoques(rascunho.blocos)) : [];
+      const lista = temChoques ? choquesDosCanhoes(chaoParaChoques(rascunho.blocos, rascunho.jogo)) : [];
       if (lista.length || choquesDoArrasto.lista.length) montagemPendente = "biblioteca";
       choquesDoArrasto = { quando: agora, lista };
     }

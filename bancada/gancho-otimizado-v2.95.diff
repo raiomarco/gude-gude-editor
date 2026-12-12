@@ -1,0 +1,169 @@
+diff --git a/externo.js b/externo.js
+index e7dc092..b932e7b 100644
+--- a/externo.js
++++ b/externo.js
+@@ -22,8 +22,8 @@ import "./marca.js";   // (TEM de ser o primeiro: liga o modo externo do editor)
+ import { abrirEditor, caminhosDaPista, tracoDeParedesNaFaixa, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas, temMudancaSemCodigo } from "./editor.js";
+ import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
+ import { VERSAO_DO_JOGO } from "./versao.js";
+-import { chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
+-import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacaoDoTeste, largar, liberar, limparMundoVazioDoTeste, lugaresNoCheckpoint, passo, prepararPista } from "./fisica.js";
++import { PISTAS_OFICIAIS, chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
++import { PASSO, RAIO, assinatura, alturaDoQuique, alturaNoAr, criarSimulacaoDoTeste, largar, liberar, limparMundoVazioDoTeste, lugaresNoCheckpoint, passo, prepararPista } from "./fisica.js";
+ import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharBotoesEPortasSimples, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+ import { usaRasterDeCobertura } from "./raster.js";
+ import { CORES } from "./bolinhas.js";
+@@ -152,7 +152,7 @@ $("nomes-ok").addEventListener("click", confirmarNomes);
+ $("nomes-voltar").addEventListener("click", () => { $("nomes-externo").hidden = true; });
+
+ // ---------- TESTE (física de verdade; SIMPLES ou 3D) ----------
+-let rapierPronto = null;
++let rapierPronto = null, demo = null;
+ const teste = { sim: null, motor: null, vez: 0, pista: null, desenho: null, def: null, voltar: null, modo: "simples", acumulado: 0, ultimo: 0, cam: { x: 0, y: 0, zoom: 0.2 }, arraste: null };
+ const tela = $("teste-tela");
+ let ctx = tela.getContext("2d");
+@@ -191,7 +191,7 @@ function aoTestar(def, aoVoltar, montada) {
+   teste.aberturaDaCamada = {};
+   teste.checkpoints = (Array.isArray(def.checkpoints) ? def.checkpoints : []).filter((q) => Array.isArray(q)).slice(0, 3)
+     .sort((a, b) => distanciaNoCaminho(teste.pista, a) - distanciaNoCaminho(teste.pista, b));   // (na ordem da pista)
+-  teste.comeco = teste.checkpoints.length ? 0 : -1;
++  teste.comeco = !demo && teste.checkpoints.length ? 0 : -1;
+   teste.aceitouLento = false;   // (cada teste novo confere a lentidão de novo)
+   $("teste-externo").hidden = false;
+   $("teste-nome").textContent = `TESTE · ${def.nome || "Pista sem nome"}`;
+@@ -233,6 +233,7 @@ function mostrarErroDoTeste(e, onde) {
+   situacaoDoTeste(`O teste não conseguiu ${onde} neste navegador.\nTente "Recomeçar". Se continuar, abra o site no Chrome ou no Safari.\n(motivo: ${motivoDoErro(e)})`, true,
+     [["Recomeçar", "refresh", () => recomecar(true)], VOLTAR]);
+   console.error("TESTE:", e);
++  demo?.erro(motivoDoErro(e));
+ }
+ const SIM_VAZIO = { bolinhas: [], pedacos: [], rotores: [], caixas: null, porteira: false, passos: 0, largou: false, chegaram: [], sairam: [], tempo: 0 };
+ async function recomecar(manterCamera = false) {
+@@ -280,7 +281,7 @@ async function recomecarNoWorker(manterCamera, vez) {
+       if (vez !== teste.vez) return;
+       teste.workerIndisponivel = true;
+       mostrarErroDoTeste(new Error("A física em segundo plano parou. Recomeçar usa o modo normal."), "avançar a física");
+-    });
++    }, demo?.intervaloAssinatura);
+     teste.motor = motor;
+     await motor.pronto;
+     if (vez !== teste.vez) return;
+@@ -298,7 +299,7 @@ function opcoesDaSimulacaoDoTeste() {
+   const campo = $("teste-quantas");
+   if (noCheckpoint()) { if (!campo.disabled) campo.dataset.antes = campo.value; campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true; }
+   else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
+-  const semente = 100000000 + Math.floor(Math.random() * 4194967295);
++  const semente = demo?.semente ?? (100000000 + Math.floor(Math.random() * 4194967295));
+   const lugares = noCheckpoint()
+     ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], quantas, prepararPista(teste.pista))
+     : null;
+@@ -319,6 +320,7 @@ function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
+   sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
+   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
+   $("teste-largar").disabled = false;
++  demo?.pronta(sim, teste.motor);
+ }
+ function sairDoTeste() {
+   teste.rodando = false;
+@@ -427,7 +429,7 @@ const soltarDoTeste = (e) => {
+   if (e.type === "pointerup" && a && Math.hypot(e.clientX - a.sx, e.clientY - a.sy) < 6) {
+     const b = bandeiraNoTeste(e.clientX, e.clientY);
+     // (sem mexer na câmera — pedido do usuário: "clicar na bandeira não deve dar zoom")
+-    if (b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
++    if (!demo && b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
+   }
+ };
+ tela.addEventListener("pointercancel", soltarDoTeste);
+@@ -543,7 +545,7 @@ function desenharQuadroDoTeste(agora) {
+       const dpr = Math.min(2, window.devicePixelRatio || 1); desenharSimples(SIM_VAZIO, 0, dpr, agora); desenharBandeirasDoTeste(SIM_VAZIO, dpr); }
+     return;
+   }
+-  const sim = teste.sim;
++  const sim = teste.sim, inicioDaDemo = demo && performance.now();
+   {
+     // passo fixo (como na corrida): até 4 passos por quadro
+     // (pausado: não anda; câmera lenta: 20% do tempo, como na corrida)
+@@ -557,15 +559,17 @@ function desenharQuadroDoTeste(agora) {
+     // mesmos, só mais devagar.)
+     const inicio = performance.now();
+     while (teste.acumulado >= PASSO) {
+-      if (sim.largou || !noCheckpoint()) passo(sim);
++      if (sim.largou || !noCheckpoint()) { passo(sim); demo?.passou(sim); }
+       teste.acumulado -= PASSO;
+       if (performance.now() - inicio > 25) { teste.acumulado = 0; break; }
+     }
+     medirLentidao(performance.now() - inicio);
+     pintarQuadroDoTeste(sim, agora, teste.cam, teste.modo);
++    if (demo) demo.quadro(sim, performance.now() - inicioDaDemo);
+   }
+ }
+ async function desenharQuadroDoWorker(agora) {
++  const inicioDaDemo = demo && performance.now();
+   const { sim, motor, modo } = teste;
+   const cam = { ...teste.cam }, { width, height } = tela;
+   const dt = teste.pausado ? 0 : ((agora - teste.ultimo) / 1000) * (teste.lenta ? 0.2 : 1);
+@@ -593,6 +597,7 @@ async function desenharQuadroDoWorker(agora) {
+   if (sim.largou && esperou) motor.esperouEmCorrida = true;
+   if (width !== tela.width || height !== tela.height) return;
+   pintarQuadroDoTeste(sim, agora, cam, modo);
++  if (demo) demo.quadro(sim, performance.now() - inicioDaDemo);
+ }
+ function pintarQuadroDoTeste(sim, agora, cam, modo) {
+   const fracao = teste.acumulado / PASSO, dpr = Math.min(2, window.devicePixelRatio || 1);
+@@ -837,3 +842,13 @@ window.addEventListener("popstate", () => {
+ abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gerarCodigo, aoPedirNomes: pedirNomes, aoTestar, aoPrepararTeste, aoSair: () => {} });
+ // fechar a página com mudança sem código gerado: o navegador pergunta antes
+ window.addEventListener("beforeunload", (e) => { if (temMudancaSemCodigo()) { e.preventDefault(); e.returnValue = ""; } });
++
++
++// O gancho só entra nos frames da comparação do fork.
++const parametrosDaDemo = new URLSearchParams(location.search);
++if (parametrosDaDemo.has("demo") && window.parent !== window) {
++  import("../demo.js").then(({ prepararDemo }) => {
++    demo = prepararDemo(parametrosDaDemo, teste, assinatura, PISTAS_OFICIAIS);
++    demo.abrir(aoTestar);
++  });
++}
+diff --git a/teste-no-worker.js b/teste-no-worker.js
+index edbf8d4..5e88d52 100644
+--- a/teste-no-worker.js
++++ b/teste-no-worker.js
+@@ -8,6 +8,7 @@ const PRAZO_DA_RESPOSTA = 20_000;
+ const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino"];
+
+ function aplicarRetrato(sim, m) {
++  if (m.assinaturaDemo) (sim.assinaturasDemo ??= []).push(m.assinaturaDemo);
+   for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos", "totalDeChoques"]) sim[k] = m[k];
+   sim.choques = m.choques;
+   const { numeros, extras, eventos } = m;
+@@ -104,7 +105,7 @@ export function prepararPistaNoWorker(pista) {
+   } catch (erro) { estado.falhou(String(erro)); }
+ }
+
+-export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
++export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) {
+   const estado = sessao ??= abrirSessao();
+   const { worker } = estado, rodada = ++estado.rodada;
+   const sim = {
+@@ -235,7 +236,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
+   const mudou = estado.pista !== pista;
+   try {
+     limitarEspera("A física em segundo plano não iniciou a rodada.", 60_000);
+-    worker.postMessage({ acao: "criar", rodada, ...(mudou && { pista }), opcoes, enviarGrade: mudou || estado.grade === undefined });
++    worker.postMessage({ acao: "criar", rodada, ...(mudou && { pista }), opcoes, intervaloAssinatura, enviarGrade: mudou || estado.grade === undefined });
+     if (mudou) estado.grade = undefined;
+     estado.pista = pista;
+   } catch (erro) { estado.falhou(String(erro)); }
+diff --git a/teste-worker.js b/teste-worker.js
+index 02d67ef..6a534e6 100644
+--- a/teste-worker.js
++++ b/teste-worker.js
+@@ -93,6 +93,8 @@ function retrato(acao, enviarGrade = false, cortou = false) {
+   postMessage({
+     acao, rodada: pedido.rodada, revisao, passos, tempo, tempoDaLargada, largou, porteira: !!sim.porteira,
+     numeros, extras, eventos, pedacos, totalDeChoques, choques: sim.choques, ...queda,
++    ...(pedido.intervaloAssinatura && (acao === "pronto" || acao === "passo") && passos % pedido.intervaloAssinatura === 0
++      ? { assinaturaDemo: [passos, assinatura(sim)] } : {}),
+     ...(enviarGrade && { gradeDosPisos: sim.gradeDosPisos }),
+   }, [numeros.buffer]);
+ }

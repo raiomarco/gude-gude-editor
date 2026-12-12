@@ -28,6 +28,7 @@
 
 import { PORTAL, Tartaruga, centroDoFunil3d, maximoDaMira, profundidadeDaLargada } from "./tartaruga.js";
 import { ESPESSURA, GARGALO, gradeDeParedes, RAIO as RAIO_DA_BOLINHA } from "./fisica.js";
+import { ULTIMA_VERSAO_SEM_S_NO_PORTAL, versaoDepoisDe } from "./versao.js";
 
 // O tema padrão (pedido do usuário, 28/11: o CLÁSSICO como fundo de tudo;
 // antes era o Espacial). Pista sem tema usa este.
@@ -608,12 +609,17 @@ const PASSA_O_S = new Set(["reta", "curva", "ligacao"]);
 // Tartaruga.transicao e PASSA_O_S) — só vale se este bloco é um trecho e a
 // largura dele é a do fim desse S. passa: o bloco SEGUINTE é um trecho da mesma
 // largura (só então o S pode passar para ele; senão é encurtado, como sempre).
-export function geometriaDoBloco(tipo, params, quantas = 1000, larguraDeEntrada = null, segue = null, passa = false) {
+export function geometriaDoBloco(tipo, params, quantas = 1000, larguraDeEntrada = null, segue = null, passa = false, sInteiro = false) {
   const p = parametrosDoBloco(tipo, params), def = BLOCOS[tipo];
   const W0 = def.inverso || def.semEntrada || def.solto || !("corredor" in p) || !(larguraDeEntrada > 0) || Math.abs(larguraDeEntrada - p.corredor) < 1 ? null : Math.round(larguraDeEntrada);
   if (!W0 || !PASSA_O_S.has(tipo) || !segue || Math.abs(segue.W - p.corredor) >= 1) segue = null;
   passa = !!(passa && PASSA_O_S.has(tipo));
-  const chave = `${tipo}|${quantas}|${W0}|${segue ? `${segue.W0},${segue.L},${segue.feito}` : ""}|${passa ? 1 : 0}|${JSON.stringify({ ...p, giro: 0 })}`;
+  // (PORTAL AZUL, 09/12, visto pelo usuário: encaixado numa peça larga — o Começo:
+  // Reto tem 800 —, o S de 800 para 160 cabia em ~70 px e virava um "canto";
+  // o portal cresce para caber um S arredondado (ver caber, abaixo). Só nas pistas
+  // feitas depois da ULTIMA_VERSAO_SEM_S_NO_PORTAL: as de antes não mudam)
+  sInteiro = !!(sInteiro && W0 && def.portal === "entrada");
+  const chave = `${tipo}|${quantas}|${W0}|${segue ? `${segue.W0},${segue.L},${segue.feito}` : ""}|${passa ? 1 : 0}|${sInteiro ? 1 : 0}|${JSON.stringify({ ...p, giro: 0 })}`;
   if (cache.has(chave)) return cache.get(chave);
   let g;
   if (def.inverso) g = inverter(geometriaDoBloco(def.inverso, params, quantas));
@@ -624,7 +630,10 @@ export function geometriaDoBloco(tipo, params, quantas = 1000, larguraDeEntrada 
     // medido, o caminho dele até a linha é quase 0 e o S virava um funil de 40 px:
     // 02/12, o usuário viu "muito feia" com uma reta larga antes do Final)
     let caber = Infinity;
-    if (W0 && !def.final) {
+    // (o S do PORTAL: do tamanho da diferença de largura, no mínimo 300 — 800 → 160
+    // em 640 px, ombros de ~45° arredondados; o S de sempre, 4×, dava 2.000 px)
+    if (sInteiro) caber = Math.max(300, Math.abs(W0 - (p.corredor ?? 160)));
+    if (W0 && !def.final && !sInteiro) {
       const t0 = new Tartaruga(p.corredor ?? 160);
       if (!def.semEntrada && !def.solto) t0.comecarBordas();
       def.aplicar(t0, p, { quantas });
@@ -898,14 +907,14 @@ const canhaoNoMundo = (c, b, P, D) => ({ ...c, gatilho: [...P(c.gatilho.slice(0,
 
 // 02/12: o aviso de choque da biblioteca olha o lugar ANTES do ímã, como antes.
 // Para esse aviso basta o chão e os tiros, sem montar a pista inteira.
-export function chaoParaChoques(blocos) {
+export function chaoParaChoques(blocos, jogo) {
   const { conexoes, ligacoes } = ligarBlocos(blocos);
   const { larguraQueChega, sQueChega, passaDe } = transicoesDaMontagem(blocos, conexoes, ligacoes, 1000);
   const pisos = [], canhoes = [];
   for (const b of blocos) {
     if (!BLOCOS[b.tipo] || BLOCOS[b.tipo].solto) continue;
     let g;
-    try { g = geometriaDoBloco(b.tipo, b.params, 1000, larguraQueChega.get(b.id), sQueChega.get(b.id), passaDe(b)); } catch (erro) { continue; }
+    try { g = geometriaDoBloco(b.tipo, b.params, 1000, larguraQueChega.get(b.id), sQueChega.get(b.id), passaDe(b), typeof jogo === "string" && versaoDepoisDe(jogo, ULTIMA_VERSAO_SEM_S_NO_PORTAL)); } catch (erro) { continue; }
     const { ponto: P, dir: D } = transformacao(b);
     for (const q of g.pisos) pisos.push(q.map(P));
     for (const c of g.canhoes || []) canhoes.push(canhaoNoMundo(c, b, P, D));
@@ -915,9 +924,9 @@ export function chaoParaChoques(blocos) {
 
 // 02/12: só reaproveita a montagem COMPLETA para o mesmo nome, tema e
 // blocos, incluindo a ordem. Checkpoints são do Testar, não da montagem.
-export function chaveDaMontagem({ nome, tema, blocos }) {
+export function chaveDaMontagem({ nome, tema, jogo, blocos }) {
   let exata = true;
-  const chave = JSON.stringify([nome, tema, blocos], (_, v) => {
+  const chave = JSON.stringify([nome, tema, jogo ?? null, blocos], (_, v) => {
     if (typeof v === "number" && (!Number.isFinite(v) || Object.is(v, -0))) exata = false;
     if (typeof v === "undefined" || typeof v === "function" || typeof v === "symbol" || typeof v === "bigint") {
       exata = false;
@@ -946,10 +955,10 @@ function atualizarFormaGuardada(cache, b, quantas) {
   return entrada;
 }
 
-function formaDaMontagem(b, quantas, largura, segue, passa, guardada) {
+function formaDaMontagem(b, quantas, largura, segue, passa, sInteiro, guardada) {
   // Uma nova junta pode mudar a largura de entrada de uma peça parada.
-  if (guardada?.forma && Object.is(guardada.largura, largura)) return guardada.forma;
-  const g = geometriaDoBloco(b.tipo, b.params, quantas, largura, segue, passa);
+  if (guardada?.forma && Object.is(guardada.largura, largura) && guardada.sInteiro === sInteiro) return guardada.forma;
+  const g = geometriaDoBloco(b.tipo, b.params, quantas, largura, segue, passa, sInteiro);
   const T = transformacao(b), P = T.ponto, D = T.dir;
   const zonas = [], poligonos = new Map();
   for (const z of g.zonas) {
@@ -966,7 +975,7 @@ function formaDaMontagem(b, quantas, largura, segue, passa, guardada) {
   const meusPisos = g.pisos.map((q) => poligonos.get(q) || q.map(P));
   const minhasParedes = g.paredes.map(([x1, y1, x2, y2]) => [...P([x1, y1]), ...P([x2, y2])]);
   const forma = { g, T, zonas, pisos: meusPisos, paredes: minhasParedes, caminho: g.caminho.map(P) };
-  if (guardada) { guardada.forma = forma; guardada.largura = largura; }
+  if (guardada) { guardada.forma = forma; guardada.largura = largura; guardada.sInteiro = sInteiro; }
   return forma;
 }
 
@@ -1008,18 +1017,19 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   if (comecos.length > 1) erros.push({ texto: "Só pode haver um Começo.", bloco: comecos[1].id });
   if (!finais.length) erros.push({ texto: "Falta o Final.", semFinal: true });   // (só isso: pedido do usuário, 30/11; semFinal: o TESTE deixa rodar assim — 01/12)
   if (finais.length > 1) erros.push({ texto: "Só pode haver uma chegada: o Final: Reta ou o Final: Arco.", bloco: finais[1].id });
-  const pista = { nome: (definicao && definicao.nome) || "Pista", tema: (definicao && definicao.tema) || TEMA_DE_CIMA, modo: "cima",
+  const pista = { nome: (definicao && definicao.nome) || "Pista", tema: (definicao && definicao.tema) || TEMA_DE_CIMA, modo: "cima", jogo: typeof definicao?.jogo === "string" ? definicao.jogo : null,
                   paredes: [], ladoDasParedes: [], blocoDaParede: [], blocoDoPiso: [], blocoDoPoste: [], blocoDoObstaculo: [], postes: [], zonas: [], pisos: [], obstaculos: [], turbos: [], rotores: [], canhoes: [], funis: [], bumpers: [], caixas: [], arco: null, blocos: [], caminho: [], portais: [], saidasDePortal: [], botoes: [], portas: [] };
   const info = new Map(), chaoDosBlocos = new Map();
   const { conexoes, ligacoes } = ligarBlocos(blocos, quantas, cacheDoArrasto);
   // a largura de quem chega na 1ª entrada (para o funil da transição)
   const { larguraQueChega, sQueChega, passaDe } = transicoesDaMontagem(blocos, conexoes, ligacoes, quantas);
+  const sInteiro = !!(definicao && typeof definicao.jogo === "string" && versaoDepoisDe(definicao.jogo, ULTIMA_VERSAO_SEM_S_NO_PORTAL));   // (o S inteiro no PORTAL — ver geometriaDoBloco)
   for (const b of blocos) {
     let preparado;
     try {
       const segue = sQueChega.get(b.id), passa = passaDe(b);
       const guardada = segue || passa ? null : cacheDoArrasto?.get(b);
-      preparado = formaDaMontagem(b, quantas, larguraQueChega.get(b.id), segue, passa, guardada);
+      preparado = formaDaMontagem(b, quantas, larguraQueChega.get(b.id), segue, passa, sInteiro, guardada);
     }
     catch (erro) { erros.push({ texto: `Não consegui montar ${nomeDoBloco(b.tipo)}.`, bloco: b.id }); continue; }
     const { g } = preparado;
