@@ -173,3 +173,16 @@ A F91c encontrou os mesmos hashes na otimizada da v2.9, com diferença de um ní
 | Arrasto do editor | 16/16 | 16/16 | 512/512 |
 
 O quadro 31 do Circuito Espacial é a única divergência de checkpoint. Os perfis de arrasto cobrem os dois DPRs, os custos de 2 e 9 ms e os dois valores do parâmetro do Worker. O gesto acontece no editor, antes de iniciar uma simulação. [Checkpoints](evidencias/matriz/checkpoints/cobertura.tsv) · [Frequências](evidencias/matriz/checkpoints/variantes.tsv) · [Arrasto](evidencias/matriz/arrasto/cobertura.tsv)
+
+### Ganhos em janela · FPS da Maratona
+
+A fita coloca 1.000 bolinhas na Maratona sem cortes, em 1.280 × 720, DPR 1. A RTX usa a CPU sem redução e o perfil B usa SwiftShader com a CPU da página em 4×. Cada trio tem duas bases síncronas em torno de uma candidata. A ordem dos controles alterna. A coluna de ganho é a mediana da diferença por trio contra a média das bases. A/A é a mediana da diferença absoluta entre os dois controles. As medianas individuais podem vir de trios diferentes.
+
+| Perfil | Worker na candidata | FPS base | FPS candidata | Ganho pareado | A/A | Trios acima de A/A |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| A | não | 56,47 | 59,06 | 0,54 | 3,01 | 0/5 |
+| A | sim | 57,75 | 58,71 | 0,70 | 4,05 | 1/5 |
+| B | não | 7,76 | 11,25 | 3,49 | 0,61 | 4/5 |
+| B | sim | 7,04 | 16,24 | 7,74 | 0,79 | 5/5 |
+
+O ganho superou o ruído em software, nos dois motores. Na RTX as duas diferenças ficaram dentro do A/A.
