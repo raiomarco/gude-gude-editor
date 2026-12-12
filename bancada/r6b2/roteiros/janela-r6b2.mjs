@@ -30,11 +30,15 @@ export async function provarJogo({ versao, salvar }) {
   };
   if (salvar) {
     window.f42Ed.abrirDefinicao(C.decodificar(codigos[versao]));
-    const limite = Date.now() + 10000;
-    while ($("ed-bloqueio").textContent && Date.now() < limite) await new Promise(ok => setTimeout(ok, 10));
+    const esperar = async (pronto, detalhe) => {
+      const limite = Date.now() + 10000;
+      while (!pronto() && Date.now() < limite) await new Promise(ok => setTimeout(ok, 10));
+      verificar(pronto(), detalhe);
+    };
+    await esperar(() => $("ed-bloqueio").dataset.pronto && !$("ed-bloqueio").textContent, "editor integrado indisponível");
     verificar(ed.rascunho.jogo === versao, "versão salva ao abrir");
     $("ed-salvar").click();
-    while (ed.rascunho.id !== 73 && Date.now() < limite) await new Promise(ok => setTimeout(ok, 10));
+    await esperar(() => ed.rascunho.id === 73, "pedido de salvamento");
     verificar(ed.rascunho.id === 73 && ed.rascunho.jogo === versao, "salvar pelo editor integrado");
     return { versao, comprimento: verificarMontagem(ed.analise.pista, versao), id: ed.rascunho.id };
   }
