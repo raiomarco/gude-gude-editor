@@ -78,3 +78,22 @@ O critério de parada foi aplicado entre grupos. A série 1× já iniciada compl
 Com essa inclusão, a F73 da R6c-2 passa nas 320 aberturas e nos 26.400 quadros seguintes. A ocorrência demonstra que a base produz a variante sob essa carga. A frequência observada e a diferença de tempo com sinal oposto ao previsto não permitem atribuir a causa exclusivamente à espera.
 
 [Todos os conjuntos](evidencias/conjuntos.tsv) · [Frequências completas](evidencias/frequencias.tsv). Para revalidar a série registrada, rode `python3 -I bancada/r6c3/roteiros/conferir.py` com Pillow instalado.
+
+## Demo v2.95 verificada em janela
+
+A nova ref [pages-2.95](https://github.com/raiomarco/gude-gude-editor/tree/1086e21a885a7173e617aee5289fc479e23aef57) deriva de `pages-2.9` em `100c702`. A origem do Pages permaneceu inalterada. Reaplicar os ganchos da demo sobre as revisões limpas reproduz byte a byte os diretórios original e otimizado. As perturbações da R6c-3 ficam fora da demo.
+
+O primeiro teste local da opção Worker detectou que o gancho de assinatura estava fora de `aplicarRetrato` e o motor recuava para a thread principal. O gancho foi reposicionado antes do commit. O [teste final](evidencias/demo.log) repetiu a prova completa, exigindo o motor escolhido em cada modo e assinaturas iguais na largada e no trecho comum.
+
+| Maratona com 1.000 bolinhas | Simples | 3D | Ao vivo em Circuito Espacial com 200 |
+| --- | --- | --- | --- |
+| Sem Worker | passo 420, `9ac326d3` | passo 360, `de5c1589` | passo 60 igual |
+| Worker no otimizado | passo 420, `9ac326d3` | passo 420, `9ac326d3` | passo 60 igual |
+
+Também foram conferidos o cancelamento, a remoção dos iframes, a largada simultânea e a ausência de requisições externas. O servidor local usou um subdiretório. Para repetir após o preparo da seção inicial, com o commit da demo disponível no clone, rode os comandos abaixo.
+
+```bash
+bash "$r/conferir-demo.sh" "$t"
+systemd-run --user --unit=gude-r6c3-demo-final --collect --working-directory="$PWD" --wait --pipe \
+  bash "$t/carga.sh" demo python3 -I "$r/demo.py" "$t"
+```
