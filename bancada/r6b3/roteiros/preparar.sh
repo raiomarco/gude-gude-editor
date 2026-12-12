@@ -10,7 +10,7 @@ for nome in desenho-cache diagnostico-testar worker-testar-a4; do
   git archive "v295/$nome" | tar -xf - -C "$t/$nome"
 done
 git archive 3219795 bancada/r6a/README.md | tar -xf - -C "$t/refs"
-git archive origin/aud/r6b1 bancada/r6b1/roteiros | tar -xf - -C "$t/refs"
+git archive 5a25273d5c31c7b8c173668b3f23854629f1218c bancada/r6b1/roteiros | tar -xf - -C "$t/refs"
 git archive 8f2ebea bancada/r6b2/roteiros | tar -xf - -C "$t/refs"
 git archive 66a2cea bancada/f85-seis-cortes/roteiros | tar -xf - -C "$t/f85"
 bash "$t/f85/bancada/f85-seis-cortes/roteiros/preparar.sh" "$t/f85"

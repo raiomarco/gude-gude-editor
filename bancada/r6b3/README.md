@@ -52,3 +52,20 @@ Cinco pares por recorte. Os valores Base e Porte são medianas das tomadas. A di
 | PR 17 · Maratona, perfil B | SwiftShader | 17,78 FPS | 38,14 FPS | +99,3% | 8,2% | 5/5 |
 
 O preparo do 3D em software ficou dentro da variação do A/A. A miniatura e a abertura do cartão incluem a leitura em CPU para sincronizar o desenho. A abertura do cartão inclui a montagem. Para o FPS, ambos os perfis usaram 1.000 bolinhas, modo Simples, DPR 1 e desaceleração de CPU 4× via CDP no renderizador.
+
+## Reprodução
+
+Os roteiros partem de um checkout do fork com a base, os três portes e os commits de referência. A pasta de trabalho começa com `/tmp/gude-r6b3-`. Cada unidade usa o lock em `~/liderancas/carga.tsv.lock`, verifica a carga e libera sua linha ao sair. As janelas Chromium abrem em um Xvfb próprio, com limite de 4 GiB.
+
+```bash
+r=/caminho/para/auditoria/bancada/r6b3/roteiros
+pasta=/tmp/gude-r6b3-repro
+bash "$r/preparar.sh" "$pasta"
+systemd-run --user --unit=gude-r6b3-repro-fisica --collect --working-directory="$PWD" \
+  bash "$r/carga.sh" repro-fisica bash "$r/fisica.sh" "$pasta" worker
+# Depois que a unidade acima terminar:
+systemd-run --user --unit=gude-r6b3-repro-imagem --collect --working-directory="$PWD" \
+  bash "$r/carga.sh" repro-imagem bash "$r/navegador.sh" "$pasta" seis-cortes rtx 1 2 1
+```
+
+Na janela, os parâmetros depois de `$pasta` são a fita, o raster, o DPR, o custo interno e o sinal de Worker. Os braços com Worker dos PRs 13 e 16 usam as árvores temporárias listadas nas evidências. [Commits e árvores](evidencias/arvores-prova.tsv) · [Roteiros](roteiros/)
