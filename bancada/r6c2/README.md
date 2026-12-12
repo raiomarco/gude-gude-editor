@@ -134,3 +134,23 @@ A RTX aprovou 158 dos 160 cenários, 159 das 160 aberturas e 13.199 dos 13.200 q
 ### F73 · Oito perfis
 
 Os quatro perfis SwiftShader aprovaram 160/160 cenários, 160/160 aberturas e 13.200/13.200 quadros. A F73 fechou com 318/320 cenários, 319/320 aberturas e 26.399/26.400 quadros após a abertura. Os dois hashes reprovados ficaram na RTX. [Cobertura por perfil](evidencias/matriz/f73/cobertura.tsv) · [Frequências por quadro](evidencias/matriz/f73/variantes.tsv)
+
+### Seis cortes
+
+A base e a candidata coincidiram nos 48 cenários e nos 4.464 quadros, com os dois motores, os dois rasters e os custos de 2 e 9 ms. São seis cenários por perfil, com o tremor e a queda. [Cobertura](evidencias/matriz/cortes/cobertura.tsv) · [Variantes](evidencias/matriz/cortes/variantes.tsv)
+
+### Investigação das duas divergências da F73
+
+O preparador extrai dos registros da F73 os casos, a fita da base, a agenda, os estados e os dois hashes em falta. As duas provas começam com uma abertura local da base que fixa câmera e dimensões. A linha de referência local fica separada da contagem das tomadas. A abertura do Simples chega antes da física. No primeiro quadro 3D, a prova compara também a assinatura da física, as poses e a câmera efetiva. Quando encontra o alvo, segue até o fim da fita na mesma página e confere os cortes e os estados dos quadros posteriores.
+
+A sonda de chamadas registra a execução das rotinas em uma tomada separada. As reversões trocam somente o código servido à candidata. O grupo snapshot atua nos dois motores. A base da v2.95 roda no motor principal em todos os controles, como na F73. Nos perfis com Worker, a candidata precisa criar o Worker.
+
+~~~bash
+r=bancada/r6c2/roteiros
+t=/tmp/gude-r6c2-desvios-local
+bash "$r/preparar.sh" "$t" 5299be8
+cp "$r"/{desvios.mjs,desvios.sh,fila-desvios.sh} "$t/"
+python3 "$r/preparar-desvios.py" "$t"
+bash "$t/fila-desvios.sh" "$t" chamadas controles reversoes carga
+python3 "$r/resumir-desvios.py" "$t"
+~~~
