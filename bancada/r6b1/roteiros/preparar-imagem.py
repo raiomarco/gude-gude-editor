@@ -192,5 +192,6 @@ pagina = trocar(pagina, '  f69.verPistaToda();', '''  if (worker && (teste.pista
   }
   f69.verPistaToda();''')
 pagina = trocar(pagina, "f69.rgbaAbertura = new", "f69.cameraAbertura = { ...teste.cam };\n    f69.aberturaPronta = true;\n    f69.rgbaAbertura = new")
+pagina = trocar(pagina, "rgba: f69.rgbaAbertura, cam: { ...teste.cam },", "rgba: f69.rgbaAbertura, cam: f69.cameraAbertura,")
 pagina = trocar(pagina, "abertura: f69.rgbaAbertura,", "abertura: f69.rgbaAbertura, cameraAbertura: f69.cameraAbertura,")
 (f85 / "pagina-f85.mjs").write_text(pagina)
