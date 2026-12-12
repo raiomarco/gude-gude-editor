@@ -31,8 +31,15 @@ s = trocar(s, '    res.setHeader("Content-Type", tipos[arquivo.split', '''    if
     }
     res.setHeader("Content-Type", tipos[arquivo.split''')
 s = trocar(s, '      capturar: process.env.F73_CAPTURAR', '''      limitePrefixo: process.env.R6C2_PREFIXO === "1" ? 1 : undefined,
-      hashAlvo: process.env.R6C2_ISOLAR === "1" ? "6d60dedfd18bf813bf07f3e52b3128b1698569ec0e718caa89acdceb88cbfd28" : undefined,
+      hashPrimeiro: process.env.R6C2_ISOLAR === "1" ?
+        "0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9" : undefined,
       capturar: process.env.F73_CAPTURAR''')
+s = trocar(s, '    if (r.captura) {', '''    if (r.captura && process.env.R6C2_ISOLAR === "1") {
+      const nome = `${tratamento}-${id}-${copias[id].slice(0,7)}-${r.quadros[0].rgba}.png`;
+      writeFileSync(join(process.env.TMPDIR, nome), Buffer.from(r.captura, "base64"));
+      delete r.captura;
+    }
+    if (r.captura) {''')
 s = trocar(s, '  const candidata = hashes(b);', '''  const candidata = hashes(b);
   if (process.env.R6C2_REGISTRAR_CANDIDATA === "1") emitir({tipo:"candidata-antes-dos-extras", caso, candidata});''')
 s = trocar(s, 'async function revalidar(browser, caso) {', '''async function isolar(browser, caso) {
@@ -41,15 +48,15 @@ s = trocar(s, 'async function revalidar(browser, caso) {', '''async function iso
   const total = Number(process.env.R6C2_TOMADAS ?? 30);
   const lote = Number(process.env.R6C2_LOTE ?? 1);
   assert(Number.isInteger(total) && total > 0 && total <= 300);
-  assert(Number.isInteger(lote) && lote >= 1 && lote <= 2);
+  assert(Number.isInteger(lote) && lote >= 1 && lote <= 4);
   const ids = (process.env.R6C2_LADOS ?? "v27,candidata").split(",");
   assert(ids.every(id => copias[id]));
   let encontrouAlvo = false;
   for (let i = 1; i <= total; i += lote) {
     const agenda = Array.from({length: Math.min(lote, total - i + 1)}, (_, k) => i + k);
-    const ordens = agenda.map(n => n % 2 ? ids : [...ids].reverse());
-    for (let lado = 0; lado < ids.length; lado++) {
-      const resultados = await Promise.allSettled(ordens.map(ordem => emPagina(browser, ordem[lado], caso, provar)));
+    const ordem = Math.floor((i - 1) / lote) % 2 ? [...ids].reverse() : ids;
+    for (const id of ordem) {
+      const resultados = await Promise.allSettled(agenda.map(() => emPagina(browser, id, caso, provar)));
       for (const [k, resultado] of resultados.entries()) {
         if (resultado.status === "rejected") throw resultado.reason;
         const t = resultado.value;
@@ -60,7 +67,7 @@ s = trocar(s, 'async function revalidar(browser, caso) {', '''async function iso
           "Estado, pose ou câmera efetiva divergiu da R6c");
         const hashes = [t.abertura, ...t.quadros.map(q => q.rgba)];
         const fora = hashes.flatMap((h, j) => j === 0 ? [] : h === hist.ref[j] || h === hist.controle[j] ? [] : [j]);
-        emitir({tipo:"isolada", caso, id:ordens[k][lado], ordem:agenda[k], tratamento, hashes, fora,
+        emitir({tipo:"isolada", caso, id, ordem:agenda[k], tratamento, hashes, fora,
           estadoConferido:true, cortes:t.cortes, camera:t.quadros[0].cam, carga:t.carga});
         encontrouAlvo ||= hashes[1] === "6d60dedfd18bf813bf07f3e52b3128b1698569ec0e718caa89acdceb88cbfd28";
       }
@@ -85,12 +92,12 @@ pos=s.index('\n  } else throw Error', s.index('if (process.env.R6C2_ISOLAR'))
 s=s[:pos]+'\n    }'+s[pos:]
 medir.write_text(s)
 s=pagina.read_text()
-s=trocar(s, 'corteOcupado, dt, capturar })', 'corteOcupado, dt, capturar, limitePrefixo, hashAlvo })')
+s=trocar(s, 'corteOcupado, dt, capturar })', 'corteOcupado, dt, capturar, limitePrefixo, hashPrimeiro })')
 s=trocar(s, '    if (quadros.length === capturar) {',
-         '    if (quadros.length === capturar || (quadros.length === 0 && rgba === hashAlvo)) {')
+         '    if (quadros.length === capturar || (quadros.length === 0 && hashPrimeiro && rgba !== hashPrimeiro)) {')
 s=trocar(s, '  for (let i = 0; i < 3; i++) await quadro("porteira", 70);', '''  for (let i = 0; i < 3; i++) {
     await quadro("porteira", 70);
-    if (quadros.length === limitePrefixo && quadros[0].rgba !== hashAlvo) {
+    if (quadros.length === limitePrefixo && quadros[0].rgba === hashPrimeiro) {
       return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao };
     }
   }''')

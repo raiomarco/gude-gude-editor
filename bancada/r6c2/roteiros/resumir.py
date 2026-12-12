@@ -8,7 +8,7 @@ pastas = [Path(p) for p in sys.argv[1:]]
 print("rodada\tlado\ttomadas\tfita-completa\tq1\tocorrencias\tquadros-fora")
 for pasta in pastas:
     for arquivo in sorted(pasta.glob("*.jsonl")):
-        if not arquivo.name.startswith(("repro", "var-", "tempo-")):
+        if not arquivo.name.startswith(("repro", "var-", "tempo-", "concorrencia")):
             continue
         lados = defaultdict(list)
         for linha in arquivo.read_text().splitlines():

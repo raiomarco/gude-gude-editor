@@ -31,3 +31,9 @@ A reprodução usa os 75 quadros de cada tomada. As triagens da bisseção e de 
 | `6d60dedf…` | 0/30 | 0/30 |
 
 As 60 aberturas e os 4.500 quadros da fita coincidiram, com a mesma câmera efetiva, poses, placar e assinatura física da R6c. O cenário isolado repetiu um único resultado. A divergência histórica de `5299be8` ainda exige explicação. [Frequências](evidencias/repro.tsv) · [Tomadas](evidencias/repro.jsonl.gz) · [Unidade systemd](evidencias/repro-unidade.log)
+
+## Triagem inicial com contextos concorrentes
+
+As duas primeiras reversões, `desenho.js` e `externo.js`, repetiram `0f05a1db…` em 10/10 tomadas cada. A candidata repetiu esse hash em 17/20 e produziu `9bbd1340…` em 3/20 com os mesmos estados. A base repetiu o hash de referência em 20/20. O SHA histórico `6d60dedf…` teve zero ocorrências.
+
+A alternância por tomada colocava dois contextos da candidata juntos, enquanto cada base concorria com a variante. A terceira reversão foi interrompida após detectar essa assimetria. A triagem documenta a ocorrência nova. A comparação controlada alterna a ordem de lotes com dois contextos do mesmo código e usa o mesmo desenho experimental para cada variante. [Frequências](evidencias/triagem/frequencias.tsv) · [Saída da unidade](evidencias/triagem/unidade.log)

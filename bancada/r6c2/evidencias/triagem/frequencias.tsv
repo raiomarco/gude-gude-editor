@@ -1,0 +1,12 @@
+rodada	lado	tomadas	fita-completa	q1	ocorrencias	quadros-fora
+var-desenho-externo	v27	2	0	0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9	2	—
+var-desenho-externo	extra	2	0	0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9	2	—
+var-desenho-externo	candidata	2	0	0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9	2	—
+var-desenho	v27	10	0	0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9	10	—
+var-desenho	extra	10	0	0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9	10	—
+var-desenho	candidata	10	0	0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9	9	1:1
+var-desenho	candidata	10	0	9bbd134015f79564c2ea1a060c06c9ac3b7cd4c14fd9a65371a0eeb9bad428d7	1	1:1
+var-externo	v27	10	0	0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9	10	—
+var-externo	extra	10	0	0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9	10	—
+var-externo	candidata	10	0	0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9	8	1:2
+var-externo	candidata	10	0	9bbd134015f79564c2ea1a060c06c9ac3b7cd4c14fd9a65371a0eeb9bad428d7	2	1:2

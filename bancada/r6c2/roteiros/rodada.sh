@@ -13,20 +13,27 @@ case $etapa in
   repro)
     f73 > "$t/dados/repro.jsonl" 2> "$t/dados/repro.err"
     ;;
+  concorrencia)
+    export R6C2_PREFIXO=1 R6C2_LOTE=2 R6C2_TOMADAS=30
+    f73 > "$t/dados/concorrencia.jsonl" 2> "$t/dados/concorrencia.err"
+    ;;
   bissecao)
     export R6C2_PREFIXO=1 R6C2_LOTE=2 R6C2_TOMADAS=${R6C2_TOMADAS:-10}
-    export R6C2_LADOS=v27,candidata,extra
+    export R6C2_LADOS=extra
+    falhou=0
     while IFS=$'\t' read -r grupo sha _; do
       export F73_COMPARAR=$sha
       echo "$(date -Is) $grupo $sha"
       f73 > "$t/dados/var-$grupo.jsonl" 2> "$t/dados/var-$grupo.err" || {
+        falhou=1
         echo "Erro na variante $grupo" >&2
         tail -10 "$t/dados/var-$grupo.err" >&2
       }
     done < "$t/dados/variantes.tsv"
+    exit "$falhou"
     ;;
   perturbacao)
-    export R6C2_PREFIXO=1 R6C2_LADOS=v27 R6C2_LOTE=2 R6C2_TOMADAS=${R6C2_TOMADAS:-300} R6C2_ATE_ALVO=1
+    export R6C2_PREFIXO=1 R6C2_LADOS=v27 R6C2_LOTE=4 R6C2_TOMADAS=${R6C2_TOMADAS:-300} R6C2_ATE_ALVO=1
     export R6C2_TRATAMENTO=$1
     case $1 in
       carga)

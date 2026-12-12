@@ -1,0 +1,12 @@
+15.96 16.28 15.66 10/7150 1362646
+Running as unit: gude-r6c2-bissecao.service; invocation ID: 550f9dd37dda492d88b0211ca18fe18f
+15.96 16.28 15.66 19/7139 1362690
+2026-12-12T07:46:12-03:00 desenho 7e0b64ccb81e007f1948d04fe81a74d03af2ab52
+2026-12-12T07:48:07-03:00 externo 954bd4a10c2d1bdff6c64d358cc0979c3e51db17
+2026-12-12T07:49:59-03:00 desenho-externo a267e424e393550f8df3a768374c56be7c01029e
+Terminado                  "$@" 9>&-
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=143/n/a
+               Service runtime: 4min 17.170s
+             CPU time consumed: 9.724s
+                   Memory peak: 351.4M (swap: 520K)
