@@ -1,0 +1,18 @@
+2026-12-12T17:28:26-03:00 diag-abertura-base-quatro
+16.10 17.69 16.99 7/6656 2933943
+diag-abertura-base-quatro OK
+2026-12-12T17:29:44-03:00 diag-abertura-base-tres
+11.11 15.84 16.39 2/6690 2970238
+diag-abertura-base-tres OK
+2026-12-12T17:31:12-03:00 diag-abertura-base-seis-cpus
+14.36 15.67 16.28 5/6693 3008973
+diag-abertura-base-seis-cpus OK
+2026-12-12T17:32:57-03:00 diag-abertura-base-quatro-cpus
+15.71 15.43 16.10 5/6775 3048323
+diag-abertura-base-quatro-cpus OK
+2026-12-12T17:36:03-03:00 diag-abertura-base-oito-alternativos
+20.21 16.66 16.37 11/6883 3116172
+diag-abertura-base-oito-alternativos OK
+2026-12-12T17:38:20-03:00 diag-abertura-base-preload-carga
+23.21 20.29 17.83 13/7217 3173204
+diag-abertura-base-preload-carga OK

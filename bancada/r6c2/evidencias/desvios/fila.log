@@ -1,0 +1,72 @@
+2026-12-12T16:23:29-03:00 diag-abertura-chamadas
+16.28 15.80 13.90 5/8743 1341855
+diag-abertura-chamadas OK
+2026-12-12T16:23:34-03:00 diag-porteira-chamadas
+16.26 15.80 13.91 4/8734 1344250
+diag-porteira-chamadas OK
+2026-12-12T16:23:41-03:00 diag-abertura-controles
+15.44 15.64 13.87 5/8506 1348081
+diag-abertura-controles OK
+2026-12-12T16:24:04-03:00 diag-porteira-controles
+13.31 15.10 13.74 3/8388 1356809
+diag-porteira-controles OK
+2026-12-12T16:27:41-03:00 diag-abertura-ocioso
+12.60 13.21 13.22 8/6534 1443682
+diag-abertura-ocioso OK
+2026-12-12T16:27:51-03:00 diag-abertura-snapshot
+12.27 13.12 13.19 7/6678 1445738
+diag-abertura-snapshot OK
+2026-12-12T16:28:15-03:00 diag-abertura-miniaturas
+15.63 13.91 13.45 10/7136 1453241
+diag-abertura-miniaturas OK
+2026-12-12T16:28:23-03:00 diag-abertura-atlas
+14.31 13.69 13.38 8/7087 1455817
+diag-abertura-atlas OK
+2026-12-12T16:28:32-03:00 diag-abertura-texturas
+13.81 13.59 13.35 9/7006 1459499
+diag-abertura-texturas OK
+2026-12-12T16:28:42-03:00 diag-abertura-sonda-raster
+14.45 13.72 13.40 9/7051 1464340
+diag-abertura-sonda-raster OK
+2026-12-12T16:28:55-03:00 diag-abertura-caminhos
+14.12 13.69 13.39 1/6976 1469547
+diag-abertura-caminhos OK
+2026-12-12T16:29:06-03:00 diag-abertura-desenho
+13.70 13.60 13.36 5/6991 1477890
+diag-abertura-desenho OK
+2026-12-12T16:29:14-03:00 diag-abertura-externo
+13.40 13.53 13.34 13/7113 1480905
+diag-abertura-externo OK
+2026-12-12T16:29:23-03:00 diag-porteira-ocioso
+12.96 13.44 13.31 6/7351 1484649
+diag-porteira-ocioso OK
+2026-12-12T16:30:03-03:00 diag-porteira-snapshot
+21.01 15.42 13.98 8/7123 1514463
+diag-porteira-snapshot OK
+2026-12-12T16:30:43-03:00 diag-porteira-miniaturas
+20.27 15.83 14.18 25/7504 1535547
+diag-porteira-miniaturas OK
+2026-12-12T16:31:20-03:00 diag-porteira-atlas
+15.93 15.31 14.07 5/6836 1555747
+diag-porteira-atlas OK
+2026-12-12T16:31:53-03:00 diag-porteira-texturas
+12.18 14.45 13.83 2/6177 1573840
+diag-porteira-texturas OK
+2026-12-12T16:32:20-03:00 diag-porteira-sonda-raster
+8.52 13.34 13.47 4/6444 1582619
+diag-porteira-sonda-raster OK
+2026-12-12T16:32:55-03:00 diag-porteira-caminhos
+14.40 14.40 13.83 5/6953 1599559
+diag-porteira-caminhos OK
+2026-12-12T16:33:32-03:00 diag-porteira-desenho
+15.54 14.72 13.96 5/6602 1617020
+diag-porteira-desenho OK
+2026-12-12T16:34:06-03:00 diag-porteira-sem-limpeza
+14.16 14.43 13.89 7/7073 1637126
+diag-porteira-sem-limpeza OK
+2026-12-12T16:34:43-03:00 diag-abertura-base-carga
+17.62 15.34 14.22 21/7254 1670456
+diag-abertura-base-carga OK
+2026-12-12T16:36:24-03:00 diag-porteira-base-carga
+15.06 15.95 14.61 4/6315 1731005
+diag-porteira-base-carga OK

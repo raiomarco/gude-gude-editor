@@ -1,4 +1,24 @@
 # R6c-2 · Primeiro quadro com porteira na Maratona
+## Veredito da R6c-2 · publicação bloqueada
+
+A candidata `5299be87ce43086fd786c780f135676cb8c8be94` sobre a base `b340a533a79563364de8735aaa85bf66395daf67` ficou com **uma abertura fora do conjunto da v2.95**. Na Maratona com queda em 1.920 × 1.080, DPR 2, RTX, motor principal e 2 ms, o hash `1709cc59…` ocorreu na candidata da F73 e ficou ausente em 4.535 controles da base. O caso de 911 × 697 que motivou a R6c-2 foi resolvido pelo conjunto da base. As tomadas adicionais validaram também o primeiro quadro 3D de Tudo Caro e o Recomeçar do Circuito Espacial.
+
+| Prova | Aprovado após o cruzamento | Evidência inicial |
+| --- | ---: | --- |
+| Física por motor | 44/44 + 6/6 | `39396cf` |
+| Recomeçar por motor | 1.380/1.380 em 23 pistas | `9145156`, `8b6bd4a` |
+| F73 · oito perfis | 319/320 aberturas, 26.400/26.400 quadros seguintes | `ec44bad` |
+| Seis cortes | 48/48 casos, 4.464/4.464 quadros | `3b5a1aa` |
+| R5 | 240/240 casos, 5.920/5.920 quadros | `59f93af` |
+| Checkpoints | 64/64 casos, 1.856/1.856 quadros | `3f664f2` |
+| Arrasto | 32/32 casos, 512/512 quadros | `a08d95f` |
+| Tempo em janela | 94/94 trios A/A completos | `16e2083` |
+
+[Conjuntos finais](evidencias/conjuntos.tsv) · [Matriz antes das repetições](evidencias/matriz/conferencia.tsv) · [Tempos por perfil](evidencias/matriz/tempos/a-a.tsv) · [Bisseção](evidencias/desvios/frequencias.tsv)
+
+Os relatos abaixo seguem a ordem da investigação. A conferência bruta da matriz aponta três falhas. O cruzamento posterior resolve duas, com 33/632 ocorrências na base em Tudo Caro (`39daf4f`) e 257/632 no checkpoint (`caed095`). As séries adicionais e os scripts de comparação ficam separados das fitas originais.
+
+## Caso original
 
 A R6c registrou a variante `6d60dedf…` em `5299be8` e `0f05a1db…` em 302 tomadas de `b340a53`. O caso é o primeiro quadro com porteira na Maratona, 911 × 697, DPR 1, motor principal, sem cortes e com o custo interno fixado em 2 ms. [Referência original](../r6c/README.md) · [Estado de referência dos 75 quadros](evidencias/historico.json)
 
@@ -311,3 +331,27 @@ Cada série abaixo acrescenta 300 tomadas de `b340a53`. O Chromium usa as CPUs 4
 A captura da referência foi feita em uma tomada à parte, fora da contagem dos 3.635 controles. O SHA-256 do RGBA confere nos dois PNGs. Em 3.840 × 2.160 pixels físicos, há 2.252 pixels diferentes, de (1.199, 148) até (2.643, 2.153), com variação de um nível por canal RGB e alfa idêntico. A diferença é compatível com arredondamento no raster acelerado. A medida não identifica a origem interna no Chromium nem dispensa a prova na base.
 
 [Referência](evidencias/desvios/base-f983f813.png) · [Alvo](evidencias/desvios/ordem-1709cc59.png) · [Comparação](evidencias/desvios/pixels-abertura.json)
+
+### Fechamento da abertura e decisão
+
+Em cinco contextos, a base deu 298/300 aberturas com `f983f813…` e duas com `ff4d4710…`. Em seis, foram 299 e uma, respectivamente. Com seis contextos e carga leve, repetiu o hash principal em 300/300. A contagem considera as tomadas com RGBA validado. As tentativas em que o módulo demorou para inicializar foram registradas como repetição e reabertas antes da prova.
+
+| Maratona com queda, abertura | `f983f813…` | `ff4d4710…` | `1709cc59…` |
+| --- | ---: | ---: | ---: |
+| Base, F73 original | 305 | 0 | 0 |
+| Base, controles adicionais | 4.214 | 16 | 0 |
+| Candidata, F73 original | 0 | 0 | 1 |
+| Candidata intacta, retestes sem sonda | 623 | 7 | 0 |
+
+Não foi isolada uma causa no código. A construção do fundo antes dos caminhos e a retirada das consultas extras ao contexto reproduziram o alvo em sondas independentes. A ausência do alvo nos 630 retestes da candidata intacta impede atribuir a uma reversão o retorno à referência. A ausência do alvo na base impede atribuir o caso exclusivamente ao ambiente. O critério de igualdade reprova a abertura histórica. Ficaram intactas `otimizado-2.95` e a origem do Pages. A ref `pages-2.95` não foi criada.
+
+### Como conferir o resultado arquivado
+
+Execute na raiz de `aud/r6c2`. O último comando retorna código 1 enquanto houver quadro exclusivo da candidata. A tabela resultante preserva as frequências por hash na base. As verificações de câmera, estado e cortes acontecem durante as tomadas.
+
+~~~bash
+r=bancada/r6c2/roteiros
+python3 "$r/conferir-canvas.py"
+python3 "$r/pixels-abertura.py"
+python3 "$r/conferir-conjuntos.py"
+~~~
