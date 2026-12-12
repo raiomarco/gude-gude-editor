@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { bandeiras } from "./bandeiras.mjs";
 
-const [raiz, alvo] = process.argv.slice(2);
+const [raiz, alvo, modo] = process.argv.slice(2);
 const carregar = (lado, arquivo) => import(pathToFileURL(join(raiz, lado, arquivo)));
 const { definicaoDaPista, SEMENTE } = await carregar("bancada295", "bancada/pista.mjs");
 
@@ -11,12 +11,15 @@ async function preparar(lado) {
   const B = await carregar(lado, "blocos.js"), F = await carregar(lado, "fisica.js");
   const R = (await carregar(lado, "rapier2d-compat-0.14.0.es.js")).default;
   await R.init();
-  return { B, F, R };
+  const motor = modo === "worker" && lado === alvo ? await carregar(lado, "motor-r6b3-fisica.mjs") : null;
+  return { B, F, R, motor };
 }
-function criar({ F, R, pista }, lugares) {
-  const sim = F.criarSimulacao(R, pista, { quantas: 30, lugares, semente: SEMENTE });
+async function criar({ F, R, pista, motor }, lugares) {
+  const opcoes = { quantas: 30, lugares, semente: SEMENTE };
+  const sim = motor ? await motor.criar(pista, opcoes) : F.criarSimulacao(R, pista, opcoes);
   assert.equal(sim.faltaram, 0);
-  F.largar(sim);
+  if (motor) motor.largarSimulacao();
+  else F.largar(sim);
   return sim;
 }
 function retrato(sim) {
@@ -59,18 +62,20 @@ for (const [nome, pontos] of Object.entries(bandeiras)) {
     const la = a.F.lugaresNoCheckpoint(a.pista, ponto, 30), lb = b.F.lugaresNoCheckpoint(b.pista, ponto, 30);
     assert.equal(la.length, 30, caso);
     comparar(la, lb, caso + "/posicoes-iniciais");
-    const x = criar(a, la), y = criar(b, lb);
+    const x = await criar(a, la), y = await criar(b, lb);
     try {
       comparar(retrato(x), retrato(y), caso + "/0");
       for (let passo = 1; passo <= 300; passo++) {
         a.F.passo(x);
-        b.F.passo(y);
+        if (b.motor) b.motor.avancar();
+        else b.F.passo(y);
         comparar(retrato(x), retrato(y), caso + "/" + passo);
       }
-      console.log(JSON.stringify({ alvo, caso, ponto, bolinhas: 30, passos: 300, comparador: "Object.is", final: a.F.assinatura(x) }));
+      console.log(JSON.stringify({ alvo, worker: !!b.motor, caso, ponto, bolinhas: 30, passos: 300, comparador: "Object.is", final: a.F.assinatura(x) }));
     } finally {
       a.F.liberar(x);
-      b.F.liberar(y);
+      if (b.motor) b.motor.liberarSimulacao();
+      else b.F.liberar(y);
     }
   }
 }

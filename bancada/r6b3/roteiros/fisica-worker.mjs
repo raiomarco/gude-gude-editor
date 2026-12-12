@@ -60,15 +60,18 @@ export function liberarSimulacao() {
   conferir = trocar(conferir, "const assinatura = F.assinatura(sim);", "const assinatura = motor.assinaturaSimulacao();");
   conferir = trocar(conferir, "  F.liberar(sim);", "  motor.liberarSimulacao();");
   writeFileSync(arquivo, conferir);
+  const checkpoint = new URL("./checkpoint.mjs", import.meta.url).pathname;
+  const argumentos = referencia === "checkpoint"
+    ? [checkpoint, raiz, "worker-testar-a4", "worker"]
+    : [arquivo, "comparar", produto, referencia];
   const worker = new Worker(new URL(import.meta.url), {
-    workerData: { arquivo, produto, referencia }, execArgv: ["--no-warnings"],
+    workerData: argumentos, execArgv: ["--no-warnings"],
   });
   process.exitCode = await new Promise((ok, falhar) => {
     worker.once("error", falhar);
     worker.once("exit", ok);
   });
 } else {
-  const { arquivo, produto, referencia } = workerData;
-  process.argv = [process.execPath, arquivo, "comparar", produto, referencia];
-  await import(arquivo);
+  process.argv = [process.execPath, ...workerData];
+  await import(workerData[0]);
 }

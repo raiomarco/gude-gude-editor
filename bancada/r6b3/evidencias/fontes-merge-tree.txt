@@ -1,0 +1,31 @@
+origin/pr/desenho-cache 0ec5ed520ad854fceb51638509a1d6ae083b56d1 saída=1
+1d9c1f84c62ba9bc3febf71af00385d94537bdac
+100644 cf4f2cf9bc78cde543143e8d3164ec368cfccb37 1	desenho.js
+100644 5d03469f292b1d1f7ab074d906c99c4e55eb73cc 2	desenho.js
+100644 9d4bc2f960e7ff02086ebe94000c2bcb99668eab 3	desenho.js
+
+Auto-merging desenho.js
+CONFLICT (content): Merge conflict in desenho.js
+Auto-merging editor.js
+origin/v29/desenho-cache 5bb16ba225086ce2de1e0960e1417cf316ab9355 saída=0
+e70650dc79e93f587e93e3abe1b8997282149264
+origin/pr/diagnostico-testar 7e14183e28515c9a4fe1dd7051522ab324236ea6 saída=1
+67dbd6acd3532a452bec515c77e8ccac77b5a847
+100644 7e1e92fd458e18f2240fa5e47af87dd378be83ef 1	externo.js
+100644 7ed067c91df937ef76d4641b9b53b1d21c52d61b 2	externo.js
+100644 1b6e140fb7ec8244052cb6be2c28013450705000 3	externo.js
+
+Auto-merging externo.js
+CONFLICT (content): Merge conflict in externo.js
+origin/v29/diagnostico-testar e3722c9ed68eb6ef4b1da39b6c016f5be9c731ed saída=0
+0adc475e553b4ac1c2e347047c785dc762b36748
+origin/pr/worker-testar 1edac0c17e4404bc5fa09c58087cd1e6f13514d8 saída=1
+0b9acb750ee55ffa9167391bce6c879b70e5b2b3
+100644 7e1e92fd458e18f2240fa5e47af87dd378be83ef 1	externo.js
+100644 7ed067c91df937ef76d4641b9b53b1d21c52d61b 2	externo.js
+100644 022a064a5ea73463c417be56b4e3279fb1337ee4 3	externo.js
+
+Auto-merging externo.js
+CONFLICT (content): Merge conflict in externo.js
+6b9c0c9 6b9c0c9c20068d0d2e88ef1b19021d774e7af05d saída=0
+3b7afeec37c30af124145144ec2880f76151f517
