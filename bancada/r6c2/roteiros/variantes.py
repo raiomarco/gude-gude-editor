@@ -49,7 +49,11 @@ sem_snapshot = trocar(sem_snapshot, "const sim = criarSimulacaoDoTeste(RAPIER, t
 sem_snapshot = trocar(sem_snapshot, "lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], quantas, prepararPista(teste.pista))",
                       "lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], quantas)")
 sem_reuso = trocar(sem_snapshot, "chave !== null && montada?.chave === chave ? montada.analise : montarPista", "montarPista")
-fisica_base = f0 + """
+# A montagem ainda importa a grade de paredes da candidata. Mantém essa API
+# e devolve à base o restante da física que a fita chama diretamente.
+grade = trecho(f, "function guardarNaGrade(", "export function direcoesDaPista(")
+grade += trecho(f, "export function gradeDeParedes(", "function pontasDasParedes(")
+fisica_base = f0 + "\n" + grade + """
 export const DURACAO_DO_CLARAO_DO_CHOQUE = 0.35;
 export const criarSimulacaoDoTeste = criarSimulacao;
 export function limparMundoVazioDoTeste() {}

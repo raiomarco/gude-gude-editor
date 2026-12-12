@@ -17,6 +17,10 @@ case $etapa in
     export R6C2_PREFIXO=1 R6C2_LOTE=2 R6C2_TOMADAS=30
     f73 > "$t/dados/concorrencia.jsonl" 2> "$t/dados/concorrencia.err"
     ;;
+  ladrilhos)
+    export R6C2_PREFIXO=1 R6C2_LOTE=2 R6C2_TOMADAS=30 R6C2_LADRILHOS=1
+    f73 > "$t/dados/ladrilhos.jsonl" 2> "$t/dados/ladrilhos.err"
+    ;;
   captura-controle)
     export R6C2_PREFIXO=1 R6C2_LADOS=v27 R6C2_TOMADAS=1 F73_CAPTURAR=0
     f73 > "$t/dados/captura-controle.jsonl" 2> "$t/dados/captura-controle.err"
@@ -26,6 +30,7 @@ case $etapa in
     export R6C2_LADOS=extra
     falhou=0
     while IFS=$'\t' read -r grupo sha _; do
+      if [[ $# -gt 0 && $grupo != "$1" ]]; then continue; fi
       export F73_COMPARAR=$sha
       echo "$(date -Is) $grupo $sha"
       f73 > "$t/dados/var-$grupo.jsonl" 2> "$t/dados/var-$grupo.err" || {

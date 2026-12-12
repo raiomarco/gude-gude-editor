@@ -1,0 +1,36 @@
+18.33 18.40 17.14 9/6774 1531692
+Running as unit: gude-r6c2-bissecao.service
+18.33 18.40 17.14 16/6761 1531704
+2026-12-12T07:56:00-03:00 piso-path2d f675e0a010d152f6e0d702fc65b301606bbecf98
+2026-12-12T07:56:23-03:00 plataforma f90ad53c67020f4d3348d9a3128bcab462cda003
+2026-12-12T07:56:43-03:00 sonda-raster 3f397ad839b3549670d825fcfa7774c3a50d10ce
+2026-12-12T07:57:03-03:00 cobertura-forcada f63faf51b20f411c946b7fbe5dbcd179ee0ebc65
+2026-12-12T07:57:37-03:00 desenho 5e2fc10464a12bb559e41b4e2b7ad81808462118
+2026-12-12T07:57:56-03:00 externo bf1c957934bb4e40871e0a3e93a0f2bbf1a213ad
+2026-12-12T07:58:16-03:00 desenho-externo 1f2f88b8e42462177f9aa8ef5cb7a03abcb267d7
+2026-12-12T07:58:39-03:00 atlas a41b6116a4eaab699cd4fb7b3079d83cfd05b8a8
+2026-12-12T07:59:01-03:00 miniaturas 252b310dc7bbcd27737905680d8c4544c63a646d
+2026-12-12T07:59:15-03:00 texturas 100e66a509d155facd6b9fc9f5314c008b6978bc
+2026-12-12T07:59:37-03:00 cenario 721e7c02720b4024a71884112aac9b5eb809f2ed
+2026-12-12T07:59:57-03:00 postes 599b1c495213ecc07e3e5cae34d26d504ea4293d
+2026-12-12T08:00:15-03:00 ocioso 384ab1b5f4ccaf96d4237122816bf64194386357
+2026-12-12T08:00:34-03:00 snapshot-checkpoints 310cf365588fb5a52d74dd6e84b1ef5f514c27a6
+2026-12-12T08:00:53-03:00 montagem-snapshot-ocioso 3c2102e5184349a515765e5f20c6b36babf6bc68
+2026-12-12T08:01:15-03:00 rapier 5b11ba70b25435bb994fc4e8539fe44d052fa076
+2026-12-12T08:01:36-03:00 fisica 095ca3e156c1a5f6293ca527fc94a48c31651a44
+Erro na variante fisica
+  [cause]: page.waitForFunction: Timeout 15000ms exceeded.
+      at emPagina (/tmp/gude-r6c2-prova/oficial/3d/medir.mjs:200:22)
+      at async isolar (/tmp/gude-r6c2-prova/oficial/3d/medir.mjs:377:26)
+      at async file:///tmp/gude-r6c2-prova/oficial/3d/medir.mjs:489:7 {
+    log: [],
+    name: 'TimeoutError'
+  }
+}
+
+Node.js v26.15.0
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 6min 10.348s
+             CPU time consumed: 27.439s
+                   Memory peak: 349.9M (swap: 0B)

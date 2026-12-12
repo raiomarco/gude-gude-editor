@@ -31,6 +31,7 @@ s = trocar(s, '    res.setHeader("Content-Type", tipos[arquivo.split', '''    if
     }
     res.setHeader("Content-Type", tipos[arquivo.split''')
 s = trocar(s, '      capturar: process.env.F73_CAPTURAR', '''      limitePrefixo: process.env.R6C2_PREFIXO === "1" ? 1 : undefined,
+      observarLadrilhos: process.env.R6C2_LADRILHOS === "1",
       hashPrimeiro: process.env.R6C2_ISOLAR === "1" ?
         "0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9" : undefined,
       capturar: process.env.F73_CAPTURAR''')
@@ -68,7 +69,8 @@ s = trocar(s, 'async function revalidar(browser, caso) {', '''async function iso
         const hashes = [t.abertura, ...t.quadros.map(q => q.rgba)];
         const fora = hashes.flatMap((h, j) => j === 0 ? [] : h === hist.ref[j] || h === hist.controle[j] ? [] : [j]);
         emitir({tipo:"isolada", caso, id, ordem:agenda[k], tratamento, hashes, fora,
-          estadoConferido:true, cortes:t.cortes, camera:t.quadros[0].cam, carga:t.carga});
+          estadoConferido:true, cortes:t.cortes, camera:t.quadros[0].cam, carga:t.carga,
+          primeiroDesenho:t.primeiroDesenho});
         encontrouAlvo ||= hashes[1] === "6d60dedfd18bf813bf07f3e52b3128b1698569ec0e718caa89acdceb88cbfd28";
       }
     }
@@ -92,13 +94,31 @@ pos=s.index('\n  } else throw Error', s.index('if (process.env.R6C2_ISOLAR'))
 s=s[:pos]+'\n    }'+s[pos:]
 medir.write_text(s)
 s=pagina.read_text()
-s=trocar(s, 'corteOcupado, dt, capturar })', 'corteOcupado, dt, capturar, limitePrefixo, hashPrimeiro })')
+s=trocar(s, 'corteOcupado, dt, capturar })', 'corteOcupado, dt, capturar, limitePrefixo, hashPrimeiro, observarLadrilhos })')
+s=trocar(s, '  let retrato, quedasAntesDoCorteOcupado, captura, canhao;',
+         '  let retrato, quedasAntesDoCorteOcupado, captura, canhao, primeiroDesenho;')
+s=trocar(s, '    if (quadros.length === capturar) {', '''    if (observarLadrilhos && quadros.length === 0) {
+      const d = teste.desenho;
+      const fontes = [...d.ladrilhos].map(([chave, t]) => [chave, t.canvas, t.cobertura]);
+      const ladrilhos = [];
+      for (const [chave, canvas, cobertura] of fontes) {
+        const c = new OffscreenCanvas(canvas.width, canvas.height).getContext("2d", { willReadFrequently: true });
+        c.drawImage(canvas, 0, 0);
+        const rgba = await hash(c.getImageData(0, 0, canvas.width, canvas.height).data);
+        ladrilhos.push({chave, largura:canvas.width, altura:canvas.height, cobertura, rgba});
+      }
+      primeiroDesenho = {nivel:d.nivelDosLadrilhos, cobertura:d.rasterDeCobertura,
+        atlasParcial:!!d.atlas?.parcial, ladrilhos};
+    }
+    if (quadros.length === capturar) {''')
+s=trocar(s, '  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao };',
+         '  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao, primeiroDesenho };')
 s=trocar(s, '    if (quadros.length === capturar) {',
          '    if (quadros.length === capturar || (quadros.length === 0 && hashPrimeiro && rgba !== hashPrimeiro)) {')
 s=trocar(s, '  for (let i = 0; i < 3; i++) await quadro("porteira", 70);', '''  for (let i = 0; i < 3; i++) {
     await quadro("porteira", 70);
     if (quadros.length === limitePrefixo && quadros[0].rgba === hashPrimeiro) {
-      return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao };
+      return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao, primeiroDesenho };
     }
   }''')
 pagina.write_text(s)

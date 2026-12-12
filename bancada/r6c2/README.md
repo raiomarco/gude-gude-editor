@@ -45,3 +45,31 @@ Em lotes de dois contextos da mesma revisão e com a ordem dos lotes alternada, 
 A comparação das capturas confirmou 11.858 pixels distintos entre a base e `6d60dedf…`, com diferença máxima de 14 por canal. Todos ficam à esquerda de x=504. Em `9bbd1340…`, os 3.393 pixels divergentes ficam à esquerda de x=504 e acima de y=499. Essas bordas correspondem às emendas dos ladrilhos no zoom usado. O passo zero, por si só, não localiza a diferença na porteira. [Frequências](evidencias/concorrencia/frequencias.tsv) · [Fita](evidencias/concorrencia/tomadas.jsonl.gz) · [Diferenças RGBA](evidencias/concorrencia/pixels.tsv) · [Base](evidencias/concorrencia/base.png) · [Quadro histórico reproduzido](evidencias/concorrencia/candidata-6d60dedf.png)
 
 A unidade de concorrência retornou código 1 depois de concluir e gravar as 60 tomadas. O roteiro do shell foi atualizado durante a execução da unidade. A conferência posterior validou as 30 tomadas por revisão, os estados, as seis fitas completas e o SHA-256 RGBA das duas capturas. [Saída da unidade](evidencias/concorrencia/unidade.log)
+
+## Bisseção por grupos
+
+Cada variante deriva de `5299be8` e recebeu dez tomadas em lotes de dois contextos da mesma revisão. As aberturas e o primeiro quadro com porteira seguem a fita histórica. Cada divergência segue pelos 75 quadros. O controle com concorrência da seção anterior fornece as frequências de `b340a53` e `5299be8` sem reversões.
+
+| Variante | `0f05a1db…` | `6d60dedf…` | `9bbd1340…` | Outros |
+| --- | ---: | ---: | ---: | ---: |
+| piso-path2d · `f675e0a` | 8 | 0 | 2 | 0 |
+| plataforma · `f90ad53` | 8 | 1 | 1 | 0 |
+| sonda-raster · `3f397ad` | 10 | 0 | 0 | 0 |
+| cobertura-forcada · `f63faf5` | 0 | 0 | 0 | 10 |
+| desenho · `5e2fc10` | 10 | 0 | 0 | 0 |
+| externo · `bf1c957` | 10 | 0 | 0 | 0 |
+| desenho-externo · `1f2f88b` | 10 | 0 | 0 | 0 |
+| atlas · `a41b611` | 8 | 0 | 2 | 0 |
+| miniaturas · `252b310` | 10 | 0 | 0 | 0 |
+| texturas · `100e66a` | 7 | 1 | 2 | 0 |
+| cenario · `721e7c0` | 8 | 0 | 2 | 0 |
+| postes · `599b1c4` | 10 | 0 | 0 | 0 |
+| ocioso · `384ab1b` | 7 | 1 | 2 | 0 |
+| snapshot-checkpoints · `310cf36` | 9 | 0 | 1 | 0 |
+| montagem-snapshot-ocioso · `3c2102e` | 8 | 0 | 2 | 0 |
+| rapier · `5b11ba7` | 7 | 0 | 3 | 0 |
+| fisica · `466d42e` | 8 | 1 | 1 | 0 |
+
+A rotina que desenha a porteira está byte a byte igual nas duas revisões. O hash histórico sobreviveu às reversões da plataforma, das texturas, do preparo ocioso e da física. O atlas original e o piso sem Path2D ainda produziram `9bbd1340…`. As amostras com zero ocorrências servem para selecionar os próximos testes. A candidata sem reversões já havia passado 30/30 no isolamento. Forçar o ramo de cobertura na RTX gerou outros hashes e funciona como controle diagnóstico da sonda.
+
+A primeira tentativa de combinar a física original com a montagem otimizada falhou no carregamento por uma exportação ausente. A variante repetida manteve a API de grade de paredes exigida pela montagem e devolveu a simulação e os getters do Rapier à base. A rodada corrigida validou os dez estados e voltou a produzir os dois hashes. [Reversões e SHAs](evidencias/bissecao/variantes.tsv) · [Frequências completas](evidencias/bissecao/frequencias.tsv) · [Erro da primeira variante de física](evidencias/bissecao/fisica-primeira.err)

@@ -1,0 +1,19 @@
+file:///tmp/gude-r6c2-prova/oficial/3d/medir.mjs:203
+        if (tentativa) throw new Error(`O módulo do Testar não inicializou em ${id} (${caso.nome}). ${erros.join(" ")}`, { cause: erro });
+                             ^
+
+Error: O módulo do Testar não inicializou em extra (cima4-normal-1). The requested module './fisica.js' does not provide an export named 'gradeDeParedes'
+    at emPagina (file:///tmp/gude-r6c2-prova/oficial/3d/medir.mjs:203:30)
+    at async Promise.allSettled (index 0)
+    at async isolar (file:///tmp/gude-r6c2-prova/oficial/3d/medir.mjs:377:26)
+    at async file:///tmp/gude-r6c2-prova/oficial/3d/medir.mjs:489:7 {
+  [cause]: page.waitForFunction: Timeout 15000ms exceeded.
+      at emPagina (/tmp/gude-r6c2-prova/oficial/3d/medir.mjs:200:22)
+      at async isolar (/tmp/gude-r6c2-prova/oficial/3d/medir.mjs:377:26)
+      at async file:///tmp/gude-r6c2-prova/oficial/3d/medir.mjs:489:7 {
+    log: [],
+    name: 'TimeoutError'
+  }
+}
+
+Node.js v26.15.0
