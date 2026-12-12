@@ -31,3 +31,17 @@ A janela de teste em Xvfb desenhou com Canvas e raster acelerados na RTX 4090. [
 No PR 10, a redução medida ficou dentro da variação do controle na fita com portal. Os demais recortes ficaram acima do A/A em todos os pares. [Tomadas](evidencias/ganho.jsonl)
 
 O pré-teste da Tudo Caro também conferiu 94 quadros da grade fina em software, DPR 1 e 2 ms, com a previsão do Worker ativa. [Tomadas com previsão](evidencias/preflight-worker-com-previsao.jsonl)
+
+## Imagem
+
+Os quatro perfis da R5 e os 16 perfis da F85 fecharam com zero diferenças RGBA, de estado ou de câmera. Os controles da base deram um único hash por quadro nos perfis concluídos. Os 21.424 quadros abaixo incluem apenas as comparações oficiais com as candidatas.
+
+| PR ou combinação | Fluxo R5 | Seis cortes | Total |
+| --- | ---: | ---: | ---: |
+| 8 · Grade fina | 1.200 | 3.008 | 4.208 |
+| 9 · Preparo | 1.200 | 3.008 | 4.208 |
+| 8 + 9 | 1.200 | 3.008 | 4.208 |
+| 4 · Codificação | 1.424 | 3.008 | 4.432 |
+| 10 · Ímã | 1.360 | 3.008 | 4.368 |
+
+O primeiro ensaio dos seis cortes na RTX foi repetido após corrigir o encerramento da rota do Rapier no Playwright durante as tomadas extras da abertura. A prova final registrou as cinco aberturas da Maratona em cada perfil RTX. [Etapas e retestes](evidencias/etapas.tsv)
