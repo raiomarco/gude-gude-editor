@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-matriz-fisica.service
+23.53 17.29 15.09 10/6362 2339556
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 2min 16.173s
+             CPU time consumed: 15min 50.528s
+                   Memory peak: 2G (swap: 84K)

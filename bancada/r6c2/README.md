@@ -115,3 +115,6 @@ bash "$r/matriz.sh" "$t" fisica recomecar f73 cortes r5 checkpoints arrasto \
   fps tempo-checkpoints tempo-abertura tempo-arrasto
 python3 "$r/conferir-matriz.py" "$t/dados/matriz"
 ```
+### Física
+
+Os motores principal e Worker repetiram os 44 casos e as 6 sondas da base `b340a53`. A sonda de recuo conferiu os marcos 12 e 29 do Worker, os cortes nos passos 17 e 31 e a física até o passo 52. [Assinaturas](evidencias/matriz/fisica.jsonl.gz) · [Recuo](evidencias/matriz/recuo-worker.jsonl.gz)

@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-matriz-recuo-worker.service
+15.64 17.65 15.61 2/6864 2358113
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 275ms
+             CPU time consumed: 517ms
+                   Memory peak: 131.9M (swap: 0B)
