@@ -1,0 +1,1052 @@
+{
+  "provas": {
+    "grade-fina": {
+      "imagem": {
+        "r5-rtx-dpr1.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-rtx-dpr2.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-software-dpr1.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-software-dpr2.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        }
+      },
+      "fisica": {
+        "comuns": 44,
+        "sondas": 6
+      },
+      "checkpoint": {
+        "cima4/bandeira-1": 300,
+        "cima4/bandeira-2": 300,
+        "cima4/bandeira-3": 300,
+        "tudo-caro/bandeira-1": 300,
+        "tudo-caro/bandeira-2": 300,
+        "tudo-caro/bandeira-3": 300
+      }
+    },
+    "preparar-pista": {
+      "imagem": {
+        "r5-rtx-dpr1.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-rtx-dpr2.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-software-dpr1.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-software-dpr2.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        }
+      },
+      "fisica": {
+        "comuns": 44,
+        "sondas": 6
+      },
+      "checkpoint": {
+        "cima4/bandeira-1": 300,
+        "cima4/bandeira-2": 300,
+        "cima4/bandeira-3": 300,
+        "tudo-caro/bandeira-1": 300,
+        "tudo-caro/bandeira-2": 300,
+        "tudo-caro/bandeira-3": 300
+      }
+    },
+    "combinada": {
+      "imagem": {
+        "r5-rtx-dpr1.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-rtx-dpr2.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-software-dpr1.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-software-dpr2.jsonl": {
+          "casos": 10,
+          "quadros": 300,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        }
+      },
+      "fisica": {
+        "comuns": 44,
+        "sondas": 6
+      },
+      "checkpoint": {
+        "cima4/bandeira-1": 300,
+        "cima4/bandeira-2": 300,
+        "cima4/bandeira-3": 300,
+        "tudo-caro/bandeira-1": 300,
+        "tudo-caro/bandeira-2": 300,
+        "tudo-caro/bandeira-3": 300
+      }
+    },
+    "codificar": {
+      "imagem": {
+        "r5-rtx-dpr1.jsonl": {
+          "casos": 16,
+          "quadros": 356,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-rtx-dpr2.jsonl": {
+          "casos": 16,
+          "quadros": 356,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-software-dpr1.jsonl": {
+          "casos": 16,
+          "quadros": 356,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-software-dpr2.jsonl": {
+          "casos": 16,
+          "quadros": 356,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        }
+      },
+      "fisica": {
+        "comuns": 44,
+        "sondas": 6
+      },
+      "checkpoint": {
+        "cima4/bandeira-1": 300,
+        "cima4/bandeira-2": 300,
+        "cima4/bandeira-3": 300,
+        "tudo-caro/bandeira-1": 300,
+        "tudo-caro/bandeira-2": 300,
+        "tudo-caro/bandeira-3": 300
+      }
+    },
+    "ima-editor": {
+      "imagem": {
+        "r5-rtx-dpr1.jsonl": {
+          "casos": 12,
+          "quadros": 340,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-rtx-dpr2.jsonl": {
+          "casos": 12,
+          "quadros": 340,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-software-dpr1.jsonl": {
+          "casos": 12,
+          "quadros": 340,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "r5-software-dpr2.jsonl": {
+          "casos": 12,
+          "quadros": 340,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr1-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-rtx-dpr2-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr1-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-2ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-2ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-9ms-w0.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        },
+        "seis-cortes-software-dpr2-9ms-w1.jsonl": {
+          "casos": 2,
+          "quadros": 188,
+          "rgba": 0,
+          "estados": 0,
+          "variantes": 0
+        }
+      },
+      "fisica": {
+        "comuns": 44,
+        "sondas": 6
+      },
+      "checkpoint": {
+        "cima4/bandeira-1": 300,
+        "cima4/bandeira-2": 300,
+        "cima4/bandeira-3": 300,
+        "tudo-caro/bandeira-1": 300,
+        "tudo-caro/bandeira-2": 300,
+        "tudo-caro/bandeira-3": 300
+      }
+    }
+  },
+  "ganho": {
+    "grade-fina": {
+      "cima4": {
+        "base": 3009.4000000059605,
+        "candidata": 203.8999999910593,
+        "aa": 88.20000000298023,
+        "aaPct": 3.414369774035246,
+        "reducaoPct": 93.11822954762978,
+        "supera": 3,
+        "pares": [
+          {
+            "par": 1,
+            "A": 3009.4000000059605,
+            "A2": 3049.9000000059605,
+            "B": 207.09999999403954,
+            "aa": 40.5,
+            "delta": 2802.300000011921,
+            "aaPct": 1.3457832125978528,
+            "reducaoPct": 93.11822954762978,
+            "supera": true
+          },
+          {
+            "par": 2,
+            "B": 203.5,
+            "A2": 2760.5,
+            "A": 3166.7999999970198,
+            "aa": 406.29999999701977,
+            "delta": 2963.2999999970198,
+            "aaPct": 12.829986105766139,
+            "reducaoPct": 93.57395478084528,
+            "supera": true
+          },
+          {
+            "par": 3,
+            "A": 2583.2000000029802,
+            "A2": 2671.4000000059605,
+            "B": 203.8999999910593,
+            "aa": 88.20000000298023,
+            "delta": 2379.300000011921,
+            "aaPct": 3.414369774035246,
+            "reducaoPct": 92.10668937787148,
+            "supera": true
+          }
+        ]
+      },
+      "tudo-caro": {
+        "base": 3088.9000000059605,
+        "candidata": 258.09999999403954,
+        "aa": 88.5,
+        "aaPct": 2.865097607557034,
+        "reducaoPct": 91.6442746610916,
+        "supera": 3,
+        "pares": [
+          {
+            "par": 1,
+            "A": 3290.1000000089407,
+            "A2": 4061,
+            "B": 306.40000000596046,
+            "aa": 770.8999999910593,
+            "delta": 2983.7000000029802,
+            "aaPct": 23.430898756541275,
+            "reducaoPct": 90.6872131544595,
+            "supera": true
+          },
+          {
+            "par": 2,
+            "B": 258.09999999403954,
+            "A2": 3000.4000000059605,
+            "A": 3088.9000000059605,
+            "aa": 88.5,
+            "delta": 2830.800000011921,
+            "aaPct": 2.865097607557034,
+            "reducaoPct": 91.6442746610916,
+            "supera": true
+          },
+          {
+            "par": 3,
+            "A": 2696.9000000059605,
+            "A2": 2669.9000000059605,
+            "B": 188.59999999403954,
+            "aa": 27,
+            "delta": 2508.300000011921,
+            "aaPct": 1.001149467905385,
+            "reducaoPct": 93.0067855688523,
+            "supera": true
+          }
+        ]
+      }
+    },
+    "preparar-pista": {
+      "cima4": {
+        "base": 2684,
+        "candidata": 34.80000001192093,
+        "aa": 75.40000000596046,
+        "aaPct": 2.865939412588454,
+        "reducaoPct": 98.71460506706408,
+        "supera": 3,
+        "pares": [
+          {
+            "par": 1,
+            "A": 2684,
+            "A2": 2669.4000000059605,
+            "B": 34.5,
+            "aa": 14.599999994039536,
+            "delta": 2649.5,
+            "aaPct": 0.5439642322667487,
+            "reducaoPct": 98.71460506706408,
+            "supera": true
+          },
+          {
+            "par": 2,
+            "B": 34.80000001192093,
+            "A2": 2794.7000000029802,
+            "A": 4508.300000011921,
+            "aa": 1713.6000000089407,
+            "delta": 4473.5,
+            "aaPct": 38.00989286437038,
+            "reducaoPct": 99.2280904107573,
+            "supera": true
+          },
+          {
+            "par": 3,
+            "A": 2630.9000000059605,
+            "A2": 2706.300000011921,
+            "B": 40,
+            "aa": 75.40000000596046,
+            "delta": 2590.9000000059605,
+            "aaPct": 2.865939412588454,
+            "reducaoPct": 98.47960773880006,
+            "supera": true
+          }
+        ]
+      },
+      "tudo-caro": {
+        "base": 2609.7000000029802,
+        "candidata": 45.70000000298023,
+        "aa": 202.40000000596046,
+        "aaPct": 7.755680729805316,
+        "reducaoPct": 98.27566386941224,
+        "supera": 3,
+        "pares": [
+          {
+            "par": 1,
+            "A": 2609.7000000029802,
+            "A2": 2812.1000000089407,
+            "B": 45,
+            "aa": 202.40000000596046,
+            "delta": 2564.7000000029802,
+            "aaPct": 7.755680729805316,
+            "reducaoPct": 98.27566386941224,
+            "supera": true
+          },
+          {
+            "par": 2,
+            "B": 52,
+            "A2": 2830.2999999970198,
+            "A": 2609.5999999940395,
+            "aa": 220.70000000298023,
+            "delta": 2557.5999999940395,
+            "aaPct": 8.457234825394096,
+            "reducaoPct": 98.00735744941298,
+            "supera": true
+          },
+          {
+            "par": 3,
+            "A": 2665.5999999940395,
+            "A2": 2727.7999999970198,
+            "B": 45.70000000298023,
+            "aa": 62.20000000298023,
+            "delta": 2619.8999999910593,
+            "aaPct": 2.333433373466361,
+            "reducaoPct": 98.28556422557465,
+            "supera": true
+          }
+        ]
+      }
+    },
+    "codificar": {
+      "gerar": {
+        "base": 331,
+        "candidata": 40,
+        "aa": 7.5,
+        "aaPct": 2.2658610271903323,
+        "reducaoPct": 88.96247240590871,
+        "supera": 3,
+        "pares": [
+          {
+            "par": 1,
+            "A": 321.20000000298023,
+            "A2": 334.5,
+            "B": 42.900000005960464,
+            "aa": 13.299999997019768,
+            "delta": 278.29999999701977,
+            "aaPct": 4.14072229044096,
+            "reducaoPct": 86.6438356147066,
+            "supera": true
+          },
+          {
+            "par": 2,
+            "B": 40,
+            "A2": 362.09999999403954,
+            "A": 362.3999999910593,
+            "aa": 0.29999999701976776,
+            "delta": 322.3999999910593,
+            "aaPct": 0.08278145613332477,
+            "reducaoPct": 88.96247240590871,
+            "supera": true
+          },
+          {
+            "par": 3,
+            "A": 331,
+            "A2": 323.5,
+            "B": 36.400000005960464,
+            "aa": 7.5,
+            "delta": 294.59999999403954,
+            "aaPct": 2.2658610271903323,
+            "reducaoPct": 89.00302114623551,
+            "supera": true
+          }
+        ]
+      }
+    },
+    "ima-editor": {
+      "peca": {
+        "base": 24.649999998509884,
+        "candidata": 23.849999994039536,
+        "aa": 0.8000000044703484,
+        "aaPct": 3.2454361238081506,
+        "reducaoPct": 3.2454361238081506,
+        "supera": 1,
+        "pares": [
+          {
+            "par": 1,
+            "A": 22.700000002980232,
+            "A2": 25.600000001490116,
+            "B": 25.5,
+            "aa": 2.899999998509884,
+            "delta": -2.7999999970197678,
+            "aaPct": 12.775330388234138,
+            "reducaoPct": -12.334801747366352,
+            "supera": false
+          },
+          {
+            "par": 2,
+            "B": 23.849999994039536,
+            "A2": 25.450000002980232,
+            "A": 24.649999998509884,
+            "aa": 0.8000000044703484,
+            "delta": 0.8000000044703484,
+            "aaPct": 3.2454361238081506,
+            "reducaoPct": 3.2454361238081506,
+            "supera": false
+          },
+          {
+            "par": 3,
+            "A": 25.5,
+            "A2": 25.200000002980232,
+            "B": 23.5,
+            "aa": 0.29999999701976776,
+            "delta": 2,
+            "aaPct": 1.176470576548109,
+            "reducaoPct": 7.8431372549019605,
+            "supera": true
+          }
+        ]
+      }
+    }
+  }
+}

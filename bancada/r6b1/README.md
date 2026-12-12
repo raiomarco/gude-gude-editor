@@ -45,3 +45,15 @@ Os quatro perfis da R5 e os 16 perfis da F85 fecharam com zero diferenças RGBA,
 | 10 · Ímã | 1.360 | 3.008 | 4.368 |
 
 O primeiro ensaio dos seis cortes na RTX foi repetido após corrigir o encerramento da rota do Rapier no Playwright durante as tomadas extras da abertura. A prova final registrou as cinco aberturas da Maratona em cada perfil RTX. [Etapas e retestes](evidencias/etapas.tsv)
+
+## Física e checkpoints
+
+| PR ou combinação | Física | Sondas da v2.95 | Checkpoints de 300 passos |
+| --- | ---: | ---: | ---: |
+| 8 · Grade fina | 44/44 | 6/6 | 6/6 |
+| 9 · Preparo | 44/44 | 6/6 | 6/6 |
+| 8 + 9 | 44/44 | 6/6 | 6/6 |
+| 4 · Codificação | 44/44 | 6/6 | 6/6 |
+| 10 · Ímã | 44/44 | 6/6 | 6/6 |
+
+A combinação usa a árvore `14b023f44a011b3b21e5165360e2cf76ba39a818`, produzida pelo merge-tree. Os seis pares das quatro branches passaram sem conflitos. [Resumo por perfil](evidencias/resumo.json) · [Saídas brutas](evidencias) · [Merge-tree](evidencias/merge-tree.txt)
