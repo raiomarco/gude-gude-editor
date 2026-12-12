@@ -263,3 +263,18 @@ s = trocar(s, 'const imagem = quadro =>', 'const cenaComCores = ({ cena }) => ce
 s = trocar(s, 'anotar({ tipo: "perfil", base: orig,', 'anotar({ tipo: "perfil", coresDaFita: true, base: orig,')
 s = trocar(s, 'emitir: dados => anotar({ caso: campo, ...dados }),', 'emitir: dados => anotar({ caso: campo, coresDaFita, ...dados }),')
 p.write_text(s)
+
+for pasta in (r5, f85):
+    p = pasta / "comparar-imagem.mjs"
+    s = p.read_text()
+    s = trocar(s, "    if (!estados.length && rtx) {", '''    if (ausentes().length || estados.length) {
+      emitir({ tipo: "investigacao", nome, estados, controles, aberturas,
+        ausentes: ausentes().map(i => [i, alvo[i]?.hash, [...(hashes[i] ?? [])]]) });
+    }
+    if (!estados.length && rtx && process.env.R6B3_SONDA_VARIANTES !== "1") {''')
+    p.write_text(s)
+
+p = r5 / "pixels-r6b3.mjs"
+s = p.read_text()
+s = trocar(s, 'worker, intervaloReal: 0', 'worker, intervaloReal: rtx ? Number(process.env.R6B3_INTERVALO_RTX ?? 0) : 0')
+p.write_text(s)
