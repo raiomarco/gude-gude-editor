@@ -1,0 +1,21 @@
+prova	pista	medida	unidade	base	candidata	ganho	a-a	trios-acima-aa
+fps-a-w0	cima4	Quadros por segundo	fps	56.47	59.06	0.54	3.01	0/5
+fps-a-w1	cima4	Quadros por segundo	fps	57.75	58.71	0.70	4.05	1/5
+fps-b-w0	cima4	Quadros por segundo	fps	7.76	11.25	3.49	0.61	4/5
+fps-b-w1	cima4	Quadros por segundo	fps	7.04	16.24	7.74	0.79	5/5
+tempo-checkpoints-a	cima4	bandeira	ms	13649.70	42.60	13587.30	3171.20	5/5
+tempo-checkpoints-a	cima4	recomeçar	ms	13120.50	43.50	13079.90	2357.00	5/5
+tempo-checkpoints-b	cima4	bandeira	ms	12266.35	112.40	12153.95	2289.90	5/5
+tempo-checkpoints-b	cima4	recomeçar	ms	12640.30	112.60	12465.90	1121.10	5/5
+tempo-abertura-a	cima4	Testar até o primeiro quadro após largar	ms	14426.40	272.40	14122.40	3023.30	5/5
+tempo-abertura-a	tudo-caro	Testar até o primeiro quadro após largar	ms	13592.80	256.80	13388.30	2788.60	5/5
+tempo-abertura-a	cima1	Testar até o primeiro quadro após largar	ms	354.15	96.20	249.65	43.10	5/5
+tempo-abertura-b	cima4	Testar até o primeiro quadro após largar	ms	14889.25	779.30	14113.65	978.00	5/5
+tempo-abertura-b	tudo-caro	Testar até o primeiro quadro após largar	ms	15642.65	1020.70	14621.95	2886.50	5/5
+tempo-abertura-b	cima1	Testar até o primeiro quadro após largar	ms	519.70	307.40	187.45	87.70	4/5
+tempo-arrasto-a	canhoes-16	Quadro durante o arrasto	ms	193.00	81.40	111.60	22.65	7/7
+tempo-arrasto-a	canhoes-198	Quadro durante o arrasto	ms	10014.35	744.50	9489.15	839.70	3/3
+tempo-arrasto-a	canhoes-cruzados	Quadro durante o arrasto	ms	11.30	9.55	0.95	1.85	3/7
+tempo-arrasto-b	canhoes-16	Quadro durante o arrasto	ms	106.42	43.95	58.75	9.10	7/7
+tempo-arrasto-b	canhoes-198	Quadro durante o arrasto	ms	8324.95	521.50	7901.45	1614.00	3/3
+tempo-arrasto-b	canhoes-cruzados	Quadro durante o arrasto	ms	11.70	10.35	2.37	2.35	3/7

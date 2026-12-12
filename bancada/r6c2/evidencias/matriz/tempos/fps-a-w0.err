@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-matriz-fps-a-w0.service
+10.11 9.31 11.37 2/6348 131938
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 2min 58.739s
+             CPU time consumed: 8.930s
+                   Memory peak: 155.7M (swap: 6.5M)

@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-matriz-tempo-abertura-b.service
+8.15 11.96 12.54 6/7077 1092672
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 7min 37.185s
+             CPU time consumed: 10.206s
+                   Memory peak: 227.7M (swap: 39.4M)

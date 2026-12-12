@@ -197,3 +197,17 @@ Maratona, 30 bolinhas, 3D, DPR 1. Os dois perfis reduzem a velocidade da CPU da 
 | A | Recomeçar | 13.120,50 | 43,50 | 13.079,90 | 2.357,00 |
 | B | Bandeira | 12.266,35 | 112,40 | 12.153,95 | 2.289,90 |
 | B | Recomeçar | 12.640,30 | 112,60 | 12.465,90 | 1.121,10 |
+
+### Ganhos em janela · Testar e arrasto
+
+A abertura mede do clique em Testar ao primeiro quadro após largar, com 1.000 bolinhas e dois segundos prévios de editor aberto. Os dois perfis usam a CPU da página em 4×. A candidata usa o Worker no Testar. As três pistas superaram o A/A em cinco dos cinco trios, exceto o Circuito Espacial em software, com quatro dos cinco.
+
+| Pista | A base → candidata (ms) | B base → candidata (ms) |
+| --- | ---: | ---: |
+| Maratona | 14.426,40 → 272,40 | 14.889,25 → 779,30 |
+| Tudo Caro | 13.592,80 → 256,80 | 15.642,65 → 1.020,70 |
+| Circuito Espacial | 354,15 → 96,20 | 519,70 → 307,40 |
+
+O quadro de arrasto com 16 canhões caiu de 193,00 para 81,40 ms em A e de 106,42 para 43,95 ms em B (7/7 acima do A/A nos dois). Com 198, caiu de 10.014,35 para 744,50 ms em A e de 8.324,95 para 521,50 ms em B (3/3). Com os canhões cruzados, só 3/7 trios superaram o ruído em cada perfil, sem ganho consistente.
+
+O arquivador rejeitou os campos vazios no fim da tabela de tempos. A conferência dos dez registros substituiu esses campos pela contagem dos 94 trios, sem repetir medições. [Medições pareadas](evidencias/matriz/tempos/a-a.tsv) · [Cobertura dos trios](evidencias/matriz/tempos/cobertura.tsv) · [Conferência da matriz](evidencias/matriz/conferencia.tsv) · [Log do coordenador](evidencias/matriz/matriz.log)

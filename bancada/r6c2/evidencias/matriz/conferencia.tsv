@@ -1,0 +1,49 @@
+prova	casos	esperado	quadros-rgba	fora-do-conjunto	estado
+checkpoints-a	32	32	928	1	Pendente ou reprovada
+arrasto-a-w0	8	8	128	0	OK
+fps-a-w0	15	15	0	0	OK
+f73-a-w0-2	40	40	3300	1	Pendente ou reprovada
+cortes-a-w0-2	6	6	558	0	OK
+r5-a-w0-2-dpr1	15	15	370	0	OK
+r5-a-w0-2-dpr2	15	15	370	0	OK
+f73-a-w0-9	40	40	3300	0	OK
+cortes-a-w0-9	6	6	558	0	OK
+r5-a-w0-9-dpr1	15	15	370	0	OK
+r5-a-w0-9-dpr2	15	15	370	0	OK
+arrasto-a-w1	8	8	128	0	OK
+fps-a-w1	15	15	0	0	OK
+f73-a-w1-2	40	40	3300	0	OK
+cortes-a-w1-2	6	6	558	0	OK
+r5-a-w1-2-dpr1	15	15	370	0	OK
+r5-a-w1-2-dpr2	15	15	370	0	OK
+f73-a-w1-9	40	40	3300	1	Pendente ou reprovada
+cortes-a-w1-9	6	6	558	0	OK
+r5-a-w1-9-dpr1	15	15	370	0	OK
+r5-a-w1-9-dpr2	15	15	370	0	OK
+checkpoints-b	32	32	928	0	OK
+arrasto-b-w0	8	8	128	0	OK
+fps-b-w0	15	15	0	0	OK
+f73-b-w0-2	40	40	3300	0	OK
+cortes-b-w0-2	6	6	558	0	OK
+r5-b-w0-2-dpr1	15	15	370	0	OK
+r5-b-w0-2-dpr2	15	15	370	0	OK
+f73-b-w0-9	40	40	3300	0	OK
+cortes-b-w0-9	6	6	558	0	OK
+r5-b-w0-9-dpr1	15	15	370	0	OK
+r5-b-w0-9-dpr2	15	15	370	0	OK
+arrasto-b-w1	8	8	128	0	OK
+fps-b-w1	15	15	0	0	OK
+f73-b-w1-2	40	40	3300	0	OK
+cortes-b-w1-2	6	6	558	0	OK
+r5-b-w1-2-dpr1	15	15	370	0	OK
+r5-b-w1-2-dpr2	15	15	370	0	OK
+f73-b-w1-9	40	40	3300	0	OK
+cortes-b-w1-9	6	6	558	0	OK
+r5-b-w1-9-dpr1	15	15	370	0	OK
+r5-b-w1-9-dpr2	15	15	370	0	OK
+
+perfil	worker	base-fps	candidata-fps	ganho-fps	a-a-fps	trios-acima-aa
+a	0	56.47	59.06	0.54	3.01	0/5
+a	1	57.75	58.71	0.70	4.05	1/5
+b	0	7.76	11.25	3.49	0.61	4/5
+b	1	7.04	16.24	7.74	0.79	5/5

@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-matriz-tempo-checkpoints-a.service
+9.83 10.59 10.94 3/5740 382005
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 23min 20.792s
+             CPU time consumed: 4.054s
+                   Memory peak: 245.7M (swap: 73M)
