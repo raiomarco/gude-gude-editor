@@ -1,0 +1,9 @@
+perfil	resultado	casos	esperado	quadros-rgba	fora-do-conjunto
+f73-a-w0-2	falhou	40	40	3300	1
+f73-a-w0-9	OK	40	40	3300	0
+f73-a-w1-2	OK	40	40	3300	0
+f73-a-w1-9	falhou	40	40	3300	1
+f73-b-w0-2	OK	40	40	3300	0
+f73-b-w0-9	OK	40	40	3300	0
+f73-b-w1-2	OK	40	40	3300	0
+f73-b-w1-9	OK	40	40	3300	0
