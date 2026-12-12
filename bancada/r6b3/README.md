@@ -10,7 +10,8 @@ Base do Felps `b340a533a79563364de8735aaa85bf66395daf67`. Cada porte tem a base 
 
 ## Provas dirigidas
 
-- O motor síncrono repetiu os 44 casos e as seis sondas. Os três portes têm blobs idênticos à base em física, montagem da pista e Rapier. A rodada síncrona executou uma vez o conjunto de blobs compartilhado. [Física](evidencias/fisica13.log) · [Identidade dos blobs](evidencias/identidade-fisica.tsv)
+- Os motores síncrono e A4 repetiram 44/44 casos e 6/6 sondas cada. Os três portes têm blobs idênticos à base em física, montagem da pista e Rapier. A rodada síncrona executou uma vez o conjunto de blobs compartilhado. [Síncrono](evidencias/fisica13.log) · [Worker](evidencias/fisica-worker.log) · [Identidade dos blobs](evidencias/identidade-fisica.tsv)
+- As seis bandeiras da Maratona e Tudo Caro repetiram as posições de largada e 300 passos por bandeira. A comparação usa `Object.is` em cada estado, com e sem Worker. [Síncrono](evidencias/checkpoint-sincrono.log) · [Worker](evidencias/checkpoint-worker.log)
 - Na janela Xvfb, Chromium 159 confirmou Canvas 2D e raster acelerados em `ANGLE (NVIDIA, Vulkan …)` na RTX 4090 Laptop. O controle em software confirmou SwiftShader e raster de Canvas em CPU. [RTX](evidencias/gpu.log)
 - O PR 13 produziu hashes iguais à base nos dois controles repetidos de cartão e miniatura para cada versão. A mesma lista de blocos passou pelo cache na ordem 2.9, 2.95, 2.9, 2.95. O comprimento até a linha azul mudou de 136,5 para 710 px e os hashes mudaram junto. [RTX](evidencias/miniaturas-rtx.log) · [Software](evidencias/miniaturas-software.log)
 - O PR 16 passou nos 14 diagnósticos, repetidos na base para confirmar a diferença esperada. Recomeçar durante a carga montou um mundo na candidata e dois na base. O teste induziu, entre outras falhas, Canvas ausente, contexto perdido, indisponibilidade de Wasm, falha de rede e falha de 3D. [Diagnósticos](evidencias/diagnosticos.log)
@@ -25,3 +26,12 @@ Nos seis cortes, a fita injeta a ação sintética no Worker do produto. Quando 
 ## Merge-tree
 
 Dos 55 pares das onze `v295/*`, 53 combinaram diretamente. As duas sobreposições em `externo.js` envolvem `diagnostico-testar` com `reuso-editor` e `worker-testar-a4`. Para os ensaios com diagnóstico e Worker, uma árvore temporária resolve o agendamento dos quadros, o cancelamento por rodada, os avisos e o retorno a 2D. [Merge-tree](evidencias/merge-tree.txt) · [Resolução da árvore de prova](roteiros/unir-diagnostico.py)
+
+
+## Fitas de janela
+
+A R5 e a F85 comparam RGBA, câmera efetiva e estado nos dois rasters, DPR 1 e 2, 2 e 9 ms. A base roda o motor síncrono e cada candidata alterna entre o motor síncrono e o Worker conforme o perfil. A fita da reabertura passa uma cópia nova da definição. Os controles RTX repetem pelo menos cinco aberturas e aplicam o conjunto de hashes da base em cada quadro.
+
+As cenas diretas de portal, funil e troca de arte bypassavam a atribuição das skins do Testar. A primeira rodada com Worker encontrou 13 diferenças ligadas a essa diferença de entrada. As fitas agora atribuem as mesmas skins dos dois lados. O reteste confirmou 92 quadros idênticos, incluindo os que divergiam. [Reteste](evidencias/r5-reteste-cores.log)
+
+A pista adicional do A4 tem 200 bolinhas, portal em S, bumper da v2.95 e uma reta de 900 px. O primeiro preflight pediu 1.000 lugares em uma pista com capacidade de 352 na sonda. Com 200, a fita igualou os 94 quadros que incluem os seis cortes, no SwiftShader, DPR 1 e 2 ms. Os perfis da Maratona e Tudo Caro usam 1.000. [Seis cortes na pista v2.95](evidencias/seis-preflight-v295.log)
