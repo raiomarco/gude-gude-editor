@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-abertura-ordem-consultas.service
+16.99 18.15 17.03 10/6744 2898848
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 38.828s
+             CPU time consumed: 39.514s
+                   Memory peak: 293.6M (swap: 8K)

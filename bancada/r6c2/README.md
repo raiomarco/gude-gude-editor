@@ -282,3 +282,15 @@ A sonda da API Canvas registrou 50.077 eventos na base e 50.081 na candidata at�
 ### Abertura · reversão da ordem dos caminhos
 
 Sob carga leve com quatro contextos, a candidata intacta produziu `f983f813…` em 293/300 tomadas e `ff4d4710…` em 7/300. Ambas as variantes já estavam no conjunto da base. Na reversão `b68853f`, que põe os caminhos depois do fundo, o hash histórico `1709cc59…` reapareceu na tomada 235. A fita inteira coincidiu com a ocorrência da candidata na matriz. As outras 299 tomadas deram 298 ocorrências de `f983f813…` e uma de `ff4d4710…`. Essa troca isolada não elimina o desvio. A sonda usa a mesma construção da geometria em todas as versões, sem alterar zoom ou dimensões. [PNG da reversão](evidencias/desvios/ordem-1709cc59.png) · [Registros](evidencias/desvios/diag-abertura-ordem.jsonl.gz)
+
+### Abertura · consultas do contexto
+
+| Grupo em quatro contextos sob carga leve | `f983f813…` | `ff4d4710…` | `1709cc59…` |
+| --- | ---: | ---: | ---: |
+| Base `b340a53` | 297 | 3 | 0 |
+| Candidata `5299be8` | 293 | 7 | 0 |
+| Ordem do fundo restaurada `b68853f` | 298 | 1 | 1 |
+| Sem as quatro consultas extras `f4377b2` | 296 | 3 | 1 |
+| As duas reversões juntas `9a5502e` | 296 | 4 | 0 |
+
+As reversões isoladas produziram o mesmo PNG de `1709cc59…`. A combinação teve zero ocorrências, assim como a candidata intacta nessa série. Isso não identifica uma correção. As variantes que desativam a detecção de contexto perdido são apenas sondas. [Reversões](evidencias/desvios/ordem.tsv) · [Frequências](evidencias/desvios/frequencias.tsv)
