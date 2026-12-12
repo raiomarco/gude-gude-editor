@@ -1,16 +1,1 @@
-19.46 16.69 12.43 11/6967 3996797
-node:internal/modules/run_main:111
-    triggerUncaughtException(
-    ^
-
-page.evaluate: ReferenceError: motorDaFita is not defined
-    at provarDesenho (eval at evaluate (:311:30), <anonymous>:7:19)
-    at async <anonymous>:337:30
-    at tomar (/tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/pixels-r6b3.mjs:288:32)
-    at async tomar (/tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/pixels-r6b3.mjs:373:29)
-    at async compararImagem (/tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/comparar-imagem.mjs:4:16)
-    at async file:///tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/pixels-r6b3.mjs:367:7 {
-  log: []
-}
-
-Node.js v26.15.0
+9.29 14.30 12.73 9/5917 4061064
