@@ -233,3 +233,23 @@ s = trocar(s, '    if (!candidatas.some(n => !bloqueadas.has(n))) continue;', ''
     if (!restantes.some(n => !bloqueadas.has(n))) continue;''')
 s = trocar(s, '        nomes: candidatas,', '        nomes: restantes,')
 p.write_text(s)
+
+p = r5 / "pixels-r6b3.mjs"
+s = p.read_text()
+s = trocar(s, '      resultado = await pagina.evaluate(provarV295, { caso: gesto, worker, dpr });',
+    '''      resultado = await pagina.evaluate(provarV295, { caso: gesto, worker, dpr });
+      anotar({ tipo: "sonda-v295", id, motorWorker: worker, sonda: gesto,
+        partes: resultado.filter(q => q.passo === 3 || q.passo === 4).flatMap(q => q.partes ? [q.partes] : []),
+        velocidadesX: resultado.flatMap(q => q.velocidadeX === undefined ? [] : [[q.passo, q.velocidadeX]]),
+        portal: resultado.filter(q => q.portal).map(q => [q.passo, q.azul, q.portal]) });''')
+p.write_text(s)
+
+p = f85 / "pagina-f85.mjs"
+s = p.read_text()
+s = trocar(s, '  if (espalhar) f69.lugares = p => Q.lugaresEspalhados(F, p, 1000);',
+    '''  const quantas = pista === "portal-bumper-v295" ? 200 : 1000;
+  if (espalhar) f69.lugares = p => Q.lugaresEspalhados(F, p, quantas);''')
+s = trocar(s, '$("teste-quantas").value = 1000;', '$("teste-quantas").value = quantas;')
+s = trocar(s, 'teste.sim.bolinhas.length !== 1000', 'teste.sim.bolinhas.length !== quantas')
+s = trocar(s, 'B.montarPista(definicao, { quantas: 1000 })', 'B.montarPista(definicao, { quantas })')
+p.write_text(s)

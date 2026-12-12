@@ -28,7 +28,13 @@ for grupo in "$@"; do
       ;;
     ganho)
       for perfil in rtx software; do
-        executar "ganho-$perfil" bash "$R/navegador.sh" "$t" tempo "$perfil" 1
+        alvos=()
+        for alvo in desenho-cache worker-testar-a4; do
+          if [[ ! -e $t/bloqueadas ]] || ! rg -Fxq "$alvo" "$t/bloqueadas"; then alvos+=("$alvo"); fi
+        done
+        if [[ ${#alvos[@]} = 0 ]]; then continue; fi
+        R6B1_ALVOS=$(IFS=,; printf '%s' "${alvos[*]}")
+        executar "ganho-$perfil" env R6B1_ALVOS="$R6B1_ALVOS" bash "$R/navegador.sh" "$t" tempo "$perfil" 1
       done
       ;;
     *) exit 2 ;;
