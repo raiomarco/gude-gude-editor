@@ -122,3 +122,7 @@ Os motores principal e Worker repetiram os 44 casos e as 6 sondas da base `b340a
 ### Recomeçar
 
 Cada motor repetiu 1.380 reinícios em 23 pistas. Cada pista passou pelos cenários de largada, checkpoint e ajuste. O roteiro comparou o estado inicial e os 300 passos de cada repetição. [Contagens](evidencias/matriz/recomecar.tsv) · [Registros](evidencias/matriz/recomecar.jsonl.gz)
+
+### F73 · RTX, 2 ms e motor principal
+
+A F73 aprovou 39 dos 40 cenários. Na Maratona com cortes, em 1.920 × 1.080 e DPR 2, a primeira abertura da candidata produziu `1709cc59…`. As cinco aberturas iniciais e as 300 tomadas extras da base produziram `f983f813…`. Os 3.300 quadros após as aberturas coincidiram com o conjunto da base, com câmera, poses e física conferidas. A divergência na abertura reprova este perfil, e a matriz prossegue para completar a cobertura pedida. [Resultado](evidencias/matriz/f73/a-w0-2-resultado.json) · [Frequências](evidencias/matriz/f73/a-w0-2-variantes.tsv) · [Registros](evidencias/matriz/f73/f73-a-w0-2.jsonl.gz)

@@ -1,0 +1,21 @@
+{
+  "perfil": "rtx",
+  "base": "b340a533a79563364de8735aaa85bf66395daf67",
+  "candidata": "5299be87ce43086fd786c780f135676cb8c8be94",
+  "casos": 40,
+  "casosAprovados": 39,
+  "quadrosAposAbertura": 3300,
+  "caso": {
+    "pista": "cima4",
+    "queda": true,
+    "dpr": 2,
+    "nome": "cima4-queda-2",
+    "w": 1920,
+    "h": 1080
+  },
+  "aberturaCandidata": "1709cc591bc798618b006f49b2d605bdbe725fd122756c96534ba6cd0f15f288",
+  "frequenciasBase": {
+    "f983f813a5bbfa52a854681c0839c07d2c1bef25883d466941920ee476e12bb0": 305
+  },
+  "extrasDaBase": 300
+}
