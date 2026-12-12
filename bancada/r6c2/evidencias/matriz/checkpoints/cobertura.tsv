@@ -1,0 +1,3 @@
+perfil	resultado	casos	esperado	quadros-rgba	fora-do-conjunto
+checkpoints-a	falhou	32	32	928	1
+checkpoints-b	OK	32	32	928	0

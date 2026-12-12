@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-matriz-checkpoints-a.service
+20.96 18.55 14.26 8/7449 3745050
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 26min 9.870s
+             CPU time consumed: 1min 5.289s
+                   Memory peak: 330.2M (swap: 63.8M)
