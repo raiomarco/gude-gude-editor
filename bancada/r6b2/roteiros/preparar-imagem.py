@@ -15,6 +15,9 @@ def trocar(texto, velho, novo):
 
 pixels = (r5 / "pixels-r6b1.mjs").read_text()
 pixels = 'import { abrirEMontar, medirMaratona, provarJogo } from "./janela-r6b2.mjs";\n' + pixels
+pixels = trocar(pixels, '''      "fase, i, ...amostra, rgba,", "fase, i, ...amostra, camera: { ...window.f46.camera }, rgba,")).toString("base64"));''',
+    '''      "fase, i, ...amostra, rgba,", "fase, i, ...amostra, camera: { ...window.f46.camera }, rgba,")
+    .replace("aoTestar(definicao, () => {})", "aoTestar(structuredClone(definicao), () => {})")).toString("base64"));''')
 pixels = trocar(pixels, 'const orig = execFileSync("git", ["rev-parse", "b340a53"], { encoding: "utf8" }).trim();', '''
 const comWorker = process.env.R6B1_WORKER === "1";
 const orig = process.env.R6B1_BASE;
