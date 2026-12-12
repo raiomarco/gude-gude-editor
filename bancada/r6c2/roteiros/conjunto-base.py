@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import sys
 
-origem, referencia = map(Path, sys.argv[1:])
+origem, referencia, *perturbacoes = map(Path, sys.argv[1:])
 historico = json.loads(referencia.read_text())
 alvo = "6d60dedfd18bf813bf07f3e52b3128b1698569ec0e718caa89acdceb88cbfd28"
 registro = [json.loads(linha) for linha in origem.read_text().splitlines()]
@@ -28,11 +28,25 @@ for tomada in candidata:
     desenho = tomada["primeiroDesenho"]
     assert desenho["nivel"] == -6 and desenho["cobertura"] is False
     assert tuple((d["chave"], d["rgba"]) for d in desenho["ladrilhos"]) in fontes[tomada["hashes"][1]]
+extras = []
+for caminho in perturbacoes:
+    registros = [json.loads(linha) for linha in caminho.read_text().splitlines()]
+    assert registros[0]["base"] == registro[0]["base"] and registros[-1]["tipo"] == "rede", caminho
+    serie = [d for d in registros if d["tipo"] == "isolada"]
+    assert 30 <= len(serie) <= 300, caminho
+    assert len({d["ordem"] for d in serie}) == len(serie), caminho
+    assert all(d["caso"] == historico["caso"] and d["id"] == "v27" and d["estadoConferido"] for d in serie)
+    for tomada in serie:
+        for i, sha in enumerate(tomada["hashes"]):
+            imagens[i][sha] += 1
+    extras.append({"tratamento": serie[0]["tratamento"], "tomadas": len(serie)})
+
 print(json.dumps({
     "base": registro[0]["base"], "caso": historico["caso"],
     "perfil": "rtx", "worker": 0, "custo": 2,
     "estados": historico["estados"],
-    "cortes": historico["cortes"], "tomadasBase": len(base),
+    "cortes": historico["cortes"], "tomadasBase": len(base) + sum(e["tomadas"] for e in extras),
+    "tomadasBaseLadrilhos": len(base), "perturbacoes": extras,
     "tomadasCandidata": len(candidata),
     "frequencias": [imagens[i] for i in range(76)],
     "ladrilhosPorImagem": {sha: dict(next(iter(conj))) for sha, conj in fontes.items() if len(conj) == 1},

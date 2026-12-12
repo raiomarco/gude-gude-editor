@@ -1,0 +1,8 @@
+8.69 11.40 13.98 12/5929 1821968
+Running as unit: gude-r6c2-perturbacao-rede40.service
+8.69 11.40 13.98 9/5873 1821991
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 11min 10.099s
+             CPU time consumed: 18.209s
+                   Memory peak: 220M (swap: 39M)

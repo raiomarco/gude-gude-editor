@@ -100,3 +100,9 @@ bash "$r/matriz.sh" "$t" fisica recomecar f73 cortes r5 checkpoints arrasto \
   fps tempo-checkpoints tempo-abertura tempo-arrasto
 python3 "$r/conferir-matriz.py" "$t/dados/matriz"
 ```
+
+## Perturbações de tempo
+
+As quatro séries usam a base pura em RTX com o mesmo cenário. Os atrasos entram pelo servidor depois de ler cada subrecurso. O preload injeta no HTML apenas os 12 módulos da base. A carga adicional ocupa um núcleo em 25% de cada janela de 100 ms, com afinidade compartilhada com o Chromium. Cada lote tem até quatro contextos.
+
+Com 40 ms por subrecurso, a base repetiu o hash de referência 297/300 vezes e produziu três variantes, uma delas `9bbd1340…`. O hash histórico `6d60dedf…` teve 0/300 nessa série. O atraso mediano observado foi de 40,20 ms em 5.400 respostas. [Frequências](evidencias/tempo/frequencias.tsv) · [Tomadas](evidencias/tempo/rede40.jsonl.gz) · [Unidade](evidencias/tempo/rede40-unidade.log)
