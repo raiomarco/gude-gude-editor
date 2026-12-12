@@ -154,3 +154,13 @@ python3 "$r/preparar-desvios.py" "$t"
 bash "$t/fila-desvios.sh" "$t" chamadas controles reversoes carga
 python3 "$r/resumir-desvios.py" "$t"
 ~~~
+
+### R5
+
+Os 16 perfis fecharam com 240/240 casos e 5.920/5.920 quadros. Em cada perfil, os 370 hashes da candidata coincidiram com os dois controles da base. [Cobertura](evidencias/matriz/r5/cobertura.tsv) · [Variantes](evidencias/matriz/r5/variantes.tsv)
+
+### Circuito Espacial · checkpoint em 3D
+
+Na RTX, a 2 ms, em 1.280 × 720 com DPR 2 e Worker, a candidata deu `4293f1c0…` no quadro 31, o Recomeçar do checkpoint zero. A base deu `8c93400a…` 302 vezes. Coincidiram as poses das 30 bolinhas, o passo zero, o checkpoint e a câmera. Os outros 42 quadros passaram. [Registro do desvio](evidencias/cp31/reprovacao.json)
+
+A F91c encontrou os mesmos hashes na otimizada da v2.9, com diferença de um nível de RGB em 12 pixels da placa da bandeira. O controle histórico tinha Worker dos dois lados. Aqui a base é a v2.95 original, síncrona. Os hashes do controle antigo não entram no conjunto. A reversão sem limpeza tira o clearRect do passo zero no Worker e mantém a limpeza em corrida depois da espera do Worker. A fita de checkpoint confere os 43 quadros de cada tomada.

@@ -1,0 +1,35 @@
+{
+  "tipo": "pixels",
+  "base": "c",
+  "candidata": "d",
+  "id": "cima1",
+  "dpr": 2,
+  "custo": 2,
+  "modo": "3d",
+  "worker": true,
+  "fimDaPista": false,
+  "variantes": [
+    {
+      "quadro": 31,
+      "candidata": "4293f1c01e07ac5651fa86d92f1c8cc452a9a455af6dc3d131ff68f157fa2e09",
+      "frequencias": {
+        "8c93400aa507d894ec7e8484c31cc94e16cc478fee91def475f3e1f9cfa46401": 302
+      }
+    }
+  ],
+  "falta": [
+    30
+  ],
+  "quadros": 43,
+  "quadro31": {
+    "fase": "recomeçar/0",
+    "camera": [
+      1651.859,
+      1738.898,
+      0.48
+    ],
+    "checkpoint": 0,
+    "passos": 0,
+    "rgba": "4293f1c01e07ac5651fa86d92f1c8cc452a9a455af6dc3d131ff68f157fa2e09"
+  }
+}
