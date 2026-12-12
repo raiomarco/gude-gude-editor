@@ -1,0 +1,62 @@
+2026-12-11T23:10:27-03:00 leituras-rapier referencia-b340a53
+IGUAL     cima1/200/60s assinatura bbb2aa2e (ref bbb2aa2e)
+IGUAL     cima1/1000/60s assinatura 745e8ae0 (ref 745e8ae0)
+IGUAL     cima2/200/60s assinatura a96c9cc6 (ref a96c9cc6)
+IGUAL     cima2/1000/60s assinatura 4b289532 (ref 4b289532)
+IGUAL     cima3/200/60s assinatura 80d0257f (ref 80d0257f)
+IGUAL     cima3/1000/60s assinatura c81aca9c (ref c81aca9c)
+IGUAL     cima4/200/60s assinatura 4f58115f (ref 4f58115f)
+IGUAL     cima4/1000/60s assinatura 4dcb358a (ref 4dcb358a)
+OK: tudo idêntico ao original
+2026-12-11T23:11:39-03:00 leituras-rapier referencia-b340a53-extra
+IGUAL     portal-e-encontro/200/25s assinatura b5b4a3d5 (ref b5b4a3d5)
+IGUAL     apocalipse/200/8s assinatura a1f7514e (ref a1f7514e)
+IGUAL     bumper-e-caixa/100/35s assinatura f98b7ff1 (ref f98b7ff1)
+IGUAL     funil-com-pinos/200/90s assinatura 34b657f5 (ref 34b657f5)
+IGUAL     canhoes-cruzados/200/60s assinatura 4e0517b3 (ref 4e0517b3)
+IGUAL     cima3/200/180s assinatura ad76c728 (ref ad76c728)
+IGUAL     cima4/200/180s assinatura 05a6e1d3 (ref 05a6e1d3)
+IGUAL     cima4/30/15s @final assinatura 3b78a00c (ref 3b78a00c)
+IGUAL     pecas-v25/200/90s assinatura fde18936 (ref fde18936)
+OK: tudo idêntico ao original
+2026-12-11T23:14:07-03:00 leituras-rapier referencia-b340a53-estresse
+IGUAL     tudo-caro/200/60s assinatura 1e89e706 (ref 1e89e706)
+IGUAL     tudo-caro/1000/60s assinatura 351f0163 (ref 351f0163)
+IGUAL     longa/200/60s assinatura f47176f8 (ref f47176f8)
+IGUAL     longa/1000/60s assinatura 86f39c41 (ref 86f39c41)
+IGUAL     diagonal/200/60s assinatura bbabc0ec (ref bbabc0ec)
+IGUAL     diagonal/1000/60s assinatura da032c38 (ref da032c38)
+IGUAL     roletas/200/60s assinatura 06bae14c (ref 06bae14c)
+IGUAL     roletas/1000/60s assinatura d46de63c (ref d46de63c)
+IGUAL     funis/200/60s assinatura db615544 (ref db615544)
+IGUAL     funis/1000/60s assinatura 6c439dce (ref 6c439dce)
+OK: tudo idêntico ao original
+2026-12-11T23:17:18-03:00 leituras-rapier referencia-b340a53-queda
+IGUAL     cima1/200 com queda assinatura 1c52a3bf (ref 1c52a3bf)
+IGUAL     cima1/1000 com queda assinatura fa50816f (ref fa50816f)
+IGUAL     cima2/200 com queda assinatura 37cc8136 (ref 37cc8136)
+IGUAL     cima2/1000 com queda assinatura 2b188566 (ref 2b188566)
+IGUAL     cima3/200 com queda assinatura e7f9103f (ref e7f9103f)
+IGUAL     cima3/1000 com queda assinatura c5f6edef (ref c5f6edef)
+IGUAL     cima4/200 com queda assinatura 8f0e2c16 (ref 8f0e2c16)
+IGUAL     cima4/1000 com queda assinatura 6d0c09c6 (ref 6d0c09c6)
+IGUAL     portal-e-encontro/200 com queda assinatura b62da64d (ref b62da64d)
+IGUAL     portal-e-encontro/1000 com queda assinatura a979aa7d (ref a979aa7d)
+IGUAL     canhoes-cruzados/200 com queda assinatura 1df36ad6 (ref 1df36ad6)
+IGUAL     canhoes-cruzados/1000 com queda assinatura f2b9eec3 (ref f2b9eec3)
+IGUAL     funil-com-pinos/200 com queda assinatura 22bd77e1 (ref 22bd77e1)
+IGUAL     funil-com-pinos/1000 com queda assinatura 4964936b (ref 4964936b)
+IGUAL     apocalipse/200 com queda assinatura 39b4d776 (ref 39b4d776)
+IGUAL     apocalipse/1000 com queda assinatura 02648ea6 (ref 02648ea6)
+OK: tudo idêntico ao original
+2026-12-11T23:18:01-03:00 leituras-rapier referencia-b340a53-botao-e-porta
+IGUAL     botao-e-porta/30/20s assinatura ddf801cf (ref ddf801cf)
+OK: tudo idêntico ao original
+2026-12-11T23:18:02-03:00 leituras-rapier referencia-b340a53-v295
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
