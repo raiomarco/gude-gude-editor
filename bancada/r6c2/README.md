@@ -270,3 +270,11 @@ A concorrência com a fita sem queda da Maratona reproduz a combinação de cen�
 [Registros](evidencias/desvios/diag-abertura-contexto.jsonl.gz) · [Conferência das três divergências](evidencias/conjuntos.tsv)
 
 Em mais quatro controles de limpeza, cada variante repetiu `4293f1c0…` em 10/10 e manteve os outros 42 quadros da referência. Foram desligadas, em separado, a limpeza toda do Worker, a limpeza depois da espera em corrida, a limpeza nos checkpoints e a limpeza após a espera nos checkpoints. A comparação com o conjunto confirmado da base aprova esse quadro nas quatro variantes. [Expressões e SHAs](evidencias/cp31/grupos31.tsv)
+
+### Maratona · rede e ordem das chamadas de Canvas
+
+O preload no servidor deu 298/300 de `f983f813…` e 2/300 de `ff4d4710…`. Os atrasos por subrecurso de 40 e 80 ms deram 300/300 de `f983f813…` em cada série. As medianas de atraso observadas foram 40,20 e 80,24 ms. Até esta etapa, o alvo teve 0/1.835 controles de `b340a53`.
+
+A sonda da API Canvas registrou 50.077 eventos na base e 50.081 na candidata até o desenho da abertura, com o mesmo RGBA de referência. As únicas diferenças observadas nesses eventos foram uma segunda consulta a getContext, três consultas isContextLost e a ordem de sete comandos do fundo em relação aos 47.571 eventos de criação e construção do Path2D. A base pinta o fundo antes dos caminhos. A candidata monta os caminhos primeiro. Ao descontar as consultas e recolocar os sete comandos, todos os argumentos e eventos registrados coincidem. A sonda em si muda o tempo de execução e fica fora das frequências.
+
+[Traço da base](evidencias/desvios/canvas-v27.json.gz) · [Traço da candidata](evidencias/desvios/canvas-candidata.json.gz) · [Ambiente e hashes](evidencias/desvios/canvas.jsonl) · [Comparador](roteiros/conferir-canvas.py)
