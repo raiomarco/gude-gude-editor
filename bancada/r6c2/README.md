@@ -88,9 +88,20 @@ Para cada hash da tela, os cinco ladrilhos da base e da candidata tiveram o mesm
 
 O resultado localiza a divergência no conteúdo rasterizado de um ladrilho. A concorrência permitiu observar as mesmas variantes nas duas revisões. A regra da bancada admite esses hashes nos respectivos quadros deste perfil. As reversões e a prova de ladrilho não isolaram uma alteração do produto que exigisse correção. [Conjunto validado](evidencias/ladrilhos/conjunto-base.json) · [Tomadas](evidencias/ladrilhos/tomadas.jsonl.gz) · [PNG da base](evidencias/ladrilhos/base-6d60dedf.png)
 
+## Perturbações de tempo
+
+As quatro séries usam a base pura em RTX com o mesmo cenário. Os atrasos entram pelo servidor depois de ler cada subrecurso. O preload injeta no HTML apenas os 12 módulos da base. A carga adicional ocupa um núcleo em 25% de cada janela de 100 ms, com afinidade compartilhada com o Chromium. Cada lote tem até quatro contextos.
+
+Com 40 ms por subrecurso, a base repetiu o hash de referência 297/300 vezes e produziu três variantes, uma delas `9bbd1340…`. O hash histórico `6d60dedf…` teve 0/300 nessa série. O atraso mediano observado foi de 40,20 ms em 5.400 respostas. [Frequências](evidencias/tempo/frequencias.tsv) · [Tomadas](evidencias/tempo/rede40.jsonl.gz) · [Unidade](evidencias/tempo/rede40-unidade.log)
+
+
+Se faltar um hash em um dos três quadros iniciais da F73, as tomadas extras mantêm os comandos e a leitura até esse quadro e verificam o mesmo estado nesse prefixo. A tomada que encontra o hash em falta segue pela fita completa. Isso conserva a verificação do cenário e permite chegar às 300 tomadas nos casos raros da RTX.
+
 Com 80 ms por subrecurso, a base repetiu o hash de referência 299/300 vezes e produziu `9bbd1340…` uma vez. A mediana observada foi de 80,25 ms. O hash histórico `6d60dedf…` teve 0/300 nessa série. [Tomadas](evidencias/tempo/rede80.jsonl.gz) · [Unidade](evidencias/tempo/rede80-unidade.log)
 
 Com carga leve, a base repetiu `6d60dedf…` na tomada 133, em 136 tomadas validadas. Os 74 quadros seguintes coincidiram com a referência. O PNG RGBA coincidiu byte a byte com o da candidata. A sonda de ladrilhos ficou desligada nessa série. [Tomadas](evidencias/tempo/carga.jsonl.gz) · [Unidade](evidencias/tempo/carga-unidade.log)
+
+Com o preload injetado pelo servidor, a base repetiu `0f05a1db…` em 295/300 tomadas. As cinco restantes produziram `9bbd1340…` três vezes e `86eda7e1…` e `e044b225…` uma vez cada. A série teve 0/300 ocorrências de `6d60dedf…`. O conjunto reúne as 30 tomadas da sonda de ladrilhos e 1.036 tomadas sob as quatro perturbações. [Preload](evidencias/tempo/preload.jsonl.gz) · [Frequências](evidencias/tempo/frequencias.tsv) · [Conjunto da base](evidencias/tempo/conjunto-base.json)
 
 ## Execução da matriz
 
@@ -104,12 +115,3 @@ bash "$r/matriz.sh" "$t" fisica recomecar f73 cortes r5 checkpoints arrasto \
   fps tempo-checkpoints tempo-abertura tempo-arrasto
 python3 "$r/conferir-matriz.py" "$t/dados/matriz"
 ```
-
-## Perturbações de tempo
-
-As quatro séries usam a base pura em RTX com o mesmo cenário. Os atrasos entram pelo servidor depois de ler cada subrecurso. O preload injeta no HTML apenas os 12 módulos da base. A carga adicional ocupa um núcleo em 25% de cada janela de 100 ms, com afinidade compartilhada com o Chromium. Cada lote tem até quatro contextos.
-
-Com 40 ms por subrecurso, a base repetiu o hash de referência 297/300 vezes e produziu três variantes, uma delas `9bbd1340…`. O hash histórico `6d60dedf…` teve 0/300 nessa série. O atraso mediano observado foi de 40,20 ms em 5.400 respostas. [Frequências](evidencias/tempo/frequencias.tsv) · [Tomadas](evidencias/tempo/rede40.jsonl.gz) · [Unidade](evidencias/tempo/rede40-unidade.log)
-
-
-Se faltar um hash em um dos três quadros iniciais da F73, as tomadas extras mantêm os comandos e a leitura até esse quadro e verificam o mesmo estado nesse prefixo. A tomada que encontra o hash em falta segue pela fita completa. Isso conserva a verificação do cenário e permite chegar às 300 tomadas nos casos raros da RTX.

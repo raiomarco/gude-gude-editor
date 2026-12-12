@@ -1,0 +1,8 @@
+24.32 16.52 14.75 6/6177 2331308
+Running as unit: gude-r6c2-contexto.service
+24.32 16.52 14.75 6/6139 2331320
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 50.141s
+             CPU time consumed: 2.088s
+                   Memory peak: 201.7M (swap: 0B)

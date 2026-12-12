@@ -1,0 +1,8 @@
+14.94 16.47 14.48 3/5857 2206788
+Running as unit: gude-r6c2-perturbacao-preload.service
+14.94 16.47 14.48 3/5858 2206801
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 12min 1.835s
+             CPU time consumed: 19.439s
+                   Memory peak: 244.9M (swap: 33.8M)
