@@ -1,0 +1,5 @@
+2026-12-12T05:48:21-03:00
+Pasta de execução removida.
+Unidades, escopos Chromium, janelas Xvfb e linhas de carga da R6b-3 encerrados.
+## feat/port-v295-prs-1
+7973025d851e49d5d2222e79e7627af40d95a543
