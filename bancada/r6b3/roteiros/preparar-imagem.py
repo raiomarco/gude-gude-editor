@@ -278,3 +278,39 @@ p = r5 / "pixels-r6b3.mjs"
 s = p.read_text()
 s = trocar(s, 'worker, intervaloReal: 0', 'worker, intervaloReal: rtx ? Number(process.env.R6B3_INTERVALO_RTX ?? 0) : 0')
 p.write_text(s)
+
+p = r5 / "pixels-r6b3.mjs"
+s = p.read_text()
+s = trocar(s, 'const orig = process.env.R6B1_BASE;', '''const orig = process.env.R6B1_BASE;
+const baseComWorker = process.env.R6B3_CONTROLE_WORKER === "1";
+const limiteF52 = process.env.R6B3_QUADRO_FINAL === undefined ? null : Number(process.env.R6B3_QUADRO_FINAL);''')
+s = trocar(s, 'comWorker && id !== "base";', 'comWorker && (id !== "base" || baseComWorker);')
+s = trocar(s, '.replace("aoTestar(definicao, () => {})", "aoTestar(structuredClone(definicao), () => {})"))',
+    '''.replace("aoTestar(definicao, () => {})", "aoTestar(structuredClone(definicao), () => {})")
+    .replace("debug, intervaloReal })", "debug, intervaloReal, limiteF52 })")
+    .replace("  const quadros = [], passos", "  const fimDaSonda = Symbol();\\n  const quadros = [], passos")
+    .replace("    if (intervaloReal) await", "    if (limiteF52 != null && quadros.length === limiteF52 + 1) throw fimDaSonda;\\n    if (intervaloReal) await")
+    .replace("  await abrir();\\n  const aberta", "  try {\\n  await abrir();\\n  const aberta")
+    .replace("  return { quadros, cortes, esperas:", "  } catch (e) { if (e !== fimDaSonda) throw e; }\\n  return { quadros, cortes, esperas:"))''')
+s = trocar(s, 'worker, intervaloReal: rtx ?', 'worker, limiteF52, intervaloReal: rtx ?')
+s = trocar(s, 'if (worker && caso.queda) assert(fita.cortes', 'if (worker && caso.queda && limiteF52 === null) assert(fita.cortes')
+s = trocar(s, 'anotar({ tipo: "perfil", coresDaFita: true, base: orig,', 'anotar({ tipo: "perfil", coresDaFita: true, base: orig, baseComWorker,')
+s = trocar(s, '  if (etapa === "miniaturas") {', '''  if (process.env.R6B3_AMOSTRAS_BASE) {
+    assert(limiteF52 !== null);
+    const c = grupos.find(caso => caso.cena === "f52" && caso.pista === "cima4");
+    const total = Number(process.env.R6B3_AMOSTRAS_BASE);
+    const alvo = process.env.R6B3_HASH_ALVO;
+    let repetiu = 0;
+    for (let i = 1; i <= total; i++) {
+      const quadros = await tomar("base", c);
+      assert.equal(quadros.length, limiteF52 + 1);
+      const quadro = quadros[limiteF52];
+      if (quadro.rgba === alvo) repetiu++;
+      anotar({ tipo: "controle-quadro", tomada: i, indice: limiteF52,
+        quadro: { ...quadro }, prefixo: quadros.map(q => q.rgba), repetiu });
+    }
+    anotar({ tipo: "variantes-quadro", indice: limiteF52, alvo, tomadas: total, repetiu });
+  }
+  if (etapa === "miniaturas") {''')
+s = trocar(s, '  for (const { nomes, ...caso } of etapa !== "pixel" ? [] : grupos)', '  for (const { nomes, ...caso } of etapa !== "pixel" || process.env.R6B3_AMOSTRAS_BASE ? [] : grupos)')
+p.write_text(s)

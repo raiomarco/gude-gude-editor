@@ -15,6 +15,7 @@ export R5_SCOPE="gude-r6b3-chromium-$$" F73_CPUS=4-11 F73_DPRS="$dpr" F84_CUSTO=
 export F73_SCOPE="$R5_SCOPE" F73_TAMANHOS=1280x720 R5B_CONCORRENCIA=1
 export R6B3_PISTA_V295="$raiz/portal-bumper-v295.json"
 export R6B1_WORKER="$worker" R6B1_BASE=b340a53 R6B1_REFS
+if [[ ${R6B3_CONTROLE_WORKER:-0} = 1 ]]; then R6B1_BASE=$(git rev-parse v295/worker-testar-a4); fi
 IFS=, read -r -a nomes <<< "${R6B1_ALVOS:-desenho-cache,diagnostico-testar,worker-testar-a4}"
 refs=()
 for nome in "${nomes[@]}"; do
