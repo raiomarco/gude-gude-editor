@@ -5,10 +5,16 @@ shift
 carga=~/liderancas/carga.tsv
 id=gude-r6b1-$etapa-$$
 exec 9>"$carga.lock"
-flock -x 9
-cat /proc/loadavg >&2
-awk 'NR == 1 { exit ($1 > 60) }' /proc/loadavg
-awk -F '\t' '$1=="gude" { ocupada=1 } END { exit ocupada }' "$carga"
+while true; do
+  flock -x 9
+  if awk 'NR == 1 { exit ($1 > 60) }' /proc/loadavg &&
+     awk -F '\t' '$1=="gude" { ocupada=1 } END { exit ocupada }' "$carga"; then
+    cat /proc/loadavg >&2
+    break
+  fi
+  flock -u 9
+  sleep 5
+done
 limpar() {
   flock -x 9
   sed -i "/^gude[[:space:]]${id}[[:space:]]/d" "$carga"
