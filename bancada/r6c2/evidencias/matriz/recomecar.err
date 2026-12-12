@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-matriz-recomecar.service
+15.64 17.65 15.61 3/6865 2358150
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6min 2.826s
+             CPU time consumed: 37min 26.957s
+                   Memory peak: 7.8G (swap: 1M)
