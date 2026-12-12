@@ -314,3 +314,15 @@ s = trocar(s, '  if (etapa === "miniaturas") {', '''  if (process.env.R6B3_AMOST
   if (etapa === "miniaturas") {''')
 s = trocar(s, '  for (const { nomes, ...caso } of etapa !== "pixel" ? [] : grupos)', '  for (const { nomes, ...caso } of etapa !== "pixel" || process.env.R6B3_AMOSTRAS_BASE ? [] : grupos)')
 p.write_text(s)
+
+p = r5 / "pixels-r6b3.mjs"
+s = p.read_text()
+s = trocar(s, 'const limiteF52 =', 'const intervaloRTX = rtx ? Number(process.env.R6B3_INTERVALO_RTX ?? 200) : 0;\nconst limiteF52 =')
+s = trocar(s, 'intervaloReal: rtx ? Number(process.env.R6B3_INTERVALO_RTX ?? 0) : 0', 'intervaloReal: intervaloRTX')
+s = trocar(s, 'coresDaFita: true, base: orig, baseComWorker,', 'coresDaFita: true, base: orig, baseComWorker, intervaloRTX,')
+s = trocar(s, '    const coresDaFita = cenaComCores(caso);',
+    '    const coresDaFita = cenaComCores(caso);\n    const intervaloReal = caso.cena === "f52" ? intervaloRTX : undefined;')
+s = trocar(s, '(!coresDaFita || r.coresDaFita) && !r.estados.length', '''(!coresDaFita || r.coresDaFita) &&
+      (caso.cena !== "f52" || (r.intervaloReal ?? 0) === intervaloReal) && !r.estados.length''')
+s = trocar(s, 'anotar({ caso: campo, coresDaFita, ...dados })', 'anotar({ caso: campo, coresDaFita, intervaloReal, ...dados })')
+p.write_text(s)
