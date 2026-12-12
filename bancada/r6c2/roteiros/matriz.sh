@@ -2,7 +2,7 @@
 set -euo pipefail
 t=$1
 shift
-conjunto=$(realpath bancada/r6c2/evidencias/ladrilhos/conjunto-base.json)
+conjunto=$(realpath bancada/r6c2/evidencias/tempo/conjunto-base.json)
 mkdir -p "$t/dados/matriz"
 falhou=0
 

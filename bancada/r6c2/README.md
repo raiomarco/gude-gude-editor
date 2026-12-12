@@ -90,7 +90,7 @@ O resultado localiza a divergência no conteúdo rasterizado de um ladrilho. A c
 
 ## Execução da matriz
 
-O roteiro usa a mesma candidata `5299be8`. O conjunto da observação de ladrilhos entra somente no caso Maratona 911 × 697 da RTX, DPR 1, sem Worker e a 2 ms. O verificador exige o SHA de `b340a53`, a mesma fita de estados e a mesma agenda antes de usar as frequências.
+O roteiro usa a mesma candidata `5299be8`. O conjunto dos ladrilhos e das perturbações entra somente no caso Maratona 911 × 697 da RTX, DPR 1, sem Worker e a 2 ms. O verificador exige o SHA de `b340a53`, a mesma fita de estados e a mesma agenda antes de usar as frequências.
 
 ```bash
 t=/tmp/gude-r6c2-matriz-local
@@ -106,3 +106,7 @@ python3 "$r/conferir-matriz.py" "$t/dados/matriz"
 As quatro séries usam a base pura em RTX com o mesmo cenário. Os atrasos entram pelo servidor depois de ler cada subrecurso. O preload injeta no HTML apenas os 12 módulos da base. A carga adicional ocupa um núcleo em 25% de cada janela de 100 ms, com afinidade compartilhada com o Chromium. Cada lote tem até quatro contextos.
 
 Com 40 ms por subrecurso, a base repetiu o hash de referência 297/300 vezes e produziu três variantes, uma delas `9bbd1340…`. O hash histórico `6d60dedf…` teve 0/300 nessa série. O atraso mediano observado foi de 40,20 ms em 5.400 respostas. [Frequências](evidencias/tempo/frequencias.tsv) · [Tomadas](evidencias/tempo/rede40.jsonl.gz) · [Unidade](evidencias/tempo/rede40-unidade.log)
+
+Com 80 ms por subrecurso, a base repetiu o hash de referência 299/300 vezes e produziu `9bbd1340…` uma vez. A mediana observada foi de 80,25 ms. O hash histórico `6d60dedf…` teve 0/300 nessa série. [Tomadas](evidencias/tempo/rede80.jsonl.gz) · [Unidade](evidencias/tempo/rede80-unidade.log)
+
+Se faltar um hash em um dos três quadros iniciais da F73, as tomadas extras mantêm os comandos e a leitura até esse quadro e verificam o mesmo estado nesse prefixo. A tomada que encontra o hash em falta segue pela fita completa. Isso conserva a verificação do cenário e permite chegar às 300 tomadas nos casos raros da RTX.

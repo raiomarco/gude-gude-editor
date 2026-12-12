@@ -30,8 +30,10 @@ s = trocar(s, '    res.setHeader("Content-Type", tipos[arquivo.split', '''    if
       rede.push(performance.now() - inicio);
     }
     res.setHeader("Content-Type", tipos[arquivo.split''')
+s = trocar(s, 'async function emPagina(browser, id, caso, medir, somenteAbertura = modo === "abertura") {',
+         'async function emPagina(browser, id, caso, medir, somenteAbertura = modo === "abertura", extraInicial) {')
 s = trocar(s, '      capturar: process.env.F73_CAPTURAR', '''      limitePrefixo: process.env.R6C2_PREFIXO === "1" ? 1 : undefined,
-      observarLadrilhos: process.env.R6C2_LADRILHOS === "1",
+      observarLadrilhos: process.env.R6C2_LADRILHOS === "1", extraInicial,
       hashPrimeiro: process.env.R6C2_ISOLAR === "1" ?
         "0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9" : undefined,
       capturar: process.env.F73_CAPTURAR''')
@@ -61,9 +63,19 @@ s = trocar(s, '  const conjuntos = ref.map((h, i) => [h, controle[i]]);', '''  c
           conjuntos[i].push(...Array(n).fill(hash));
         }
       }
-      emitir({tipo:"conjunto-externo", caso, origem:"R6c-2 ladrilhos", tomadas:externo.tomadasBase});
+      emitir({tipo:"conjunto-externo", caso, origem:"R6c-2", tomadas:externo.tomadasBase, perturbacoes:externo.perturbacoes});
     }
   }''')
+s = trocar(s, '    const tomada = await emPagina(browser, "v27", caso, provar);\n    comparar(tomada);', '''    const extraInicial = process.env.R6C2_MATRIZ_COMPLETA === "1" && falta.length &&
+      falta.every(i => i > 0 && i <= 3) ?
+        { limite: Math.max(...falta), alvos: falta.map(i => [i, candidata[i]]) } : undefined;
+    const tomada = await emPagina(browser, "v27", caso, provar, false, extraInicial);
+    if (tomada.quadros.length === a.quadros.length) comparar(tomada);
+    else {
+      assert.equal(tomada.quadros.length, extraInicial?.limite);
+      assert.deepEqual(tomada.cortes, []);
+      assert.deepEqual(estado(tomada), estado(a).slice(0, extraInicial.limite));
+    }''')
 s = trocar(s, '        falhou = true;', '        falhou = process.env.R6C2_MATRIZ_COMPLETA !== "1";')
 s = trocar(s, '  const candidata = hashes(b);', '''  const candidata = hashes(b);
   if (process.env.R6C2_REGISTRAR_CANDIDATA === "1") emitir({tipo:"candidata-antes-dos-extras", caso, candidata});''')
@@ -118,7 +130,7 @@ pos=s.index('\n  } else throw Error', s.index('if (process.env.R6C2_ISOLAR'))
 s=s[:pos]+'\n    }'+s[pos:]
 medir.write_text(s)
 s=pagina.read_text()
-s=trocar(s, 'corteOcupado, dt, capturar })', 'corteOcupado, dt, capturar, limitePrefixo, hashPrimeiro, observarLadrilhos })')
+s=trocar(s, 'corteOcupado, dt, capturar })', 'corteOcupado, dt, capturar, limitePrefixo, hashPrimeiro, observarLadrilhos, extraInicial })')
 s=trocar(s, '  let retrato, quedasAntesDoCorteOcupado, captura, canhao;',
          '  let retrato, quedasAntesDoCorteOcupado, captura, canhao, primeiroDesenho;')
 s=trocar(s, '    if (quadros.length === capturar) {', '''    if (observarLadrilhos && quadros.length === 0) {
@@ -141,7 +153,10 @@ s=trocar(s, '    if (quadros.length === capturar) {',
          '    if (quadros.length === capturar || (quadros.length === 0 && hashPrimeiro && rgba !== hashPrimeiro)) {')
 s=trocar(s, '  for (let i = 0; i < 3; i++) await quadro("porteira", 70);', '''  for (let i = 0; i < 3; i++) {
     await quadro("porteira", 70);
-    if (quadros.length === limitePrefixo && quadros[0].rgba === hashPrimeiro) {
+    const prefixoControle = quadros.length === limitePrefixo && quadros[0].rgba === hashPrimeiro;
+    const prefixoExtra = quadros.length === extraInicial?.limite &&
+      !extraInicial.alvos.some(([j, sha]) => quadros[j - 1].rgba === sha);
+    if (prefixoControle || prefixoExtra) {
       return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao, primeiroDesenho };
     }
   }''')

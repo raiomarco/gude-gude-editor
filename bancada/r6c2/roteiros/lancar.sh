@@ -7,7 +7,7 @@ nome=$etapa
 if [[ $etapa == perturbacao ]]; then nome=$etapa-$1; fi
 ambiente=()
 if [[ $etapa == contexto ]]; then
-  conjunto=$(realpath bancada/r6c2/evidencias/ladrilhos/conjunto-base.json)
+  conjunto=$(realpath bancada/r6c2/evidencias/tempo/conjunto-base.json)
   ambiente+=(--setenv=R6C2_CONJUNTO="$conjunto")
 fi
 cat /proc/loadavg
