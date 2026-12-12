@@ -1,0 +1,8 @@
+braço	modo	commit-ou-árvore
+base	síncrono	b340a533a79563364de8735aaa85bf66395daf67
+desenho-cache	síncrono	ff749e5f3f2961c8b4e4ba65da6e1e37b37c51ec
+diagnostico-testar	síncrono	ac0b1d2545b5f2871e35f909a277b7abd27e5754
+worker-testar-a4	síncrono	6ff4580baf12eae1b41eaf2148612dee12811caa
+desenho-cache	Worker	58a7c88cae2eb779ef442b357a416666042d31b2
+diagnostico-testar	Worker	a0cde9119e3ff1b5474f287de29a95515cc27ea5
+worker-testar-a4	Worker	6ff4580baf12eae1b41eaf2148612dee12811caa
