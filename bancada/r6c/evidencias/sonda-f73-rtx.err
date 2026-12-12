@@ -1,0 +1,7 @@
+Running as unit: gude-r6c-f73-preflight.service
+22.49 24.70 20.29 11/7959 4039704
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 33.516s
+             CPU time consumed: 1.817s
+                   Memory peak: 458.7M (swap: 0B)

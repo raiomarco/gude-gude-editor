@@ -1,0 +1,7 @@
+Running as unit: gude-r6c-cortes-preflight.service
+12.67 18.62 18.78 9/7191 4108134
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 16.208s
+             CPU time consumed: 1.170s
+                   Memory peak: 161.2M (swap: 0B)

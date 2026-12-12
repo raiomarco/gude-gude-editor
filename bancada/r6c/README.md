@@ -25,3 +25,15 @@ As 23 pistas repetiram 20 reinícios em cada cenário de largada, checkpoint e m
 | Worker | 23 | 69 | 1.380 | 434.700/434.700 |
 
 A primeira passagem da fita comparava campos booleanos e ausentes com os valores que o vetor numérico havia convertido. A fita foi corrigida para comparar a mesma representação nos dois lados. O produto permaneceu no mesmo SHA. [Tomadas por cenário](evidencias/recomecar.jsonl) · [Contagem](evidencias/recomecar-resumo.json) · [Diagnóstico da fita](evidencias/recomecar-ajuste-fita.log)
+
+## Sondas de imagem em janela
+
+As tomadas de controle usam b340a53. Quando o modo Worker está ativo, quem usa o Worker é a candidata. Os dois lados recebem as mesmas poses, câmera e entradas. As fitas fixam os custos internos nos ramos de 2 e 9 ms. A RTX, o canvas 2D acelerado e os DPRs foram conferidos dentro das fitas.
+
+| Sonda RTX com Worker | DPR | Custo interno | Resultado |
+| --- | ---: | ---: | --- |
+| F73 · Maratona, 1.280 × 720, sem cortes | 1 | 2 ms | 75/75 quadros e abertura |
+| R5 · portal, funil, abertura e Maratona com cortes | 2 | 2 ms | 85/85 quadros |
+| F85 · pista v2.95 com portal em S, bumper e parede segmentada | 2 | 9 ms | 93/93 quadros, seis cortes e abertura |
+
+As sondas tiveram A/A estável. A matriz completa segue em execução. [F73](evidencias/sonda-f73-rtx.jsonl.gz) · [R5](evidencias/sonda-r5-rtx.jsonl.gz) · [F85](evidencias/sonda-cortes-rtx.jsonl.gz)

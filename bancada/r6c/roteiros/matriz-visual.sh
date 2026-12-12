@@ -6,7 +6,7 @@ rodar() {
   local nome=$1
   shift
   echo "$(date -Is) $nome"
-  systemd-run --user --unit="gude-r6c-$nome" --collect --working-directory="$PWD" --wait --pipe \
+  systemd-run --user --unit="gude-r6c-$nome" --collect --working-directory="$PWD" --setenv=R6C_CONCORRENCIA_F73=2 --wait --pipe \
     bash "$t/carga.sh" "$nome" bash "$t/navegador.sh" "$t" "$@" \
     > "$t/dados/$nome.jsonl" 2> "$t/dados/$nome.err" || {
     codigo=$?

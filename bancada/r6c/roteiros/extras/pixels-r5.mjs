@@ -102,7 +102,8 @@ const servidor = createServer((req, res) => {
     assert(versoes.has(id) && /^[\w./-]+$/.test(nome) && !partes.includes(".."));
     const chave = id + "/" + nome;
     if (!cache.has(chave)) {
-      const dado = nome === "r5-editor.mjs" ? f60 : nome === "r5-porta.json" ? porta :
+      const dado = nome === "pagina.mjs" ? readFileSync(new URL("./pagina.mjs", import.meta.url)) :
+        nome === "r5-editor.mjs" ? f60 : nome === "r5-porta.json" ? porta :
         pistasDeEvento.get(nome) ?? (paginaRef
           ? obter(paginaRef, (id === "base" ? "original/" : "otimizado/") + nome)
           : obter(versoes.get(id), nome));

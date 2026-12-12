@@ -261,6 +261,7 @@ export async function motorDaFita(worker, pista, quantas, F) {
 }
 
 export async function provarEvento({ pista: id, worker, dpr, intervalo }) {
+  const { motorDaFita } = await import("./pagina.mjs");
   const { B, F } = window.f46;
   const D = await import("./desenho.js");
   const def = await fetch("r5-" + id + ".json").then(r => r.json());
@@ -294,6 +295,7 @@ export async function provarEvento({ pista: id, worker, dpr, intervalo }) {
 }
 
 export async function provarDesenho({ worker, dpr, intervalo }) {
+  const { motorDaFita } = await import("./pagina.mjs");
   const { B, F } = window.f46;
   const D = await import("./desenho.js"), A = await import("./arte.js");
   const quadros = [];
