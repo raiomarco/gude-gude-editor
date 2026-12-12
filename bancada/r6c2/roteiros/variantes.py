@@ -39,6 +39,8 @@ miniatura = reverter(d, d0, "const MINIATURAS =", "// BUMPER e CAIXA simples", "
 texturas = trocar(d, trecho(d, "const TEXTURAS_DO_PISO", "// ---------- Caminhos"), "")
 texturas = trocar(texturas, "  prepararTexturas(d, v);", trecho(d0, "  d.texturaDoChao = ", "  d.corDoCenario").rstrip())
 cenario = reverter(d, d0, "    const m = d.rasterDeCobertura ? 2 : 600", "    ctx.restore();", "    ctx.fillStyle = d.arte && d.arte.chao ?")
+plataforma = reverter(d, d0, "function desenharPlataforma(", "// ---------- LADRILHOS")
+piso = trocar(d, "const caminho = caminhoDoPisoDoLadrilho(cacheDoPiso, pisos);", "const caminho = null;")
 postos = reverter(d, d0, "  const [qx, qy]", "  rotores.forEach((r, i) => { if (!r.caiu) comTremor")
 sem_preparo = trocar(e, "  agendarPreparoDoTeste(montagemCompleta);\n", "")
 sem_snapshot = trocar(x, "alturaNoAr, criarSimulacaoDoTeste, largar", "alturaNoAr, criarSimulacao, largar")
@@ -56,10 +58,17 @@ export function prepararPista() {}
 rapier = "rapier2d-compat-0.14.0.es.js"
 grupos = {
     "desenho": {nome_d: d0},
+    "externo": {nome_x: x0},
+    "desenho-externo": {nome_d: d0, nome_x: x0},
+    # No perfil ANGLE/Vulkan a sonda deve devolver false. Esta variante conserva
+    # esse ramo e retira apenas a escrita e a leitura do canvas auxiliar.
+    "sonda-raster": {"raster.js": "export function usaRasterDeCobertura() { return false; }\n"},
     "atlas": {nome_d: atlas},
     "miniaturas": {nome_d: miniatura},
     "texturas": {nome_d: texturas},
     "cenario": {nome_d: cenario},
+    "plataforma": {nome_d: plataforma},
+    "piso-path2d": {nome_d: piso},
     "postes": {nome_d: postos},
     "ocioso": {nome_e: sem_preparo},
     "snapshot-checkpoints": {nome_x: sem_snapshot},

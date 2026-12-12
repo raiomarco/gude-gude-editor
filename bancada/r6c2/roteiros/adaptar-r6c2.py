@@ -19,7 +19,9 @@ const servidor = createServer(async (req, res) => {''')
 s = trocar(s, '        if (["externo.js", "desenho.js"', '''        if (tratamento === "preload" && arquivo === "index.html" && id === "v27") {
           const modulos = ler("3096e50", "index.html").toString().match(/^<link rel="modulepreload" href="[^"]+">$/gm);
           assert.equal(modulos.length, 13);
-          corpo = corpo.toString().replace("</head>", modulos.join("\\n") + "\\n</head>");
+          const modulosDaBase = modulos.filter(link => !link.includes("./raster.js"));
+          assert.equal(modulosDaBase.length, 12);
+          corpo = corpo.toString().replace("</head>", modulosDaBase.join("\\n") + "\\n</head>");
         }
         if (["externo.js", "desenho.js"''')
 s = trocar(s, '    res.setHeader("Content-Type", tipos[arquivo.split', '''    if (atraso && arquivo !== "index.html") {
@@ -29,8 +31,10 @@ s = trocar(s, '    res.setHeader("Content-Type", tipos[arquivo.split', '''    if
     }
     res.setHeader("Content-Type", tipos[arquivo.split''')
 s = trocar(s, '      capturar: process.env.F73_CAPTURAR', '''      limitePrefixo: process.env.R6C2_PREFIXO === "1" ? 1 : undefined,
-      hashAlvo: "6d60dedfd18bf813bf07f3e52b3128b1698569ec0e718caa89acdceb88cbfd28",
+      hashAlvo: process.env.R6C2_ISOLAR === "1" ? "6d60dedfd18bf813bf07f3e52b3128b1698569ec0e718caa89acdceb88cbfd28" : undefined,
       capturar: process.env.F73_CAPTURAR''')
+s = trocar(s, '  const candidata = hashes(b);', '''  const candidata = hashes(b);
+  if (process.env.R6C2_REGISTRAR_CANDIDATA === "1") emitir({tipo:"candidata-antes-dos-extras", caso, candidata});''')
 s = trocar(s, 'async function revalidar(browser, caso) {', '''async function isolar(browser, caso) {
   const hist = JSON.parse(readFileSync(process.env.R6C2_HISTORICO, "utf8"));
   assert.deepEqual(caso, hist.caso);
@@ -40,6 +44,7 @@ s = trocar(s, 'async function revalidar(browser, caso) {', '''async function iso
   assert(Number.isInteger(lote) && lote >= 1 && lote <= 2);
   const ids = (process.env.R6C2_LADOS ?? "v27,candidata").split(",");
   assert(ids.every(id => copias[id]));
+  let encontrouAlvo = false;
   for (let i = 1; i <= total; i += lote) {
     const agenda = Array.from({length: Math.min(lote, total - i + 1)}, (_, k) => i + k);
     const ordens = agenda.map(n => n % 2 ? ids : [...ids].reverse());
@@ -57,9 +62,10 @@ s = trocar(s, 'async function revalidar(browser, caso) {', '''async function iso
         const fora = hashes.flatMap((h, j) => j === 0 ? [] : h === hist.ref[j] || h === hist.controle[j] ? [] : [j]);
         emitir({tipo:"isolada", caso, id:ordens[k][lado], ordem:agenda[k], tratamento, hashes, fora,
           estadoConferido:true, cortes:t.cortes, camera:t.quadros[0].cam, carga:t.carga});
-        if (process.env.R6C2_ATE_ALVO === "1" && hashes[1] === "6d60dedfd18bf813bf07f3e52b3128b1698569ec0e718caa89acdceb88cbfd28") return;
+        encontrouAlvo ||= hashes[1] === "6d60dedfd18bf813bf07f3e52b3128b1698569ec0e718caa89acdceb88cbfd28";
       }
     }
+    if (process.env.R6C2_ATE_ALVO === "1" && encontrouAlvo && agenda.at(-1) >= 30) return;
   }
 }
 
@@ -73,11 +79,15 @@ s = trocar(s, '    const inicio = Number(process.env.F73_INICIO_CASO', '''    if
         mediana:tempos[tempos.length >> 1], maximo:tempos.at(-1)});
     } else {
     const inicio = Number(process.env.F73_INICIO_CASO''')
+s = trocar(s, '    const restantes = casos.slice(inicio - 1);', '''    const limite = process.env.R6C2_CASOS_CONTEXTUAIS ? inicio - 1 + Number(process.env.R6C2_CASOS_CONTEXTUAIS) : undefined;
+    const restantes = casos.slice(inicio - 1, limite);''')
 pos=s.index('\n  } else throw Error', s.index('if (process.env.R6C2_ISOLAR'))
 s=s[:pos]+'\n    }'+s[pos:]
 medir.write_text(s)
 s=pagina.read_text()
 s=trocar(s, 'corteOcupado, dt, capturar })', 'corteOcupado, dt, capturar, limitePrefixo, hashAlvo })')
+s=trocar(s, '    if (quadros.length === capturar) {',
+         '    if (quadros.length === capturar || (quadros.length === 0 && rgba === hashAlvo)) {')
 s=trocar(s, '  for (let i = 0; i < 3; i++) await quadro("porteira", 70);', '''  for (let i = 0; i < 3; i++) {
     await quadro("porteira", 70);
     if (quadros.length === limitePrefixo && quadros[0].rgba !== hashAlvo) {

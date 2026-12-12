@@ -1,0 +1,2 @@
+2026-12-12T07:38:03-03:00 surge systemd[1276]: Started [systemd-run] /usr/bin/bash /tmp/gude-r6c2-prova/carga.sh repro bash -c "exec bash \"\$1/navegador.sh\" \"\$1\" f73 a 0 2 1 \"^cima4-normal-1\$\" > \"\$1/dados/repro.jsonl\" 2> \"\$1/dados/repro.err\"" x /tmp/gude-r6c2-prova.
+2026-12-12T07:46:02-03:00 surge systemd[1276]: gude-r6c2-repro.service: Consumed 7.379s CPU time over 7min 59.311s wall clock time, 242.7M memory peak, 34.6M memory swap peak.
