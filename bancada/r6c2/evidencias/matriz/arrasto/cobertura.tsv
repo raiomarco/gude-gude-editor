@@ -1,0 +1,5 @@
+perfil	resultado	casos	esperado	quadros-rgba	fora-do-conjunto
+arrasto-a-w0	OK	8	8	128	0
+arrasto-a-w1	OK	8	8	128	0
+arrasto-b-w0	OK	8	8	128	0
+arrasto-b-w1	OK	8	8	128	0
