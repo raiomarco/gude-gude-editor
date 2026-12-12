@@ -1,0 +1,8 @@
+Running as unit: gude-r6c-gpu.service
+11.94 13.04 12.79 23/8077 3767933
+{"chromium":"159.0.8154.6","renderer":"ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.85.2.0)","canvas":"enabled","raster":"enabled","pixel":[255,0,0,255]}
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.691s
+             CPU time consumed: 1.924s
+                   Memory peak: 846.4M (swap: 4K)
