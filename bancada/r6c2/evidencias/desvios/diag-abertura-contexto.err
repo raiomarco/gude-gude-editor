@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-abertura-contexto.service
+11.25 13.19 14.67 11/5981 2330786
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6min 40.613s
+             CPU time consumed: 45.674s
+                   Memory peak: 240.9M (swap: 31.8M)

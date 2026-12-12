@@ -262,3 +262,9 @@ A base repetiu `8c93400a…` em 30/30 no caso isolado. A candidata intacta e a r
 ### Checkpoint aprovado pelo conjunto da v2.95
 
 Com três contextos da base e carga leve, `b340a53` reproduziu `4293f1c0…` no quadro 31 em 257/300 tomadas. Em 63/300, **a fita inteira da base foi idêntica à da candidata**, com as 43 câmeras, poses, fases, checkpoints e passos conferidos. Em 194 tomadas, o quadro 16 também variou para `5da7aa93…`. Outras seis tiveram diferença apenas no quadro 16. As 37 restantes repetiram a referência inicial. No quadro 31, o conjunto de 632 controles tem 375 ocorrências de `8c93400a…` e 257 de `4293f1c0…`. A candidata passa em 64/64 cenários e 1.856/1.856 quadros de checkpoint. [Tomadas da base sob carga](evidencias/cp31/cp31-carga.jsonl.gz) · [Contagens por quadro](evidencias/cp31/variantes.tsv)
+
+### Maratona · outra aba desenhando a mesma pista
+
+A concorrência com a fita sem queda da Maratona reproduz a combinação de cenários vizinhos que aparece no log original. Enquanto uma página da base executou 18 fitas de 75 quadros, a outra alternou 300 aberturas da base e 300 da candidata. Cada revisão deu `f983f813…` em 300/300. Essa aproximação do contexto não controla a ordem interna dos comandos da GPU. O alvo continua ausente tanto nos 935 controles quanto nos 330 retestes da candidata intacta.
+
+[Registros](evidencias/desvios/diag-abertura-contexto.jsonl.gz) · [Conferência das três divergências](evidencias/conjuntos.tsv)
