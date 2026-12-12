@@ -1,0 +1,13 @@
+5.54 7.22 7.03 5/5726 3647262
+node:internal/process/promises:324
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+TargetClosedError2: "page.waitForFunction: Target page, context or browser has been closed" while running route callback.
+Consider awaiting `await page.unrouteAll({ behavior: 'ignoreErrors' })`
+before the end of the test to ignore remaining routes in flight.
+    at /tmp/gude-r6b1-trabalho/f85/prova/f81/3d/medir-r6b1.mjs:214:22 {
+  log: []
+}
+
+Node.js v26.15.0
