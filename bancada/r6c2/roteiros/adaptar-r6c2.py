@@ -204,3 +204,25 @@ s=trocar(s, '    for (let i = 0; i < 15; i++) await quadro("após corte em piso 
       if (atingiuLimite()) return resultado();
     }''')
 pagina.write_text(s)
+
+# Na matriz completa, uma reprovação fica registrada e a bateria segue
+# pelos outros cenários do mesmo perfil.
+ajustes = (
+    ('oficial/bancada/rodada-v2.9/pixels.mjs',
+     '      throw e;\n    }\n  }\n} finally',
+     '      if (process.env.R6C2_MATRIZ_COMPLETA !== "1") throw e;\n    }\n  }\n} finally'),
+    ('cortes/f85-exec/prova/f81/3d/medir-f85.mjs',
+     '          if (process.env.F73_PARAR_PROVA === "1") return;',
+     '          if (process.env.F73_PARAR_PROVA === "1" && process.env.R6C2_MATRIZ_COMPLETA !== "1") return;'),
+    ('checkpoints/scripts/browser-f94.mjs',
+     '            assert.deepEqual(falta, [], "RGBA fora do conjunto da base");',
+     '            if (falta.length && process.env.R6C2_MATRIZ_COMPLETA === "1") process.exitCode = 1;\n'
+     '            else assert.deepEqual(falta, [], "RGBA fora do conjunto da base");'),
+    ('editor/editor.mjs',
+     '          assert.deepEqual(falta, [], "Há quadro fora do conjunto da base em 300 tomadas extras");',
+     '          if (falta.length && process.env.R6C2_MATRIZ_COMPLETA === "1") process.exitCode = 1;\n'
+     '          else assert.deepEqual(falta, [], "Há quadro fora do conjunto da base em 300 tomadas extras");'),
+)
+for arquivo, velho, novo in ajustes:
+    alvo = root / arquivo
+    alvo.write_text(trocar(alvo.read_text(), velho, novo))
