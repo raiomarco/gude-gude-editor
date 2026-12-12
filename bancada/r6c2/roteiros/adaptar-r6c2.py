@@ -66,14 +66,19 @@ s = trocar(s, '  const conjuntos = ref.map((h, i) => [h, controle[i]]);', '''  c
       emitir({tipo:"conjunto-externo", caso, origem:"R6c-2", tomadas:externo.tomadasBase, perturbacoes:externo.perturbacoes});
     }
   }''')
-s = trocar(s, '    const tomada = await emPagina(browser, "v27", caso, provar);\n    comparar(tomada);', '''    const extraInicial = process.env.R6C2_MATRIZ_COMPLETA === "1" && falta.length &&
-      falta.every(i => i > 0 && i <= 3) ?
-        { limite: Math.max(...falta), alvos: falta.map(i => [i, candidata[i]]) } : undefined;
+s = trocar(s, '  let falta = procurar();', '''  let falta = procurar();
+  const limiteExtra = process.env.R6C2_MATRIZ_COMPLETA === "1" && falta.length &&
+    falta.every(i => i > 0) ? Math.max(...falta) : undefined;
+  if (falta.length) {
+    emitir({tipo:"busca-variante", caso, alvos:falta.map(i => [i, candidata[i]]), limiteExtra});
+  }''')
+s = trocar(s, '    const tomada = await emPagina(browser, "v27", caso, provar);\n    comparar(tomada);', '''    const extraInicial = limiteExtra === undefined ? undefined :
+      { limite: limiteExtra, alvos: falta.map(i => [i, candidata[i]]) };
     const tomada = await emPagina(browser, "v27", caso, provar, false, extraInicial);
     if (tomada.quadros.length === a.quadros.length) comparar(tomada);
     else {
       assert.equal(tomada.quadros.length, extraInicial?.limite);
-      assert.deepEqual(tomada.cortes, []);
+      assert.deepEqual(tomada.cortes, a.cortes.slice(0, tomada.cortes.length));
       assert.deepEqual(estado(tomada), estado(a).slice(0, extraInicial.limite));
     }''')
 s = trocar(s, '        falhou = true;', '        falhou = process.env.R6C2_MATRIZ_COMPLETA !== "1";')
@@ -148,16 +153,26 @@ s=trocar(s, '    if (quadros.length === capturar) {', '''    if (observarLadrilh
     }
     if (quadros.length === capturar) {''')
 s=trocar(s, '  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao };',
-         '  return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao, primeiroDesenho };')
-s=trocar(s, '    if (quadros.length === capturar) {',
-         '    if (quadros.length === capturar || (quadros.length === 0 && hashPrimeiro && rgba !== hashPrimeiro)) {')
-s=trocar(s, '  for (let i = 0; i < 3; i++) await quadro("porteira", 70);', '''  for (let i = 0; i < 3; i++) {
-    await quadro("porteira", 70);
-    const prefixoControle = quadros.length === limitePrefixo && quadros[0].rgba === hashPrimeiro;
-    const prefixoExtra = quadros.length === extraInicial?.limite &&
+         '  return resultado();')
+s=trocar(s, '  for (let i = 0; i < 3; i++) await quadro("porteira", 70);', '''  const resultado = () => ({ quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao, primeiroDesenho });
+  function atingiuLimite() {
+    if (quadros.length === limitePrefixo && quadros[0].rgba === hashPrimeiro) return true;
+    return quadros.length === extraInicial?.limite &&
       !extraInicial.alvos.some(([j, sha]) => quadros[j - 1].rgba === sha);
-    if (prefixoControle || prefixoExtra) {
-      return { quadros, cortes, abertura: f69.rgbaAbertura, captura, canhao, primeiroDesenho };
-    }
+  }
+  for (let i = 0; i < 3; i++) {
+    await quadro("porteira", 70);
+    if (atingiuLimite()) return resultado();
   }''')
+for fase in ("segue a frente da corrida", "câmera parada com a corrida em curso", "turbo de perto"):
+    marcador = s.index(f'await quadro("{fase}"')
+    fim = s.index(";", marcador) + 1
+    quadro = s[marcador:fim]
+    s=trocar(s, quadro, quadro + "\n" + ("      " if fase == "turbo de perto" else "    ") +
+             "if (atingiuLimite()) return resultado();")
+s=trocar(s, '    for (let i = 0; i < 15; i++) await quadro("após corte em piso ocupado", 33.3333);',
+         '''    for (let i = 0; i < 15; i++) {
+      await quadro("após corte em piso ocupado", 33.3333);
+      if (atingiuLimite()) return resultado();
+    }''')
 pagina.write_text(s)
