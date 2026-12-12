@@ -1,16 +1,15 @@
-11.52 9.45 9.85 5/6252 3871063
+19.46 16.69 12.43 11/6967 3996797
 node:internal/modules/run_main:111
     triggerUncaughtException(
     ^
 
-page.evaluate: TypeError: Cannot convert undefined or null to object
-    at Object.assign (<anonymous>)
-    at eval (eval at evaluate (:311:30), <anonymous>:3:14)
+page.evaluate: ReferenceError: motorDaFita is not defined
+    at provarDesenho (eval at evaluate (:311:30), <anonymous>:7:19)
     at async <anonymous>:337:30
-    at tomar (/tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/pixels-r6b3.mjs:219:18)
-    at async tomar (/tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/pixels-r6b3.mjs:361:29)
-    at async compararImagem (/tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/comparar-imagem.mjs:27:13)
-    at async file:///tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/pixels-r6b3.mjs:355:7 {
+    at tomar (/tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/pixels-r6b3.mjs:288:32)
+    at async tomar (/tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/pixels-r6b3.mjs:373:29)
+    at async compararImagem (/tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/comparar-imagem.mjs:4:16)
+    at async file:///tmp/gude-r6b3-run/bancada295/bancada/rodada-v2.9/pixels-r6b3.mjs:367:7 {
   log: []
 }
 
