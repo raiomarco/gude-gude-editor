@@ -126,6 +126,7 @@ ajuda = '''export async function motorDaFita(worker, pista, quantas, F) {
     const { abrirMotorDoTeste } = await import("./teste-no-worker.js");
     const motor = abrirMotorDoTeste(pista, opcoes, () => {});
     await motor.pronto;
+    for (const b of motor.sim.bolinhas) b.skin = 1 + (b.id % 5);
     return {
       sim: motor.sim,
       largar: () => motor.largar(),
@@ -140,6 +141,7 @@ ajuda = '''export async function motorDaFita(worker, pista, quantas, F) {
   const { default: R } = await import("./rapier2d-compat-0.14.0.es.js");
   await R.init();
   const sim = F.criarSimulacao(R, pista, opcoes);
+  for (const b of sim.bolinhas) b.skin = 1 + (b.id % 5);
   return { sim, largar: () => F.largar(sim), passo: () => F.passo(sim),
     assinatura: () => F.assinatura(sim), liberar: () => F.liberar(sim) };
 }
@@ -223,8 +225,9 @@ s = trocar(s, 'const dado = nome === "r5-editor.mjs" ? f60 :', '''const dado = n
 s = trocar(s, '  for (const { nomes, ...caso } of etapa !== "pixel" ? [] : grupos) {', '''  const anteriores = process.env.R6B3_CONTINUAR ?
     readFileSync(process.env.R6B3_CONTINUAR, "utf8").trim().split("\\n").filter(Boolean).map(linha => JSON.parse(linha)) : [];
   for (const { nomes, ...caso } of etapa !== "pixel" ? [] : grupos) {''')
-s = trocar(s, '    if (!candidatas.some(n => !bloqueadas.has(n))) continue;', '''    const feitas = anteriores.filter(r => r.caso === campo && r.tipo === "prova" &&
-      !r.estados.length && !r.rgba.length && candidatas.includes(r.nome));
+s = trocar(s, '    if (!candidatas.some(n => !bloqueadas.has(n))) continue;', '''    const coresDaFita = cenaComCores(caso);
+    const feitas = anteriores.filter(r => r.caso === campo && r.tipo === "prova" &&
+      (!coresDaFita || r.coresDaFita) && !r.estados.length && !r.rgba.length && candidatas.includes(r.nome));
     if (feitas.length) {
       for (const r of anteriores.filter(r => r.caso === campo && r.tipo.startsWith("controle"))) anotar(r);
       for (const r of feitas) anotar(r);
@@ -252,4 +255,11 @@ s = trocar(s, '  if (espalhar) f69.lugares = p => Q.lugaresEspalhados(F, p, 1000
 s = trocar(s, '$("teste-quantas").value = 1000;', '$("teste-quantas").value = quantas;')
 s = trocar(s, 'teste.sim.bolinhas.length !== 1000', 'teste.sim.bolinhas.length !== quantas')
 s = trocar(s, 'B.montarPista(definicao, { quantas: 1000 })', 'B.montarPista(definicao, { quantas })')
+p.write_text(s)
+
+p = r5 / "pixels-r6b3.mjs"
+s = p.read_text()
+s = trocar(s, 'const imagem = quadro =>', 'const cenaComCores = ({ cena }) => cena === "desenho" || cena === "evento";\nconst imagem = quadro =>')
+s = trocar(s, 'anotar({ tipo: "perfil", base: orig,', 'anotar({ tipo: "perfil", coresDaFita: true, base: orig,')
+s = trocar(s, 'emitir: dados => anotar({ caso: campo, ...dados }),', 'emitir: dados => anotar({ caso: campo, coresDaFita, ...dados }),')
 p.write_text(s)

@@ -13,7 +13,7 @@ for grupo in "$@"; do
         for worker in 0 1; do
           nome="$grupo-$perfil-dpr$dpr-${custo}ms-w$worker"
           if [[ -e $E/etapas.tsv ]] && awk -F '\t' -v n="$nome" '$2==n && $3==0 { passou=1 } END { exit !passou }' "$E/etapas.tsv"; then
-            continue
+            if [[ $grupo != r5 ]] || jq -se 'any(.[]; .tipo=="perfil" and .coresDaFita)' "$E/$nome.log" >/dev/null; then continue; fi
           fi
           alvos=()
           for alvo in desenho-cache diagnostico-testar worker-testar-a4; do
