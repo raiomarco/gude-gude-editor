@@ -1,0 +1,108 @@
+from pathlib import Path
+import shutil
+import sys
+
+raiz = Path(sys.argv[1])
+r5 = raiz / "bancada295/bancada/rodada-v2.9"
+f85 = raiz / "f85/prova/f81/3d"
+
+def trocar(s, a, b):
+    assert s.count(a) == 1, a
+    return s.replace(a, b)
+
+for pasta in (r5, f85):
+    for arquivo in ("cortes.mjs", "janela.mjs"):
+        shutil.copyfile(Path(__file__).with_name(arquivo), pasta / arquivo)
+
+p = r5 / "pixels-r6b2.mjs"
+s = p.read_text()
+s = 'import { habilitarCortes } from "./cortes.mjs";\nimport { miniaturas, maratona, provarV295 } from "./janela.mjs";\n' + s
+inicio, fim = s.index("function transporteDeCortes("), s.index("function instrumentar(")
+s = s[:inicio] + s[fim:]
+s = trocar(s, 'pistasDeEvento.get(nome) ?? (comWorker && /^teste-(no-worker|worker)\\.js$/.test(nome)\n          ? transporteDeCortes(nome) : obter(versoes.get(id), nome));',
+    'pistasDeEvento.get(nome) ?? obter(versoes.get(id), nome);')
+s = trocar(s, 'if (nome === "editor.js") {', '''if (etapa === "pixel" && comWorker && /^teste-(no-worker|worker)\\.js$/.test(nome)) {
+    codigo = habilitarCortes(nome, codigo).replaceAll("motor.adiantar();", "");
+  }
+  if (nome === "editor.js") {''')
+s = trocar(s, 'window.f42Ed = { abrirDefinicao,', 'window.f42Ed = { cartaoDaPista, abrirDefinicao,')
+s = trocar(s, 'const fisica = ["leituras-rapier", "montagem-editor", "reuso-editor", "avisos-indice"];\nconst editor = ["montagem-editor", "reuso-editor", "avisos-indice"];',
+    'const fisica = ["desenho-cache", "diagnostico-testar", "worker-testar-a4"];\nconst editor = fisica;')
+s = trocar(s, '  { cena: "editor", nomes: editor, gesto: "gerar", custo },', '''  ...["bumper-espelho", "portal-s", "parede-em-pedacos"].map(gesto => ({ cena: "sonda-v295", nomes: ["worker-testar-a4"], gesto, custo })),
+  { cena: "desenho", nomes: ["desenho-cache"], custo },
+  { cena: "evento", nomes: fisica, pista: "portal-e-encontro", custo },
+  { cena: "evento", nomes: fisica, pista: "funil-com-pinos", custo },
+  { cena: "editor", nomes: editor, gesto: "gerar", custo },''')
+s = trocar(s, '  { cena: "editor", nomes: editor, gesto: "peca", custo },', '''  { cena: "editor", nomes: editor, gesto: "peca", custo },
+  { cena: "editor", nomes: editor, gesto: "camera", custo },
+  { cena: "editor", nomes: editor, gesto: "zoom", custo },
+  { cena: "editor", nomes: editor, gesto: "selecionar", custo },
+  { cena: "par-no-editor", nomes: editor, custo },''')
+s = trocar(s, 'async function tomar(id, caso, worker = comWorker) {', '''async function tomar(id, caso) {
+  const worker = etapa === "tempo" ? id === "worker-testar-a4" : comWorker && id !== "base";''')
+s = trocar(s, 'instalarRAF: cena !== "f52" && cena !== "tempo-maratona"', 'instalarRAF: cena !== "f52" && cena !== "tempo-maratona"')
+s = trocar(s, '      return await pagina.evaluate(medirMaratona, gesto);', '      return await pagina.evaluate(maratona, { perfil: gesto, worker });')
+s = trocar(s, '    if (cena === "tempo-montagem")', '    if (cena === "miniaturas") return await pagina.evaluate(miniaturas, gesto);\n    if (cena === "tempo-montagem")')
+s = trocar(s, '      .replaceAll("motor.adiantar();", comWorker ? "" : "motor.adiantar();")', '      .replaceAll("motor.adiantar();", comWorker && etapa === "pixel" ? "" : "motor.adiantar();")')
+inicio, fim = s.index('  if (etapa === "jogo")'), s.index('  if (etapa === "tempo")')
+s = s[:inicio] + '''  if (etapa === "miniaturas") {
+    const provas = [];
+    for (const id of ["base", "base", "desenho-cache"]) provas.push(await tomar(id, { cena: "miniaturas", gesto: "prova" }));
+    assert.deepEqual(provas[2], provas[0]);
+    assert.deepEqual(provas[1], provas[0]);
+    anotar({ tipo: "miniaturas", provas });
+  }
+''' + s[fim:]
+inicio, fim = s.index("    const ensaios = ["), s.index("    for (const [nome, cena, gesto]", s.index("    const ensaios = ["))
+s = s[:inicio] + '''    const ensaios = [
+      ["desenho-cache", "miniaturas", "miniatura"],
+      ["desenho-cache", "miniaturas", "abertura"],
+      ["desenho-cache", "miniaturas", "cartao"],
+      ["worker-testar-a4", "tempo-maratona", rtx ? "A" : "B"],
+    ];
+''' + s[fim:]
+s = trocar(s, '(!rtx && cena !== "tempo-maratona") || ', '')
+s = trocar(s, 'intervaloReal: rtx ? 200 : 0', 'intervaloReal: 0')
+(r5 / "pixels-r6b3.mjs").write_text(s)
+
+p = r5 / "pagina.mjs"
+s = p.read_text()
+s = trocar(s, 'rgba: await window.r5Hash(tela), assinatura: F.assinatura(sim)', 'camera: { ...cam }, rgba: await window.r5Hash(tela), assinatura: F.assinatura(sim)')
+s = trocar(s, '/3d/" + i, rgba:', '/3d/" + i, camera: { ...cam }, rgba:')
+p.write_text(s)
+
+p = f85 / "medir-r6b1.mjs"
+s = 'import { habilitarCortes } from "./cortes.mjs";\n' + p.read_text()
+s = trocar(s, '''        if (usarWorker && ["teste-no-worker.js", "teste-worker.js"].includes(arquivo)) {
+          // Usa o transporte com cortes da bancada em ambos os braços.
+          corpo = ler("130fb73", arquivo);
+        }''', '''        if (usarWorker && ["teste-no-worker.js", "teste-worker.js"].includes(arquivo)) {
+          corpo = habilitarCortes(arquivo, corpo.toString());
+        }''')
+s = trocar(s, 'const worker = usarWorker;', 'const worker = usarWorker && id !== "base";')
+s = trocar(s, '&& !usarWorker) await esperaDeCarga;', '&& !worker) await esperaDeCarga;')
+s = s.replace('assert(corpo.includes("motor.adiantar();"));', 'if (arquivo === "teste-no-worker.js") assert(corpo.includes("motor.adiantar();"));')
+(f85 / "medir-r6b3.mjs").write_text(s)
+
+p = f85 / "pagina-f85.mjs"
+s = p.read_text()
+s = trocar(s, 'f69.aoTestar(definicao, () => {})', 'f69.aoTestar(structuredClone(definicao), () => {})')
+s = trocar(s, '  if (worker && (teste.pista.botoes?.length || teste.pista.portas?.length)) {\n    throw Error("O transporte de cortes da F85 só é usado em pistas sem botão e porta");\n  }\n', '')
+p.write_text(s)
+
+p = r5 / "pixels-r6b3.mjs"
+s = p.read_text()
+s = trocar(s, 'new Map(["portal-e-encontro", "funil-com-pinos"]', 'new Map(["portal-e-encontro", "funil-com-pinos", "bumper-e-caixa"]')
+s = trocar(s, '      portasNaFisica: sim.portas.map', '''      velocidadeNaSonda: pedido.opcoes.r6Velocidade ? sim.bolinhas[0].corpo?.linvel().x : undefined,
+      partesNaSonda: sim.pecas[pedido.opcoes.r6Parede]?.partes?.map(q => q.colisor.isEnabled()),
+      portasNaFisica: sim.portas.map''')
+s = trocar(s, 'sim.prova = m.prova;\\n  sim.portasNaFisica', 'sim.prova = m.prova;\\n  sim.velocidadeNaSonda = m.velocidadeNaSonda;\\n  sim.partesNaSonda = m.partesNaSonda;\\n  sim.portasNaFisica')
+s = trocar(s, '    } else if (cena === "evento") {', '''    } else if (cena === "sonda-v295") {
+      resultado = await pagina.evaluate(provarV295, { caso: gesto, worker, dpr });
+    } else if (cena === "evento") {''')
+p.write_text(s)
+
+p = r5 / "janela.mjs"
+s = p.read_text().replace('const velocidadeX = worker ? sim.velocidadeNaSonda : b.corpo?.linvel().x;',
+                          'const velocidadeX = velocidade ? (worker ? sim.velocidadeNaSonda : b.corpo?.linvel().x) : undefined;')
+p.write_text(s)
