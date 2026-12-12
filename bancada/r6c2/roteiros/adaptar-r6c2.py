@@ -32,6 +32,14 @@ s = trocar(s, '    res.setHeader("Content-Type", tipos[arquivo.split', '''    if
     res.setHeader("Content-Type", tipos[arquivo.split''')
 s = trocar(s, 'async function emPagina(browser, id, caso, medir, somenteAbertura = modo === "abertura") {',
          'async function emPagina(browser, id, caso, medir, somenteAbertura = modo === "abertura", extraInicial) {')
+s = trocar(s, '    const config = await pagina.evaluate(abrir, { ...caso, worker, espalhar: process.env.F73_DENSO !== "1", somenteAbertura });', '''    const config = await pagina.evaluate(abrir, {
+      ...caso, worker, espalhar: process.env.F73_DENSO !== "1", somenteAbertura,
+      alvoAbertura: extraInicial?.alvoAbertura,
+    });
+    if (config.fitaAteAbertura) {
+      assert.deepEqual(erros, []);
+      return { config: { abertura: config }, abertura: config.rgba, quadros: [], cortes: [] };
+    }''')
 s = trocar(s, '      capturar: process.env.F73_CAPTURAR', '''      limitePrefixo: process.env.R6C2_PREFIXO === "1" ? 1 : undefined,
       observarLadrilhos: process.env.R6C2_LADRILHOS === "1", extraInicial,
       hashPrimeiro: process.env.R6C2_ISOLAR === "1" ?
@@ -66,20 +74,28 @@ s = trocar(s, '  const conjuntos = ref.map((h, i) => [h, controle[i]]);', '''  c
       emitir({tipo:"conjunto-externo", caso, origem:"R6c-2", tomadas:externo.tomadasBase, perturbacoes:externo.perturbacoes});
     }
   }''')
+s = trocar(s, '  const comparar = t => {', '''  const vistaDaAbertura = ({cam, w, h}) => ({cam, w, h});
+  const conferirAbertura = tomada => assert.deepEqual(
+    vistaDaAbertura(tomada.config.abertura), vistaDaAbertura(a.config.abertura), "Câmera ou dimensões da abertura");
+  const comparar = t => {
+    conferirAbertura(t);''')
 s = trocar(s, '  let falta = procurar();', '''  let falta = procurar();
+  const soAberturaExtra = process.env.R6C2_MATRIZ_COMPLETA === "1" && falta.length === 1 && falta[0] === 0;
   const limiteExtra = process.env.R6C2_MATRIZ_COMPLETA === "1" && falta.length &&
     falta.every(i => i > 0) ? Math.max(...falta) : undefined;
   if (falta.length) {
     emitir({tipo:"busca-variante", caso, alvos:falta.map(i => [i, candidata[i]]), limiteExtra});
   }''')
-s = trocar(s, '    const tomada = await emPagina(browser, "v27", caso, provar);\n    comparar(tomada);', '''    const extraInicial = limiteExtra === undefined ? undefined :
-      { limite: limiteExtra, alvos: falta.map(i => [i, candidata[i]]) };
+s = trocar(s, '    const tomada = await emPagina(browser, "v27", caso, provar);\n    comparar(tomada);', '''    const extraInicial = soAberturaExtra ? { alvoAbertura: falta.length ? candidata[0] : "" } :
+      limiteExtra === undefined ? undefined : { limite: limiteExtra, alvos: falta.map(i => [i, candidata[i]]) };
     const tomada = await emPagina(browser, "v27", caso, provar, false, extraInicial);
     if (tomada.quadros.length === a.quadros.length) comparar(tomada);
     else {
-      assert.equal(tomada.quadros.length, extraInicial?.limite);
+      const limite = soAberturaExtra ? 0 : extraInicial?.limite;
+      assert.equal(tomada.quadros.length, limite);
+      conferirAbertura(tomada);
       assert.deepEqual(tomada.cortes, a.cortes.slice(0, tomada.cortes.length));
-      assert.deepEqual(estado(tomada), estado(a).slice(0, extraInicial.limite));
+      assert.deepEqual(estado(tomada), estado(a).slice(0, limite));
     }''')
 s = trocar(s, '        falhou = true;', '        falhou = process.env.R6C2_MATRIZ_COMPLETA !== "1";')
 s = trocar(s, '  const candidata = hashes(b);', '''  const candidata = hashes(b);
@@ -135,6 +151,18 @@ pos=s.index('\n  } else throw Error', s.index('if (process.env.R6C2_ISOLAR'))
 s=s[:pos]+'\n    }'+s[pos:]
 medir.write_text(s)
 s=pagina.read_text()
+s=trocar(s, 'espalhar, queda, somenteAbertura })', 'espalhar, queda, somenteAbertura, alvoAbertura })')
+s=trocar(s, '  if (window.f69Quadro) {', '  let abertura;\n  if (window.f69Quadro) {')
+s=trocar(s, '''    if (somenteAbertura) {
+      return { rgba: f69.rgbaAbertura, cam: { ...teste.cam }, w: tela.width, h: tela.height,
+        assinaturaRaster: f69.assinaturaRaster };
+    }''', '''    abertura = { rgba: f69.rgbaAbertura, cam: { ...teste.cam }, w: tela.width, h: tela.height,
+      assinaturaRaster: f69.assinaturaRaster };
+    if (somenteAbertura) return abertura;
+    if (alvoAbertura !== undefined && abertura.rgba !== alvoAbertura) {
+      return { ...abertura, fitaAteAbertura: true };
+    }''')
+s=trocar(s, '    n: teste.sim.bolinhas.length };', '    n: teste.sim.bolinhas.length, abertura };')
 s=trocar(s, 'corteOcupado, dt, capturar })', 'corteOcupado, dt, capturar, limitePrefixo, hashPrimeiro, observarLadrilhos, extraInicial })')
 s=trocar(s, '  let retrato, quedasAntesDoCorteOcupado, captura, canhao;',
          '  let retrato, quedasAntesDoCorteOcupado, captura, canhao, primeiroDesenho;')

@@ -95,7 +95,7 @@ As quatro séries usam a base pura em RTX com o mesmo cenário. Os atrasos entra
 Com 40 ms por subrecurso, a base repetiu o hash de referência 297/300 vezes e produziu três variantes, uma delas `9bbd1340…`. O hash histórico `6d60dedf…` teve 0/300 nessa série. O atraso mediano observado foi de 40,20 ms em 5.400 respostas. [Frequências](evidencias/tempo/frequencias.tsv) · [Tomadas](evidencias/tempo/rede40.jsonl.gz) · [Unidade](evidencias/tempo/rede40-unidade.log)
 
 
-Na primeira combinação da F73, as tomadas extras usaram a fita completa salvo na busca dos três primeiros quadros. Nas combinações seguintes, a busca RGBA mantém os comandos, as leituras e os estados até o último quadro em falta. Uma ocorrência procurada segue pela fita completa. A conferência inclui o prefixo dos cortes, as poses e a câmera em cada quadro.
+Na primeira combinação da F73, as tomadas extras usaram a fita completa salvo na busca dos três primeiros quadros. Nas combinações seguintes, a busca RGBA mantém os comandos, as leituras e os estados até o último quadro em falta. Uma ocorrência procurada segue pela fita completa. A conferência inclui o prefixo dos cortes, as poses e a câmera em cada quadro. Quando a divergência se restringe à abertura, a busca verifica o RGBA, a câmera e as dimensões com a física ainda indisponível. Uma correspondência segue na mesma página pelos quadros restantes.
 
 Com 80 ms por subrecurso, a base repetiu o hash de referência 299/300 vezes e produziu `9bbd1340…` uma vez. A mediana observada foi de 80,25 ms. O hash histórico `6d60dedf…` teve 0/300 nessa série. [Tomadas](evidencias/tempo/rede80.jsonl.gz) · [Unidade](evidencias/tempo/rede80-unidade.log)
 
