@@ -268,3 +268,5 @@ Com três contextos da base e carga leve, `b340a53` reproduziu `4293f1c0…` no 
 A concorrência com a fita sem queda da Maratona reproduz a combinação de cenários vizinhos que aparece no log original. Enquanto uma página da base executou 18 fitas de 75 quadros, a outra alternou 300 aberturas da base e 300 da candidata. Cada revisão deu `f983f813…` em 300/300. Essa aproximação do contexto não controla a ordem interna dos comandos da GPU. O alvo continua ausente tanto nos 935 controles quanto nos 330 retestes da candidata intacta.
 
 [Registros](evidencias/desvios/diag-abertura-contexto.jsonl.gz) · [Conferência das três divergências](evidencias/conjuntos.tsv)
+
+Em mais quatro controles de limpeza, cada variante repetiu `4293f1c0…` em 10/10 e manteve os outros 42 quadros da referência. Foram desligadas, em separado, a limpeza toda do Worker, a limpeza depois da espera em corrida, a limpeza nos checkpoints e a limpeza após a espera nos checkpoints. A comparação com o conjunto confirmado da base aprova esse quadro nas quatro variantes. [Expressões e SHAs](evidencias/cp31/grupos31.tsv)

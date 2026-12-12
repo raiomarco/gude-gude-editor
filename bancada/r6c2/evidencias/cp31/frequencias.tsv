@@ -2,4 +2,8 @@ grupo	lado	tomadas	8c93400a	4293f1c0	demais-q31	fitas-iguais	outros-quadros-dife
 carga	base	300	43	257	0	37	200
 controle	base	30	30	0	0	30	0
 controle	candidata	30	0	30	0	0	0
+sem-checkpoint	candidata	10	0	10	0	0	0
+sem-espera-checkpoint	candidata	10	0	10	0	0	0
+sem-espera	candidata	10	0	10	0	0	0
 sem-limpeza	candidata	30	0	30	0	0	0
+sem-toda-limpeza	candidata	10	0	10	0	0	0
