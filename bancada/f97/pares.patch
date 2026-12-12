@@ -1,12 +1,30 @@
 diff --git a/editor.js b/editor.js
-index e01404a..19222ae 100644
+index e01404a..e7dfaab 100644
 --- a/editor.js
 +++ b/editor.js
-@@ -725,37 +725,60 @@ function gradeDePisosDosChoques(pisos) {
+@@ -586,6 +586,7 @@ document.addEventListener("pointerdown", (e) => { if (!$("ed-temas").hidden && !
+ // com o último; se mudou, o anterior vai para o histórico. Um gesto inteiro
+ // do mouse (arrastar uma barra) vira UM passo. O nome fica de fora.
+ const MAXIMO_DO_HISTORICO = 150;
++let gestoDosVoos = null;
+ let historico = [], refeitos = [], fotoAtual = null, emGesto = false, gestoGravado = false;
+ const fotoDoDesenho = () => JSON.stringify({ tema: rascunho.tema, blocos: rascunho.blocos });
+ function anotarMudanca() {
+@@ -601,8 +602,8 @@ function anotarMudanca() {
+   }
+   fotoAtual = f;
+ }
+-window.addEventListener("pointerdown", () => { emGesto = true; gestoGravado = false; }, true);
+-const fimDoGesto = () => { emGesto = false; if (gestoGravado && historico.at(-1) === fotoAtual) historico.pop(); gestoGravado = false; };
++window.addEventListener("pointerdown", () => { emGesto = true; gestoGravado = false; gestoDosVoos = null; }, true);
++const fimDoGesto = () => { emGesto = false; gestoDosVoos = null; if (gestoGravado && historico.at(-1) === fotoAtual) historico.pop(); gestoGravado = false; };
+ window.addEventListener("pointerup", fimDoGesto, true);
+ window.addEventListener("pointercancel", fimDoGesto, true);
+ function voltarPara(f) {
+@@ -725,37 +726,61 @@ function gradeDePisosDosChoques(pisos) {
    }
    return grade;
  }
--function choquesDosCanhoes(p) {
 +function intersecaoDosVoos(A, Bv) {
 +  const ca = A.caixa, C = CHOQUE.celula, D2 = (2 * RAIO) ** 2;
 +  const deA = new Set(), deB = new Set(), pontos = new Map(), pb = Bv.pts, pa = A.pts;
@@ -32,7 +50,8 @@ index e01404a..19222ae 100644
 +}
 +// Só a última montagem do gesto. Compare os dados já transformados, inclusive
 +// quando é outra peça que muda o voo. O chão não faz parte da interseção.
-+function choquesDosCanhoes(p, gesto) {
+ function choquesDosCanhoes(p) {
++  const gesto = gestoDosVoos;
    const canhoes = (p && p.canhoes) || [];
 +  const anteriores = gesto?.voos;
 +  if (gesto) gesto.voos = new Map();
@@ -85,53 +104,12 @@ index e01404a..19222ae 100644
      // Monta a grade só no primeiro choque desta análise.
      if (indexarPisos && gradeDosPisos === undefined) gradeDosPisos = gradeDePisosDosChoques(pisos);
      const celula = CELULA_PISOS_DOS_CHOQUES;
-@@ -845,12 +868,12 @@ function desenharChoquePossivel(ctx, q, z) {
- }
+@@ -846,6 +871,8 @@ function desenharChoquePossivel(ctx, q, z) {
  // os choques vão junto da análise (desenho) e viram avisos na lista da situação
  let choquesDoArrasto = { quando: -Infinity, lista: [] };
--function avisarChoquesNoAr(an, arrastando = false) {
-+function avisarChoquesNoAr(an, arrastando = false, gesto) {
+ function avisarChoquesNoAr(an, arrastando = false) {
++  if (arrastando && emGesto) gestoDosVoos ??= {};
++  else gestoDosVoos = null;
    if (!an) return;
    // (no ARRASTO, no máximo a cada 120 ms: entre uma conta e outra fica a de antes)
    const agora = performance.now();
-   if (arrastando && agora - choquesDoArrasto.quando < 120) an.choques = choquesDoArrasto.lista;
--  else { an.choques = choquesDosCanhoes(an.pista); choquesDoArrasto = { quando: arrastando ? agora : -Infinity, lista: an.choques }; }
-+  else { an.choques = choquesDosCanhoes(an.pista, gesto); choquesDoArrasto = { quando: arrastando ? agora : -Infinity, lista: an.choques }; }
-   // (um aviso por choque, mostrado no painel dos DOIS canhões: blocos)
-   for (const q of an.choques) an.avisos.push({ texto: "Choque no ar", bloco: q.a.bloco, blocos: [q.a.bloco, q.b.bloco], ir: q.centro, choque: true });
- }
-@@ -2443,6 +2466,7 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
-   const def = BLOCOS[tipo];
-   if (jaTem(tipo)) { recado(`A pista só pode ter ${nomeDoUnico(tipo)}.`, "aviso"); return; }
-   const x0 = e.clientX, y0 = e.clientY;
-+  const gesto = {};
-   let novo = null;
-   document.body.classList.add("ed-soltando");
-   const naArea = (ev) => { const r = tela.getBoundingClientRect(), a = areaLivre(); const sx = ev.clientX - r.left, sy = ev.clientY - r.top; return sx > a.x1 && sx < a.x2 && sy > a.y1 && sy < a.y2 + 120; };
-@@ -2463,7 +2487,7 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
-     // o mouse fica no meio do bloco (com o giro padrão, até o ímã encaixar)
-     novo.params.giro = GIRO_DO_EDITOR;
-     centralizar(novo, wx, wy);
--    reanalisarRapido();
-+    reanalisarRapido(gesto);
-     const ima = def.solto ? null : imaPara(new Set([novo.id]));
-     if (ima) {
-       const [px, py] = ima.de, a = ima.giro, co = Math.cos(a), si = Math.sin(a), rx = novo.x - px, ry = novo.y - py;
-@@ -2473,7 +2497,7 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
-       novo.params.giro = normalizarGiro(GIRO_DO_EDITOR + (a * 180) / Math.PI);
-     }
-     if (def.solto) { novo.x = wx; novo.y = wy; alinharTurbo(novo); }
--    reanalisarRapido();
-+    reanalisarRapido(gesto);
-   };
-   const soltar = (ev) => {
-     window.removeEventListener("pointermove", mover);
-@@ -2522,7 +2546,7 @@ $("ed-grupo-toque").addEventListener("click", () => { grupoNoToque = !grupoNoToq
- // foi leve — com dezenas de peças umas por cima das outras ela passa de 8 ms e
- // o arrasto ficaria lento; ao soltar, reanalisar() abre tudo)
- let msDosEncontros = 0;
--function reanalisarRapido() { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true); }
-+function reanalisarRapido(gesto = arraste) { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true, gesto); }
- // (arrasto de bloco/alça: a pista é montada no máximo uma vez por quadro, no
- // começo do quadro; ao soltar, reanalisar() monta completa e anota no histórico)
- let montagemPendente = false;

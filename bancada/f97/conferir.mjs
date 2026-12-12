@@ -37,7 +37,7 @@ function compilar(x){
  let t=s.slice(s.indexOf("function contornoDeGosma"),s.indexOf("// a faixa por onde o tiro voa"))+s.slice(s.indexOf("let choquesDoArrasto"),s.indexOf("// O CONTADOR DE PEÇAS"));
  t=t.replace("function intersecaoDosVoos(A, Bv) {","$& contagem.pares++;").replace("function voosDoCanhao(c) {","$& contagem.voos++;");
  const contagem={};
- const f=new Function("dentroDoPoligono","RAIO","ELEVACAO_DO_CANHAO","performance","contagem",t+"\nreturn avisarChoquesNoAr;")(B[0].dentroDoPoligono,F.RAIO,F.ELEVACAO_DO_CANHAO,{now:()=>tempo},contagem);
+ const f=new Function("dentroDoPoligono","RAIO","ELEVACAO_DO_CANHAO","performance","contagem","let gestoDosVoos=null,emGesto=false;"+t+"\nreturn (an,mov)=>{emGesto=mov;avisarChoquesNoAr(an,mov)};")(B[0].dentroDoPoligono,F.RAIO,F.ELEVACAO_DO_CANHAO,{now:()=>tempo},contagem);
  return (pista,gesto)=>{contagem.voos=contagem.pares=0;const an={pista,avisos:[{texto:"anterior"}]};f(an,!!gesto,gesto);return {choques:an.choques,avisos:an.avisos,...contagem}};
 }
 let tempo=0,gestos;
