@@ -1,0 +1,395 @@
+{"tipo":"montagem","nome":"cima1","lados":true,"encontros":true,"paredes":427,"chapados":[]}
+{"tipo":"montagem","nome":"cima1","lados":false,"encontros":true,"paredes":427,"chapados":[]}
+{"tipo":"montagem","nome":"cima1","lados":false,"encontros":false,"paredes":427,"chapados":[]}
+{"tipo":"montagem","nome":"cima2","lados":true,"encontros":true,"paredes":683,"chapados":[]}
+{"tipo":"montagem","nome":"cima2","lados":false,"encontros":true,"paredes":683,"chapados":[]}
+{"tipo":"montagem","nome":"cima2","lados":false,"encontros":false,"paredes":683,"chapados":[]}
+{"tipo":"montagem","nome":"cima3","lados":true,"encontros":true,"paredes":1071,"chapados":[]}
+{"tipo":"montagem","nome":"cima3","lados":false,"encontros":true,"paredes":1071,"chapados":[]}
+{"tipo":"montagem","nome":"cima3","lados":false,"encontros":false,"paredes":1071,"chapados":[]}
+{"tipo":"montagem","nome":"cima4","lados":true,"encontros":true,"paredes":13986,"chapados":[]}
+{"tipo":"montagem","nome":"cima4","lados":false,"encontros":true,"paredes":13986,"chapados":[]}
+{"tipo":"montagem","nome":"cima4","lados":false,"encontros":false,"paredes":13986,"chapados":[]}
+{"tipo":"montagem","nome":"apocalipse.json","lados":true,"encontros":true,"paredes":329,"chapados":[]}
+{"tipo":"montagem","nome":"apocalipse.json","lados":false,"encontros":true,"paredes":329,"chapados":[]}
+{"tipo":"montagem","nome":"apocalipse.json","lados":false,"encontros":false,"paredes":325,"chapados":[]}
+{"tipo":"montagem","nome":"botao-e-porta.json","lados":true,"encontros":true,"paredes":55,"chapados":[false]}
+{"tipo":"montagem","nome":"botao-e-porta.json","lados":false,"encontros":true,"paredes":55,"chapados":[false]}
+{"tipo":"montagem","nome":"botao-e-porta.json","lados":false,"encontros":false,"paredes":55,"chapados":[false]}
+{"tipo":"montagem","nome":"bumper-e-caixa.json","lados":true,"encontros":true,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"bumper-e-caixa.json","lados":false,"encontros":true,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"bumper-e-caixa.json","lados":false,"encontros":false,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-cruzados.json","lados":true,"encontros":true,"paredes":336,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-cruzados.json","lados":false,"encontros":true,"paredes":336,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-cruzados.json","lados":false,"encontros":false,"paredes":336,"chapados":[]}
+{"tipo":"montagem","nome":"codigo-fora-do-campo.txt","lados":true,"encontros":true,"paredes":63,"chapados":[]}
+{"tipo":"montagem","nome":"codigo-fora-do-campo.txt","lados":false,"encontros":true,"paredes":63,"chapados":[]}
+{"tipo":"montagem","nome":"codigo-fora-do-campo.txt","lados":false,"encontros":false,"paredes":63,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal-200.json","lados":true,"encontros":true,"paredes":457,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal-200.json","lados":false,"encontros":true,"paredes":457,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal-200.json","lados":false,"encontros":false,"paredes":457,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal-602.json","lados":true,"encontros":true,"paredes":1261,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal-602.json","lados":false,"encontros":true,"paredes":1261,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal-602.json","lados":false,"encontros":false,"paredes":1261,"chapados":[]}
+{"tipo":"montagem","nome":"funil-com-pinos.json","lados":true,"encontros":true,"paredes":245,"chapados":[]}
+{"tipo":"montagem","nome":"funil-com-pinos.json","lados":false,"encontros":true,"paredes":245,"chapados":[]}
+{"tipo":"montagem","nome":"funil-com-pinos.json","lados":false,"encontros":false,"paredes":245,"chapados":[]}
+{"tipo":"montagem","nome":"pecas-v25.json","lados":true,"encontros":true,"paredes":519,"chapados":[]}
+{"tipo":"montagem","nome":"pecas-v25.json","lados":false,"encontros":true,"paredes":519,"chapados":[]}
+{"tipo":"montagem","nome":"pecas-v25.json","lados":false,"encontros":false,"paredes":519,"chapados":[]}
+{"tipo":"montagem","nome":"portal-e-encontro.json","lados":true,"encontros":true,"paredes":146,"chapados":[]}
+{"tipo":"montagem","nome":"portal-e-encontro.json","lados":false,"encontros":true,"paredes":146,"chapados":[]}
+{"tipo":"montagem","nome":"portal-e-encontro.json","lados":false,"encontros":false,"paredes":142,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-16.json","lados":true,"encontros":true,"paredes":801,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-16.json","lados":false,"encontros":true,"paredes":801,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-16.json","lados":false,"encontros":false,"paredes":801,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-16.txt","lados":true,"encontros":true,"paredes":801,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-16.txt","lados":false,"encontros":true,"paredes":801,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-16.txt","lados":false,"encontros":false,"paredes":801,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-198.json","lados":true,"encontros":true,"paredes":8777,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-198.json","lados":false,"encontros":true,"paredes":8777,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-198.json","lados":false,"encontros":false,"paredes":8777,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-198.txt","lados":true,"encontros":true,"paredes":8777,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-198.txt","lados":false,"encontros":true,"paredes":8777,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-198.txt","lados":false,"encontros":false,"paredes":8777,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-4.json","lados":true,"encontros":true,"paredes":249,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-4.json","lados":false,"encontros":true,"paredes":249,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-4.json","lados":false,"encontros":false,"paredes":249,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-4.txt","lados":true,"encontros":true,"paredes":249,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-4.txt","lados":false,"encontros":true,"paredes":249,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-4.txt","lados":false,"encontros":false,"paredes":249,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-8.json","lados":true,"encontros":true,"paredes":433,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-8.json","lados":false,"encontros":true,"paredes":433,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-8.json","lados":false,"encontros":false,"paredes":433,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-8.txt","lados":true,"encontros":true,"paredes":433,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-8.txt","lados":false,"encontros":true,"paredes":433,"chapados":[]}
+{"tipo":"montagem","nome":"canhoes-8.txt","lados":false,"encontros":false,"paredes":433,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal.json","lados":true,"encontros":true,"paredes":455,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal.json","lados":false,"encontros":true,"paredes":455,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal.json","lados":false,"encontros":false,"paredes":455,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal.txt","lados":true,"encontros":true,"paredes":455,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal.txt","lados":false,"encontros":true,"paredes":455,"chapados":[]}
+{"tipo":"montagem","nome":"diagonal.txt","lados":false,"encontros":false,"paredes":455,"chapados":[]}
+{"tipo":"montagem","nome":"funis.json","lados":true,"encontros":true,"paredes":33665,"chapados":[]}
+{"tipo":"montagem","nome":"funis.json","lados":false,"encontros":true,"paredes":33665,"chapados":[]}
+{"tipo":"montagem","nome":"funis.json","lados":false,"encontros":false,"paredes":33665,"chapados":[]}
+{"tipo":"montagem","nome":"funis.txt","lados":true,"encontros":true,"paredes":33665,"chapados":[]}
+{"tipo":"montagem","nome":"funis.txt","lados":false,"encontros":true,"paredes":33665,"chapados":[]}
+{"tipo":"montagem","nome":"funis.txt","lados":false,"encontros":false,"paredes":33665,"chapados":[]}
+{"tipo":"montagem","nome":"longa.json","lados":true,"encontros":true,"paredes":21835,"chapados":[]}
+{"tipo":"montagem","nome":"longa.json","lados":false,"encontros":true,"paredes":21835,"chapados":[]}
+{"tipo":"montagem","nome":"longa.json","lados":false,"encontros":false,"paredes":21835,"chapados":[]}
+{"tipo":"montagem","nome":"longa.txt","lados":true,"encontros":true,"paredes":21835,"chapados":[]}
+{"tipo":"montagem","nome":"longa.txt","lados":false,"encontros":true,"paredes":21835,"chapados":[]}
+{"tipo":"montagem","nome":"longa.txt","lados":false,"encontros":false,"paredes":21835,"chapados":[]}
+{"tipo":"montagem","nome":"roletas.json","lados":true,"encontros":true,"paredes":25167,"chapados":[]}
+{"tipo":"montagem","nome":"roletas.json","lados":false,"encontros":true,"paredes":25167,"chapados":[]}
+{"tipo":"montagem","nome":"roletas.json","lados":false,"encontros":false,"paredes":25167,"chapados":[]}
+{"tipo":"montagem","nome":"roletas.txt","lados":true,"encontros":true,"paredes":25167,"chapados":[]}
+{"tipo":"montagem","nome":"roletas.txt","lados":false,"encontros":true,"paredes":25167,"chapados":[]}
+{"tipo":"montagem","nome":"roletas.txt","lados":false,"encontros":false,"paredes":25167,"chapados":[]}
+{"tipo":"montagem","nome":"tudo-caro.json","lados":true,"encontros":true,"paredes":24909,"chapados":[]}
+{"tipo":"montagem","nome":"tudo-caro.json","lados":false,"encontros":true,"paredes":24909,"chapados":[]}
+{"tipo":"montagem","nome":"tudo-caro.json","lados":false,"encontros":false,"paredes":24909,"chapados":[]}
+{"tipo":"montagem","nome":"tudo-caro.txt","lados":true,"encontros":true,"paredes":24909,"chapados":[]}
+{"tipo":"montagem","nome":"tudo-caro.txt","lados":false,"encontros":true,"paredes":24909,"chapados":[]}
+{"tipo":"montagem","nome":"tudo-caro.txt","lados":false,"encontros":false,"paredes":24909,"chapados":[]}
+{"tipo":"montagem","nome":"bumper-espelho","lados":true,"encontros":true,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"bumper-espelho","lados":false,"encontros":true,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"bumper-espelho","lados":false,"encontros":false,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"bumper-lado","lados":true,"encontros":true,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"bumper-lado","lados":false,"encontros":true,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"bumper-lado","lados":false,"encontros":false,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"portal-s","lados":true,"encontros":true,"paredes":128,"chapados":[]}
+{"tipo":"montagem","nome":"portal-s","lados":false,"encontros":true,"paredes":128,"chapados":[]}
+{"tipo":"montagem","nome":"portal-s","lados":false,"encontros":false,"paredes":128,"chapados":[]}
+{"tipo":"montagem","nome":"portal-legado","lados":true,"encontros":true,"paredes":106,"chapados":[]}
+{"tipo":"montagem","nome":"portal-legado","lados":false,"encontros":true,"paredes":106,"chapados":[]}
+{"tipo":"montagem","nome":"portal-legado","lados":false,"encontros":false,"paredes":106,"chapados":[]}
+{"tipo":"montagem","nome":"parede-em-pedacos","lados":true,"encontros":true,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"parede-em-pedacos","lados":false,"encontros":true,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"parede-em-pedacos","lados":false,"encontros":false,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"ccd-rapidas","lados":true,"encontros":true,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"ccd-rapidas","lados":false,"encontros":true,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"ccd-rapidas","lados":false,"encontros":false,"paredes":55,"chapados":[]}
+{"tipo":"montagem","nome":"densa-1-6-false","lados":true,"encontros":true,"paredes":487,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-6-false","lados":false,"encontros":true,"paredes":487,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-6-false","lados":false,"encontros":false,"paredes":487,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-6-true","lados":true,"encontros":true,"paredes":487,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-6-true","lados":false,"encontros":true,"paredes":487,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-6-true","lados":false,"encontros":false,"paredes":487,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-7-false","lados":true,"encontros":true,"paredes":559,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-7-false","lados":false,"encontros":true,"paredes":559,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-7-false","lados":false,"encontros":false,"paredes":559,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-7-true","lados":true,"encontros":true,"paredes":559,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-7-true","lados":false,"encontros":true,"paredes":559,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-7-true","lados":false,"encontros":false,"paredes":559,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-109-false","lados":true,"encontros":true,"paredes":7903,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-109-false","lados":false,"encontros":true,"paredes":7903,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-109-false","lados":false,"encontros":false,"paredes":7903,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-109-true","lados":true,"encontros":true,"paredes":7903,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-109-true","lados":false,"encontros":true,"paredes":7903,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-1-109-true","lados":false,"encontros":false,"paredes":7903,"chapados":[true]}
+{"tipo":"montagem","nome":"densa-16-6-false","lados":true,"encontros":true,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-16-6-false","lados":false,"encontros":true,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-16-6-false","lados":false,"encontros":false,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-16-6-true","lados":true,"encontros":true,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-16-6-true","lados":false,"encontros":true,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-16-6-true","lados":false,"encontros":false,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-16-7-false","lados":true,"encontros":true,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-16-7-false","lados":false,"encontros":true,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-16-7-false","lados":false,"encontros":false,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-16-7-true","lados":true,"encontros":true,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-16-7-true","lados":false,"encontros":true,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-16-7-true","lados":false,"encontros":false,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-16-109-false","lados":true,"encontros":true,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-16-109-false","lados":false,"encontros":true,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-16-109-false","lados":false,"encontros":false,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-16-109-true","lados":true,"encontros":true,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-16-109-true","lados":false,"encontros":true,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-16-109-true","lados":false,"encontros":false,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-31-6-false","lados":true,"encontros":true,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-31-6-false","lados":false,"encontros":true,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-31-6-false","lados":false,"encontros":false,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-31-6-true","lados":true,"encontros":true,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-31-6-true","lados":false,"encontros":true,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-31-6-true","lados":false,"encontros":false,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-31-7-false","lados":true,"encontros":true,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-31-7-false","lados":false,"encontros":true,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-31-7-false","lados":false,"encontros":false,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-31-7-true","lados":true,"encontros":true,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-31-7-true","lados":false,"encontros":true,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-31-7-true","lados":false,"encontros":false,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-31-109-false","lados":true,"encontros":true,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-31-109-false","lados":false,"encontros":true,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-31-109-false","lados":false,"encontros":false,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-31-109-true","lados":true,"encontros":true,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-31-109-true","lados":false,"encontros":true,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-31-109-true","lados":false,"encontros":false,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-32-6-false","lados":true,"encontros":true,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-32-6-false","lados":false,"encontros":true,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-32-6-false","lados":false,"encontros":false,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-32-6-true","lados":true,"encontros":true,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-32-6-true","lados":false,"encontros":true,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-32-6-true","lados":false,"encontros":false,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-32-7-false","lados":true,"encontros":true,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-32-7-false","lados":false,"encontros":true,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-32-7-false","lados":false,"encontros":false,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-32-7-true","lados":true,"encontros":true,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-32-7-true","lados":false,"encontros":true,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-32-7-true","lados":false,"encontros":false,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-32-109-false","lados":true,"encontros":true,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-32-109-false","lados":false,"encontros":true,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-32-109-false","lados":false,"encontros":false,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-32-109-true","lados":true,"encontros":true,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-32-109-true","lados":false,"encontros":true,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-32-109-true","lados":false,"encontros":false,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-33-6-false","lados":true,"encontros":true,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-33-6-false","lados":false,"encontros":true,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-33-6-false","lados":false,"encontros":false,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-33-6-true","lados":true,"encontros":true,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-33-6-true","lados":false,"encontros":true,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-33-6-true","lados":false,"encontros":false,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-33-7-false","lados":true,"encontros":true,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-33-7-false","lados":false,"encontros":true,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-33-7-false","lados":false,"encontros":false,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-33-7-true","lados":true,"encontros":true,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-33-7-true","lados":false,"encontros":true,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-33-7-true","lados":false,"encontros":false,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-33-109-false","lados":true,"encontros":true,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-33-109-false","lados":false,"encontros":true,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-33-109-false","lados":false,"encontros":false,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-33-109-true","lados":true,"encontros":true,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-33-109-true","lados":false,"encontros":true,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-33-109-true","lados":false,"encontros":false,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true]}
+{"tipo":"montagem","nome":"densa-64-6-false","lados":true,"encontros":true,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-64-6-false","lados":false,"encontros":true,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-64-6-false","lados":false,"encontros":false,"paredes":487,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-64-6-true","lados":true,"encontros":true,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-64-6-true","lados":false,"encontros":true,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-64-6-true","lados":false,"encontros":false,"paredes":487,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-64-7-false","lados":true,"encontros":true,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-64-7-false","lados":false,"encontros":true,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-64-7-false","lados":false,"encontros":false,"paredes":559,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-64-7-true","lados":true,"encontros":true,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-64-7-true","lados":false,"encontros":true,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-64-7-true","lados":false,"encontros":false,"paredes":559,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-64-109-false","lados":true,"encontros":true,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-64-109-false","lados":false,"encontros":true,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-64-109-false","lados":false,"encontros":false,"paredes":7903,"chapados":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+{"tipo":"montagem","nome":"densa-64-109-true","lados":true,"encontros":true,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-64-109-true","lados":false,"encontros":true,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"densa-64-109-true","lados":false,"encontros":false,"paredes":7903,"chapados":[true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]}
+{"tipo":"montagem","nome":"tangencia","lados":true,"encontros":true,"paredes":7903,"chapados":[true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true]}
+{"tipo":"montagem","nome":"tangencia","lados":false,"encontros":true,"paredes":7903,"chapados":[true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true]}
+{"tipo":"montagem","nome":"tangencia","lados":false,"encontros":false,"paredes":7903,"chapados":[true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,true]}
+{"tipo":"avisos","nome":"cima1","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"cima2","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"cima3","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"cima4","arrasto":false,"delta":160,"voos":7,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"apocalipse.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"botao-e-porta.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"bumper-e-caixa.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"canhoes-cruzados.json","arrasto":false,"delta":160,"voos":2,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"codigo-fora-do-campo.txt","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"diagonal-200.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"diagonal-602.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"funil-com-pinos.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"pecas-v25.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"portal-e-encontro.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"canhoes-16.json","arrasto":false,"delta":160,"voos":16,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhoes-16.txt","arrasto":false,"delta":160,"voos":16,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhoes-198.json","arrasto":false,"delta":160,"voos":198,"pares":687,"choques":687,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhoes-198.txt","arrasto":false,"delta":160,"voos":198,"pares":687,"choques":687,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhoes-4.json","arrasto":false,"delta":160,"voos":4,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhoes-4.txt","arrasto":false,"delta":160,"voos":4,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhoes-8.json","arrasto":false,"delta":160,"voos":8,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhoes-8.txt","arrasto":false,"delta":160,"voos":8,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"diagonal.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"diagonal.txt","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"funis.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"funis.txt","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"longa.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"longa.txt","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"roletas.json","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"roletas.txt","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"tudo-caro.json","arrasto":false,"delta":160,"voos":18,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"tudo-caro.txt","arrasto":false,"delta":160,"voos":18,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"bumper-espelho","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"bumper-lado","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"portal-s","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"portal-legado","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"parede-em-pedacos","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"ccd-rapidas","arrasto":false,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"abrir-2","arrasto":false,"delta":160,"voos":2,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"pressionar","arrasto":true,"delta":160,"voos":2,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao-7","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao-12","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao--5","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta-7","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta-12","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta--5","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"desfazer","arrasto":false,"delta":160,"voos":2,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"novo gesto","arrasto":true,"delta":160,"voos":2,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"parado","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"área compartilhada","arrasto":true,"delta":160,"voos":2,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"altura","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"direcao","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"perto","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"longe","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"lado","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"de","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"gatilho","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"semArea","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"velocidade","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"duracao","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"restaurar","arrasto":true,"delta":160,"voos":2,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"sem piso","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"mover piso","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":1,"depois":["continuam"]}
+{"tipo":"avisos","nome":"inverter","arrasto":true,"delta":160,"voos":0,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"intervalo","arrasto":true,"delta":60,"voos":0,"pares":0,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"120ms","arrasto":true,"delta":60,"voos":0,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"remover","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"reinserir","arrasto":true,"delta":160,"voos":2,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"soltar","arrasto":false,"delta":160,"voos":2,"pares":1,"choques":1,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"abrir-4","arrasto":false,"delta":160,"voos":4,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"pressionar","arrasto":true,"delta":160,"voos":4,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao-7","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao-12","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao--5","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta-7","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta-12","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta--5","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"desfazer","arrasto":false,"delta":160,"voos":4,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"novo gesto","arrasto":true,"delta":160,"voos":4,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"parado","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"área compartilhada","arrasto":true,"delta":160,"voos":4,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"altura","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"direcao","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"perto","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"longe","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"lado","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"de","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"gatilho","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"semArea","arrasto":true,"delta":160,"voos":1,"pares":1,"choques":4,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"velocidade","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":3,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"duracao","arrasto":true,"delta":160,"voos":1,"pares":3,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"restaurar","arrasto":true,"delta":160,"voos":4,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"sem piso","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"mover piso","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":6,"depois":["continuam"]}
+{"tipo":"avisos","nome":"inverter","arrasto":true,"delta":160,"voos":0,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"intervalo","arrasto":true,"delta":60,"voos":0,"pares":0,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"120ms","arrasto":true,"delta":60,"voos":0,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"remover","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"reinserir","arrasto":true,"delta":160,"voos":4,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"soltar","arrasto":false,"delta":160,"voos":4,"pares":6,"choques":6,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"abrir-8","arrasto":false,"delta":160,"voos":8,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"pressionar","arrasto":true,"delta":160,"voos":8,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao-7","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao-12","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao--5","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta-7","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta-12","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta--5","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"desfazer","arrasto":false,"delta":160,"voos":8,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"novo gesto","arrasto":true,"delta":160,"voos":8,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"parado","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"área compartilhada","arrasto":true,"delta":160,"voos":8,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"altura","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"direcao","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"perto","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"longe","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"lado","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"de","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"gatilho","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"semArea","arrasto":true,"delta":160,"voos":1,"pares":5,"choques":22,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"velocidade","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":21,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"duracao","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"restaurar","arrasto":true,"delta":160,"voos":8,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"sem piso","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"mover piso","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":28,"depois":["continuam"]}
+{"tipo":"avisos","nome":"inverter","arrasto":true,"delta":160,"voos":0,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"intervalo","arrasto":true,"delta":60,"voos":0,"pares":0,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"120ms","arrasto":true,"delta":60,"voos":0,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"remover","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"reinserir","arrasto":true,"delta":160,"voos":8,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"soltar","arrasto":false,"delta":160,"voos":8,"pares":28,"choques":28,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"abrir-16","arrasto":false,"delta":160,"voos":16,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"pressionar","arrasto":true,"delta":160,"voos":16,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao-7","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao-12","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao--5","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta-7","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta-12","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"reta--5","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"desfazer","arrasto":false,"delta":160,"voos":16,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"novo gesto","arrasto":true,"delta":160,"voos":16,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"parado","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"área compartilhada","arrasto":true,"delta":160,"voos":16,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"altura","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"direcao","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"perto","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"longe","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"lado","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"de","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"gatilho","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"semArea","arrasto":true,"delta":160,"voos":1,"pares":5,"choques":50,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"velocidade","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":49,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"duracao","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"restaurar","arrasto":true,"delta":160,"voos":16,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"sem piso","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"mover piso","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":56,"depois":["continuam"]}
+{"tipo":"avisos","nome":"inverter","arrasto":true,"delta":160,"voos":0,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"intervalo","arrasto":true,"delta":60,"voos":0,"pares":0,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"120ms","arrasto":true,"delta":60,"voos":0,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"remover","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":0,"depois":[]}
+{"tipo":"avisos","nome":"reinserir","arrasto":true,"delta":160,"voos":16,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"soltar","arrasto":false,"delta":160,"voos":16,"pares":56,"choques":56,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"abrir-198","arrasto":false,"delta":160,"voos":198,"pares":687,"choques":687,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"pressionar","arrasto":true,"delta":160,"voos":198,"pares":687,"choques":687,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao-7","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":687,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao-12","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":687,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"canhao--5","arrasto":true,"delta":160,"voos":1,"pares":7,"choques":687,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"desfazer","arrasto":false,"delta":160,"voos":198,"pares":687,"choques":687,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"novo gesto","arrasto":true,"delta":160,"voos":198,"pares":687,"choques":687,"depois":["caem da pista"]}
+{"tipo":"avisos","nome":"parado","arrasto":true,"delta":160,"voos":0,"pares":0,"choques":687,"depois":["caem da pista"]}

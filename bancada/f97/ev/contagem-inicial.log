@@ -1,0 +1,19 @@
+10.54 12.64 14.71 3/5596 58809
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: perto
+
+2 !== 1
+
+    at file:///tmp/gude-f97-run/conferir.mjs:75:40 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.0
