@@ -1,0 +1,7 @@
+Running as unit: gude-r6c3-candidata.service
+18.90 21.65 20.86 11/8051 3811647
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 2min 16.056s
+             CPU time consumed: 53.346s
+                   Memory peak: 219.3M (swap: 27.3M)
