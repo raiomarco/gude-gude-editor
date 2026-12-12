@@ -12,7 +12,7 @@ for grupo in "$@"; do
       for custo in 2 9; do
         for worker in 0 1; do
           nome="$grupo-$perfil-dpr$dpr-${custo}ms-w$worker"
-          if [[ -e $E/etapas.tsv ]] && awk -F '\t' -v n="$nome" '$2==n && $3==0 { passou=1 } END { exit !passou }' "$E/etapas.tsv"; then
+          if [[ -e $E/etapas.tsv ]] && awk -F '\t' -v n="$nome" '$2==n { ultimo=$3 } END { exit ultimo != "0" }' "$E/etapas.tsv"; then
             if [[ $grupo != r5 ]] || jq -se --arg perfil "$perfil" 'any(.[]; .tipo=="perfil" and .coresDaFita and
                 ($perfil != "rtx" or .intervaloRTX == 200))' "$E/$nome.log" >/dev/null; then continue; fi
           fi

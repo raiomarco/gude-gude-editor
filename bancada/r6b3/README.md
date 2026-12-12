@@ -69,3 +69,9 @@ systemd-run --user --unit=gude-r6b3-repro-imagem --collect --working-directory="
 ```
 
 Na janela, os parâmetros depois de `$pasta` são a fita, o raster, o DPR, o custo interno e o sinal de Worker. Os braços com Worker dos PRs 13 e 16 usam as árvores temporárias listadas nas evidências. [Commits e árvores](evidencias/arvores-prova.tsv) · [Roteiros](roteiros/)
+
+### Intervalo da R5 na RTX
+
+A primeira passagem local antecipava a próxima captura 3D assim que a anterior retornava. Em RTX, DPR 2, a Maratona com A4 produziu no quadro 11 um hash diferente em todos os três braços. Os estados e a câmera coincidiram. O primeiro grupo de controles síncronos sem intervalo repetiu outro hash. [Capturas parciais](evidencias/r5-rtx-dpr2-2ms-w1-controles-parciais.log) · [Sonda nos três braços](evidencias/r5-sonda-rtx.log)
+
+O roteiro de referência (bancada da v2.95, `6b8e269:bancada/rodada-v2.9/pixels.mjs`) usa 200 ms de intervalo real entre capturas F52 na RTX. Esse intervalo também mudou o hash que a própria base produziu no quadro 11. O PR 17 repetiu o novo hash da base e os outros 65 quadros nesse reteste. A matriz final reaplica o intervalo de referência e mantém os custos internos de 2 e 9 ms. Os registros da tentativa sem intervalo ficam como diagnóstico associado ao roteiro. [Reteste com o intervalo prescrito](evidencias/r5-sonda-rtx-intervalo.log)
