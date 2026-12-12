@@ -250,3 +250,7 @@ O módulo externo original não tem Worker. A última reversão testa a limpeza 
 ### Maratona · carga leve
 
 Em quatro contextos e com a carga periódica de um quarto de núcleo, a base produziu `f983f813…` em 297/300 aberturas e `ff4d4710…` em 3/300. O alvo `1709cc59…` continuou ausente. São 635 controles contando os 305 históricos e as 30 aberturas em pares. [Série](evidencias/desvios/diag-abertura-base-carga.jsonl.gz)
+
+### Tudo Caro · carga leve
+
+A base reproduziu o alvo `807b5f50…` em mais 32 das 300 tomadas. As 32 fitas coincidiram com os 90 quadros da candidata histórica. O conjunto final de 632 controles tem 583 ocorrências de `10872fa6…`, 33 de `807b5f50…`, nove de `1652b3e6…`, cinco de `91bce4a9…` e duas de `b0b350ff…`. O hash `10fe9f8a…` da reversão da sonda ficou fora do conjunto, o que descarta essa variante experimental. [Conjunto final](evidencias/desvios/porteira-final.json) · [Registros](evidencias/desvios/diag-porteira-base-carga.jsonl.gz)

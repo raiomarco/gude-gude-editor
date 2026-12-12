@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-porteira-base-carga.service
+15.06 15.95 14.61 3/6320 1731022
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 16min 57.215s
+             CPU time consumed: 4min 24.117s
+                   Memory peak: 230.2M (swap: 28M)
