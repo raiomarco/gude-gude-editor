@@ -28,6 +28,9 @@ s = trocar(s, 'if (nome === "editor.js") {', '''if (etapa === "pixel" && comWork
 s = trocar(s, 'window.f42Ed = { abrirDefinicao,', 'window.f42Ed = { cartaoDaPista, abrirDefinicao,')
 s = trocar(s, 'const fisica = ["leituras-rapier", "montagem-editor", "reuso-editor", "avisos-indice"];\nconst editor = ["montagem-editor", "reuso-editor", "avisos-indice"];',
     'const fisica = ["desenho-cache", "diagnostico-testar", "worker-testar-a4"];\nconst editor = fisica;')
+s = trocar(s, '  { cena: "f52", nomes: fisica, pista: "cima4", n: 1000, modo: "3d", queda: true, custo },',
+    '  { cena: "f52", nomes: fisica, pista: "cima1", n: 200, modo: "3d", queda: true, custo },\n$&'
+    .replace("$&", '  { cena: "f52", nomes: fisica, pista: "cima4", n: 1000, modo: "3d", queda: true, custo },'))
 s = trocar(s, '  { cena: "editor", nomes: editor, gesto: "gerar", custo },', '''  ...["bumper-espelho", "portal-s", "parede-em-pedacos"].map(gesto => ({ cena: "sonda-v295", nomes: ["worker-testar-a4"], gesto, custo })),
   { cena: "desenho", nomes: ["desenho-cache"], custo },
   { cena: "evento", nomes: fisica, pista: "portal-e-encontro", custo },
@@ -160,3 +163,22 @@ for antes, depois, qtd in (
     assert eventos.count(antes) == qtd, antes
     eventos = eventos.replace(antes, depois)
 p.write_text(base + ajuda + eventos)
+
+p = r5 / "pixels-r6b3.mjs"
+s = p.read_text()
+localizar = '''    await pagina.goto(url + "/" + id + "/index.html" + (worker ? "?worker=1" : ""));
+    await pagina.evaluate(async () => {'''
+s = trocar(s, localizar, '''    const endereco = url + "/" + id + "/index.html" + (worker ? "?worker=1" : "");
+    for (let tentativa = 1; ; tentativa++) {
+      try {
+        await pagina.goto(endereco);
+        await pagina.waitForFunction(() => window.f46 && window.testeDoEditor, undefined, { polling: 20, timeout: 15000 });
+        break;
+      } catch (erro) {
+        if (tentativa === 2) throw Error("O Testar não carregou em " + id + "/" + cena + ": " + erros.join(" "), { cause: erro });
+        anotar({ tipo: "repeticao", id, cena, erros: [...erros] });
+        erros.length = 0;
+      }
+    }
+    await pagina.evaluate(async () => {''')
+p.write_text(s)
