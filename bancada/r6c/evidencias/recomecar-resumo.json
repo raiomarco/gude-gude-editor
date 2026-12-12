@@ -1,0 +1,36 @@
+[
+  {
+    "motor": "principal",
+    "pistas": 23,
+    "cenarios": 69,
+    "reinicios": 1380,
+    "passos": 434700,
+    "pistasComSnapshot": [
+      "canhoes-198",
+      "cima4",
+      "funis",
+      "longa",
+      "portal-bumper-v295",
+      "roletas",
+      "tudo-caro"
+    ],
+    "restauros": 427
+  },
+  {
+    "motor": "worker",
+    "pistas": 23,
+    "cenarios": 69,
+    "reinicios": 1380,
+    "passos": 434700,
+    "pistasComSnapshot": [
+      "canhoes-198",
+      "cima4",
+      "funis",
+      "longa",
+      "portal-bumper-v295",
+      "roletas",
+      "tudo-caro"
+    ],
+    "restauros": 427
+  }
+]

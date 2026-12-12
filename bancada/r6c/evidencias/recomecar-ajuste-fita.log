@@ -1,0 +1,23 @@
+Running as unit: gude-r6c-recomecar.service
+21.09 16.32 13.95 12/7454 3907244
+{"id":"botao-e-porta","modo":"principal","rodada":0,"erro":"Error: {\"passo\":0,\"campo\":3615,\"base\":null}\n    at n (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:7:48)\n    at conferirEstado (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:23:5)\n    at file:///tmp/gude-r6c-M7ESEI/recomecar-f93.mjs:104:9"}
+xargs: bash: saiu com status 255; abortando
+{"id":"bumper-e-caixa","modo":"principal","rodada":0,"erro":"Error: {\"passo\":0,\"campo\":3615,\"base\":null}\n    at n (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:7:48)\n    at conferirEstado (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:23:5)\n    at file:///tmp/gude-r6c-M7ESEI/recomecar-f93.mjs:104:9"}
+xargs: bash: saiu com status 255; abortando
+{"id":"cima1","modo":"principal","rodada":0,"erro":"Error: {\"passo\":0,\"campo\":3615,\"base\":null}\n    at n (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:7:48)\n    at conferirEstado (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:23:5)\n    at file:///tmp/gude-r6c-M7ESEI/recomecar-f93.mjs:104:9"}
+xargs: bash: saiu com status 255; abortando
+{"id":"apocalipse","modo":"principal","rodada":0,"erro":"Error: {\"passo\":0,\"campo\":3615,\"base\":null}\n    at n (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:7:48)\n    at conferirEstado (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:23:5)\n    at file:///tmp/gude-r6c-M7ESEI/recomecar-f93.mjs:104:9"}
+xargs: bash: saiu com status 255; abortando
+{"id":"cima2","modo":"principal","rodada":0,"erro":"Error: {\"passo\":0,\"campo\":3615,\"base\":null}\n    at n (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:7:48)\n    at conferirEstado (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:23:5)\n    at file:///tmp/gude-r6c-M7ESEI/recomecar-f93.mjs:104:9"}
+xargs: bash: saiu com status 255; abortando
+{"id":"cima3","modo":"principal","rodada":0,"erro":"Error: {\"passo\":0,\"campo\":3615,\"base\":null}\n    at n (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:7:48)\n    at conferirEstado (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:23:5)\n    at file:///tmp/gude-r6c-M7ESEI/recomecar-f93.mjs:104:9"}
+xargs: bash: saiu com status 255; abortando
+{"id":"portal-bumper-v295","modo":"principal","rodada":0,"erro":"Error: {\"passo\":0,\"campo\":3615,\"base\":null}\n    at n (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:7:48)\n    at conferirEstado (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:23:5)\n    at file:///tmp/gude-r6c-M7ESEI/recomecar-f93.mjs:104:9"}
+xargs: bash: saiu com status 255; abortando
+{"id":"cima4","modo":"principal","rodada":0,"erro":"Error: {\"passo\":0,\"campo\":3615,\"base\":null}\n    at n (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:7:48)\n    at conferirEstado (file:///tmp/gude-r6c-M7ESEI/estado-f93.mjs:23:5)\n    at file:///tmp/gude-r6c-M7ESEI/recomecar-f93.mjs:104:9"}
+xargs: bash: saiu com status 255; abortando
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=124/n/a
+               Service runtime: 14.577s
+             CPU time consumed: 33.541s
+                   Memory peak: 869.3M (swap: 0B)

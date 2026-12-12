@@ -13,7 +13,9 @@ ref_pref = "referencia-b340a53"
 cpus = Queue()
 for cpu in range(16, 24):
     cpus.put(cpu)
-processados = [linha.strip() for linha in (raiz / "dados/fisica-principal.log").read_text().splitlines()
+log_inicial = raiz / "dados/fisica-principal.log"
+linhas_iniciais = log_inicial.read_text().splitlines() if log_inicial.exists() else []
+processados = [linha.strip() for linha in linhas_iniciais
                if linha.startswith("IGUAL ")]
 casos = []
 
