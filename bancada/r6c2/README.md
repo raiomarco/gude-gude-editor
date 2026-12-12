@@ -126,3 +126,7 @@ Cada motor repetiu 1.380 reinícios em 23 pistas. Cada pista passou pelos cenár
 ### F73 · RTX, 2 ms e motor principal
 
 A F73 aprovou 39 dos 40 cenários. Na Maratona com cortes, em 1.920 × 1.080 e DPR 2, a primeira abertura da candidata produziu `1709cc59…`. As cinco aberturas iniciais e as 300 tomadas extras da base produziram `f983f813…`. Os 3.300 quadros após as aberturas coincidiram com o conjunto da base, com câmera, poses e física conferidas. A divergência na abertura reprova este perfil, e a matriz prossegue para completar a cobertura pedida. [Resultado](evidencias/matriz/f73/a-w0-2-resultado.json) · [Frequências](evidencias/matriz/f73/a-w0-2-variantes.tsv) · [Registros](evidencias/matriz/f73/f73-a-w0-2.jsonl.gz)
+
+### F73 · Quatro perfis RTX
+
+A RTX aprovou 158 dos 160 cenários, 159 das 160 aberturas e 13.199 dos 13.200 quadros seguintes. Além da abertura da Maratona no motor principal a 2 ms, o primeiro quadro 3D de Tudo Caro com cortes em 320 × 239, DPR 1, Worker e 9 ms produziu `807b5f50…`. Esse hash teve 0/302 ocorrências na base, que produziu `10872fa6…` 300 vezes, `1652b3e6…` uma vez e `91bce4a9…` uma vez. Os quadros posteriores coincidiram. [Tabela RTX](evidencias/matriz/f73/rtx.tsv) · [Variantes com Worker a 9 ms](evidencias/matriz/f73/a-w1-9-variantes.tsv) · [Registros](evidencias/matriz/f73/f73-a-w1-9.jsonl.gz)

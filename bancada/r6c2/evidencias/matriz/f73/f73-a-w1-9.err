@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-matriz-f73-a-w1-9.service
+16.13 22.26 18.72 8/7520 468245
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 54min 55.151s
+             CPU time consumed: 40.935s
+                   Memory peak: 221.5M (swap: 41.9M)
