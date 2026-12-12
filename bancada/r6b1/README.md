@@ -29,3 +29,5 @@ A janela de teste em Xvfb desenhou com Canvas e raster acelerados na RTX 4090. [
 | 10 | Quadro de arrasto com portal | 24,65 → 23,85 ms | 3,2% | 0,80 ms (3,2%) | 1/3 |
 
 No PR 10, a redução medida ficou dentro da variação do controle na fita com portal. Os demais recortes ficaram acima do A/A em todos os pares. [Tomadas](evidencias/ganho.jsonl)
+
+O pré-teste da Tudo Caro também conferiu 94 quadros da grade fina em software, DPR 1 e 2 ms, com a previsão do Worker ativa. [Tomadas com previsão](evidencias/preflight-worker-com-previsao.jsonl)
