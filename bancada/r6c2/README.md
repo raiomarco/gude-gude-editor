@@ -217,3 +217,9 @@ O arquivador rejeitou os campos vazios no fim da tabela de tempos. A conferênci
 Na abertura da Maratona, a sonda viu `chaveDaMontagem`, `desenharSimples`, `caminhosDaPista` e a leitura RGBA. Não houve chamada de preparo ocioso, miniatura, base fixa, snapshot, texturas, atlas ou sonda de raster até esse ponto. A condição `sim === SIM_VAZIO` já pula a base fixa e o filtro de paredes. Em Tudo Caro, a abertura seguiu a mesma ordem. Depois da leitura vieram a simulação, o preparo da pista e o snapshot no Worker. A janela criou o desenho, preparou texturas, consultou o raster, chamou o desenho 3D, o atlas e o raster novamente.
 
 O registro bruto da sonda perdeu a primeira letra de cada nome de chamada porque o prefixo tinha cinco caracteres e o coletor descartava seis. O roteiro agora usa o comprimento do prefixo. A coleta de RGBA não usa esses nomes. [Maratona](evidencias/desvios/diag-abertura-chamadas.jsonl.gz) · [Tudo Caro](evidencias/desvios/diag-porteira-chamadas.jsonl.gz)
+
+### Tudo Caro · primeiro quadro com Worker a 9 ms
+
+Com dois contextos da mesma revisão e ordem de lotes alternada, a tomada 21 de `b340a53` produziu `807b5f50…`. A frequência foi 1/30 na base e 6/30 na candidata. As sete ocorrências repetiram os 90 quadros da candidata histórica, incluindo os 89 seguintes iguais à referência, a mesma câmera, os estados e os cortes. Os dois PNGs têm SHA-256 `d88ab495…` e o conteúdo RGBA confirma o hash procurado. O grupo de 332 controles, somando as 302 tomadas históricas, contém 328 ocorrências de `10872fa6…`, duas de `91bce4a9…`, uma de `1652b3e6…` e uma de `807b5f50…`. Pela regra do conjunto, esse quadro passa e a F73 sobe a 319/320 cenários, com 26.400/26.400 quadros após a abertura.
+
+[Conjunto inicial](evidencias/desvios/porteira-base.json) · [Controles](evidencias/desvios/diag-porteira-controles.jsonl.gz) · [PNG base](evidencias/desvios/base-807b5f50.png) · [PNG candidata](evidencias/desvios/candidata-807b5f50.png)

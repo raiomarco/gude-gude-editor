@@ -2,4 +2,7 @@ caso	grupo	lado	sha	n	referencia	alvo	outras	fita-inteira
 abertura	chamadas	candidata	5299be87ce43086fd786c780f135676cb8c8be94	1	1	0	0	0
 abertura	controles	base	b340a533a79563364de8735aaa85bf66395daf67	30	30	0	0	0
 abertura	controles	candidata	5299be87ce43086fd786c780f135676cb8c8be94	30	30	0	0	0
+abertura	ocioso	candidata	3764146a18b799791d9f7642e8bba36b56b41a71	12	12	0	0	0
 porteira	chamadas	candidata	5299be87ce43086fd786c780f135676cb8c8be94	1	1	0	0	0
+porteira	controles	base	b340a533a79563364de8735aaa85bf66395daf67	30	28	1	1	1
+porteira	controles	candidata	5299be87ce43086fd786c780f135676cb8c8be94	30	24	6	0	6

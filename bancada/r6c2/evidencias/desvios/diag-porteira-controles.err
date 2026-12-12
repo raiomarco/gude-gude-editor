@@ -1,0 +1,7 @@
+Running as unit: gude-r6c2-diag-porteira-controles.service
+13.31 15.10 13.74 2/8390 1356830
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3min 37.486s
+             CPU time consumed: 5.330s
+                   Memory peak: 167.4M (swap: 0B)
