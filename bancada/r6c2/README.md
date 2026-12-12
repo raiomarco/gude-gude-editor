@@ -211,3 +211,9 @@ A abertura mede do clique em Testar ao primeiro quadro após largar, com 1.000 b
 O quadro de arrasto com 16 canhões caiu de 193,00 para 81,40 ms em A e de 106,42 para 43,95 ms em B (7/7 acima do A/A nos dois). Com 198, caiu de 10.014,35 para 744,50 ms em A e de 8.324,95 para 521,50 ms em B (3/3). Com os canhões cruzados, só 3/7 trios superaram o ruído em cada perfil, sem ganho consistente.
 
 O arquivador rejeitou os campos vazios no fim da tabela de tempos. A conferência dos dez registros substituiu esses campos pela contagem dos 94 trios, sem repetir medições. [Medições pareadas](evidencias/matriz/tempos/a-a.tsv) · [Cobertura dos trios](evidencias/matriz/tempos/cobertura.tsv) · [Conferência da matriz](evidencias/matriz/conferencia.tsv) · [Log do coordenador](evidencias/matriz/matriz.log)
+
+### Ordem das chamadas da candidata
+
+Na abertura da Maratona, a sonda viu `chaveDaMontagem`, `desenharSimples`, `caminhosDaPista` e a leitura RGBA. Não houve chamada de preparo ocioso, miniatura, base fixa, snapshot, texturas, atlas ou sonda de raster até esse ponto. A condição `sim === SIM_VAZIO` já pula a base fixa e o filtro de paredes. Em Tudo Caro, a abertura seguiu a mesma ordem. Depois da leitura vieram a simulação, o preparo da pista e o snapshot no Worker. A janela criou o desenho, preparou texturas, consultou o raster, chamou o desenho 3D, o atlas e o raster novamente.
+
+O registro bruto da sonda perdeu a primeira letra de cada nome de chamada porque o prefixo tinha cinco caracteres e o coletor descartava seis. O roteiro agora usa o comprimento do prefixo. A coleta de RGBA não usa esses nomes. [Maratona](evidencias/desvios/diag-abertura-chamadas.jsonl.gz) · [Tudo Caro](evidencias/desvios/diag-porteira-chamadas.jsonl.gz)

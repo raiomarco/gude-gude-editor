@@ -1,0 +1,6 @@
+caso	grupo	lado	quadro	sha-rgba	n
+abertura	chamadas	candidata	0	f983f813a5bbfa52a854681c0839c07d2c1bef25883d466941920ee476e12bb0	1
+abertura	controles	base	0	f983f813a5bbfa52a854681c0839c07d2c1bef25883d466941920ee476e12bb0	30
+abertura	controles	candidata	0	f983f813a5bbfa52a854681c0839c07d2c1bef25883d466941920ee476e12bb0	30
+porteira	chamadas	candidata	0	00b68400c4cdcec56a6cd087aeb9e975289a9b33bfd5a1af89cae4e1a2249a68	1
+porteira	chamadas	candidata	1	10872fa6e2628be7352451b55c2da0b782371d1e7961ae63f958b519baa8bef0	1

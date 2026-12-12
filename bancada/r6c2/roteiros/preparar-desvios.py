@@ -42,7 +42,7 @@ s = medir.read_text()
 # Executar a reversão no lugar da candidata preserva a query do Worker.
 s = trocar(s, '  let workers = 0;', '''  let workers = 0;
   if (process.env.DIAG_CHAMADAS) pagina.on("console", msg => {
-    if (msg.text().startsWith("r6c2 ")) emitir({tipo:"chamada", id, evento:msg.text().slice(6)});
+    if (msg.text().startsWith("r6c2 ")) emitir({tipo:"chamada", id, evento:msg.text().slice("r6c2 ".length)});
   });''')
 s = trocar(s, '      cache.set(url, corpo);', r'''      if (process.env.DIAG_CHAMADAS && id === "candidata" && arquivo.endsWith(".js")) {
         const funcoes = ["agendarPreparoDoTeste","aoPrepararTeste","desenharPistaPequena","prepararTexturas",
