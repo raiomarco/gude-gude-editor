@@ -1,0 +1,53 @@
+{
+  "casos": 40,
+  "casosIguais": 39,
+  "aberturasIguais": 40,
+  "quadros": 3300,
+  "quadrosIguais": 3299,
+  "casosComVariantes": [
+    {
+      "caso": {
+        "pista": "tudo-caro",
+        "queda": true,
+        "dpr": 1,
+        "nome": "tudo-caro-queda-1",
+        "w": 1920,
+        "h": 1080
+      },
+      "variantes": [
+        {
+          "quadro": 79,
+          "candidata": "2553dcd02faacb251bb6f193e0896a79dd7cbf8d5d51a21cc95c935ae41ba12a",
+          "frequencias": {
+            "a08f24b6076e4c48e3f89ea1f3e6e2b9c700dbb36a45ba1457adb9db382e248e": 1,
+            "2553dcd02faacb251bb6f193e0896a79dd7cbf8d5d51a21cc95c935ae41ba12a": 1
+          }
+        }
+      ],
+      "falta": []
+    },
+    {
+      "caso": {
+        "pista": "cima4",
+        "queda": false,
+        "dpr": 1,
+        "nome": "cima4-normal-1",
+        "w": 911,
+        "h": 697
+      },
+      "variantes": [
+        {
+          "quadro": 1,
+          "candidata": "6d60dedfd18bf813bf07f3e52b3128b1698569ec0e718caa89acdceb88cbfd28",
+          "frequencias": {
+            "0f05a1dbbd2431c8d5e119898668c0bb9bb65a5c5142326831483ed4346adaa9": 302
+          }
+        }
+      ],
+      "falta": [
+        1
+      ]
+    }
+  ],
+  "tomadasExtras": 300
+}
