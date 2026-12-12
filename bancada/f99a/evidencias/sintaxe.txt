@@ -1,0 +1,4 @@
+Node v26.15.0
+v295/codificar-2: node --check codigo.js OK antes e depois
+v295/grade-fina-2: node --check fisica.js OK antes e depois
+v295/preparar-pista-2: node --check fisica.js OK antes e depois

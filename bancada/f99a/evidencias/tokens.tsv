@@ -1,0 +1,4 @@
+ramo	arquivo	resultado
+v295/codificar-2	codigo.js	{"acorn":"8.15.0","tokens":23705,"sha256DosTokens":"9a77e521fd9052159b3bebb0b290da8f94e5a91a002d411f9ce2e91bbc172bf0","tokensIdenticos":true,"arvoresIdenticasSemPosicoes":true,"comentariosAntes":235,"comentariosDepois":237}
+v295/grade-fina-2	fisica.js	{"acorn":"8.15.0","tokens":23772,"sha256DosTokens":"d468874d7ad3f015710de5a68020be77adb019eceb35f244141898dd64faed78","tokensIdenticos":true,"arvoresIdenticasSemPosicoes":true,"comentariosAntes":601,"comentariosDepois":611}
+v295/preparar-pista-2	fisica.js	{"acorn":"8.15.0","tokens":23267,"sha256DosTokens":"18b750161188099a0f153fb1bd8574c811c1db8b91117667df9fc267787b9495","tokensIdenticos":true,"arvoresIdenticasSemPosicoes":true,"comentariosAntes":589,"comentariosDepois":591}

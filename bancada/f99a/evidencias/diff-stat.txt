@@ -1,0 +1,18 @@
+v295/codificar-2 contra a base b340a53
+ codigo.js | 34 ++++++++++++++++++++++++----------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
+v295/codificar-2 contra o porte anterior 6c704e2
+ codigo.js | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+v295/grade-fina-2 contra a base b340a53
+ fisica.js | 194 ++++++++++++++++++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 157 insertions(+), 37 deletions(-)
+v295/grade-fina-2 contra o porte anterior b14b3d7
+ fisica.js | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+v295/preparar-pista-2 contra a base b340a53
+ fisica.js | 215 +++++++++++++++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 151 insertions(+), 64 deletions(-)
+v295/preparar-pista-2 contra o porte anterior ce3f8a0
+ fisica.js | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
