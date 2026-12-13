@@ -3,8 +3,8 @@ set -euo pipefail
 etapa=$1
 shift
 mkdir -p dados
-# Dê a vez à unidade de ganho que já está na fila do GUDE.
-if [[ $etapa == r5-* || $etapa == f73-* ]] && systemctl --user is-active -q gude-f98-ganho-{a,b}.service; then
+# Dê a vez à unidade de ganho ou de repetição que já está na fila do GUDE.
+if [[ $etapa == r5-* || $etapa == f73-* ]] && systemctl --user is-active -q gude-f98-ganho-{a,b}.service "gude-f98-lote-*.service"; then
   sleep 6 & wait $!
 fi
 until awk 'NR==1 {exit ($1>60)}' /proc/loadavg; do sleep 10 & wait $!; done
