@@ -1,0 +1,10 @@
+6.66 5.92 7.43 4/6029 3693165
+file:///tmp/gude-f106/bancada/testar-ciclo/controle.mjs:258
+      if (existsSync(process.env.DESCARTAR)) throw Error("Rodada descartada por carga");
+                                                   ^
+
+Error: Rodada descartada por carga
+    at medir (file:///tmp/gude-f106/bancada/testar-ciclo/controle.mjs:258:52)
+    at async file:///tmp/gude-f106/bancada/testar-ciclo/controle.mjs:540:63
+
+Node.js v26.15.0
