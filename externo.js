@@ -219,6 +219,8 @@ function mostrarErroDoTeste(e, onde) {
 const SIM_VAZIO = { bolinhas: [], pedacos: [], rotores: [], caixas: null, porteira: false, passos: 0, largou: false, chegaram: [], sairam: [], tempo: 0 };
 async function recomecar(manterCamera = false) {
   const vez = ++teste.vez;
+  // Recomeçar durante a carga herda o enquadramento pedido na abertura.
+  if (!manterCamera) teste.enquadrar = true;
   teste.erro = false; teste.lentidao = 0;
   if (teste.pausouSozinho) { teste.pausouSozinho = false; pausarTeste(false); }   // (a pausa da lentidão não fica para o próximo teste)
   if (!RAPIER) $("teste-largar").disabled = true;   // (até a física chegar)
@@ -226,12 +228,18 @@ async function recomecar(manterCamera = false) {
   if (!RAPIER) {
     situacaoDoTeste("Carregando a física…");
     try { await carregarRapier(vez); }
-    catch (e) { if (vez === teste.vez) mostrarErroDoTeste(e, "carregar a física"); return; }
+    catch (e) {
+      if (vez !== teste.vez) return;
+      teste.enquadrar = false;
+      mostrarErroDoTeste(e, "carregar a física");
+      return;
+    }
     if (vez !== teste.vez) return;
   }
   situacaoDoTeste("");
-  try { montarSimulacaoDoTeste(manterCamera && !!teste.sim); }
+  try { montarSimulacaoDoTeste(!teste.enquadrar); }
   catch (e) { mostrarErroDoTeste(e, "montar a pista"); }
+  teste.enquadrar = false;
 }
 function montarSimulacaoDoTeste(manterCamera) {
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
