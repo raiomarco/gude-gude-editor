@@ -249,8 +249,11 @@ F106 (codex gpt-6.3-astra; `aud/f106` 1a8c9eb): `v295/diagnostico-testar-3` 26be
 13/12 publicado pela liderança: PR 16 → 26be235 (lease sobre dda352a) + comentário + revert no corpo; PR novo 19 «Solta a memória do Testar ao voltar pro editor» (pr/testar-memoria = a630813). `v295/testar-ciclo` e `v295/testar-corridas` ficam só no fork.
 
 Check-in 13/12 12h23 (vigia): fila puxada.
-99. F107 (em voo, codex-hub 6.3-astra): F99c + F99b em branches `v295/*-4` sobre os heads dos PRs 4, 8, 13 e 17; push nos PRs depois de conferido.
+99. (feito e publicado) F107: F99c + F99b em branches `v295/*-4` sobre os heads dos PRs 4, 8, 13 e 17; push nos PRs depois de conferido.
 100. (feito e publicado) A20: revisão da F97. Se passar: `avisos-pares` vai por fast-forward no PR 18 (mesmo assunto) e `botao-caixa` no PR 11 (montagem), com texto atualizado.
 
 A20 Gemini Carbon (F97): os dois patches APROVADOS sem achado no código (chave do cache de voos completa e direcionada, invalidação em todas as edições, caixa dos lotes cobre raio+espessura+1 px, caminho abaixo de 32/512 idêntico, sem retenção de memória); 3 menores só na cobertura da prova (listeners de window fora da fita, fronteira 511/512/513 paredes, merge.txt antigo). Merge limpo com os 11 heads. Publicado 13/12: PR 18 → 25e8a3e e PR 11 → e4d8a22 (fast-forward com lease), comentário e corpo atualizados.
+
+F107 (codex-hub gpt-6.3-astra; `aud/f107` 0ce83cd): PR 8 já atendido pela F99a (sem commit); `v295/desenho-cache-4` bb34b60 (caixa na chave da miniatura + zerar telas despejadas, +15/−4); `v295/worker-testar-4` 97eb88f (reuso da grade só na mesma abertura do Testar); `v295/codificar-4` 342e314 (F99b: primeiro encaixe e pontas da Ligação nos modos 1–3; 200 peças + 20 Ligações, CPU 4×: −92,58%, A/A 21,57%; 100 códigos + 4.000 ordens idênticos). Física 44+6 em todas, 23.392 quadros iguais, 30 merge-tree sem conflito novo. Conferência da liderança: equivalência da ordem no codigo.js (o mais baixo, entrada antes de saída).
+Liderança, 13/12: tirados rótulos internos da bancada (R6a, R6b-1, A12) de comentários de código nos PRs 4, 8 e 9 (commits só de comentário, `node --check` ok). Publicado em fast-forward com lease: PR 4 → 50ccefe, 8 → 4dd5ddb, 9 → e156035, 13 → bb34b60, 17 → 97eb88f; comentário nos 4, 13 e 17; reversão atualizada nos corpos; todos MERGEABLE.
 
