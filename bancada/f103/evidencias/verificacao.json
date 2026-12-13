@@ -13,11 +13,13 @@
       "quadros": 0
     }
   },
+  "falhas": 12,
   "variantes": [],
   "pendentes": [
     "fisica",
     "checkpoint",
     "a17",
+    "a18-software",
     "fluxo-rtx-dpr1-2ms",
     "fluxo-rtx-dpr1-9ms",
     "fluxo-rtx-dpr2-2ms",
