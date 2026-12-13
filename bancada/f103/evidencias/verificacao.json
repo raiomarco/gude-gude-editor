@@ -1,8 +1,8 @@
 {
   "total": {
     "fluxo": {
-      "perfis": 12,
-      "quadros": 768
+      "perfis": 14,
+      "quadros": 896
     },
     "r5": {
       "perfis": 0,
@@ -16,7 +16,6 @@
   "falhas": 24,
   "variantes": [],
   "pendentes": [
-    "fluxo-software-dpr2-2ms",
     "fluxo-software-dpr2-9ms",
     "r5-rtx-dpr1-2ms",
     "r5-rtx-dpr1-9ms",
