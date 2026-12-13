@@ -11,7 +11,7 @@ livre() {
   local ocupada=0
   if grep -q $'^gude\t' "$carga"; then ocupada=1; fi
   # Em janela leve, dê ao trio que aguarda a primeira chance de reserva.
-  if [[ $etapa != memoria-* && $SECONDS -lt 50 ]] && awk -v l="$um" 'BEGIN {exit !(l<12)}' &&
+  if [[ $etapa != memoria-* && $SECONDS -lt 120 ]] && awk -v l="$um" 'BEGIN {exit !(l<15)}' &&
       systemctl --user is-active --quiet gude-f106-controle.service; then return 1; fi
   if [[ $etapa = memoria-* ]]; then
     printf '%s\t%s\t%s\t%d\n' "$(date -Is)" "$etapa" "$um" "$ocupada" >> "$F106_EVIDENCIAS/janelas.tsv"

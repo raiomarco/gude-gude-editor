@@ -1,0 +1,45 @@
+{
+  "total": {
+    "fluxo": {
+      "perfis": 0,
+      "quadros": 0
+    },
+    "r5": {
+      "perfis": 0,
+      "quadros": 0
+    },
+    "seis-cortes": {
+      "perfis": 0,
+      "quadros": 0
+    }
+  },
+  "falhas": 24,
+  "variantes": [],
+  "pendentes": [
+    "fisica",
+    "fluxo-rtx-dpr1-2ms",
+    "fluxo-rtx-dpr1-9ms",
+    "fluxo-rtx-dpr2-2ms",
+    "fluxo-rtx-dpr2-9ms",
+    "fluxo-software-dpr1-2ms",
+    "fluxo-software-dpr1-9ms",
+    "fluxo-software-dpr2-2ms",
+    "fluxo-software-dpr2-9ms",
+    "r5-rtx-dpr1-2ms",
+    "r5-rtx-dpr1-9ms",
+    "r5-rtx-dpr2-2ms",
+    "r5-rtx-dpr2-9ms",
+    "r5-software-dpr1-2ms",
+    "r5-software-dpr1-9ms",
+    "r5-software-dpr2-2ms",
+    "r5-software-dpr2-9ms",
+    "seis-cortes-rtx-dpr1-2ms",
+    "seis-cortes-rtx-dpr1-9ms",
+    "seis-cortes-rtx-dpr2-2ms",
+    "seis-cortes-rtx-dpr2-9ms",
+    "seis-cortes-software-dpr1-2ms",
+    "seis-cortes-software-dpr1-9ms",
+    "seis-cortes-software-dpr2-2ms",
+    "seis-cortes-software-dpr2-9ms"
+  ]
+}
