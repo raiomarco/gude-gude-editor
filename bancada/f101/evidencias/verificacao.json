@@ -9,13 +9,12 @@
       "quadros": 6272
     },
     "seis-cortes": {
-      "perfis": 12,
-      "quadros": 2256
+      "perfis": 14,
+      "quadros": 2632
     }
   },
   "variantes": [],
   "pendentes": [
-    "seis-cortes-software-dpr2-2ms",
     "seis-cortes-software-dpr2-9ms",
     "memoria-maratona-1",
     "memoria-maratona-2",
