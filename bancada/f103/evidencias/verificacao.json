@@ -9,13 +9,11 @@
       "quadros": 6272
     },
     "seis-cortes": {
-      "perfis": 14,
-      "quadros": 2632
+      "perfis": 16,
+      "quadros": 3008
     }
   },
   "falhas": 24,
   "variantes": [],
-  "pendentes": [
-    "seis-cortes-software-dpr2-9ms"
-  ]
+  "pendentes": []
 }
