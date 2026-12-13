@@ -28,6 +28,7 @@ await janela(async page=>{
   assert.deepEqual(res.criar,[true,false,true,true,true].map(x=>[x,x]));
   assert.deepEqual(res.mesma,[false,true,false,false,false]);
   assert.deepEqual(res.passos[0],res.passos[1]);
-  assert.notDeepEqual(res.passos[1],res.passos[2]);
+  assert.notEqual(res.grades[1],res.grades[2]);
+  assert.equal(res.grades[2],res.grades[4]);
   assert.deepEqual(res.passos[2],res.passos[4]);
 });

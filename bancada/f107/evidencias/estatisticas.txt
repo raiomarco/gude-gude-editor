@@ -1,0 +1,13 @@
+342e31427f7d3d320ea381c5fb3977fe7bd552c2 f96512aa1dd56662e810a4eefab49f46b7661ad2
+
+ codigo.js | 44 ++++++++++++++++++++++----------------------
+ 1 file changed, 22 insertions(+), 22 deletions(-)
+bb34b60e43be5d7045738a10e5315281fad0358d ff749e5f3f2961c8b4e4ba65da6e1e37b37c51ec
+
+ desenho.js | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+97eb88f477843a942b434c2fd9c52ca579350f21 6ff4580baf12eae1b41eaf2148612dee12811caa
+
+ externo.js         |  4 +++-
+ teste-no-worker.js | 11 ++++++-----
+ 2 files changed, 9 insertions(+), 6 deletions(-)

@@ -1,0 +1,25 @@
+11.56 12.21 9.42 14/8147 1189733
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected "actual" not to be strictly deep-equal to:
+
+[
+  1,
+  24.139593243598938,
+  -211.26498699188232
+]
+
+    at file:///tmp/gude-f107/aud/bancada/f107/roteiros/identidade.mjs:31:10
+    at async janela (file:///tmp/gude-f107/aud/bancada/f107/roteiros/janela.mjs:26:5)
+    at async file:///tmp/gude-f107/aud/bancada/f107/roteiros/identidade.mjs:3:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 1, 24.139593243598938, -211.26498699188232 ],
+  expected: [ 1, 24.139593243598938, -211.26498699188232 ],
+  operator: 'notDeepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.0
