@@ -45,3 +45,7 @@ Cada reserva exige load1 < 10. frequencia.py começa antes do Xvfb, acompanha at
 - Heap, PSS e área de canvas são do ciclo 30 após Voltar e coleta forçada por CDP. O PSS soma os processos do Chromium. O devolvido subtrai esse valor do PSS com o teste aberto após coleta. Canvas conta pixels de superfícies vivas, sem conversão em bytes de GPU.
 
 A confirmação da Longa usa a mesma janela de três horas. Após terminar a primeira série, execute `serie_f106 controle confirmar` no mesmo shell. Quando ela terminar, use `python3 -I bancada/f106/roteiros/controle.py "$e/confirmacao"`. A comparação da confirmação fica separada. Para regenerar as tabelas use `python3 -I bancada/f106/roteiros/tabelas.py "$e/resumo.jsonl" "$e/confirmacao.jsonl"`.
+
+## Conferência integral dos resultados publicados
+
+Use `python3 -I bancada/f106/roteiros/conferir.py` na raiz de aud/f106. A conferência exige os resultados desta coleta, incluindo a tentativa descartada. Para uma série nova use os verificadores individuais acima.
