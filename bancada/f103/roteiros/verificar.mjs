@@ -46,6 +46,34 @@ if (feita("a17")) {
     }
   }
 }
+let falhas = 0;
+for (const perfil of ["rtx","software"]) {
+  const etapa = "a18-"+perfil;
+  if (!feita(etapa)) continue;
+  const [gpu,...linhas] = log(etapa);
+  assert.match(gpu.renderer,perfil==="rtx"?/ANGLE \(NVIDIA, Vulkan/:/SwiftShader/);
+  assert.equal(linhas.length,16);
+  for (const dpr of [1,2]) for (const caso of ["carga","montagem"]) {
+    const grupo = linhas.filter(r=>r.dpr===dpr && r.caso===caso);
+    assert.deepEqual(grupo.map(r=>r.ref),["b340a53","b340a53","c12d046","71a4b5f"]);
+    const [a,aa,antes,b] = grupo.map(r=>r.cenas);
+    for (const cenas of [a,aa,antes,b]) {
+      assert.equal(cenas.length,3);
+      const {falha,mundos} = cenas[0];
+      assert.deepEqual([falha.erro,falha.falhas,falha.mundos,mundos],[true,1,0,1]);
+      assert(falha.texto.includes("A18 "+caso));
+    }
+    assert.deepEqual(b[0].camera,b[0].falha.camera);
+    assert.notDeepEqual(antes[0].camera,a[0].camera);
+    assert.notEqual(antes[0].rgba,a[0].rgba);
+    for (const [i,q] of b.entries()) {
+      assert.deepEqual([q.bolinhas,q.callbacks,q.erro],[30,1,false]);
+      assert.match(q.rgba,/^[a-f0-9]{64}$/);
+      for (const ref of [a,aa]) assert.deepEqual([q.camera,q.rgba],[ref[i].camera,ref[i].rgba]);
+      falhas++;
+    }
+  }
+}
 for (const grupo of Object.keys(total)) for (const perfil of ["rtx","software"]) for (const dpr of [1,2]) for (const custo of [2,9]) {
   const etapa = grupo+"-"+perfil+"-dpr"+dpr+"-"+custo+"ms";
   if (!feita(etapa)) continue;
@@ -54,6 +82,8 @@ for (const grupo of Object.keys(total)) for (const perfil of ["rtx","software"])
   const ambiente = dados.find(r=>["ambiente","perfil"].includes(r.tipo));
   assert.match(ambiente.renderer,rtx ? /ANGLE \(NVIDIA, Vulkan/ : /SwiftShader/);
   assert.equal(ambiente.canvas,rtx?"enabled":"disabled_software");
+  assert.equal(ambiente.raster,ambiente.canvas);
+  assert.equal(JSON.parse(ler(etapa+".err")[1])[0][1],"71a4b5fb18718de7677e218cec557b4a0b899b7e");
   assert.equal(ambiente.base,"b340a53");
   assert(!dados.some(r=>r.tipo==="erro"));
   if (r5 && rtx) assert.equal(ambiente.intervaloRTX,200);
@@ -100,5 +130,5 @@ for(const perfil of ["rtx","software"]) for(const dpr of [1,2]) {
   if(feita(etapa)) assert.equal(log(etapa).length,4);
 }
 for(const pista of ["maratona","longa"]) for(const i of [1,2,3]) feita("memoria-"+pista+"-"+i);
-console.log(JSON.stringify({total,variantes,pendentes},null,2));
+console.log(JSON.stringify({total,falhas,variantes,pendentes},null,2));
 if (!parcial) assert.deepEqual(pendentes,[]);
