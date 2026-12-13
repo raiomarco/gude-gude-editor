@@ -4,9 +4,15 @@ etapa=$1
 shift
 carga=~/liderancas/carga.tsv
 id=gude-f103-$etapa-$$
-# Dê ao par já na fila uma leitura de load antes da próxima cena.
-if [[ $etapa != memoria-* ]] && awk '$1<10 {ok=1} END {exit !ok}' /proc/loadavg; then
-  timeout 7 sleep 6
+# Depois do Chromium, se há um par esperando e a máquina está perto
+# do limite, dê até 90 s para a carga cair. Não reserve a vaga na espera.
+if [[ $etapa != memoria-* && -s $F103_EVIDENCIAS/janelas.tsv ]]; then
+  for ((i=0; i<18; i++)); do
+    awk '$1 < 16 {ok=1} END {exit !ok}' /proc/loadavg || break
+    ultima=$(tail -1 "$F103_EVIDENCIAS/janelas.tsv" | cut -f1)
+    (( $(date +%s) - $(date -d "$ultima" +%s) < 12 )) || break
+    timeout 6 sleep 5
+  done
 fi
 exec 9>"$carga.lock"
 livre() {
