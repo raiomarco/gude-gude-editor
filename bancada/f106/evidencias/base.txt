@@ -1,0 +1,3 @@
+ editor.js  |   3 +-
+ externo.js | 102 ++++++++++++++++++++++++++++++++++++++++++++++++-------------
+ 2 files changed, 83 insertions(+), 22 deletions(-)
