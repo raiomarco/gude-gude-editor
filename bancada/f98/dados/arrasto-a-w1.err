@@ -1,0 +1,7 @@
+Running as unit: gude-f98-arrasto-a-w1.service; invocation ID: c14afdc12f3d4472b2d82551cae992b5
+21.57 18.49 13.19 27/7609 4110223
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 37.338s
+             CPU time consumed: 4.954s
+                   Memory peak: 200.2M (swap: 4K)

@@ -1,0 +1,7 @@
+Running as unit: gude-f98-arrasto-a-w0.service
+21.90 18.92 13.53 8/7592 4117542
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 32.996s
+             CPU time consumed: 4.109s
+                   Memory peak: 219.3M (swap: 0B)
