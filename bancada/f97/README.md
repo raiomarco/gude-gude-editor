@@ -46,3 +46,5 @@ Para conferir os arquivos, a partir da raiz do fork com as refs disponíveis, ex
 Com 16 botões em software, a primeira série indicou uma piora de 12,8% com A/A de 5,6%. A [contraprova de 12 rodadas](ev/reteste.jsonl) repetiu duas vezes cada permutação dos braços base, controle e candidata. A mediana foi de 53,10 ms nos controles e 51,48 ms na candidata. A redução pareada de 5,9% ficou dentro do A/A de 7,9%. A piora não se repetiu. Não se recomenda a mudança por esse cenário. [Dados brutos](ev/b16-reteste.log.gz).
 
 [Leitura das refs no fork](ev/readback.tsv) confirmada após push atômico sem force. Cada branch tem um commit. O merge-tree passou nas 30 verificações direcionadas, incluindo a combinação entre as duas novas branches nos dois sentidos.
+
+A sondagem de limiar precedeu a guarda definitiva. Para reproduzir apenas essa sondagem, use na cópia de teste em e os dois limites iguais a 1 e a numeração dos botões do gerador de `84419c8`. As provas e medições em janela usam a guarda definitiva e números individuais.

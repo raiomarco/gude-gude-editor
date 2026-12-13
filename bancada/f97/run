@@ -5,4 +5,4 @@ export TMPDIR=$PWD/tmp R5_TMP=$PWD/tmp R5_CHROMIUM="$HOME/.cache/ms-playwright/c
 export R5_SCOPE=gude-f97-browser-$1-$$
 tag=$1
 shift
-exec bash carga.sh "$tag" "F97 $tag" xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' "$@" 
+exec bash carga.sh "$tag" "F97 $tag" xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' "$@"
