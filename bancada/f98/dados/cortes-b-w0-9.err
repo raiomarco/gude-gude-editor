@@ -1,0 +1,7 @@
+Running as unit: gude-f98-cortes-b-w0-9.service
+12.99 16.94 16.41 6/7825 293131
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3min 20.036s
+             CPU time consumed: 3.586s
+                   Memory peak: 220.2M (swap: 22.8M)
