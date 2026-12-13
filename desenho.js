@@ -2037,6 +2037,11 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
 // Refeito quando o tamanho na tela muda ou uma imagem de skin chega. Muito
 // de perto (bolinha com mais de 48 px), volta ao jeito direto.
 const GIROS = 128, SKINS_DO_ATLAS = [1, 2, 3, 4, 5], LIMITE_DE_ATLAS = 2;
+function descartarAtlas(guardados, z) {
+  const { canvas } = guardados.get(z);
+  guardados.delete(z);
+  canvas.width = 0; canvas.height = 0;
+}
 function atlasDasBolinhas(d, z) {
   const s = Math.ceil(RAIO * 2 * z) + 2;
   if (s > 48) return null;
@@ -2045,7 +2050,9 @@ function atlasDasBolinhas(d, z) {
   // (02/12) Se volta ao zoom anterior, usa o mesmo atlas. O tamanho
   // arredondado só vale para o atlas ativo: a imagem e a posição usam o z exato.
   const adesivos = SKINS_DO_ATLAS.map(adesivoDaSkin), guardados = d.atlasPorZoom;
-  if (!d.skinsDoAtlas || adesivos.some((a, i) => a !== d.skinsDoAtlas[i])) guardados.clear();
+  if (!d.skinsDoAtlas || adesivos.some((a, i) => a !== d.skinsDoAtlas[i])) {
+    for (const zoom of guardados.keys()) descartarAtlas(guardados, zoom);
+  }
   d.skinsDoAtlas = adesivos;
   const pronto = guardados.get(z);
   if (pronto && pronto.chave === chave) {
@@ -2069,8 +2076,9 @@ function atlasDasBolinhas(d, z) {
     }
   });
   d.atlas = { chave, canvas: c, s, colunas, linhas, linha, lado: s / z, meio: s / z / 2 };
-  guardados.delete(z); guardados.set(z, d.atlas);
-  if (guardados.size > LIMITE_DE_ATLAS) guardados.delete(guardados.keys().next().value);
+  if (pronto) descartarAtlas(guardados, z);
+  guardados.set(z, d.atlas);
+  if (guardados.size > LIMITE_DE_ATLAS) descartarAtlas(guardados, guardados.keys().next().value);
   return d.atlas;
 }
 // TURBO: o mesmo visual do turbo da corrida original (desenharTurbos de
@@ -2720,7 +2728,9 @@ export function desenharPistaPequena(g, p, w, h, margem, definicao = null) {
     if (!IDS_DAS_MINIATURAS.has(definicao)) IDS_DAS_MINIATURAS.set(definicao, ++proximaMiniatura);
     id = IDS_DAS_MINIATURAS.get(definicao);
   }
-  const chave = JSON.stringify([id, p.jogo, p.tema || "classico", w, h, margem]);
+  // A mesma definição pode ter outra caixa conforme o número de bolinhas na largada.
+  const { x1, y1, x2, y2 } = p.caixa;
+  const chave = JSON.stringify([id, p.jogo, p.tema || "classico", x1, y1, x2, y2, w, h, margem]);
   const pronta = MINIATURAS.get(chave);
   if (pronta) {
     MINIATURAS.delete(chave); MINIATURAS.set(chave, pronta);
@@ -2733,6 +2743,7 @@ export function desenharPistaPequena(g, p, w, h, margem, definicao = null) {
     const [antiga, tela] = MINIATURAS.entries().next().value;
     pixelsDasMiniaturas -= tela.width * tela.height;
     MINIATURAS.delete(antiga);
+    tela.width = 0; tela.height = 0;
   }
   const tela = document.createElement("canvas");
   tela.width = w; tela.height = h;
