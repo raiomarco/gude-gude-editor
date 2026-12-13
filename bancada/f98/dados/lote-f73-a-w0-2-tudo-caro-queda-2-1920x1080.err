@@ -1,0 +1,7 @@
+Running as unit: gude-f98-lote-f73-a-w0-2-tudo-caro-queda-2-1920x1080.service
+3.71 4.79 4.54 1/4610 2197320
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1h 19min 58.602s
+             CPU time consumed: 11.941s
+                   Memory peak: 190.2M (swap: 704K)

@@ -1,0 +1,7 @@
+Running as unit: gude-f98-lote-f73-a-w0-9-tudo-caro-normal-2-1920x1080.service; invocation ID: d7c60e3153ca4f089e06404328f80d54
+6.25 5.60 4.14 1/4785 2130490
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5min 38.556s
+             CPU time consumed: 5.959s
+                   Memory peak: 198.9M (swap: 0B)
