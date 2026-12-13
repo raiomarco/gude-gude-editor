@@ -5,8 +5,8 @@
       "quadros": 1024
     },
     "r5": {
-      "perfis": 8,
-      "quadros": 3136
+      "perfis": 10,
+      "quadros": 3920
     },
     "seis-cortes": {
       "perfis": 0,
@@ -16,7 +16,6 @@
   "falhas": 24,
   "variantes": [],
   "pendentes": [
-    "r5-software-dpr1-2ms",
     "r5-software-dpr1-9ms",
     "r5-software-dpr2-2ms",
     "r5-software-dpr2-9ms",
