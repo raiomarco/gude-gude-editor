@@ -248,3 +248,7 @@ A19 Gemini Hydrogen (revisão de a630813): sem bloqueante; os 6 caminhos de câm
 F106 (codex gpt-6.3-astra; `aud/f106` 1a8c9eb): `v295/diagnostico-testar-3` 26be235 = PR 16 + câmera da A18 + init do Rapier só se não saiu (+19/−6 sobre dda352a). Física 44+6, checkpoints 6/6, A17 21/21 (zoom 0,548, 1 mundo), A18 24/24 (zoom 0,256), 14/14 diagnósticos, carga fria 12/12, 10.304/10.304 quadros. Controle A/B/A2 da a630813 com MHz (810 ciclos): a 3 GHz, Δ Maratona +2,9 ms (A/A 80,5), Longa −2,7 e −15,3 (A/A 64,3 e 66,1); cru, uma rodada da Longa passou do A/A (+969 ms) com frequência menor no B. Heap −29/−23 MiB, canvas −21/−21 Mpx.
 13/12 publicado pela liderança: PR 16 → 26be235 (lease sobre dda352a) + comentário + revert no corpo; PR novo 19 «Solta a memória do Testar ao voltar pro editor» (pr/testar-memoria = a630813). `v295/testar-ciclo` e `v295/testar-corridas` ficam só no fork.
 
+Check-in 13/12 12h23 (vigia): fila puxada.
+99. F107 (em voo, codex-hub 6.3-astra): F99c + F99b em branches `v295/*-4` sobre os heads dos PRs 4, 8, 13 e 17; push nos PRs depois de conferido.
+100. A20 (em voo, Gemini Carbon, só leitura): revisão da F97. Se passar: `avisos-pares` vai por fast-forward no PR 18 (mesmo assunto) e `botao-caixa` no PR 11 (montagem), com texto atualizado.
+
