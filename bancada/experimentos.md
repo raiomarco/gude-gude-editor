@@ -250,5 +250,7 @@ F106 (codex gpt-6.3-astra; `aud/f106` 1a8c9eb): `v295/diagnostico-testar-3` 26be
 
 Check-in 13/12 12h23 (vigia): fila puxada.
 99. F107 (em voo, codex-hub 6.3-astra): F99c + F99b em branches `v295/*-4` sobre os heads dos PRs 4, 8, 13 e 17; push nos PRs depois de conferido.
-100. A20 (em voo, Gemini Carbon, só leitura): revisão da F97. Se passar: `avisos-pares` vai por fast-forward no PR 18 (mesmo assunto) e `botao-caixa` no PR 11 (montagem), com texto atualizado.
+100. (feito e publicado) A20: revisão da F97. Se passar: `avisos-pares` vai por fast-forward no PR 18 (mesmo assunto) e `botao-caixa` no PR 11 (montagem), com texto atualizado.
+
+A20 Gemini Carbon (F97): os dois patches APROVADOS sem achado no código (chave do cache de voos completa e direcionada, invalidação em todas as edições, caixa dos lotes cobre raio+espessura+1 px, caminho abaixo de 32/512 idêntico, sem retenção de memória); 3 menores só na cobertura da prova (listeners de window fora da fita, fronteira 511/512/513 paredes, merge.txt antigo). Merge limpo com os 11 heads. Publicado 13/12: PR 18 → 25e8a3e e PR 11 → e4d8a22 (fast-forward com lease), comentário e corpo atualizados.
 
