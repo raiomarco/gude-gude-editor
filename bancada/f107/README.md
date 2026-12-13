@@ -29,3 +29,7 @@ Na [prova de identidade](evidencias/identidade.log), o mesmo objeto recebeu outr
 ## Motor síncrono
 
 A [rodada do conferidor](evidencias/fisica-codificar.log) na candidata 342e314 atingiu 44/44 casos e 6/6 sondas. A [identidade dos blobs](evidencias/identidade-fisica.tsv) demonstra que os arquivos do motor síncrono e da montagem carregados por conferir.mjs são idênticos nas três candidatas e na v2.95. Como na R6b-3, essa execução cobre os três ramos. A grade fina tem bateria própria por alterar o arquivo de física. O motor no Worker também tem bateria própria.
+
+## Worker e checkpoints
+
+A [bateria no Worker](evidencias/fisica-worker.log) repetiu 44/44 casos e 6/6 sondas com os mesmos resumos da execução síncrona. O adaptador R6b-3 usa o código do Worker para criar, largar, avançar e liberar a simulação, enquanto o conferidor compara os estados internos. As seis bandeiras das pistas Maratona e Tudo Caro foram exercitadas com 30 bolinhas durante 300 passos. As posições de largada e os estados comparados por Object.is coincidiram nos dois motores. [Síncrono](evidencias/checkpoint-sync.log) · [Worker](evidencias/checkpoint-worker.log).
