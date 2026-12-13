@@ -22,6 +22,9 @@ for grupo in "$@"; do
     gpu|diagnostico|a17) etapa "$grupo" "${x11[@]}" node "$r/$grupo.mjs" "$t";;
     fisica) etapa fisica bash "$r/fisica.sh" "$t" diagnostico-testar;;
     checkpoint) etapa checkpoint taskset -c 18 node --no-warnings "$r/checkpoint.mjs" "$t" diagnostico-testar;;
+    r5-*-dpr?-?ms|seis-cortes-*-dpr?-?ms)
+      [[ $grupo =~ ^(r5|seis-cortes)-(rtx|software)-dpr([12])-([29])ms$ ]]
+      etapa "$grupo" bash "$r/navegador.sh" "$t" "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" "${BASH_REMATCH[4]}" 1;;
     r5|seis-cortes)
       for perfil in rtx software; do
         for dpr in 1 2; do
