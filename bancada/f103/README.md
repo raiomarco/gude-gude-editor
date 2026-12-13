@@ -1,8 +1,40 @@
 # F103 e F102 · Câmera e reentrada do Testar na v2.95
 
-Base `b340a53`, controle da regressão `c12d046` e correção `71a4b5fb18718de7677e218cec557b4a0b899b7e`. A bancada deriva de `aud/f101` em `2f9bef6`. A correção guarda o pedido de enquadramento da abertura até a montagem ou o erro da tentativa vigente. Recomeçar durante o download herda esse pedido. Recomeçar no aviso mantém a câmera.
+**Produto** [71a4b5fb18718de7677e218cec557b4a0b899b7e](https://github.com/raiomarco/gude-gude-editor/commit/71a4b5fb18718de7677e218cec557b4a0b899b7e), filho direto de `c12d046` no fork. A correção da A18 altera só `externo.js` (+10/−2). [Diff acumulado](evidencias/diff-stat.txt) contra a v2.95 `b340a53` de +61/−13 em três arquivos. A auditoria parte de `18f93ac` e reutiliza os [roteiros da F101](https://github.com/raiomarco/gude-gude-editor/tree/2f9bef6/bancada/f101).
 
-Provas em andamento. Os resultados parciais ficam em [etapas.tsv](evidencias/etapas.tsv) e [verificacao.json](evidencias/verificacao.json).
+O pedido de enquadramento agora dura até a montagem ou a falha da tentativa vigente. Recomeçar durante o download herda o pedido. Se a abertura falha, Recomeçar pelo aviso preserva a câmera da pista toda. Uma tentativa antiga que falha depois de outra abertura não limpa o pedido atual.
+
+As 41 etapas terminaram com código zero na última execução. Os 10.304 quadros da matriz e os 45 quadros dirigidos coincidiram com a base. Não houve variantes no A/A da matriz. A reentrada superou o A/A nas duas pistas. Veja os tempos e a memória na seção F102 e a [leitura das duas pontas no fork antes deste relatório](evidencias/readback.tsv).
+
+## Provas dirigidas
+
+| Prova | Resultado contra a v2.95 |
+|---|---|
+| [Física](evidencias/fisica.log) | `conferir.mjs` com 44/44 casos e 6/6 sondas da v2.95 |
+| [Checkpoints](evidencias/checkpoint.log) | 6/6, três em Cima4 (Maratona) e três em Tudo Caro. Posições, ordem e 300 passos de 30 bolinhas iguais por `Object.is` |
+| [A17](evidencias/a17.log) | 21/21 quadros em sete posições na RTX. Mesmo enquadramento, zoom e RGBA, inclusive após a roda e no 3D. Duas montagens na base e uma na candidata ao recomeçar durante o download |
+| A18 em [RTX](evidencias/a18-rtx.log) e [SwiftShader](evidencias/a18-software.log) | 24/24 quadros após falha na carga ou na criação do mundo. Dois DPRs, oito tentativas recuperadas com um mundo cada. A versão anterior divergiu no primeiro quadro dos oito casos |
+| [Carga fria](evidencias/fria.log) | 12 tomadas. Sair durante o download evita iniciar o Rapier. Reentrar durante o download cria um mundo. Sair durante a instanciação evita montagem tardia |
+| Superfícies | [RTX 1](evidencias/superficies-rtx-1.log), [RTX 2](evidencias/superficies-rtx-2.log), [software 1](evidencias/superficies-software-1.log) e [software 2](evidencias/superficies-software-2.log) passaram |
+| Reentrada rápida | 12 tomadas, dois callbacks por quadro na base e um na candidata |
+
+A [injeção de falha](roteiros/falhas.py) roda só no código servido pela bancada. Na reta com checkpoint em (2900, 0), lança uma vez ao chamar o init do Rapier ou imediatamente antes de criar a simulação. Verifica o aviso visível e a ausência de mundo, clica no botão Recomeçar do aviso, captura a primeira pintura, aplica zoom e recomeça, depois troca para 3D. Compara duas tomadas da base, a F101 e a correção. A câmera efetiva na primeira pintura foi X 1.359 e zoom 0,256301 na base e em `71a4b5f`. A F101 saltou para X 2.849,6 e zoom 0,547661. A17 exige este último enquadramento durante a carga.
+
+## Matriz de imagem
+
+[Chromium 159.0.8154.6 em Xvfb](evidencias/gpu.log), janela com ANGLE NVIDIA Vulkan e RTX 4090 Laptop, Canvas e raster acelerados. O braço SwiftShader usa Canvas e raster em software. Cada linha cobre os dois rasters, DPR 1 e 2, custos fixos de 2 e 9 ms, síncrono e Worker. A base é a v2.95 sem Worker. O braço síncrono testa o produto. Como na F101, o braço Worker é uma prova de compatibilidade com a [adaptação](roteiros/fixture.py) do motor `6ff4580` na bancada. O produto entregue não incorpora o Worker.
+
+| Prova | RTX | SwiftShader | Total |
+|---|---:|---:|---:|
+| Fluxo real | 512 | 512 | 1.024 |
+| R5 | 3.136 | 3.136 | 6.272 |
+| Seis cortes | 1.504 | 1.504 | 3.008 |
+| **Total** | **5.152** | **5.152** | **10.304** |
+
+O fluxo passa pelos botões reais, carga suspensa, zoom, saídas, reentradas e vencimento do aviso. A R5 preserva o intervalo de 200 ms nas cenas F52 da RTX. Os seis cortes em Maratona e Tudo Caro alternam três acompanhando a bolinha e três com a câmera junto ao piso. O verificador exige a câmera efetiva e o estado iguais, e o SHA-256 do RGBA presente nos controles da base no mesmo quadro. A17 e A18 são adicionais ao total da matriz.
+
+[Verificação](evidencias/verificacao.json) e [etapas](evidencias/etapas.tsv). A primeira execução da física terminou as 50 comparações, mas uma edição do script de carga em execução causou código 127 ao sair ([saída](evidencias/primeira-fisica.log), [erro](evidencias/primeira-fisica.err)). A repetição completa terminou com código zero e é a usada no resultado.
+
 ## F102 · Reentrada
 
 A reentrada ficou mais lenta nas duas pistas pelo critério da F101. A diferença das medianas superou a maior diferença entre tomadas da própria base. Na Maratona a ordem e a carga limitam a interpretação. O par BA favoreceu a candidata em 89 ms, e a carga subiu antes de B nos dois pares AB mais lentos. Na Longa os três pares pioraram. A bancada mostra onde o tempo foi gasto. Ela não isola uma relação causal com a liberação de recursos. Nenhuma alteração adicional foi feita no produto.
@@ -47,3 +79,26 @@ Medição do ciclo 30 após coleta de lixo via CDP. O PSS soma os processos do C
 | Sombras (pixels) | 18.002.142 | 0 | 0 | 18.003.032 | 0 | 0 |
 
 A redução do heap e o aumento do PSS devolvido excedem o A/A nas duas pistas. A queda do PSS total após sair excede o A/A na Maratona. Na Longa a diferença fica dentro do A/A e muda de sinal no terceiro par.
+
+## Como reproduzir
+
+No surge, em um checkout do fork com o histórico da bancada e as revisões citadas, execute a partir de `bancada/f103`. Use uma pasta nova. A publicação automática fica desligada por padrão. A etapa de memória aguarda uma janela antes de cada par, por até três horas no conjunto. A trava de carga serializa a execução das duas séries. Na rodada original as duas unidades disputaram a mesma vaga, com intervalo adicional entre cenas para aproveitar as janelas.
+
+```bash
+t=$(mktemp -d /tmp/gude-f103-repetir.XXXXXXXX)
+cp -R roteiros "$t/"
+cd "$(git rev-parse --show-toplevel)"
+bash "$t/roteiros/preparar.sh" "$t"
+systemd-run --user --unit=gude-f103-repetir --collect --working-directory="$PWD" \
+  /usr/bin/bash "$t/roteiros/rodar.sh" "$t" gpu a18 a17 checkpoint superficies fria fisica fluxo r5 seis-cortes
+systemd-run --user --unit=gude-f103-reentrada --collect --working-directory="$PWD" \
+  /usr/bin/bash "$t/roteiros/rodar.sh" "$t" memoria
+```
+
+Para conferir as evidências publicadas, execute os comandos abaixo nesta pasta. Para uma rodada nova, substitua `evidencias` pelo diretório de saída.
+
+```bash
+node roteiros/verificar.mjs evidencias
+python3 -I roteiros/memoria.py evidencias fria
+python3 -I roteiros/memoria.py evidencias resumo
+```
