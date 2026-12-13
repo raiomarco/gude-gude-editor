@@ -1,0 +1,43 @@
+{
+  "total": {
+    "desenho": {
+      "fluxo": 128,
+      "r5": 872,
+      "seis-cortes": 376
+    },
+    "worker": {
+      "fluxo": 128,
+      "r5": 856,
+      "seis-cortes": 564
+    }
+  },
+  "variantes": [],
+  "pendentes": [
+    "fluxo-software-dpr1-9ms",
+    "r5-software-dpr1-9ms",
+    "seis-cortes-software-dpr1-9ms",
+    "miniaturas-software-dpr2-2ms",
+    "fluxo-software-dpr2-2ms",
+    "r5-software-dpr2-2ms",
+    "seis-cortes-software-dpr2-2ms",
+    "miniaturas-software-dpr2-9ms",
+    "fluxo-software-dpr2-9ms",
+    "r5-software-dpr2-9ms",
+    "seis-cortes-software-dpr2-9ms",
+    "fluxo-rtx-dpr1-2ms",
+    "r5-rtx-dpr1-2ms",
+    "seis-cortes-rtx-dpr1-2ms",
+    "miniaturas-rtx-dpr1-9ms",
+    "fluxo-rtx-dpr1-9ms",
+    "r5-rtx-dpr1-9ms",
+    "seis-cortes-rtx-dpr1-9ms",
+    "miniaturas-rtx-dpr2-2ms",
+    "fluxo-rtx-dpr2-2ms",
+    "r5-rtx-dpr2-2ms",
+    "seis-cortes-rtx-dpr2-2ms",
+    "miniaturas-rtx-dpr2-9ms",
+    "fluxo-rtx-dpr2-9ms",
+    "r5-rtx-dpr2-9ms",
+    "seis-cortes-rtx-dpr2-9ms"
+  ]
+}
