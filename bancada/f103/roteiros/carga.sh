@@ -4,6 +4,10 @@ etapa=$1
 shift
 carga=~/liderancas/carga.tsv
 id=gude-f103-$etapa-$$
+# Dê ao par já na fila uma leitura de load antes da próxima cena.
+if [[ $etapa != memoria-* ]] && awk '$1<10 {ok=1} END {exit !ok}' /proc/loadavg; then
+  timeout 7 sleep 6
+fi
 exec 9>"$carga.lock"
 livre() {
   flock -x 9
