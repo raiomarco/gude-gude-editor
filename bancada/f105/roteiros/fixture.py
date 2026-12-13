@@ -48,4 +48,10 @@ trocar("  const id = requestAnimationFrame(quadro);\n  if (querWorker) teste.qua
        "  teste.quadro = requestAnimationFrame(quadro);")
 trocar("  pedirQuadroDoTeste();\n}\nasync function quadroNoWorker",
        "  if (teste.rodando) pedirQuadroDoTeste();\n}\nasync function quadroNoWorker")
+# O pedido da A17 também sobrevive a um reinício enquanto o Worker carrega.
+trocar("  const vez = ++teste.vez;", "  const vez = ++teste.vez;\n  if (!manterCamera) teste.enquadrar = true;")
+trocar("  try { montarSimulacaoDoTeste(manterCamera); }", "  try { montarSimulacaoDoTeste(!teste.enquadrar); }")
+trocar('  catch (e) { mostrarErroDoTeste(e, "montar a pista"); }', '  catch (e) { mostrarErroDoTeste(e, "montar a pista"); }\n  teste.enquadrar = false;')
+trocar("    mostrarSimulacaoDoTeste(motor.sim, opcoes.lugares, manterCamera);",
+       "    mostrarSimulacaoDoTeste(motor.sim, opcoes.lugares, !teste.enquadrar);\n    teste.enquadrar = false;")
 (pasta / f"externo-fixture-{revisao}.js").write_text(base)
