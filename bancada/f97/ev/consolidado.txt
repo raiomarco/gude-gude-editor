@@ -1,0 +1,3 @@
+r5 16 6512 por braço e referência 0 variantes
+cortes 16 3008 por braço e referência 0 variantes
+Física dos cinco braços OK

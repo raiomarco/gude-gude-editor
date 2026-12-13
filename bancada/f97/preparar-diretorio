@@ -1,0 +1,17 @@
+#!/bin/bash
+set -eu
+t=/tmp/gude-f97-run
+mkdir "$t"
+pwd > "$t/repo"
+git archive origin/aud/f97 bancada/f97 | tar -xC "$t" --strip-components=2
+for arg in a:b340a53 b:2964053 c:f350038 d:25e8a3e e:e4d8a22; do
+  mkdir "$t/${arg%:*}"
+  git archive "${arg#*:}" | tar -xC "$t/${arg%:*}"
+done
+git archive 6b8e269 bancada | tar -xC "$t"
+mkdir -p "$t"/{tmp,refs}
+bash "$t/preparar.sh"
+cd "$t"
+python3 adaptar.py
+node porta.mjs
+for f in ev/*.log.gz; do gzip -dc "$f" > "${f%.gz}"; done

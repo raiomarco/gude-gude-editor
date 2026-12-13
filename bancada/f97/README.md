@@ -34,3 +34,15 @@ A janela mede o tempo da chamada do quadro em que ocorre o recálculo, com o cus
 | B | 64 botões | 132,30 | 102,68 | 48,25 | 52,0% | 3,2% |
 
 Nos dois perfis, o ganho superou o A/A nas cinco rodadas com 16 e 198 canhões e com 64 botões. Não há ganho demonstrado com 2 canhões ou 16 botões. [Escolha da guarda](ev/limiar.log) com filtro experimental sempre ativo para medir a montagem em 24 combinações. Em 7.903 segmentos, com 16 botões o ganho foi de 0,86 ms para um A/A de 0,89 ms. Com 32, foi de 2,95 ms para 0,64 ms. Com 64, foi de 7,05 ms para 1,90 ms. A pista de 631 segmentos já teve ganho de 0,22 ms com A/A de 0,03 ms e 32 botões. Na de 127 segmentos, a diferença absoluta ficou abaixo de 0,1 ms.
+
+## Resultado da matriz
+
+A [consolidação](ev/resumo.jsonl) registra por branch e por referência 6.512 quadros na R5 e 3.008 na F85, com 16 combinações em cada bateria. Não houve divergência de estado, câmera ou RGBA nem variantes de hash. As fitas da F85 guardam a abertura e 93 quadros por pista, com seis cortes na Maratona e seis na Tudo Caro. As contagens não somam duas vezes o mesmo quadro da candidata usado contra as duas referências.
+
+Para conferir os arquivos, a partir da raiz do fork com as refs disponíveis, execute `bash bancada/f97/preparar-diretorio` na branch de auditoria em ambiente com o diretório temporário livre. Em `/tmp/gude-f97-run`, `node resumo.mjs`, `node juntar.mjs` e `node contraprova.mjs` leem os registros. Os roteiros de execução da matriz incluem publicação no fork e são registro da rodada original. Os arquivos de cada etapa têm a primeira linha de carga e, em seguida, os registros JSON da fita.
+
+## Contraprova e entrega
+
+Com 16 botões em software, a primeira série indicou uma piora de 12,8% com A/A de 5,6%. A [contraprova de 12 rodadas](ev/reteste.jsonl) repetiu duas vezes cada permutação dos braços base, controle e candidata. A mediana foi de 53,10 ms nos controles e 51,48 ms na candidata. A redução pareada de 5,9% ficou dentro do A/A de 7,9%. A piora não se repetiu. Não se recomenda a mudança por esse cenário. [Dados brutos](ev/b16-reteste.log.gz).
+
+[Leitura das refs no fork](ev/readback.tsv) confirmada após push atômico sem force. Cada branch tem um commit. O merge-tree passou nas 30 verificações direcionadas, incluindo a combinação entre as duas novas branches nos dois sentidos.

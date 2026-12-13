@@ -1,0 +1,9 @@
+set -euo pipefail
+cd "$(cat /tmp/gude-f97-run/repo)"
+for nome in v295/avisos-pares v295/botao-caixa; do
+  ref=refs/heads/$nome
+  local_sha=$(git rev-parse "$ref")
+  remoto_sha=$(git ls-remote --heads origin "$ref" |cut -f1)
+  test "$local_sha" = "$remoto_sha"
+  printf '%s\t%s\t%s\n' "$nome" "$local_sha" "$remoto_sha"
+done

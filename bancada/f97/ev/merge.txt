@@ -3,6 +3,7 @@
  editor.js | 73 +++++++++++++++++++++++++++++++++++++++++++--------------------
  1 file changed, 50 insertions(+), 23 deletions(-)
 v295/avisos-pares origin/v295/avisos-indice 29640532f89e008fe018f86b80a4fa18072ef7df 0 dc7b798376a9385a4b4d785037e4edacb09c43e2
+v295/avisos-pares origin/v295/botao-caixa e4d8a225b742828ea5f3152361b717526048911e 0 8b5ab4b5b601a9dd5b127b135996be209cd5ff52
 v295/avisos-pares origin/v295/codificar 6c704e2d9807b9c532cff7c6e570f924010a3b17 0 a29942afd5607431d9d1970b7a2f3052f7fe820c
 v295/avisos-pares origin/v295/codificar-2 f96512aa1dd56662e810a4eefab49f46b7661ad2 0 41d7bc34edf5bf4d8481b79f6ffd73048f321969
 v295/avisos-pares origin/v295/desenho-cache ff749e5f3f2961c8b4e4ba65da6e1e37b37c51ec 0 6e8ab00d1cd5b22e5ffae261c25f0c4f15f9a24c
@@ -16,12 +17,12 @@ v295/avisos-pares origin/v295/preparar-pista ce3f8a05b7543a6f93639b4c8958f4eb7cd
 v295/avisos-pares origin/v295/preparar-pista-2 4c1f82d74af760c4fedf5eac02a40fbd46e9d8ae 0 d8666b70fe3016fec9f8167115a8cf0082562c97
 v295/avisos-pares origin/v295/reuso-editor 205daab62d2c1340dec563cde470bdf26276cca7 0 43d1538f3f32d0956bd3ebfee8de85fee46ed088
 v295/avisos-pares origin/v295/worker-testar-a4 6ff4580baf12eae1b41eaf2148612dee12811caa 0 932d0ed58666dc36c15fbb0be68490dc7bdb49f2
-v295/avisos-pares v295/botao-caixa e4d8a225b742828ea5f3152361b717526048911e 0 8b5ab4b5b601a9dd5b127b135996be209cd5ff52
 e4d8a225b742828ea5f3152361b717526048911e f350038de0d7d6406f513210779455df8abea415 Filtra lotes de paredes ao conferir botões em pistas densas
 
  blocos.js | 27 ++++++++++++++++++++++++++-
  1 file changed, 26 insertions(+), 1 deletion(-)
 v295/botao-caixa origin/v295/avisos-indice 29640532f89e008fe018f86b80a4fa18072ef7df 0 d229f9f38f89a8655b8548210eaa74466727ebea
+v295/botao-caixa origin/v295/avisos-pares 25e8a3ea88f325569be07fd30be644cd78d80b6e 0 8b5ab4b5b601a9dd5b127b135996be209cd5ff52
 v295/botao-caixa origin/v295/codificar 6c704e2d9807b9c532cff7c6e570f924010a3b17 0 251840e56d694b9abfb1cb78021b5539a29a73ab
 v295/botao-caixa origin/v295/codificar-2 f96512aa1dd56662e810a4eefab49f46b7661ad2 0 cdd1d33f0ea6cc8a9aed466db1255ef047179ea6
 v295/botao-caixa origin/v295/desenho-cache ff749e5f3f2961c8b4e4ba65da6e1e37b37c51ec 0 d25b63512578f7d1d7dd14522c4bf8d928bf88d8
@@ -35,4 +36,3 @@ v295/botao-caixa origin/v295/preparar-pista ce3f8a05b7543a6f93639b4c8958f4eb7cd7
 v295/botao-caixa origin/v295/preparar-pista-2 4c1f82d74af760c4fedf5eac02a40fbd46e9d8ae 0 964582acd14f51c378dfaa91c548e3ae014e9502
 v295/botao-caixa origin/v295/reuso-editor 205daab62d2c1340dec563cde470bdf26276cca7 0 8664ede72e9451e12485ecb92d29f3ef9c35f676
 v295/botao-caixa origin/v295/worker-testar-a4 6ff4580baf12eae1b41eaf2148612dee12811caa 0 a50499816d2982246e9496d7fd381e46ca2ede4b
-v295/botao-caixa v295/avisos-pares 25e8a3ea88f325569be07fd30be644cd78d80b6e 0 8b5ab4b5b601a9dd5b127b135996be209cd5ff52

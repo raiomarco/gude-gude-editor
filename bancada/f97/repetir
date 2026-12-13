@@ -1,0 +1,3 @@
+set -eu
+export FILTRO='^b16$' N=12
+taskset -c 28 node alternado.mjs ganho . software
