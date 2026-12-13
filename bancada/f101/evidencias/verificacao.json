@@ -5,8 +5,8 @@
       "quadros": 1024
     },
     "r5": {
-      "perfis": 10,
-      "quadros": 3920
+      "perfis": 12,
+      "quadros": 4704
     },
     "seis-cortes": {
       "perfis": 0,
@@ -15,7 +15,6 @@
   },
   "variantes": [],
   "pendentes": [
-    "r5-software-dpr1-9ms",
     "r5-software-dpr2-2ms",
     "r5-software-dpr2-9ms",
     "seis-cortes-rtx-dpr1-2ms",
