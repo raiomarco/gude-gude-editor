@@ -1,8 +1,8 @@
 {
   "total": {
     "fluxo": {
-      "perfis": 8,
-      "quadros": 512
+      "perfis": 10,
+      "quadros": 640
     },
     "r5": {
       "perfis": 0,
@@ -15,7 +15,6 @@
   },
   "variantes": [],
   "pendentes": [
-    "fluxo-software-dpr1-2ms",
     "fluxo-software-dpr1-9ms",
     "fluxo-software-dpr2-2ms",
     "fluxo-software-dpr2-9ms",
