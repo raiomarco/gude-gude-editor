@@ -57,3 +57,31 @@ O PSS de B da segunda rodada da Longa foi 346,81 MiB após Voltar, bem abaixo da
 | PSS devolvido (MiB) | 7,84 | 52,49 | +41,20 | +42,32 | 12,24 |
 | Canvas (Mpx) | 24,54 | 4,02 | -20,51 | -20,25 | 1,56 |
 | Sombras (Mpx) | 18,00 | 0,00 | -18,00 | -18,00 | 0,00 |
+
+## Confirmação independente da Longa
+
+Depois de ver o Δ cru de +968,70 ms, repetimos mais três trios completos da Longa sem alterar a série principal, a instrumentação nem o limite original de três horas. Foram 270 ciclos adicionais. O load1 inicial/máximo foi 5,44/5,44, 4,03/8,88 e 8,13/8,13. Os três Δ crus e os três normalizados ficaram dentro dos limites da confirmação. Em seis trios válidos da Longa, a piora crua acima do A/A ocorreu uma vez. Nenhum Δ normalizado ultrapassou o A/A. A observação é compatível com variação de frequência e não demonstra ganho de velocidade. [Resumo separado](evidencias/confirmacao.jsonl).
+
+### Longa
+
+| Rodada | Medida | A | B | A2 | B − média | A/A da rodada |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | MHz | 4519,72 | 4658,16 | 4591,09 | +102,75 | 71,37 |
+| 1 | Cru (ms) | 2176,10 | 2132,50 | 2177,80 | -44,45 | 1,70 |
+| 1 | A 3 GHz (ms) | 3310,28 | 3300,52 | 3317,11 | -13,18 | 6,83 |
+| 2 | MHz | 3966,39 | 4432,52 | 3918,42 | +490,11 | 47,97 |
+| 2 | Cru (ms) | 2482,20 | 2182,40 | 2505,40 | -311,40 | 23,20 |
+| 2 | A 3 GHz (ms) | 3316,11 | 3271,05 | 3256,49 | -15,25 | 59,62 |
+| 3 | MHz | 3612,67 | 3712,05 | 4236,09 | -212,33 | 623,42 |
+| 3 | Cru (ms) | 2729,40 | 2619,10 | 2351,20 | +78,80 | 378,20 |
+| 3 | A 3 GHz (ms) | 3259,12 | 3238,72 | 3325,21 | -53,45 | 66,09 |
+
+| Medida | Mediana das bases pareadas | Mediana de B | Δ mediano | Δ médio | Maior A/A |
+|---|---:|---:|---:|---:|---:|
+| Cru (ms) | 2493,80 | 2182,40 | -44,45 | -92,35 | 378,20 |
+| A 3 GHz (ms) | 3292,17 | 3271,05 | -15,25 | -27,29 | 66,09 |
+| Heap (MiB) | 44,65 | 21,18 | -23,46 | -23,46 | 0,06 |
+| PSS fora (MiB) | 617,01 | 567,96 | -44,87 | -47,24 | 2,31 |
+| PSS devolvido (MiB) | 6,33 | 58,14 | +51,80 | +49,14 | 4,62 |
+| Canvas (Mpx) | 24,54 | 4,02 | -20,51 | -20,51 | 0,00 |
+| Sombras (Mpx) | 18,00 | 0,00 | -18,00 | -18,00 | 0,00 |

@@ -47,7 +47,7 @@ def resumo(id, pista, rep):
         lados.append(valores)
     return lados
 
-for pista in ('maratona','longa'):
+for pista in (('longa',) if p.name=='confirmacao' else ('maratona','longa')):
     trios=[]
     for rep in (1,2,3):
         nomes=[id for _,nome,id,rc in etapas if nome==f'memoria-{pista}-{rep}' and rc=='0']
