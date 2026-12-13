@@ -156,6 +156,7 @@ const teste = { sim: null, motor: null, vez: 0, pista: null, desenho: null, def:
 const tela = $("teste-tela"), ctx = tela.getContext("2d");
 window.testeDoEditor = teste;   // (para conferir nos testes: só leitura)
 const querWorker = new URLSearchParams(location.search).get("worker") === "1" && typeof Worker === "function";
+let aberturaDoTeste;
 // CHECKPOINT (01/12, igual ao do programa): com a bandeira do editor, o teste
 // começa nela (30 bolinhas) e as bandeiras Início/Checkpoint, antes de largar,
 // trocam onde começa; o teste roda também sem o Final. Parado até largar (lá não
@@ -170,6 +171,7 @@ function aoTestar(def, aoVoltar) {
     .sort((a, b) => distanciaNoCaminho(analise.pista, a) - distanciaNoCaminho(analise.pista, b));   // (na ordem da pista)
   teste.comeco = teste.checkpoints.length ? 0 : -1;
   teste.aceitouLento = false;   // (cada teste novo confere a lentidão de novo)
+  if (querWorker) aberturaDoTeste = Symbol();
   $("teste-externo").hidden = false;
   $("teste-nome").textContent = `TESTE · ${def.nome || "Pista sem nome"}`;
   ajustarTela();
@@ -251,7 +253,7 @@ async function recomecarNoWorker(manterCamera, vez) {
       teste.workerIndisponivel = true;
       teste.erro = false;   // (a falha da física substitui um erro de desenho)
       mostrarErroDoTeste(new Error("A física em segundo plano parou. Recomeçar usa o modo normal."), "avançar a física");
-    });
+    }, aberturaDoTeste);
     teste.motor = motor;
     await motor.pronto;
     if (vez !== teste.vez) return;

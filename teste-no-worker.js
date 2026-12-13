@@ -65,7 +65,7 @@ function aplicarRetrato(sim, m) {
 let sessao;
 function abrirSessao() {
   const worker = new Worker(new URL("./teste-worker.js", import.meta.url), { type: "module" });
-  const estado = { worker, rodada: 0, atual: null, pista: null, grade: undefined };
+  const estado = { worker, rodada: 0, atual: null, abertura: null, grade: undefined };
   function falhou(mensagem) {
     worker.terminate();
     if (sessao === estado) sessao = null;
@@ -86,7 +86,7 @@ function abrirSessao() {
   return estado;
 }
 
-export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
+export function abrirMotorDoTeste(pista, opcoes, aoFalhar, abertura = Symbol()) {
   const estado = sessao ??= abrirSessao();
   const { worker } = estado, rodada = ++estado.rodada;
   const sim = {
@@ -202,14 +202,15 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
       else rejeitar(new Error(mensagem));
     },
   };
-  // A grade da pista montada é imutável na página e é reaproveitada ao recomeçar.
-  const mudou = estado.pista !== pista;
+  // Só Recomeçar e as trocas de checkpoint na mesma abertura podem reutilizar
+  // a pista e a grade. Ao voltar do editor, até o mesmo objeto pode ter mudado.
+  const mudou = estado.abertura !== abertura;
   try {
     // Prazo separado para um Worker que nem acusa a chegada de "criar".
     limitarEspera("A física em segundo plano não iniciou a rodada.", 60_000);
     worker.postMessage({ acao: "criar", rodada, ...(mudou && { pista }), opcoes, enviarGrade: mudou || estado.grade === undefined });
     if (mudou) estado.grade = undefined;
-    estado.pista = pista;
+    estado.abertura = abertura;
   } catch (erro) { estado.falhou(String(erro)); }
   return motor;
 }
