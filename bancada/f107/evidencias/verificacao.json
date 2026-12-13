@@ -1,25 +1,18 @@
 {
   "total": {
     "desenho": {
-      "fluxo": 512,
-      "r5": 3488,
-      "seis-cortes": 1504
+      "fluxo": 768,
+      "r5": 5232,
+      "seis-cortes": 2256
     },
     "worker": {
-      "fluxo": 512,
-      "r5": 3424,
-      "seis-cortes": 2256
+      "fluxo": 768,
+      "r5": 5136,
+      "seis-cortes": 3384
     }
   },
   "variantes": [],
   "pendentes": [
-    "fluxo-rtx-dpr1-2ms",
-    "r5-rtx-dpr1-2ms",
-    "seis-cortes-rtx-dpr1-2ms",
-    "miniaturas-rtx-dpr1-9ms",
-    "fluxo-rtx-dpr1-9ms",
-    "r5-rtx-dpr1-9ms",
-    "seis-cortes-rtx-dpr1-9ms",
     "miniaturas-rtx-dpr2-2ms",
     "fluxo-rtx-dpr2-2ms",
     "r5-rtx-dpr2-2ms",
