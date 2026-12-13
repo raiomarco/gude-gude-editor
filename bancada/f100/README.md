@@ -34,6 +34,15 @@ O [merge-tree](evidencias/merge-tree.tsv) passou em 13/16 pares, ou 13/15 exclui
 
 Os roteiros partem de `e4d1667:bancada/r6b3/roteiros`. O [pareamento](roteiros/parear.py) usa, em cada combinação de raster, DPR e custo, os mesmos controles síncronos de b340a53 para comparar a candidata sem Worker e a árvore com Worker. Os registros identificam o motor de cada tomada. A R5 preserva o intervalo real de 200 ms nas cenas F52 da RTX. A bateria de seis cortes compara a abertura e mais 93 quadros por pista, com a câmera seguindo uma bolinha e parada junto ao piso. O [verificador](roteiros/verificar.mjs) exige os totais por perfil, confere a câmera e o estado e verifica a presença de cada hash da candidata entre os controles do mesmo quadro.
 
+| Bateria | RTX | Software | Total |
+|---|---:|---:|---:|
+| R5 | 3.136 | 3.136 | 6.272 |
+| Seis cortes | 1.504 | 1.504 | 3.008 |
+
+Os 9.280 quadros coincidiram em RGBA, câmera e estado, sem variantes de hash. Cada bateria cobriu os 16 perfis de RTX e SwiftShader, DPR 1 e 2, custo de 2 e 9 ms, com e sem Worker. A [verificação final](evidencias/verificacao.json) leu os arquivos da auditoria e confirmou os totais. A preparação repetida a partir dos roteiros publicados reproduziu a árvore com Worker e os dois roteiros gerados byte a byte.
+
+As [21 etapas](evidencias/etapas.tsv) terminaram com código zero. Os [registros de carga](evidencias/carga.tsv) mostram a etapa, a carga de um minuto na entrada e a hora de conclusão em Brasília. A maior carga de entrada foi 24,75.
+
 ## Reprodução
 
 No checkout de auditoria do fork com a ref local v295/diagnostico-testar-2 apontando para dda352a, use um diretório novo e execute em série.
