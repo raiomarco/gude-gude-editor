@@ -25,3 +25,7 @@ Nos modos 1 a 3 da ordem do formato 9, cada peça ainda livre só precisa ser co
 Na [prova de descarte](evidencias/lru.log), o atlas menos recente, os dois atlas invalidados pela troca de skin e a miniatura expulsa ficaram com largura e altura zero. O hit manteve a tela em uso.
 
 Na [prova de identidade](evidencias/identidade.log), o mesmo objeto recebeu outra pista ao mudar a abertura. Houve reenvio da geometria e da grade, de 588 para 636 entradas, e reuso só no reinício da mesma abertura. Duas chamadas sem chave também reenviaram a pista. A [primeira sonda](evidencias/identidade-inicial.log) supunha que a primeira bolinha das duas pistas teria posições distintas no primeiro passo. As largadas coincidem. A correção da sonda usou o tamanho da grade, que distingue as duas geometrias, e manteve as verificações das mensagens, da identidade da grade e da repetição de posição na mesma pista. O produto permaneceu o mesmo.
+
+## Motor síncrono
+
+A [rodada do conferidor](evidencias/fisica-codificar.log) na candidata 342e314 atingiu 44/44 casos e 6/6 sondas. A [identidade dos blobs](evidencias/identidade-fisica.tsv) demonstra que os arquivos do motor síncrono e da montagem carregados por conferir.mjs são idênticos nas três candidatas e na v2.95. Como na R6b-3, essa execução cobre os três ramos. A grade fina tem bateria própria por alterar o arquivo de física. O motor no Worker também tem bateria própria.
