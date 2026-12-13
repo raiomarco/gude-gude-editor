@@ -6,13 +6,14 @@ A partir da branch aud/f107, crie uma pasta temporária com as cópias dos produ
 
 ```bash
 set -euo pipefail
+CODIFICAR=342e31427f7d3d320ea381c5fb3977fe7bd552c2
+DESENHO=bb34b60e43be5d7045738a10e5315281fad0358d
+WORKER=97eb88f477843a942b434c2fd9c52ca579350f21
 t=$(mktemp -d /tmp/gude-f107-XXXXXXXX)
-mkdir "$t"/{aud,evidencias}
+mkdir "$t"/evidencias
 cp -R bancada/f107/roteiros "$t/"
 # A série usa o Git do repositório ao servir os fontes.
-git worktree add --detach "$t/repositorio" HEAD
-rmdir "$t/aud"
-ln -s "$t/repositorio" "$t/aud"
+git worktree add --detach "$t/aud" HEAD
 for par in base:b340a53 anterior:f96512a grade-fina:782cf6a codificar:$CODIFICAR desenho-cache:$DESENHO worker-testar:$WORKER; do
   mkdir "$t/${par%:*}"
   git archive "${par#*:}" | tar xf - -C "$t/${par%:*}"
@@ -33,7 +34,7 @@ Depois que a unidade terminar com sucesso, execute a matriz. O registro em evide
 bash "$t/roteiros/lancar.sh" "$t" matriz
 # Depois que o último perfil terminar
 node "$t/roteiros/verificar.mjs" "$t/evidencias"
-git worktree remove "$t/repositorio"
+git worktree remove "$t/aud"
 ```
 
 O roteiro preparar.sh fixa os commits dos adaptadores. A F85 fornece os seis cortes. A R6b-2 e a F100 preparam o acesso à v2.95 e ao transporte do Worker. A F106 acrescenta o ciclo real de abrir, voltar e reabrir. A F107 reúne os quatro braços por perfil, conservando os controles da base síncrona. O Testar usa o parâmetro worker=1 nos braços desenho-worker e worker-testar-a4. O desenho com Worker combina temporariamente a candidata de desenho com 6ff4580 pela árvore de merge. O Worker é avaliado separadamente sobre o próprio head, tanto ligado quanto desligado.
