@@ -1,0 +1,75 @@
+diff --git a/fisica.js b/fisica.js
+index 57399aa..c8e662b 100644
+--- a/fisica.js
++++ b/fisica.js
+@@ -194,7 +194,7 @@ export function emCimaDoPiso(sim, x, y) {
+ // IDÊNTICO ao de antes (conferido pela assinatura); só fica mais rápido.
+ const LADO = 15, MEIA_DIAGONAL = LADO * Math.SQRT1_2 + 0.01;  // (120 é múltiplo de 15: cada célula cai numa só da grade grossa)
+ const LADO_DO_BLOCO = CELULA / LADO, CELULAS_POR_BLOCO = LADO_DO_BLOCO ** 2;
+-// (03/12) Toda a linha da grade tem o mesmo y. Guarda onde o raio cruza o
++// (12/12) Toda a linha da grade tem o mesmo y. Guarda onde o raio cruza o
+ // polígono, com a mesma conta de dentroDoPoligono, e só os segmentos que
+ // podem estar perto. Como t vai de 0 a 1, os resíduos em y nas duas
+ // pontas limitam o resíduo em qualquer t. Dá folga ao arredondamento
+@@ -218,7 +218,7 @@ function dentroNaLinha(x, cortes) {
+   return dentro;
+ }
+ function pertoDoContorno(x, s) {
+-  // (03/12) A projeção é a de sempre. Se um dos resíduos sozinho já passa
++  // (12/12) A projeção é a de sempre. Se um dos resíduos sozinho já passa
+   // da diagonal, nem precisa do hypot (deixa a mesma folga de arredondamento).
+   for (let i = 0; i < s.length; i += 5) {
+     const rx = x - s[i], dx = s[i + 1], dy = s[i + 2], ry = s[i + 3];
+@@ -243,7 +243,9 @@ function montarCelulas(sim) {
+   for (const z of zonas) for (const [x, y] of z.poligono) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); }
+   x1 = Math.floor(x1 / LADO) * LADO; y1 = Math.floor(y1 / LADO) * LADO;
+   const nx = Math.ceil((x2 - x1) / LADO) + 1, ny = Math.ceil((y2 - y1) / LADO) + 1;
+-  // (03/12) Na Maratona, montar a grade caiu de 4,69 s para 276 ms.
++  // (12/12) Na Maratona da 2.95, montarCelulas caiu de 3,4–4,8 s pra
++  // 0,21–0,27 s no Node (A12). Em janela, largar do checkpoint caiu de
++  // 3.009 pra 204 ms (R6b-1). A memória da grade foi de 41,2 pra 7,6 MiB.
+   // A pista na diagonal pode deixar quase toda a caixa vazia.
+   // Guarda um bloco de 8 × 8 só onde a grade grossa tem zona ou piso.
+   const coluna0 = Math.floor(x1 / CELULA), linha0 = Math.floor(y1 / CELULA);
+@@ -266,10 +268,12 @@ function montarCelulas(sim) {
+   }
+   const valores = new Uint32Array(blocos.size * CELULAS_POR_BLOCO);
+   const pisos = sim.pista.pisos, vazio = sim.gradeDosPisos ? 0 : 1;
+-  // (03/12) O piso e a zona costumam ser o mesmo polígono. Usam a mesma
++  // (12/12) O piso e a zona costumam ser o mesmo polígono. Usam a mesma
+   // conta no centro da célula, cada um com a lista da sua própria grade.
+   const indiceDoPoligono = new Map(zonas.map((z, i) => [z.poligono, i]));
+   const indicesDosPisos = pisos?.map((p, i) => indiceDoPoligono.get(p) ?? zonas.length + i);
++  // (12/12) Esta classificação e a de refazerCelula (depois da queda)
++  // têm que mudar juntas pra dar a mesma resposta.
+   for (const [by, linha] of linhas) {
+     const j0 = by * LADO_DO_BLOCO - dy;
+     for (let j = Math.max(0, j0); j < Math.min(ny, j0 + LADO_DO_BLOCO); j++) {
+@@ -319,12 +323,18 @@ function refazerCelulas(sim) {
+   }
+   if (ate >= fila.length) { sim.celulasPorRefazer = null; sim.celulasFeitas = 0; } else sim.celulasFeitas = ate;
+ }
++// (12/12) Devolve o valor guardado: bit de baixo = piso confirmado,
++// os demais guardam o índice da zona + 1 (zero se ela não foi confirmada).
++// Fora da caixa dá 0. Dentro, sem bloco guardado, dá c.vazio (1 numa
++// pista sem piso marcado, 0 nas outras).
+ function celula(c, x, y) {
+   const i = Math.floor((x - c.x1) / LADO), j = Math.floor((y - c.y1) / LADO);
+   if (!(i >= 0 && j >= 0 && i < c.nx && j < c.ny)) return 0;
+   const k = indiceDaCelula(c, i, j);
+   return k < 0 ? c.vazio : c.valores[k];
+ }
++// (12/12) A classificação depois da queda tem que mudar junto com a de
++// montarCelulas, pra dar a mesma resposta.
+ function refazerCelula(sim, c, i, j) {
+   const x = c.x1 + (i + 0.5) * LADO, y = c.y1 + (j + 0.5) * LADO;
+   const chave = Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA);
+@@ -1767,7 +1777,7 @@ export function derrubarBlocos(sim, ids) {
+   // as células rápidas em volta do que saiu: refeitas sem ele
+   // (02/12, medido: um bloco grande levava ~60 ms — as caixas das zonas dele
+   // se cobrem e cada célula era refeita até ~19 vezes. Agora cada célula uma
+-  // vez só, e só as que diziam "piso" ou "zona dele": as "lentas" (-1/0) já
++  // vez só, e só as que diziam "piso" ou "zona dele": as "lentas" (valor 0) já
+   // perguntam às grades, que não têm mais o bloco. Sem mudar o resultado.)
+   // (03/12, medido: o Começo de uma pista da comunidade ainda tinha ~7.000
+   // células = 36 ms num passo só. Agora elas viram "lentas" NA HORA — a conta
