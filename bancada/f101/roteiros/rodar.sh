@@ -5,11 +5,12 @@ r=$t/roteiros
 e=$t/evidencias
 mkdir -p "$e" "$t/tmp"
 export TMPDIR="$t/tmp" R5_TMP="$t/tmp" R5_SCOPE=gude-f101-tela-$$
-export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json
 export R5_CHROMIUM="$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
 export R5_LAUNCHER="$t/bancada295/bancada/rodada-v2.9/navegador.sh"
 etapa() {
   local nome=$1 rc=0
+  local -x VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json
+  if [[ $nome = *software* ]]; then unset VK_DRIVER_FILES; fi
   shift
   if [[ -e "$e/etapas.tsv" ]] && awk -F '\t' -v n="$nome" '$2==n {ultimo=$3} END {exit ultimo!="0"}' "$e/etapas.tsv"; then return; fi
   bash "$r/carga.sh" "$nome" "$@" > "$e/$nome.log" 2> "$e/$nome.err" || rc=$?

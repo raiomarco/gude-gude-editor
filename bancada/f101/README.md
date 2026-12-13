@@ -24,3 +24,5 @@ systemd-run --user --unit=gude-f101-reproduzir --collect --working-directory="$P
 ```
 
 Cada etapa registra a carga no início, usa a trava comum do GUDE e devolve a vaga na saída. O Chromium roda em janela X11 própria e escopo limitado a 4 GiB. Os testes de imagem controlam os custos internos a 2 e 9 ms. O fluxo usa os botões reais da Maratona e Longa, com a carga suspensa por três quadros, zoom, duas reentradas e o vencimento do aviso. Apenas para a Maratona a bancada estende o limite do campo do editor. A câmera registrada vem da chamada de desenho. A R5 mantém o intervalo de 200 ms da F100 nas cenas F52 da RTX. Os seis cortes usam as pistas Maratona e Tudo Caro, com três câmeras seguindo a bolinha e três junto ao piso. Um hash só passa se a base o produzir no mesmo quadro, com câmera e estado iguais.
+
+Na primeira tentativa em software, a variável VK_DRIVER_FILES ainda apontava para a NVIDIA. A verificação do renderer interrompeu a etapa antes de abrir a pista. O roteiro passou a fixar o driver apenas para RTX. O registro da primeira tentativa está em renderer-inicial.err.
