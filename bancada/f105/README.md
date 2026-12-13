@@ -1,5 +1,7 @@
 # F105 · Reentrada do Testar
 
+**As duas candidatas passaram na física e nos 10.304 quadros por versão.** A segunda reduziu o heap após Voltar em 28,8 MiB na Maratona e 23,5 MiB na Longa, sem piora de reentrada acima do A/A. [Atribuição do tempo](perfil/README.md) · [Reprodução](REPRODUZIR.md)
+
 Base v2.95 `b340a53`. A primeira candidata, `v295/testar-corridas` em `7e6eb1d`, isola o cancelamento do quadro, a invalidação das aberturas, a carga do Rapier, o prazo do aviso 3D e a câmera de `71a4b5f`. O desenho é descartado na abertura seguinte, como na base. Nenhuma mudança nos módulos de física ou desenho.
 
 A medição usa a F103 (`407a9d0`), que estende a F101 (`2f9bef6`). Cada par de 30 ciclos por lado começa após reserva exclusiva com carga de um minuto abaixo de 10. A ordem é AB, BA, AB por pista. Para cada lado, toma-se a mediana dos ciclos 2 a 30. A/A é a amplitude das três medianas da base. O ganho de memória é medido no ciclo 30 após coleta forçada por CDP. PSS devolvido é a diferença entre o Testar aberto e o editor depois de Voltar, somando os processos do Chromium.
@@ -49,3 +51,33 @@ A unidade leu /proc/loadavg em laço até obter uma janela. Como na F103, o limi
 **Confirmação de corridas na Maratona.** A, B e A2 rodaram em rotação (A B A2, B A2 A, A2 A B), onde A2 é outra cópia da mesma base com navegador novo. As cargas de reserva foram 4,64, 6,68 e 4,04. Todas as nove leituras de abertura ficaram abaixo de 10. Medianas A de 3.138,3, 2.774,6 e 2.655,8 ms, A2 de 2.987,9, 2.929,6 e 2.791,6 ms e B de 3.059,7, 3.624,1 e 2.990,5 ms. A diferença de +199,1 ms contra a mediana dos seis controles cabe na amplitude de 482,5 ms usada pela F103. Supera o maior desvio entre A e A2 de uma mesma rodada, de 155,0 ms. O sinal se inverteu entre as séries. Não há demonstração de equivalência estatística nem de ganho sustentado.
 
 [Corridas](corridas/memoria.jsonl) · [Confirmação](corridas/controle.jsonl) · [Memória](memoria/memoria.jsonl) · [Janelas de corridas](corridas/janelas.tsv) · [Janelas de memória](memoria/janelas.tsv)
+
+## Provas de comportamento e física
+
+| Prova | Corridas | Memória |
+|---|---:|---:|
+| Assinaturas e sondas da v2.95 | [44/44 e 6/6](corridas/fisica.log) | [44/44 e 6/6](memoria/fisica.log) |
+| Checkpoints em Maratona e Tudo Caro | [6/6](corridas/checkpoint.log) | [6/6](memoria/checkpoint.log) |
+| A17 · reiniciar durante a carga | [21/21](corridas/a17.log) | [21/21](memoria/a17.log) |
+| A18 · falha de carga ou de montagem | [12 RTX](corridas/a18-rtx.log) e [12 software](corridas/a18-software.log) | [12 RTX](memoria/a18-rtx.log) e [12 software](memoria/a18-software.log) |
+| Carga fria | [12/12](corridas/fria.log) | [12/12](memoria/fria.log) |
+| Superfícies do editor, Simples e 3D | 4/4 perfis | 4/4 perfis |
+
+Cada checkpoint conferiu posições, ordem e 300 passos de 30 bolinhas por Object.is. Na reta da A17, as candidatas criaram um mundo contra dois na base, com câmera X 2.849,6 e zoom 0,547661. Na A18, Recomeçar pelo aviso criou um mundo e manteve X 1.359 e zoom 0,256301 da base. As duas provas compararam a câmera efetivamente usada e o RGBA. Sair durante o download impediu iniciar o Rapier. Sair durante a instanciação não deixou uma montagem tardia.
+
+## Matriz de imagem
+
+Chromium 159.0.8154.6 em janela Xvfb. [RTX 4090 Laptop, ANGLE NVIDIA Vulkan](corridas/gpu.log), com Canvas e raster acelerados. [SwiftShader](corridas/r5-software-dpr1-2ms.log) com Canvas e raster em software. Os perfis cruzam os dois rasters, DPR 1 e 2, custos fixos de 2 e 9 ms e código síncrono ou Worker de bancada. As tomadas de cada candidata são independentes e usam o mesmo conjunto de controles da v2.95. Os arquivos brutos da matriz estão em [corridas](corridas), com os quatro braços identificados no segundo registro de cada arquivo de erro. Os demais testes têm arquivos próprios por candidata.
+
+| Prova | RTX por candidata | SwiftShader por candidata | Corridas | Memória |
+|---|---:|---:|---:|---:|
+| Fluxo real | 512 | 512 | 1.024 | 1.024 |
+| R5 | 3.136 | 3.136 | 6.272 | 6.272 |
+| Seis cortes | 1.504 | 1.504 | 3.008 | 3.008 |
+| Total | 5.152 | 5.152 | **10.304/10.304** | **10.304/10.304** |
+
+Zero diferença de RGBA, estado ou câmera e nenhuma variante no A/A. O fluxo verificou a carga suspensa, o zoom, o retorno ao editor e a reentrada antes e depois do prazo do aviso 3D. As cenas F52 da R5 na RTX mantiveram intervalo real de 200 ms. Os seis cortes em Maratona e Tudo Caro incluem três com acompanhamento e três com câmera parada, com tremor e queda completos.
+
+Nos verificadores de [corridas](corridas/verificacao.json) e [memória](memoria/verificacao.json), o campo `falhas` conta os 24 quadros conferidos com falhas induzidas da A18. As listas de variantes e pendências estão vazias. [Como reproduzir e conferir](REPRODUZIR.md).
+
+**Recomendação.** Para reduzir a retenção ao voltar ao editor, prefira `a630813`. A economia depende de quando o navegador executar a coleta. Para levar apenas as correções de comportamento, `7e6eb1d` é independente. Não há evidência de que um dos dois acelere a física. Continua em aberto a contribuição exata da frequência da CPU nos pares históricos. A F105 não muda a branch `v295/testar-ciclo`.

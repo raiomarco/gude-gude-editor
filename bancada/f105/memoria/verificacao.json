@@ -1,0 +1,19 @@
+{
+  "total": {
+    "fluxo": {
+      "perfis": 16,
+      "quadros": 1024
+    },
+    "r5": {
+      "perfis": 16,
+      "quadros": 6272
+    },
+    "seis-cortes": {
+      "perfis": 16,
+      "quadros": 3008
+    }
+  },
+  "falhas": 24,
+  "variantes": [],
+  "pendentes": []
+}
