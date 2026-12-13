@@ -330,8 +330,8 @@ function ordemDosBlocos(blocos, con, curto) {
     lista.push(achou); posto.add(achou.i);
     // (12/12) Guarda o primeiro encaixe de cada peça. Antes, cada volta
     // refazia as comparações com todas as peças que já estavam no código.
-    // Na 2.95, gerar o código caiu de 331 pra 40 ms em janela (R6b-1) e de
-    // 826 pra 78 ms no Node com 200 peças sem Ligação (R6a).
+    // Na 2.95, gerar o código caiu de 331 pra 40 ms em janela e de
+    // 826 pra 78 ms no Node com 200 peças sem Ligação.
     const o = lista.length - 1, vizinho = con[achou.i];
     for (let k = 0; k < blocos.length; k++) {
       if (posto.has(k) || encaixes[k]) continue;
