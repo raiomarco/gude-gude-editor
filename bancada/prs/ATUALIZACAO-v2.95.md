@@ -19,12 +19,12 @@ O push é forçado (`--force-with-lease` com o head atual) e só acontece com o 
 | PR 11 · montagem no editor | `pr/montagem-editor` | `a422b5f` | `f350038` | montar e abrir −62% (200 peças) |
 | PR 13 · cache de desenho | `pr/desenho-cache` | `0ec5ed5` | `ff749e5` | miniatura 14 → 1 ms (RTX), 45 → 0,6 ms (software) |
 | PR 14 · reuso no editor | `pr/reuso-editor` | `93faaa5` | `205daab` | abrir −54%; ao Testar, montagem −94% |
-| PR 16 · diagnóstico do Testar | `pr/diagnostico-testar` | `7e14183` | `ac0b1d2` | Recomeçar durante a carga cria 1 mundo em vez de 2 |
+| ~~PR 16 · diagnóstico do Testar~~ | `pr/diagnostico-testar` | `7e14183` | ~~`ac0b1d2`~~ | FORA do pedido (12/12): a revisão A17 achou um bloqueante na câmera do checkpoint ao Recomeçar durante a carga; volta depois da correção (F100) |
 | PR 17 · Worker do Testar | `pr/worker-testar` | `1edac0c` | `6ff4580` | Maratona 1.000 bolinhas, CPU 4×: 33,5 → 60 FPS (RTX), 17,8 → 38,1 FPS (software) |
 
 Fechar: PRs 3, 5, 6, 10, 12 e 15 (`FECHAMENTOS-imagem.md`, seção v2.95). Evidências: `aud/r6a`, `aud/r6b1`, `aud/r6b2`, `aud/r6b3`, `aud/f99a`.
 
-## Comentário curto para os PRs 4, 7, 8, 9, 11, 13, 14 e 16 (depois do push)
+## Comentário curto para os PRs 4, 7, 8, 9, 11, 13 e 14 (depois do push)
 
 ```markdown
 Atualizei pra v2.95. A física continua batendo nos casos de teste, agora também com o bumper espelho, o portal em S e a parede em pedaços, e os quadros seguem iguais aos da v2.95, com e sem placa de vídeo.
