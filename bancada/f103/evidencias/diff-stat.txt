@@ -1,0 +1,4 @@
+ desenho.js |  4 ++++
+ editor.js  |  8 +++++++-
+ externo.js | 62 ++++++++++++++++++++++++++++++++++++++++++++++++++------------
+ 3 files changed, 61 insertions(+), 13 deletions(-)

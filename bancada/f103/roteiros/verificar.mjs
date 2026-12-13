@@ -1,0 +1,104 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+const [pasta, parcial] = process.argv.slice(2);
+const ler = nome => readFileSync(join(pasta, nome), "utf8").trim().split("\n");
+const log = nome => ler(nome+".log").map(JSON.parse);
+const etapas = new Map(ler("etapas.tsv").map(l => l.split("\t").slice(1)));
+const pendentes = [];
+const feita = nome => {
+  if (etapas.get(nome) === "0") return true;
+  pendentes.push(nome);
+  return false;
+};
+const total = { fluxo:{perfis:0,quadros:0}, r5:{perfis:0,quadros:0}, "seis-cortes":{perfis:0,quadros:0} };
+const variantes = [];
+if (feita("gpu")) {
+  const [gpu] = log("gpu");
+  assert.match(gpu.renderer,/ANGLE \(NVIDIA, Vulkan/);
+  assert.deepEqual([gpu.canvas,gpu.raster,gpu.pixel],["enabled","enabled",[255,0,0,255]]);
+}
+if (feita("fisica")) {
+  const linhas = ler("fisica.log");
+  const i = linhas.findIndex(l=>l.endsWith("b340a53-v295.json"));
+  assert(i>0);
+  assert.deepEqual([linhas.slice(0,i),linhas.slice(i)].map(parte=>parte.filter(l=>l.startsWith("IGUAL")).length),[44,6]);
+}
+if (feita("checkpoint")) {
+  const checkpoints = log("checkpoint");
+  assert.equal(new Set(checkpoints.map(c=>c.caso)).size,6);
+  for (const c of checkpoints) assert.deepEqual([c.bolinhas,c.passos,c.comparador],[30,300,"Object.is"]);
+}
+if (feita("a17")) {
+  const a = log("a17").filter(c=>c.caso);
+  const cps = a.filter(c=>c.caso==="reinicio" && c.ref==="71a4b5f");
+  assert.equal(cps.length,7);
+  for (const cp of cps) {
+    const controles = a.filter(c=>c.ref==="b340a53" && c.caso===cp.caso && c.pista===cp.pista && String(c.pontos)===String(cp.pontos));
+    assert(controles.length>=2);
+    assert.equal(cp.cenas[0].mundos,1);
+    for (const ref of controles) {
+      assert.equal(ref.cenas[0].mundos,2);
+      for (const i of [0,1,2]) {
+        const x = cp.cenas[i], y = ref.cenas[i];
+        assert.deepEqual([x.camera,x.rgba,x.bolinhas,x.callbacks,x.erro],[y.camera,y.rgba,30,1,false]);
+      }
+    }
+  }
+}
+for (const grupo of Object.keys(total)) for (const perfil of ["rtx","software"]) for (const dpr of [1,2]) for (const custo of [2,9]) {
+  const etapa = grupo+"-"+perfil+"-dpr"+dpr+"-"+custo+"ms";
+  if (!feita(etapa)) continue;
+  const fluxo = grupo==="fluxo", r5 = grupo!=="seis-cortes", rtx = perfil==="rtx";
+  const dados = log(etapa);
+  const ambiente = dados.find(r=>["ambiente","perfil"].includes(r.tipo));
+  assert.match(ambiente.renderer,rtx ? /ANGLE \(NVIDIA, Vulkan/ : /SwiftShader/);
+  assert.equal(ambiente.canvas,rtx?"enabled":"disabled_software");
+  assert.equal(ambiente.base,"b340a53");
+  assert(!dados.some(r=>r.tipo==="erro"));
+  if (r5 && rtx) assert.equal(ambiente.intervaloRTX,200);
+  const chave = r=>r5?r.caso:r.caso.nome;
+  for (const nome of ["sincrono","worker"]) {
+    const provas = dados.filter(r=>r.tipo==="prova" && r.nome===nome);
+    assert.equal(new Set(provas.map(chave)).size,fluxo?2:r5?15:2,etapa);
+    assert.equal(provas.reduce((s,r)=>s+r.quadros,0),fluxo?64:r5?392:188,etapa);
+    for (const p of provas) {
+      assert.deepEqual([p.rgba,p.estados,p.worker,p.custo,r5?p.dpr:p.caso.dpr],[[],[],nome==="worker",custo,dpr]);
+      const controles = dados.filter(r=>r.tipo==="controle" && chave(r)===chave(p));
+      assert(controles.length>=2);
+      assert.equal(p.quadrosB.length,p.quadros);
+      for (const [i,h] of p.quadrosB.entries()) {
+        assert(controles.some(c=>c.hashes[i]===h) || (i===0 && dados.some(c=>c.tipo==="controle-abertura" && chave(c)===chave(p) && c.hash===h)));
+      }
+      if (fluxo) {
+        const fitas=dados.filter(c=>c.tipo==="fluxo" && p.caso.endsWith("/"+c.pista));
+        const estado=({rgba,...resto})=>resto;
+        const base=fitas.find(c=>c.id==="base").quadros;
+        const alvo=fitas.find(c=>c.id===nome).quadros;
+        assert.deepEqual(alvo.map(estado),base.map(estado));
+        assert.equal(alvo.filter(q=>q.aberto).length,27);
+        for(const q of alvo.filter(q=>q.aberto)) assert([q.camera.x,q.camera.y,q.camera.zoom].every(Number.isFinite));
+        assert.deepEqual(alvo.map(q=>q.rgba),p.quadrosB);
+      }
+      if (p.variantes.length) variantes.push({etapa,nome,caso:chave(p),variantes:p.variantes});
+      if (r5 && p.caso.startsWith("f52/")) assert.equal(p.intervaloReal??0,rtx?200:0);
+      if (!r5) {
+        const fitas = dados.filter(r=>r.tipo==="fita" && chave(r)===chave(p));
+        const fita = fitas.find(r=>r.id===nome);
+        assert.equal(fita.cortes.length,6);
+        assert.equal(fita.cameras.length,93);
+        assert.deepEqual(fita.cameras,fitas.find(r=>r.id==="base").cameras);
+      }
+      total[grupo].quadros+=p.quadros;
+    }
+    total[grupo].perfis++;
+  }
+}
+feita("fria");
+for(const perfil of ["rtx","software"]) for(const dpr of [1,2]) {
+  const etapa="superficies-"+perfil+"-"+dpr;
+  if(feita(etapa)) assert.equal(log(etapa).length,4);
+}
+for(const pista of ["maratona","longa"]) for(const i of [1,2,3]) feita("memoria-"+pista+"-"+i);
+console.log(JSON.stringify({total,variantes,pendentes},null,2));
+if (!parcial) assert.deepEqual(pendentes,[]);
