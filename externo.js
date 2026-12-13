@@ -166,7 +166,10 @@ const BOLINHAS_NO_CHECKPOINT = 30;
 const noCheckpoint = () => teste.comeco >= 0 && !!(teste.checkpoints || [])[teste.comeco];   // (comeco: -1 = Início; 0, 1, 2 = o checkpoint)
 let chaveDaPistaDoTeste = null;
 async function aoPrepararTeste(montagem, revisaoAtual) {
-  if (!querWorker || teste.workerIndisponivel) return;
+  if (!querWorker || teste.workerIndisponivel) {
+    prepararPista(montagem.analise.pista);
+    return;
+  }
   try {
     const { prepararPistaNoWorker } = await import("./teste-no-worker.js");
     if (!revisaoAtual() || teste.workerIndisponivel) return;
@@ -275,7 +278,7 @@ async function recomecarNoWorker(manterCamera, vez) {
   try {
     const { abrirMotorDoTeste } = await import("./teste-no-worker.js");
     if (vez !== teste.vez) return;
-    const opcoes = opcoesDaSimulacaoDoTeste();
+    const opcoes = opcoesDaSimulacaoDoTeste(true);
     const motor = abrirMotorDoTeste(teste.pista, opcoes, () => {
       if (vez !== teste.vez) return;
       teste.workerIndisponivel = true;
@@ -285,20 +288,22 @@ async function recomecarNoWorker(manterCamera, vez) {
     await motor.pronto;
     if (vez !== teste.vez) return;
     situacaoDoTeste("");
-    mostrarSimulacaoDoTeste(motor.sim, opcoes.lugares, manterCamera);
+    mostrarSimulacaoDoTeste(motor.sim, motor.lugares, manterCamera);
   } catch {
     if (vez !== teste.vez) return;
     teste.workerIndisponivel = true;
     await recomecar(manterCamera);
   }
 }
-function opcoesDaSimulacaoDoTeste() {
+function opcoesDaSimulacaoDoTeste(noWorker = false) {
   if (!noCheckpoint() && $("teste-quantas").disabled) { $("teste-quantas").disabled = false; $("teste-quantas").value = $("teste-quantas").dataset.antes || 200; }   // (voltou para o Início: o número de antes)
   const quantas = noCheckpoint() ? BOLINHAS_NO_CHECKPOINT : Math.max(10, Math.min(1000, Math.round(Number($("teste-quantas").value) || 200)));
   const campo = $("teste-quantas");
   if (noCheckpoint()) { if (!campo.disabled) campo.dataset.antes = campo.value; campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true; }
   else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
   const semente = 100000000 + Math.floor(Math.random() * 4194967295);
+  // O Worker usa as próprias grades e devolve os lugares para enquadrar a câmera.
+  if (noWorker && noCheckpoint()) return { quantas, semente, checkpoint: teste.checkpoints[teste.comeco] };
   const lugares = noCheckpoint()
     ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], quantas, prepararPista(teste.pista))
     : null;

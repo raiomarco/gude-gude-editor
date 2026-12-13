@@ -29,7 +29,7 @@ import { BLOCOS, GIRO_PADRAO, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, T
          TAMANHO_DO_CAMPO, contornoDaPorta, contornoDaSaidaDePortal, geometriaDoBloco, gradeEspacial, ligarPontas, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
 import { COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { TEMAS } from "./temas.js";
-import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista, prepararPista } from "./fisica.js";
+import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista } from "./fisica.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { MAXIMO_DE_BLOCOS } from "./codigo.js";
 
@@ -667,7 +667,6 @@ function agendarPreparoDoTeste(montagem) {
       if (!revisaoAtual()) return cancelar();
       if (arraste || arrasteDaBandeira || montagemPendente || prazo.timeRemaining() < 8) { setTimeout(esperar, 200); return; }
       if (!podeTestar(montagem.analise)) return;
-      prepararPista(montagem.analise.pista);
       opcoesExternas.aoPrepararTeste?.(montagem, () => {
         if (revisaoAtual() && !arraste && !arrasteDaBandeira && !montagemPendente) return true;
         cancelar();
