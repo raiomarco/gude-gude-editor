@@ -1,0 +1,7 @@
+Running as unit: gude-f98-f73-b-w0-2.service
+4.95 4.43 4.41 1/4770 2214589
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 10min 26.589s
+             CPU time consumed: 11.640s
+                   Memory peak: 197.4M (swap: 0B)
