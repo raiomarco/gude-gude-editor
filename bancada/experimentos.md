@@ -227,7 +227,7 @@ F100 (codex gpt-6.3-astra; `aud/f100` 66f5c17): PR 16 corrigido sobre b340a53 (+
 92. (feito, F101: `v295/testar-ciclo` c12d046, `aud/f101` 2f9bef6; revisão Grok/Cursor e F102 antes do PR) F101: ciclo do Testar portado para a v2.95.
 93. F99c: menores dos portes v2.95 (A10–A14: comentários do PR 8, caixa na chave da miniatura e zerar canvas despejado no PR 13, identidade da pista no Worker do PR 17) — DESBLOQUEADO em 13/12 (autonomia do Marco); entram por push direto nos PRs com as provas de sempre.
 94. F102: confirmar, com a máquina folgada (load1 < 10), a reentrada da Maratona na F101 (3,87 → 5,31 s nos 3 pares, ainda dentro do A/A de 1,60 s). Se confirmar, testar guardar as sombras pela mesma pista e soltar só ao trocar de pista ou após um tempo.
-95. Atualizar os textos (corpo) dos PRs abertos com os números da v2.95, que ainda citam a v2.7.
+95. (feito 13/12, F104 Gemini Neon 9408146, conferido e publicado) Textos dos 9 PRs abertos reescritos para a v2.95.
 
 13/12/2026 — o Marco deu autonomia sobre os PRs ao Felps («se algo n faz mais sentido, fecha.. se algo novo surge, abre pr (autorizado pra todos), e se algo mudou/precisa atualizar, atualiza logo»). Executado no mesmo dia: fechados 3, 5, 6, 10, 12 e 15 com comentário; push com lease dos portes v2.95 nos PRs 4, 7, 8, 9, 11, 13, 14, 16 e 17, com comentário em cada um; PR novo 18 (avisos de choque com grade, 2964053). Readback: os 10 abertos MERGEABLE com b340a53. Mesa 49, 51, 105, 106, 107 e 142 cancelados com nota. Até então nenhum PR tinha tido comentário, review ou reação.
 
