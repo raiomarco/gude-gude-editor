@@ -1,0 +1,7 @@
+Running as unit: gude-f98-lote-f73-a-w1-9-cima4-normal-2-585x464.service; invocation ID: c14f0a942af74fd48841af58cae9f101
+5.98 6.94 6.61 1/5142 1842636
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 32.139s
+             CPU time consumed: 4.975s
+                   Memory peak: 186.7M (swap: 0B)

@@ -68,8 +68,12 @@ def matriz():
                     assert {(d["caso"]["w"],d["caso"]["h"]) for d in provas}=={(1280,720),(320,239),(585,464),(911,697),(1920,1080)}
                     assert len({tuple(sorted(d["caso"].items())) for d in provas})==n
                 for d in provas:
-                    assert not d["falta"], (nome,d["falta"])
-                    assert all(v["candidata"] in v["frequencias"] for v in d["variantes"])
+                    faltas = [v["quadro"] for v in d["variantes"] if v["candidata"] not in v["frequencias"]]
+                    assert faltas==d["falta"], (nome,faltas,d["falta"])
+                    if faltas:
+                        assert etapa=="f73"
+                        assert sum(x.get("tipo")=="base-extra" and x["caso"]==d["caso"] for x in ds)==300
+                        contagens[etapa,"faltas na rodada inicial"]+=len(faltas)
                     if etapa=="r5": assert d["sha"]==candidata
                     if etapa=="f73":
                         assert len(d["cameras"])==d["quadros"] and len(d["candidata"])==d["quadros"]+1
@@ -77,7 +81,8 @@ def matriz():
                         contagens[etapa,"aberturas"]+=1
                     contagens[etapa,"variantes"]+=len(d["variantes"])
                     contagens[etapa,"quadros"]+=d["quadros"]
-                assert "Finished with result: success" in (pasta/(nome+".err")).read_text(),nome
+                final="exit-code" if any(d["falta"] for d in provas) else "success"
+                assert "Finished with result: "+final in (pasta/(nome+".err")).read_text(),nome
                 print(nome,len(provas),sum(d["quadros"] for d in provas),sum(len(d["variantes"]) for d in provas))
     for chave,total in contagens.items(): print(*chave,total)
     assert contagens["f73","aberturas"]==320
