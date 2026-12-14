@@ -1,0 +1,7 @@
+Running as unit: gude-f98c-f73-b-w0-9.service; invocation ID: b406ce7e306b4a01a145225582745588
+18.21 27.31 26.01 15/6597 840642
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 10min 9.039s
+             CPU time consumed: 19.419s
+                   Memory peak: 231.8M (swap: 104.7M)

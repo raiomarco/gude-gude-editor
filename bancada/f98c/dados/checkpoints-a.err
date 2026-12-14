@@ -1,0 +1,7 @@
+Running as unit: gude-f98c-checkpoints-a.service
+26.06 24.58 24.96 24/6100 1035731
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4min 17.577s
+             CPU time consumed: 40.081s
+                   Memory peak: 589M (swap: 221.5M)
