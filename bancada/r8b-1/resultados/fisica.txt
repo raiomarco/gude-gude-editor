@@ -1,0 +1,10 @@
+8 57 2 6
+9 57 2 6
+89 57 2 6
+11 57 2 6
+22 57 2 6
+todos 57 2 6
+{'id': '11', 'montagens': 92, 'lados': 537220, 'botoes': 1820, 'chapados': 728, 'poligonos': 0, 'pontos': 0, 'naoFinitos': 0, 'arrays': 192}
+{'id': '22', 'montagens': 92, 'lados': 537220, 'botoes': 1820, 'chapados': 728, 'poligonos': 160, 'pontos': 176000, 'naoFinitos': 139360, 'arrays': 192}
+{'id': '1122', 'montagens': 92, 'lados': 537220, 'botoes': 1820, 'chapados': 728, 'poligonos': 160, 'pontos': 176000, 'naoFinitos': 139360, 'arrays': 192}
+{'id': 'todos', 'montagens': 92, 'lados': 537220, 'botoes': 1820, 'chapados': 728, 'poligonos': 160, 'pontos': 176000, 'naoFinitos': 139360, 'arrays': 192}

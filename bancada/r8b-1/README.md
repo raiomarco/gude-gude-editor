@@ -1,6 +1,6 @@
 # R8b-1 · Quatro portes para a v2.97
 
-**Parcial de 14/12/2026.** As branches estão no fork. Conferidor, provas visuais e medições em andamento. A publicação nos PRs cabe à liderança.
+**Parcial de 14/12/2026.** As branches estão no fork. Provas visuais e medições em andamento. A publicação nos PRs cabe à liderança.
 
 Cada commit parte diretamente de [d0b95ec](https://github.com/FelpsFelpsFelps/gude-gude-editor/commit/d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b). O [registro do remoto](resultados/heads.tsv) traz os identificadores completos.
 
@@ -17,9 +17,9 @@ O 8 inclui a limpeza de comentários de `4dd5ddb`. O 9 usa a resolução de `407
 
 ## Física
 
-Os seis checkpoints passaram nas seis árvores. Foram 10.800 passos iguais, além dos estados de partida. O conferidor já fechou os 57 casos e dois diagnósticos no 8 e no 9.
+Os seis checkpoints passaram nas seis árvores. Foram 10.800 passos iguais, além dos estados de partida. Cada árvore também passou nos 57 casos comuns e nos dois diagnósticos da batalha. No conjunto, foram 342 comparações comuns e 12 diagnósticos iguais, ou 40.950 resumos.
 
-| Árvore | Checkpoints | Postos da Maratona | Postos da Tudo Caro |
+| Árvore | Checkpoints | Assinaturas na Maratona | Assinaturas na Tudo Caro |
 |---|---:|---|---|
 | [8](resultados/8-checkpoint.jsonl) | 6/6 | 6b2c5b8d, 4bc925b8, f70cda54 | 0267068a, 50fe3cae, d564e140 |
 | [9](resultados/9-checkpoint.jsonl) | 6/6 | 6b2c5b8d, 4bc925b8, f70cda54 | 0267068a, 50fe3cae, d564e140 |
@@ -29,6 +29,8 @@ Os seis checkpoints passaram nas seis árvores. Foram 10.800 passos iguais, alé
 | [Todos](resultados/todos-checkpoint.jsonl) | 6/6 | 6b2c5b8d, 4bc925b8, f70cda54 | 0267068a, 50fe3cae, d564e140 |
 
 As referências da [bancada 39535c1](https://github.com/raiomarco/gude-gude-editor/blob/39535c19b2e2a7419da390d8d965c381053ea816/bancada/v297.md) comparam 6.705 resumos em 57 casos por árvore, incluindo 16 quedas. Em oito dessas quedas o conferidor retira o primeiro piso e verifica que a alteração das grades não vaza para o outro mundo já aberto nem para o próximo. Os [checkpoints](roteiros/checkpoint.mjs) comparam por Object.is as posições iniciais e 300 passos de 30 bolinhas em três bandeiras na Maratona e três na Tudo Caro.
+
+O [controle de transporte](resultados/transporte.jsonl) reproduziu as seis assinaturas da v2.97 com um único Worker do Node. A sonda comparou posição, rotação, estado de chegada e assinatura a cada passo, incluindo o estado inicial.
 
 **A batalha mantém o defeito publicado.** O arquivo de desvio acrescenta 120 resumos em dois casos por árvore. A [sonda de mundos](resultados/mundos.jsonl) encontrou um único objeto em 120 entregas a empurrar, com valores alterados após a chamada. Comparou as leituras imediatas e assinaturas dos 60 passos com as da base, em quatro combinações de salto e CCD, no processo principal e no Worker do Node. Em três mundos abertos na mesma pista, os raios ficaram em 10,5 / 21 / 21 px e os turbos em 7 / 6 / 6 depois da queda no primeiro. O controlador é sintético. O autor não publicou arena.js. A correção `e55561d` entrou somente na prova de mescla.
 
