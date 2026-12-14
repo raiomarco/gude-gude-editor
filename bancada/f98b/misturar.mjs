@@ -8,10 +8,13 @@ async function misturar(browser) {
     const limite=Math.max(...Object.keys(alvos).map(Number));
     const vistos={};
     for(const id of F98_IDS.split(',')) vistos[id]=Object.fromEntries(Object.keys(alvos).map(q=>[q,[]]));
+    // Controle cruzado do segundo quadro, sem usá-lo para aprovar o modo queda.
+    if (nome==='dfd4c640') for (const fotos of Object.values(vistos)) fotos[2]=[];
     return async (id,j)=>{
       const ms=esperas[j%esperas.length];
       const esperaA=limite===0||ms>=35?ms:0, esperaO=esperaA?0:ms;
-      const t=await emPagina(browser,id,caso,provar,false,{alvos,limite,esperaA,esperaO,
+      const limiteMedido=nome==="dfd4c640"?2:limite;
+      const t=await emPagina(browser,id,caso,provar,false,{alvos,limite:limiteMedido,esperaA,esperaO,
         worker:w==='1', custo:Number(c),fotos:vistos[id]});
       const {cam,efetiva,w:largura,h:altura,dados,fotos}=t.config.abertura;
       assert.deepEqual([cam,efetiva,largura,altura],[hist.cam,hist.cam,caso.w*caso.dpr,caso.h*caso.dpr]);
@@ -21,7 +24,7 @@ async function misturar(browser) {
       assert.deepEqual(t.quadros.map(({rgba,...q})=>q),hist.estados.slice(0,t.quadros.length));
       const hashes=[t.abertura,...t.quadros.map(q=>q.rgba)];
       const acertos=Object.keys(alvos).filter(q=>hashes[q]===alvos[q]);
-      assert.equal(t.quadros.length,acertos.length?hist.estados.length:limite);
+      assert.equal(t.quadros.length,acertos.length?hist.estados.length:limiteMedido);
       for(const [q,b64] of Object.entries({...fotos,...t.fotos})){
         const sha=hashes[q];
         if(!vistos[id][q].includes(sha)){
