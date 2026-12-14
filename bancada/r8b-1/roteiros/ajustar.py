@@ -67,3 +67,23 @@ troca('      return await pagina.evaluate(medirCheckpoint,', '''      if (cena =
 for nome in ['pistas.mjs','tempo-blocos.mjs']:
     shutil.copyfile(r/nome,p.parent/nome)
 arq.write_text('import { pistas } from "./pistas.mjs";\nimport { tempoBlocos } from "./tempo-blocos.mjs";\n'+s)
+
+troca('async function tomar(id, caso) {','async function tomar(id, caso, limiteF52 = null) {')
+troca('const quadros = await tomar("base", c);','const quadros = await tomar("base", c, limiteF52);')
+troca('        tomar: async id => (await tomar(id, caso))', '        prefixo: caso.cena==="f52" && caso.modo==="3d" ? async fim=>(await tomar("base",caso,fim)).map(q => ({hash:imagem(q),estado:estado(q)})) : undefined,\n        tomar: async id => (await tomar(id, caso))')
+arq.write_text('import { pistas } from "./pistas.mjs";\nimport { tempoBlocos } from "./tempo-blocos.mjs";\n'+s)
+troca('  if (process.env.R6B3_AMOSTRAS_BASE) {',(r/'controles.js').read_text()+'  if (process.env.R6B3_AMOSTRAS_BASE) {')
+troca('of etapa !== "pixel" || process.env.R6B3_AMOSTRAS_BASE ?', 'of etapa !== "pixel" || process.env.R8_CONTROLES || process.env.R6B3_AMOSTRAS_BASE ?')
+arq.write_text('import { pistas } from "./pistas.mjs";\nimport { tempoBlocos } from "./tempo-blocos.mjs";\n'+s)
+# Retomar o que ainda não produziu uma prova, preservando divergências.
+p1=p.with_name('provar.mjs')
+s=p1.read_text()
+troca('    const candidatas = nomes.filter(n => ativas.has(n)', '''    const ja=process.env.R8_RETOMAR?readFileSync(process.env.R8_RETOMAR,"utf8").split("\\n").filter(Boolean).map(JSON.parse).filter(x=>x.caso===campo&&x.tipo==="prova").map(x=>x.nome):[];
+    const candidatas = nomes.filter(n => !ja.includes(n) && ativas.has(n)''')
+p1.write_text(s)
+p2=q.with_name('provar.mjs')
+s=p2.read_text()
+troca('  const nomes = Object.keys(alvos).filter(nome => !bloqueadas.has(nome));','''  const ja=process.env.R8_RETOMAR?readFileSync(process.env.R8_RETOMAR,"utf8").split("\\n").filter(Boolean).map(JSON.parse).filter(x=>x.caso?.nome===caso.nome&&x.tipo==="prova").map(x=>x.nome):[];
+  const nomes = Object.keys(alvos).filter(nome => !ja.includes(nome) && !bloqueadas.has(nome));
+  if(ja.length&&!nomes.length)return true;''')
+p2.write_text(s)

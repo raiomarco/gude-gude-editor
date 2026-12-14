@@ -7,6 +7,12 @@ rodar() {
   shift
   while ! awk '{exit ($1>60)}' /proc/loadavg; do sleep 15; done
   echo "$(date -Is) $nome"
+  if [[ "$nome" != ganho-* && -s "e/$nome.jsonl" ]]; then
+    cp "e/$nome.jsonl" "$t/$nome.anterior"
+    export R8_RETOMAR="$t/$nome.anterior"
+  else
+    unset R8_RETOMAR
+  fi
   bash r/perfil.sh "$t" "$@" >> "e/$nome.jsonl" 2>> "$nome.err" || rc=$?
   printf '%s\t%s\t%s\n' "$(date -Is)" "$nome" "$rc" >> e/etapas.tsv
   if (( rc )); then tail -c1800 "$nome.err"; return "$rc"; fi

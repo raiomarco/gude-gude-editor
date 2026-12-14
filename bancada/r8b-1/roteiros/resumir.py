@@ -2,14 +2,17 @@
 from pathlib import Path
 from collections import Counter,defaultdict
 import sys,json
+import runpy
+ler_lote=runpy.run_path(str(Path(__file__).with_name('reunir.py')))['ler_lote']
 e=Path(sys.argv[1])
 alvos=['8','9','89','11','22','todos']
 with (e/'imagens.tsv').open('w') as tabela,(e/'variantes.tsv').open('w') as variantes:
     print('grupo','perfil','dpr','ms','worker','casos','base','investigações','variantes','fora','estados',*alvos,sep='\t',file=tabela)
     print('arquivo','caso','quadro','hash','frequência','candidatas',sep='\t',file=variantes)
     for f in sorted(e.glob('*-w?.jsonl')):
+        if "--parcial" in sys.argv and f"\t{f.stem}\t0\n" not in (e/"etapas.tsv").read_text(): continue
         grupos=defaultdict(list)
-        for x in map(json.loads,f.read_text().splitlines()):
+        for x in ler_lote(f):
             if x['tipo'] not in ['controle','controle-abertura','investigacao','prova']:continue
             chave=x['caso'] if isinstance(x['caso'],str) else x['caso']['nome']
             grupos[chave].append(x)
@@ -28,8 +31,9 @@ with (e/'imagens.tsv').open('w') as tabela,(e/'variantes.tsv').open('w') as vari
                     estados+=len(x['estados'])
                     for i,h in enumerate(x['quadrosB']):
                         encontrados[i,h].append(x['nome'])
-                        if not contagens[i][h]: fora+=1
+
                 elif x['tipo']=='investigacao':incidentes+=1
+            fora+=sum(len(ids) for (i,h),ids in encontrados.items() if not contagens[i][h])
             for i,contagem in contagens.items():
                 if len(contagem)>1:
                     n+=1
