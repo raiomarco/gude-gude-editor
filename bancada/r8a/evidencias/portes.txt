@@ -1,0 +1,130 @@
+=== v296
+4574f9919daf90f54f7e4e2ecbf9be6d2db0a51422e4bccd59803252c5cb14b0  v296/fisica.js
+{"alvo":"v296","worker":false,"caso":"cima4/bandeira-1","ponto":[4251.874,14128.843],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"6b2c5b8d"}
+{"alvo":"v296","worker":false,"caso":"cima4/bandeira-2","ponto":[-921.627,27769.609],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"4bc925b8"}
+{"alvo":"v296","worker":false,"caso":"cima4/bandeira-3","ponto":[-14048.26,41772.298],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"f70cda54"}
+{"alvo":"v296","worker":false,"caso":"tudo-caro/bandeira-1","ponto":[-12200,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"0267068a"}
+{"alvo":"v296","worker":false,"caso":"tudo-caro/bandeira-2","ponto":[-12000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"50fe3cae"}
+{"alvo":"v296","worker":false,"caso":"tudo-caro/bandeira-3","ponto":[-11000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"d564e140"}
+=== corrigida
+e1e6e016657817173b9202be641bb12fabd49d953f50122ead14c49ed0aaeea0  corrigida/fisica.js
+{"alvo":"corrigida","worker":false,"caso":"cima4/bandeira-1","ponto":[4251.874,14128.843],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"6b2c5b8d"}
+{"alvo":"corrigida","worker":false,"caso":"cima4/bandeira-2","ponto":[-921.627,27769.609],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"4bc925b8"}
+{"alvo":"corrigida","worker":false,"caso":"cima4/bandeira-3","ponto":[-14048.26,41772.298],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"f70cda54"}
+{"alvo":"corrigida","worker":false,"caso":"tudo-caro/bandeira-1","ponto":[-12200,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"0267068a"}
+{"alvo":"corrigida","worker":false,"caso":"tudo-caro/bandeira-2","ponto":[-12000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"50fe3cae"}
+{"alvo":"corrigida","worker":false,"caso":"tudo-caro/bandeira-3","ponto":[-11000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"d564e140"}
+=== 8
+4a046e114fcff9ca15b2d33f5984efefb56cd5efdc4bed06f83178093235020d  8/fisica.js
+{"alvo":"8","worker":false,"caso":"cima4/bandeira-1","ponto":[4251.874,14128.843],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"6b2c5b8d"}
+{"alvo":"8","worker":false,"caso":"cima4/bandeira-2","ponto":[-921.627,27769.609],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"4bc925b8"}
+{"alvo":"8","worker":false,"caso":"cima4/bandeira-3","ponto":[-14048.26,41772.298],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"f70cda54"}
+{"alvo":"8","worker":false,"caso":"tudo-caro/bandeira-1","ponto":[-12200,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"0267068a"}
+{"alvo":"8","worker":false,"caso":"tudo-caro/bandeira-2","ponto":[-12000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"50fe3cae"}
+{"alvo":"8","worker":false,"caso":"tudo-caro/bandeira-3","ponto":[-11000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"d564e140"}
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+IGUAL     leitura-copia/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     arena-tamanho/2/1s assinatura 2f3d2166 (ref 2f3d2166)
+IGUAL     arena-turbo/1/1s assinatura 320ce68e (ref 320ce68e)
+IGUAL     arena-fixa/1/1s assinatura 997ed3b1 (ref 997ed3b1)
+IGUAL     arena-quique-zero/1/1s assinatura 3ba7c098 (ref 3ba7c098)
+IGUAL     arena-quebra/1/1s assinatura 5cd0ca10 (ref 5cd0ca10)
+OK: tudo idêntico ao original
+IGUAL     leitura-portal/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+OK: tudo idêntico ao original
+IGUAL     leitura-retida/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     leitura-solo/1/1s assinatura a20ba5ef (ref a20ba5ef)
+OK: tudo idêntico ao original
+=== 8 com linvel próprio
+IGUAL     arena-batalha/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     arena-tamanho/2/1s assinatura 2f3d2166 (ref 2f3d2166)
+IGUAL     arena-turbo/1/1s assinatura 320ce68e (ref 320ce68e)
+IGUAL     arena-fixa/1/1s assinatura 997ed3b1 (ref 997ed3b1)
+IGUAL     arena-quique-zero/1/1s assinatura 3ba7c098 (ref 3ba7c098)
+IGUAL     arena-quebra/1/1s assinatura 5cd0ca10 (ref 5cd0ca10)
+OK: tudo idêntico ao original
+IGUAL     leitura-retida/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     leitura-solo/1/1s assinatura f942c1e0 (ref f942c1e0)
+OK: tudo idêntico ao original
+=== 9
+a807e9a2cfa7c0f472d7fafe133bede2643a1fec7a6f9403f0468911acccd4eb  9/fisica.js
+{"alvo":"9","worker":false,"caso":"cima4/bandeira-1","ponto":[4251.874,14128.843],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"6b2c5b8d"}
+{"alvo":"9","worker":false,"caso":"cima4/bandeira-2","ponto":[-921.627,27769.609],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"4bc925b8"}
+{"alvo":"9","worker":false,"caso":"cima4/bandeira-3","ponto":[-14048.26,41772.298],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"f70cda54"}
+{"alvo":"9","worker":false,"caso":"tudo-caro/bandeira-1","ponto":[-12200,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"0267068a"}
+{"alvo":"9","worker":false,"caso":"tudo-caro/bandeira-2","ponto":[-12000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"50fe3cae"}
+{"alvo":"9","worker":false,"caso":"tudo-caro/bandeira-3","ponto":[-11000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"d564e140"}
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+IGUAL     leitura-copia/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     arena-tamanho/2/1s assinatura 2f3d2166 (ref 2f3d2166)
+IGUAL     arena-turbo/1/1s assinatura 320ce68e (ref 320ce68e)
+IGUAL     arena-fixa/1/1s assinatura 997ed3b1 (ref 997ed3b1)
+IGUAL     arena-quique-zero/1/1s assinatura 3ba7c098 (ref 3ba7c098)
+IGUAL     arena-quebra/1/1s assinatura 5cd0ca10 (ref 5cd0ca10)
+OK: tudo idêntico ao original
+IGUAL     leitura-portal/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+OK: tudo idêntico ao original
+IGUAL     leitura-retida/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     leitura-solo/1/1s assinatura a20ba5ef (ref a20ba5ef)
+OK: tudo idêntico ao original
+=== 9 com linvel próprio
+IGUAL     arena-batalha/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     arena-tamanho/2/1s assinatura 2f3d2166 (ref 2f3d2166)
+IGUAL     arena-turbo/1/1s assinatura 320ce68e (ref 320ce68e)
+IGUAL     arena-fixa/1/1s assinatura 997ed3b1 (ref 997ed3b1)
+IGUAL     arena-quique-zero/1/1s assinatura 3ba7c098 (ref 3ba7c098)
+IGUAL     arena-quebra/1/1s assinatura 5cd0ca10 (ref 5cd0ca10)
+OK: tudo idêntico ao original
+IGUAL     leitura-retida/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     leitura-solo/1/1s assinatura f942c1e0 (ref f942c1e0)
+OK: tudo idêntico ao original
+=== 89
+e580e7c8e1ecec925cfc762b2f27d91fb7ef8fae6615b933f1c3c02f94400740  89/fisica.js
+{"alvo":"89","worker":false,"caso":"cima4/bandeira-1","ponto":[4251.874,14128.843],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"6b2c5b8d"}
+{"alvo":"89","worker":false,"caso":"cima4/bandeira-2","ponto":[-921.627,27769.609],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"4bc925b8"}
+{"alvo":"89","worker":false,"caso":"cima4/bandeira-3","ponto":[-14048.26,41772.298],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"f70cda54"}
+{"alvo":"89","worker":false,"caso":"tudo-caro/bandeira-1","ponto":[-12200,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"0267068a"}
+{"alvo":"89","worker":false,"caso":"tudo-caro/bandeira-2","ponto":[-12000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"50fe3cae"}
+{"alvo":"89","worker":false,"caso":"tudo-caro/bandeira-3","ponto":[-11000,-13000],"bolinhas":30,"passos":300,"comparador":"Object.is","final":"d564e140"}
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+IGUAL     leitura-copia/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     arena-tamanho/2/1s assinatura 2f3d2166 (ref 2f3d2166)
+IGUAL     arena-turbo/1/1s assinatura 320ce68e (ref 320ce68e)
+IGUAL     arena-fixa/1/1s assinatura 997ed3b1 (ref 997ed3b1)
+IGUAL     arena-quique-zero/1/1s assinatura 3ba7c098 (ref 3ba7c098)
+IGUAL     arena-quebra/1/1s assinatura 5cd0ca10 (ref 5cd0ca10)
+OK: tudo idêntico ao original
+IGUAL     leitura-portal/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+OK: tudo idêntico ao original
+IGUAL     leitura-retida/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     leitura-solo/1/1s assinatura a20ba5ef (ref a20ba5ef)
+OK: tudo idêntico ao original
+=== 89 com linvel próprio
+IGUAL     arena-batalha/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     arena-tamanho/2/1s assinatura 2f3d2166 (ref 2f3d2166)
+IGUAL     arena-turbo/1/1s assinatura 320ce68e (ref 320ce68e)
+IGUAL     arena-fixa/1/1s assinatura 997ed3b1 (ref 997ed3b1)
+IGUAL     arena-quique-zero/1/1s assinatura 3ba7c098 (ref 3ba7c098)
+IGUAL     arena-quebra/1/1s assinatura 5cd0ca10 (ref 5cd0ca10)
+OK: tudo idêntico ao original
+IGUAL     leitura-retida/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     leitura-solo/1/1s assinatura f942c1e0 (ref f942c1e0)
+OK: tudo idêntico ao original

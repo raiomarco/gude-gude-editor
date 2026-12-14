@@ -1,0 +1,349 @@
+PR	arquivo	linha no head	v2.97	texto no head
+7	fisica.js	927	~934-938	// (03/12: o passo usa os números na hora, então pode reaproveitar o mesmo
+7	fisica.js	928	~934-938	// objeto para as leituras. Na Maratona com mil bolinhas, 12,04 → 6,44 ms
+7	fisica.js	929	~934-938	// por passo. Com o bundle original, valem os getters do Rapier.)
+7	fisica.js	930	~939	function velocidadeEm(corpo, alvo) {
+7	fisica.js	931	~939	  return corpo.velocidadeEm?.(alvo) ?? corpo.linvel();
+7	fisica.js	932	~939	}
+7	fisica.js	933	~940	function posicaoEm(corpo, alvo) {
+7	fisica.js	934	~940	  return corpo.posicaoEm?.(alvo) ?? corpo.translation();
+7	fisica.js	935	~940	}
+7	fisica.js	938	943	  const leitura = sim.leituraDoPasso ??= { x: 0, y: 0 };
+7	fisica.js	953	958	    if (SALTO_DA_PAREDE.ligado) { v0 = velocidadeEm(b.corpo, leitura); b.vx0 = v0.x; b.vy0 = v0.y; }
+7	fisica.js	955	960	      const v = v0 || velocidadeEm(b.corpo, leitura), rapida = v.x * v.x + v.y * v.y > CCD_SO_NAS_RAPIDAS.minimo * CCD_SO_NAS_RAPIDAS.minimo;
+7	fisica.js	1015	1022	      const v = v0 || velocidadeEm(b.corpo, leitura), frente = v.x * d.ux + v.y * d.uy, lx = v.x - frente * d.ux, ly = v.y - frente * d.uy;
+7	fisica.js	1020	1027	      const v = v0 || velocidadeEm(b.corpo, leitura), frente = v.x * d.ux + v.y * d.uy, lx = v.x - frente * d.ux, ly = v.y - frente * d.uy;
+7	fisica.js	1030	1037	      const v = velocidadeEm(b.corpo, leitura), noSentido = v.x * d.ux + v.y * d.uy;
+7	fisica.js	1052	1059	  if (PAS_RAPIDAS.ligado && sim.rotores.length) varrerPasRapidas(sim, leitura);
+7	fisica.js	1059	1066	    else { const p = posicaoEm(b.corpo, leitura); b.x = p.x * ESCALA; b.y = p.y * ESCALA; }
+7	fisica.js	1060	1067	    b.g = b.corpo.anguloSemWrapper?.() ?? b.corpo.rotation();
+7	fisica.js	1066	1073	        const vc = velocidadeEm(b.corpo, leitura);
+7	fisica.js	1143	1150	          const tx = -ry / d, ty = rx / d, v = velocidadeEm(b.corpo, leitura), vt = (v.x * tx + v.y * ty) * FUNIL_3D.pinoTiraGiro;
+7	fisica.js	1181	1188	          const vq = velocidadeEm(b.corpo, leitura);
+7	fisica.js	1195	1202	        const a = portalDaBolinha(sim, b, pista, leitura);
+7	fisica.js	1196	1203	        if (a) { atravessarPortal(sim, b, a, pista.saidasDePortal[a.saida], velocidadeEm(b.corpo, leitura)); continue; }
+7	fisica.js	1201	1208	        const v0 = velocidadeEm(b.corpo, leitura);
+7	fisica.js	1223	1230	    const v = velocidadeEm(b.corpo, leitura);
+7	fisica.js	1289	1297	function portalDaBolinha(sim, b, pista, leitura) {
+7	fisica.js	1309	1317	      const v0 = velocidadeEm(b.corpo, leitura);
+7	fisica.js	1321	1329	function atravessarPortal(sim, b, a, s, v) {
+7	fisica.js	1322	1330	  const giro = Math.atan2(s.dir[1], s.dir[0]) - Math.atan2(a.dir[1], a.dir[0]), c = Math.cos(giro), si = Math.sin(giro), k = s.velocidade;
+7	fisica.js	1355	1363	function varrerPasRapidas(sim, leitura) {
+7	fisica.js	1364	1372	    if (!pos) pos = posicoesDoPasso(sim, leitura);
+7	fisica.js	1384	1392	      const v = velocidadeEm(b.corpo, leitura), tx = -sa * s, ty = ca * s;
+7	fisica.js	1391	1399	function posicoesDoPasso(sim, leitura) {
+7	fisica.js	1398	1406	    const p = posicaoEm(b.corpo, leitura); pos[2 * n] = p.x; pos[2 * n + 1] = p.y;
+7	rapier2d-compat-0.14.0.es.js	2	2	(linha vazia)
+7	rapier2d-compat-0.14.0.es.js	3	3	/* GUDE GUDE (03/12): leituras do passo sem criar wrappers JS. O WASM ainda
+7	rapier2d-compat-0.14.0.es.js	4	4	 * retorna o mesmo vetor ou rotação. Lemos e liberamos o ponteiro na hora,
+7	rapier2d-compat-0.14.0.es.js	5	5	 * como VectorOps.fromRaw / RotationOps.fromRaw, e guardamos só os números. */
+7	rapier2d-compat-0.14.0.es.js	6	6	function lerVetorDoPasso(ptr, destino) {
+7	rapier2d-compat-0.14.0.es.js	7	7	  ptr >>>= 0;
+7	rapier2d-compat-0.14.0.es.js	8	8	  // Os mesmos exports WASM que RawVector.x e RawVector.y usam neste bundle.
+7	rapier2d-compat-0.14.0.es.js	9	9	  const x = A.rawrotation_re(ptr), y = A.rawintegrationparameters_dt(ptr);
+7	rapier2d-compat-0.14.0.es.js	10	10	  A.__wbg_rawvector_free(ptr);
+7	rapier2d-compat-0.14.0.es.js	11	11	  destino.x = x; destino.y = y;
+7	rapier2d-compat-0.14.0.es.js	12	12	  return destino;
+7	rapier2d-compat-0.14.0.es.js	13	13	}
+7	rapier2d-compat-0.14.0.es.js	14	14	function velocidadeEm(destino) {
+7	rapier2d-compat-0.14.0.es.js	15	15	  return lerVetorDoPasso(A.rawrigidbodyset_rbLinvel(this.rawSet.__wbg_ptr, this.handle), destino);
+7	rapier2d-compat-0.14.0.es.js	16	16	}
+7	rapier2d-compat-0.14.0.es.js	17	17	function posicaoEm(destino) {
+7	rapier2d-compat-0.14.0.es.js	18	18	  return lerVetorDoPasso(A.rawrigidbodyset_rbTranslation(this.rawSet.__wbg_ptr, this.handle), destino);
+7	rapier2d-compat-0.14.0.es.js	19	19	}
+7	rapier2d-compat-0.14.0.es.js	20	20	function anguloSemWrapper() {
+7	rapier2d-compat-0.14.0.es.js	21	21	  const ptr = A.rawrigidbodyset_rbRotation(this.rawSet.__wbg_ptr, this.handle) >>> 0;
+7	rapier2d-compat-0.14.0.es.js	22	22	  const angulo = A.rawrotation_angle(ptr);
+7	rapier2d-compat-0.14.0.es.js	23	23	  A.__wbg_rawrotation_free(ptr);
+7	rapier2d-compat-0.14.0.es.js	24	24	  return angulo;
+7	rapier2d-compat-0.14.0.es.js	25	25	}
+7	rapier2d-compat-0.14.0.es.js	26	26	Object.defineProperties(CI.prototype, {
+7	rapier2d-compat-0.14.0.es.js	27	27	  velocidadeEm: { value: velocidadeEm, configurable: true, writable: true },
+7	rapier2d-compat-0.14.0.es.js	28	28	  posicaoEm: { value: posicaoEm, configurable: true, writable: true },
+7	rapier2d-compat-0.14.0.es.js	29	29	  anguloSemWrapper: { value: anguloSemWrapper, configurable: true, writable: true },
+7	rapier2d-compat-0.14.0.es.js	30	30	});
+16	editor.js	494	~494-494	  // Na recusa imediata, o próximo quadro do editor ainda está agendado.
+16	editor.js	495	495	  if (erro) { $("editor").hidden = false; recado(`Para testar: ${erro}`, "erro"); }
+16	externo.js	155	182	async function carregarRapier(vez) {
+16	externo.js	156	183	  if (!rapierPronto) {
+16	externo.js	157	184	    const { default: rapier } = await import("./rapier2d-compat-0.14.0.es.js");
+16	externo.js	158	185	    // Se saiu antes de init(), esta abertura nem inicia o Rapier.
+16	externo.js	159	186	    // Se init() já começou, a próxima abertura reaproveita a promessa.
+16	externo.js	160	187	    if (vez !== teste.vez) return;
+16	externo.js	161	188	    rapierPronto ??= rapier.init().then(() => { RAPIER = rapier; })
+16	externo.js	162	189	      .catch((e) => { rapierPronto = null; throw e; });
+16	externo.js	163	190	  }
+16	externo.js	164	191	  await rapierPronto;
+16	externo.js	165	192	}
+16	externo.js	166	~193-193	const teste = { sim: null, vez: 0, pista: null, desenho: null, def: null, voltar: null, modo: "simples", acumulado: 0, ultimo: 0, cam: { x: 0, y: 0, zoom: 0.2 }, arraste: null };
+16	externo.js	167	194	const tela = $("teste-tela");
+16	externo.js	168	195	let ctx = tela.getContext("2d");
+16	externo.js	177	~204-204	  if (typeof globalThis.WebAssembly?.instantiate !== "function")
+16	externo.js	178	~204-204	    return "O navegador está sem WebAssembly. Para testar, abra o editor no Chrome ou no Safari.";
+16	externo.js	185	211	  teste.erro = false;
+16	externo.js	189	216	  try {
+16	externo.js	190	217	    ctx = tela.getContext("2d");
+16	externo.js	191	218	    ajustarTela();
+16	externo.js	192	219	    posicionarAvisosDoTeste();
+16	externo.js	193	220	    verPistaToda();
+16	externo.js	194	~221-221	  } catch (e) {
+16	externo.js	195	~221-221	    mostrarErroDoTeste(e, "preparar a tela");
+16	externo.js	196	~221-221	    return null;
+16	externo.js	197	~221-221	  }
+16	externo.js	230	antes de 254	  // (03/12) Recomeçar enquanto o Rapier carrega montava duas corridas.
+16	externo.js	231	antes de 254	  // Só a abertura mais recente pode continuar depois da espera.
+16	externo.js	232	254	  const vez = ++teste.vez;
+16	externo.js	233	255	  try { conferirCanvasDoTeste(); }
+16	externo.js	234	256	  catch (e) { teste.erro = false; mostrarErroDoTeste(e, "preparar a tela"); return; }
+16	externo.js	235	257	  // Recomeçar durante a carga herda o enquadramento pedido na abertura.
+16	externo.js	236	258	  if (!manterCamera) teste.enquadrar = true;
+16	externo.js	240	262	  if (!teste.rodando) { teste.rodando = true; teste.quadro = requestAnimationFrame(quadro); }   // (a pista já aparece enquanto a física carrega)
+16	externo.js	243	265	    try { await carregarRapier(vez); }
+16	externo.js	244	266	    catch (e) {
+16	externo.js	245	267	      if (vez !== teste.vez) return;
+16	externo.js	246	268	      teste.enquadrar = false;
+16	externo.js	247	269	      mostrarErroDoTeste(e, "carregar a física");
+16	externo.js	248	270	      return;
+16	externo.js	249	271	    }
+16	externo.js	250	272	    if (vez !== teste.vez) return;
+16	externo.js	251	~273-273	    teste.erro = false;   // (a tela pode ter se recuperado enquanto a física carregava)
+16	externo.js	254	276	  try { montarSimulacaoDoTeste(!teste.enquadrar); }
+16	externo.js	256	278	  teste.enquadrar = false;
+16	externo.js	279	301	  teste.vez++;
+16	externo.js	280	302	  cancelAnimationFrame(teste.quadro);
+16	externo.js	291	317	function escolherModoDoTeste(modo) {
+16	externo.js	292	318	  teste.modo = modo;
+16	externo.js	293	319	  for (const b of document.querySelectorAll("[data-modo]")) b.classList.toggle("escolhido", b.dataset.modo === modo);
+16	externo.js	294	320	}
+16	externo.js	297	323	    escolherModoDoTeste(b.dataset.modo);
+16	externo.js	304	330	function mostrarAviso3d(texto = "O 3D pode ficar pesado. Se travar, volte para o 2D.") {
+16	externo.js	306	332	  aviso.querySelector("span").textContent = texto;
+16	externo.js	316	355	function conferirCanvasDoTeste() {
+16	externo.js	317	~356-356	  if (!ctx || ctx.isContextLost?.()) throw new Error("O Canvas 2D da tela do teste está indisponível.");
+16	externo.js	318	357	}
+16	externo.js	320	369	  conferirCanvasDoTeste();
+16	externo.js	324	373	window.addEventListener("resize", () => {
+16	externo.js	325	374	  if ($("teste-externo").hidden) return;
+16	externo.js	326	~375-375	  try { ajustarTela(); posicionarAvisosDoTeste(); }
+16	externo.js	327	~375-375	  catch (e) { mostrarErroDoTeste(e, "redimensionar a tela"); }
+16	externo.js	328	376	});
+16	externo.js	434	~504-505	  try {
+16	externo.js	435	~504-505	    if (!teste.erro) { conferirCanvasDoTeste(); desenharQuadroDoTeste(agora); }
+16	externo.js	436	~504-505	  } catch (e) { mostrarErroDoTeste(e, "desenhar a pista"); }
+16	externo.js	437	506	  if (teste.rodando) teste.quadro = requestAnimationFrame(quadro);
+16	externo.js	475	544	      try {
+16	externo.js	476	545	        if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
+16	externo.js	477	546	        teste.desenho.numerosDosBotoes = true;   // (o teste do editor: com os números do Botão e Porta)
+16	externo.js	478	547	        desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
+16	externo.js	479	548	      } catch (e) {
+16	externo.js	480	550	        teste.desenho = null;
+16	externo.js	481	551	        escolherModoDoTeste("simples");
+16	externo.js	482	~552-553	        tela.width = tela.width;   // (limpa o recorte e a pilha do quadro que falhou)
+16	externo.js	483	~549	        conferirCanvasDoTeste();
+16	externo.js	484	~552-553	        mostrarAviso3d(`Continuando em 2D. O teste não conseguiu desenhar em 3D: ${motivoDoErro(e)}`);
+16	externo.js	485	554	        console.error("TESTE 3D:", e);
+16	externo.js	486	555	      }
+16	externo.js	487	556	    }
+16	externo.js	488	557	    if (teste.modo === "simples") desenharSimples(sim, fracao, dpr, agora);
+18	editor.js	589	590	let gestoDosVoos = null;
+18	editor.js	605	606	window.addEventListener("pointerdown", () => { emGesto = true; gestoGravado = false; gestoDosVoos = null; }, true);
+18	editor.js	606	607	const fimDoGesto = () => { emGesto = false; gestoDosVoos = null; if (gestoGravado && historico.at(-1) === fotoAtual) historico.pop(); gestoGravado = false; };
+18	editor.js	698	699	// Cada piso entra nas células da sua caixa. O teste de chão ainda usa o polígono.
+18	editor.js	699	700	const CELULA_PISOS_DOS_CHOQUES = 256;
+18	editor.js	700	701	function gradeDePisosDosChoques(pisos) {
+18	editor.js	701	702	  const caixas = [], C = CELULA_PISOS_DOS_CHOQUES;
+18	editor.js	702	703	  for (const piso of pisos) {
+18	editor.js	703	704	    if (!piso.length) continue;
+18	editor.js	704	705	    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+18	editor.js	705	706	    for (const [x, y] of piso) {
+18	editor.js	706	707	      x1 = Math.min(x1, x); y1 = Math.min(y1, y);
+18	editor.js	707	708	      x2 = Math.max(x2, x); y2 = Math.max(y2, y);
+18	editor.js	708	709	    }
+18	editor.js	709	710	    // A folga em x cobre arredondamentos no cruzamento da borda do polígono.
+18	editor.js	710	711	    x1 = Math.floor((x1 - 1) / C); x2 = Math.floor((x2 + 1) / C);
+18	editor.js	711	712	    y1 = Math.floor(y1 / C); y2 = Math.floor(y2 / C);
+18	editor.js	712	713	    // Caixas enormes ou coordenadas fora da faixa da grade usam a busca original.
+18	editor.js	713	714	    if (!(Math.max(-x1, -y1, x2, y2) <= 2 ** 30) || (x2 - x1 + 1) * (y2 - y1 + 1) > 256) return null;
+18	editor.js	714	715	    caixas.push([piso, x1, y1, x2, y2]);
+18	editor.js	715	716	  }
+18	editor.js	716	717	  const grade = new Map();
+18	editor.js	717	718	  for (const [piso, x1, y1, x2, y2] of caixas) {
+18	editor.js	718	719	    for (let x = x1; x <= x2; x++) {
+18	editor.js	719	720	      let coluna = grade.get(x);
+18	editor.js	720	721	      if (!coluna) grade.set(x, coluna = new Map());
+18	editor.js	721	722	      for (let y = y1; y <= y2; y++) {
+18	editor.js	722	723	        const l = coluna.get(y);
+18	editor.js	723	724	        if (l) l.push(piso); else coluna.set(y, [piso]);
+18	editor.js	724	725	      }
+18	editor.js	725	726	    }
+18	editor.js	726	727	  }
+18	editor.js	727	728	  return grade;
+18	editor.js	728	729	}
+18	editor.js	729	730	function intersecaoDosVoos(A, Bv) {
+18	editor.js	730	731	  const ca = A.caixa, C = CHOQUE.celula, D2 = (2 * RAIO) ** 2;
+18	editor.js	731	732	  const deA = new Set(), deB = new Set(), pontos = new Map(), pb = Bv.pts, pa = A.pts;
+18	editor.js	732	733	  for (let q = 0; q < pb.length; q += 3) {
+18	editor.js	733	734	    const x = pb[q], y = pb[q + 1], h = pb[q + 2];
+18	editor.js	734	735	    if (x < ca[0] - C || x > ca[2] + C || y < ca[1] - C || y > ca[3] + C) continue;
+18	editor.js	735	736	    const cx = Math.floor(x / C), cy = Math.floor(y / C);
+18	editor.js	736	737	    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+18	editor.js	737	738	      const l = A.grade.get((cx + i) * 65536 + cy + j);
+18	editor.js	738	739	      if (!l) continue;
+18	editor.js	739	740	      for (const o of l) {
+18	editor.js	740	741	        const dx = x - pa[o], dy = y - pa[o + 1], dh = h - pa[o + 2];
+18	editor.js	741	742	        if (dx * dx + dy * dy + dh * dh >= D2) continue;
+18	editor.js	742	743	        deA.add((o / 3 / A.P) | 0); deB.add((q / 3 / Bv.P) | 0);
+18	editor.js	743	744	        const mx = (x + pa[o]) / 2, my = (y + pa[o + 1]) / 2, km = Math.floor(mx / 12) * 65536 + Math.floor(my / 12);
+18	editor.js	744	745	        if (!pontos.has(km)) pontos.set(km, [mx, my]);
+18	editor.js	745	746	        i = j = 2; break;   // (um encontro por ponto basta: para de procurar)
+18	editor.js	746	747	      }
+18	editor.js	747	748	    }
+18	editor.js	748	749	  }
+18	editor.js	749	750	  if (!pontos.size) return null;
+18	editor.js	750	751	  return { pts: [...pontos.values()], forca: Math.sqrt((deA.size / A.n) * (deB.size / Bv.n)) };
+18	editor.js	751	752	}
+18	editor.js	752	753	// Só a última montagem do gesto. Compare os dados já transformados, inclusive
+18	editor.js	753	754	// quando é outra peça que muda o voo. O chão não faz parte da interseção.
+18	editor.js	755	756	  const gesto = gestoDosVoos;
+18	editor.js	757	758	  const anteriores = gesto?.voos;
+18	editor.js	758	759	  if (gesto) gesto.voos = new Map();
+18	editor.js	760	761	  const pisos = p.pisos || [];
+18	editor.js	761	762	  // Em pistas pequenas a busca direta evita o custo de montar a grade.
+18	editor.js	762	763	  const indexarPisos = canhoes.length >= 4 && pisos.length >= 48;
+18	editor.js	763	764	  let gradeDosPisos;
+18	editor.js	764	765	  const voos = canhoes.map(c => {
+18	editor.js	765	766	    if (!gesto) return voosDoCanhao(c);
+18	editor.js	766	767	    const a = c.area, chave = [...c.gatilho, ...c.de, ...c.dir, c.altura, !!a,
+18	editor.js	767	768	      ...(a ? [a.perto, a.longe, a.lado] : [c.velocidade, c.duracao])];
+18	editor.js	768	769	    const antes = anteriores?.get(c.bloco);
+18	editor.js	769	770	    const voo = antes && chave.every((v, i) => Object.is(v, antes.chave[i])) ? antes.voo : voosDoCanhao(c);
+18	editor.js	770	771	    gesto.voos.set(c.bloco, { chave, voo, pares: new Map() });
+18	editor.js	771	772	    return voo;
+18	editor.js	772	773	  });
+18	editor.js	773	774	  const C = CHOQUE.celula, lista = [];
+18	editor.js	777	778	    const antes = anteriores?.get(canhoes[a].bloco);
+18	editor.js	778	779	    let par = antes?.voo === A ? antes.pares.get(Bv) : undefined;
+18	editor.js	779	780	    if (par === undefined) par = intersecaoDosVoos(A, Bv);
+18	editor.js	780	781	    const atual = gesto?.voos.get(canhoes[a].bloco);
+18	editor.js	781	782	    if (atual?.voo === A) atual.pares.set(Bv, par);
+18	editor.js	782	783	    if (!par) continue;
+18	editor.js	783	784	    const { pts, forca } = par;
+18	editor.js	784	785	    // Monta a grade só no primeiro choque desta análise.
+18	editor.js	785	786	    if (indexarPisos && gradeDosPisos === undefined) gradeDosPisos = gradeDePisosDosChoques(pisos);
+18	editor.js	786	787	    const celula = CELULA_PISOS_DOS_CHOQUES;
+18	editor.js	787	788	    const comChao = pts.filter(([x, y]) => {
+18	editor.js	788	789	      const candidatos = gradeDosPisos ? gradeDosPisos.get(Math.floor(x / celula))?.get(Math.floor(y / celula)) : pisos;
+18	editor.js	789	790	      return candidatos?.some((q) => dentroDoPoligono(x, y, q));
+18	editor.js	790	791	    }).length / pts.length;
+18	editor.js	874	875	  if (arrastando && emGesto) gestoDosVoos ??= {};
+18	editor.js	875	876	  else gestoDosVoos = null;
+19	externo.js	155	182	async function carregarRapier(vez) {
+19	externo.js	156	183	  if (!rapierPronto) {
+19	externo.js	157	184	    const { default: rapier } = await import("./rapier2d-compat-0.14.0.es.js");
+19	externo.js	158	185	    // Se saiu antes de init(), esta abertura nem inicia o Rapier.
+19	externo.js	159	186	    // Se init() já começou, a próxima abertura reaproveita a promessa.
+19	externo.js	160	187	    if (vez !== teste.vez) return;
+19	externo.js	161	188	    rapierPronto ??= rapier.init().then(() => { RAPIER = rapier; })
+19	externo.js	162	189	      .catch((e) => { rapierPronto = null; throw e; });
+19	externo.js	163	190	  }
+19	externo.js	164	191	  await rapierPronto;
+19	externo.js	165	192	}
+19	externo.js	166	193	const teste = { sim: null, vez: 0, quadro: 0, pista: null, desenho: null, def: null, voltar: null, modo: "simples", acumulado: 0, ultimo: 0, cam: { x: 0, y: 0, zoom: 0.2 }, arraste: null };
+19	externo.js	184	214	  retomarAviso3d();
+19	externo.js	221	254	  const vez = ++teste.vez;
+19	externo.js	222	257	  // Recomeçar durante a carga herda o enquadramento pedido na abertura.
+19	externo.js	223	258	  if (!manterCamera) teste.enquadrar = true;
+19	externo.js	227	262	  if (!teste.rodando) { teste.rodando = true; teste.quadro = requestAnimationFrame(quadro); }   // (a pista já aparece enquanto a física carrega)
+19	externo.js	230	265	    try { await carregarRapier(vez); }
+19	externo.js	231	266	    catch (e) {
+19	externo.js	232	267	      if (vez !== teste.vez) return;
+19	externo.js	233	268	      teste.enquadrar = false;
+19	externo.js	234	269	      mostrarErroDoTeste(e, "carregar a física");
+19	externo.js	235	270	      return;
+19	externo.js	236	271	    }
+19	externo.js	237	272	    if (vez !== teste.vez) return;
+19	externo.js	240	276	  try { montarSimulacaoDoTeste(!teste.enquadrar); }
+19	externo.js	242	278	  teste.enquadrar = false;
+19	externo.js	265	301	  teste.vez++;
+19	externo.js	266	302	  cancelAnimationFrame(teste.quadro);
+19	externo.js	271	307	  clearTimeout(tempoDoAviso3d);
+19	externo.js	272	308	  // A próxima abertura monta outra pista e outro desenho. O editor já pode
+19	externo.js	273	309	  // devolver os anteriores ao coletor, inclusive as sombras do 3D.
+19	externo.js	274	310	  teste.desenho = teste.pista = teste.def = teste.checkpoints = null;
+19	externo.js	290	329	let tempoDoAviso3d = 0, aviso3dAte = 0;
+19	externo.js	297	337	  aviso3dAte = performance.now() + 30000;
+19	externo.js	300	340	function retomarAviso3d() {
+19	externo.js	301	341	  if (!aviso3dAte) return;
+19	externo.js	302	342	  // (o tempo do aviso continua contando enquanto está no editor)
+19	externo.js	303	343	  const falta = aviso3dAte - performance.now();
+19	externo.js	304	344	  if (falta > 0) tempoDoAviso3d = setTimeout(esconderAviso3d, falta);
+19	externo.js	305	345	  else esconderAviso3d();
+19	externo.js	306	346	}
+19	externo.js	307	347	function esconderAviso3d() { clearTimeout(tempoDoAviso3d); aviso3dAte = 0; $("teste-aviso-3d").hidden = true; posicionarAvisosDoTeste(); }
+19	externo.js	421	506	  if (teste.rodando) teste.quadro = requestAnimationFrame(quadro);
+20	externo.js	284	380	  const topo = $("teste-barra").getBoundingClientRect().bottom + 10, w = innerWidth, h = innerHeight - topo;
+20	externo.js	285	381	  const { x1, y1, x2, y2 } = caixaDoChao(teste.pista);
+20	externo.js	291	387	  const topo = $("teste-barra").getBoundingClientRect().bottom + 10, w = innerWidth, h = innerHeight - topo;
+20	externo.js	292	388	  const c = caixaDoChao(teste.pista);
+20	externo.js	296	392	// Só os pisos entram nesta caixa. A câmera e o tamanho da tela mudam
+20	externo.js	297	393	// durante o teste, mas o chão é o mesmo até montar outra pista.
+20	externo.js	298	394	const caixasDoChao = new WeakMap();
+20	externo.js	299	395	function caixaDoChao(pista) {
+20	externo.js	300	396	  const pronta = caixasDoChao.get(pista);
+20	externo.js	301	397	  if (pronta) return pronta;
+20	externo.js	302	398	  let n = 0;
+20	externo.js	303	399	  for (const piso of pista.pisos) n += piso.length;
+20	externo.js	304	400	  // Acima de 64 mil pontos, conserve o limite de argumentos do navegador.
+20	externo.js	305	401	  if (n > 64000) {
+20	externo.js	306	402	    const pts = pista.pisos.flat();
+20	externo.js	307	403	    return { x1: Math.min(...pts.map((p) => p[0])), y1: Math.min(...pts.map((p) => p[1])), x2: Math.max(...pts.map((p) => p[0])), y2: Math.max(...pts.map((p) => p[1])) };
+20	externo.js	308	404	  }
+20	externo.js	309	405	  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+20	externo.js	310	406	  for (const piso of pista.pisos) for (const [x, y] of piso) {
+20	externo.js	311	407	    x1 = Math.min(x1, x); y1 = Math.min(y1, y);
+20	externo.js	312	408	    x2 = Math.max(x2, x); y2 = Math.max(y2, y);
+20	externo.js	313	409	  }
+20	externo.js	314	410	  const caixa = { x1, y1, x2, y2 };
+20	externo.js	315	411	  caixasDoChao.set(pista, caixa);
+20	externo.js	316	412	  return caixa;
+20	externo.js	317	413	}
+21	editor.js	1411	1480	// A análise já traz o tipo de cada peça. A grade das paredes só faz
+21	editor.js	1412	1481	// falta no primeiro ponto que não acertou nenhum dos polígonos.
+21	editor.js	1413	1482	const indicesDoMouse = new WeakMap(), CELULA_DO_MOUSE = 256;
+21	editor.js	1414	1483	function gradeDoMouse(paredes) {
+21	editor.js	1415	1484	  const grade = new Map();
+21	editor.js	1416	1485	  paredes.forEach(([x1, y1, x2, y2], i) => {
+21	editor.js	1417	1486	    for (let x = Math.floor(Math.min(x1, x2) / CELULA_DO_MOUSE); x <= Math.floor(Math.max(x1, x2) / CELULA_DO_MOUSE); x++)
+21	editor.js	1418	1487	      for (let y = Math.floor(Math.min(y1, y2) / CELULA_DO_MOUSE); y <= Math.floor(Math.max(y1, y2) / CELULA_DO_MOUSE); y++) {
+21	editor.js	1419	1488	        const chave = x * 65536 + y;
+21	editor.js	1420	1489	        if (!grade.has(chave)) grade.set(chave, []);
+21	editor.js	1421	1490	        grade.get(chave).push(i);
+21	editor.js	1422	1491	      }
+21	editor.js	1423	1492	  });
+21	editor.js	1424	1493	  return grade;
+21	editor.js	1425	1494	}
+21	editor.js	1429	1498	  const p = analise.pista, blocos = p.blocos;
+21	editor.js	1430	1499	  let indice = indicesDoMouse.get(p);
+21	editor.js	1431	1500	  if (!indice) {
+21	editor.js	1432	1501	    indice = { pequenos: blocos.filter((b) => ehBotao(b) || ehPorta(b)), grade: null };
+21	editor.js	1433	1502	    indicesDoMouse.set(p, indice);
+21	editor.js	1434	1503	  }
+21	editor.js	1438	1507	    for (let k = indice.pequenos.length - 1; k >= 0; k--) {
+21	editor.js	1439	1508	      const b = indice.pequenos[k];
+21	editor.js	1459	1528	  const folga = 12 / cam.zoom + 9, margem = folga + 1;  // sobra na busca, limite exato na distância
+21	editor.js	1460	1529	  if (!indice.grade) indice.grade = gradeDoMouse(p.paredes || []);
+21	editor.js	1461	1530	  let melhor = null, dm = folga, primeiro = -1;
+21	editor.js	1462	1531	  for (let x = Math.floor((wx - margem) / CELULA_DO_MOUSE); x <= Math.floor((wx + margem) / CELULA_DO_MOUSE); x++)
+21	editor.js	1463	1532	    for (let y = Math.floor((wy - margem) / CELULA_DO_MOUSE); y <= Math.floor((wy + margem) / CELULA_DO_MOUSE); y++) {
+21	editor.js	1464	1533	      const lista = indice.grade.get(x * 65536 + y);
+21	editor.js	1465	1534	      if (!lista) continue;
+21	editor.js	1466	1535	      for (const i of lista) {
+21	editor.js	1467	1536	        const [x1, y1, x2, y2] = p.paredes[i];
+21	editor.js	1468	1537	        const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((wx - x1) * dx + (wy - y1) * dy) / l2));
+21	editor.js	1469	1538	        const d = Math.hypot(wx - x1 - t * dx, wy - y1 - t * dy);
+21	editor.js	1470	1539	        // Empate: a primeira parede na pista, mesmo se visitada por último.
+21	editor.js	1471	1540	        if ((d < dm || (d === dm && i < primeiro)) && p.blocoDaParede[i] !== undefined) {
+21	editor.js	1472	1541	          dm = d; primeiro = i; melhor = p.blocoDaParede[i];
+21	editor.js	1473	1542	        }
+21	editor.js	1474	1543	      }
+21	editor.js	1475	1544	    }

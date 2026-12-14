@@ -1,0 +1,8 @@
+{"rev":"26be235","caso":"3d","recusa":null,"modo":"simples","erro":false,"eventos":["width=800","verPistaToda","manter=false","width=800","aviso","simples"]}
+{"rev":"26be235","caso":"perda-no-3d","recusa":null,"modo":"simples","erro":true,"eventos":["width=800","verPistaToda","manter=false","width=800","erro desenhar a pista"]}
+{"rev":"26be235","caso":"perda-na-abertura","recusa":null,"modo":"3d","erro":true,"eventos":["erro preparar a tela"]}
+{"rev":"26be235","caso":"sem-wasm","recusa":"O navegador está sem WebAssembly. Para testar, abra o editor no Chrome ou no Safari.","modo":"3d","eventos":[]}
+{"rev":"d0b95ec","caso":"3d","recusa":null,"modo":"simples","erro":false,"eventos":["width=800","verPistaToda","manter=false","width=800","aviso","simples"]}
+{"rev":"d0b95ec","caso":"perda-no-3d","recusa":null,"modo":"3d","erro":false,"eventos":["width=800","verPistaToda","manter=false","erro desenhar a pista","restaurar","limpar","width=800","limpar"]}
+{"rev":"d0b95ec","caso":"perda-na-abertura","recusa":null,"modo":"3d","erro":false,"eventos":["erro preparar a tela","restaurar","limpar","manter=true","limpar"]}
+{"rev":"d0b95ec","caso":"sem-wasm","recusa":"este navegador não roda a física (sem WebAssembly). Abra o editor no Chrome ou no Safari.","modo":"3d","eventos":[]}

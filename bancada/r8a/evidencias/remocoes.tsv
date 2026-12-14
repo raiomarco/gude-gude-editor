@@ -1,0 +1,47 @@
+PR	arquivo	linha em b340a53	substituição no head	texto em b340a53
+7	fisica.js	943	953-953	    if (SALTO_DA_PAREDE.ligado) { v0 = b.corpo.linvel(); b.vx0 = v0.x; b.vy0 = v0.y; }
+7	fisica.js	945	955-955	      const v = v0 || b.corpo.linvel(), rapida = v.x * v.x + v.y * v.y > CCD_SO_NAS_RAPIDAS.minimo * CCD_SO_NAS_RAPIDAS.minimo;
+7	fisica.js	1005	1015-1015	      const v = v0 || b.corpo.linvel(), frente = v.x * d.ux + v.y * d.uy, lx = v.x - frente * d.ux, ly = v.y - frente * d.uy;
+7	fisica.js	1010	1020-1020	      const v = v0 || b.corpo.linvel(), frente = v.x * d.ux + v.y * d.uy, lx = v.x - frente * d.ux, ly = v.y - frente * d.uy;
+7	fisica.js	1020	1030-1030	      const v = b.corpo.linvel(), noSentido = v.x * d.ux + v.y * d.uy;
+7	fisica.js	1042	1052-1052	  if (PAS_RAPIDAS.ligado && sim.rotores.length) varrerPasRapidas(sim);
+7	fisica.js	1049	1059-1060	    else { const p = b.corpo.translation(); b.x = p.x * ESCALA; b.y = p.y * ESCALA; }
+7	fisica.js	1050	1059-1060	    b.g = b.corpo.rotation();
+7	fisica.js	1056	1066-1066	        const vc = b.corpo.linvel();
+7	fisica.js	1133	1143-1143	          const tx = -ry / d, ty = rx / d, v = b.corpo.linvel(), vt = (v.x * tx + v.y * ty) * FUNIL_3D.pinoTiraGiro;
+7	fisica.js	1171	1181-1181	          const vq = b.corpo.linvel();
+7	fisica.js	1185	1195-1196	        const a = portalDaBolinha(sim, b, pista);
+7	fisica.js	1186	1195-1196	        if (a) { atravessarPortal(sim, b, a, pista.saidasDePortal[a.saida]); continue; }
+7	fisica.js	1191	1201-1201	        const v0 = b.corpo.linvel();
+7	fisica.js	1213	1223-1223	    const v = b.corpo.linvel();
+7	fisica.js	1279	1289-1289	function portalDaBolinha(sim, b, pista) {
+7	fisica.js	1299	1309-1309	      const v0 = b.corpo.linvel();
+7	fisica.js	1311	1321-1322	function atravessarPortal(sim, b, a, s) {
+7	fisica.js	1312	1321-1322	  const v = b.corpo.linvel(), giro = Math.atan2(s.dir[1], s.dir[0]) - Math.atan2(a.dir[1], a.dir[0]), c = Math.cos(giro), si = Math.sin(giro), k = s.velocidade;
+7	fisica.js	1345	1355-1355	function varrerPasRapidas(sim) {
+7	fisica.js	1354	1364-1364	    if (!pos) pos = posicoesDoPasso(sim);
+7	fisica.js	1374	1384-1384	      const v = b.corpo.linvel(), tx = -sa * s, ty = ca * s;
+7	fisica.js	1381	1391-1391	function posicoesDoPasso(sim) {
+7	fisica.js	1388	1398-1398	    const p = b.corpo.translation(); pos[2 * n] = p.x; pos[2 * n + 1] = p.y;
+16	editor.js	494	494-495	  if (erro) { $("editor").hidden = false; recado(`Para testar: ${erro}`, "erro"); requestAnimationFrame(quadro); }
+16	externo.js	155	155-168	const teste = { sim: null, pista: null, desenho: null, def: null, voltar: null, modo: "simples", acumulado: 0, ultimo: 0, cam: { x: 0, y: 0, zoom: 0.2 }, arraste: null };
+16	externo.js	156	155-168	const tela = $("teste-tela"), ctx = tela.getContext("2d");
+16	externo.js	174	189-197	  ajustarTela();
+16	externo.js	175	189-197	  posicionarAvisosDoTeste();
+16	externo.js	176	189-197	  verPistaToda();
+16	externo.js	212	240-240	  if (!teste.rodando) { teste.rodando = true; requestAnimationFrame(quadro); }   // (a pista já aparece enquanto a física carrega)
+16	externo.js	215	243-251	    rapierPronto = rapierPronto || import("./rapier2d-compat-0.14.0.es.js").then((m) => m.default.init().then(() => { RAPIER = m.default; }));
+16	externo.js	216	243-251	    try { await rapierPronto; }
+16	externo.js	217	243-251	    catch (e) { rapierPronto = null; mostrarErroDoTeste(e, "carregar a física"); return; }   // (o próximo Recomeçar tenta de novo)
+16	externo.js	218	243-251	    if ($("teste-externo").hidden) return;   // (saiu do teste enquanto carregava)
+16	externo.js	221	254-254	  try { montarSimulacaoDoTeste(manterCamera); }
+16	externo.js	257	297-297	    teste.modo = b.dataset.modo;
+16	externo.js	259	removida após 298	    for (const x of document.querySelectorAll("[data-modo]")) x.classList.toggle("escolhido", x === b);
+16	externo.js	265	304-304	function mostrarAviso3d() {
+16	externo.js	280	324-328	window.addEventListener("resize", () => { if (!$("teste-externo").hidden) { ajustarTela(); posicionarAvisosDoTeste(); } });
+16	externo.js	386	434-437	  try { desenharQuadroDoTeste(agora); } catch (e) { mostrarErroDoTeste(e, teste.modo === "3d" ? "desenhar o 3D (volte para o 2D)" : "desenhar a pista"); }
+16	externo.js	387	434-437	  requestAnimationFrame(quadro);
+16	externo.js	425	475-488	      if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
+16	externo.js	426	475-488	      teste.desenho.numerosDosBotoes = true;   // (o teste do editor: com os números do Botão e Porta)
+16	externo.js	427	475-488	      desenharQuadro(teste.desenho, ctx, teste.cam, tela.width, tela.height, dpr, sim, fracao, agora);
+16	externo.js	428	475-488	    } else desenharSimples(sim, fracao, dpr, agora);
