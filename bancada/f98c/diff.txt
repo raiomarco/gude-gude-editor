@@ -1,0 +1,55 @@
+ editor.js          |  7 +++++++
+ externo.js         | 13 +++++++++++--
+ teste-no-worker.js |  1 +
+ teste-worker.js    |  5 ++++-
+ 4 files changed, 23 insertions(+), 3 deletions(-)
+diff --git a/editor.js b/editor.js
+index dc4f389..6e37e3e 100644
+--- a/editor.js
++++ b/editor.js
+@@ -669,0 +670,7 @@ function agendarPreparoDoTeste(montagem) {
++      if (opcoesExternas.aoPrepararTeste?.somenteWorker) {
++        return opcoesExternas.aoPrepararTeste(montagem, () => {
++          if (revisaoAtual() && !arraste && !arrasteDaBandeira && !montagemPendente) return true;
++          cancelar();
++          return false;
++        });
++      }
+diff --git a/externo.js b/externo.js
+index e7dc092..99d00fb 100644
+--- a/externo.js
++++ b/externo.js
+@@ -167,0 +168 @@ let chaveDaPistaDoTeste = null;
++if (querWorker) aoPrepararTeste.somenteWorker = true;
+@@ -278 +279,9 @@ async function recomecarNoWorker(manterCamera, vez) {
+-    const opcoes = opcoesDaSimulacaoDoTeste();
++    // Só a bandeira precisa das grades do Worker. Pelo Início a página já tem as opções.
++    let opcoes;
++    if (noCheckpoint()) {
++      const campo = $("teste-quantas");
++      if (!campo.disabled) campo.dataset.antes = campo.value;
++      campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true;
++      const semente = 100000000 + Math.floor(Math.random() * 4194967295);
++      opcoes = { quantas: BOLINHAS_NO_CHECKPOINT, semente, checkpoint: teste.checkpoints[teste.comeco] };
++    } else opcoes = opcoesDaSimulacaoDoTeste();
+@@ -288 +297 @@ async function recomecarNoWorker(manterCamera, vez) {
+-    mostrarSimulacaoDoTeste(motor.sim, opcoes.lugares, manterCamera);
++    mostrarSimulacaoDoTeste(motor.sim, motor.lugares ?? opcoes.lugares, manterCamera);
+diff --git a/teste-no-worker.js b/teste-no-worker.js
+index edbf8d4..83e6459 100644
+--- a/teste-no-worker.js
++++ b/teste-no-worker.js
+@@ -203,0 +204 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
++      if (m.lugares) motor.lugares = m.lugares;
+diff --git a/teste-worker.js b/teste-worker.js
+index 02d67ef..2d35c1d 100644
+--- a/teste-worker.js
++++ b/teste-worker.js
+@@ -3 +3 @@
+-import { assinatura, criarSimulacao, criarSimulacaoDoTeste, derrubarBlocos, DURACAO_DO_QUIQUE, largar, liberar, limparMundoVazioDoTeste, passo, prepararPista } from "./fisica.js";
++import { assinatura, criarSimulacao, criarSimulacaoDoTeste, derrubarBlocos, DURACAO_DO_QUIQUE, largar, liberar, limparMundoVazioDoTeste, lugaresNoCheckpoint, passo, prepararPista } from "./fisica.js";
+@@ -95,0 +96 @@ function retrato(acao, enviarGrade = false, cortou = false) {
++    ...(acao === "pronto" && pedido.opcoes.checkpoint && { lugares: pedido.opcoes.lugares }),
+@@ -249,0 +251,2 @@ self.onmessage = async ({ data: m }) => {
++      const { checkpoint, quantas } = m.opcoes;
++      if (checkpoint) m.opcoes.lugares = lugaresNoCheckpoint(pista, checkpoint, quantas, prepararPista(pista));

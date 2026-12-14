@@ -1,0 +1,7 @@
+Running as unit: gude-f98c-preparar.service
+9.04 5.19 2.74 5/10106 3959751
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.256s
+             CPU time consumed: 4.143s
+                   Memory peak: 292.7M (swap: 0B)

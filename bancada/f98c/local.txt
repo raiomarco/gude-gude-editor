@@ -1,0 +1,12 @@
+editor sem a guarda exclusiva 221811 bytes iguais ea35f972f087a0b0560ea023983b557000c42be8ff7452dd0387bcdee3abb67c
+preparo e revisão 293 bytes iguais 69c046b38c048582b5c8c3b7e4db53aab1d66b90e905d603dc90e19cbd57818c
+externo fora de recomecarNoWorker e ativação 45320 bytes iguais 964dae353b94611dca8de663054f0c245a3b94e6253b97b377631dee20b01479
+opções e montagem local 1244 bytes iguais 171a53ecf673e8179510d66d4d479e04b6ec67a4bdf06e66094bebf8a0a501ba
+5299be8 normal preparo callback true false
+5299be8 exceção preparo
+5299be8 sem callback preparo
+5299be8 worker preparo callback true false
+5006c26 normal preparo callback true false
+5006c26 exceção preparo
+5006c26 sem callback preparo
+5006c26 worker callback true false
