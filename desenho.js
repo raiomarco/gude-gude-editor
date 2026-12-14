@@ -629,6 +629,7 @@ function preparar(d) {
   const area = (q) => { let a = 0; for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]); return a; };
   const pisos = (pista.pisos || pista.zonas.map((z) => z.poligono)).map((q) => (area(q) < 0 ? [...q].reverse() : q));
   d.pisos = pisos;
+  d.pisosDoPouso = new WeakMap();
   // 1) A sombra da plataforma no cenário (o cenário está "plataforma" px
   //    abaixo: aparece deslocado para baixo na tela, e a sombra vai pela luz)
   d.sombraDaPlataforma = camada(pista.caixa, 0.35, (g, s) => {
@@ -2619,8 +2620,14 @@ function desenharPouso(d, ctx, c) {
   ctx.save();
   // (só no chão: recorta pelos pisos perto do pouso; a mancha começa logo
   // depois da beirada da plataforma, onde a bolinha bate primeiro)
-  const caixa = { x1: x - w, y1: y - w, x2: x + w, y2: y + w };
-  caminhoDosPisos(ctx, d.pisos.filter((_, i) => perto(caixa, d.caixasDosPisos[i].x1, d.caixasDosPisos[i].y1, d.caixasDosPisos[i].x2, d.caixasDosPisos[i].y2)));
+  // O mesmo canhão pode aparecer em desenhos diferentes. Cada preparo tem seus pisos.
+  let pisos = d.pisosDoPouso.get(c);
+  if (!pisos) {
+    const caixa = { x1: x - w, y1: y - w, x2: x + w, y2: y + w };
+    pisos = d.pisos.filter((_, i) => perto(caixa, d.caixasDosPisos[i].x1, d.caixasDosPisos[i].y1, d.caixasDosPisos[i].x2, d.caixasDosPisos[i].y2));
+    d.pisosDoPouso.set(c, pisos);
+  }
+  caminhoDosPisos(ctx, pisos);
   ctx.clip();
   ctx.translate(x, y); ctx.rotate(Math.atan2(c.dir[1], c.dir[0]));
   ctx.drawImage(d.arte && d.arte.pouso ? arteNoTamanho(ctx, m, w) : m, -60, -h / 2, w, h);
