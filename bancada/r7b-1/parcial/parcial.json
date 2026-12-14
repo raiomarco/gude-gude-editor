@@ -1,0 +1,61 @@
+{
+  "fisica": {
+    "8": [
+      56,
+      6
+    ],
+    "9": [
+      56,
+      6
+    ],
+    "89": [
+      56,
+      6
+    ],
+    "897": [
+      56,
+      6
+    ],
+    "7": [
+      56,
+      6
+    ]
+  },
+  "quadros": {},
+  "variantes": [],
+  "perfil": {},
+  "pendentes": [
+    "r5-rtx-1-2-w0",
+    "cortes-rtx-1-2-w0",
+    "r5-rtx-1-2-w1",
+    "cortes-rtx-1-2-w1",
+    "r5-rtx-1-9-w0",
+    "cortes-rtx-1-9-w0",
+    "r5-rtx-1-9-w1",
+    "cortes-rtx-1-9-w1",
+    "r5-rtx-2-2-w0",
+    "cortes-rtx-2-2-w0",
+    "r5-rtx-2-2-w1",
+    "cortes-rtx-2-2-w1",
+    "r5-rtx-2-9-w0",
+    "cortes-rtx-2-9-w0",
+    "r5-rtx-2-9-w1",
+    "cortes-rtx-2-9-w1",
+    "r5-software-1-2-w0",
+    "cortes-software-1-2-w0",
+    "r5-software-1-2-w1",
+    "cortes-software-1-2-w1",
+    "r5-software-1-9-w0",
+    "cortes-software-1-9-w0",
+    "r5-software-1-9-w1",
+    "cortes-software-1-9-w1",
+    "r5-software-2-2-w0",
+    "cortes-software-2-2-w0",
+    "r5-software-2-2-w1",
+    "cortes-software-2-2-w1",
+    "r5-software-2-9-w0",
+    "cortes-software-2-9-w0",
+    "r5-software-2-9-w1",
+    "cortes-software-2-9-w1"
+  ]
+}
