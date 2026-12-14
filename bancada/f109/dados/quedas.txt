@@ -14,7 +14,7 @@ b340a53:index.html:169:  #quedas div .ti { color: var(--perigo); }
 b340a53:index.html:170:  #quedas div.sumindo { opacity: 0; }
 b340a53:index.html:171:  #quedas div.entrou { border-left-color: var(--ok); }
 b340a53:index.html:172:  #quedas div.entrou .ti { color: var(--ok); }
-b340a53:versao.js:16:export const VERSAO_DO_JOGO = "2.95";   // (2.95: 11/12, LANÇAR pedido pelo usuário ("Lançar a versão 2.95. Em todos os lugares.") — BUMPER com rebote de verdade e PORTAL AZUL em S nas pistas feitas depois da 
+b340a53:versao.js:16:export const VERSAO_DO_JOGO = "2.95";   // (2.95: 11/12, LANÇAR pedido pelo usuário ("Lançar a versão 2.95. Em todos os lugares.") — BUMPER com rebote de verdade e PORTAL AZUL em S nas pistas feitas depois da
 97eb88f:blocos.js:1286:  // em ~120 s, 1.000/1.000, sem quedas, presas ou fila)
 97eb88f:desenho.js:2581:  for (const q of sim.quedas) {
 97eb88f:fisica.js:265:                bolinhas: [], chegaram: [], sairam: [], quedas: [], grade: montarGrade(pista.zonas || []), porteira: null,
@@ -39,4 +39,4 @@ b340a53:versao.js:16:export const VERSAO_DO_JOGO = "2.95";   // (2.95: 11/12, LA
 97eb88f:teste-worker.js:47:      eventos[lista] = itens.slice(enviados[lista]);
 97eb88f:teste-worker.js:48:      enviados[lista] = itens.length;
 97eb88f:teste-worker.js:83:      for (const lista of Object.keys(enviados)) enviados[lista] = 0;
-97eb88f:versao.js:16:export const VERSAO_DO_JOGO = "2.95";   // (2.95: 11/12, LANÇAR pedido pelo usuário ("Lançar a versão 2.95. Em todos os lugares.") — BUMPER com rebote de verdade e PORTAL AZUL em S nas pistas feitas depois da 
+97eb88f:versao.js:16:export const VERSAO_DO_JOGO = "2.95";   // (2.95: 11/12, LANÇAR pedido pelo usuário ("Lançar a versão 2.95. Em todos os lugares.") — BUMPER com rebote de verdade e PORTAL AZUL em S nas pistas feitas depois da
