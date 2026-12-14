@@ -1,0 +1,42 @@
+Running as unit: gude-f98c-limpa-f73-a-w0-2.service
+21.77 27.19 26.59 9/7497 1925982
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   x: -4365.7035,
++   y: 23341.986376135286,
++   zoom: 0.019309817312657882
+-   x: -1701.1940757385055,
+-   y: 26065.25109268143,
+-   zoom: 0.03014808123972074
+  }
+
+    at emPagina (file:///tmp/gude-f98c/serie/oficial/3d/medir.mjs:226:12)
+    at async file:///tmp/gude-f98c/a/bancada/f98c/repetir.mjs:26:15
+    at async rodar (file:///tmp/gude-f98c/a/bancada/f98c/repetir.mjs:45:19)
+    at async Promise.all (index 2)
+    at async repetir (file:///tmp/gude-f98c/a/bancada/f98c/repetir.mjs:48:3)
+    at async file:///tmp/gude-f98c/serie/oficial/3d/medir.mjs:534:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: { x: -4365.7035, y: 23341.986376135286, zoom: 0.019309817312657882 },
+  expected: {
+    x: -1701.1940757385055,
+    y: 26065.25109268143,
+    zoom: 0.03014808123972074
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.0
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 30min 36.875s
+             CPU time consumed: 1min 18.374s
+                   Memory peak: 328.8M (swap: 260.1M)
