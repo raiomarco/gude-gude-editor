@@ -10,8 +10,9 @@ def ler(nome):
     with gzip.open(gz,"rt") if gz.exists() else caminho.open() as f:
         return [json.loads(l) for l in f if l.startswith("{")]
 
-print("serie\tcaso\ttamanho\tquadro\tfrequencias_base\thash_candidata\tbase_lote\tcandidata_lote\tfora")
+print("serie\tcaso\ttamanho\tquadro\tfrequencias_base\thash_candidata\tbase_lote\tcandidata_lote\tfora\tfora_lote")
 fora=[]
+fora_lote=[]
 for nome in sorted({arq.name.split(".")[0] for arq in pasta.glob("f73-*.jsonl*")}):
     dados=ler(nome)
     for d in dados:
@@ -34,11 +35,18 @@ for nome in sorted({arq.name.split(".")[0] for arq in pasta.glob("f73-*.jsonl*")
             assert sum(x["tipo"]=="base-extra" for x in grupo)==300
             lote=f"lote-{nome}-{caso['nome']}-{tam}"
             if (pasta/(lote+".err")).exists() and "Finished with result: success" in (pasta/(lote+".err")).read_text():
+                ampliar=lote=="lote-f73-a-w0-2-tudo-caro-queda-2-1920x1080" and (pasta/"ampliar-q79.err").exists()
                 ds=ler(lote)
-                assert ds[0]["base"]==dados[0]["base"] and ds[0]["candidata"]==dados[0]["candidata"]
-                assert ds[0]["renderer"]==dados[0]["renderer"]
+                if ampliar:
+                    assert "Finished with result: success" in (pasta/"ampliar-q79.err").read_text()
+                    extras=ler("ampliar-q79")
+                    assert all(m["id"]=="v27" for m in extras if m["tipo"]=="isolada")
+                    ds+=extras
                 cam=None
                 for m in ds:
+                    if m["tipo"]=="ambiente":
+                        assert m["base"]==dados[0]["base"] and m["candidata"]==dados[0]["candidata"]
+                        assert m["renderer"]==dados[0]["renderer"]
                     if m["tipo"]!="isolada": continue
                     assert m["estadoConferido"] and m["caso"]==caso and m["cortes"]==ref["cortes"]
                     a=m["abertura"]
@@ -46,16 +54,20 @@ for nome in sorted({arq.name.split(".")[0] for arq in pasta.glob("f73-*.jsonl*")
                     if cam is None: cam=a["cam"]
                     assert cam==a["cam"]
                     (base if m["id"]=="v27" else candidata).append(m["hashes"])
-                assert len(base)==len(candidata)==30
+                assert len(base)==(300 if ampliar else 30) and len(candidata)==30
+                assert all(len(x)==len(controles) for x in base+candidata)
         for i,h in enumerate(d["candidata"]):
             ctrl=controles[i]
-            if len(ctrl)==1 and h in ctrl: continue
             bs=Counter(x[i] for x in base)
             cs=Counter(x[i] for x in candidata)
+            if len(set(ctrl)|set(bs)|set(cs)|{h})==1: continue
             exclusivo=h not in ctrl and h not in bs
             if exclusivo: fora.append((nome,caso["nome"],tam,i))
-            print(nome,caso['nome'],tam,i,json.dumps(dict(ctrl)),h,json.dumps(dict(bs)),json.dumps(dict(cs)),int(exclusivo),sep="\t")
-if fora:
+            ausentes={k:n for k,n in cs.items() if k not in ctrl and k not in bs}
+            if ausentes: fora_lote.append((nome,caso["nome"],tam,i,ausentes))
+            print(nome,caso['nome'],tam,i,json.dumps(dict(ctrl)),h,json.dumps(dict(bs)),json.dumps(dict(cs)),int(exclusivo),json.dumps(ausentes),sep="\t")
+if fora or fora_lote:
     import sys
     print("Fora do conjunto",fora,file=sys.stderr)
+    print("Fora nas repetições",fora_lote,file=sys.stderr)
     sys.exit(1)

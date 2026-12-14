@@ -1,0 +1,7 @@
+Running as unit: gude-f98-ampliar-q79.service; invocation ID: 914806d6ab674ea5b145d1db895db13b
+4.13 5.29 4.90 1/4777 2256870
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 40min 28.125s
+             CPU time consumed: 28.671s
+                   Memory peak: 239.9M (swap: 50.2M)
