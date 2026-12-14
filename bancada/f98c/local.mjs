@@ -6,7 +6,7 @@ const base="5299be87ce43086fd786c780f135676cb8c8be94", candidata="5006c2654ace24
 const git=(...a)=>execFileSync("git",a,{encoding:"utf8"}).trimEnd();
 assert.equal(git("rev-parse",candidata+"^"),base);
 assert.deepEqual(git("diff","--name-only",base,candidata).split("\n"),["editor.js","externo.js","teste-no-worker.js","teste-worker.js"]);
-const fonte=(ref,arq)=>git("show",ref+":"+arq+".js")+"\n";
+const fonte=(ref,arq)=>execFileSync("git",["show",ref+":"+arq+".js"],{encoding:"utf8"});
 const entre=(texto,inicio,fim)=>{
   const i=texto.indexOf(inicio),j=texto.indexOf(fim,i+inicio.length);
   assert(i>=0&&j>i);

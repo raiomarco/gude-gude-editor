@@ -95,6 +95,14 @@ def ganhos():
         renderer(a,p)
         trios=defaultdict(dict)
         for d in ds:
+            assert d["tipo"]=="tomada" and d["perfil"]==p
+            assert d["maximo"]==max(s["load1"] for s in d["serie"])
+            assert d["aceita"]==(d["maximo"]<10)
+            assert d["bolinhas"]==30 and d["caso"]=="bandeira"
+            ativas=[m for s in d["serie"] if d["origem"]+d["inicio"]<=s["t"]<=d["origem"]+d["fim"] for m in s["mhz"]]
+            assert ativas and min(ativas)>0 and abs(sum(ativas)/len(ativas)-d["mhz"])<1e-6
+            assert d["largada"]==d["fim"]-d["inicio"]
+            assert d["mib"]==(d["heap"]["usedSize"]+d["heap"]["backingStorageSize"])/1048576
             if not d["aceita"]: continue
             assert d["worker"] and max(s["load1"] for s in d["serie"])<10
             assert d["mhz"]>0
@@ -113,7 +121,9 @@ def ganhos():
                         a,aa,b=[trio[l][k] for l in ("a","aa","b")]
                         linhas.append(((a+aa)/2,b,(a+aa)/2-b,abs(a-aa)))
                     print(p,pista,caso,k,*(f"{median(col):.2f}" for col in zip(*linhas)),sum(g>ruido for _,_,g,ruido in linhas))
-        print("descartes",sum(not d["aceita"] for d in ds))
+        aceitas=[d for d in ds if d["aceita"]]
+        print("descartes",len(ds)-len(aceitas),"aceitas",len(aceitas),"load1 máximo",max(d["maximo"] for d in aceitas))
+        print("preparos na página", {l:sorted({d["preparos"] for d in aceitas if d["lado"]==l}) for l in ("a","aa","b")})
 
 if __name__=="__main__":
     for nome in sys.argv[1:] or ["fisica","matriz","ganhos"]:

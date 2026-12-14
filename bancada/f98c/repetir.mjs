@@ -14,20 +14,10 @@ export async function repetir({browser,casos,emPagina,provar,emitir,preservar}){
   const tempos=[0,0.1,35.4,0.2,1,0.1,35.4,0,0.1,2];
   const comTempo=!!process.env.F98C_TEMPO;
   const fila=[];
-  if(serie==='f73-a-w0-2' && !comTempo && process.env.F98C_RETOMAR){
-    const antigas=gunzipSync(readFileSync('dados/parcial/limpa-f73-a-w0-2.jsonl.gz')).toString().trim().split('\n').map(JSON.parse);
-    assert.equal(antigas[0].base,fita[0].base);
-    for(const d of antigas.filter(d=>d.tipo==='base-extra')){
-      emitir({...d,origem:'parcial'});
-      fila.push(d);
-    }
-  }
-  const anteriores=fila.splice(0);
   for(let j=0;j<300;j++) for(const d of alvos){
     const caso=casos.find(c=>igual(c,d.caso));
     const ref=fita.find(r=>r.tipo==='referencia' && igual(r.caso,caso));
     assert.deepEqual(ref.caso,caso);
-    if(anteriores.some(x=>igual(x.caso,caso) && x.j===j)) continue;
     const limite=Math.max(...d.falta);
     const procurados=d.falta.map(i=>[i,d.candidata[i]]);
     const ms=tempos[j%tempos.length];

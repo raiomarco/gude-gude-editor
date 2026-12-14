@@ -33,6 +33,13 @@ def tabela():
                 d=casos[k]
                 controles=[x for x in extras if chave(x['caso'])==k]
                 assert sorted(x['j'] for x in controles)==list(range(300))
+                if nome=='limpa-f73-a-w0-2' and Path('dados/parcial/'+nome+'.jsonl.gz').exists():
+                    parcial,*anteriores=ler('parcial/'+nome)
+                    assert parcial['base']==base
+                    renderer(parcial,serie[4])
+                    validas=[x for x in anteriores if x['tipo']=='base-extra' and chave(x['caso'])==k]
+                    assert len(validas)==len(set(x['j'] for x in validas))
+                    controles.extend(validas)
                 for x in controles:
                     assert x['serie']==serie and x['comTempo']==(grupo=='tempo')
                     assert x['cam']==x['efetiva']==refs[k]['cam']
