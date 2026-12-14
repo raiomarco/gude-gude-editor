@@ -1,0 +1,7 @@
+Running as unit: gude-f98c-cortes-a-w0-2.service; invocation ID: f15ef84b4c704eb5ab93c9784c08dad8
+13.44 18.15 20.99 4/5417 1354931
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 2min 816ms
+             CPU time consumed: 4.295s
+                   Memory peak: 263.1M (swap: 27.8M)
