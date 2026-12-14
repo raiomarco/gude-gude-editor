@@ -1,0 +1,26 @@
+f73-a-w0-2 cima4-normal-1 585x464 1 0e8c12ff30d17447e7bee8328ed0efd86994e1632fc1d5fb2a93f035f9b37953 0 14 16 reproduzido
+f73-a-w0-2 cima4-normal-1 585x464 2 2921d25f18afd5f555d5a3b285fe892fdd9e51835be000fd26df69b9ed507ae6 0 14 16 reproduzido
+f73-a-w0-2 cima4-normal-1 585x464 3 91a267e5c3a5749671530fbcf0870e4446d9b3decfb6e87b4df4d7816428606c 0 14 16 reproduzido
+f73-a-w0-2 cima4-queda-1 1920x1080 1 f017ee55d5cf3ca3dcc29db5eaad7487b9b6571dc5d985ce74cfa416a911cf19 0 397 280 reproduzido
+f73-a-w0-2 cima4-queda-1 1920x1080 2 9a36c91e1b161fbb5288f92dcedd091c4fdea6ff3b4edb9979b6ff9fdddd881f 0 397 280 reproduzido
+f73-a-w0-2 cima4-queda-1 1920x1080 3 3b79b2624922bda811ea83cb7b04e98ffea1a2a93df6701d0b7fb393e5f80fbd 0 397 280 reproduzido
+f73-a-w0-2 cima4-normal-2 1920x1080 28 6cdc6e943f38421b187cf7085f481e96745dd6ef58c9d21ed64a80564b1a752b 0 249 183 reproduzido
+f73-a-w0-2 cima4-normal-2 1920x1080 31 5b6d21ac1a13a3d3a3b59e5003ed76694b4b4657f2153c2d17abf74d3ad2eef6 0 95 54 reproduzido
+f73-a-w0-2 tudo-caro-normal-2 1920x1080 2 9678dd3a1a336a89f9b61aae688a43e964ce8529866a52d07a429c7a816659e3 0 5 2 reproduzido
+f73-a-w0-9 tudo-caro-normal-2 1920x1080 2 64c88674d18bf28bd6c872c312ef88a75904c26da3d3e2c7178ff5c2851b7ce0 0 0 0 fora
+f73-a-w1-2 cima4-queda-2 585x464 1 bcbb5c61ca8258d85ea282fc24fbaa4e24dbfce075d22bab2b8b11b7240b9b03 0 29 30 reproduzido
+f73-a-w1-2 cima4-queda-2 585x464 2 b58267aa3f32a9fced9964f055db14d7593b6e19c5256b7f357cf350f97c7cd5 0 29 30 reproduzido
+f73-a-w1-2 cima4-queda-2 585x464 3 c780904e9adeabbbc2ed1fc1c0ef235ce1920d96c6a6f39e1847d9d48eaf965b 0 29 30 reproduzido
+f73-a-w1-2 cima4-queda-2 1920x1080 2 8026fccaf59fdf44592a6d356a192ed765622c7450a3f00f951823bab69e9dae 0 0 0 fora
+f73-a-w1-9 tudo-caro-normal-2 1920x1080 3 a7c1b3455ad121f73c4adefc86a103ca7f1638d16d57041bba246035b5b9adbb 0 300 298 reproduzido
+extras 5324
+('a', 'abertura') 160
+('a', 'abertura', 'fora') 0
+('a', 'corrida') 13200
+('a', 'corrida', 'fora') 2
+exclusivos 15
+('b', 'abertura') 160
+('b', 'abertura', 'fora') 0
+('b', 'corrida') 13200
+('b', 'corrida', 'fora') 0
+212 imagens verificadas
