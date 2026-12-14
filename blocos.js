@@ -1177,11 +1177,14 @@ function prepararPoligono(p) {
     const fim = Math.floor((Math.max(a[1], b[1]) - c.y1) / altura);
     for (let k = ini; k <= fim; k++) faixas[k].push(a, b);
   }
-  return { c, altura, faixas };
+  return { c, altura, faixas, finita: [c.x1, c.y1, c.x2, c.y2].every(Number.isFinite) };
 }
-function dentroDaFaixa(x, y, { c, altura, faixas }) {
+// (devolve undefined quando a faixa não serve: coordenada não finita)
+function dentroDaFaixa(x, y, { c, altura, faixas, finita }) {
+  if (!finita) return undefined;
   if (y < c.y1 || y >= c.y2 || x < c.x1 - 1 || x > c.x2 + 1) return false;
   const pares = faixas[Math.floor((y - c.y1) / altura)];
+  if (!pares) return undefined;
   let d = false;
   for (let i = 0; i < pares.length; i += 2) {
     const a = pares[i], b = pares[i + 1];
@@ -1207,7 +1210,7 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
     if (q.length < 16) return dentroDoPoligono(x, y, q);
     let poligono = preparados.get(q);
     if (!poligono) { poligono = prepararPoligono(q); preparados.set(q, poligono); }
-    return dentroDaFaixa(x, y, poligono);
+    return dentroDaFaixa(x, y, poligono) ?? dentroDoPoligono(x, y, q);
   };
   const cabe = (x, y, eu) => {
     const l = grade.get(chave(Math.floor(x / CELULA_DOS_LADOS), Math.floor(y / CELULA_DOS_LADOS))) || [];
