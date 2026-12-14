@@ -727,7 +727,7 @@ function topoDoPoste(d, r) {
 // laterais aparecem embaixo e à direita das coisas.
 const NADA = new Set();
 // DESEMPENHO (pistas longas, 28/11): o que vai desenhado por cima a cada
-// quadro (topo das paredes, pedras e pinos) é só o que está perto da tela. O
+// quadro (pinos, roletas e canhões) é só o que está perto da tela. O
 // recorte só muda quando a câmera passa para outro quadrado de RECORTE px
 // (com MARGEM_DO_RECORTE de folga, mais que a altura e a espessura de tudo):
 // o que fica de fora não aparece na tela, então o quadro sai igual.
@@ -754,8 +754,6 @@ function recorteDaTela(d, vis) {
   const { pista } = d, dentro = (a1, b1, a2, b2) => a2 >= x1 && a1 <= x2 && b2 >= y1 && b1 <= y2;
   const r = { chave, pista, x1, y1, x2, y2 };
   const sem = d.semRecorte || NADA;  // (só para comparar em teste: o que não é recortado)
-  r.paredes = sem.has("paredes") ? pista.paredes : pista.paredes.filter(([a, b, c2, e]) => dentro(Math.min(a, c2), Math.min(b, e), Math.max(a, c2), Math.max(b, e)));
-  r.obstaculos = sem.has("obstaculos") ? pista.obstaculos || [] : (pista.obstaculos || []).filter((_, i) => { const k = d.caixasDosObstaculos[i]; return dentro(k.x1, k.y1, k.x2, k.y2); });
   r.postes = sem.has("postes") ? pista.postes || [] : (pista.postes || []).filter(([x, y, raio]) => dentro(x - raio, y - raio, x + raio, y + raio));
   r.perto = sem.has("resto") ? () => true : (x, y, raio) => dentro(x - raio, y - raio, x + raio, y + raio);
   d.recorte = r;
