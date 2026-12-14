@@ -1,0 +1,49 @@
+async function misturar(browser) {
+  const {F98_MISTURA,F98_PREFIXO,F98_N,F98_LOTE,F98_IDS,F98_ESPERAS}=process.env;
+  const fila=[], esperas=F98_ESPERAS.split(',').map(Number);
+  const grupos=F98_MISTURA.split(',').map(nome=>{
+    const hist=JSON.parse(readFileSync(join(F98_PREFIXO,nome+'.json')));
+    const {caso,serie,alvos}=hist;
+    const [,w,c]=serie.match(/^f73-a-w([01])-([29])$/);
+    const limite=Math.max(...Object.keys(alvos).map(Number));
+    const vistos={};
+    for(const id of F98_IDS.split(',')) vistos[id]=Object.fromEntries(Object.keys(alvos).map(q=>[q,[]]));
+    return async (id,j)=>{
+      const ms=esperas[j%esperas.length];
+      const esperaA=limite===0||ms>=35?ms:0, esperaO=esperaA?0:ms;
+      const t=await emPagina(browser,id,caso,provar,false,{alvos,limite,esperaA,esperaO,
+        worker:w==='1', custo:Number(c),fotos:vistos[id]});
+      const {cam,efetiva,w:largura,h:altura,dados,fotos}=t.config.abertura;
+      assert.deepEqual([cam,efetiva,largura,altura],[hist.cam,hist.cam,caso.w*caso.dpr,caso.h*caso.dpr]);
+      assert.equal(t.ocioso??0,0);
+      assert.equal(dados.checkpoint,0);
+      assert.deepEqual(t.cortes,hist.cortes.slice(0,t.cortes.length));
+      assert.deepEqual(t.quadros.map(({rgba,...q})=>q),hist.estados.slice(0,t.quadros.length));
+      const hashes=[t.abertura,...t.quadros.map(q=>q.rgba)];
+      const acertos=Object.keys(alvos).filter(q=>hashes[q]===alvos[q]);
+      assert.equal(t.quadros.length,acertos.length?hist.estados.length:limite);
+      for(const [q,b64] of Object.entries({...fotos,...t.fotos})){
+        const sha=hashes[q];
+        if(!vistos[id][q].includes(sha)){
+          writeFileSync(join(F98_PREFIXO,'png',nome,id+'-'+q+'-'+sha+'.png'),Buffer.from(b64,'base64'));
+          vistos[id][q].push(sha);
+        }
+      }
+      emitir({tipo:'f98b',nome,serie,caso,id,j:j+1,esperaA,esperaO,cam,efetiva,dados,
+        ocioso:t.ocioso,hashes,acertos,carga:loadavg()[0],fim:new Date().toISOString()});
+    };
+  });
+  for(let j=0; j<Number(F98_N); j++){
+    const ids=F98_IDS.split(',');
+    if(j%2) ids.reverse();
+    for(const id of ids) for(const tomar of grupos) fila.push(()=>tomar(id,j));
+  }
+  async function executar(){
+    while(fila.length){
+      while(loadavg()[0]>60) await new Promise(r=>setTimeout(r,5000));
+      const proxima=fila.shift();
+      if(proxima) await proxima();
+    }
+  }
+  await Promise.all(Array.from({length:Number(F98_LOTE)},executar));
+}
