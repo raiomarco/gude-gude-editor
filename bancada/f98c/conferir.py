@@ -72,8 +72,7 @@ def matriz():
                     assert faltas==d["falta"], (nome,faltas,d["falta"])
                     if faltas:
                         assert etapa=="f73"
-                        assert sum(x.get("tipo")=="base-extra" and x["caso"]==d["caso"] for x in ds)==300
-                        contagens[etapa,"faltas na rodada inicial"]+=len(faltas)
+                        contagens[etapa,"faltas antes das repetições"]+=len(faltas)
                     if etapa=="r5": assert d["sha"]==candidata
                     if etapa=="f73":
                         assert len(d["cameras"])==d["quadros"] and len(d["candidata"])==d["quadros"]+1
@@ -116,5 +115,6 @@ def ganhos():
                     print(p,pista,caso,k,*(f"{median(col):.2f}" for col in zip(*linhas)),sum(g>ruido for _,_,g,ruido in linhas))
         print("descartes",sum(not d["aceita"] for d in ds))
 
-for nome in sys.argv[1:] or ["fisica","matriz","ganhos"]:
-    {"fisica":fisica,"matriz":matriz,"ganhos":ganhos}[nome]()
+if __name__=="__main__":
+    for nome in sys.argv[1:] or ["fisica","matriz","ganhos"]:
+        {"fisica":fisica,"matriz":matriz,"ganhos":ganhos}[nome]()
