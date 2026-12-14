@@ -1,0 +1,59 @@
+base + 8
+460017aad22da46b2f79087cb435bff1f2bd83fb
+base + 9
+ab1174c2f0e20b81f589f7e10238deb1da0afc28
+base + 11
+4bb2b17fb1525319917009b49af9993c45d3d425
+base + 22
+936a13edcc0f36706d72be973b43515cc2eefcbd
+ fisica.js | 194 ++++++++++++++++++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 157 insertions(+), 37 deletions(-)
+8 + 9
+1ccb4d63e6bae4437a7ef3ba65df102084825528
+8 + 11
+6648c92a0dfff0eeb727aed7f6c51f44a567cb1d
+8 + 22
+18bcd19d62e053b178c45ce8eb8243debd32b999
+8 + 4
+9d73b812bce817314c7baaee48a154b9e7ab65e1
+8 + 23
+fd852584d7a73b63a049a919f33d392275430842
+ fisica.js | 215 +++++++++++++++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 151 insertions(+), 64 deletions(-)
+9 + 11
+8c15ee2e514aa60bea907d33143f49b3b74be86d
+9 + 22
+9c21347974660f9addc0511d07ec3f6f01fa3806
+9 + 4
+ec1eee073ec5611ee1458334a5bb8a89dcffcef4
+9 + 23
+a2987bfbf577c23110e8299c198e90b3c65fe108
+ blocos.js | 181 +++++++++++++++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 138 insertions(+), 43 deletions(-)
+11 + 22
+d0b9ae0fb111d4e636f6c7684db7b241e3c73ccb
+11 + 4
+31292857961b1e3e1646bdbbbec5b5cdd7579b77
+11 + 23
+0153207d1465f99d00480892e7784a3d443f76f0
+ blocos.js | 46 ++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 44 insertions(+), 2 deletions(-)
+22 + 4
+b79b1c02a36066924c87fc90a04e5af20d28ca93
+22 + 23
+fbb17e6f83d7406fe9205cd054748d8fc8ee79e0
+89 1ccb4d63e6bae4437a7ef3ba65df102084825528
+89 + 4
+3cf28df24e7bbb70ae4b0e993a04cc8fd17d6db6
+89 + 23
+990c45846eeee705cdac0b50ed3ba41be306796e
+1122 d0b9ae0fb111d4e636f6c7684db7b241e3c73ccb
+1122 + 4
+031ffa8fa3b1d19e35212883dfa719c39176b381
+1122 + 23
+86af3d7909176740eae23cc1318cfb277928e923
+todos c13527039216111c9c08eab9b70181423fa94837
+todos + 4
+23a7da0cbf5df6a0503573eba2f4dfe185b118c5
+todos + 23
+a3d01430c6e13b405e394a3bc0ac4257dac7edb9
