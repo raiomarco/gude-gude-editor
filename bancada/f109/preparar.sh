@@ -28,3 +28,4 @@ for dir in oficial/3d cortes/f85-exec/prova/f81/3d oficial/bancada/rodada-v2.9; 
   git show e4d1667:bancada/r6b3/roteiros/cortes.mjs > "$t/prova/$dir/cortes.mjs"
 done
 python3 -I "$f/worker.py" "$t/prova"
+python3 -I "$f/registrar.py" "$t/prova"

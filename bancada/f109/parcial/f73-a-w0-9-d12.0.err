@@ -1,0 +1,355 @@
+page.evaluate: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /tmp/gude-f109/prova/oficial/3d/chromium.sh --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --enable-gpu --use-gl=angle --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE --disable-vulkan-surface --ozone-platform=x11 --window-size=1366,800 --user-data-dir=/tmp/gude-f109/prova/tmp/playwright_chromiumdev_profile-tq52aV --remote-debugging-pipe --no-startup-window
+<launched> pid=172025
+[pid=172025][err] [172025:172108:1214/172317.488028:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172218:1214/172317.576344:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172108:1214/172317.576399:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172108:1214/172317.576441:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172218:1214/172317.576469:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172218:1214/172317.576494:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172108:1214/172317.598054:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.614147:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.614322:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.614424:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.616159:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.620253:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172025:1214/172317.622733:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172025:1214/172317.622909:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.623651:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.625050:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.625128:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.627219:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.627303:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.627726:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.932500:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172108:1214/172317.932537:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172230:172230:1214/172419.561748:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172419.562129:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172419.562286:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172419.562613:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172434.594145:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172434.594924:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172434.595606:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172434.595900:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172449.168935:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172449.169521:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172449.169838:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172449.170091:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172025:172025:1214/172524.088358:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:188] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.
+[pid=172025][err] [172230:172230:1214/172549.967148:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172549.968545:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172549.968917:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172549.969384:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025] <gracefully close start>
+[pid=172025][err] [172025:172025:1214/172717.561435:ERROR:content/common/zygote/zygote_communication_linux.cc:320] Failed to send GetTerminationStatus message to zygote: Pipe quebrado (32)
+[pid=172025] <forcefully close>
+[pid=172025] <kill>
+[pid=172025] <will force kill>
+    at emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:251:28)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:399:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+page.evaluate: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /tmp/gude-f109/prova/oficial/3d/chromium.sh --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --enable-gpu --use-gl=angle --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE --disable-vulkan-surface --ozone-platform=x11 --window-size=1366,800 --user-data-dir=/tmp/gude-f109/prova/tmp/playwright_chromiumdev_profile-tq52aV --remote-debugging-pipe --no-startup-window
+<launched> pid=172025
+[pid=172025][err] [172025:172108:1214/172317.488028:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172218:1214/172317.576344:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172108:1214/172317.576399:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172108:1214/172317.576441:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172218:1214/172317.576469:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172218:1214/172317.576494:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172108:1214/172317.598054:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.614147:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.614322:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.614424:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.616159:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.620253:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172025:1214/172317.622733:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172025:1214/172317.622909:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.623651:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.625050:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.625128:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.627219:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.627303:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172025:1214/172317.627726:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=172025][err] [172025:172108:1214/172317.932500:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172025:172108:1214/172317.932537:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /tmp/gude-f109/prova/tmp/sem-barramento: Arquivo ou diretório inexistente
+[pid=172025][err] [172230:172230:1214/172419.561748:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172419.562129:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172419.562286:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172419.562613:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172434.594145:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172434.594924:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172434.595606:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172434.595900:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172449.168935:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172449.169521:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172449.169838:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172449.170091:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172025:172025:1214/172524.088358:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:188] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.
+[pid=172025][err] [172230:172230:1214/172549.967148:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172549.968545:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172549.968917:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025][err] [172230:172230:1214/172549.969384:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=172025] <gracefully close start>
+[pid=172025][err] [172025:172025:1214/172717.561435:ERROR:content/common/zygote/zygote_communication_linux.cc:320] Failed to send GetTerminationStatus message to zygote: Pipe quebrado (32)
+[pid=172025] <forcefully close>
+[pid=172025] <kill>
+[pid=172025] <will force kill>
+    at emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:227:33)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:399:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
+browser.newContext: Target page, context or browser has been closed
+    at async emPagina (/tmp/gude-f109/prova/oficial/3d/medir.mjs:203:19)
+    at async prova (/tmp/gude-f109/prova/oficial/3d/medir.mjs:351:13)
+    at async tomar (/tmp/gude-f109/prova/oficial/3d/medir.mjs:563:15)
+    at async file:///tmp/gude-f109/prova/oficial/3d/medir.mjs:572:5 {
+  log: []
+}
