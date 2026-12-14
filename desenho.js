@@ -2717,13 +2717,21 @@ export function posicaoDaQueda(d, sim, q, fracao = 0) {
 }
 function desenharQuedas(d, ctx, sim, alto, frente, fracao = 0) {
   const v = d.visual;
-  for (const q of sim.quedas) {
+  // As quedas entram por passo e duram o mesmo tempo. Se a fração recuar
+  // (ou trocar a simulação), inclua de novo todas as que ainda aparecem.
+  const quedas = sim.quedas, agora = sim.passos + fracao;
+  let i = d.listaDeQuedas === quedas ? d.primeiraQueda : 0;
+  while (i > 0 && (agora - quedas[i - 1].passo) / 60 <= DURACAO_DA_QUEDA) i--;
+  while (i < quedas.length && (agora - quedas[i].passo) / 60 > DURACAO_DA_QUEDA) i++;
+  d.listaDeQuedas = quedas;
+  d.primeiraQueda = i;
+  for (; i < quedas.length; i++) {
+    const q = quedas[i];
     // SEM TRAVADINHA (30/11, visto pelo usuário e medido): a queda continua de
     // onde a bolinha estava DESENHADA (as vivas são desenhadas um passo atrás:
     // ax → x), com a fração do passo e na mesma velocidade, freando aos poucos
     // (antes: pulava 1 passo à frente, ficava parada até o passo seguinte e
     // caía para 60% da velocidade de uma vez — a 144 Hz, quadros com 0 px)
-    if ((sim.passos + fracao - q.passo) / 60 > DURACAO_DA_QUEDA) continue;
     if (q.frente === undefined) q.frente = !caiuComOBloco(d, q) && caiPelaFrente(sim, q, v);
     // (09/12, visto pelo usuário: quem cai pela frente e, descendo, passa por cima de
     // OUTRA pista — que está mais perto da câmera — aparecia por cima dela; já
