@@ -3,7 +3,7 @@ set -euo pipefail
 a=/tmp/gude-f98b-aux
 t=$a/serie
 nome=$1
-export F98_N=$2 F98_LOTE=$3 F98_IDS=$4 F98_ESPERAS=$5 R6C2_ISOLAR=1
+export F98_SERIE=$nome F98_N=$2 F98_LOTE=$3 F98_IDS=$4 F98_ESPERAS=$5 R6C2_ISOLAR=1
 shift 5
 mkdir -p dados "$a/png"
 taskset -c 6 python3 -I -c 'import time
