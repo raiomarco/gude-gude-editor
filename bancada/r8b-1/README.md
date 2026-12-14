@@ -53,7 +53,7 @@ O [piloto](resultados/piloto/) comparou o conjunto completo com a base na RTX, D
 
 A [reprodução](REPRODUZIR.md) descreve a captura, os controles, as medições e os limites da prova. O Worker existe apenas nas cópias locais da bancada.
 
-A [grade parcial](resultados/imagens.tsv) inclui o primeiro perfil completo na RTX com DPR 1, custo 2 ms e motor local. Foram 2.898 quadros das candidatas na R5 e 1.128 nos seis cortes, somando 4.026. Nenhum quadro ficou fora do conjunto da base. A [tabela de variantes](resultados/variantes.tsv) separa os hashes por quadro.
+A [grade parcial](resultados/imagens.tsv) inclui os quatro perfis na RTX com DPR 1, custos 2 e 9 ms, com e sem Worker. Foram 11.592 quadros das candidatas na R5 e 4.512 nos seis cortes, somando 16.104. Nenhum quadro ficou fora do conjunto da base. A [tabela de variantes](resultados/variantes.tsv) separa os hashes por quadro.
 
 ### F52, quadro 12 da cima1 em 3D
 
