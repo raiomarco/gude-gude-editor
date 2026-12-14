@@ -1,0 +1,8 @@
+{"jogo":"2.9","versoes":["2.9","2.9","2.9","2.9"],"hashes":["028fa66692709da0051b2e57f8c30d9375bc8a6a2c4eef3b215d3628bc623f65","028fa66692709da0051b2e57f8c30d9375bc8a6a2c4eef3b215d3628bc623f65","028fa66692709da0051b2e57f8c30d9375bc8a6a2c4eef3b215d3628bc623f65","028fa66692709da0051b2e57f8c30d9375bc8a6a2c4eef3b215d3628bc623f65"]}
+{"jogo":"2.95","versoes":["2.96","2.96","2.96","2.95"],"hashes":["59c602b82ee21675f7a8f95274d78542453f49c8fc688d2bfb400ae57e53d825","59c602b82ee21675f7a8f95274d78542453f49c8fc688d2bfb400ae57e53d825","59c602b82ee21675f7a8f95274d78542453f49c8fc688d2bfb400ae57e53d825","5ff31080a063c19452351b5351eb50fa4d431aca3d171e00251f759b56f90d4e"]}
+{"jogo":"2.96","versoes":["2.96","2.96","2.96","2.95"],"hashes":["59c602b82ee21675f7a8f95274d78542453f49c8fc688d2bfb400ae57e53d825","59c602b82ee21675f7a8f95274d78542453f49c8fc688d2bfb400ae57e53d825","59c602b82ee21675f7a8f95274d78542453f49c8fc688d2bfb400ae57e53d825","5ff31080a063c19452351b5351eb50fa4d431aca3d171e00251f759b56f90d4e"]}
+{"id":"base","turbos":[7,6,6],"raios":[10.5,21,21],"empurrar":2,"depois":1,"semGrade":"TypeError"}
+{"id":"merges/7","turbos":[7,6,6],"raios":[10.5,21,21],"empurrar":2,"depois":1,"semGrade":"TypeError"}
+{"id":"merges/8","turbos":[7,6,6],"raios":[10.5,21,21],"empurrar":2,"depois":1,"semGrade":"TypeError"}
+{"id":"merges/9","turbos":[7,6,6],"raios":[10.5,21,21],"empurrar":2,"depois":1,"semGrade":"TypeError"}
+{"id":"merges/89","turbos":[7,6,6],"raios":[10.5,21,21],"empurrar":2,"depois":1,"semGrade":"TypeError"}

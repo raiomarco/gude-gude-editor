@@ -1,0 +1,5 @@
+{"nome":"ligacao","n":10,"medianas":[1545.02,111.28,108.35],"ligacao":{"AA":12.1,"ganho":92.59,"acima":10},"podas":{"AA":17.48,"ganho":-1.65,"acima":1},"total":{"AA":12.1,"ganho":92.66,"acima":10}}
+{"nome":"soltas","n":10,"medianas":[79.72,73.53,79.42],"ligacao":{"AA":6.63,"ganho":7.84,"acima":5},"podas":{"AA":6.99,"ganho":-7.29,"acima":4},"total":{"AA":6.63,"ganho":4.03,"acima":4}}
+{"nome":"cima3","n":10,"medianas":[12.27,12.24,12.5],"ligacao":{"AA":9.41,"ganho":4.04,"acima":3},"podas":{"AA":5.35,"ganho":1.08,"acima":3},"total":{"AA":9.41,"ganho":0.46,"acima":3}}
+{"nome":"funis","n":10,"medianas":[239.37,245.67,216.83],"ligacao":{"AA":6.55,"ganho":1.41,"acima":1},"podas":{"AA":6,"ganho":10.34,"acima":10},"total":{"AA":6.55,"ganho":12.06,"acima":7}}
+{"nome":"tudo-caro","n":10,"medianas":[168.22,176.07,152.3],"ligacao":{"AA":12.35,"ganho":1.27,"acima":3},"podas":{"AA":12.49,"ganho":7.36,"acima":4},"total":{"AA":12.35,"ganho":4.17,"acima":2}}

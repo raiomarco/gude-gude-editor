@@ -1,0 +1,26 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   3.9800994396209717,
++   -0.03316749632358551
+-   18,
+-   0
+  ]
+
+    at Object.depois (file:///tmp/gude-r7a-ref/bancada/casos-v296.mjs:49:57)
+    at Module.passo (file:///tmp/gude-r7a/merges/7/fisica.js:1293:46)
+    at file:///tmp/gude-r7a-ref/bancada/conferir.mjs:224:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 3.9800994396209717, -0.03316749632358551 ],
+  expected: [ 18, 0 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.0

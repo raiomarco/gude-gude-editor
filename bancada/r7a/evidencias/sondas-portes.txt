@@ -1,0 +1,64 @@
+PR 7, v295
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+PR 7, v296
+IGUAL     arena-batalha/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     arena-tamanho/2/1s assinatura 2f3d2166 (ref 2f3d2166)
+IGUAL     arena-turbo/1/1s assinatura 320ce68e (ref 320ce68e)
+IGUAL     arena-fixa/1/1s assinatura 997ed3b1 (ref 997ed3b1)
+IGUAL     arena-quique-zero/1/1s assinatura 3ba7c098 (ref 3ba7c098)
+IGUAL     arena-quebra/1/1s assinatura 5cd0ca10 (ref 5cd0ca10)
+OK: tudo idêntico ao original
+PR 8, v295
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+PR 8, v296
+IGUAL     arena-batalha/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     arena-tamanho/2/1s assinatura 2f3d2166 (ref 2f3d2166)
+IGUAL     arena-turbo/1/1s assinatura 320ce68e (ref 320ce68e)
+IGUAL     arena-fixa/1/1s assinatura 997ed3b1 (ref 997ed3b1)
+IGUAL     arena-quique-zero/1/1s assinatura 3ba7c098 (ref 3ba7c098)
+IGUAL     arena-quebra/1/1s assinatura 5cd0ca10 (ref 5cd0ca10)
+OK: tudo idêntico ao original
+PR 9, v295
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+PR 9, v296
+IGUAL     arena-batalha/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     arena-tamanho/2/1s assinatura 2f3d2166 (ref 2f3d2166)
+IGUAL     arena-turbo/1/1s assinatura 320ce68e (ref 320ce68e)
+IGUAL     arena-fixa/1/1s assinatura 997ed3b1 (ref 997ed3b1)
+IGUAL     arena-quique-zero/1/1s assinatura 3ba7c098 (ref 3ba7c098)
+IGUAL     arena-quebra/1/1s assinatura 5cd0ca10 (ref 5cd0ca10)
+OK: tudo idêntico ao original
+PR 8+9, v295
+IGUAL     bumper-espelho/1/1s assinatura d08d6a39 (ref d08d6a39)
+IGUAL     bumper-lado/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     portal-s/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     portal-legado/1/1s assinatura 05f96c56 (ref 05f96c56)
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+PR 8+9, v296
+IGUAL     arena-batalha/2/1s assinatura b02a62a1 (ref b02a62a1)
+IGUAL     arena-tamanho/2/1s assinatura 2f3d2166 (ref 2f3d2166)
+IGUAL     arena-turbo/1/1s assinatura 320ce68e (ref 320ce68e)
+IGUAL     arena-fixa/1/1s assinatura 997ed3b1 (ref 997ed3b1)
+IGUAL     arena-quique-zero/1/1s assinatura 3ba7c098 (ref 3ba7c098)
+IGUAL     arena-quebra/1/1s assinatura 5cd0ca10 (ref 5cd0ca10)
+OK: tudo idêntico ao original
