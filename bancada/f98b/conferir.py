@@ -15,13 +15,14 @@ def contar():
     freq=defaultdict(Counter)
     achados=defaultdict(list)
     ambientes=[]
-    for serie,n,ids in [('piloto-'+k,3,['v27','candidata']) for k in casos]+[('busca',12,['v27','candidata']),('base1',150,['v27']),('base2',150,['v27'])]:
+    for serie,n,ids in [('piloto-'+k,3,['v27','candidata']) for k in casos]+[('busca',12,['v27','candidata']),('base1',150,['v27']),('base2',150,['v27']),('inversao',30,['v27'])]:
         ambiente,*tomadas,fim=ler(serie)
         assert fim['tipo']=='rede' and ambiente['tipo']=='ambiente'
         assert ambiente['base'].startswith('5299be8') and ambiente['candidata'].startswith('39f4f3b')
         assert ambiente['canvas']==ambiente['raster']=='enabled' and ambiente['renderer'].startswith('ANGLE (NVIDIA, Vulkan ') and 'RTX 4090' in ambiente['renderer']
         ambientes.append(ambiente['renderer'])
         grupo=[serie[7:]] if serie.startswith('piloto-') else list(casos)
+        if serie=='inversao': grupo=['dfd4c640','77171536','4412a666','64c88674']
         vistos=set()
         for t in tomadas:
             if t['tipo']=='repeticao':continue
@@ -54,7 +55,7 @@ def contar():
             print(k,q,h[:12],achados[h])
             for id in ['v27','candidata']:
                 valores=sum((v for (x,y,z,s),v in freq.items() if (x,y,z)==(k,id,int(q))),Counter())
-                assert valores.total()==(315 if id=='v27' else 15)
+                assert valores.total()==((315 if ref['caso']['w']==585 else 345) if id=='v27' else 15)
                 print(id,valores.total(),[(x[:10],y) for x,y in valores.most_common()])
     for d in map(json.loads,open('imagens/indice.jsonl')):
         for lado in ['base','comparada']:

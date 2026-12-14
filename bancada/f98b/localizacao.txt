@@ -1,3 +1,4 @@
+dfd4c640702 652 [922, 195, 2794, 2106] alfa 0 histograma máximo absoluto por pixel [(1, 652)]
 b979c5176b8 2571 [105, 161, 479, 462] alfa 0 histograma máximo absoluto por pixel [(1, 264), (2, 1521), (3, 229), (4, 232), (5, 300), (6, 7), (7, 9), (8, 1), (9, 5), (10, 3)]
 5482f003c05 741 [634, 303, 744, 529] alfa 0 histograma máximo absoluto por pixel [(1, 445), (2, 151), (3, 71), (4, 41), (5, 25), (6, 4), (7, 3), (8, 1)]
 funil 64 centro 735.8 313.91 pixels 101 distância máxima 10.8
@@ -20,3 +21,11 @@ funil 103 centro 701.18 404.58 pixels 185 distância máxima 11.54
 funil 131 centro 656.92 436.78 pixels 98 distância máxima 9.81
 funil 142 centro 651.86 459.3 pixels 156 distância máxima 10.41
 funil 170 centro 640.16 524.03 pixels 107 distância máxima 9.23
+Controle normal {'diretorio': 'imagens/cruzado/f2a00225', 'base': 'v27-2-f2a0022552463f3ca11db0edfcf83cd825ebeabbe1d3d5e823447b1788ffa5b7', 'comparada': 'v27-2-64c88674d18bf28bd6c872c312ef88a75904c26da3d3e2c7178ff5c2851b7ce0', 'pixels': 30, 'caixa': [1222, 239, 1950, 1679], 'maximo': 1, 'tamanho': [3840, 2160]}
+rotor 10 centro 1930.65 263.37 pixels 1 distância máxima 34.68
+rotor 28 centro 1930.65 442.15 pixels 3 distância máxima 29.15
+rotor 46 centro 1930.65 714.21 pixels 4 distância máxima 34.56
+rotor 82 centro 1930.65 1165.05 pixels 9 distância máxima 43.46
+rotor 113 centro 1251.64 1655.53 pixels 13 distância máxima 43.04
+Controle normal {'diretorio': 'imagens/cruzado/6d519d19', 'base': 'v27-2-6d519d19880d7c1fc434621a970b358e8181999d475f87b61bfb67659ccaf08c', 'comparada': 'v27-2-64c88674d18bf28bd6c872c312ef88a75904c26da3d3e2c7178ff5c2851b7ce0', 'pixels': 760, 'caixa': [922, 239, 3105, 2106], 'maximo': 1, 'tamanho': [3840, 2160]}
+Primeiro quadro de Tudo Caro, até 45 px do centro de uma roleta 520 de 652

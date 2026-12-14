@@ -47,3 +47,14 @@ def gerar():
                 yield dict(alvo=alvo,caso=nome,q=int(q),**comparar(comum,a,destino/(tipo+'-'+a.stem[:18])))
 with (raiz/'indice.jsonl').open('w') as arq:
     for d in gerar():print(json.dumps(d,ensure_ascii=False),file=arq)
+
+# Evidência separada do controle sem queda. O caso oficial é com queda.
+cruzado=png/'dfd4c640'
+alvo=next(cruzado.glob('v27-2-64c88674*.png'),None)
+if alvo:
+    with (raiz/'cruzado.jsonl').open('w') as arq:
+        for prefixo in ['f2a00225','6d519d19']:
+            origem=next(cruzado.glob('v27-2-'+prefixo+'*.png'),None)
+            if origem:
+                d=comparar(origem,alvo,raiz/'cruzado'/prefixo)
+                print(json.dumps(d),file=arq)

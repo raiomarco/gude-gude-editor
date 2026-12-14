@@ -9,15 +9,16 @@ async function misturar(browser) {
     const vistos={};
     for(const id of F98_IDS.split(',')) vistos[id]=Object.fromEntries(Object.keys(alvos).map(q=>[q,[]]));
     // Controle cruzado do segundo quadro, sem usá-lo para aprovar o modo queda.
-    if (nome==='dfd4c640') for (const fotos of Object.values(vistos)) fotos[2]=[];
+    if (nome==='dfd4c640' && process.env.F98_SERIE!=='busca') for (const fotos of Object.values(vistos)) fotos[2]=[];
     return async (id,j)=>{
       const ms=esperas[j%esperas.length];
       const esperaA=limite===0||ms>=35?ms:0, esperaO=esperaA?0:ms;
       // Na matriz original, a porteira de um caso corria junto com corridas
       // em DPR 2 do outro modo. Variar só o tempo de vida do contexto vizinho.
-      const longo = process.env.F98_SERIE==='base2' &&
+      const longo = (process.env.F98_SERIE==='inversao' && nome==='dfd4c640' && j%2===0) ||
+        process.env.F98_SERIE==='base2' &&
         ((nome==='dfd4c640' && j%6===0) || (nome==='64c88674' && j%12===3));
-      const limiteMedido=longo?hist.estados.length:(nome==="dfd4c640"?2:limite);
+      const limiteMedido=longo?hist.estados.length:(nome==="dfd4c640" && process.env.F98_SERIE!=="busca"?2:limite);
       const t=await emPagina(browser,id,caso,provar,false,{alvos,limite:limiteMedido,esperaA,esperaO,
         worker:w==='1', custo:Number(c),fotos:vistos[id]});
       const {cam,efetiva,w:largura,h:altura,dados,fotos}=t.config.abertura;
