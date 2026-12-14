@@ -1,6 +1,7 @@
 // As sondas usam pistas montadas e corpos reais do Rapier, inclusive ao comparar com a v2.9.
 import assert from "node:assert/strict";
 import { definicaoArena, sondaArena } from "./casos-v296.mjs";
+import { definicaoLeitura, sondaLeitura } from "./casos-v297.mjs";
 
 const novos = new Map([
   ["bumper-espelho", ["bumper-e-caixa", "2.95"]],
@@ -12,6 +13,7 @@ const novos = new Map([
 ]);
 
 export function definicaoV295(id, lerOriginal) {
+  if (id.startsWith("leitura-")) return definicaoLeitura(id, lerOriginal);
   if (id.startsWith("arena-")) return definicaoArena(id, lerOriginal);
   const caso = novos.get(id);
   if (!caso) return null;
@@ -29,6 +31,7 @@ export function definicaoV295(id, lerOriginal) {
 }
 
 export function sondaV295(id, p, F) {
+  if (id.startsWith("leitura-")) return sondaLeitura(id, p, F);
   if (id.startsWith("arena-")) return sondaArena(id, p, F);
   const arredondar = n => Number(n.toFixed(5));
   if (id.startsWith("bumper")) {
