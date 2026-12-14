@@ -36,6 +36,11 @@ export function preservar(grupos){
   }
 }
 export async function instalar(page){
+  // Nas repetições da F73 basta anunciar hashes deste tamanho.
+  // Uma omissão só provoca outro envio integral, validado no servidor.
+  const {width,height}=page.viewportSize();
+  const lista=[...arquivos].filter(([,f])=>!process.env.F98C_REPETIR ||
+    [1,2].some(d=>f.endsWith('.'+width*d+'x'+height*d+'.rgba.gz'))).map(([h])=>h);
   await page.addInitScript(lista=>{
     const presentes=new Set(lista);
     const dimensoes=new WeakMap();
@@ -62,5 +67,5 @@ export async function instalar(page){
       }
       return resultado;
     };
-  },[...arquivos.keys()]);
+  },lista);
 }
