@@ -1,0 +1,46 @@
+b340a53:desenho.js:742:function recorteDaTela(d, vis) {
+b340a53:desenho.js:745:  const chave = `${x1}|${y1}|${x2}|${y2}`, c = d.recorte;
+b340a53:desenho.js:749:  const sem = d.semRecorte || NADA;  // (só para comparar em teste: o que não é recortado)
+b340a53:desenho.js:754:  d.recorte = r;
+b340a53:desenho.js:812:  const rec = recorteDaTela(d, vis);
+b340a53:desenho.js:868:    if (caidos && caidos.has(c.bloco)) continue; const L = c.velocidade * 30 * c.duracao; desenharPouso(d, rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400) ? ctx : pincelCego(ctx), c); }
+b340a53:desenho.js:877:  const rotores = sim.rotores || [], ctxDoRotor = rotores.map((r) => (rec.perto(r.centro[0], r.centro[1], r.braco + 100) ? ctx : pincelCego(ctx)));
+b340a53:desenho.js:1027:    for (const q of rec.postes) {
+b340a53:desenho.js:1037:  } else for (const [x, y, r] of rec.postes) {
+b340a53:desenho.js:1064:  canhoesNaTela = (pista.canhoes || []).filter((c) => rec.perto(c.de[0], c.de[1], 500)).length;
+b340a53:desenho.js:1069:    const pincel = rec.perto(c.de[0], c.de[1], 500) ? ctx : pincelCego(ctx);
+origin/bancada:bancada/experimentos.md:271:A22 Gemini Neon (terceira caça, só leitura, microbench com paridade): 8 ideias. (1) cache da caixa dos pisos no zoom do Testar: 0,7–3,4 ms → ~0 por evento de rodinha/pinça; (2) chamar `liberarDesenho` e zera
+origin/bancada:bancada/experimentos.md:273:105. Depois: ideia 4 (parte de código morto em `recorteDaTela` + índices nos canhões) e, só na otimizada com a RTX, ideias 7 e 8; ideia 2 se a medição justificar além do PR 19.
+origin/bancada:desenho.js:706:function recorteDaTela(d, vis) {
+origin/bancada:desenho.js:709:  const chave = `${x1}|${y1}|${x2}|${y2}`, c = d.recorte;
+origin/bancada:desenho.js:713:  const sem = d.semRecorte || NADA;  // (só para comparar em teste: o que não é recortado)
+origin/bancada:desenho.js:718:  d.recorte = r;
+origin/bancada:desenho.js:737:  const rec = recorteDaTela(d, vis);
+origin/bancada:desenho.js:778:  for (const c of pista.canhoes || []) { const L = c.velocidade * 30 * c.duracao; desenharPouso(d, rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400) ? ctx : pincelCego(ctx), c); }
+origin/bancada:desenho.js:785:  const rotores = sim.rotores || [], ctxDoRotor = rotores.map((r) => (rec.perto(r.centro[0], r.centro[1], r.braco + 100) ? ctx : pincelCego(ctx)));
+origin/bancada:desenho.js:879:  for (const [x, y, r] of rec.postes) {
+origin/bancada:desenho.js:903:  canhoesNaTela = (pista.canhoes || []).filter((c) => rec.perto(c.de[0], c.de[1], 500)).length;
+origin/bancada:desenho.js:908:    const pincel = rec.perto(c.de[0], c.de[1], 500) ? ctx : pincelCego(ctx);
+origin/bancada-2.95:bancada/auditoria/CATALOGO.md:276:| A2-40 | desenho | `desenho.js:714` | As listas `r.paredes` e `r.obstaculos` são construídas na troca de célula. | A2 GPU (02/12/2026): As listas `r.paredes` e `r.obstaculos` são construídas na t
+origin/bancada-2.95:desenho.js:742:function recorteDaTela(d, vis) {
+origin/bancada-2.95:desenho.js:745:  const chave = `${x1}|${y1}|${x2}|${y2}`, c = d.recorte;
+origin/bancada-2.95:desenho.js:749:  const sem = d.semRecorte || NADA;  // (só para comparar em teste: o que não é recortado)
+origin/bancada-2.95:desenho.js:754:  d.recorte = r;
+origin/bancada-2.95:desenho.js:812:  const rec = recorteDaTela(d, vis);
+origin/bancada-2.95:desenho.js:868:    if (caidos && caidos.has(c.bloco)) continue; const L = c.velocidade * 30 * c.duracao; desenharPouso(d, rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400) ? ctx : pincelCego(ctx), c); }
+origin/bancada-2.95:desenho.js:877:  const rotores = sim.rotores || [], ctxDoRotor = rotores.map((r) => (rec.perto(r.centro[0], r.centro[1], r.braco + 100) ? ctx : pincelCego(ctx)));
+origin/bancada-2.95:desenho.js:1027:    for (const q of rec.postes) {
+origin/bancada-2.95:desenho.js:1037:  } else for (const [x, y, r] of rec.postes) {
+origin/bancada-2.95:desenho.js:1064:  canhoesNaTela = (pista.canhoes || []).filter((c) => rec.perto(c.de[0], c.de[1], 500)).length;
+origin/bancada-2.95:desenho.js:1069:    const pincel = rec.perto(c.de[0], c.de[1], 500) ? ctx : pincelCego(ctx);
+97eb88f:desenho.js:742:function recorteDaTela(d, vis) {
+97eb88f:desenho.js:745:  const chave = `${x1}|${y1}|${x2}|${y2}`, c = d.recorte;
+97eb88f:desenho.js:749:  const sem = d.semRecorte || NADA;  // (só para comparar em teste: o que não é recortado)
+97eb88f:desenho.js:754:  d.recorte = r;
+97eb88f:desenho.js:816:  const rec = recorteDaTela(d, vis);
+97eb88f:desenho.js:872:    if (caidos && caidos.has(c.bloco)) continue; const L = c.velocidade * 30 * c.duracao; desenharPouso(d, rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400) ? ctx : pincelCego(ctx), c); }
+97eb88f:desenho.js:881:  const rotores = sim.rotores || [], ctxDoRotor = rotores.map((r) => (rec.perto(r.centro[0], r.centro[1], r.braco + 100) ? ctx : pincelCego(ctx)));
+97eb88f:desenho.js:1031:    for (const q of rec.postes) {
+97eb88f:desenho.js:1041:  } else for (const [x, y, r] of rec.postes) {
+97eb88f:desenho.js:1068:  canhoesNaTela = (pista.canhoes || []).filter((c) => rec.perto(c.de[0], c.de[1], 500)).length;
+97eb88f:desenho.js:1073:    const pincel = rec.perto(c.de[0], c.de[1], 500) ? ctx : pincelCego(ctx);

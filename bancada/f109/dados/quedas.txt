@@ -1,0 +1,42 @@
+b340a53:blocos.js:1286:  // em ~120 s, 1.000/1.000, sem quedas, presas ou fila)
+b340a53:desenho.js:2577:  for (const q of sim.quedas) {
+b340a53:fisica.js:265:                bolinhas: [], chegaram: [], sairam: [], quedas: [], grade: montarGrade(pista.zonas || []), porteira: null,
+b340a53:fisica.js:1040:  sim.passos++;
+b340a53:fisica.js:1172:          sim.quedas.push({ id: b.id, x: b.x, y: b.y, ax: b.ax, ay: b.ay, vx: vq.x * ESCALA, vy: vq.y * ESCALA, passo: sim.passos });
+b340a53:fisica.js:1265:      sim.quedas.push({ id: b.id, x: b.x, y: b.y, ax: b.ax, ay: b.ay, vx: v.x * ESCALA, vy: v.y * ESCALA, passo: sim.passos });
+b340a53:index.html:25:    --t-base: calc(18px * var(--k));      /* Top 10, quedas, nomes na pista */
+b340a53:index.html:46:    --perigo: #fca5a5;         /* vermelho: quedas e parede da morte */
+b340a53:index.html:122:     quedas só usam o espaço que sobra embaixo do Top 10 */
+b340a53:index.html:160:  #quedas { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column-reverse;
+b340a53:index.html:164:  #quedas div { display: flex; align-items: center; gap: calc(8px * var(--k)); padding: calc(7px * var(--k)) calc(14px * var(--k));
+b340a53:index.html:168:  #quedas div span { overflow: hidden; text-overflow: ellipsis; }
+b340a53:index.html:169:  #quedas div .ti { color: var(--perigo); }
+b340a53:index.html:170:  #quedas div.sumindo { opacity: 0; }
+b340a53:index.html:171:  #quedas div.entrou { border-left-color: var(--ok); }
+b340a53:index.html:172:  #quedas div.entrou .ti { color: var(--ok); }
+b340a53:versao.js:16:export const VERSAO_DO_JOGO = "2.95";   // (2.95: 11/12, LANÇAR pedido pelo usuário ("Lançar a versão 2.95. Em todos os lugares.") — BUMPER com rebote de verdade e PORTAL AZUL em S nas pistas feitas depois da 
+97eb88f:blocos.js:1286:  // em ~120 s, 1.000/1.000, sem quedas, presas ou fila)
+97eb88f:desenho.js:2581:  for (const q of sim.quedas) {
+97eb88f:fisica.js:265:                bolinhas: [], chegaram: [], sairam: [], quedas: [], grade: montarGrade(pista.zonas || []), porteira: null,
+97eb88f:fisica.js:1040:  sim.passos++;
+97eb88f:fisica.js:1172:          sim.quedas.push({ id: b.id, x: b.x, y: b.y, ax: b.ax, ay: b.ay, vx: vq.x * ESCALA, vy: vq.y * ESCALA, passo: sim.passos });
+97eb88f:fisica.js:1265:      sim.quedas.push({ id: b.id, x: b.x, y: b.y, ax: b.ax, ay: b.ay, vx: v.x * ESCALA, vy: v.y * ESCALA, passo: sim.passos });
+97eb88f:index.html:25:    --t-base: calc(18px * var(--k));      /* Top 10, quedas, nomes na pista */
+97eb88f:index.html:46:    --perigo: #fca5a5;         /* vermelho: quedas e parede da morte */
+97eb88f:index.html:122:     quedas só usam o espaço que sobra embaixo do Top 10 */
+97eb88f:index.html:160:  #quedas { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column-reverse;
+97eb88f:index.html:164:  #quedas div { display: flex; align-items: center; gap: calc(8px * var(--k)); padding: calc(7px * var(--k)) calc(14px * var(--k));
+97eb88f:index.html:168:  #quedas div span { overflow: hidden; text-overflow: ellipsis; }
+97eb88f:index.html:169:  #quedas div .ti { color: var(--perigo); }
+97eb88f:index.html:170:  #quedas div.sumindo { opacity: 0; }
+97eb88f:index.html:171:  #quedas div.entrou { border-left-color: var(--ok); }
+97eb88f:index.html:172:  #quedas div.entrou .ti { color: var(--ok); }
+97eb88f:teste-no-worker.js:6:const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "choques"];
+97eb88f:teste-no-worker.js:59:  for (const k of LISTAS.slice(2)) {
+97eb88f:teste-no-worker.js:93:    pista, bolinhas: [], ...Object.fromEntries(LISTAS.map(k => [k, []])),
+97eb88f:teste-worker.js:6:const enviados = { chegaram: 0, sairam: 0, quedas: 0, mortes: 0, choques: 0 };
+97eb88f:teste-worker.js:46:    if (itens && itens.length > enviados[lista]) {
+97eb88f:teste-worker.js:47:      eventos[lista] = itens.slice(enviados[lista]);
+97eb88f:teste-worker.js:48:      enviados[lista] = itens.length;
+97eb88f:teste-worker.js:83:      for (const lista of Object.keys(enviados)) enviados[lista] = 0;
+97eb88f:versao.js:16:export const VERSAO_DO_JOGO = "2.95";   // (2.95: 11/12, LANÇAR pedido pelo usuário ("Lançar a versão 2.95. Em todos os lugares.") — BUMPER com rebote de verdade e PORTAL AZUL em S nas pistas feitas depois da 
