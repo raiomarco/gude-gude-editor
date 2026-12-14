@@ -1,0 +1,57 @@
+Running as unit: gude-f98b-busca.service
+17.66 16.75 14.50 10/9091 2632258
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4min 5.898s
+             CPU time consumed: 1min 15.199s
+                   Memory peak: 254.6M (swap: 56.3M)
+Running as unit: gude-f98b-base1.service
+21.43 18.81 15.81 10/7455 2687906
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 21min 22.489s
+             CPU time consumed: 6min 8.882s
+                   Memory peak: 274.9M (swap: 109.7M)
+Running as unit: gude-f98b-base2.service
+21.57 20.97 18.36 9/6637 2948325
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 29min 49.177s
+             CPU time consumed: 8min 26.742s
+                   Memory peak: 254.5M (swap: 94.9M)
+rodar.sh: line 14: unexpected EOF while looking for matching `"'
+Running as unit: gude-f98b-inversao.service
+17.81 20.91 20.62 11/7008 3357590
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6min 3.390s
+             CPU time consumed: 1min 41.615s
+                   Memory peak: 252.8M (swap: 66.5M)
+Running as unit: gude-f98b-dupla.service
+22.28 22.25 21.34 10/7778 3458664
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3min 3.201s
+             CPU time consumed: 50.448s
+                   Memory peak: 236.1M (swap: 47.3M)
+Running as unit: gude-f98b-encaixe.service
+19.25 21.53 21.24 53/7082 3488150
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3min 57.505s
+             CPU time consumed: 1min 6.323s
+                   Memory peak: 254.2M (swap: 53.2M)
+Running as unit: gude-f98b-vizinhos.service
+13.07 18.62 20.26 3/7248 3545060
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 2min 45.073s
+             CPU time consumed: 46.526s
+                   Memory peak: 234.4M (swap: 36M)
+Running as unit: gude-f98b-tempo.service
+23.47 22.41 21.37 10/7674 3455001
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 10.238s
+             CPU time consumed: 1.566s
+                   Memory peak: 169.4M (swap: 4K)
