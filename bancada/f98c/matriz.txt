@@ -1,0 +1,51 @@
+Física 44+6 por motor, 56 bandeiras, 1.680 posições e dois fallbacks
+checkpoints-a 32 928 2
+arrasto-a-w0 8 128 0
+arrasto-a-w1 8 128 0
+cortes-a-w0-2 6 558 0
+cortes-a-w0-9 6 558 0
+cortes-a-w1-2 6 558 0
+cortes-a-w1-9 6 558 0
+r5-a-w0-2-dpr1 15 370 0
+r5-a-w0-2-dpr2 15 370 0
+r5-a-w0-9-dpr1 15 370 0
+r5-a-w0-9-dpr2 15 370 0
+r5-a-w1-2-dpr1 15 370 0
+r5-a-w1-2-dpr2 15 370 0
+r5-a-w1-9-dpr1 15 370 0
+r5-a-w1-9-dpr2 15 370 0
+f73-a-w0-2 40 3300 22
+f73-a-w0-9 40 3300 5
+f73-a-w1-2 40 3300 18
+f73-a-w1-9 40 3300 4
+checkpoints-b 32 928 0
+arrasto-b-w0 8 128 0
+arrasto-b-w1 8 128 0
+cortes-b-w0-2 6 558 0
+cortes-b-w0-9 6 558 0
+cortes-b-w1-2 6 558 0
+cortes-b-w1-9 6 558 0
+r5-b-w0-2-dpr1 15 370 0
+r5-b-w0-2-dpr2 15 370 0
+r5-b-w0-9-dpr1 15 370 0
+r5-b-w0-9-dpr2 15 370 0
+r5-b-w1-2-dpr1 15 370 0
+r5-b-w1-2-dpr2 15 370 0
+r5-b-w1-9-dpr1 15 370 0
+r5-b-w1-9-dpr2 15 370 0
+f73-b-w0-2 40 3300 0
+f73-b-w0-9 40 3300 0
+f73-b-w1-2 40 3300 0
+f73-b-w1-9 40 3300 0
+checkpoints variantes 2
+checkpoints quadros 1856
+arrasto variantes 0
+arrasto quadros 512
+cortes variantes 0
+cortes quadros 4464
+r5 variantes 0
+r5 quadros 5920
+f73 aberturas 320
+f73 variantes 49
+f73 quadros 26400
+f73 faltas antes das repetições 15

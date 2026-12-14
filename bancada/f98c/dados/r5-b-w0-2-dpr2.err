@@ -1,0 +1,7 @@
+Running as unit: gude-f98c-r5-b-w0-2-dpr2.service
+21.95 20.26 19.72 18/7533 2931764
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3min 7.513s
+             CPU time consumed: 8.142s
+                   Memory peak: 248.4M (swap: 74.2M)
