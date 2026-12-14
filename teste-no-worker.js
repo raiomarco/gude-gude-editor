@@ -201,6 +201,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
     if (m.acao === "pronto") {
       if ("gradeDosPisos" in m) estado.grade = m.gradeDosPisos;
       m.gradeDosPisos = estado.grade;
+      if (m.lugares) motor.lugares = m.lugares;
       aplicarRetrato(sim, m);
       abriu = true;
       clearTimeout(temporizador);

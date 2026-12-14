@@ -667,6 +667,13 @@ function agendarPreparoDoTeste(montagem) {
       if (!revisaoAtual()) return cancelar();
       if (arraste || arrasteDaBandeira || montagemPendente || prazo.timeRemaining() < 8) { setTimeout(esperar, 200); return; }
       if (!podeTestar(montagem.analise)) return;
+      if (opcoesExternas.aoPrepararTeste?.somenteWorker) {
+        return opcoesExternas.aoPrepararTeste(montagem, () => {
+          if (revisaoAtual() && !arraste && !arrasteDaBandeira && !montagemPendente) return true;
+          cancelar();
+          return false;
+        });
+      }
       prepararPista(montagem.analise.pista);
       opcoesExternas.aoPrepararTeste?.(montagem, () => {
         if (revisaoAtual() && !arraste && !arrasteDaBandeira && !montagemPendente) return true;

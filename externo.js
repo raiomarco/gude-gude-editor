@@ -165,6 +165,7 @@ const querWorker = new URLSearchParams(location.search).get("worker") === "1" &&
 const BOLINHAS_NO_CHECKPOINT = 30;
 const noCheckpoint = () => teste.comeco >= 0 && !!(teste.checkpoints || [])[teste.comeco];   // (comeco: -1 = Início; 0, 1, 2 = o checkpoint)
 let chaveDaPistaDoTeste = null;
+if (querWorker) aoPrepararTeste.somenteWorker = true;
 async function aoPrepararTeste(montagem, revisaoAtual) {
   if (!querWorker || teste.workerIndisponivel) return;
   try {
@@ -275,7 +276,15 @@ async function recomecarNoWorker(manterCamera, vez) {
   try {
     const { abrirMotorDoTeste } = await import("./teste-no-worker.js");
     if (vez !== teste.vez) return;
-    const opcoes = opcoesDaSimulacaoDoTeste();
+    // Só a bandeira precisa das grades do Worker. Pelo Início a página já tem as opções.
+    let opcoes;
+    if (noCheckpoint()) {
+      const campo = $("teste-quantas");
+      if (!campo.disabled) campo.dataset.antes = campo.value;
+      campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true;
+      const semente = 100000000 + Math.floor(Math.random() * 4194967295);
+      opcoes = { quantas: BOLINHAS_NO_CHECKPOINT, semente, checkpoint: teste.checkpoints[teste.comeco] };
+    } else opcoes = opcoesDaSimulacaoDoTeste();
     const motor = abrirMotorDoTeste(teste.pista, opcoes, () => {
       if (vez !== teste.vez) return;
       teste.workerIndisponivel = true;
@@ -285,7 +294,7 @@ async function recomecarNoWorker(manterCamera, vez) {
     await motor.pronto;
     if (vez !== teste.vez) return;
     situacaoDoTeste("");
-    mostrarSimulacaoDoTeste(motor.sim, opcoes.lugares, manterCamera);
+    mostrarSimulacaoDoTeste(motor.sim, motor.lugares ?? opcoes.lugares, manterCamera);
   } catch {
     if (vez !== teste.vez) return;
     teste.workerIndisponivel = true;
