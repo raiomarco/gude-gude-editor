@@ -1,0 +1,38 @@
+base d4de0347300e3155a73b84eea5722d63e35443f7 4e1d0fe7ca4e451306a7889e7942aaca1967a21e
+ad34b1548767d4a93af29c77d4c803361cc9d894
+8 54fe1ca36c57408dbea8c01d2092f3149ebd4efb e67bd77440d5b48e8932b526085ac16b42b68dd3
+ fisica.js | 194 ++++++++++++++++++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 157 insertions(+), 37 deletions(-)
+a24b2f1da89e7786f14e87cdfb37992019c4590a
+9 4071e326f133a638f0b149bafcc6837bc2766a3f bbd6b0c2aee5511adf37a204a203588d50ffc7fe
+ fisica.js | 215 +++++++++++++++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 151 insertions(+), 64 deletions(-)
+8be96e1f4927ecec5a1ea122214c9b15a6530f61
+7 5cd688963aefa701cd444eeeb128a28b42dcfe76 cb464d2538cee28bb7071daae730a4f0d69e9ea8
+ fisica.js                    | 61 ++++++++++++++++++++++++++------------------
+ rapier2d-compat-0.14.0.es.js | 29 +++++++++++++++++++++
+ 2 files changed, 65 insertions(+), 25 deletions(-)
+430af7bea985e5a700a0d01e05e0f1901cc5e77a
+89 b383d6cfa04e17485c5c1b5decc341f5d6cf1cd4 51dc287e2a507989ea8a22c4df37e08880845859
+ fisica.js | 409 ++++++++++++++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 308 insertions(+), 101 deletions(-)
+b59173e7384e14289667471a6e32596977790f0e
+897 f408898516401981a852765f1f2f46a9049c3afe 21795e3c56300fa12142eba91b1b2ce8406c2f17
+ fisica.js                    | 470 +++++++++++++++++++++++++++++++------------
+ rapier2d-compat-0.14.0.es.js |  29 +++
+ 2 files changed, 373 insertions(+), 126 deletions(-)
+95c719e4fcc644a5ff3f1f534c3e1c008f36263c
+base:8
+e67bd77440d5b48e8932b526085ac16b42b68dd3
+base:9
+bbd6b0c2aee5511adf37a204a203588d50ffc7fe
+base:7
+cb464d2538cee28bb7071daae730a4f0d69e9ea8
+8:9
+51dc287e2a507989ea8a22c4df37e08880845859
+8:7
+96ec22c1d9364b65adb14b98e877e542a4d42511
+9:7
+56fffe1b461016457e89da0e11d600332a0c74e0
+89:7
+21795e3c56300fa12142eba91b1b2ce8406c2f17

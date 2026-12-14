@@ -1,0 +1,3 @@
+8 54fe1ca36c57408dbea8c01d2092f3149ebd4efb 782cf6a autoria, data, mensagem, base e sintaxe OK
+9 4071e326f133a638f0b149bafcc6837bc2766a3f 4c1f82d autoria, data, mensagem, base e sintaxe OK
+7 5cd688963aefa701cd444eeeb128a28b42dcfe76 59a36b3 autoria, data, mensagem, base e sintaxe OK
