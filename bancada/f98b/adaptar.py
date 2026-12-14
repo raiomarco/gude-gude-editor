@@ -78,3 +78,11 @@ s=sub(s,'  const worker = process.env.F93_WORKER === "1";','  const worker = ext
 s=sub(s,'custo: Number(process.env.F93_CUSTO) || undefined','custo: extraInicial?.custo ?? (Number(process.env.F93_CUSTO) || undefined)')
 s=sub(s,'      await isolar(browser, casos[0]);','      if (process.env.F98_MISTURA) await misturar(browser); else await isolar(browser, casos[0]);')
 (p/'medir.mjs').write_text(s+"\n"+Path('misturar.mjs').read_text())
+
+# Contextos que desenhavam em paralelo aos casos grandes na primeira F73.
+for nome,serie,pista,limite in [('normal2','f73-a-w1-2','tudo-caro-normal-2',75),
+                                ('queda1','f73-a-w1-2','tudo-caro-queda-1',65),
+                                ('maratona2','f73-a-w0-2','cima4-normal-2',28)]:
+    d=next(x for x in map(json.loads,gzip.open(f/'dados'/(serie+'.jsonl.gz'),'rt'))
+           if x['tipo']=='referencia' and x['caso']['nome']==pista and x['caso']['w']==1920)
+    (aux/(nome+'.json')).write_text(json.dumps(dict(d,serie=serie,limite=limite,alvos={})))

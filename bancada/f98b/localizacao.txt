@@ -1,4 +1,5 @@
 dfd4c640702 652 [922, 195, 2794, 2106] alfa 0 histograma máximo absoluto por pixel [(1, 652)]
+64c88674d18 30 [1222, 239, 1950, 1679] alfa 0 histograma máximo absoluto por pixel [(1, 30)]
 b979c5176b8 2571 [105, 161, 479, 462] alfa 0 histograma máximo absoluto por pixel [(1, 264), (2, 1521), (3, 229), (4, 232), (5, 300), (6, 7), (7, 9), (8, 1), (9, 5), (10, 3)]
 5482f003c05 741 [634, 303, 744, 529] alfa 0 histograma máximo absoluto por pixel [(1, 445), (2, 151), (3, 71), (4, 41), (5, 25), (6, 4), (7, 3), (8, 1)]
 funil 64 centro 735.8 313.91 pixels 101 distância máxima 10.8

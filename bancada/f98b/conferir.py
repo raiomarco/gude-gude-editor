@@ -15,7 +15,7 @@ def contar():
     freq=defaultdict(Counter)
     achados=defaultdict(list)
     ambientes=[]
-    for serie,n,ids in [('piloto-'+k,3,['v27','candidata']) for k in casos]+[('busca',12,['v27','candidata']),('base1',150,['v27']),('base2',150,['v27']),('inversao',30,['v27'])]:
+    for serie,n,ids in [('piloto-'+k,3,['v27','candidata']) for k in casos]+[('busca',12,['v27','candidata']),('base1',150,['v27']),('base2',150,['v27']),('inversao',30,['v27']),('dupla',30,['v27']),('encaixe',12,['v27']),('vizinhos',8,['v27'])]:
         ambiente,*tomadas,fim=ler(serie)
         assert fim['tipo']=='rede' and ambiente['tipo']=='ambiente'
         assert ambiente['base'].startswith('5299be8') and ambiente['candidata'].startswith('39f4f3b')
@@ -23,14 +23,17 @@ def contar():
         ambientes.append(ambiente['renderer'])
         grupo=[serie[7:]] if serie.startswith('piloto-') else list(casos)
         if serie=='inversao': grupo=['dfd4c640','77171536','4412a666','64c88674']
+        if serie=='dupla': grupo=['dfd4c640','64c88674']
+        if serie=='encaixe': grupo=[k for k in casos if k!='dfd4c640']
+        if serie=='vizinhos': grupo=['normal2','queda1','77171536','maratona2','4412a666']
         vistos=set()
         for t in tomadas:
             if t['tipo']=='repeticao':continue
             assert t['tipo']=='f98b'
             k=t.get('nome',grupo[0])
-            ref=casos[k]
+            ref=casos[k] if k in casos else json.loads((aux/(k+'.json')).read_text())
             assert t['caso']==ref['caso'] and t.get('serie',ref['serie'])==ref['serie']
-            assert t['efetiva']==t['cam']==ref['cam']
+            assert t['efetiva']==t['cam']==ref.get('cam',t['cam'])
             assert t.get('ocioso',0)==t['dados']['checkpoint']==0
             chave=(k,t['id'],t['j'])
             assert chave not in vistos
@@ -43,7 +46,11 @@ def contar():
                 assert len(bytes.fromhex(h))==32
                 freq[k,t['id'],i,serie][h]+=1
                 if ref['alvos'].get(str(i))==h: achados[h].append((t['id'],serie,t['j']))
-        assert vistos=={(k,id,j) for k in grupo for id in ids for j in range(1,n+1)}
+        def quantidade(k):
+            if serie=='dupla' and k=='dfd4c640':return 8
+            if serie=='encaixe' and k=='64c88674':return 24
+            return n
+        assert vistos=={(k,id,j) for k in grupo for id in ids for j in range(1,1+quantidade(k))}
     assert len(set(ambientes))==1
     print(len(ambientes),'séries',ambientes[0])
     with open('frequencias.tsv','w') as f:
@@ -55,9 +62,10 @@ def contar():
             print(k,q,h[:12],achados[h])
             for id in ['v27','candidata']:
                 valores=sum((v for (x,y,z,s),v in freq.items() if (x,y,z)==(k,id,int(q))),Counter())
-                assert valores.total()==((315 if ref['caso']['w']==585 else 345) if id=='v27' else 15)
+                total=327 if ref['caso']['w']==585 else {'dfd4c640':353,'64c88674':399}.get(k,365)
+                assert valores.total()==(total if id=='v27' else 15)
                 print(id,valores.total(),[(x[:10],y) for x,y in valores.most_common()])
-    for d in map(json.loads,open('imagens/indice.jsonl')):
+    for d in map(json.loads,open('imagens/indice.jsonl').readlines()+open('imagens/cruzado.jsonl').readlines()):
         for lado in ['base','comparada']:
             arq=Path(d['diretorio'])/(lado+'.png')
             with Image.open(arq) as im:
