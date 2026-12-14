@@ -1,0 +1,9 @@
+c84cb44ef5bb67cb1c4d9f0b94b6d30a809d0d6a Reaproveita a ordem do alvo e as projeções das cascas no formato 9
+5ae63d361eb6b86a44c9dfe4df9e96bbfdbd74b0 Reaproveita os encaixes e a ordem do formato 9 nas pistas com Ligação
+ codigo.js | 104 +++++++++++++++++++++++++++++++++++++++-----------------------
+ 1 file changed, 66 insertions(+), 38 deletions(-)
+base d4de0347300e3155a73b84eea5722d63e35443f7
+merge-tree 2f2f75918a6996453303e633ef2512b311d01070
+HEAD^{tree} 2f2f75918a6996453303e633ef2512b311d01070
+5ae63d3 = d4de034 + 342e314 a partir de ordemDosBlocos9
+c84cb44 = d4de034 + c80317e a partir de ordemDosBlocos9
