@@ -94,3 +94,18 @@ A [medição](navegador.mjs) usa `?worker=1`, janela 1280 × 720, DPR 1, CPU da 
 São nove trios por perfil e pista. A candidata fica entre dois controles da base, que trocam de ordem a cada trio. O ganho é a mediana das diferenças entre a média dos controles e a candidata. O A/A é a mediana das diferenças absolutas entre controles. As medianas de cada lado são calculadas separadamente.
 
 O [roteiro de ganho](ganhos.sh) exige load1 menor que 10 antes de medir e descarta tentativas que atinjam 10 em qualquer amostra. A frequência vem de `scaling_cur_freq` das CPUs 4–11 a cada 100 ms e nos extremos da tomada. A normalização de cada tempo multiplica os ms pela média dos MHz no intervalo e divide por 2.400. É uma aproximação, pois há esperas e trocas de núcleo. A memória soma `usedSize` e `backingStorageSize` da página após coleta forçada fora do intervalo. Exclui o Worker, a GPU e parte do RSS. Para repetir, use `bash ganhos.sh "$t"` e depois `python3 -I conferir.py ganhos`.
+
+### Resultados em 14/12/2026
+
+Das 110 tentativas, 108 ficaram abaixo de 10 em todas as amostras. Os dois descartes foram na RTX. O maior load1 aceito foi 9,86 em A e 7,01 em B. Cada controle da base preparou uma vez na página e a candidata nenhuma. Os tempos abaixo estão em ms. Os pares de MHz são as medianas da base e da candidata.
+
+| Perfil e pista | MHz base / candidata | Tempo bruto base / candidata | Ganho bruto | A/A bruto | Ganho a 2.400 MHz | A/A a 2.400 MHz | Economia da página | A/A da página |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A · Maratona | 3.089 / 3.319 | 874,20 / 410,00 | 496,80 | 113,00 | 646,97 | 144,89 | 18,88 MiB | 0,01 MiB |
+| A · Tudo Caro | 3.407 / 3.836 | 874,65 / 472,40 | 404,15 | 11,70 | 516,22 | 97,74 | 21,01 MiB | 0,01 MiB |
+| B · Maratona | 2.900 / 3.043 | 1.065,70 / 679,70 | 375,10 | 23,20 | 450,95 | 96,31 | 18,63 MiB | 0,01 MiB |
+| B · Tudo Caro | 3.048 / 3.134 | 1.277,55 / 901,20 | 385,15 | 28,70 | 457,75 | 140,51 | 20,76 MiB | 0,00 MiB |
+
+Tanto o ganho bruto quanto o normalizado superaram o A/A em 8/9 trios da Maratona na RTX e 9/9 nos outros três cenários. A economia de memória superou o A/A em 36/36. A conclusão de desempenho vale para a largada imediata por bandeira. O ganho não altera a reprovação de imagem.
+
+[Resumo e medianas por medida](ganhos.txt) · [Tomadas A com carga e frequências](dados/ganho-a.jsonl.gz) · [Tomadas B com carga e frequências](dados/ganho-b.jsonl.gz)

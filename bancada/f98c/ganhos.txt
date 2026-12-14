@@ -1,0 +1,29 @@
+perfil pista caso medida base candidata ganho A/A acima_do_A/A
+a cima4 bandeira largada 874.20 410.00 496.80 113.00 8
+a cima4 bandeira normalizado 1252.32 606.96 646.97 144.89 8
+a cima4 bandeira mib 29.08 10.20 18.88 0.01 9
+a cima4 bandeira preparoMs 461.55 0.00 461.55 61.40 9
+a cima4 bandeira mhz 3088.88 3318.95 -160.31 367.22 1
+a cima4 bandeira liberado 861.25 396.80 499.65 108.70 8
+a tudo-caro bandeira largada 874.65 472.40 404.15 11.70 9
+a tudo-caro bandeira normalizado 1249.03 747.48 516.22 97.74 9
+a tudo-caro bandeira mib 33.59 12.58 21.01 0.01 9
+a tudo-caro bandeira preparoMs 381.80 0.00 381.80 3.80 9
+a tudo-caro bandeira mhz 3407.46 3836.19 -375.18 137.92 0
+a tudo-caro bandeira liberado 856.05 455.30 405.30 11.40 9
+descartes 2 aceitas 54 load1 máximo 9.86
+preparos na página {'a': [1], 'aa': [1], 'b': [0]}
+b cima4 bandeira largada 1065.70 679.70 375.10 23.20 9
+b cima4 bandeira normalizado 1289.93 865.40 450.95 96.31 9
+b cima4 bandeira mib 29.80 11.17 18.63 0.01 9
+b cima4 bandeira preparoMs 385.65 0.00 385.65 20.90 9
+b cima4 bandeira mhz 2899.90 3042.58 -175.67 166.09 1
+b cima4 bandeira liberado 1037.60 647.10 388.00 14.40 9
+b tudo-caro bandeira largada 1277.55 901.20 385.15 28.70 9
+b tudo-caro bandeira normalizado 1623.21 1165.46 457.75 140.51 9
+b tudo-caro bandeira mib 34.86 14.10 20.76 0.00 9
+b tudo-caro bandeira preparoMs 371.60 0.00 371.60 10.50 9
+b tudo-caro bandeira mhz 3048.21 3134.37 9.92 209.33 1
+b tudo-caro bandeira liberado 1244.75 866.40 378.90 25.50 9
+descartes 0 aceitas 54 load1 máximo 7.01
+preparos na página {'a': [1], 'aa': [1], 'b': [0]}

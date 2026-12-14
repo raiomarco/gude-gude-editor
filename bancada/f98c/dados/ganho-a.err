@@ -1,0 +1,7 @@
+Running as unit: gude-f98c-ganho-a.service
+9.50 15.07 18.53 6/6659 1965419
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 27min 155ms
+             CPU time consumed: 9.817s
+                   Memory peak: 407M (swap: 179.9M)
