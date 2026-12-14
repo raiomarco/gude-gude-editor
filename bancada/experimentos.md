@@ -276,5 +276,12 @@ F108 (codex-hub gpt-6.3-astra; `aud/f108` 83759ac): as 4 APROVADAS. `v295/zoom-c
 
 A23 Grok 4.7 (revisão da F108): e04671c, 5117a08 e c80317e equivalentes, sem achado (rodou 31.208 hovers, 847 cascas, 1.204 pares de separação). IMPORTANTE em 68afd3d: polígono grande com coordenada não finita → `faixas[NaN]` → TypeError (a v2.95 devolve um booleano). Corrigido pela liderança em c9f678e (fallback para `dentroDoPoligono` se a caixa não for finita ou a faixa não existir): 120.000 pontos com NaN/Infinity, 0 diferenças e 0 erros (antes 13.656 erros e 3.346 diferenças); caminho finito idêntico; merges com os 11 heads limpos.
 14/12 publicado: PR 20 «Zoom do Testar sem recalcular a caixa…» (e04671c), PR 21 «Passar o mouse no editor sem varrer todas as paredes» (5117a08), PR 22 «Montagem mais rápida ao decidir o lado de cada parede» (c9f678e); PR 4 → c80317e com comentário e revert. Readback 16h25 por REST: 20, 21, 22 e 4 `clean`. Antes: um laço `until` sem pausa da liderança esgotou o limite GraphQL da conta; parado e registrado na memória (nunca laço ocupado contra API).
-106. F109 (em voo 14/12, check-in 16h25, codex 6.3-astra): ideia 4 da A22 em quatro branches (`v295/recorte-morto`, `v295/canhao-indice`, `v295/pouso-cache`, `v295/quedas-cursor`), com F73 completa na RTX e PNG de toda divergência.
+106. (CANCELADA 14/12 17h30 pela v2.96; volta sobre a v2.96) F109: ideia 4 da A22 em quatro branches (`v295/recorte-morto`, `v295/canhao-indice`, `v295/pouso-cache`, `v295/quedas-cursor`), com F73 completa na RTX e PNG de toda divergência.
+
+14/12/2026 16h39 — o Felps lançou a V2.96 (d4de034): 9 arquivos, +251/−57. desenho.js +217 (arena em anéis, sombra em degradê, `raioMinimo`, pré-pintura do chão); fisica.js +16 (battle royale: `sim.batalha`, `c.fixa`, `c.quique`, `tamanhoDaBolinha`, `turboEmbaixo`); codigo.js +32 (absorveu à mão o `primeiroEncaixe`/`encaixes` do nosso PR 4, sem mergear o PR); externo.js (fade do carregamento, links do Discord e do forms); index.html, README, versao.js, ícones. Merge textual: 4, 7 e 9 conflitam; os outros 11 mesclam limpo. Nenhuma interação nos PRs.
+F109 cancelada pela liderança (unidades paradas; commits e registros parciais preservados em `aud/f109` 6035693; worktrees, /tmp e carga limpos).
+R7 (regra permanente: sincronizar, rebasear, refazer provas, atualizar catálogo):
+107. R7a (em voo, codex-hub 6.3-astra): física dos 44+6 na v2.96, `bancada-2.96` com sondas da arena, classificação dos 14 PRs (rebase / conflito / absorvido / caminho novo a cobrir), imagens de referência e ordem dos lotes.
+108. R7b: portes em lotes conforme a R7a, com push nos PRs depois de provados e revisados.
+109. R7c: `otimizado-2.96` e `pages-2.96` com a matriz F73 nova.
 
