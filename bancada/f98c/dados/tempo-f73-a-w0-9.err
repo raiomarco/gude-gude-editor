@@ -1,0 +1,7 @@
+Running as unit: gude-f98c-tempo-f73-a-w0-9.service
+22.87 24.09 25.34 18/7392 1726513
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 12min 32.091s
+             CPU time consumed: 3min 36.682s
+                   Memory peak: 267.6M (swap: 67M)

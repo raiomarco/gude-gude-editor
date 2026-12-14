@@ -1,0 +1,7 @@
+Running as unit: gude-f98c-limpa-f73-a-w0-9.service
+24.95 25.99 26.69 24/7086 1522759
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 12min 33.687s
+             CPU time consumed: 39.695s
+                   Memory peak: 261.7M (swap: 52.7M)
