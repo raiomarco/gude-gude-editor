@@ -1,0 +1,16 @@
+e04671cd1d11d4ea7d05b2294c4e634e9c077309 b340a533a79563364de8735aaa85bf66395daf67 Reaproveita os limites do chão ao ajustar o zoom do Testar
+
+ externo.js | 30 ++++++++++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 4 deletions(-)
+5117a08f2e28eb54bba9efec610ef69590fcccf3 b340a533a79563364de8735aaa85bf66395daf67 Indexa botões, portas e paredes para escolher peças sob o ponteiro
+
+ editor.js | 51 ++++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 40 insertions(+), 11 deletions(-)
+68afd3d81cc2e92a12eaa46cbe0efd7743850857 b340a533a79563364de8735aaa85bf66395daf67 Filtra arestas por faixa e paredes por caixa ao calcular os lados
+
+ blocos.js | 43 +++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 41 insertions(+), 2 deletions(-)
+c80317ea6cf6ca09ade54374360a4bebf4bcc34c 50ccefea0d9652025b13ec9668947f75a6eb05cc Reutiliza a ordem do formato 9 e reduz o trabalho nas cascas convexas
+
+ codigo.js | 67 ++++++++++++++++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 47 insertions(+), 20 deletions(-)
