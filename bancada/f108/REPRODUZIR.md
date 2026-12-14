@@ -37,6 +37,14 @@ if [[ ! -f "$t/evidencias/medido" ]]; then
 fi
 ```
 
+Para a F108 houve ainda uma confirmação independente com 21 trios por velocidade na pista de 200 peças e 20 Ligações. Antes da verificação final, rode a unidade abaixo e aguarde o término. O roteiro de resumo gera a tabela dessa série à parte.
+
+```bash
+bash "$t/roteiros/lancar.sh" "$t" confirmar
+# Após a saída da unidade
+node "$t/roteiros/resumir.mjs" "$t" confirmar > "$t/evidencias/ligacao.tsv"
+```
+
 Após o término, faça a verificação independente dos logs.
 
 ```bash

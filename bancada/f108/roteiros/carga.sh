@@ -10,7 +10,7 @@ livre() {
   read -r um resto < /proc/loadavg
   local ocupada=0
   if grep -q $'^gude\t' "$carga"; then ocupada=1; fi
-  (( ! ocupada )) && awk -v l="$um" -v etapa="$etapa" 'BEGIN {exit (l > 60 || (etapa == "ganho" && l >= 10))}'
+  (( ! ocupada )) && awk -v l="$um" -v etapa="$etapa" 'BEGIN {exit (l > 60 || ((etapa == "ganho" || etapa == "confirmar") && l >= 10))}'
 }
 until livre; do
   flock -u 9

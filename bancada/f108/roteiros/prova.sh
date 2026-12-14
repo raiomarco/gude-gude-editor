@@ -13,7 +13,7 @@ x11=(xvfb-run -a -s '-screen 0 2800x1800x24 -nolisten tcp' taskset -c 28)
 case "$nome" in
   grupo) exec bash "$r/fisica-grupo.sh" "$t";;
   paridade|codigos|limite) exec taskset -c 18 node --no-warnings "$r/$nome.mjs" "$t";;
-  ganho) exec "${x11[@]}" node --no-warnings "$r/ganho.mjs" "$t";;
+  ganho|confirmar) exec "${x11[@]}" node --no-warnings "$r/ganho.mjs" "$t" "$nome";;
 esac
 [[ $nome =~ ^(fluxo|r5|seis-cortes)-(rtx|software)-dpr([12])-([29])ms$ ]]
 grupo=${BASH_REMATCH[1]} perfil=${BASH_REMATCH[2]} dpr=${BASH_REMATCH[3]} custo=${BASH_REMATCH[4]}

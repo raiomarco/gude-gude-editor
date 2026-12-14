@@ -1,13 +1,15 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const t=process.argv[2],dados=readFileSync(t+'/evidencias/tempos.jsonl','utf8').trim().split('\n').map(JSON.parse);
+const confirmar=process.argv[3]==='confirmar', n=confirmar?21:9;
+const t=process.argv[2],dados=readFileSync(t+'/evidencias/'+(confirmar?'ligacao':'tempos')+'.jsonl','utf8').trim().split('\n').map(JSON.parse);
 const med=l=>{const s=l.slice().sort((a,b)=>a-b);return (s[Math.floor((s.length-1)/2)]+s[Math.floor(s.length/2)])/2};
 const grupos=Map.groupBy(dados,d=>[d.tipo,d.cpu,d.id].join('/'));
+if(process.argv[3]!=='parcial')assert.equal(grupos.size,confirmar?2:104);
 const resumo=[];
 for(const grupo of grupos.values()){
   const {tipo,cpu,id}=grupo[0];
-  if(grupo.length!==9&&process.argv[3])continue;
-  assert.equal(new Set(grupo.map(x=>x.i)).size,9);assert.equal(grupo.length,9);
+  if(grupo.length!==n&&process.argv[3]==='parcial')continue;
+  assert.equal(new Set(grupo.map(x=>x.i)).size,n);assert.equal(grupo.length,n);
   const a=[],b=[],g=[],aa=[];
   for(const r of grupo){
     assert(r.antes.load<10&&r.depois.load<10);

@@ -1,0 +1,114 @@
+{
+  "fisica": {
+    "zoom": [
+      44,
+      6
+    ],
+    "hover": [
+      44,
+      6
+    ],
+    "lados": [
+      44,
+      6
+    ],
+    "codificar": [
+      44,
+      6
+    ]
+  },
+  "quadros": {
+    "zoom": {
+      "r5": 1312,
+      "fluxo": 512,
+      "seis-cortes": 1504
+    },
+    "hover": {
+      "r5": 1312,
+      "fluxo": 512,
+      "seis-cortes": 1504
+    },
+    "lados": {
+      "r5": 3808,
+      "fluxo": 512,
+      "seis-cortes": 2256
+    },
+    "lados-worker": {
+      "r5": 3808,
+      "fluxo": 512,
+      "seis-cortes": 2256
+    },
+    "zoom-worker": {
+      "r5": 0,
+      "fluxo": 0,
+      "seis-cortes": 1504
+    },
+    "hover-worker": {
+      "r5": 0,
+      "fluxo": 0,
+      "seis-cortes": 1504
+    },
+    "codificar": {
+      "r5": 0,
+      "fluxo": 0,
+      "seis-cortes": 1504
+    },
+    "codificar-worker": {
+      "r5": 0,
+      "fluxo": 0,
+      "seis-cortes": 1504
+    }
+  },
+  "variantes": [],
+  "pendentes": [],
+  "cenas": {
+    "r5/editor/gerar/2": 5,
+    "r5/editor/colar/2": 3,
+    "r5/editor/peca/2": 24,
+    "r5/editor/camera/2": 20,
+    "r5/editor/zoom/2": 89,
+    "r5/editor/selecionar/2": 20,
+    "r5/par-no-editor/2": 3,
+    "r5/portas/2/3d": 6,
+    "r5/portas/2/simples": 9,
+    "r5/abertura/2/cima4": 3,
+    "r5/f52/2/cima1/simples": 66,
+    "r5/f52/2/cima1/3d": 66,
+    "r5/f52/2/cima4/3d": 66,
+    "r5/sonda-v295/bumper-espelho/2": 12,
+    "r5/sonda-v295/portal-s/2": 12,
+    "r5/sonda-v295/parede-em-pedacos/2": 12,
+    "r5/desenho/2": 44,
+    "r5/evento/2/portal-e-encontro": 8,
+    "r5/evento/2/funil-com-pinos": 8,
+    "fluxo/ciclo/2/maratona": 32,
+    "fluxo/ciclo/2/longa": 32,
+    "seis-cortes/cima4-queda-1": 94,
+    "seis-cortes/tudo-caro-queda-1": 94,
+    "seis-cortes/portal-bumper-v295-queda-1": 94,
+    "r5/editor/gerar/9": 5,
+    "r5/editor/colar/9": 3,
+    "r5/editor/peca/9": 24,
+    "r5/editor/camera/9": 20,
+    "r5/editor/zoom/9": 89,
+    "r5/editor/selecionar/9": 20,
+    "r5/par-no-editor/9": 3,
+    "r5/portas/9/3d": 6,
+    "r5/portas/9/simples": 9,
+    "r5/abertura/9/cima4": 3,
+    "r5/f52/9/cima1/simples": 66,
+    "r5/f52/9/cima1/3d": 66,
+    "r5/f52/9/cima4/3d": 66,
+    "r5/sonda-v295/bumper-espelho/9": 12,
+    "r5/sonda-v295/portal-s/9": 12,
+    "r5/sonda-v295/parede-em-pedacos/9": 12,
+    "r5/desenho/9": 44,
+    "r5/evento/9/portal-e-encontro": 8,
+    "r5/evento/9/funil-com-pinos": 8,
+    "fluxo/ciclo/9/maratona": 32,
+    "fluxo/ciclo/9/longa": 32,
+    "seis-cortes/cima4-queda-2": 94,
+    "seis-cortes/tudo-caro-queda-2": 94,
+    "seis-cortes/portal-bumper-v295-queda-2": 94
+  }
+}

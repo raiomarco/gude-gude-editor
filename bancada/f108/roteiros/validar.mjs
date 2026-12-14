@@ -64,6 +64,6 @@ for(const perfil of ['software','rtx'])for(const dpr of [1,2])for(const custo of
     }
   }
 }
-for(const nome of ['paridade','codigos','limite','ganho'])feita(nome);
+for(const nome of ['paridade','codigos','limite','ganho','confirmar'])feita(nome);
 console.log(JSON.stringify({fisica,quadros,variantes,pendentes,cenas},null,2));
 if(!process.argv[3])assert.deepEqual(pendentes,[]);

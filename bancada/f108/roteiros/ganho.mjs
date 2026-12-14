@@ -3,7 +3,8 @@ import {B,defs,ids,fonte,montarFuncao,t} from './comum.mjs';
 import {readFileSync,existsSync,appendFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {setTimeout as pausa} from 'node:timers/promises';
-const arq=t+'/evidencias/tempos.jsonl';
+const confirmar=process.argv[3]==='confirmar',trios=confirmar?21:9;
+const arq=t+'/evidencias/'+(confirmar?'ligacao':'tempos')+'.jsonl';
 const chave=x=>[x.cpu,x.id,x.tipo,x.i].join('/');
 const feitos=new Set(existsSync(arq)?readFileSync(arq,'utf8').trim().split('\n').filter(Boolean).map(x=>chave(JSON.parse(x))):[]);
 const carga=()=>+readFileSync('/proc/loadavg','utf8').split(' ')[0];
@@ -56,16 +57,16 @@ await janela(async page=>{
   },{fontes,f:montarFuncao.toString()});
   for(const cpu of [1,4]){
     await cdp.send('Emulation.setCPUThrottlingRate',{rate:cpu});
-    const alvos=cpu===1?[...ids,'ligacao']:['cima1','cima4','funis','tudo-caro','ligacao'];
+    const alvos=confirmar?['ligacao']:cpu===1?[...ids,'ligacao']:['cima1','cima4','funis','tudo-caro','ligacao'];
     for(const id of alvos){
       const def=defs[id];
       const info=await page.evaluate(d=>preparar(d),def);
-      const tipos=id==='ligacao'?['cascas','codificar']:['zoom','hover','lados','montar','cascas','codificar'];
+      const tipos=confirmar?['codificar']:id==='ligacao'?['cascas','codificar']:['zoom','hover','lados','montar','cascas','codificar'];
       for(const tipo of tipos){
         const caso={cpu,id,tipo},medir=(j,n)=>page.evaluate(v=>medir(...v),[tipo,j,n]);
-        if(feitos.has(chave({...caso,i:8})))continue;
+        if(feitos.has(chave({...caso,i:trios-1})))continue;
         await esperar();
-        let n=tipo==='hover'?64:tipo==='zoom'?12:1;
+        let n=confirmar?2:tipo==='hover'?64:tipo==='zoom'?12:1;
         try{
           for(let j=0;j<3;j++)await medir(j,n);
         }catch(e){
@@ -79,7 +80,7 @@ await janela(async page=>{
           const alvo=Math.min(10000,Math.ceil(12/Math.max(.001,ms)));
           ns.push(Math.max(n,Math.ceil(alvo/n)*n));
         }
-        for(let i=0;i<9;i++){
+        for(let i=0;i<trios;i++){
           if(feitos.has(chave({...caso,i})))continue;
           const ordem=[[0,1,2],[2,0,1],[1,2,0],[0,2,1],[1,0,2],[2,1,0]][i%6];
           await esperar();
@@ -99,5 +100,5 @@ await janela(async page=>{
     }
   }
 });
-appendFileSync(t+'/evidencias/medido',new Date().toISOString()+'\n');
+appendFileSync(t+'/evidencias/'+(confirmar?'ligacao-medida':'medido'),new Date().toISOString()+'\n');
 }catch(e){if(e.message!=='Retomar depois')throw e;console.log(JSON.stringify({pausa:ambiente()}))}

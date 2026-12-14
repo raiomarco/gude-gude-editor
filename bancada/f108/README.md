@@ -2,6 +2,29 @@
 
 Quatro alterações independentes. O zoom, a seleção pelo ponteiro e o cálculo dos lados partem de b340a53. O codificador parte do PR 4 em 50ccefe. Os [commits e tamanhos](evidencias/commits.txt) e as [44 mesclas](evidencias/mesclas.tsv) identificam as revisões exatas. Todas as árvores de merge foram geradas sem conflito, inclusive a de lados-faixas com o PR 11 em e4d8a22.
 
+## Resultado
+
+As quatro candidatas passaram pela igualdade de saída, física e imagem, sem conflito novo. A redução mediana por pista superou a mediana do A/A no caminho principal de cada candidata nas duas velocidades. A decisão é sobre o conjunto medido. Em algumas pistas isoladas o efeito ficou dentro do ruído.
+
+| Branch | Commit | Arquivo e diff | CPU normal · ganho / A/A | CPU 4× · ganho / A/A | Decisão |
+|---|---|---|---:|---:|---|
+| v295/zoom-caixa | e04671c | externo.js +26 −4 | 98,47% / 4,08% | 99,92% / 9,48% | Aprovada |
+| v295/hover-paredes | 5117a08 | editor.js +40 −11 | 98,99% / 3,64% | 99,73% / 2,76% | Aprovada |
+| v295/lados-faixas | 68afd3d | blocos.js +41 −2 | 33,47% / 4,40% | 47,33% / 5,84% | Aprovada |
+| v295/codificar-mais | c80317e | codigo.js +47 −20 | 9,67% / 5,57% | 16,71% / 8,31% | Aprovada sobre o PR 4 |
+
+## Medições
+
+Chromium 159 em janela Xvfb, ANGLE Vulkan NVIDIA, CPU normal ou limitada a 4× pelo CDP. A série principal tem 936 trios em 104 combinações, com load1 de 7,13 a 9,94. A [coleta](evidencias/tempos.jsonl) registra antes e depois de cada trio a hora, a carga e os MHz das CPUs 4 a 11 usadas pelo navegador. São tempos brutos. Os dois controles da mesma versão e a candidata se alternam em seis ordens. Após aquecimento, o laço usa lotes adaptativos para reduzir o efeito da resolução do relógio.
+
+Para cada trio, a referência A é a média dos dois controles. Ganho = 100 × (1 − B/A). Ruído A/A = 100 × diferença absoluta entre os dois controles / A. A [tabela por pista](evidencias/tempos.tsv) mostra a mediana de cada medida em nove trios e inclui também o máximo do A/A. Os percentuais são calculados por trio antes de tomar a mediana, por isso podem divergir da razão entre os tempos medianos. O [resumo](evidencias/resumo.tsv) traz operação/CPU, grupo, quantidade de pistas, mediana dos ganhos, mediana dos ruídos e quantidade acima do ruído. Cada pista tem o mesmo peso. A confirmação de Ligação não entra no agregado.
+
+Em CPU normal foram usadas as quatro oficiais e as nove pistas de estresse. A 4× foram usadas cima1, Maratona, Funis e Tudo Caro. Os testes do código acrescentam uma pista de 200 peças e 20 Ligações em ambas as velocidades. O total de codificação exclui a Maratona, que excede o limite de blocos do editor. O microbenchmark das cascas inclui essa pista. O [registro do navegador](evidencias/ganho.log) identifica a recusa.
+
+- **Zoom e hover** · A comparação é da consulta repetida após o primeiro uso. A de zoom chama zoomMinimoDoTeste, incluindo a leitura da barra. A de hover percorre 64 posições distribuídas pela caixa e seu entorno. Em Tudo Caro, a consulta do zoom passou de 1,079 para 0,0007 ms e a de hover de 0,487 para 0,0010 ms em CPU normal. O resultado mede o trabalho da consulta. O desenho do quadro e a construção inicial dos índices ficam fora desse tempo.
+- **Lados** · O cálculo isolado superou o A/A em 12 das 13 pistas em CPU normal e nas quatro a 4×. A montagem inteira caiu 19,90% (A/A 7,55%) e 28,83% (A/A 7,18%), respectivamente. Em Tudo Caro, montar passou de 65,35 para 38,20 ms e de 239,20 para 144,30 ms. No conjunto de estresse em CPU normal, a mediana da montagem ficou dentro do A/A (6,41% contra 8,39%). Diagonal e os quatro casos de canhões não sustentam ganho na montagem inteira.
+- **Código** · A comparação é de codificar completo contra 50ccefe. Superou o A/A em 10 de 13 pistas em CPU normal e em 3 de 4 a 4×. Em Tudo Caro passou de 106,45 para 88,00 ms e de 347,70 para 280,30 ms. Em CPU normal, cima1, Canhões 198 e a pista com Ligações ficaram no ruído. Nesta última, cascas e pares isolados chegaram a piorar 13,74% (A/A 12,75%) na série normal. Na [confirmação do código completo](evidencias/ligacao.tsv), 21 trios adicionais por velocidade, com duas gerações por chamada e carga de 6,82 a 7,67, deram −1,03% de ganho (A/A 6,26%) e +2,84% (A/A 3,57%). **Sem ganho comprovado no caso de 20 Ligações.** Os [trios adicionais](evidencias/ligacao.jsonl) permanecem separados.
+
 ## Alterações e equivalência
 
 - **Zoom** · A caixa é calculada na primeira consulta e guardada em WeakMap pela pista montada. Os dois ajustes continuam lendo a barra e as dimensões da janela a cada chamada. O laço usa Math.min e Math.max inclusive para preservar zeros com sinal. As comparações exercitam a vista inteira, a rodinha e a pinça em três tamanhos de tela, além de pista vazia e zeros com sinal. As caixas e os 4.851 estados de câmera coincidiram.
@@ -17,7 +40,7 @@ O limite de 200 peças não impede pistas com mais de 65 mil vértices. A [sonda
 
 ## Física e imagem
 
-Todas as candidatas passaram em 44 corridas mais 6 sondas da v2.95 com conferir.mjs. Os logs de [zoom](evidencias/fisica-zoom.log), [hover](evidencias/fisica-hover.log), [lados](evidencias/fisica-lados.log) e [codificação](evidencias/fisica-codificar.log) contêm as assinaturas. O ajuste de posição do helper do zoom para evitar o conflito com o PR 16 ocorreu durante a prova de física. O conferidor não carrega externo.js e todos os módulos físicos permaneceram idênticos. As provas diretas e visuais usaram as revisões finais.
+Todas as candidatas passaram em 44 corridas mais 6 sondas da v2.95 com conferir.mjs. Os logs de [zoom](evidencias/fisica-zoom.log), [hover](evidencias/fisica-hover.log), [lados](evidencias/fisica-lados.log) e [codificação](evidencias/fisica-codificar.log) contêm as assinaturas. O ajuste de posição da função auxiliar do zoom para evitar o conflito com o PR 16 ocorreu durante a prova de física. O conferidor não carrega externo.js e todos os módulos físicos permaneceram idênticos. As provas diretas e visuais usaram as revisões finais.
 
 Os oito perfis cruzam RTX 4090 Laptop com ANGLE Vulkan NVIDIA e SwiftShader, DPR 1 e 2 e custos internos de 2 e 9 ms. Cada perfil identifica o renderer e o estado da aceleração. Os braços com Worker usam a árvore de merge com 97eb88f. A v2.95 síncrona é o controle comum. Houve 25.824 quadros candidatos iguais, sem diferença de RGBA ou estado, sem variantes no A/A e sem investigação adicional. As contagens incluem aberturas e excluem controles.
 
