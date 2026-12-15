@@ -2,7 +2,7 @@
 
 **14 e 15/12/2026 · Física e imagem concluídas nas seis árvores.** Os 64.416 quadros das candidatas coincidiram com a base ou com uma das variantes reproduzidas pela própria v2.97 no mesmo perfil. A medição de ganho ficou pendente por carga alta. As branches estão no fork. A publicação nos PRs cabe à liderança.
 
-**Ressalva do 11.** A série principal segue no commit a4b4233. A liderança apontou um falso negativo na revisão A27. O [caso mínimo](resultados/a27/vertice.jsonl) confirma o defeito com e sem o 22. A correção do 11, 1dad782, é avaliada [à parte](A27.md).
+**Ressalva do 11.** A série principal segue no commit a4b4233. A liderança apontou um falso negativo na revisão A27. O [caso mínimo](resultados/a27/vertice.jsonl) confirma o defeito com e sem o 22. Recomendo publicar o 11 com a correção 1dad782 da liderança. Ela passou no [teste à parte](A27.md), sozinha e com o 22, no caso mínimo, em 92 montagens e em 1.256 quadros do editor por árvore.
 
 Cada commit parte diretamente de [d0b95ec](https://github.com/FelpsFelpsFelps/gude-gude-editor/commit/d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b). O [registro do remoto](resultados/heads.tsv) traz os identificadores completos.
 
@@ -79,7 +79,7 @@ Na RTX em DPR 1, custo 2 ms e motor local, 9 e 8+9 produziram [4b2c3fb0](resulta
 
 A primeira rodada registrou reprovação e bloqueou o restante das fitas do 9 e de 8+9. A segunda rodada reproduziu a concorrência das candidatas com a própria base. O perfil e o SHA-256 do estado dos 66 quadros foram conferidos antes de comparar cada prefixo de 13 quadros. Uma navegação precisou ser repetida antes de abrir a fita. O hash das duas candidatas faz parte do conjunto da v2.97. A série retomou só as provas que faltavam. Os registros de reprovação inicial são mantidos no arquivo original.
 
-### Recomeçar na janela composta
+### Recomeçar, 3D e Feedback na janela composta
 
 Em SwiftShader, DPR 1, custo 2 ms e Worker, a janela de 759 px em 8+9 produziu [428e790f](resultados/rgba/428e790f737ee40379a503b262014afaf50a34aff3e3e97bd6ee925e64aaf020-759x720.png). A própria base o produziu em 8 de 300 tomadas. As outras 292 deram [c392ae27](resultados/rgba/c392ae27e9e1d9ecb541491a256e3aadd5f223ebc5c12736f8079dd2c5cccee2-759x720.png). A diferença ficou no pixel (403, 64). Em 760 px, as duas variantes apareceram em uma e quatro das cinco tomadas iniciais, com diferença em (403, 63) e (403, 64). A faixa inferior começava em y = 698 nas duas larguras. Veja [limites e diferenças por canal](resultados/diferencas.tsv).
 
