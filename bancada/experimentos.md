@@ -296,3 +296,9 @@ R8a (codex gpt-6.3-astra; `bancada-2.97` 39535c1, `aud/r8a` 102b2d7): física da
 14/12 publicado pela liderança: PR 23 «Battle royale: o empurrão recebe um vetor próprio da velocidade» (`pr/batalha-vetor` e55561d sobre d0b95ec; conferidor da v2.97 com os 57 casos idênticos, controle de vetor próprio e sondas estritas da v2.96 iguais; diagnóstico do defeito passa a divergir). Fechados com agradecimento, por incorporação: 7, 16, 18, 19, 20 e 21 (unlink feito).
 111. R8b-1 (próximo): lote 1 (8, 9, 8+9) e lote 3 (11, 22) sobre d0b95ec; R7b-2 (PR 4) segue e depois rebaseia em d0b95ec.
 
+Cobrança da avaliação das 21h de 14/12 (Opus, Sonnet, Fable e Terra sem uso há 48 h) — cumprida com revisões só leitura dos portes da v2.97:
+- A24 Opus (porte do 9, 383917c): fiel à v2.97; cache invalidado certo (WeakMap da pista + `RAMPA.faixa`), isolamento entre corridas, ordem do Rapier igual. Menores: comentar que a pista é só de leitura e que `tirarDaGrade` troca a lista (entram na publicação).
+- A25 Terra (PR 23 e PR 4 reduzido c84cb44): sem achado.
+- A26 Sonnet (porte do 8, 53dfe01): aprovado (fuzz ~100 M células, diff igual ao original, isolamento 8+9). Menor: `celula` passou a `Map.get` (+40 ns/leitura, ~0,15 ms/passo estimado) → pedido à R8b-1 medir o passo completo.
+- A27 Fable (portes do 11, a4b4233, e do 22, b1b9fe0): IMPORTANTE no 11 — o descarte por caixa das zonas encolhidas (`formasSeTocam`, blocos.js:1307) não tem folga e diverge da v2.97 quando o vértice fica ~1e-14 px fora da caixa (120 em 31.239 tentativas dirigidas; a mesma linha está no PR 11 aberto, e4d8a22). Corrigido pela liderança: `v297/montagem-editor-2` 1dad782 (1 px de folga, como os outros filtros; conferidor da v2.97 com os 57 casos e o diagnóstico iguais). 22 aprovado (menor: vértice com |x| ≥ 1e17, inalcançável pela montagem).
+
