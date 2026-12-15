@@ -1,5 +1,6 @@
 # F111 · GUDE GUDE v2.97
 
+**Pausa de 15/12/2026 para reinício do surge.** [Estado e comandos de retomada](RETOMADA.md). Veredito pendente.
 Ensaios do porte 17 em `7bf25bc`, do 14 em `389067e` e do trio com 13 em `1fe4434`. Referência do autor em `d0b95ec`. Só mudam os arquivos desta auditoria.
 
 ## Mesclas
