@@ -60,7 +60,7 @@ python3 -I "$t/r/resumir.py" "$t/e"
 
 [Resultados por árvore e série](resultados/imagens.tsv) e [conferência automática](resultados/verificacao.txt). A R5 tem 26 casos por árvore, incluindo a arena, composição HTML em 759, 760 e 761 px, arrasto e ciclo do Testar. As três pistas com seis cortes incluem o portal e o bumper. A F73 cobre a Maratona e a Tudo Caro, com e sem queda, em 1280×720, 320×239, 585×464, 911×697 e 1920×1080. Cada perfil completo soma 10.384 comparações nas quatro árvores.
 
-O primeiro perfil fechado, RTX, DPR 1, custo 2 ms e motor local, passou. A base produziu duas variantes no quadro 12 de `f52/2/cima1/3d`, com frequências 3 e 2. Ambas estão em [RGBA](resultados/rgba). Nenhuma candidata saiu do conjunto de hashes da base. A grade seguinte está em execução. Veja a restrição de aprovação abaixo.
+O primeiro perfil fechado, RTX, DPR 1, custo 2 ms e motor local, passou. A base produziu duas variantes no quadro 12 de `f52/2/cima1/3d`, com frequências 3 e 2. Ambas estão em [RGBA](resultados/rgba). Nenhuma candidata saiu do conjunto de hashes da base. Os oito perfis de DPR 1 estão completos. Veja a restrição de aprovação abaixo.
 
 ### Reprovação do desenho no ciclo da Maratona
 
@@ -90,3 +90,7 @@ O [resumo](resultados/ganhos.tsv) usa três pares de comparação por gesto e pe
 São as medianas dos três pares. A base do par é a média das duas tomadas. A variação percentual e o ruído A/A são medianas calculadas separadamente nos pares. O ganho mediano superou o A/A em todos os gestos. É uma estimativa nesta máquina. O resultado do 13 continua sujeito à reprovação de imagem.
 
 A desaceleração de CPU de 4× foi aplicada à página pelo CDP. A carga e as frequências das CPUs 8 a 15 foram registradas no início, a cada 500 ms e ao terminar. Houve 45 tomadas válidas na [RTX](resultados/ganho-rtx.jsonl) e 45 no [SwiftShader](resultados/ganho-software.jsonl), carga máxima válida de 8,31 e 8,21. Uma tomada da base na RTX atingiu 10,73 e foi descartada e refeita. O primeiro ensaio do Testar interrompeu a série por exigir a versão literal 2.95 de um código que o autor já emite com a versão determinada pelo rebote. O roteiro passou a comparar com a versão decodificada da própria pista. Os registros válidos anteriores foram preservados. Recalcule com `python3 -I "$t/r/tempos.py" "$t/e"`.
+
+### SwiftShader em DPR 1
+
+Os quatro perfis tiveram 41.536 comparações sem divergência de estado ou imagem fora do conjunto de controles da base.

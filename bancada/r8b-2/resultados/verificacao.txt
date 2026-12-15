@@ -8,18 +8,24 @@ r5-rtx-1-9-w0.jsonl 2576 {'13': 644, '14': 644, '17': 644, 'trio': 644}
 r5-rtx-1-9-w1.jsonl 2576 {'13': 644, '14': 644, '17': 644, 'trio': 644}
 r5-software-1-2-w0.jsonl 2576 {'13': 644, '14': 644, '17': 644, 'trio': 644}
 r5-software-1-2-w1.jsonl 2576 {'13': 644, '14': 644, '17': 644, 'trio': 644}
+r5-software-1-9-w0.jsonl 2576 {'13': 644, '14': 644, '17': 644, 'trio': 644}
+r5-software-1-9-w1.jsonl 2576 {'13': 644, '14': 644, '17': 644, 'trio': 644}
 cortes-rtx-1-2-w0.jsonl 1128 {'13': 282, '14': 282, '17': 282, 'trio': 282}
 cortes-rtx-1-2-w1.jsonl 1128 {'13': 282, '14': 282, '17': 282, 'trio': 282}
 cortes-rtx-1-9-w0.jsonl 1128 {'13': 282, '14': 282, '17': 282, 'trio': 282}
 cortes-rtx-1-9-w1.jsonl 1128 {'13': 282, '14': 282, '17': 282, 'trio': 282}
 cortes-software-1-2-w0.jsonl 1128 {'13': 282, '14': 282, '17': 282, 'trio': 282}
 cortes-software-1-2-w1.jsonl 1128 {'13': 282, '14': 282, '17': 282, 'trio': 282}
+cortes-software-1-9-w0.jsonl 1128 {'13': 282, '14': 282, '17': 282, 'trio': 282}
+cortes-software-1-9-w1.jsonl 1128 {'13': 282, '14': 282, '17': 282, 'trio': 282}
 f73-rtx-1-2-w0.jsonl 6680 {'13': 1670, '14': 1670, '17': 1670, 'trio': 1670}
 f73-rtx-1-2-w1.jsonl 6680 {'13': 1670, '14': 1670, '17': 1670, 'trio': 1670}
 f73-rtx-1-9-w0.jsonl 6680 {'13': 1670, '14': 1670, '17': 1670, 'trio': 1670}
 f73-rtx-1-9-w1.jsonl 6680 {'13': 1670, '14': 1670, '17': 1670, 'trio': 1670}
 f73-software-1-2-w0.jsonl 6680 {'13': 1670, '14': 1670, '17': 1670, 'trio': 1670}
 f73-software-1-2-w1.jsonl 6680 {'13': 1670, '14': 1670, '17': 1670, 'trio': 1670}
+f73-software-1-9-w0.jsonl 6680 {'13': 1670, '14': 1670, '17': 1670, 'trio': 1670}
+f73-software-1-9-w1.jsonl 6680 {'13': 1670, '14': 1670, '17': 1670, 'trio': 1670}
 REPROVADO r5-rtx-1-2-w1.jsonl 13 "ciclo/2/maratona" 4 978ebef5ff5ca03133d5ed62ae5b2eacd1d2fe2c150ff8a25e2dbcc5da838ad8 600
 REPROVADO r5-rtx-1-2-w1.jsonl 13 "ciclo/2/maratona" 5 200674ed499ae86aeddef7613877856b48b025f555d20ef900e8488bd756a8ab 600
 REPROVADO r5-rtx-1-2-w1.jsonl 13 "ciclo/2/maratona" 6 62fbcc6aae5faa571d985b5dc600fc9c3787a90425d84ee8f88e0a875a5987fe 600
