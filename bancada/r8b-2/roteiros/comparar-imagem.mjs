@@ -2,7 +2,7 @@ import {createHash} from "node:crypto";
 import { conferir, novaCena } from "./captura.mjs";
 import assert from "node:assert/strict";
 
-export async function compararImagem({ tomar, nomes, emitir, minimo, rtx, bloqueadas, tomarAbertura, prefixo }) {
+export async function compararImagem({ tomar, nomes, emitir, minimo, rtx, bloqueadas, tomarAbertura, prefixo, antecipar }) {
   novaCena();
   const base = await tomar("base");
   assert(base.length > 0);
@@ -51,7 +51,7 @@ export async function compararImagem({ tomar, nomes, emitir, minimo, rtx, bloque
   const lote = base[0].estado.includes('"nome":"início"') ? 1 : Number(process.env.PAGINAS ?? 2);
   // Composição acelerada da F52 e ciclo de reentrada. Além das duas tomadas sequenciais,
   // submeter a base à mesma concorrência das candidatas.
-  if (rtx && (prefixo || base[0].estado.includes('"nome":"editor antes"')) && lote > 1) {
+  if (rtx && (prefixo || antecipar || base[0].estado.includes('"nome":"editor antes"')) && lote > 1) {
     for(const q of await Promise.all(Array.from({length:lote},()=>tomar("base")))) registrar(q);
   }
   for (let j = 0; j < nomes.length; j += lote) {
