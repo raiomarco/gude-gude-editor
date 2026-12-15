@@ -1,5 +1,9 @@
 # GUDE GUDE • R8b-2 • v2.97
 
+**Resultado de 15/12/2026.** O 14, o 17 e o trio passaram nas 41.536 comparações por árvore. O 13 passou sozinho e falhou em oito quadros com o 17 ativo. A base não reproduziu esses quadros em 900 tomadas. A recomendação é segurar o 13. A aprovação do trio na matriz não resolve o desvio da dupla.
+
+O total foi de 166.144 comparações em 48 séries, sem divergência de estado. Os 118 arquivos RGBA e dois PNG cobrem todos os hashes dos quadros com variação. O [diagnóstico em pixels](resultados/pixels.tsv) compara as oito imagens exclusivas com cada variante da base.
+
 Base do autor em `d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b`. Cada proposta tem um commit e esse pai direto. O [registro de mesclas](resultados/mesclas.txt) contém os hashes completos, as estatísticas por arquivo e as árvores de teste.
 
 | Porte | Branch no fork | Commit | Arquivos | Linhas |
@@ -60,15 +64,15 @@ python3 -I "$t/r/resumir.py" "$t/e"
 
 [Resultados por árvore e série](resultados/imagens.tsv) e [conferência automática](resultados/verificacao.txt). A R5 tem 26 casos por árvore, incluindo a arena, composição HTML em 759, 760 e 761 px, arrasto e ciclo do Testar. As três pistas com seis cortes incluem o portal e o bumper. A F73 cobre a Maratona e a Tudo Caro, com e sem queda, em 1280×720, 320×239, 585×464, 911×697 e 1920×1080. Cada perfil completo soma 10.384 comparações nas quatro árvores.
 
-O primeiro perfil fechado, RTX, DPR 1, custo 2 ms e motor local, passou. A base produziu duas variantes no quadro 12 de `f52/2/cima1/3d`, com frequências 3 e 2. Ambas estão em [RGBA](resultados/rgba). Nenhuma candidata saiu do conjunto de hashes da base. Os oito perfis de DPR 1 estão completos. Veja a restrição de aprovação abaixo.
+O primeiro perfil fechado, RTX, DPR 1, custo 2 ms e motor local, passou. A base produziu duas variantes no quadro 12 de `f52/2/cima1/3d`, com frequências 3 e 2. Ambas estão em [RGBA](resultados/rgba). Nenhuma candidata saiu do conjunto de hashes da base. Os 16 perfis estão completos.
 
 ### Reprovação do desenho no ciclo da Maratona
 
 **Não aprovar o porte 13.** Na RTX, DPR 1, custo 2 ms, com Worker, a árvore do 13 combinada com o 17 produziu oito hashes ausentes da base no primeiro 3D, índices 4 a 11. A câmera, passo e demais campos de estado registrados coincidiram. O trio e 14 e 17 passaram na mesma cena. Não há causa demonstrada.
 
-As [300 tomadas da rodada](resultados/r5-rtx-1-2-w1.jsonl) e [mais 300 até o quadro 11](resultados/controles/r5-rtx-1-2-w1-ciclo-1.jsonl) usam o mesmo caso, com grupos de três páginas no mesmo Chromium. Na segunda série, uma tomada inteira de ancoragem verificou o estado e a sequência original de imagens antes de executar os prefixos. A base deu o hash `0d29dc3f` no quadro 4 em 596 das 600 tomadas. Quatro outros hashes da base ocorreram uma vez cada. O da candidata, `978ebef5`, não apareceu. Os dois RGBA originais foram preservados antes dos retestes, assim como as variantes posteriores. A [lista de quadros](resultados/verificacao.txt) dá os hashes completos.
+As [300 tomadas da rodada](resultados/r5-rtx-1-2-w1.jsonl) e [mais 300 até o quadro 11](resultados/controles/r5-rtx-1-2-w1-ciclo-1.jsonl) usam o mesmo caso, com grupos de três páginas no mesmo Chromium nas repetições. A [última série de 300](resultados/controles/r5-rtx-1-2-w1-ciclo-2.jsonl) usou duplas. Cada série extra começou com uma tomada completa para confirmar o estado e a sequência original de imagens antes de executar os prefixos. A base deu o hash `0d29dc3f` no quadro 4 em 893 das 900 tomadas. Quatro outros hashes da base ocorreram sete vezes ao todo. O da candidata, `978ebef5`, não apareceu. Os dois RGBA originais foram preservados antes dos retestes, assim como as variantes posteriores. A [lista de quadros](resultados/verificacao.txt) dá os hashes completos.
 
-O código 1 em [etapas](resultados/etapas.tsv) marca o bloqueio inicial. A retomada completou as cenas que faltavam, sem substituir a amostra original. O código 0 da retomada indica conclusão dessas cenas. O verificador final continua reprovando os hashes ausentes. Para reproduzir os controles adicionais, use a etapa `controle` após a R5 correspondente. A partir da retomada, as séries RTX do ciclo de reentrada acrescentam a concorrência das candidatas ao A/A inicial.
+O código 1 em [etapas](resultados/etapas.tsv) marca o bloqueio inicial. A retomada completou as cenas que faltavam, sem substituir a amostra original. O código 0 da retomada indica conclusão dessas cenas. O verificador final continua reprovando os hashes ausentes. Para reproduzir os controles adicionais da R5, passe `controle 1 3` e depois `controle 2 2` ao lançador. Se uma série parar por hash exclusivo, rode `serie` novamente para completar as cenas pendentes. O arquivo de resultados é cumulativo. A conferência final retorna 1 quando há reprovação. A opção `--registrar` mantém o diagnóstico e permite concluir a geração do relatório. A partir da retomada, as séries RTX do ciclo de reentrada acrescentam a concorrência das candidatas ao A/A inicial.
 
 ### RTX em DPR 1
 
@@ -110,3 +114,19 @@ A [tabela de frequências](resultados/frequencias.tsv) reúne as contagens por q
 ### SwiftShader em DPR 2, custo de 2 ms
 
 As 20.768 comparações passaram, com e sem Worker, sem diferenças de estado ou de imagem.
+
+### SwiftShader em DPR 2, custo de 9 ms
+
+As 20.768 comparações passaram, com e sem Worker. Nos oito perfis do SwiftShader foram 83.072 comparações sem desvio.
+
+## Verificar os dados publicados
+
+A conferência abaixo usa apenas os arquivos da auditoria. O primeiro comando deve apontar os oito quadros reprovados ao final da listagem. O último usa Pillow e NumPy para conferir as 120 imagens, contar os pixels diferentes e calcular a maior diferença absoluta de canal de 8 bits.
+
+```bash
+d=bancada/r8b-2
+python3 -I "$d/roteiros/organizar.py" "$d/resultados" --registrar
+python3 -I "$d/roteiros/resumir.py" "$d/resultados"
+python3 -I "$d/roteiros/tempos.py" "$d/resultados"
+python3 -I "$d/roteiros/pixels.py" "$d/resultados"
+```
