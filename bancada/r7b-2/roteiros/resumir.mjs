@@ -8,12 +8,15 @@ function med(x) {
   return (v[Math.floor(v.length/2)] + v[Math.floor((v.length-1)/2)]) / 2;
 }
 const grupos = Object.groupBy(dados, x => x.etapa + "/" + x.nome);
-assert.equal(Object.keys(grupos).length, 11);
+const parcial = process.argv[3] === "--parcial";
+if (!parcial) assert.equal(Object.keys(grupos).length, 11);
 for (const [caso, linhas] of Object.entries(grupos)) {
-  assert.deepEqual(linhas.map(d => d.rodada), Array.from({length: 15}, (_, i) => i-3));
+  assert(linhas.length <= 15);
+  assert.deepEqual(linhas.map(d => d.rodada), Array.from({length: parcial ? linhas.length : 15}, (_, i) => i-3));
   const amostras = linhas.flatMap(d => d.ambiente.flatMap(x => [x.antes, x.depois]));
   assert(amostras.every(x => x.load1 < 10 && x.kHz > 0));
   const ms = linhas.filter(d => d.rodada >= 0).map(d => d.ms);
+  if (!ms.length) continue;
   const controle = ms.map(([a,b]) => (a+b)/2);
   const ruido = med(ms.map(([a,b],i) => 100*Math.abs(a-b)/controle[i]));
   const ganhos = ms.map(([, , c],i) => 100*(1-c/controle[i]));

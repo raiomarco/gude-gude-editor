@@ -1,6 +1,6 @@
 # R7b-2 · Código de pista na v2.96
 
-**Manter o PR 4 com o escopo reduzido.** Sugestão de título — “Acelera a geração do código de pistas com Ligação e de pistas com muitas peças sobrepostas”. A prova de igualdade foi concluída. A medição em Node segue o [roteiro](roteiros/medir.mjs), com carga de um minuto abaixo de 10.
+**Manter o PR 4 reduzido.** Título sugerido — **Acelera a geração do código de pistas com Ligação e reaproveita as projeções das cascas**. Na pista de 200 peças com 20 Ligações, a mediana do ganho foi de 91,30% frente a 2,26% de A/A. As doze rodadas superaram esse ruído. O resultado justifica manter a mudança das Ligações. Deixar a geometria no segundo commit para revisão separada e evitar prometer ganhos gerais sem concluir as demais medições.
 
 ## Escopo
 
@@ -21,6 +21,24 @@ A prova compara a base, o primeiro commit e o porte completo. Cada texto e a ser
 
 **Física local — 56/56, 6.645 resumos.** Passaram 8 oficiais, 9 extras, 10 casos de estresse, 16 quedas e 1 de botão e porta, mais 6 sondas da v2.95 e 6 da v2.96. O conferidor verificou também as assinaturas, os contadores e, quando aplicável, os cortes, estados de desenho, isolamento e observações. As linhas de resultado coincidem com as da base na R7a, reordenadas para compensar a ordem de expansão dos nomes dos arquivos. [Conferência](evidencias/fisica.txt)
 
+## Tempos no Node
+
+| Código completo | Base (ms) | Porte (ms) | Ganho | A/A | Acima do A/A |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 200 peças, 20 Ligações | 999,43 | 90,49 | 91,30% | 2,26% | 12/12 |
+| Funis, parcial | 266,00 | 225,30 | 17,70% | 22,17% | 2/5 |
+
+**Limite da coleta.** O ganho em Funis ficou dentro da variação de A/A. O processo aguardou mais de seis horas após a última tentativa descartada, sem completar outro trio com carga abaixo de 10. Faltaram sete trios de Funis, Tudo Caro, 200 soltas, cima3 e toda a etapa geométrica, inclusive a Maratona. A [triagem da R7a](https://github.com/raiomarco/gude-gude-editor/tree/0a4c624/bancada/r7a) mediu as mesmas mudanças em outra condição de carga. Seus números ficam fora desta tabela.
+
+As leituras de carga das tomadas aceitas, incluindo aquecimentos, ficaram entre 9,52 e 9,90. Frequências mínimas, medianas e máximas em MHz foram 800 / 2.899,93 / 3.400 na pista com Ligações e 2.300 / 2.700 / 3.400 em Funis. Houve [três descartes](evidencias/descartes.jsonl). Para recalcular a tabela parcial use `node roteiros/resumir.mjs evidencias/tempos.jsonl --parcial` nesta pasta. A execução normal exige as onze séries completas.
+
+Usei Node 26.15.0 no Ryzen 9 9950X e fixei o processo na CPU lógica 4. A e A2 são duas instâncias do codificador de `d4de034`. C é o porte completo. O plano de cada série prevê três trios de aquecimento e doze válidos, com as seis ordens de A, A2 e C duas vezes. Cada tomada cronometra o lote indicado por `n` e divide pelo número de chamadas. A igualdade de todos os textos ou de todas as cascas e pares é conferida fora do cronômetro.
+
+Para cada trio, a referência é a média de A e A2. Ganho é `100 × (1 − C / referência)` e A/A é `100 × |A − A2| / referência`. A tabela mostra medianas por coluna. Por isso o ganho pode diferir da razão entre as medianas de tempo. A última coluna conta trios em que o ganho passou da mediana de A/A. Valores positivos indicam menos tempo. A/A estima variação local e não é um intervalo de confiança.
+
+A coleta lê `/proc/loadavg` e `cpuinfo_avg_freq` antes e depois de cada lote. O roteiro aguarda carga de um minuto abaixo de 10 e descarta o trio se alguma leitura atingir 10. Os registros incluem horário UTC, frequência em kHz, CPU, ordem e carga. [Medição](roteiros/medir.mjs) · [Resumo](roteiros/resumir.mjs) · [Tomadas](evidencias/tempos.jsonl) · [Medianas e faixas por pista](evidencias/medianas.jsonl)
+
+A Maratona (`cima4`) tem 276 blocos. As duas versões recusam o código acima de 200. O roteiro prevê medir as cascas e os pares dos 276 blocos, sem encurtar a pista nem alterar o limite. A etapa de geometria inclui a montagem usada por `cascasDosBlocos` e a comparação dos pares. Ela exclui o cálculo do alvo e a escrita.
 
 ## Reprodução
 
