@@ -1,6 +1,7 @@
   if (etapa === "tempo") {
     const perfilCPU = rtx ? "A" : "B";
     const ensaios = [
+      ...["cima4","tudo-caro"].map(pista=>["tempo-passo",pista,["base","8","9","89","A2"]]),
       ...["cima4","tudo-caro"].map(pista=>["tempo-checkpoint", pista, ["base", "8", "9", "89", "todos", "A2"]]),
       ...["ligacao","tudo-caro","cima4"].map(pista=>["tempo-blocos",pista,["base","11","22","todos","A2"]]),
     ];

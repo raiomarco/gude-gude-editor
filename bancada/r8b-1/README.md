@@ -2,6 +2,8 @@
 
 **Parcial de 14/12/2026.** As branches estão no fork. Provas visuais e medições em andamento. A publicação nos PRs cabe à liderança.
 
+**Ressalva do 11.** A série principal segue no commit a4b4233. A liderança apontou um falso negativo na revisão A27. O [caso mínimo](resultados/a27/vertice.jsonl) confirma o defeito com e sem o 22. A correção do 11, 1dad782, é avaliada [à parte](A27.md).
+
 Cada commit parte diretamente de [d0b95ec](https://github.com/FelpsFelpsFelps/gude-gude-editor/commit/d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b). O [registro do remoto](resultados/heads.tsv) traz os identificadores completos.
 
 | PR | Branch | Commit | Arquivo | Acréscimos | Remoções |
@@ -53,7 +55,7 @@ O [piloto](resultados/piloto/) comparou o conjunto completo com a base na RTX, D
 
 A [reprodução](REPRODUZIR.md) descreve a captura, os controles, as medições e os limites da prova. O Worker existe apenas nas cópias locais da bancada.
 
-A [grade parcial](resultados/imagens.tsv) inclui os oito perfis na RTX e no SwiftShader com DPR 1, custos 2 e 9 ms, com e sem Worker. Foram 23.184 quadros das candidatas na R5 e 9.024 nos seis cortes, somando 32.208. Nenhum quadro ficou fora do conjunto da base. A [tabela de variantes](resultados/variantes.tsv) separa os hashes por quadro.
+A [grade parcial](resultados/imagens.tsv) inclui os 12 perfis da RTX com DPR 1 e 2 e do SwiftShader com DPR 1, custos 2 e 9 ms, com e sem Worker. Foram 34.776 quadros das candidatas na R5 e 13.536 nos seis cortes, somando 48.312. Nenhum quadro ficou fora do conjunto da base. A [tabela de variantes](resultados/variantes.tsv) separa os hashes por quadro.
 
 ### F52, quadro 12 da cima1 em 3D
 
@@ -69,3 +71,5 @@ A primeira rodada registrou reprovação e bloqueou o restante das fitas do 9 e 
 ### Recomeçar na janela composta
 
 Em SwiftShader, DPR 1, custo 2 ms e Worker, a janela de 759 px em 8+9 produziu [428e790f](resultados/rgba/428e790f737ee40379a503b262014afaf50a34aff3e3e97bd6ee925e64aaf020-759x720.png). A própria base o produziu em 8 de 300 tomadas. As outras 292 deram [c392ae27](resultados/rgba/c392ae27e9e1d9ecb541491a256e3aadd5f223ebc5c12736f8079dd2c5cccee2-759x720.png). A diferença ficou no pixel (403, 64). Em 760 px, as duas variantes apareceram em uma e quatro das cinco tomadas iniciais, com diferença em (403, 63) e (403, 64). A faixa inferior começava em y = 698 nas duas larguras. Veja [limites e diferenças por canal](resultados/diferencas.tsv).
+
+Na RTX em DPR 2 e 9 ms, na foto 3D de índice 5, os quatro portes juntos produziram uma variante em 759 px sem Worker e outra em 760 px com Worker. A própria base reproduziu cada uma em 7 de 300 tomadas do respectivo caso. O custo e as dimensões permaneceram fixos. Os PNGs, as tabelas de frequência e as diferenças medidas por canal acompanham os lotes.

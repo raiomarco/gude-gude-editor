@@ -38,5 +38,5 @@ with (e/'imagens.tsv').open('w') as tabela,(e/'variantes.tsv').open('w') as vari
                 if len(contagem)>1:
                     n+=1
                     for h,nvezes in contagem.items():
-                        print(f.stem,chave,i,h,nvezes,','.join(encontrados[i,h]),sep='\t',file=variantes)
+                        print(f.stem,chave,i,h,nvezes,','.join(encontrados[i,h]) or '-',sep='\t',file=variantes)
         print(*f.stem.split('-'),len(grupos),aa,incidentes,n,fora,estados,*(por[k] for k in alvos),sep='\t',file=tabela)

@@ -87,3 +87,12 @@ troca('  const nomes = Object.keys(alvos).filter(nome => !bloqueadas.has(nome));
   const nomes = Object.keys(alvos).filter(nome => !ja.includes(nome) && !bloqueadas.has(nome));
   if(ja.length&&!nomes.length)return true;''')
 p2.write_text(s)
+shutil.copyfile(r/'tempo-passo.mjs',p.parent/'tempo-passo.mjs')
+s='import {tempoPasso} from "./tempo-passo.mjs";\n'+p1.read_text()
+troca('if (cena === "tempo-blocos" || cena === "tempo-maratona"', 'if (cena === "tempo-passo" || cena === "tempo-blocos" || cena === "tempo-maratona"')
+troca('      if (cena === "tempo-blocos") return', '      if (cena === "tempo-passo") return await pagina.evaluate(tempoPasso,{nome:gesto,defExterna});\n      if (cena === "tempo-blocos") return')
+p1.write_text(s)
+troca('resultado = await pagina.evaluate(async gesto => {\n        const { executar }', 'resultado = await pagina.evaluate(async ({gesto,n}) => {\n        const { executar }')
+troca('await executar({ n: 200, gesto, prova: true','await executar({ n, gesto, prova: true')
+troca('return (await window.f42Rodar()).estados;\n      }, gesto);','return (await window.f42Rodar()).estados;\n      }, {gesto,n:Number(process.env.R8_PECAS??200)});')
+p1.write_text(s)

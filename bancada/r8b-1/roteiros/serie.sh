@@ -20,7 +20,7 @@ rodar() {
 ganho() {
   printf "%s\t%s\n" "$(date -Is)" "$(cut -d" " -f1 /proc/loadavg)" >> e/carga.tsv
   for p in rtx software; do
-    if [[ -f e/ganho-$p.jsonl ]] && [[ $(grep -c '"valida":true' e/ganho-$p.jsonl) == 81 ]]; then continue; fi
+    if [[ -f e/ganho-$p.jsonl ]] && [[ $(grep -c '"valida":true' e/ganho-$p.jsonl) == 111 ]]; then continue; fi
     if awk '{exit ($1>=10)}' /proc/loadavg; then rodar ganho-$p ganho "$p" 1 2 0; fi
   done
 }

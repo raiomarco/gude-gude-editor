@@ -25,7 +25,7 @@ node "$t/r/diferencas.mjs" "$t/e"
 python3 -I "$t/r/tempos.py" "$t/e"
 ```
 
-A última verificação exige 81 tomadas válidas em cada perfil. Os verificadores aceitam também o diretório de resultados publicado como argumento. Para descartar a rodada local, remova apenas o diretório temporário criado no início, depois de conferir os resultados e o fim das unidades.
+A última verificação exige 111 tomadas válidas em cada perfil. Os verificadores aceitam também o diretório de resultados publicado como argumento. Para descartar a rodada local, remova apenas o diretório temporário criado no início, depois de conferir os resultados e o fim das unidades.
 
 ## Controle do Worker
 
@@ -52,3 +52,5 @@ Chromium em janela, CPU 4× por CDP. A usa ANGLE Vulkan NVIDIA e B usa SwiftShad
 Na primeira R5, a versão do roteiro em b40acd3 fez os 300 controles sequenciais completos e encerrou a etapa com código 1. Para obter os controles adicionais, com o arquivo do lote em resultados, rode `bash "$t/r/lancar.sh" "$t" controle` e aguarde. O roteiro [controle.sh](roteiros/controle.sh) seleciona o mesmo perfil e a mesma cena. Faz uma tomada completa da base para verificar o estado do lote original, depois 100 grupos de três tomadas até o quadro de índice 12. A tomada de verificação não entra nas frequências.
 
 Na retomada de serie, cada lote lê as provas já emitidas e abre só as combinações restantes. O [verificador](roteiros/organizar.py) reconstrói, para cada quadro, o conjunto das tomadas da base, incluindo as [adicionais](roteiros/reunir.py) quando coincidem a árvore, o perfil e os resumos do estado. O campo rgba no arquivo bruto aponta um hash ausente até o instante da prova. A coluna fora em imagens.tsv conta os que seguem ausentes após incorporar todos os controles. Cada posição ainda precisa coincidir com um hash da base. Desde a retomada, a F52 3D em RTX inclui controles concorrentes antes de ler as candidatas. Se algum quadro ainda faltar, pode-se reproduzir apenas o prefixo até o último quadro em questão. Cada leitura conta exclusivamente para as posições que contém.
+
+Para medir o [passo em regime](roteiros/tempo-passo.mjs), o navegador monta cada pista e larga 1.000 bolinhas com semente 123456789. Descarta 300 passos de aquecimento. Cronometra 10 lotes contíguos de 60 chamadas ao passo completo, sem desenho, e calcula o tempo médio por passo nos 600 avanços. Há duas atualizações periódicas de peças por lote. As assinaturas e a quantidade de bolinhas vivas são coletadas fora do cronômetro e devem coincidir em base, 8, 9, 8+9 e segunda base, nos três pares de cada perfil. A tabela sinaliza separadamente ganho e piora acima do A/A.
