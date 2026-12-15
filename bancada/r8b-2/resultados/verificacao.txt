@@ -3,5 +3,14 @@
 17 57 2 6
 trio 57 2 6
 r5-rtx-1-2-w0.jsonl 2576 {'13': 644, '14': 644, '17': 644, 'trio': 644}
+r5-rtx-1-2-w1.jsonl 2576 {'13': 644, '14': 644, '17': 644, 'trio': 644}
 cortes-rtx-1-2-w0.jsonl 1128 {'13': 282, '14': 282, '17': 282, 'trio': 282}
 f73-rtx-1-2-w0.jsonl 6680 {'13': 1670, '14': 1670, '17': 1670, 'trio': 1670}
+REPROVADO r5-rtx-1-2-w1.jsonl 13 "ciclo/2/maratona" 4 978ebef5ff5ca03133d5ed62ae5b2eacd1d2fe2c150ff8a25e2dbcc5da838ad8 600
+REPROVADO r5-rtx-1-2-w1.jsonl 13 "ciclo/2/maratona" 5 200674ed499ae86aeddef7613877856b48b025f555d20ef900e8488bd756a8ab 600
+REPROVADO r5-rtx-1-2-w1.jsonl 13 "ciclo/2/maratona" 6 62fbcc6aae5faa571d985b5dc600fc9c3787a90425d84ee8f88e0a875a5987fe 600
+REPROVADO r5-rtx-1-2-w1.jsonl 13 "ciclo/2/maratona" 7 e6eb383614262e3a839fea9bf81801855bfcd53413d2aae40689e9e0c3cd492e 600
+REPROVADO r5-rtx-1-2-w1.jsonl 13 "ciclo/2/maratona" 8 820e3d4ea862b91d4bf7d7d084529f519bdf0693bc86465d7b6d23337c502b4c 600
+REPROVADO r5-rtx-1-2-w1.jsonl 13 "ciclo/2/maratona" 9 e92bbcf5b20908de379cec499bcd6694d83aaee4d6de71957892f3878ffb67ee 600
+REPROVADO r5-rtx-1-2-w1.jsonl 13 "ciclo/2/maratona" 10 8fc57c9726f00ae7aab794603a3b0cbf451c8f005decac92419dde253f02dd8f 600
+REPROVADO r5-rtx-1-2-w1.jsonl 13 "ciclo/2/maratona" 11 8f261afd2a00178c8db0769bf708308378d2e93074cfde38136616a3fe2d8baf 600

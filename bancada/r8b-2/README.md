@@ -60,4 +60,12 @@ python3 -I "$t/r/resumir.py" "$t/e"
 
 [Resultados por árvore e série](resultados/imagens.tsv) e [conferência automática](resultados/verificacao.txt). A R5 tem 26 casos por árvore, incluindo a arena, composição HTML em 759, 760 e 761 px, arrasto e ciclo do Testar. As três pistas com seis cortes incluem o portal e o bumper. A F73 cobre a Maratona e a Tudo Caro, com e sem queda, em 1280×720, 320×239, 585×464, 911×697 e 1920×1080. Cada perfil completo soma 10.384 comparações nas quatro árvores.
 
-O primeiro perfil fechado, RTX, DPR 1, custo 2 ms e motor local, passou. A base produziu duas variantes no quadro 12 de `f52/2/cima1/3d`, com frequências 3 e 2. Ambas estão em [RGBA](resultados/rgba). Nenhuma candidata saiu do conjunto de hashes da base. As outras combinações continuam em execução.
+O primeiro perfil fechado, RTX, DPR 1, custo 2 ms e motor local, passou. A base produziu duas variantes no quadro 12 de `f52/2/cima1/3d`, com frequências 3 e 2. Ambas estão em [RGBA](resultados/rgba). Nenhuma candidata saiu do conjunto de hashes da base. A grade seguinte está em execução. Veja a restrição de aprovação abaixo.
+
+### Reprovação do desenho no ciclo da Maratona
+
+**Não aprovar o porte 13.** Na RTX, DPR 1, custo 2 ms, com Worker, a árvore do 13 combinada com o 17 produziu oito hashes ausentes da base no primeiro 3D, índices 4 a 11. A câmera, passo e demais campos de estado registrados coincidiram. O trio e 14 e 17 passaram na mesma cena. Não há causa demonstrada.
+
+As [300 tomadas da rodada](resultados/r5-rtx-1-2-w1.jsonl) e [mais 300 até o quadro 11](resultados/controles/r5-rtx-1-2-w1-ciclo-1.jsonl) usam o mesmo caso, com grupos de três páginas no mesmo Chromium. Na segunda série, uma tomada inteira de ancoragem verificou o estado e a sequência original de imagens antes de executar os prefixos. A base deu o hash `0d29dc3f` no quadro 4 em 596 das 600 tomadas. Quatro outros hashes da base ocorreram uma vez cada. O da candidata, `978ebef5`, não apareceu. Os dois RGBA originais foram preservados antes dos retestes, assim como as variantes posteriores. A [lista de quadros](resultados/verificacao.txt) dá os hashes completos.
+
+O código 1 em [etapas](resultados/etapas.tsv) marca o bloqueio inicial. A retomada completou as cenas que faltavam, sem substituir a amostra original. O código 0 da retomada indica conclusão dessas cenas. O verificador final continua reprovando os hashes ausentes. Para reproduzir os controles adicionais, use a etapa `controle` após a R5 correspondente. A partir da retomada, as séries RTX do ciclo de reentrada acrescentam a concorrência das candidatas ao A/A inicial.

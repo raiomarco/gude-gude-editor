@@ -33,6 +33,7 @@ for id in ['17','trio']:
     assert next(x for x in rec if x.get('id')==id and x['caso']=='batalha')['impulsos']>0
 for f in (e/'rgba').glob('*.rgba.gz'):
     assert hashlib.sha256(gzip.decompress(f.read_bytes())).hexdigest()==f.name[:64]
+falhas=[]
 for grupo in ('r5','cortes','f73'):
     for raster in ('rtx','software'):
         for dpr in (1,2):
@@ -60,9 +61,12 @@ for grupo in ('r5','cortes','f73'):
                         abertura={y['hash'] for y in dados if y['tipo']=='controle-abertura' and y['caso']==x['caso']}
                         assert len(controles)>=2 and x['quadros']==len(x['quadrosB'])
                         for i,h in enumerate(x['quadrosB']):
-                            assert (i==0 and h in abertura) or any(i<len(y['hashes']) and y['hashes'][i]==h for y in controles)
+                            if not ((i==0 and h in abertura) or any(i<len(y['hashes']) and y['hashes'][i]==h for y in controles)):
+                                falhas.append((f,x['nome'],chave,i,h,len(controles)))
                         total[x['nome']]+=x['quadros']
                     n,quadros={'r5':(26,587+57),'cortes':(3,282),'f73':(20,1670)}[grupo]
                     assert len(casos)==n*4,(f,len(casos))
                     assert total==Counter({k:quadros for k in ids}),(f,total)
                     print(f,sum(total.values()),dict(total))
+for falha in falhas:print("REPROVADO",*falha)
+if falhas and "--registrar" not in sys.argv:sys.exit(1)

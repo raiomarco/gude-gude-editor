@@ -49,9 +49,9 @@ export async function compararImagem({ tomar, nomes, emitir, minimo, rtx, bloque
   // Cada tomada tem página e contexto próprios. A/A primeiro. A janela
   // composta precisa ser a ativa durante o hover, portanto roda sozinha.
   const lote = base[0].estado.includes('"nome":"início"') ? 1 : Number(process.env.PAGINAS ?? 2);
-  // Composição acelerada da F52. Além das duas tomadas sequenciais,
+  // Composição acelerada da F52 e ciclo de reentrada. Além das duas tomadas sequenciais,
   // submeter a base à mesma concorrência das candidatas.
-  if (rtx && prefixo && lote > 1) {
+  if (rtx && (prefixo || base[0].estado.includes('"nome":"editor antes"')) && lote > 1) {
     for(const q of await Promise.all(Array.from({length:lote},()=>tomar("base")))) registrar(q);
   }
   for (let j = 0; j < nomes.length; j += lote) {
