@@ -25,7 +25,8 @@ case $grupo in
   r5) cmd=(node "$t/r5/provar.mjs" "$perfil" "$dpr" "${7:-.}" pixel);;
   f73) export BATERIA=f73 F73_TAMANHOS="${TAMANHOS:-1280x720,320x239,585x464,911x697,1920x1080}"
     if [[ $perfil = software ]]; then perfil=b; fi
-    cmd=(node "$t/f/provar.mjs" prova "$perfil" d0b95ec "${7:-.}");;
+    programa=provar; if [[ -n ${R8_F73:-} ]]; then programa=controle;fi
+    cmd=(node "$t/f/$programa.mjs" prova "$perfil" d0b95ec "${7:-.}");;
   cortes)
     if [[ $perfil = software ]]; then perfil=b; fi
     cmd=(node "$t/f/provar.mjs" prova "$perfil" d0b95ec "${7:-queda}");;

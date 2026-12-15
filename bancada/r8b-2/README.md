@@ -54,7 +54,7 @@ python3 -I "$t/r/resumir.py" "$t/e"
 | Worker, corte no piso ocupado e queda | — | — | 6/6 | 6/6 |
 | Recuperação e batalha no navegador | — | — | 5/5 | 5/5 |
 
-[Registros por caso](resultados). No transporte, cada execução com Recomeçar tem três passos adicionais antes da largada. Cada série de seis quedas chegou ao passo 300 com as 30 bolinhas fora da pista. O [piloto da combinação](resultados/piloto) comparou 640 capturas na RTX, DPR 1, custo de 2 ms, nos dois modos. Não houve divergência. A matriz completa continua em execução. Até o fechamento desta etapa a carga não permitiu aferir ganho.
+[Registros por caso](resultados). No transporte, cada execução com Recomeçar tem três passos adicionais antes da largada. Cada série de seis quedas chegou ao passo 300 com as 30 bolinhas fora da pista. O [piloto da combinação](resultados/piloto) comparou 640 capturas na RTX, DPR 1, custo de 2 ms, nos dois modos. Não houve divergência. As medições de desempenho foram feitas na etapa seguinte, durante a janela de carga baixa.
 
 ## Matriz de imagem
 
@@ -98,3 +98,11 @@ Os quatro perfis tiveram 41.536 comparações sem divergência de estado ou imag
 ### RTX em DPR 2, custo de 2 ms
 
 As 20.768 comparações passaram. Na Maratona sem queda, 1920×1080 em DPR 2, os quadros 22 e 28 do 14 coincidiram com a base em 198 das 300 tomadas por modo. Os quatro RGBA de 3840×2160 foram preservados. A partir dos perfis de 9 ms em DPR 2 a prova de 1920×1080 também inclui controles concorrentes antes das candidatas.
+
+### RTX em DPR 2, custo de 9 ms
+
+As 20.768 comparações passaram. Em 320×239 na Tudo Caro sem Worker, o quadro 1 do trio sem queda ocorreu em 34 de 300 tomadas da base, e o do 13 com queda em 54 de 300. Com Worker, o 13 sem queda teve 17 coincidências em 300. Em 1920×1080 na Tudo Caro com Worker e sem queda, os seis hashes do 17 nos quadros 1 a 3, 64, 68 e 72 ocorreram duas vezes cada em 300 tomadas da base.
+
+Em 1920×1080 na Maratona com Worker, sem queda, os quadros 1 a 3 do 14 não ocorreram nas primeiras 300 tomadas da base. Uma [série extra](resultados/controles/f73-rtx-2-9-w1-cima4-1.jsonl) de 300 tomadas com duas páginas simultâneas, como as candidatas em DPR 2, reproduziu cada um duas vezes. Uma tomada completa ancorou o estado e as imagens antes de repetir o trecho da porteira. A série principal foi retomada para os três casos que faltavam. Os dois registros de saída da F73 retratam essas etapas.
+
+A [tabela de frequências](resultados/frequencias.tsv) reúne as contagens por quadro com mais de um hash e as candidatas correspondentes. Para repetir o controle da Maratona em DPR 2, use `bash "$t/r/lancar.sh" "$t" extra cima4 3 2 1` depois da prova principal. Para refazer a tabela, use `python3 -I "$t/r/frequencias.py" "$t/e"`.
