@@ -1,0 +1,84 @@
+base d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b
+13 1fe44345b9052cb06197c879afe8e7de8f58ba0f
+ desenho.js | 135 ++++++++++++++++++++++++++++++++++++++++++++++++++++---------
+ editor.js  |   8 ++--
+ 2 files changed, 121 insertions(+), 22 deletions(-)
+14 c74bdf8b6ce2679dae384b3e63d3c70db12a3ac3
+ blocos.js  | 15 +++++++++++++++
+ editor.js  | 48 +++++++++++++++++++++++++++++++-----------------
+ externo.js | 16 +++++++++-------
+ 3 files changed, 55 insertions(+), 24 deletions(-)
+17 dba0472a80d7a46f3db8978858a7fe83d24099b2
+ desenho.js         |   4 +
+ externo.js         | 220 +++++++++++++++++++++++++++++++++++++++++++++--------
+ teste-no-worker.js | 217 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ teste-worker.js    | 111 +++++++++++++++++++++++++++
+ 4 files changed, 520 insertions(+), 32 deletions(-)
+4 7a0641a304285505546d3f7e455ed51ba29a2423
+8 53dfe01d17f3393aaa057d7be627db1c2975ea85
+9 75e4975b76bc25434744a4b67499f656f445df99
+11 1dad782d9d84f125c1cd5fae68281073465b889b
+22 b1b9fe0d5ce0f83239a5da74810bdf8b1191d1be
+23 e55561d41cdf7dc96cadccb30d8e58d61bf87317
+13 + 14
+9f39b4322124194bb41bb951aed319c12b578537
+13 + 17
+28a65a7906dcbcd753ac924e3a4d6f75a0ca068e
+13 + 4
+5c3234238151af569e6f1a0641335beb38ee1e20
+13 + 8
+4fbb0ffb27df3526e95e933b307b1878a6d61141
+13 + 9
+65d16ebeb26062efd9b34ea9c0b0c663226ea5a9
+13 + 11
+2e9528733c158a09a9ef9f0ff3111eebda596867
+13 + 22
+1508280ca5dce9bea0065bbac3fd386d3cdf5920
+13 + 23
+2994ce3896b131f8d91f0ac692aaa583ccaa1400
+14 + 17
+3e78dd317bf870e73cf873edbf643b97d6eec41b
+14 + 4
+b7c8d617992e4f2e6c6312d253b6d8868636d651
+14 + 8
+9676ad0ae857ffac3b51b0dac8f7289675510255
+14 + 9
+08fb708b14fd5b9352096f26c1172a4006009f18
+14 + 11
+fab6e91c9bdf0af0a027a55b5021f538182cfac1
+14 + 22
+971692e561790d9dfeaf5ee1e1642c41b71a1f1d
+14 + 23
+2f5ee6b360df6d952052e0606962024d1d529c63
+17 + 4
+3e72ec3e08ff251486ca4a0165735ff748b7cb04
+17 + 8
+ce31274b2f2859c40b47811dd49b85c34dd108df
+17 + 9
+91cd960d71e9740e1782841b909a08106ff81dc4
+17 + 11
+0d654006bcb48ea133d7783d775a1a5ead95e521
+17 + 22
+e3bf3775c8346d04d7e4caccd50b7983cf26af81
+17 + 23
+06342d9264a5d2662c680b33ba6ec5dcd0e330df
+13 + 14 = dupla 9f39b4322124194bb41bb951aed319c12b578537
+dupla + 17 = trio 6ceb47b3cea0e30427e2829ba5e9d549c64381fd
+trio + 4
+df36dc166d5ccf41fd3d684ba305631aaee75c36
+trio + 4 = ate-4 df36dc166d5ccf41fd3d684ba305631aaee75c36
+trio + 8
+59296dbc863a05a4bab7beb329bdd41b5df73380
+ate-4 + 8 = ate-8 4b126e976321e7ef322f8ddb055c193800a31891
+trio + 9
+c1b6f7b7da69e0519455fe7461c433790039856e
+ate-8 + 9 = ate-9 999c85513d849c5e12287e1e225b4684d1af9de0
+trio + 11
+acee43c919ddf20cb119ce092a260b33c9f487dd
+ate-9 + 11 = ate-11 2d2537e518086725eb4ea96a6ce29579b780f94d
+trio + 22
+df0c3de8d0c9b5ca30b572c47dc6cfb7f6034b47
+ate-11 + 22 = ate-22 3ff1fd5378ae11fe33778dd7203f7bb3b8adadc3
+trio + 23
+fcad487230ccacefe9605a7159d620ae26eae492
+ate-22 + 23 = ate-23 bb80502020d00f328c854f979f586c12acdceb75

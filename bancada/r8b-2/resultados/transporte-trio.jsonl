@@ -1,0 +1,12 @@
+{"id":"trio","nome":"cima4","ponto":[4251.874,14128.843],"reinicio":false,"queda":false,"cortes":[],"vivas":30,"passos":300,"assinatura":"6b2c5b8d","workers":1}
+{"id":"trio","nome":"cima4","ponto":[4251.874,14128.843],"reinicio":true,"queda":false,"cortes":[],"vivas":30,"passos":303,"assinatura":"3fbf5c29","workers":1}
+{"id":"trio","nome":"cima4","ponto":[-921.627,27769.609],"reinicio":false,"queda":false,"cortes":[],"vivas":30,"passos":300,"assinatura":"4bc925b8","workers":1}
+{"id":"trio","nome":"cima4","ponto":[-921.627,27769.609],"reinicio":true,"queda":false,"cortes":[],"vivas":30,"passos":303,"assinatura":"5673bcd8","workers":1}
+{"id":"trio","nome":"cima4","ponto":[-14048.26,41772.298],"reinicio":false,"queda":false,"cortes":[],"vivas":30,"passos":300,"assinatura":"f70cda54","workers":1}
+{"id":"trio","nome":"cima4","ponto":[-14048.26,41772.298],"reinicio":true,"queda":false,"cortes":[],"vivas":30,"passos":303,"assinatura":"ce31ac58","workers":1}
+{"id":"trio","nome":"tudo-caro","ponto":[-12200,-13000],"reinicio":false,"queda":false,"cortes":[],"vivas":30,"passos":300,"assinatura":"0267068a","workers":1}
+{"id":"trio","nome":"tudo-caro","ponto":[-12200,-13000],"reinicio":true,"queda":false,"cortes":[],"vivas":30,"passos":303,"assinatura":"5bc7b7c0","workers":1}
+{"id":"trio","nome":"tudo-caro","ponto":[-12000,-13000],"reinicio":false,"queda":false,"cortes":[],"vivas":30,"passos":300,"assinatura":"50fe3cae","workers":1}
+{"id":"trio","nome":"tudo-caro","ponto":[-12000,-13000],"reinicio":true,"queda":false,"cortes":[],"vivas":30,"passos":303,"assinatura":"c8d0003a","workers":1}
+{"id":"trio","nome":"tudo-caro","ponto":[-11000,-13000],"reinicio":false,"queda":false,"cortes":[],"vivas":30,"passos":300,"assinatura":"d564e140","workers":1}
+{"id":"trio","nome":"tudo-caro","ponto":[-11000,-13000],"reinicio":true,"queda":false,"cortes":[],"vivas":30,"passos":303,"assinatura":"6b3d4870","workers":1}
