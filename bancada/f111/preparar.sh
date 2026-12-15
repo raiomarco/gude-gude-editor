@@ -21,3 +21,4 @@ done
 python3 -I bancada/f111/dirigir.py "$t"
 node --check "$t/r5/dirigida.mjs"
 node --check "$t/r5/recuperacao.mjs"
+cp bancada/f111/controles.sh "$t/r/"

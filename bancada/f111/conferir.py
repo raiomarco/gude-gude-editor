@@ -78,6 +78,19 @@ for grupo,(n,q) in {'r5':(26,644),'cortes':(3,282),'f73':(20,1670)}.items():
                     nome=f'{grupo}-{raster}-{dpr}-{custo}-w{worker}'
                     if '--parcial' in sys.argv and f'\t{nome}\t0\n' not in (e/'etapas.tsv').read_text():continue
                     linhas=ler(nome+'.jsonl')
+                    for extra in sorted((e/'controles').glob(nome+'_*.jsonl*')):
+                        ext=ler('controles/'+extra.name.removesuffix('.gz'))
+                        for chave in ('base','arvores','renderer','chromium','canvas','raster'):
+                            assert ext[0][chave]==linhas[0][chave]
+                        ancora,=[x for x in ext if x['tipo']=='ancora']
+                        caso=ancora['caso']
+                        assert any(x.get('caso')==caso and x['tipo']=='prova' and x['estadoSHA256']==ancora['estado'] for x in linhas)
+                        assert ancora['total']==300 and ancora['paginas']==(1 if str(caso).startswith('dom/') else 3)
+                        mais=[x for x in ext if x['tipo']=='controle']
+                        assert [x['tomada'] for x in mais]==list(range(1,301))
+                        assert all(x['caso']==caso and x['worker']==bool(worker) and x['custo']==custo and
+                                   x['estadoSHA256']==ancora['esperado'] and len(x['hashes'])==ancora['tamanho'] for x in mais)
+                        linhas.extend(mais)
                     casos=defaultdict(list)
                     for x in linhas:
                         if x['tipo'] in ['perfil','ambiente']:
@@ -110,6 +123,7 @@ for grupo,(n,q) in {'r5':(26,644),'cortes':(3,282),'f73':(20,1670)}.items():
                             if i==0:a.update(x['hash'] for x in g if x['tipo']=='controle-abertura')
                             assert a[h],(nome,k,i,h,a)
                             if len(a)>1:
+                                if '--parcial' not in sys.argv: assert sum(a.values())>=300,(nome,k,i,a)
                                 for v,num in sorted(a.items()):
                                     assert v in arquivos,(nome,k,i,v)
                                     frequencias.append([nome,k,i,v,num,sum(a.values()),int(v==h),int(v==aa[0]['hashes'][i])])

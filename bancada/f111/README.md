@@ -16,7 +16,7 @@ Na raiz desta auditoria, com o histórico disponível, Node 26, Chromium do Play
 t=$(mktemp -d /tmp/gude-f111-ensaio.XXXXXXXX)
 d="$PWD/bancada/f111"
 bash "$d/preparar.sh" "$t"
-bash "$d/fila.sh" "$t" inicial dirigida serie
+bash "$d/fila.sh" "$t" inicial dirigida serie controles
 python3 -I "$d/conferir.py" "$t/e" --frequencias 2>"$t/frequencias.tsv"
 ```
 
@@ -36,3 +36,5 @@ O [diferencial do 14](dados/montagem.jsonl) confere 92 análises completas com 2
 - Na mesma aba com `?worker=1`, o Circuito Espacial largou no passo 4. O controlador sintético entrou no passo 12, com um voo e uma entrada injetada em cada uma das quatro estruturas do desenho. Ao migrar, a simulação manteve a identidade e trocou as bolinhas. As quatro estruturas foram recriadas vazias, sem abandonar o 3D. O motor local de controle e a batalha coincidiram até o passo 43 com 930 impulsos e assinatura `a3fde017`. Recomeçar nessa abertura continuou local.
 - Após sair e abrir Salões e Turbos, houve um novo pedido de criação ao Worker. Já após cada uma das duas falhas, o modo local permaneceu e não houve tentativa de criar outra simulação no Worker. Para cada transição, as 30 bolinhas coincidiram com a simulação de controle em todos os passos de 0 a 300, incluindo oito campos e a assinatura. O arquivo registra as 301 assinaturas de cada corrida.
 - [Lista](dados/lista.jsonl) na base, no 14 e no trio. Abrir códigos de 200, 100 e 200 blocos, usar Testar com corrida de 12 passos e sair da construção entre as pistas. A análise, a pista e a assinatura coincidiram com a base. Em cada volta à lista, a referência guardada foi nula no 14 e no trio. Em cada abertura houve uma montagem nova e no Testar nenhuma montagem adicional. A base não tem esse cache, por isso o indicador de soltura só se aplica aos portes.
+
+A etapa `controles` complementa também os casos em que só a base oscilou. Para cada caso variável ainda abaixo de 300, repete a base 300 vezes no mesmo perfil, em grupos de três páginas no mesmo Chromium, com uma página por vez quando a composição HTML exige foco. A tomada inicial completa de cada série extra valida o SHA-256 do estado e da câmera contra a prova original e fica fora das frequências. Na F52 o controle pode terminar no último quadro em questão. O verificador final exige ao menos 300 tomadas por índice variável.
