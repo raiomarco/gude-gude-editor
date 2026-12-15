@@ -1,0 +1,13 @@
+serie	alvo	casos	quadros	diferencas_estado	fora_AA	variantes_no_AA	controles_base
+cortes-rtx-1-2-w0	13	3	282	0	0	0	6
+cortes-rtx-1-2-w0	14	3	282	0	0	0	6
+cortes-rtx-1-2-w0	17	3	282	0	0	0	6
+cortes-rtx-1-2-w0	trio	3	282	0	0	0	6
+f73-rtx-1-2-w0	13	20	1670	0	0	0	40
+f73-rtx-1-2-w0	14	20	1670	0	0	0	40
+f73-rtx-1-2-w0	17	20	1670	0	0	0	40
+f73-rtx-1-2-w0	trio	20	1670	0	0	0	40
+r5-rtx-1-2-w0	13	26	644	0	0	1	58
+r5-rtx-1-2-w0	14	26	644	0	0	1	58
+r5-rtx-1-2-w0	17	26	644	0	0	1	58
+r5-rtx-1-2-w0	trio	26	644	0	0	1	58

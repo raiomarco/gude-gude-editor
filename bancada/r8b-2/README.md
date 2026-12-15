@@ -55,3 +55,9 @@ python3 -I "$t/r/resumir.py" "$t/e"
 | Recuperação e batalha no navegador | — | — | 5/5 | 5/5 |
 
 [Registros por caso](resultados). No transporte, cada execução com Recomeçar tem três passos adicionais antes da largada. Cada série de seis quedas chegou ao passo 300 com as 30 bolinhas fora da pista. O [piloto da combinação](resultados/piloto) comparou 640 capturas na RTX, DPR 1, custo de 2 ms, nos dois modos. Não houve divergência. A matriz completa continua em execução. Até o fechamento desta etapa a carga não permitiu aferir ganho.
+
+## Matriz de imagem
+
+[Resultados por árvore e série](resultados/imagens.tsv) e [conferência automática](resultados/verificacao.txt). A R5 tem 26 casos por árvore, incluindo a arena, composição HTML em 759, 760 e 761 px, arrasto e ciclo do Testar. As três pistas com seis cortes incluem o portal e o bumper. A F73 cobre a Maratona e a Tudo Caro, com e sem queda, em 1280×720, 320×239, 585×464, 911×697 e 1920×1080. Cada perfil completo soma 10.384 comparações nas quatro árvores.
+
+O primeiro perfil fechado, RTX, DPR 1, custo 2 ms e motor local, passou. A base produziu duas variantes no quadro 12 de `f52/2/cima1/3d`, com frequências 3 e 2. Ambas estão em [RGBA](resultados/rgba). Nenhuma candidata saiu do conjunto de hashes da base. As outras combinações continuam em execução.
