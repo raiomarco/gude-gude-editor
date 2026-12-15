@@ -106,3 +106,7 @@ As 20.768 comparações passaram. Em 320×239 na Tudo Caro sem Worker, o quadro 
 Em 1920×1080 na Maratona com Worker, sem queda, os quadros 1 a 3 do 14 não ocorreram nas primeiras 300 tomadas da base. Uma [série extra](resultados/controles/f73-rtx-2-9-w1-cima4-1.jsonl) de 300 tomadas com duas páginas simultâneas, como as candidatas em DPR 2, reproduziu cada um duas vezes. Uma tomada completa ancorou o estado e as imagens antes de repetir o trecho da porteira. A série principal foi retomada para os três casos que faltavam. Os dois registros de saída da F73 retratam essas etapas.
 
 A [tabela de frequências](resultados/frequencias.tsv) reúne as contagens por quadro com mais de um hash e as candidatas correspondentes. Para repetir o controle da Maratona em DPR 2, use `bash "$t/r/lancar.sh" "$t" extra cima4 3 2 1` depois da prova principal. Para refazer a tabela, use `python3 -I "$t/r/frequencias.py" "$t/e"`.
+
+### SwiftShader em DPR 2, custo de 2 ms
+
+As 20.768 comparações passaram, com e sem Worker, sem diferenças de estado ou de imagem.
