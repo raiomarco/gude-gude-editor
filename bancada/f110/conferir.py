@@ -53,6 +53,21 @@ def validar(id,regs,n,lote,espera=False):
         valores=[r['espera'] for r in controles]
         print(id,'espera real mín/mediana/máx',min(valores),statistics.median(valores),max(valores))
     series[id]=[r['hashes'] for r in controles]
+    if id in novas:
+        acertos=[r for r in controles if r['hashes']==alvos[:n]]
+        print(id,'sequência completa lida igual à dupla',[r['tomada'] for r in acertos])
+        if id=='trio' and acertos:
+            r=acertos[0]
+            with (dados/'tomada85.jsonl').open() as f:
+                extrato=[json.loads(l) for l in f]
+            if extrato[1] in controles:
+                assert extrato==[perfil,r] and r['tomada']==85
+            for k in indices:
+                h=alvos[k]
+                raw=[gzip.decompress(next((pasta/'rgba').glob(h+'-*.rgba.gz')).read_bytes())
+                     for pasta in (p,dados)]
+                assert raw[0]==raw[1] and sha(raw[0])==h
+            print('Oito RGBA comparados byte a byte')
     print(id,'novas tentativas de navegação',sum(r['tipo']=='repeticao' for r in regs))
 novas=['trio','ambas','espera','carga']
 validar('rodada',inicial,32,3)
