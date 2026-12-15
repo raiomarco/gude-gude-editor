@@ -1,6 +1,6 @@
 # R8b-1 · Quatro portes para a v2.97
 
-**Parcial de 14/12/2026.** As branches estão no fork. Provas visuais e medições em andamento. A publicação nos PRs cabe à liderança.
+**14 e 15/12/2026 · Física e imagem concluídas nas seis árvores.** Os 64.416 quadros das candidatas coincidiram com a base ou com uma das variantes reproduzidas pela própria v2.97 no mesmo perfil. A medição de ganho ficou pendente por carga alta. As branches estão no fork. A publicação nos PRs cabe à liderança.
 
 **Ressalva do 11.** A série principal segue no commit a4b4233. A liderança apontou um falso negativo na revisão A27. O [caso mínimo](resultados/a27/vertice.jsonl) confirma o defeito com e sem o 22. A correção do 11, 1dad782, é avaliada [à parte](A27.md).
 
@@ -55,7 +55,18 @@ O [piloto](resultados/piloto/) comparou o conjunto completo com a base na RTX, D
 
 A [reprodução](REPRODUZIR.md) descreve a captura, os controles, as medições e os limites da prova. O Worker existe apenas nas cópias locais da bancada.
 
-A [grade parcial](resultados/imagens.tsv) inclui os 12 perfis da RTX com DPR 1 e 2 e do SwiftShader com DPR 1, custos 2 e 9 ms, com e sem Worker. Foram 34.776 quadros das candidatas na R5 e 13.536 nos seis cortes, somando 48.312. Nenhum quadro ficou fora do conjunto da base. A [tabela de variantes](resultados/variantes.tsv) separa os hashes por quadro.
+A [grade completa](resultados/imagens.tsv) cruza RTX 4090 Laptop com ANGLE Vulkan NVIDIA e SwiftShader, DPR 1 e 2, custos 2 e 9 ms, com e sem Worker. O Chromium 159 rodou em janela via Xvfb. O [verificador](resultados/conferencia.txt) contou 46.368 quadros das candidatas na R5 e 18.048 nas três pistas de seis cortes. Nenhuma divergência de estado ou câmera e nenhum hash exclusivo das candidatas. As frequências das 14 posições com mais de um hash da base estão na [tabela de variantes](resultados/variantes.tsv). As seis investigações em cinco cenas preservaram as capturas e incluíram pelo menos 300 tomadas da base por cena. Os [arquivos PNG e RGBA](resultados/rgba/) são identificados pelo SHA-256 dos pixels.
+
+| Árvore | R5 | Cortes | Total |
+|---|---:|---:|---:|
+| 8 | 9.392 | 4.512 | 13.904 |
+| 9 | 9.392 | 4.512 | 13.904 |
+| 8+9 | 9.392 | 4.512 | 13.904 |
+| 11 original | 4.400 | — | 4.400 |
+| 22 | 4.400 | — | 4.400 |
+| Quatro juntas | 9.392 | 4.512 | 13.904 |
+
+Para 11 e 22, a R5 cobre editor e arrasto, cartões, composição HTML e ciclos de saída e reentrada. Cada uma das seis árvores tem 384 capturas HTML de janela inteira incluídas nos totais. O editor usa uma pista de 200 peças. Os cortes abrangem Maratona, Tudo Caro e a pista com portal e bumper.
 
 ### F52, quadro 12 da cima1 em 3D
 
@@ -73,3 +84,9 @@ A primeira rodada registrou reprovação e bloqueou o restante das fitas do 9 e 
 Em SwiftShader, DPR 1, custo 2 ms e Worker, a janela de 759 px em 8+9 produziu [428e790f](resultados/rgba/428e790f737ee40379a503b262014afaf50a34aff3e3e97bd6ee925e64aaf020-759x720.png). A própria base o produziu em 8 de 300 tomadas. As outras 292 deram [c392ae27](resultados/rgba/c392ae27e9e1d9ecb541491a256e3aadd5f223ebc5c12736f8079dd2c5cccee2-759x720.png). A diferença ficou no pixel (403, 64). Em 760 px, as duas variantes apareceram em uma e quatro das cinco tomadas iniciais, com diferença em (403, 63) e (403, 64). A faixa inferior começava em y = 698 nas duas larguras. Veja [limites e diferenças por canal](resultados/diferencas.tsv).
 
 Na RTX em DPR 2 e 9 ms, na foto 3D de índice 5, os quatro portes juntos produziram uma variante em 759 px sem Worker e outra em 760 px com Worker. A própria base reproduziu cada uma em 7 de 300 tomadas do respectivo caso. O custo e as dimensões permaneceram fixos. Os PNGs, as tabelas de frequência e as diferenças medidas por canal acompanham os lotes.
+
+Em SwiftShader, DPR 2, 9 ms e motor local, na foto de Feedback em 761 px, o 8 produziu [5d8c8eba](resultados/rgba/5d8c8ebab29c6ef04c0165e849c6b0e6193039f1cad73c36991723174f85960d-1522x1440.png). A própria v2.97 o reproduziu em 4 de 300 tomadas. As demais 296 deram [11c35493](resultados/rgba/11c35493af5b4b9968a5028e23208c4140dc0d8a6a2e06c160cfababdeb70208-1522x1440.png). A diferença ficou entre y = 22 e y = 123 em pixels físicos, longe da faixa que começa em y = 1.400.
+
+## Ganho pendente
+
+Nas [36 leituras de carga](resultados/carga.tsv) antes dos lotes, nas retomadas e ao final da série principal, de 19h19 de 14/12 a 0h43 de 15/12 (Brasília), load1 ficou entre 18,67 e 58,36. O critério exigia menos de 10. Não houve tomada válida de tempo nem frequência associada a uma medição. Faltam os pares A/A em CPU 4× na RTX e no SwiftShader para os checkpoints, o passo completo com 1.000 bolinhas em regime, a montagem e os lados. O custo adicional da consulta da grade do 8 no passo completo permanece indeterminado. As estimativas da revisão e os tempos históricos das versões anteriores não entram nos resultados desta rodada.
