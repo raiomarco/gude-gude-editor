@@ -21,3 +21,11 @@ python3 -I "$d/conferir.py" "$t/e" --frequencias 2>"$t/frequencias.tsv"
 ```
 
 Use `--inicial` ou `--dirigida` no verificador para encerrar após a etapa correspondente. A série de imagem retoma pelos casos concluídos. O comparador conserva os RGBA ou PNG de cada variante antes do reteste. Quando um hash da candidata falta na base, a bancada repete 300 tomadas em trios de páginas no mesmo Chromium e, se o hash continuar ausente, mais 300 isoladas. A composição HTML exige foco e roda isolada. A contagem de cada quadro inclui apenas as tomadas que o atingiram.
+
+## Física, transporte e montagem
+
+O porte 17 e o trio passaram individualmente pelos 57 casos e 6.705 resumos da v2.97. Cada um reproduziu também os dois diagnósticos de batalha, 120 resumos separados. Eles confirmam a paridade com o desvio do vetor da versão publicada. Não se avaliou uma correção desse desvio.
+
+Por árvore, foram seis bandeiras com 30 bolinhas durante 300 passos, 12 sequências do Worker incluindo Recomeçar e seis quedas com todas as bolinhas fora da pista no fim. O transporte compara o passo, a assinatura e oito campos de cada bolinha com o motor local. Recomeçar acrescenta três passos antes da largada. A cópia de bancada envia a assinatura e habilita o corte no piso ocupado. As assinaturas do 17 e do trio coincidiram em todas as sequências.
+
+O [diferencial do 14](dados/montagem.jsonl) confere 92 análises completas com 200 e 1.000 bolinhas, com e sem encontros. Só a duração medida dos encontros fica fora da igualdade estrutural. Foram 537.220 lados de paredes, mais 1.820 botões e 192 comparações de vetores de lados.
