@@ -17,6 +17,7 @@ cd bancada/f110
 cp -r "$t/e/rgba" dados/
 cp -r "$t/e/fontes" dados/
 python3 -I conferir.py "$t"
+python3 -I conferir-sonda.py > dados/sonda.tsv
 OPENBLAS_NUM_THREADS=1 python3 -I pixels.py "$t" > dados/pixels.tsv
 ```
 
@@ -28,7 +29,8 @@ mkdir "$t/base"
 git archive d0b95ec | tar -xC "$t/base"
 git archive ed15733 bancada/r8b-2 | tar -xC "$t"
 cd bancada/f110
-python3 -I conferir.py "$t"
+python3 -I conferir.py "$t" --original
+python3 -I conferir-sonda.py | diff - dados/sonda.tsv
 OPENBLAS_NUM_THREADS=1 python3 -I pixels.py "$t" | diff - dados/pixels.tsv
 git diff --exit-code -- dados/frequencias.tsv
 ```

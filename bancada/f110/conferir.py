@@ -60,7 +60,7 @@ def validar(id,regs,n,lote,espera=False):
             r=acertos[0]
             with (dados/'tomada85.jsonl').open() as f:
                 extrato=[json.loads(l) for l in f]
-            if extrato[1] in controles:
+            if '--original' in sys.argv:
                 assert extrato==[perfil,r] and r['tomada']==85
             for k in indices:
                 h=alvos[k]
@@ -77,6 +77,11 @@ for id in novas:
     f=dados/(id+'.jsonl.gz')
     if '--parcial' in sys.argv and not f.exists():continue
     validar(id,ler(f),32 if id=='trio' else 12,3,id in ('espera','ambas'))
+if '--original' in sys.argv:
+    assert [i+1 for i,q in enumerate(series['trio']) if q==alvos]==[85]
+    assert [i+1 for i,q in enumerate(series['espera']) if q==alvos[:12]]==[75]
+    for k in indices:
+        assert [sum(q[k]==alvos[k] for q in series[n]) for n in novas]==[1,0,1,0]
 for f in (dados/'rgba').glob('*.rgba.gz'):
     raw=gzip.decompress(f.read_bytes())
     assert len(raw)==1280*720*4 and sha(raw)==f.name[:64]

@@ -1,0 +1,30 @@
+rodada novas tentativas de navegação 2
+extra1 ancora alvos fora da contagem []
+extra1 novas tentativas de navegação 2
+extra2 ancora alvos fora da contagem []
+extra2 novas tentativas de navegação 0
+trio ancora2 alvos fora da contagem []
+trio ancora alvos fora da contagem []
+trio sequência completa lida igual à dupla [85]
+Oito RGBA comparados byte a byte
+trio novas tentativas de navegação 0
+ambas ancora alvos fora da contagem []
+ambas espera real mín/mediana/máx 3.299999952316284 3.300000011920929 3.600000023841858
+ambas sequência completa lida igual à dupla []
+ambas novas tentativas de navegação 1
+espera ancora alvos fora da contagem []
+espera espera real mín/mediana/máx 3.299999952316284 3.300000011920929 6.5
+espera sequência completa lida igual à dupla [75]
+espera novas tentativas de navegação 0
+carga ancora alvos fora da contagem []
+carga sequência completa lida igual à dupla []
+carga novas tentativas de navegação 0
+Imagens RGBA verificadas 25
+4 978ebef5 0 0 0 1 0 1 0 passa
+5 200674ed 0 0 0 1 0 1 0 passa
+6 62fbcc6a 0 0 0 1 0 1 0 passa
+7 e6eb3836 0 0 0 1 0 1 0 passa
+8 820e3d4e 0 0 0 1 0 1 0 passa
+9 e92bbcf5 0 0 0 1 0 1 0 passa
+10 8fc57c97 0 0 0 1 0 1 0 passa
+11 8f261afd 0 0 0 1 0 1 0 passa
