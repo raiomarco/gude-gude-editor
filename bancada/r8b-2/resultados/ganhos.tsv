@@ -1,0 +1,13 @@
+perfil	gesto	metrica	alvo	base	novo	variacao_pct	aa_pct	ganho_acima	piora_acima	pares	kHz_med	load_max
+rtx	abertura	ms	13	73.45	70.2	-6.835	3.268	True	False	3	3951199.5	8.04
+rtx	miniatura	ms	13	40.3	4.7	-88.699	10.731	True	False	3	4097399.0	8.31
+rtx	maratona	fps	17	34.957	60.002	69.731	6.206	True	False	3	3499964.0	7.05
+rtx	maratona	passosPorSegundo	17	46.937	60.002	27.835	5.289	True	False	3	3499964.0	7.05
+rtx	abrir	ms	14	91.3	57.9	-38.486	17.744	True	False	3	3787988.0	8.04
+rtx	testar	ms	14	86.8	4.2	-94.528	9.492	True	False	3	3699981.0	7.05
+software	abertura	ms	13	99.85	89.25	-8.941	2.216	True	False	3	3500231.0	7.01
+software	miniatura	ms	13	132.325	1.9	-98.525	3.715	True	False	3	4199904.0	7.36
+software	maratona	fps	17	20.22	55.574	159.238	12.022	True	False	3	3789370.5	8.21
+software	maratona	passosPorSegundo	17	39.782	60.003	50.832	9.107	True	False	3	3789370.5	8.21
+software	abrir	ms	14	77.55	51.7	-32.841	7.092	True	False	3	3946338.0	7.11
+software	testar	ms	14	72.1	4.4	-94.366	1.972	True	False	3	3800000.0	7.18

@@ -73,3 +73,20 @@ O código 1 em [etapas](resultados/etapas.tsv) marca o bloqueio inicial. A retom
 ### RTX em DPR 1
 
 Em quatro perfis, 41.536 comparações, zero divergência de estado e oito hashes exclusivos no caso da Maratona acima. Nas fitas de 9 ms, o 14 teve variantes reproduzidas pela base na Tudo Caro. O quadro 1 com queda em 320×239 coincidiu em 37 de 300 tomadas sem Worker e 8 de 300 com Worker, cada qual no seu perfil. Em 911×697, sem queda e com Worker, os quadros 1 a 3 coincidiram uma vez cada em 300 tomadas. Os controles da Tudo Caro em 9 ms na RTX a partir de DPR 2 incluem páginas concorrentes antes das candidatas.
+
+## Ganhos com carga controlada
+
+O [resumo](resultados/ganhos.tsv) usa três pares de comparação por gesto e perfil. Cada par tem uma tomada da candidata e duas da base. Para os tempos, a primeira repetição aquece o código e a mediana das restantes representa a tomada. Para a Maratona, são 1.000 bolinhas no modo simples, 1,5 s de aquecimento e 4,5 s de coleta. O Testar mede a montagem síncrona até abrir a tela, sem aguardar o Rapier. O preparo do 3D mede a criação do desenho. A miniatura mede a pintura repetida com leitura dos pixels.
+
+| Porte e gesto | RTX, base → porte | A/A | SwiftShader, base → porte | A/A |
+|---|---:|---:|---:|---:|
+| 13, miniatura | 40,3 → 4,7 ms | 10,73% | 132,33 → 1,9 ms | 3,72% |
+| 13, preparo 3D | 73,45 → 70,2 ms | 3,27% | 99,85 → 89,25 ms | 2,22% |
+| 14, abrir código | 91,3 → 57,9 ms | 17,74% | 77,55 → 51,7 ms | 7,09% |
+| 14, Testar | 86,8 → 4,2 ms | 9,49% | 72,1 → 4,4 ms | 1,97% |
+| 17, Maratona | 34,96 → 60,00 FPS | 6,21% | 20,22 → 55,57 FPS | 12,02% |
+| 17, física por segundo | 46,94 → 60,00 passos | 5,29% | 39,78 → 60,00 passos | 9,11% |
+
+São as medianas dos três pares. A base do par é a média das duas tomadas. A variação percentual e o ruído A/A são medianas calculadas separadamente nos pares. O ganho mediano superou o A/A em todos os gestos. É uma estimativa nesta máquina. O resultado do 13 continua sujeito à reprovação de imagem.
+
+A desaceleração de CPU de 4× foi aplicada à página pelo CDP. A carga e as frequências das CPUs 8 a 15 foram registradas no início, a cada 500 ms e ao terminar. Houve 45 tomadas válidas na [RTX](resultados/ganho-rtx.jsonl) e 45 no [SwiftShader](resultados/ganho-software.jsonl), carga máxima válida de 8,31 e 8,21. Uma tomada da base na RTX atingiu 10,73 e foi descartada e refeita. O primeiro ensaio do Testar interrompeu a série por exigir a versão literal 2.95 de um código que o autor já emite com a versão determinada pelo rebote. O roteiro passou a comparar com a versão decodificada da própria pista. Os registros válidos anteriores foram preservados. Recalcule com `python3 -I "$t/r/tempos.py" "$t/e"`.

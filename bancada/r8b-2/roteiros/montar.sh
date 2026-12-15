@@ -18,6 +18,6 @@ python3 -I "$t/r/worker.py" "$t" > "$t/e/controle-worker.txt"
 node --check "$t/externo-worker.js"
 bash "$t/r/preparar.sh" "$t"
 python3 -I "$t/r/ajustar.py" "$t"
-for modulo in grade arena recuperacao central concorrencia; do python3 -I "$t/r/$modulo.py" "$t"; done
+for modulo in grade arena recuperacao central concorrencia versao; do python3 -I "$t/r/$modulo.py" "$t"; done
 node --check "$t/r5/provar.mjs"
 node --check "$t/f/provar.mjs"
