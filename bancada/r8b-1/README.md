@@ -53,11 +53,11 @@ O [piloto](resultados/piloto/) comparou o conjunto completo com a base na RTX, D
 
 A [reprodução](REPRODUZIR.md) descreve a captura, os controles, as medições e os limites da prova. O Worker existe apenas nas cópias locais da bancada.
 
-A [grade parcial](resultados/imagens.tsv) inclui os quatro perfis na RTX com DPR 1, custos 2 e 9 ms, com e sem Worker. Foram 11.592 quadros das candidatas na R5 e 4.512 nos seis cortes, somando 16.104. Nenhum quadro ficou fora do conjunto da base. A [tabela de variantes](resultados/variantes.tsv) separa os hashes por quadro.
+A [grade parcial](resultados/imagens.tsv) inclui os oito perfis na RTX e no SwiftShader com DPR 1, custos 2 e 9 ms, com e sem Worker. Foram 23.184 quadros das candidatas na R5 e 9.024 nos seis cortes, somando 32.208. Nenhum quadro ficou fora do conjunto da base. A [tabela de variantes](resultados/variantes.tsv) separa os hashes por quadro.
 
 ### F52, quadro 12 da cima1 em 3D
 
-Na RTX em DPR 1, custo 2 ms e motor local, 9 e 8+9 produziram [4b2c3fb0](resultados/rgba/4b2c3fb0bafda01ea7de73b948038017d523013f459401289c279a940f05ff5c-1280x720.rgba.gz). O 8 e os quatro juntos produziram [0b2f6be4](resultados/rgba/0b2f6be48967433fe8bb9d82d43d196c92bff6f7ee43fa3df5261559bbd596f7-1280x720.rgba.gz). Os dois RGBA de 1280 × 720 foram preservados antes da repetição. Seis pixels diferiram em uma unidade no vermelho. Fase, câmera, assinatura, poses e placar coincidiram.
+Na RTX em DPR 1, custo 2 ms e motor local, 9 e 8+9 produziram [4b2c3fb0](resultados/rgba/4b2c3fb0bafda01ea7de73b948038017d523013f459401289c279a940f05ff5c-1280x720.rgba.gz). O 8 e os quatro juntos produziram [0b2f6be4](resultados/rgba/0b2f6be48967433fe8bb9d82d43d196c92bff6f7ee43fa3df5261559bbd596f7-1280x720.rgba.gz). Os dois RGBA de 1280 × 720 foram preservados antes da repetição. Cinco pixels diferiram em uma unidade no vermelho e um no azul. Fase, câmera, assinatura, poses e placar coincidiram.
 
 | Base v2.97 | 0b2f6be4 | 4b2c3fb0 |
 |---|---:|---:|
@@ -65,3 +65,7 @@ Na RTX em DPR 1, custo 2 ms e motor local, 9 e 8+9 produziram [4b2c3fb0](resulta
 | [Três páginas por lote, até o quadro 12](resultados/controles/r5-rtx-1-2-w0.jsonl) | 101 | 199 |
 
 A primeira rodada registrou reprovação e bloqueou o restante das fitas do 9 e de 8+9. A segunda rodada reproduziu a concorrência das candidatas com a própria base. O perfil e o SHA-256 do estado dos 66 quadros foram conferidos antes de comparar cada prefixo de 13 quadros. Uma navegação precisou ser repetida antes de abrir a fita. O hash das duas candidatas faz parte do conjunto da v2.97. A série retomou só as provas que faltavam. Os registros de reprovação inicial são mantidos no arquivo original.
+
+### Recomeçar na janela composta
+
+Em SwiftShader, DPR 1, custo 2 ms e Worker, a janela de 759 px em 8+9 produziu [428e790f](resultados/rgba/428e790f737ee40379a503b262014afaf50a34aff3e3e97bd6ee925e64aaf020-759x720.png). A própria base o produziu em 8 de 300 tomadas. As outras 292 deram [c392ae27](resultados/rgba/c392ae27e9e1d9ecb541491a256e3aadd5f223ebc5c12736f8079dd2c5cccee2-759x720.png). A diferença ficou no pixel (403, 64). Em 760 px, as duas variantes apareceram em uma e quatro das cinco tomadas iniciais, com diferença em (403, 63) e (403, 64). A faixa inferior começava em y = 698 nas duas larguras. Veja [limites e diferenças por canal](resultados/diferencas.tsv).

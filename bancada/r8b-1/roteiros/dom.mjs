@@ -5,6 +5,7 @@ const {default:{PNG}}=await import(homedir()+'/.cache/codex-runtimes/codex-prima
 export async function compor(pagina, largura, dpr, worker) {
   const fotos=[];
   const cdp=await pagina.context().newCDPSession(pagina);
+  assert.deepEqual(await pagina.evaluate(()=>[devicePixelRatio,innerWidth,innerHeight]),[dpr,largura,720]);
   async function foto(nome,marca=null,hover=false) {
     const dados=await pagina.evaluate(async ({nome,marca,hover})=>{
       await window.f42Passo();
@@ -28,7 +29,7 @@ export async function compor(pagina, largura, dpr, worker) {
       }
       return info;
     },{nome,marca,hover});
-    const {data}=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false,optimizeForSpeed:true});
+    const {data}=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:dpr===2,...(dpr===2?{clip:{x:0,y:0,width:largura,height:720,scale:dpr}}:{}),optimizeForSpeed:true});
     const png=Buffer.from(data,'base64'),img=PNG.sync.read(png);
     assert.equal(img.width,largura*dpr);
     assert.equal(img.height,720*dpr);

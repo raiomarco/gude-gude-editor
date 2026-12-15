@@ -21,6 +21,7 @@ Aguarde o fim de gude-r8b1-serie. As etapas concluídas ficam em etapas.tsv. Cad
 ```bash
 python3 -I "$t/r/organizar.py" "$t/e"
 python3 -I "$t/r/resumir.py" "$t/e"
+node "$t/r/diferencas.mjs" "$t/e"
 python3 -I "$t/r/tempos.py" "$t/e"
 ```
 
@@ -37,6 +38,8 @@ A instrumentação dos cortes acrescenta a ação de derrubar blocos. Desabilita
 A preparação recupera as fitas R5 e F85 e o ciclo de saída e reentrada da F90 a partir das revisões em [preparar.sh](roteiros/preparar.sh). O limite do campo sobe para 64 mil somente na abertura da Maratona pelo editor, como no roteiro original. A simulação usa relógio fixo e semente controlada. Os custos internos são 2 e 9 ms. A espera real adicional da F52 fica em zero. A captura de cada quadro registra o SHA-256 dos bytes RGBA. O [comparador](roteiros/comparar-imagem.mjs) verifica também estado e câmera efetiva. Nos seis cortes, a pista passa por três blocos seguindo uma bolinha e três com a câmera parada, com tremor e queda. A fita compara as assinaturas, poses, placar e argumentos da pintura.
 
 A [composição HTML](roteiros/dom.mjs) usa Page.captureScreenshot e decodifica o PNG para RGBA em 759, 760 e 761 por 720 px. Abrange início, construção, hover de Feedback, código, Simples, 3D, Recomeçar na bandeira e retorno. Registra os retângulos dos links sem navegar. Espera as fontes, suspende transições CSS, animações e cursor de texto. Os gestos de arrasto são verificados nas fitas do editor.
+
+A janela do Chromium no Xvfb devolveu o PNG em pixels CSS, apesar de devicePixelRatio igual a 2. Duas tentativas de iniciar o DPR 2 pararam na primeira foto da base por largura 759 em vez de 1518. Nenhuma chegou à comparação. A captura em DPR 2 passou a pedir o recorte com a escala 2 no próprio CDP. O roteiro verifica a dimensão da janela em CSS e o tamanho do PNG em pixels físicos em cada foto.
 
 Duas tomadas da base antecedem as candidatas. Se houver variação, o conjunto inicial sobe para pelo menos cinco. Hash de candidata ausente do conjunto requer 300 tomadas da base naquele caso. Para uma divergência só na abertura dos cortes, basta repetir a abertura. A captura preserva os dois lados antes do reteste como PNG de janela ou RGBA gzip dos bytes lidos no próprio quadro. Páginas independentes dividem um Chromium limitado a 4 GiB e CPUs 8 a 15. O hover usa a janela sozinha.
 
