@@ -94,3 +94,7 @@ A desaceleração de CPU de 4× foi aplicada à página pelo CDP. A carga e as f
 ### SwiftShader em DPR 1
 
 Os quatro perfis tiveram 41.536 comparações sem divergência de estado ou imagem fora do conjunto de controles da base.
+
+### RTX em DPR 2, custo de 2 ms
+
+As 20.768 comparações passaram. Na Maratona sem queda, 1920×1080 em DPR 2, os quadros 22 e 28 do 14 coincidiram com a base em 198 das 300 tomadas por modo. Os quatro RGBA de 3840×2160 foram preservados. A partir dos perfis de 9 ms em DPR 2 a prova de 1920×1080 também inclui controles concorrentes antes das candidatas.
