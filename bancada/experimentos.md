@@ -319,3 +319,8 @@ Correções da liderança: `v297/worker-testar-2` 7bf25bc (flag própria `teste.
 
 F110 (codex gpt-6.3-astra; `aud/f110` 52349b8): as 900 tomadas originais da base usaram trios, pares e páginas isoladas; na F110, com três páginas concorrentes, a tomada 85 da v2.97 reproduziu os 32 quadros do 13+17, inclusive os 8 alvos (RGBA byte a byte, estado e câmera iguais); espera ocupada de 3,25 ms reproduziu o prefixo; total 2/1.200. Pixels: 4.400–9.700 por quadro, até 37 níveis, alfa igual, todos na projeção do ladrilho `-6|-1|0` junto às paredes. Sonda: o 13 não muda caches, canvases, atlas nem texturas no primeiro 3D (só explicita `willReadFrequently: false` em duas texturas, o padrão). Regra (d) satisfeita: 13 LIBERADO.
 
+15/12 20h36 — PAUSA pelo reboot do surge (~21h, update do glibc, aviso da Busbar). Estado para retomar:
+- F111 em andamento (codex 6.3-astra): 17 corrigido (7bf25bc) e 14 corrigido (389067e) já provados; trio 13+14+17 com física, mesclas e parte da matriz de imagem conferidos (último push em `aud/f111` fcac1e4: até f73-software-1-2-w0, 15 séries do trio). Pedido à executora: push de tudo, ponto de retomada escrito em aud/f111, units paradas e carga limpa antes das 20h50. Na volta: relançar a F111 a partir do ponto de retomada.
+- Depois da F111: publicar 13 (1fe4434), 14 (389067e) e 17 (7bf25bc) nos PRs; medir ganho na v2.97 (item 113); otimizado-2.97 e pages-2.97 (R7c/R8c); F109 (ideia 4 da A22) sobre a v2.97.
+- PRs abertos no Felps: 4 7a0641a, 8 53dfe01, 9 75e4975, 11 1dad782, 22 b1b9fe0, 23 e55561d (todos na v2.97, clean); 13, 14 e 17 ainda nos heads da v2.95.
+
