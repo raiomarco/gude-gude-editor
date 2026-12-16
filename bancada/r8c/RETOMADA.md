@@ -20,3 +20,5 @@ bash r/arquivar.sh "$t" --final
 ```
 
 O histórico de cada perfil está em visual/e/etapas.tsv. A fila preserva os JSONL e pula casos com prova já registrada, inclusive negativos. Antes de retomar após uma falha, conferir o registro, a causa e o estado da carga. A conferência final recusa hash exclusivo mesmo que haja retomada. Na F52, os controles extras podem terminar no último índice investigado. No ciclo da pista Longa, a fita pode encerrar depois do primeiro 3D se todos os índices investigados estiverem nesse trecho. O estado e a câmera precisam coincidir no prefixo inteiro.
+
+Às 17h21 da mesma data, refeitas em cea94e10 as provas da demo, os 57 casos e dois diagnósticos por motor e todos os 869.400 passos de Recomeçar. Os registros por caso e cenário coincidiram com os anteriores. A unidade gude-r8c-extras está nos checkpoints RTX. O processo de fila `bash r/fila.sh /tmp/gude-r8c matriz` aguarda a liberação da carga para lançar a unidade gude-r8c-matriz. Não repetir se a fila ou a unidade já estiver em andamento.
