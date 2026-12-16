@@ -28,7 +28,12 @@ for j,(caso,n) in enumerate([('cima4-normal',76),('cima4-queda',91),('tudo-caro-
     assert a['estadoSHA256']==b['estadoSHA256']==c['estadoSHA256']
     assert c['nome']=='trio' and c['quadros']==len(c['quadrosB'])==n and c['estados']==c['rgba']==[]
     assert a['hashes']==b['hashes']==c['quadrosB']
-Path(sys.argv[2]).write_bytes(b''.join(linhas[:19]))
+destino=Path(sys.argv[2])
+prefixo=b''.join(linhas[:19])
+if destino.exists():
+    assert destino.read_bytes().startswith(prefixo)
+else:
+    destino.write_bytes(prefixo)
 print('F73 parcial validada, 3 casos e 243 quadros')
 PY
 if [[ ${2:-} == --so-preparar ]]; then exit 0; fi

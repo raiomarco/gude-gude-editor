@@ -1,5 +1,7 @@
 # Pausa para o reboot do surge
 
+**Atualização de 15/12, 21h46.** A série 18 está completa. Os números da pausa abaixo são históricos. Ao encontrar o arquivo completo, o roteiro confere o prefixo e mantém o restante. A fila pula todas as séries concluídas no TSV.
+
 **15/12/2026, 20h36min50s, horário de Brasília.** A liderança pediu a parada. As unidades da F111 foram encerradas com `systemctl --user stop` e o registro de carga saiu. O SIGTERM do serviço e o fechamento do Chromium são intencionais. Não houve reprovação da candidata. O veredito de publicação continua pendente.
 
 ## Ponto exato

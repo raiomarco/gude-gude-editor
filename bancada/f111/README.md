@@ -1,6 +1,6 @@
 # F111 · GUDE GUDE v2.97
 
-**Pausa de 15/12/2026 para reinício do surge.** [Estado e comandos de retomada](RETOMADA.md). Veredito pendente.
+**Prova em andamento.** Em 15/12 às 21h46, a série 18 fechou com os 243 quadros anteriores ao reinício e mais 1.427 após a [retomada](RETOMADA.md). O prefixo foi conferido byte a byte. Veja as [séries concluídas](dados/etapas.tsv) e as [frequências parciais](dados/frequencias.tsv). Veredito pendente.
 Ensaios do porte 17 em `7bf25bc`, do 14 em `389067e` e do trio com 13 em `1fe4434`. Referência do autor em `d0b95ec`. Só mudam os arquivos desta auditoria.
 
 ## Mesclas
