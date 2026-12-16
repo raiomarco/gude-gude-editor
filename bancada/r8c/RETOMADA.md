@@ -26,3 +26,5 @@ O histórico de cada perfil está em visual/e/etapas.tsv. A fila preserva os JSO
 Às 17h52, passaram 512 quadros de arrasto e 1.856 de checkpoints na revisão corrigida. O controle de 300 extras nos dois casos do Circuito Espacial deu 99/302 e 256/302 sem Worker, 97/302 e 254/302 com Worker para os quadros 16 e 31 respectivamente. A unidade gude-r8c-matriz começou às 17h52min16 em r5-rtx-1-2-w0. Os ensaios da primeira revisão estão arquivados. Só a matriz de cea94e10 entra no veredito final.
 
 Às 18h51, concluídas 12/48 séries da revisão corrigida. Na RTX, DPR 1, passaram 10.384/10.384 comparações, incluindo o índice 42 da Maratona, sem divergências de câmera ou estado e sem hash exclusivo. Na pista Longa a 9 ms com Worker, os índices 4 a 6 repetiram os hashes da candidata em 194/302 controles cada. A matriz segue em SwiftShader DPR 1.
+
+Às 19h36, passaram 24/48 séries e 20.768/20.768 comparações em DPR 1. SwiftShader repetiu todos os hashes da base sem variantes, inclusive o relógio depois de Recomeçar a 759 px. A unidade da matriz entrou em DPR 2, RTX, às 19h33min50. A nova revisão não produziu hash exclusivo até aqui.
