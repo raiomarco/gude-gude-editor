@@ -1,0 +1,3 @@
+{"id":"apocalipse","modo":"worker","caso":"largada","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":6771,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"apocalipse","modo":"worker","caso":"checkpoint","repeticoes":20,"passos":300,"bolinhas":30,"camposPorPasso":3031,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"apocalipse","modo":"worker","caso":"ajuste","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":6771,"capturas":0,"restauros":0,"bytesMax":0}

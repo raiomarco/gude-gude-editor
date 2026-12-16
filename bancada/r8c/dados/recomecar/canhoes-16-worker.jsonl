@@ -1,0 +1,3 @@
+{"id":"canhoes-16","modo":"worker","caso":"largada","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":9653,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"canhoes-16","modo":"worker","caso":"checkpoint","repeticoes":20,"passos":300,"bolinhas":30,"camposPorPasso":5913,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"canhoes-16","modo":"worker","caso":"ajuste","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":9653,"capturas":0,"restauros":0,"bytesMax":0}

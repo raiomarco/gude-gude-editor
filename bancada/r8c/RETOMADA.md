@@ -22,3 +22,5 @@ bash r/lancar.sh "$t" matriz bash "$t/visual/r/serie.sh" "$t/visual"
 ```
 
 A matriz usa os roteiros de 4b6a906 com as adaptações de roteiros/visual.py. A linha de progresso fica em visual/e/etapas.tsv. Cada perfil reabre a partir dos casos já conferidos em seu JSONL. Conferir se há divergências antes de retomar. Só contam provas completas, com hashes e câmera no mesmo perfil.
+
+Às 13h18, concluídos 2.760 Recomeçar e 869.400 passos por Object.is em 23 pistas, com a primeira corrida de cada grupo. Cinco cenários de recuperação passaram, inclusive 930 impulsos e retorno ao Worker na corrida seguinte. Passou a troca de pistas no editor. Os testes da página, os checkpoints, o arrasto e as 48 séries visuais ainda precisam de conferência final.

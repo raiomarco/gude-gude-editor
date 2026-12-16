@@ -1,0 +1,3 @@
+{"id":"longa","modo":"principal","caso":"largada","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":135476,"capturas":1,"restauros":20,"bytesMax":3311120}
+{"id":"longa","modo":"principal","caso":"checkpoint","repeticoes":20,"passos":300,"bolinhas":30,"camposPorPasso":131736,"capturas":1,"restauros":41,"bytesMax":3311120}
+{"id":"longa","modo":"principal","caso":"ajuste","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":135476,"capturas":2,"restauros":61,"bytesMax":3311120}

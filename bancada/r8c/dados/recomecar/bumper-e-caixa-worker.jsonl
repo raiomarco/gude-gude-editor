@@ -1,0 +1,3 @@
+{"id":"bumper-e-caixa","modo":"worker","caso":"largada","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":4825,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"bumper-e-caixa","modo":"worker","caso":"checkpoint","repeticoes":20,"passos":300,"bolinhas":30,"camposPorPasso":1085,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"bumper-e-caixa","modo":"worker","caso":"ajuste","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":4825,"capturas":0,"restauros":0,"bytesMax":0}

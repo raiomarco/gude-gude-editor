@@ -1,0 +1,3 @@
+{"id":"portal-e-encontro","modo":"worker","caso":"largada","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":5354,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"portal-e-encontro","modo":"worker","caso":"checkpoint","repeticoes":20,"passos":300,"bolinhas":30,"camposPorPasso":1614,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"portal-e-encontro","modo":"worker","caso":"ajuste","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":5354,"capturas":0,"restauros":0,"bytesMax":0}

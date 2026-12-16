@@ -1,0 +1,3 @@
+{"id":"botao-e-porta","modo":"principal","caso":"largada","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":4821,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"botao-e-porta","modo":"principal","caso":"checkpoint","repeticoes":20,"passos":300,"bolinhas":30,"camposPorPasso":1081,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"botao-e-porta","modo":"principal","caso":"ajuste","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":4821,"capturas":0,"restauros":0,"bytesMax":0}
