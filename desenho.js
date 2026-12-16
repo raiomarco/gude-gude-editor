@@ -2444,15 +2444,31 @@ function completarAtlas(atlas, vivas, fracao, giro) {
   }
   return atlas;
 }
+function descartarAtlas(guardados, z) {
+  const { canvas } = guardados.get(z);
+  guardados.delete(z);
+  canvas.width = 0; canvas.height = 0;
+}
+// Depois da restauração, até o mesmo adesivo pode ter sido repintado.
+// Uma geração invalida os atlas sem prender os desenhos aos adesivos.
+let geracaoDosAtlas = 0;
+function esquecerAtlas() { geracaoDosAtlas++; }
 function atlasDasBolinhas(d, z, vivas, fracao, giro) {
   const s = Math.ceil(RAIO * 2 * z) + 2;
   if (s > 48) return null;
   const chave = `${s}|${Object.keys(adesivosDeImagem).sort().join(",")}`;
+  if (d.geracaoDoAtlas !== geracaoDosAtlas) {
+    for (const zoom of d.atlasPorZoom.keys()) descartarAtlas(d.atlasPorZoom, zoom);
+    d.atlas = null;
+    d.geracaoDoAtlas = geracaoDosAtlas;
+  }
   if (d.atlas && d.atlas.chave === chave) return completarAtlas(d.atlas, vivas, fracao, giro);
   // (02/12) Se volta ao zoom anterior, usa o mesmo atlas. O tamanho
   // arredondado só vale para o atlas ativo: a imagem e a posição usam o z exato.
   const adesivos = SKINS_DO_ATLAS.map(adesivoDaSkin), guardados = d.atlasPorZoom;
-  if (!d.skinsDoAtlas || adesivos.some((a, i) => a !== d.skinsDoAtlas[i])) guardados.clear();
+  if (!d.skinsDoAtlas || adesivos.some((a, i) => a !== d.skinsDoAtlas[i])) {
+    for (const zoom of guardados.keys()) descartarAtlas(guardados, zoom);
+  }
   d.skinsDoAtlas = adesivos;
   const pronto = guardados.get(z);
   if (pronto && pronto.chave === chave) {
@@ -2461,6 +2477,7 @@ function atlasDasBolinhas(d, z, vivas, fracao, giro) {
   }
   const colunas = COLUNAS_DO_ATLAS, linhas = LINHAS_DA_SKIN, raio = RAIO * z;
   const c = document.createElement("canvas");
+  for (const fonte of [...adesivos, luzDaBolinha, c]) fonte.addEventListener("contextrestored", esquecerAtlas);
   c.width = colunas * s; c.height = linhas * s * adesivos.length;
   const linha = Object.fromEntries(SKINS_DO_ATLAS.map((skin, n) => [skin, n]));
   d.atlas = { chave, canvas: c, s, colunas, linhas, linha, raio, lado: s / z, meio: s / z / 2, parcial: null };
@@ -2469,8 +2486,9 @@ function atlasDasBolinhas(d, z, vivas, fracao, giro) {
     registrarCelulasDoAtlas(d.atlas, vivas, fracao, giro);
   }
   pintarAtlas(d.atlas, adesivos);
-  guardados.delete(z); guardados.set(z, d.atlas);
-  if (guardados.size > LIMITE_DE_ATLAS) guardados.delete(guardados.keys().next().value);
+  if (pronto) descartarAtlas(guardados, z);
+  guardados.set(z, d.atlas);
+  if (guardados.size > LIMITE_DE_ATLAS) descartarAtlas(guardados, guardados.keys().next().value);
   return d.atlas;
 }
 // TURBO: o mesmo visual do turbo da corrida original (desenharTurbos de
@@ -3162,7 +3180,9 @@ export function desenharPistaPequena(g, p, w, h, margem, definicao = null) {
     if (!IDS_DAS_MINIATURAS.has(definicao)) IDS_DAS_MINIATURAS.set(definicao, ++proximaMiniatura);
     id = IDS_DAS_MINIATURAS.get(definicao);
   }
-  const chave = JSON.stringify([id, p.tema || "classico", w, h, margem]);
+  // A mesma definição pode ter outra caixa conforme o número de bolinhas na largada.
+  const { x1, y1, x2, y2 } = p.caixa;
+  const chave = JSON.stringify([id, p.jogo, p.tema || "classico", x1, y1, x2, y2, w, h, margem]);
   const pronta = MINIATURAS.get(chave);
   if (pronta) {
     MINIATURAS.delete(chave); MINIATURAS.set(chave, pronta);
@@ -3175,6 +3195,7 @@ export function desenharPistaPequena(g, p, w, h, margem, definicao = null) {
     const [antiga, tela] = MINIATURAS.entries().next().value;
     pixelsDasMiniaturas -= tela.width * tela.height;
     MINIATURAS.delete(antiga);
+    tela.width = 0; tela.height = 0;
   }
   const tela = document.createElement("canvas");
   tela.width = w; tela.height = h;
@@ -3344,7 +3365,13 @@ function desenharMiniatura(g, p, paleta, z) {
 let TELA_DO_CANHAO = null;
 // (14/12: a placa de vídeo caiu e o navegador devolveu as telas VAZIAS: os
 // desenhos guardados aqui são refeitos na próxima vez que forem usados)
-export function esquecerDesenhosProntos() { PADROES_DAS_LISTRAS.clear(); TELA_DO_CANHAO = camadaDaRampa = camadaDoChao = camadaDasPontas = null; }
+export function esquecerDesenhosProntos() {
+  PADROES_DAS_LISTRAS.clear();
+  TELA_DO_CANHAO = camadaDaRampa = camadaDoChao = camadaDasPontas = null;
+  TEXTURAS_DO_PISO.clear(); TEXTURAS_DO_TEMA.clear(); TEXTURAS_DO_CENARIO.clear();
+  MINIATURAS.clear(); pixelsDasMiniaturas = 0;
+  esquecerAtlas();
+}
 let canhoesNaTela = 0;   // (quantos canhões estão perto da tela neste quadro; ver superAmostrar)
 // (01/12: o usuário não viu diferença nenhuma — o 2× desligou SEMPRE; para religar
 // com poucos canhões, ponha aqui a partir de quantos canhões ele desliga, ex.: 2)

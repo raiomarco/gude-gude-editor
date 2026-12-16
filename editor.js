@@ -27,7 +27,7 @@
 
 import { BLOCOS, GIRO_PADRAO, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, caixaDaPonta, chaoParaChoques, chaveDaMontagem, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
          TAMANHO_DO_CAMPO, contornoDaPorta, contornoDaSaidaDePortal, geometriaDoBloco, gradeEspacial, ligarPontas, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
-import { COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+import { COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, esquecerDesenhosProntos, paletaDoTema } from "./desenho.js";
 import { TEMAS } from "./temas.js";
 import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista, prepararPista } from "./fisica.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
@@ -3343,7 +3343,7 @@ let camadasDoEditor = fazerCamadas();
 // imagens prontas da pista e as miniaturas são refeitas (antes a pista sumia até
 // mexer no zoom). Outra vez 1 s depois: cada tela volta na sua hora.
 tela.addEventListener("contextrestored", () => {
-  const refazer = () => { camadasDoEditor = fazerCamadas(); ultimoDesenho = { chave: "", quando: 0, analise: null }; if (aberto && rascunho && !$("ed-construcao").hidden && !$("editor").hidden) redesenharPrevias(); };
+  const refazer = () => { esquecerDesenhosProntos(); camadasDoEditor = fazerCamadas(); ultimoDesenho = { chave: "", quando: 0, analise: null }; if (aberto && rascunho && !$("ed-construcao").hidden && !$("editor").hidden) redesenharPrevias(); };
   refazer(); setTimeout(refazer, 1000);
 });
 // Uma nova análise reinicia a espera da camada, mesmo com a geometria reaproveitada.
