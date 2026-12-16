@@ -7,6 +7,7 @@ for etapa in "$@";do
     pages) cmd=(bash "$t/r/pages.sh" "$t");;
     extras) cmd=(bash "$t/r/executar-extras.sh" "$t");;
     sondar) cmd=(bash "$t/r/sondar.sh" "$t");;
+    janela) cmd=(python3 -I "$t/r/controles.py" "$t/visual" r5-software-1-2-w1 dom/759/2 6 300 0 1);;
     cadencia) cmd=(python3 -I "$t/r/controles.py" "$t/visual" r5-rtx-1-2-w1 f52/2/cima4/3d 42 300 0 1);;
     matriz) cmd=(bash "$t/visual/r/serie.sh" "$t/visual");;
     *) echo "Etapa desconhecida $etapa" >&2; exit 2;;

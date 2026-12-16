@@ -25,7 +25,26 @@ const {inicial,salvar}=JSON.parse(process.env.R8_TRIOS);
 const gravar=new Set(salvar);""").replace('q.resolve(!iguais)','q.resolve(!iguais || gravar.has(hash) || hash!==inicial[i])').replace('imagens.set(hash, { gz, w, h });','imagens.set(hash, { gz, w, h }); gravar.delete(hash);'))
 (d/'controles.mjs').write_text(Path(__file__).with_suffix('.mjs').read_text().replace('./captura.mjs','./trios-captura.mjs'))
 (d/'trios.mjs').write_text((d/'provar.mjs').read_text().replace('./comparar-imagem.mjs','./controles.mjs').replace('./captura.mjs','./trios-captura.mjs'))
-if cadencia:
+if caso.startswith('dom/'):
+ assert grupo=='r5' and int(intervalo)==0
+ p=d/'trios.mjs'
+ p.write_text(p.read_text().replace('./dom.mjs','./trios-dom.mjs'))
+ dom=(d/'dom.mjs').read_text().replace('./captura.mjs','./trios-captura.mjs')
+ dom=dom.replace('export async function compor', 'let ordinal=0;\nexport async function compor')
+ dom=dom.replace('const fotos=[];', """const fotos=[];
+  const ordem=ordinal++, pausa=ms=>new Promise(ok=>setTimeout(ok,ms));
+  const {cadencia}=JSON.parse(process.env.R8_TRIOS);""")
+ dom=dom.replace('  await pagina.evaluate(()=>{\n    window.anteriorDOM=', """  if(cadencia) await pausa(ordem*7%37);
+  await pagina.evaluate(()=>{
+    window.anteriorDOM=""")
+ dom=dom.replace('  await foto("Recomeçar","teste");', """  if(cadencia===2) await pagina.bringToFront();
+  if(cadencia) await pausa(ordem*17%81);
+  await foto("Recomeçar","teste");""")
+ dom=dom.replace("    const {data}=await cdp.send", """    if(cadencia && nome==='Recomeçar') await pausa(ordem*11%37);
+    const {data}=await cdp.send""")
+ assert 'window.anteriorDOM=' in dom and 'pausa(ordem*7' in dom
+ (d/'trios-dom.mjs').write_text(dom)
+elif cadencia:
  assert grupo=='r5' and caso.endswith('/cima4/3d') and caso.startswith('f52/') and int(intervalo)==0
  p=d/'trios.mjs'
  js=p.read_text()
