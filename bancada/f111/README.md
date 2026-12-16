@@ -1,7 +1,37 @@
 # F111 · GUDE GUDE v2.97
 
-**Prova em andamento.** Em 15/12 às 21h46, a série 18 fechou com os 243 quadros anteriores ao reinício e mais 1.427 após a [retomada](RETOMADA.md). O prefixo foi conferido byte a byte. Veja as [séries concluídas](dados/etapas.tsv) e as [frequências parciais](dados/frequencias.tsv). Veredito pendente.
+**Publicação pendente.** Faltam concluir a matriz e completar as tomadas da base. Veja o [ponto de retomada](RETOMADA.md).
+
 Ensaios do porte 17 em `7bf25bc`, do 14 em `389067e` e do trio com 13 em `1fe4434`. Referência do autor em `d0b95ec`. Só mudam os arquivos desta auditoria.
+
+## Prova de imagem até a manutenção de 16/12/2026
+
+Cada combinação de raster, DPR, custo e Worker cobre 644 comparações R5, 282 de cortes e 1.670 da F73. Cada linha da tabela agrega quatro combinações, com 2 e 9 ms, com e sem Worker. Em 15/12 às 21h46 a série 18 fechou com os 243 quadros anteriores ao reinício, conferidos byte a byte, e mais 1.427 após a retomada.
+
+| Raster | DPR | Comparações | Previstas |
+| --- | ---: | ---: | ---: |
+| RTX | 1 | 10.384 | 10.384 |
+| RTX | 2 | 10.384 | 10.384 |
+| SwiftShader | 1 | 10.384 | 10.384 |
+| SwiftShader | 2 | 8.957 | 10.384 |
+| **Total** | | **40.109** | **41.536** |
+
+As 47 séries completas somam 39.866 comparações. A linha SwiftShader em DPR 2 inclui também as 243 comparações completas da série 48, validadas por `retomar.sh`. As 1.427 pendentes são da F73 a 9 ms com Worker.
+
+Nas [séries concluídas](dados/etapas.tsv), o estado e a câmera coincidiram e todos os hashes do trio apareceram na base. A tabela mostra quantas tomadas da base produziram a imagem do trio em cada índice variável. Os índices começam em zero. As [frequências](dados/frequencias.tsv) discriminam todos os SHA-256 e a primeira tomada. Os [PNG e RGBA](dados/rgba) permitem verificar as variantes.
+
+| Raster e DPR | Caso | Quadro | Custo | Worker | Ocorrências da imagem do trio na base |
+| --- | --- | ---: | ---: | --- | --- |
+| RTX 1 | F52 cima1 3D | 12 | 2 e 9 ms | sem e com | 3/5 em cada um dos quatro perfis |
+| RTX 1 | Ciclo longo | 11 | 9 ms | com | 4/5 |
+| RTX 2 | F52 cima4 3D | 11 | 2 ms | sem | 6/7 |
+| RTX 2 | F52 cima4 3D | 11 | 2 ms | com | 5/7, outras duas variantes com 1/7 cada |
+| RTX 2 | HTML 760 px | 6 | 2 ms | com | 4/5 |
+| RTX 2 | HTML 761 px | 0 | 9 ms | sem | 4/5 |
+| RTX 2 | Tudo Caro com queda, 320 × 239 | 1 | 9 ms | com | 3/4 |
+| SwiftShader 1 | HTML 759 px, Recomeçar | 6 | 2 ms | com | 13/302 |
+
+O trio diferiu da primeira tomada da base na F52 cima4 em ambos os modos, na abertura HTML a 761 px e em Recomeçar a 759 px. O último caso já atingiu o mínimo de 300 tomadas, com 289 ocorrências da outra imagem. Os dez índices da RTX ainda precisam da etapa `controles`.
 
 ## Mesclas
 
