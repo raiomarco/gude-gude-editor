@@ -68,3 +68,16 @@ for nome in ['perfil','dirigir']:
  p=t/'r'/(nome+'.sh')
  s=p.read_text().replace('if [[ $worker = 1 ]]; then sha=', 'if [[ $worker = 1 && $id != base ]]; then sha=').replace('R6B3_CONTROLE_WORKER="$worker"','R6B3_CONTROLE_WORKER=0')
  p.write_text(s)
+# F111 usava um Worker síncrono no corte. O integrado produz via MessageChannel.
+# Esperar uma mensagem futura confirma que o recuo vai mesmo acontecer.
+p=t/'r5/provar.mjs'
+s=p.read_text().replace('return codigo.replace("function aplicarRetrato(sim, m) {",','''return codigo.replace("} else fila.set(m.passos, m);", "} else { fila.set(m.passos,m); window.f46.previu?.(m.passos); }").replace("function aplicarRetrato(sim, m) {",''')
+p.write_text(s)
+p=t/'r5/janela.mjs'
+s=p.read_text().replace('          motor.adiantar();','''          await new Promise((ok,falhar) => {
+            const fim=setTimeout(()=>falhar(Error("Previsão não recebida")),20000);
+            window.f46.previu=k=>{ if(k>sim.passos) { clearTimeout(fim); delete window.f46.previu; ok(); } };
+            motor.adiantar();
+          });''')
+p.write_text(s)
+(t/'r5/captura.mjs').write_text((t/'f/captura.mjs').read_text())
