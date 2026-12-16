@@ -36,7 +36,7 @@ A matriz tem 16 combinações de RTX ou SwiftShader, DPR 1 ou 2, custo e motor d
 
 [Etapas](dados/imagens/etapas.tsv) · [Frequências por índice desde zero](dados/imagens/frequencias.tsv) · [Imagens das divergências](dados/imagens/rgba) · [Controles adicionais](dados/imagens/controles)
 
-A primeira revisão passou em 512/512 quadros de arrasto e 1.856/1.856 de checkpoints. As séries da revisão corrigida estão na fila. As [frequências de checkpoints](primeira/imagens/checkpoints.tsv) usam a numeração da fita, a partir de 1. No Circuito Espacial, RTX DPR 2 a 2 ms, o quadro 16 repetiu o hash da otimizada em 95/302 controles em cada motor. No quadro 31 foram 246/302 sem Worker e 250/302 com Worker.
+A revisão corrigida passou em 512/512 quadros de arrasto e 1.856/1.856 de checkpoints. As [frequências de checkpoints](dados/imagens/checkpoints.tsv) usam a numeração da fita, a partir de 1. No Circuito Espacial, RTX DPR 2 a 2 ms, o quadro 16 repetiu o hash da otimizada em 99/302 controles sem Worker e 97/302 com Worker. No quadro 31 foram 256/302 sem Worker e 254/302 com Worker.
 
 ## Comparação local
 
