@@ -885,9 +885,10 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   }
   // O cenário (o chão da sala, lá embaixo)
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  // Nos quadros com cortes, o raster acelerado compõe sobre uma superfície limpa.
-  // A pintura opaca do cenário sozinha deixou diferenças de arredondamento com Worker.
-  if (d.limparSuperficie || (d.queda?.caidos?.size && !d.rasterDeCobertura)) ctx.clearRect(0, 0, w, h);
+  // A composição acelerada depende dos quadros anteriores. Com o Worker,
+  // limpe a superfície ao iniciar a cena. Depois, inclusive durante a queda
+  // de blocos, o fundo opaco cobre o quadro anterior como no desenho da página.
+  if (d.limparSuperficie && sim.passos === 0) ctx.clearRect(0, 0, w, h);
   // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
   ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);
   const z = cam.zoom * dpr;

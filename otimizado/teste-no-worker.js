@@ -123,7 +123,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
   let resolver, rejeitar;
   const pronto = new Promise((ok, falha) => { resolver = ok; rejeitar = falha; });
   const motor = {
-    sim, pronto, opcoes, esperouEmCorrida: false,
+    sim, pronto, opcoes,
     adiantar() {
       if (sim.largou) pedir(sim.passos + janela);
     },

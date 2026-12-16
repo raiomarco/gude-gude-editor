@@ -1,5 +1,5 @@
 diff --git a/externo.js b/externo.js
-index 6f701b7..50be8cf 100644
+index 6f701b7e..50be8cfa 100644
 --- a/externo.js
 +++ b/externo.js
 @@ -23,6 +23,6 @@ import { abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPist

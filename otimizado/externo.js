@@ -275,7 +275,10 @@ async function recomecar(manterCamera = false) {
   if (!manterCamera) teste.enquadrar = true;
   teste.erro = false; teste.lentidao = 0;
   if (teste.pausouSozinho) { teste.pausouSozinho = false; pausarTeste(false); }   // (a pausa da lentidão não fica para o próximo teste)
-  if (!RAPIER) $("teste-largar").disabled = true;   // (até a física chegar)
+  // Na abertura, espere a física. Ao recomeçar, preserve o estado de Largar
+  // até o mundo ficar pronto. Alternar o botão repinta o placar no meio da troca.
+  // Sem simulação, o clique em Largar já é ignorado.
+  if (!teste.sim && (!RAPIER || querWorker)) $("teste-largar").disabled = true;
   if (!teste.rodando) { teste.rodando = true; teste.quadro = requestAnimationFrame(quadro); }   // (a pista já aparece enquanto a física carrega)
   let opcoes;
   if (querWorker) {
@@ -320,7 +323,6 @@ function fecharMotorDoTeste(sair = false) {
   motor.fechar(sair);
 }
 async function recomecarNoWorker(vez, opcoes) {
-  $("teste-largar").disabled = true;
   situacaoDoTeste("Carregando a física…");
   abrirMotorDoTeste ??= (await import("./teste-no-worker.js")).abrirMotorDoTeste;
   if (vez !== teste.vez) return;
@@ -657,7 +659,6 @@ async function desenharQuadroDoWorker(agora) {
   const cam = { ...teste.cam }, { width, height } = tela;
   const dt = teste.pausado ? 0 : ((agora - teste.ultimo) / 1000) * (teste.lenta ? 0.2 : 1);
   const acao = motor.esperarAcao();
-  let esperou = !!acao;
   if (acao && !await acao) return;
   if (teste.sim !== sim) return;
   if (sim.batalha) {
@@ -674,7 +675,6 @@ async function desenharQuadroDoWorker(agora) {
     if (sim.largou || !noCheckpoint()) {
       const anterior = sim.passos;
       const espera = motor.avancar();
-      esperou ||= !!espera;
       if (espera && !await espera) return;
       if (teste.sim !== sim) return;
       if (sim.batalha) {
@@ -688,7 +688,6 @@ async function desenharQuadroDoWorker(agora) {
     if (performance.now() - inicio > 25) { teste.acumulado = 0; break; }
   }
   motor.adiantar();
-  if (sim.largou && esperou) motor.esperouEmCorrida = true;
   medirLentidao(performance.now() - inicio);
   if (modo !== teste.modo || width !== tela.width || height !== tela.height) return;
   conferirCanvasDoTeste();
@@ -725,7 +724,7 @@ function pintarQuadroDoTeste(sim, agora, cam) {
     try {
       if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
       teste.desenho.numerosDosBotoes = true;   // (o teste do editor: com os números do Botão e Porta)
-      teste.desenho.limparSuperficie = !!teste.motor && (sim.passos === 0 || teste.motor.esperouEmCorrida);
+      teste.desenho.limparSuperficie = !!teste.motor;
       desenharQuadro(teste.desenho, ctx, cam, tela.width, tela.height, dpr, sim, fracao, agora);
     } catch (e) {
       conferirCanvasDoTeste();   // (foi a tela inteira que caiu? então não é o 3D)

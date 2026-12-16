@@ -23,6 +23,6 @@ Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_
 A estrutura e os ganchos vêm de `pages-2.95` em `1086e21a885a7173e617aee5289fc479e23aef57`.
 
 - `original/` usa a v2.97 em `d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b` com o [gancho do Testar](bancada/gancho-original-v2.97.diff).
-- `otimizado/` usa `61be2f56ffbf4deaa97e53bd66f40acae84748e3` com os [ganchos do Testar e do Worker](bancada/gancho-otimizado-v2.97.diff).
+- `otimizado/` usa `cea94e1010d961232c3e26d91ea0de82e89781f3` com os [ganchos do Testar e do Worker](bancada/gancho-otimizado-v2.97.diff).
 
 A [auditoria da v2.97](https://github.com/raiomarco/gude-gude-editor/tree/aud/r8c/bancada/r8c) compara a física, o Recomeçar, a câmera e as imagens. As duas versões preservam a leitura compartilhada da velocidade no empurrão da batalha.
