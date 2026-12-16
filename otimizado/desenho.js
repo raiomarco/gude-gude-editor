@@ -646,6 +646,13 @@ export function criarDesenho(pista, visualInicial = VISUAL_PADRAO) {
   d.preparar();
   return d;
 }
+// O chão de UM bloco para pintar (a arena dá a forma pronta: ver contornos em arena.js)
+const chaoDoBloco = (d, id) => (d.pista.contornos && d.pista.contornos.get(id)) || d.pisos.filter((_, i) => d.pista.blocoDoPiso[i] === id);
+// (arena) TODO o chão de pé = o contorno de fora do maior anel que não caiu
+function chaoDaArena(d, fora) {
+  for (const [id, formas] of d.pista.contornos) if (!fora || !fora.has(id)) return [formas[0]];
+  return [];
+}
 const MARGEM = 1400;
 function camada(caixa, escala, desenhar) {
   const x0 = caixa.x1 - MARGEM, y0 = caixa.y1 - MARGEM, w = caixa.x2 - caixa.x1 + 2 * MARGEM, h = caixa.y2 - caixa.y1 + 2 * MARGEM;
@@ -860,6 +867,9 @@ export function liberarDesenho(d) {
     d.topos.clear();
   }
 }
+// o raio DESENHADO neste quadro e a altura do centro da bolinha (nas corridas, RAIO;
+// no BATTLE ROYALE a bolinha é maior — pista.tamanhoDaBolinha — e tem um mínimo de longe)
+let raioDoQuadro = RAIO, alturaDoQuadro = RAIO;
 export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antesDasBolinhas = null) {
   const { pista, visual: v, paleta: p, L } = d;
   // (só para medir o custo de cada parte: d.pular = Set de nomes; vazio = tudo)
@@ -881,6 +891,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
   ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);
   const z = cam.zoom * dpr;
+  alturaDoQuadro = RAIO * (pista.tamanhoDaBolinha || 1); raioDoQuadro = Math.max(alturaDoQuadro, (d.raioMinimo || 0) / z);
   ctx.setTransform(z, 0, 0, z, w / 2 - cam.x * z, h / 2 - cam.y * z);
   const vis = { x1: cam.x - w / 2 / z, y1: cam.y - h / 2 / z, x2: cam.x + w / 2 / z, y2: cam.y + h / 2 / z };
   const rec = recorteDaTela(d, vis);
@@ -929,6 +940,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   if (queda) desenharCaidos(d, ctx, vis, sim, alto, fracao, queda, cam.zoom);
   if (d.direto || pula.size) desenharPlataforma(d, ctx, cam.zoom, pula, null);
   else desenharLadrilhos(d, ctx, z, dpr, vis);
+  if (queda && pista.contornos && queda.tremendo.length) adiantarOAnel(d, z, dpr, vis);
   if (queda) desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, cam.zoom);
   // Quem cai pelo lado da FRENTE (o lado da lateral que a câmera vê) desce
   // por cima da plataforma, junto da lateral dela: dá para ver caindo
@@ -994,6 +1006,10 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   }
   if (pula.has("bolinhas")) vivas.length = 0;
   const sc = d.sombraDeContato;
+  // TAMANHO MÍNIMO (12/12, BATTLE ROYALE, pedido do usuário): `d.raioMinimo` (px da
+  // tela) = de muito longe a bolinha para de encolher, com a mesma skin e luz (só o
+  // desenho cresce). Sem ele (as corridas), nada muda
+  const cresce = raioDoQuadro / RAIO;
   // CHOQUE NO AR: onde vai pousar (a mesma conta da física, uma vez por voo) e
   // se tem chão lá E um pouco à frente (CHOQUE_ADIANTE passos: quem pousa na
   // beirada escorrega para fora). Corrida nova = tudo do zero (os números das
@@ -1030,13 +1046,14 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     for (const b of destaques) d.soltas.get(b).mostrado = true;
   }
   for (const v of voando) if (vaoCair.has(v[0])) desenharVoando(v[0], v[1], v[2], true);
-  for (const [bs, x, y, esc] of vivas) {
+  for (const [bs, x, y, e0] of vivas) {
+    const esc = e0 * cresce;
     if (d.voltando.has(bs.id)) continue;   // (reaparecendo: sem a sombra até voltar)
     if (esc === 1) ctx.drawImage(sc.canvas, x + sc.x0, y + sc.y0, sc.w, sc.h);
     else ctx.drawImage(sc.canvas, x + sc.x0 * esc, y + sc.y0 * esc, sc.w * esc, sc.h * esc);
   }
-  const pulso = 0.6 + 0.4 * Math.sin(agora / 250), [bx, by] = alto(RAIO);
-  const atlas = d.direto ? null : atlasDasBolinhas(d, z, vivas, fracao, v.giro);
+  const pulso = 0.6 + 0.4 * Math.sin(agora / 250), [bx, by] = alto(alturaDoQuadro);
+  const atlas = d.direto ? null : atlasDasBolinhas(d, z * cresce, vivas, fracao, v.giro);
   // FUNIL 3D: quem acabou de chegar no buraco afunda nele e some
   for (const b of caindoNoBuraco) {
     const f = b.tubo.funil, t = Math.min(1, (sim.passos + fracao - b.tubo.inicio) / 16), [hx, hy] = alto(-14 * t);
@@ -1062,7 +1079,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     if (portas.length && entrandoNoCanhao(x0, y0)) continue;
     // (hq: o pulinho de quem bateu forte e a parede segurou; a sombra fica no chão)
     const [qx, qy] = hq ? alto(hq) : [0, 0];
-    const x = x0 + bx * esc + qx, y = y0 + by * esc + qy, R = RAIO * esc;
+    const x = x0 + bx * esc + qx, y = y0 + by * esc + qy, tam = esc * cresce, R = RAIO * tam;
     let volta = 1;   // (CHOQUE NO AR: previu cair e ficou — reaparece aos poucos)
     if (d.voltando.has(b.id)) { volta = Math.max(0, (agoraF - d.voltando.get(b.id) - 10) / 18); if (volta >= 1) { d.voltando.delete(b.id); volta = 1; } else if (volta <= 0) continue; }
     if (b.skin === 5) {   // (o brilho da skin 5, piscando; na cor do dono — ver pintarBrilhoDeSub)
@@ -1077,7 +1094,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       // a skin já girada com a luz por cima (a mesma composição de antes)
       const f = quadroDaBolinha(a), skin = atlas.linha[b.skin] ?? 0;
       ctx.drawImage(atlas.canvas, (f % atlas.colunas) * atlas.s, (skin * atlas.linhas + Math.floor(f / atlas.colunas)) * atlas.s, atlas.s, atlas.s,
-                    x - atlas.meio * esc, y - atlas.meio * esc, atlas.lado * esc, atlas.lado * esc);
+                    x - atlas.meio * tam, y - atlas.meio * tam, atlas.lado * tam, atlas.lado * tam);
       continue;
     }
     const adesivo = adesivoDaSkin(b.skin);
@@ -1616,7 +1633,7 @@ function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDoPiso) {
     : filtra ? pecas.filter((_, i) => fica(blocos, i)) : pecas;
   const indicesDasParedes = indice ? indice.paredes(janela, f, fica, pista.blocoDaParede) : [];
   if (!indice) pista.paredes.forEach((_, i) => { if (fica(pista.blocoDaParede, i)) indicesDasParedes.push(i); });
-  const pisos = selecionar(d.pisos, pista.blocoDoPiso, indice?.pisos);
+  const pisos = pista.contornos ? (so !== undefined ? chaoDoBloco(d, so) : chaoDaArena(d, fora)) : selecionar(d.pisos, pista.blocoDoPiso, indice?.pisos);
   const paredes = indice || filtra ? indicesDasParedes.map(i => pista.paredes[i]) : pista.paredes;
   const obstaculos = selecionar(pista.obstaculos || [], pista.blocoDoObstaculo, indice?.obstaculos);
   const postes = selecionar(pista.postes || [], pista.blocoDoPoste, indice?.postes);
@@ -1655,6 +1672,7 @@ function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDoPiso) {
     ctx.drawImage(sb.canvas, sb.x0, sb.y0, sb.w, sb.h);
     if (fora || so !== undefined) ctx.restore();
   }
+  if (pista.riscos) desenharRiscos(ctx, pista, p, zoom, pisos, janela);
   // A rampa junto das paredes (o chão escurecendo até a parede)
   if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos, !!cacheDoPiso && d.rasterDeCobertura);
   // FUNIL 3D: a bacia afundando, o buraco e a boca da saída
@@ -1683,6 +1701,36 @@ function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDoPiso) {
     ctx.fill();
   }
   if (!pula.has("topo")) desenharTopoDasParedes(ctx, d, paredes, obstaculos || []);
+}
+
+// AS FAIXAS E OS RISCOS DO CHÃO (14/12, pedidos do usuário; só na BATALHA TOTAL:
+// pista.riscos = [{ raio, largura, forca }] e pista.faixas = [{ de, ate, tom }]): o mapa
+// é um alvo — cada anel de um tom (mais claro, mais escuro), o centro bem mais escuro e um
+// risco da cor do chão, só que escuro, entre eles. Vão nos ladrilhos: nada por quadro
+function desenharRiscos(ctx, pista, p, zoom, pisos, janela) {
+  if (!pisos.length) return;
+  // (o chão de agora: do contorno de fora — com a beirada — até o furo, se for um anel só)
+  const fora = Math.hypot(...pisos[0][0]), dentro = pisos[1] ? Math.hypot(...pisos[1][0]) : 0;
+  let perto = 0, longe = Infinity;
+  if (janela) {
+    const dx = Math.max(janela.x1, -janela.x2, 0), dy = Math.max(janela.y1, -janela.y2, 0);
+    perto = Math.hypot(dx, dy) - 100;
+    longe = Math.hypot(Math.max(Math.abs(janela.x1), Math.abs(janela.x2)), Math.max(Math.abs(janela.y1), Math.abs(janela.y2))) + 100;
+  }
+  ctx.save();
+  for (const f of pista.faixas || []) {
+    if (f.ate > fora + 1 || f.de < dentro - 1) continue;
+    const ate = f.ate > fora - 1 ? f.ate + BEIRADA : f.ate, de = dentro && f.de < dentro + 1 ? f.de - BEIRADA : f.de;
+    if (ate < perto || de > longe) continue;
+    ctx.beginPath(); ctx.arc(0, 0, ate, 0, Math.PI * 2); if (de > 0) { ctx.moveTo(de, 0); ctx.arc(0, 0, de, 0, Math.PI * 2, true); }
+    ctx.fillStyle = f.tom > 0 ? css(BRANCO, f.tom) : css(PRETO, -f.tom); ctx.fill();
+  }
+  for (const r of pista.riscos) {
+    if (r.raio > fora - 1 || r.raio < dentro - 1 || r.raio < perto || r.raio > longe) continue;
+    ctx.lineWidth = Math.max(r.largura, 1.6 / zoom); ctx.strokeStyle = css(misturar(p.chao, PRETO, r.forca));
+    ctx.beginPath(); ctx.arc(0, 0, r.raio, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.restore();
 }
 
 // ---------- LADRILHOS da plataforma (desempenho) ----------
@@ -1733,25 +1781,56 @@ function ladrilho(d, k, i, j, dpr, fazer) {
   if (t && !(fazer && t.velho)) { m.delete(chave); m.set(chave, t); return t; }   // (o mais usado vai para o fim)
   if (t) { m.delete(chave); saindo.push(t.canvas); }   // (velho e com vez: refeito agora)
   if (!fazer) return null;
+  t = pintarLadrilho(d, k, i, j, dpr);
+  m.set(chave, t);
+  while (m.size > MAXIMO_DE_LADRILHOS) { const k0 = m.keys().next().value, velho = m.get(k0); m.delete(k0); saindo.push(velho.canvas); }
+  return t;
+}
+function pintarLadrilho(d, k, i, j, dpr) {
+  const livres = d.telasLivres || (d.telasLivres = []);
   const S = 2 ** k, W = LADRILHO / S;
   let c = livres.pop(), g;
   if (c && c.width === LADRILHO + 2 * BORDA) { g = c.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); }
   else { c = document.createElement("canvas"); c.width = c.height = LADRILHO + 2 * BORDA; g = c.getContext("2d"); }
   g.setTransform(S, 0, 0, S, BORDA - i * LADRILHO, BORDA - j * LADRILHO);
   const b = BORDA / S;
+  const chave = `${k}|${i}|${j}`;
   const pisos = d.pisosDosLadrilhos;
   const cacheDoPiso = pisos.get(chave) || {};
   pisos.delete(chave); pisos.set(chave, cacheDoPiso);
   // Guarda o caminho do piso de até 12 ladrilhos por pista.
   if (pisos.size > 12) pisos.delete(pisos.keys().next().value);
   const janela = { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b };
-  const cobertura = d.rasterDeCobertura ? coberturaDoLadrilho(d, janela, S) : undefined;
+  const cobertura = d.rasterDeCobertura && !d.pista.contornos ? coberturaDoLadrilho(d, janela, S) : undefined;
   desenharPlataforma(d, g, S / dpr, NADA, janela, cacheDoPiso);
-  t = { canvas: c, S, W, i, j, cobertura };
-  m.set(chave, t);
-  while (m.size > MAXIMO_DE_LADRILHOS) { const k0 = m.keys().next().value, velho = m.get(k0); m.delete(k0); saindo.push(velho.canvas); }
-  return t;
+  return { canvas: c, S, W, i, j, cobertura };
 }
+// O CHÃO SEM O ANEL, ADIANTADO (14/12, só na arena): nos segundos em que o anel treme,
+// um pedaço do chão de cada vez já é pintado SEM ele; quando cai, é só trocar (pintar
+// tudo no instante da queda engasgava). Nunca com o zoom mexendo
+const ADIANTA_A_CADA = 8, ADIANTA_ATE = 40;   // quadros; pedaços
+function tocaNoAnel(d, id, i, j, W, e, M) {
+  const formas = d.pista.contornos.get(id), x1 = i * W - e, y1 = j * W - e, W2 = W + 2 * e, dentro = formas[1] ? Math.hypot(...formas[1][0]) - M : 0;
+  return !(dentro > 0 && Math.hypot(Math.max(Math.abs(x1), Math.abs(x1 + W2)), Math.max(Math.abs(y1), Math.abs(y1 + W2))) < dentro);
+}
+function adiantarOAnel(d, z, dpr, vis) {
+  const alvo = d.queda.tremendo[0], k = d.nivelDosLadrilhos;
+  if (!alvo || !d.pista.contornos.has(alvo.id)) return;
+  if (!d.adiantados || d.adiantados.id !== alvo.id) d.adiantados = { id: alvo.id, m: new Map(), n: 0 };
+  const A = d.adiantados;
+  if (++A.n % ADIANTA_A_CADA || A.m.size >= ADIANTA_ATE || performance.now() - (d.zoomMexeuEm || 0) < ESPERA_DO_ZOOM) return;
+  const W = LADRILHO / 2 ** k, cp = d.caixaDaPlataforma, M = folgaDoBloco(d.visual);
+  for (let i = Math.max(Math.floor(cp.x1 / W), Math.floor(vis.x1 / W)); i <= Math.min(Math.floor(cp.x2 / W), Math.floor(vis.x2 / W)); i++)
+    for (let j = Math.max(Math.floor(cp.y1 / W), Math.floor(vis.y1 / W)); j <= Math.min(Math.floor(cp.y2 / W), Math.floor(vis.y2 / W)); j++) {
+      const chave = `${k}|${i}|${j}`;
+      if (A.m.has(chave) || !tocaNoAnel(d, alvo.id, i, j, W, BORDA / 2 ** k, M)) continue;
+      const antes = d.semBlocos;
+      d.semBlocos = new Set(antes || []); d.semBlocos.add(alvo.id);
+      try { A.m.set(chave, pintarLadrilho(d, k, i, j, dpr)); } finally { d.semBlocos = antes; }
+      return;
+    }
+}
+const folgaDoBloco = (v) => v.plataforma * 2 + v.parede * 2 + BEIRADA * 2 + ESPESSURA + 80;
 // ---------- QUEDA DE BLOCOS (02/12, pedido do usuário; corrida.js põe d.queda a cada quadro) ----------
 // d.queda = { tremendo: [{ id, forca 0→1 }], caidos: Set | null, agora: s }.
 // TREMENDO: o próprio desenho pronto do bloco (os ladrilhos) de novo, recortado
@@ -1765,12 +1844,13 @@ function formasDoBloco(d, id) {
   if (f) return f;
   const P = d.pista, chao = new Path2D(), paredes = new Path2D(), pols = [];
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity, algum = false;
-  (P.pisos || []).forEach((q0, i) => {
-    if (P.blocoDoPiso[i] !== id) return;
+  const pronto = P.contornos && P.contornos.get(id);
+  (pronto || P.pisos || []).forEach((q0, i) => {
+    if (!pronto && P.blocoDoPiso[i] !== id) return;
     // (o piso no MESMO sentido de todos — d.pisos, de preparar: 08/12, o vermelho do
     // bloco caído tinha BURACOS onde dois pedaços de chão de sentidos contrários se
     // sobrepunham — o "nonzero" anulava os dois, como no ENCONTRO DE PISTAS de 02/12)
-    const q = (d.pisos && d.pisos[i]) || q0;
+    const q = (!pronto && d.pisos && d.pisos[i]) || q0;
     algum = true; pols.push(q);
     chao.moveTo(q[0][0], q[0][1]); for (let k = 1; k < q.length; k++) chao.lineTo(q[k][0], q[k][1]); chao.closePath();
     for (const [x, y] of q) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); }
@@ -1822,6 +1902,21 @@ function comTremor(ctx, bloco, desenhar) {
 }
 // Um bloco caiu: os ladrilhos em volta dele são jogados fora (refeitos sem ele,
 // NOVOS_POR_QUADRO por quadro) e a sombra dele no cenário é apagada (uma vez)
+// (arena, 14/12) A sombra do chão que SOBROU, refeita num degradê em círculo: apagar o
+// anel com desfoque numa tela de 3000 × 3000 engasgava a cada anel que caía
+function sombraDaArena(d) {
+  const sp = d.sombraDaPlataforma, v = d.visual, L = d.L, formas = chaoDaArena(d, d.semBlocos);
+  // (um degradê não precisa de 3000 px: com menos, a placa de vídeo recebe 6× menos)
+  if (sp.canvas.width > 1200) { sp.canvas.height = Math.round(sp.canvas.height * 1200 / sp.canvas.width); sp.canvas.width = 1200; }
+  const g = sp.canvas.getContext("2d"), s = sp.canvas.width / sp.w;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, sp.canvas.width, sp.canvas.height);
+  if (!formas.length) return;
+  g.setTransform(s, 0, 0, s, -sp.x0 * s, -sp.y0 * s);
+  const x = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, y = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera;
+  const R = Math.hypot(...formas[0][0]) + BEIRADA, e = (8 + v.plataforma * 0.35) * 2, de = Math.max(0, R - e), cor = 0.6 * v.sombra + 0.25, q = g.createRadialGradient(x, y, de, x, y, R + e);
+  for (const [t, a] of [[0, 1], [0.25, 0.84], [0.5, 0.5], [0.75, 0.16], [1, 0]]) q.addColorStop(t, css(PRETO, cor * a));
+  g.fillStyle = q; g.beginPath(); g.arc(x, y, R + e, 0, Math.PI * 2); g.fill();
+}
 function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
   if (!d.semBlocos) d.semBlocos = new Set();
   const f = formasDoBloco(d, id);
@@ -1833,11 +1928,25 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
   d.semBlocos.add(id);
   if (!f) return;
   d.pressaDosLadrilhos = 12;   // (uns quadros com mais ladrilhos novos: a volta dele fica pronta logo)
-  const v = d.visual, M = v.plataforma * 2 + v.parede * 2 + BEIRADA * 2 + ESPESSURA + 80, c = f.caixa;
+  const v = d.visual, P0 = d.pista, M = folgaDoBloco(v), c = f.caixa;
+  // (arena: o que está todo DENTRO do anel que caiu não muda — não é refeito)
+  const naArena = P0.contornos && P0.contornos.has(id);
+  if (naArena) {
+    d.anelCaiuEm = performance.now();
+    // (os pedaços já pintados sem ele entram no lugar dos de antes)
+    if (d.adiantados && d.adiantados.id === id) for (const [chave, t] of d.adiantados.m) {
+      const fixo = d.ladrilhosFixos && d.ladrilhosFixos.get(chave), velho = d.ladrilhos.get(chave);
+      for (const a of [fixo, velho]) if (a) (d.telasSaindo || (d.telasSaindo = [])).push(a.canvas);
+      if (fixo) d.ladrilhosFixos.delete(chave);
+      d.ladrilhos.delete(chave); d.ladrilhos.set(chave, t); t.semAnel = id;
+    }
+    d.adiantados = null;
+  }
   for (const [chave, t] of [...d.ladrilhos, ...(d.ladrilhosFixos || [])]) {
     // (com a BEIRADA do ladrilho: BORDA px da tela — de longe são centenas de px
     // da pista, e o vizinho guardava ali um pedaço do bloco: o "mini artifício")
     const e = BORDA / t.S, x1 = t.i * t.W - e, y1 = t.j * t.W - e, W2 = t.W + 2 * e;
+    if (naArena && (t.semAnel === id || !tocaNoAnel(d, id, t.i, t.j, t.W, e, M))) continue;
     // (fica VELHO: continua cobrindo até ser refeito na vez dele — jogar fora deixava
     // buraco e, com o zoom mexendo, fazia na hora ladrilhos de longe, caros)
     // (02/12, o usuário viu "uma mini piscada" do bloco ao dar zoom: os de nível
@@ -1849,7 +1958,8 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
     }
   }
   const sp = d.sombraDaPlataforma, P = d.pista;
-  if (sp && P.blocoDoPiso) {
+  if (sp && P.contornos) sombraDaArena(d);
+  else if (sp && P.blocoDoPiso) {
     const g = sp.canvas.getContext("2d"), s = sp.canvas.width / sp.w, L = d.L;
     const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera;
     const raio = 8 + v.plataforma * 0.35;
@@ -1982,16 +2092,19 @@ function fotoDoBloco(d, id, f, z, dpr, vis) {
   const v = d.visual, L = d.L, M = v.plataforma * 2 + v.parede * 2 + BEIRADA * 2 + ESPESSURA + 60;
   const x0 = Math.max(f.caixa.x1 - M, vis.x1 - 40), y0 = Math.max(f.caixa.y1 - M, vis.y1 - 40);
   const w = Math.max(1, Math.min(f.caixa.x2 + M, vis.x2 + 40) - x0), h = Math.max(1, Math.min(f.caixa.y2 + M, vis.y2 + 40) - y0);
-  const S = Math.max(0.02, Math.min(z, 1600 / Math.max(w, h)));
+  const S = Math.max(0.02, Math.min(z, (d.pista.contornos ? 1000 : 1600) / Math.max(w, h)));
   const c = document.createElement("canvas");
   c.width = Math.max(1, Math.ceil(w * S)); c.height = Math.max(1, Math.ceil(h * S));
   const g = c.getContext("2d");
   g.setTransform(S, 0, 0, S, -x0 * S, -y0 * S);
-  g.save();
-  g.filter = `blur(${((8 + v.plataforma * 0.35) * S).toFixed(2)}px)`;
-  g.translate(L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera);
-  encherPiso(g, f.pols, css(PRETO, 0.6 * v.sombra + 0.25));
-  g.restore();
+  if (d.pista.contornos) { const sv = sombraVermelha(d, f); g.drawImage(sv.canvas, sv.x0, sv.y0, sv.w, sv.h); }   // (arena: a do tremor, já pronta — desfocar aqui engasgava)
+  else {
+    g.save();
+    g.filter = `blur(${((8 + v.plataforma * 0.35) * S).toFixed(2)}px)`;
+    g.translate(L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera);
+    encherPiso(g, f.pols, css(PRETO, 0.6 * v.sombra + 0.25));
+    g.restore();
+  }
   d.soBloco = id;
   try { desenharPlataforma(d, g, S / dpr, NADA, { x1: x0, y1: y0, x2: x0 + w, y2: y0 + h }); } finally { d.soBloco = undefined; }
   g.save();
@@ -2005,7 +2118,7 @@ function sombraVermelha(d, f) {
   if (f.sombraVermelha) return f.sombraVermelha;
   const v = d.visual, L = d.L, c = f.caixa;
   const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera;
-  f.sombraVermelha = camada({ x1: c.x1 + Math.min(0, ox) - 40, y1: c.y1 + Math.min(0, oy) - 40, x2: c.x2 + Math.max(0, ox) + 40, y2: c.y2 + Math.max(0, oy) + 40 }, 0.35, (g, e) => {
+  f.sombraVermelha = camada({ x1: c.x1 + Math.min(0, ox) - 40, y1: c.y1 + Math.min(0, oy) - 40, x2: c.x2 + Math.max(0, ox) + 40, y2: c.y2 + Math.max(0, oy) + 40 }, d.pista.contornos ? Math.min(0.35, 1200 / (c.x2 - c.x1 + 2 * MARGEM)) : 0.35, (g, e) => {
     g.filter = `blur(${((8 + v.plataforma * 0.35) * e).toFixed(2)}px)`;
     g.translate(ox, oy);
     encherPiso(g, f.pols, `rgba(220, 38, 38, ${Math.min(1, 0.6 * v.sombra + 0.35).toFixed(2)})`);
@@ -2183,14 +2296,15 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
   // buraco do bloco caído é desenhado por cima)
   const apocalipse = !!d.queda;
   if (apocalipse) d.pressaDosLadrilhos = 0;
+  if (d.anelCaiuEm && agora - d.anelCaiuEm < 400) novos = Math.min(novos, 1);   // (arena: logo depois do anel cair, um por quadro)
   if (d.pressaDosLadrilhos > 0 && !mexendo && novos === NOVOS_POR_QUADRO) { d.pressaDosLadrilhos--; novos += 3; }
   if (d.inicioDoQuadro !== undefined && agora - d.inicioDoQuadro > TEMPO_DOS_LADRILHOS) novos = 0;
-  const [i1, i2, j1, j2] = faixa(k), prontos = [], faltam = [], velhos = [];
+  const [i1, i2, j1, j2] = faixa(k), prontos = [], faltam = [];
   for (let i = i1; i <= i2; i++) for (let j = j1; j <= j2; j++) {
     let t = ladrilho(d, k, i, j, dpr, false);
     if ((!t || t.velho) && novos > 0 && !mexendo) { t = ladrilho(d, k, i, j, dpr, true); novos--; }
-    // (VELHO = ainda com o bloco que caiu: só aparece se nada novo cobrir — ver abaixo)
-    if (t && !t.velho) prontos.push(t); else { faltam.push(i, j); if (t) velhos.push(t); }
+    // (VELHO = ainda com o bloco que caiu: nunca aparece — ver abaixo)
+    if (t && !t.velho) prontos.push(t); else faltam.push(i, j);
   }
   const faltou = faltam.length > 0;
   if (faltou) {
@@ -2220,9 +2334,11 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
         porBaixo.set(`${k - 2}|${t.i}|${t.j}`, t);
       }
     }
-    // o de menos detalhe primeiro (4×, depois 2×), os mais nítidos por cima;
-    // os velhos embaixo de tudo (só aparecem onde nada novo cobriu)
-    for (const t of velhos) copiarLadrilho(ctx, t, z, dpr);
+    // o de menos detalhe primeiro (4×, depois 2×), os mais nítidos por cima
+    // (12/12, bug visto pelo usuário no BATTLE ROYALE: os VELHOS iam embaixo de
+    // tudo, mas o novo é TRANSPARENTE onde o bloco caiu — com o zoom mexendo, o
+    // bloco caído aparecia pelo buraco até o ladrilho ser refeito. O que falta já
+    // está sempre coberto pelos novos, então os velhos não aparecem mais)
     for (const t of [...porBaixo.values()].sort((a, b) => a.S - b.S)) copiarLadrilho(ctx, t, z, dpr);
     for (const t of porCima.values()) copiarLadrilho(ctx, t, z, dpr);
   }
@@ -2328,15 +2444,31 @@ function completarAtlas(atlas, vivas, fracao, giro) {
   }
   return atlas;
 }
+function descartarAtlas(guardados, z) {
+  const { canvas } = guardados.get(z);
+  guardados.delete(z);
+  canvas.width = 0; canvas.height = 0;
+}
+// Depois da restauração, até o mesmo adesivo pode ter sido repintado.
+// Uma geração invalida os atlas sem prender os desenhos aos adesivos.
+let geracaoDosAtlas = 0;
+function esquecerAtlas() { geracaoDosAtlas++; }
 function atlasDasBolinhas(d, z, vivas, fracao, giro) {
   const s = Math.ceil(RAIO * 2 * z) + 2;
   if (s > 48) return null;
   const chave = `${s}|${Object.keys(adesivosDeImagem).sort().join(",")}`;
+  if (d.geracaoDoAtlas !== geracaoDosAtlas) {
+    for (const zoom of d.atlasPorZoom.keys()) descartarAtlas(d.atlasPorZoom, zoom);
+    d.atlas = null;
+    d.geracaoDoAtlas = geracaoDosAtlas;
+  }
   if (d.atlas && d.atlas.chave === chave) return completarAtlas(d.atlas, vivas, fracao, giro);
   // (02/12) Se volta ao zoom anterior, usa o mesmo atlas. O tamanho
   // arredondado só vale para o atlas ativo: a imagem e a posição usam o z exato.
   const adesivos = SKINS_DO_ATLAS.map(adesivoDaSkin), guardados = d.atlasPorZoom;
-  if (!d.skinsDoAtlas || adesivos.some((a, i) => a !== d.skinsDoAtlas[i])) guardados.clear();
+  if (!d.skinsDoAtlas || adesivos.some((a, i) => a !== d.skinsDoAtlas[i])) {
+    for (const zoom of guardados.keys()) descartarAtlas(guardados, zoom);
+  }
   d.skinsDoAtlas = adesivos;
   const pronto = guardados.get(z);
   if (pronto && pronto.chave === chave) {
@@ -2345,6 +2477,7 @@ function atlasDasBolinhas(d, z, vivas, fracao, giro) {
   }
   const colunas = COLUNAS_DO_ATLAS, linhas = LINHAS_DA_SKIN, raio = RAIO * z;
   const c = document.createElement("canvas");
+  for (const fonte of [...adesivos, luzDaBolinha, c]) fonte.addEventListener("contextrestored", esquecerAtlas);
   c.width = colunas * s; c.height = linhas * s * adesivos.length;
   const linha = Object.fromEntries(SKINS_DO_ATLAS.map((skin, n) => [skin, n]));
   d.atlas = { chave, canvas: c, s, colunas, linhas, linha, raio, lado: s / z, meio: s / z / 2, parcial: null };
@@ -2353,8 +2486,9 @@ function atlasDasBolinhas(d, z, vivas, fracao, giro) {
     registrarCelulasDoAtlas(d.atlas, vivas, fracao, giro);
   }
   pintarAtlas(d.atlas, adesivos);
-  guardados.delete(z); guardados.set(z, d.atlas);
-  if (guardados.size > LIMITE_DE_ATLAS) guardados.delete(guardados.keys().next().value);
+  if (pronto) descartarAtlas(guardados, z);
+  guardados.set(z, d.atlas);
+  if (guardados.size > LIMITE_DE_ATLAS) descartarAtlas(guardados, guardados.keys().next().value);
   return d.atlas;
 }
 // TURBO: o mesmo visual do turbo da corrida original (desenharTurbos de
@@ -2696,6 +2830,7 @@ function desenharCaixas(ctx, pista, sim, alto, vis, parte, d) {
     if (sim.caixas && sim.caixas[i] && (sim.caixas[i].quebrou !== null || sim.caixas[i].caiu)) return;
     const [x, y] = c.centro, h = c.lado / 2, m = h * 1.5 + 30;
     if (x + m < vis.x1 || x - m > vis.x2 || y + m < vis.y1 || y - m > vis.y2) return;
+    if (c.fixa) return desenharQuadrado(ctx, c, alto, parte, d);
     const quadrado = (ox, oy) => { ctx.save(); ctx.translate(x + ox, y + oy); ctx.rotate(c.angulo || 0); ctx.beginPath(); caminhoArredondado(ctx, -h, -h, h * 2, h * 2, Math.min(6, h * 0.12)); };
     if (parte === "lado") {
       for (let a = 0; a < ALTURA_DA_CAIXA; a += 2) {
@@ -2720,6 +2855,33 @@ function desenharCaixas(ctx, pista, sim, alto, vis, parte, d) {
     ctx.beginPath(); caminhoArredondado(ctx, -b, -b, b * 2, b * 2, 3); ctx.stroke();
     ctx.restore();
   }));
+}
+// O QUADRADO do BATTLE ROYALE (12/12): a caixa que não quebra, nas cores das
+// paredes do tema. Leve: de longe só o contorno e o topo
+const alturaDoQuadrado = (c) => Math.max(26, c.lado * 0.06);   // (o gigante é mais alto)
+function desenharQuadrado(ctx, c, alto, parte, d) {
+  const h = c.lado / 2, alt = alturaDoQuadrado(c), T = ctx.getTransform(), naTelaPx = c.lado * Math.hypot(T.a, T.b), p = d.paleta, co = Math.cos(c.angulo), si = Math.sin(c.angulo);
+  const caminho = ([ox, oy], q) => {
+    const x = c.centro[0] + ox, y = c.centro[1] + oy;
+    ctx.beginPath();
+    for (const [u, v] of [[-q, -q], [q, -q], [q, q], [-q, q]]) ctx.lineTo(x + u * co - v * si, y + u * si + v * co);
+    ctx.closePath();
+  };
+  ctx.lineJoin = "round";
+  if (parte === "lado") {
+    if (naTelaPx < 14) return;
+    caminho([d.L[0] * alt * 0.6, d.L[1] * alt * 0.6], h + 4); ctx.fillStyle = "rgba(0, 0, 0, 0.28)"; ctx.fill();   // (a sombra no chão)
+    ctx.fillStyle = css(p.paredeLado);
+    const passo = naTelaPx < 60 ? alt : Math.max(3, 1.5 * c.lado / naTelaPx);
+    for (let a = 0; a < alt; a += passo) { caminho(alto(a), h); ctx.fill(); }
+    return;
+  }
+  const em = alto(alt);
+  caminho(em, h); ctx.fillStyle = css(p.paredeTopo); ctx.fill();
+  if (naTelaPx < 14) return;
+  ctx.lineWidth = 4; ctx.strokeStyle = css(misturar(p.paredeTopo, PRETO, 0.35)); ctx.stroke();
+  caminho(em, Math.max(h * 0.72, h - 60)); ctx.fillStyle = css(misturar(p.paredeTopo, PRETO, 0.12)); ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = css(p.paredeBorda, 0.7); ctx.stroke();
 }
 // Os PEDAÇOS da caixa: voando (sobem e descem, por cima de tudo), no chão
 // (madeira com borda escura) e, no fim, o fade de 0,5 s; quem caiu fora do
@@ -2898,7 +3060,7 @@ export function posicaoDaQueda(d, sim, q, fracao = 0) {
   const t = Math.max(0, (sim.passos + fracao - q.passo) / 60);
   if (t > DURACAO_DA_QUEDA) return null;
   const v = d.visual, desce = 0.5 * 600 * t * t;  // px (a "gravidade" da queda, só no desenho)
-  const h = RAIO - desce, ox = -v.lateral * h, oy = -v.camera * h;
+  const h = alturaDoQuadro - desce, ox = -v.lateral * h, oy = -v.camera * h;
   const anda = t * (1 - 0.2 * Math.min(1, t / DURACAO_DA_QUEDA)), x0 = q.ax ?? q.x, y0 = q.ay ?? q.y;
   // (fica inteira no começo da queda e some no fim)
   return { x: x0 + q.vx * anda + ox, y: y0 + q.vy * anda + oy, h, alfa: Math.max(0, Math.min(1, 1.6 * (1 - t / DURACAO_DA_QUEDA))) };
@@ -2928,9 +3090,9 @@ function desenharQuedas(d, ctx, sim, alto, frente, fracao = 0) {
     // (no giro em que estava — pedido do usuário, 30/11: caía "de pé", na
     // posição original da skin; a luz fica parada por cima, como nas vivas)
     ctx.save(); ctx.translate(x, y); if (v.giro === "motor") ctx.rotate(b.g || 0);
-    ctx.drawImage(adesivoDaSkin(b.skin), -RAIO, -RAIO, RAIO * 2, RAIO * 2);
+    ctx.drawImage(adesivoDaSkin(b.skin), -raioDoQuadro, -raioDoQuadro, raioDoQuadro * 2, raioDoQuadro * 2);
     ctx.restore();
-    ctx.drawImage(luzDaBolinha, x - RAIO, y - RAIO, RAIO * 2, RAIO * 2);
+    ctx.drawImage(luzDaBolinha, x - raioDoQuadro, y - raioDoQuadro, raioDoQuadro * 2, raioDoQuadro * 2);
     ctx.globalAlpha = 1;
   }
 }
@@ -2958,11 +3120,11 @@ function desenharMortes(ctx, sim, bx, by, gira, vis, fracao) {
     const b = sim.bolinhas[m.id];
     ctx.globalAlpha = p.alfa;
     ctx.save(); ctx.translate(x, y); if (gira) ctx.rotate(p.g || 0);
-    ctx.drawImage(adesivoDaSkin(b.skin), -RAIO, -RAIO, RAIO * 2, RAIO * 2);
+    ctx.drawImage(adesivoDaSkin(b.skin), -raioDoQuadro, -raioDoQuadro, raioDoQuadro * 2, raioDoQuadro * 2);
     ctx.restore();
     ctx.fillStyle = `rgba(70, 4, 8, ${0.82 * p.vermelho})`;
-    ctx.beginPath(); ctx.arc(x, y, RAIO, 0, Math.PI * 2); ctx.fill();
-    ctx.drawImage(luzDaBolinha, x - RAIO, y - RAIO, RAIO * 2, RAIO * 2);
+    ctx.beginPath(); ctx.arc(x, y, raioDoQuadro, 0, Math.PI * 2); ctx.fill();
+    ctx.drawImage(luzDaBolinha, x - raioDoQuadro, y - raioDoQuadro, raioDoQuadro * 2, raioDoQuadro * 2);
   }
   ctx.globalAlpha = 1;
 }
@@ -2985,9 +3147,9 @@ function desenharChegadas(ctx, sim, bx, by, gira, fracao) {
     ctx.globalAlpha = p.alfa;
     // (no giro em que estava: sem isso a skin voltava para a posição original)
     ctx.save(); ctx.translate(x, y); if (gira) ctx.rotate(p.g || 0);
-    ctx.drawImage(adesivoDaSkin(b.skin), -RAIO, -RAIO, RAIO * 2, RAIO * 2);
+    ctx.drawImage(adesivoDaSkin(b.skin), -raioDoQuadro, -raioDoQuadro, raioDoQuadro * 2, raioDoQuadro * 2);
     ctx.restore();
-    ctx.drawImage(luzDaBolinha, x - RAIO, y - RAIO, RAIO * 2, RAIO * 2);
+    ctx.drawImage(luzDaBolinha, x - raioDoQuadro, y - raioDoQuadro, raioDoQuadro * 2, raioDoQuadro * 2);
   }
   ctx.globalAlpha = 1;
 }
@@ -3018,7 +3180,9 @@ export function desenharPistaPequena(g, p, w, h, margem, definicao = null) {
     if (!IDS_DAS_MINIATURAS.has(definicao)) IDS_DAS_MINIATURAS.set(definicao, ++proximaMiniatura);
     id = IDS_DAS_MINIATURAS.get(definicao);
   }
-  const chave = JSON.stringify([id, p.tema || "classico", w, h, margem]);
+  // A mesma definição pode ter outra caixa conforme o número de bolinhas na largada.
+  const { x1, y1, x2, y2 } = p.caixa;
+  const chave = JSON.stringify([id, p.jogo, p.tema || "classico", x1, y1, x2, y2, w, h, margem]);
   const pronta = MINIATURAS.get(chave);
   if (pronta) {
     MINIATURAS.delete(chave); MINIATURAS.set(chave, pronta);
@@ -3031,6 +3195,7 @@ export function desenharPistaPequena(g, p, w, h, margem, definicao = null) {
     const [antiga, tela] = MINIATURAS.entries().next().value;
     pixelsDasMiniaturas -= tela.width * tela.height;
     MINIATURAS.delete(antiga);
+    tela.width = 0; tela.height = 0;
   }
   const tela = document.createElement("canvas");
   tela.width = w; tela.height = h;
@@ -3198,6 +3363,15 @@ function desenharMiniatura(g, p, paleta, z) {
 // reduzido com boa qualidade; tira os degraus das bordas sem borrar. Telas que já
 // têm 2× de densidade não precisam)
 let TELA_DO_CANHAO = null;
+// (14/12: a placa de vídeo caiu e o navegador devolveu as telas VAZIAS: os
+// desenhos guardados aqui são refeitos na próxima vez que forem usados)
+export function esquecerDesenhosProntos() {
+  PADROES_DAS_LISTRAS.clear();
+  TELA_DO_CANHAO = camadaDaRampa = camadaDoChao = camadaDasPontas = null;
+  TEXTURAS_DO_PISO.clear(); TEXTURAS_DO_TEMA.clear(); TEXTURAS_DO_CENARIO.clear();
+  MINIATURAS.clear(); pixelsDasMiniaturas = 0;
+  esquecerAtlas();
+}
 let canhoesNaTela = 0;   // (quantos canhões estão perto da tela neste quadro; ver superAmostrar)
 // (01/12: o usuário não viu diferença nenhuma — o 2× desligou SEMPRE; para religar
 // com poucos canhões, ponha aqui a partir de quantos canhões ele desliga, ex.: 2)

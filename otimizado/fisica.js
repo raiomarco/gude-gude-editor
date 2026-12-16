@@ -503,7 +503,7 @@ export function prepararPista(pista) {
 }
 function iniciarMundo(RAPIER, pista, ajuste, p, mundo) {
   return { RAPIER, mundo, pista, ajuste, semente: null, passos: 0, tempo: 0, largou: false, tempoDaLargada: null,
-                bolinhas: [], chegaram: [], sairam: [], quedas: [], porteira: null, pecas: [],
+                batalha: null, bolinhas: [], chegaram: [], sairam: [], quedas: [], porteira: null, pecas: [],
                 gradeDosPortais: p.gradeDosPortais, grade: p.grade, gradeDosPisos: p.gradeDosPisos, gradeDosTurbos: p.gradeDosTurbos,
                 gradeDasParedes: p.gradeDasParedes, pontasDasParedes: p.pontasDasParedes, ladoDasParedes: p.ladoDasParedes,
                 narizes: p.narizes, celulas: p.celulas, paredeDaRoleta: p.paredeDaRoleta, canhoes: p.canhoes, funis: p.funis, temPinosNoFunil: p.temPinosNoFunil,
@@ -536,7 +536,7 @@ export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
   // ela é tirada do mundo quando quebra)
   sim.caixas = p.caixas.map(({ c, x, y, meia, angulo }, i) => {
     const colisor = mundo.createCollider(RAPIER.ColliderDesc.cuboid(meia, meia).setTranslation(x, y)
-      .setRotation(angulo).setRestitution(0.2).setFriction(0.1));
+      .setRotation(angulo).setRestitution(c.quique ?? 0.2).setFriction(0.1));
     return { ...c, i, colisor, quebrou: null };
   });
   sim.pedacos = [];
@@ -617,7 +617,7 @@ export function colocarBolinhas(sim, { quantas = 100, semente = 1, lugares: luga
     const [x, y] = lugares[i], tx = 0, ty = 0;
     const corpo = mundo.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(m(x + tx), m(y + ty))
       .setCcdEnabled(true).setLinearDamping(a.atrito).setAngularDamping(a.giro));
-    const colisor = mundo.createCollider(RAPIER.ColliderDesc.ball(m(RAIO)).setRestitution(a.quiqueBolinha).setFriction(0.05).setDensity(1), corpo);
+    const colisor = mundo.createCollider(RAPIER.ColliderDesc.ball(m(RAIO * (sim.pista.tamanhoDaBolinha || 1))).setRestitution(a.quiqueBolinha).setFriction(0.05).setDensity(1), corpo);
     sim.bolinhas.push({ id: i, corpo, colisor, massa: corpo.mass(), x: x + tx, y: y + ty, ax: x + tx, ay: y + ty, g: 0, ag: 0,
                         viva: true, chegou: false, tempo: null, parada: 0, lenta: 0,
                         ccd: true });   // (ccd: já nasce aqui — campo novo no meio da corrida mudava o formato do objeto e o V8 desotimizava o passo sem parar; ver CCD_SO_NAS_RAPIDAS)
@@ -1267,14 +1267,19 @@ function apertarBotao(sim, u) {
 // parede). Conferido: assinatura IDÊNTICA nas 4 oficiais e na "Vugnaes Sreo".
 // ligado = false: em todas, como antes.
 export const CCD_SO_NAS_RAPIDAS = { ligado: true, minimo: 16 };
-// (02/12: o passo usa os números na hora, então pode reaproveitar o mesmo
-// objeto para as leituras. Com o bundle original, valem os getters do Rapier.)
-function velocidadeEm(corpo, alvo) {
-  return corpo.velocidadeEm?.(alvo) ?? corpo.linvel();
+// O turbo em que a bolinha está (null = nenhum)
+export function turboEmbaixo(sim, b) {
+  const lista = sim.gradeDosTurbos.get(Math.floor(b.x / CELULA) * 65536 + Math.floor(b.y / CELULA));
+  if (lista) for (const i of lista) if (dentroDoPoligono(b.x, b.y, sim.pista.turbos[i].poligono)) return sim.pista.turbos[i];
+  return null;
 }
-function posicaoEm(corpo, alvo) {
-  return corpo.posicaoEm?.(alvo) ?? corpo.translation();
-}
+// LEITURAS SEM LIXO (14/12, PR #7 do fork raiomarco): o passo lê posição e
+// velocidade num objeto SÓ (`sim.leituraDoPasso`), em vez de criar um por
+// leitura. CUIDADO: a próxima leitura apaga a anterior; quem precisa guardar o
+// número copia x e y (como b.vx0/b.vy0). As funções `velocidadeEm`/`posicaoEm`
+// moram no fim do arquivo do Rapier; sem elas, valem as leituras de sempre.
+function velocidadeEm(corpo, alvo) { return corpo.velocidadeEm?.(alvo) ?? corpo.linvel(); }
+function posicaoEm(corpo, alvo) { return corpo.posicaoEm?.(alvo) ?? corpo.translation(); }
 export function passo(sim) {
   const { mundo, ajuste: a, pista } = sim;
   const leitura = sim.leituraDoPasso ??= { x: 0, y: 0 };
@@ -1300,6 +1305,8 @@ export function passo(sim) {
       const v = v0 || velocidadeEm(b.corpo, leitura), rapida = v.x * v.x + v.y * v.y > CCD_SO_NAS_RAPIDAS.minimo * CCD_SO_NAS_RAPIDAS.minimo;
       if (rapida !== (b.ccd !== false)) { b.corpo.enableCcd(rapida); b.ccd = rapida; }
     }
+    // BATTLE ROYALE (arena.js): quem empurra é a direção do alvo, não a da pista
+    if (sim.batalha) { sim.batalha.empurrar(b, v0 || velocidadeEm(b.corpo, leitura)); continue; }
     // TURBO: dentro dele, um empurrão a mais (forca, m/s²) na direção dele —
     // que é a do trecho em que ele está (regra de direção). Igual ao turbo da
     // corrida original: força constante enquanto a bolinha está dentro.
@@ -1609,7 +1616,7 @@ export function passo(sim) {
     }
     if (sim.largou && sim.caixas.length) {
       for (const c of sim.caixasPerto(b.x, b.y)) {
-        if (c.quebrou !== null || c.caiu) continue;
+        if (c.quebrou !== null || c.caiu || c.fixa) continue;   // (fixa: o quadrado do BATTLE ROYALE, não quebra)
         const dx = b.x - c.centro[0], dy = b.y - c.centro[1], co = Math.cos(c.angulo || 0), si = Math.sin(c.angulo || 0), lim = c.lado / 2 + RAIO + CAIXA.folga;
         if (Math.abs(dx * co + dy * si) < lim && Math.abs(-dx * si + dy * co) < lim) quebrarCaixa(sim, c, b);
       }
@@ -1627,6 +1634,7 @@ export function passo(sim) {
     if (SALTO_DA_PAREDE.ligado && sim.largou) talvezPularAParede(sim, b);
   }
   if (CHOQUE_NO_AR.ligado && sim.canhoes.length > 1) choquesNoAr(sim);
+  if (sim.batalha && sim.largou) sim.batalha.depois();   // (arena.js: batidas, vida e alvos)
   // (02/12) Só guarda os clarões que ainda podem aparecer neste quadro.
   if (sim.choques?.length) {
     let vencidos = 0;

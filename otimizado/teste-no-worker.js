@@ -109,7 +109,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
   const estado = sessao ??= abrirSessao();
   const { worker } = estado, rodada = ++estado.rodada;
   const sim = {
-    pista, bolinhas: [], ...Object.fromEntries(LISTAS.map(k => [k, []])),
+    pista, batalha: null, bolinhas: [], ...Object.fromEntries(LISTAS.map(k => [k, []])),
     rotores: (pista.rotores || []).map((r) => ({ ...r })),
     caixas: (pista.caixas || []).map(() => ({ quebrou: null })),
     bumpers: (pista.bumpers || []).map(() => ({ batida: 0 })),
@@ -123,7 +123,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
   let resolver, rejeitar;
   const pronto = new Promise((ok, falha) => { resolver = ok; rejeitar = falha; });
   const motor = {
-    sim, pronto, esperouEmCorrida: false,
+    sim, pronto, opcoes, esperouEmCorrida: false,
     adiantar() {
       if (sim.largou) pedir(sim.passos + janela);
     },

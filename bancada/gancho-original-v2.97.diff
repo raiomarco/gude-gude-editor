@@ -1,0 +1,87 @@
+diff --git a/externo.js b/externo.js
+index 6f701b7..50be8cf 100644
+--- a/externo.js
++++ b/externo.js
+@@ -23,6 +23,6 @@ import { abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPist
+ import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
+ import { VERSAO_DO_JOGO } from "./versao.js";
+-import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
+-import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
++import { PISTAS_OFICIAIS, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
++import { PASSO, RAIO, assinatura, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
+ import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharBotoesEPortasSimples, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, esquecerDesenhosProntos, paletaDoTema } from "./desenho.js";
+ import { CORES } from "./bolinhas.js";
+@@ -179,5 +179,5 @@ $("nomes-voltar").addEventListener("click", () => { $("nomes-externo").hidden =
+ 
+ // ---------- TESTE (física de verdade; SIMPLES ou 3D) ----------
+-let rapierPronto = null;
++let rapierPronto = null, demo = null;
+ async function carregarRapier(vez) {
+   if (!rapierPronto) {
+@@ -208,5 +208,5 @@ function aoTestar(def, aoVoltar) {
+   teste.checkpoints = (Array.isArray(def.checkpoints) ? def.checkpoints : []).filter((q) => Array.isArray(q)).slice(0, 3)
+     .sort((a, b) => distanciaNoCaminho(analise.pista, a) - distanciaNoCaminho(analise.pista, b));   // (na ordem da pista)
+-  teste.comeco = teste.checkpoints.length ? 0 : -1;
++  teste.comeco = !demo && teste.checkpoints.length ? 0 : -1;
+   teste.erro = false;
+   teste.aceitouLento = false;   // (cada teste novo confere a lentidão de novo)
+@@ -249,4 +249,5 @@ function mostrarErroDoTeste(e, onde) {
+     [["Recomeçar", "refresh", () => recomecar(true)], VOLTAR]);
+   console.error("TESTE:", e);
++  demo?.erro(motivoDoErro(e));
+ }
+ const SIM_VAZIO = { bolinhas: [], pedacos: [], rotores: [], caixas: null, porteira: false, passos: 0, largou: false, chegaram: [], sairam: [], tempo: 0 };
+@@ -285,5 +286,5 @@ function montarSimulacaoDoTeste(manterCamera) {
+   if (noCheckpoint()) { if (!campo.disabled) campo.dataset.antes = campo.value; campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true; }
+   else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
+-  const semente = 100000000 + Math.floor(Math.random() * 4194967295);
++  const semente = demo?.semente ?? (100000000 + Math.floor(Math.random() * 4194967295));
+   const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
+   const sim = criarSimulacao(RAPIER, teste.pista, { quantas, semente, lugares });
+@@ -296,4 +297,5 @@ function montarSimulacaoDoTeste(manterCamera) {
+   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
+   $("teste-largar").disabled = false;
++  demo?.pronta(sim, teste.motor);
+ }
+ function sairDoTeste() {
+@@ -431,5 +433,5 @@ const soltarDoTeste = (e) => {
+     const b = bandeiraNoTeste(e.clientX, e.clientY);
+     // (sem mexer na câmera — pedido do usuário: "clicar na bandeira não deve dar zoom")
+-    if (b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
++    if (!demo && b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
+   }
+ };
+@@ -521,5 +523,5 @@ function desenharQuadroDoTeste(agora) {
+     return;
+   }
+-  const sim = teste.sim;
++  const sim = teste.sim, inicioDaDemo = demo && performance.now();
+   {
+     // passo fixo (como na corrida): até 4 passos por quadro
+@@ -535,5 +537,5 @@ function desenharQuadroDoTeste(agora) {
+     const inicio = performance.now();
+     while (teste.acumulado >= PASSO) {
+-      if (sim.largou || !noCheckpoint()) passo(sim);
++      if (sim.largou || !noCheckpoint()) { passo(sim); demo?.passou(sim); }
+       teste.acumulado -= PASSO;
+       if (performance.now() - inicio > 25) { teste.acumulado = 0; break; }
+@@ -562,4 +564,5 @@ function desenharQuadroDoTeste(agora) {
+     const t = sim.largou ? Math.max(0, sim.tempo - (sim.tempoDaLargada || 0)) : 0;
+     $("teste-tempo").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
++    if (demo) demo.quadro(sim, performance.now() - inicioDaDemo);
+   }
+ }
+@@ -700,2 +703,13 @@ abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gera
+ // fechar a página com mudança sem código gerado: o navegador pergunta antes
+ window.addEventListener("beforeunload", (e) => { if (temMudancaSemCodigo()) { e.preventDefault(); e.returnValue = ""; } });
++
++
++
++// O gancho só entra nos frames da comparação do fork.
++const parametrosDaDemo = new URLSearchParams(location.search);
++if (parametrosDaDemo.has("demo") && window.parent !== window) {
++  import("../demo.js").then(({ prepararDemo }) => {
++    demo = prepararDemo(parametrosDaDemo, teste, assinatura, PISTAS_OFICIAIS);
++    demo.abrir(aoTestar);
++  });
++}
