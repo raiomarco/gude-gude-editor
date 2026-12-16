@@ -324,3 +324,8 @@ F110 (codex gpt-6.3-astra; `aud/f110` 52349b8): as 900 tomadas originais da base
 - Depois da F111: publicar 13 (1fe4434), 14 (389067e) e 17 (7bf25bc) nos PRs; medir ganho na v2.97 (item 113); otimizado-2.97 e pages-2.97 (R7c/R8c); F109 (ideia 4 da A22) sobre a v2.97.
 - PRs abertos no Felps: 4 7a0641a, 8 53dfe01, 9 75e4975, 11 1dad782, 22 b1b9fe0, 23 e55561d (todos na v2.97, clean); 13, 14 e 17 ainda nos heads da v2.95.
 
+
+F111/F111b/F111c (codex gpt-6.3-astra; `aud/f111` 4b6a906): trio 13 1fe4434 + 14 389067e + 17 7bf25bc sobre d0b95ec — 41.536/41.536 comparações de imagem (RTX e SwiftShader, DPR 1/2), física, montagem, transporte, quedas, recuperação e mesclas; 17 corrigido (corrida após a batalha volta ao Worker, 300 passos idênticos) e 14 corrigido (92 montagens). Controles: 3.000 tomadas adicionais da base nos dez índices variáveis da RTX, todos com a imagem do trio reproduzida pela base (25 a 298 por 300); outros 15 índices variáveis também passaram; 44 imagens conferidas. Nenhum hash exclusivo do trio. Pausas: reboot do surge (15/12 20h36) e manutenção do T3 (16/12 3h15), retomadas pelo `RETOMADA.md`.
+16/12 publicado pela liderança (lease sobre os heads da v2.95): PR 13 → 1fe4434 (`git revert 1fe4434`); PR 14 → 389067e (`git revert 389067e c74bdf8`); PR 17 → 7bf25bc (`git revert 7bf25bc dba0472`). Corpo novo com os ganhos da R8b-2 na v2.97 e comentário em cada um; todos clean. Os nove PRs abertos (4, 8, 9, 11, 13, 14, 17, 22, 23) estão sobre a v2.97.
+115. (feito) F111: 13, 14 e 17 publicados.
+116. Próximo: item 113 (ganho na v2.97 de 8, 9, 11 e 22, com o custo do passo do 8) quando houver load1 < 10; depois R7c/R8c (`otimizado-2.97` e `pages-2.97`) e F109 sobre a v2.97.
