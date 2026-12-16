@@ -6,6 +6,7 @@ for etapa in "$@";do
   case "$etapa" in
     pages) cmd=(bash "$t/r/pages.sh" "$t");;
     extras) cmd=(bash "$t/r/executar-extras.sh" "$t");;
+    sondar) cmd=(bash "$t/r/sondar.sh" "$t");;
     matriz) cmd=(bash "$t/visual/r/serie.sh" "$t/visual");;
   esac
   while ! awk '{exit ($1>60)}' /proc/loadavg || grep -q '^gude[[:space:]]' ~/liderancas/carga.tsv; do timeout 30 sleep 30 || true; done
