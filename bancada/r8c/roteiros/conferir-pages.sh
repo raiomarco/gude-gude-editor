@@ -4,10 +4,10 @@ cd "$t/aud"
 out="$t/prova-pages"
 mkdir -p "$out/site/gude-gude-editor"
 p="$out/site/gude-gude-editor"
-git archive 24c97a7 | tar xf - -C "$p"
+git archive d5ab8728 | tar xf - -C "$p"
 for lado in original otimizado; do
   ref=d0b95ec
-  if [[ $lado = otimizado ]]; then ref=61be2f5; fi
+  if [[ $lado = otimizado ]]; then ref=cea94e1; fi
   dest=$out/$lado
   mkdir -p "$dest"
   git archive "$ref" | tar xf - -C "$dest"

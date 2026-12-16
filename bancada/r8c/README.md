@@ -7,11 +7,13 @@
 | Papel | Revisão |
 | --- | --- |
 | Original do Felps | d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b |
-| otimizado-2.97 | 61be2f56ffbf4deaa97e53bd66f40acae84748e3 |
-| pages-2.97 | 24c97a7dc935298005e637a587d7e57d6dd98d16 |
+| otimizado-2.97 | cea94e1010d961232c3e26d91ea0de82e89781f3 |
+| pages-2.97 | d5ab87289fa67daeb1653a916ab767331b148810 |
 | Referências de física | 39535c1 |
 
 O porte conserva os caminhos rápidos de 5299be8 e incorpora os ajustes dos portes 4, 8, 9, 11, 13, 14, 17 e 22. A física usa a leitura compartilhada da v2.97. O porte 23 ficou de fora para preservar o desvio publicado no empurrão da batalha. A otimizada acompanha o carregamento do Rapier e a recuperação de contexto do original, invalidando também os caches gráficos que introduz.
+
+A [primeira revisão](primeira/README.md) foi reprovada por dois pixels exclusivos. No Recomeçar, o botão Largar agora mantém o estado anterior até o novo mundo ficar pronto. O clique continua condicionado à existência da simulação. No 3D, o Worker só limpa a superfície antes do fundo no passo zero, como no porte 17. A revisão atual passou em cinco repetições de cada cena, com [370 comparações](dados/pilotos/resumo.txt). Esses pilotos ficam fora da contagem da matriz.
 
 ## Física, reinícios e batalha
 
@@ -20,7 +22,7 @@ O porte conserva os caminhos rápidos de 5299be8 e incorpora os ajustes dos port
 | Página | 57/57 | 6.705 | 2/2 | 120 | 1.380 | 434.700 |
 | Worker | 57/57 | 6.705 | 2/2 | 120 | 1.380 | 434.700 |
 
-A [série de física](dados/fisica.log) confere cada caso de [referência](../v297.md), incluindo os dois diagnósticos de desvio. Os arquivos de física e do Worker usados em 2764649 permaneceram idênticos em 61be2f5. A sonda de transporte instala o controlador de teste dentro do Worker e clona a pista uma vez para manter a identidade das peças naquela cópia. No editor, uma batalha que recebe um controlador migra para a página. As funções do controlador usam os corpos do Rapier.
+A [série de física](dados/fisica.log) confere cada caso de [referência](../v297.md), incluindo os dois diagnósticos de desvio. A sonda de transporte instala o controlador de teste dentro do Worker e clona a pista uma vez para manter a identidade das peças naquela cópia. No editor, uma batalha que recebe um controlador migra para a página. As funções do controlador usam os corpos do Rapier.
 
 Os [reinícios](dados/recomecar) cobrem 23 pistas, três cenários e 20 repetições por cenário e motor. O conferidor compara cada passo com um mundo novo do Felps usando `Object.is`. O [recuo](dados/recuos.log) voltou aos marcos 12 e 29 e confirmou a parede segmentada, com conferências nos passos 17, 31 e 52.
 
@@ -34,7 +36,7 @@ A matriz tem 16 combinações de RTX ou SwiftShader, DPR 1 ou 2, custo e motor d
 
 [Etapas](dados/imagens/etapas.tsv) · [Frequências por índice desde zero](dados/imagens/frequencias.tsv) · [Imagens das divergências](dados/imagens/rgba) · [Controles adicionais](dados/imagens/controles)
 
-As séries independentes passaram em 512/512 quadros de arrasto e 1.856/1.856 de checkpoints. As [frequências de checkpoints](dados/imagens/checkpoints.tsv) usam a numeração da fita, a partir de 1. No Circuito Espacial, RTX DPR 2 a 2 ms, o quadro 16 repetiu o hash da otimizada em 95/302 controles em cada motor. No quadro 31 foram 246/302 sem Worker e 250/302 com Worker.
+A primeira revisão passou em 512/512 quadros de arrasto e 1.856/1.856 de checkpoints. As séries da revisão corrigida estão na fila. As [frequências de checkpoints](primeira/imagens/checkpoints.tsv) usam a numeração da fita, a partir de 1. No Circuito Espacial, RTX DPR 2 a 2 ms, o quadro 16 repetiu o hash da otimizada em 95/302 controles em cada motor. No quadro 31 foram 246/302 sem Worker e 250/302 com Worker.
 
 ## Comparação local
 

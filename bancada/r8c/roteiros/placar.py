@@ -9,6 +9,7 @@ import sys
 
 d=Path(sys.argv[1])
 final='--final' in sys.argv
+produto='61be2f56ffbf4deaa97e53bd66f40acae84748e3' if '--primeira' in sys.argv else 'cea94e1010d961232c3e26d91ea0de82e89781f3'
 placar=Counter()
 variantes=[]
 faltam=[]
@@ -66,7 +67,7 @@ for p in sorted(d.iterdir()):
    extras[nome(b['caso'])].append(q)
  for q in linhas:
   if q['tipo'] in ['perfil','ambiente']:
-   assert q['base']=='d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b' and q['arvores']=={'opt':'61be2f56ffbf4deaa97e53bd66f40acae84748e3'}
+   assert q['base']=='d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b' and q['arvores']=={'opt':produto}
    assert not q.get('baseComWorker')
    assert q['canvas']==q['raster']==('enabled' if raster=='rtx' else 'disabled_software')
    assert ('ANGLE (NVIDIA, Vulkan' if raster=='rtx' else 'SwiftShader') in q['renderer']

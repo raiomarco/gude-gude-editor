@@ -4,6 +4,9 @@ shift
 cd "$t"
 for etapa in "$@";do
   case "$etapa" in
+    fisica) cmd=(python3 -I "$t/r/fisica-paralela.py" "$t/ensaio");;
+    reinicios) cmd=(bash "$t/r/reinicios.sh" "$t/ensaio");;
+    dirigida2) cmd=(bash "$t/r/dirigida2.sh" "$t/visual");;
     pages) cmd=(bash "$t/r/pages.sh" "$t");;
     extras) cmd=(bash "$t/r/executar-extras.sh" "$t");;
     sondar) cmd=(bash "$t/r/sondar.sh" "$t");;
