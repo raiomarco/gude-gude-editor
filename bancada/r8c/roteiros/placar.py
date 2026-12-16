@@ -9,6 +9,7 @@ import sys
 
 d=Path(sys.argv[1])
 final='--final' in sys.argv
+concluidas='--concluidas' in sys.argv
 produto='61be2f56ffbf4deaa97e53bd66f40acae84748e3' if '--primeira' in sys.argv else 'cea94e1010d961232c3e26d91ea0de82e89781f3'
 placar=Counter()
 variantes=[]
@@ -45,6 +46,7 @@ for p in sorted(d.iterdir()):
  casos=defaultdict(list)
  fitas=defaultdict(list)
  extras=defaultdict(list)
+ lotes={}
  soma=0
  linhas=list(ler(p))
  if not linhas and not final:continue
@@ -76,6 +78,9 @@ for p in sorted(d.iterdir()):
    assert q['worker']==(q['id']=='opt' and w=='w1')
    assert q['caso']['dpr']==int(dpr)
    fitas[nome(q['caso'])].append(q)
+  if q['tipo']=='lote':
+   assert q['paginas']==3 and q['quantidade']>=300 and q['quantidade']%3==0
+   lotes[nome(q['caso'])]=q
   if q['tipo'] not in ['prova','controle','controle-abertura']:continue
   k=nome(q['caso'])
   if q['tipo']!='prova':
@@ -87,6 +92,12 @@ for p in sorted(d.iterdir()):
   assert q['nome']=='opt' and not q['estados'],(k,p,q['estados'])
   assert q['worker']==(w=='w1') and q['custo']==int(custo)
   assert len(casos[k])==q['aberturas']>=2,(p,k)
+  if k in lotes:
+   lote=lotes[k]
+   assert q['aberturas']==lote['primeira']-1+lote['quantidade']
+   assert [x['tomada'] for x in casos[k]]==list(range(1,q['aberturas']+1))
+  elif '--primeira' not in sys.argv:
+   assert q['aberturas'] in (2,5)
   for c in casos[k]:
    if c['tipo']=='controle' and not c.get('parcial'):assert c['estadoSHA256']==q['estadoSHA256']
   assert len(q['quadrosB'])==q['quadros']==len(casos[k][0]['hashes'])
@@ -114,10 +125,13 @@ for p in sorted(d.iterdir()):
   placar[grupo+'-casos']+=1
   for prefixo in ['arena','dom','editor']:
    if k.startswith(prefixo+'/'):placar[prefixo]+=q['quadros']
- if final:assert (len(ids),soma)==esperado[grupo],(serie,len(ids),soma)
+ if final or concluidas:assert (len(ids),soma)==esperado[grupo],(serie,len(ids),soma)
+if final or concluidas:
+ etapas=[l.split('\t') for l in (d/'etapas.tsv').read_text().splitlines()]
+ assert series=={s for _,s,rc in etapas if rc=='0'}
 if final:
  assert series=={'-'.join(s) for s in product(esperado,['rtx','software'],'12','29',['w0','w1'])}
- assert placar['dom']==384 and placar['arena']==912
+ assert placar['dom']==384 and placar['arena']==912 and placar['editor']==2576
  print(len(arquivos),'imagens validadas',file=sys.stderr)
 print(dict(placar),file=sys.stderr)
 print('série\tcaso\tíndice\tsha256\tocorrências\ttotal\tcandidata')
