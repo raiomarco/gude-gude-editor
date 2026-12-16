@@ -1,0 +1,24 @@
+# R8c em andamento
+
+Em 16/12, versão do Felps d0b95ec, produto 61be2f5, comparação 24c97a7. Branches do fork conferidas no remoto. Não trocar a origem do Pages. Até a conferência final, não publicar.
+
+O produto contém os caminhos rápidos de 5299be8 e os ajustes dos portes revisados para a v2.97. A física da batalha reproduz o vetor compartilhado da versão publicada. A partida com controlador migra para a página. A próxima abertura volta ao Worker quando não houve falha. A sonda da bancada instala o controlador dentro do Worker para medir o passo. Na sonda de turbo, clonar a pista uma vez antes de criar o controlador e o mundo mantém a identidade da peça na cópia local.
+
+A física passou nos 57 casos e nos dois diagnósticos por motor. Os arquivos usados pela física são idênticos entre 2764649 e 61be2f5. O segundo acrescentou a invalidação de caches gráficos na restauração de contexto. Os dois diretórios da comparação passaram pelo diff integral depois da aplicação dos ganchos. As provas de imagem em três páginas concorrentes usam d0b95ec puro nas duas cópias de controle, inclusive com Worker na otimizada.
+
+Para retomar em outro diretório, execute na raiz de aud/r8c, com as revisões históricas do fork disponíveis. Cada lançamento espera liberação de carga e entrega a série ao systemd do usuário.
+
+```bash
+t=$(mktemp -d /tmp/gude-r8c.XXXXXXXX)
+bash bancada/r8c/roteiros/montar.sh "$t"
+cd "$t"
+bash r/lancar.sh "$t" fisica python3 -I "$t/r/fisica-paralela.py" "$t/ensaio"
+bash r/lancar.sh "$t" reinicios bash "$t/r/reinicios.sh" "$t/ensaio"
+bash r/lancar.sh "$t" dirigida bash "$t/r/dirigida.sh" "$t/visual"
+bash r/conferir-pages.sh "$t"
+bash r/lancar.sh "$t" pages bash "$t/r/pages.sh" "$t"
+bash r/lancar.sh "$t" extras bash "$t/r/executar-extras.sh" "$t"
+bash r/lancar.sh "$t" matriz bash "$t/visual/r/serie.sh" "$t/visual"
+```
+
+A matriz usa os roteiros de 4b6a906 com as adaptações de roteiros/visual.py. A linha de progresso fica em visual/e/etapas.tsv. Cada perfil reabre a partir dos casos já conferidos em seu JSONL. Conferir se há divergências antes de retomar. Só contam provas completas, com hashes e câmera no mesmo perfil.
