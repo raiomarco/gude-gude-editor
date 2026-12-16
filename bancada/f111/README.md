@@ -1,10 +1,10 @@
 # F111 · GUDE GUDE v2.97
 
-**Publicação pendente.** Faltam concluir a matriz e completar as tomadas da base. Veja o [ponto de retomada](RETOMADA.md).
+**Publicação pendente.** As 48 séries passaram. Faltam os controles adicionais dos dez índices variáveis da RTX.
 
 Ensaios do porte 17 em `7bf25bc`, do 14 em `389067e` e do trio com 13 em `1fe4434`. Referência do autor em `d0b95ec`. Só mudam os arquivos desta auditoria.
 
-## Prova de imagem até a manutenção de 16/12/2026
+## Prova de imagem em 16/12/2026
 
 Cada combinação de raster, DPR, custo e Worker cobre 644 comparações R5, 282 de cortes e 1.670 da F73. Cada linha da tabela agrega quatro combinações, com 2 e 9 ms, com e sem Worker. Em 15/12 às 21h46 a série 18 fechou com os 243 quadros anteriores ao reinício, conferidos byte a byte, e mais 1.427 após a retomada.
 
@@ -13,10 +13,10 @@ Cada combinação de raster, DPR, custo e Worker cobre 644 comparações R5, 282
 | RTX | 1 | 10.384 | 10.384 |
 | RTX | 2 | 10.384 | 10.384 |
 | SwiftShader | 1 | 10.384 | 10.384 |
-| SwiftShader | 2 | 8.957 | 10.384 |
-| **Total** | | **40.109** | **41.536** |
+| SwiftShader | 2 | 10.384 | 10.384 |
+| **Total** | | **41.536** | **41.536** |
 
-As 47 séries completas somam 39.866 comparações. A linha SwiftShader em DPR 2 inclui também as 243 comparações completas da série 48, validadas por `retomar.sh`. As 1.427 pendentes são da F73 a 9 ms com Worker.
+Em 16/12 às 10h24 (Brasília), a [série 48](dados/f73-software-2-9-w1.jsonl.gz) fechou a F73 em SwiftShader, DPR 2, a 9 ms com Worker. A [retomada](RETOMADA.md) preservou as primeiras 19 linhas do [bruto da pausa](pausa/f73-software-2-9-w1.jsonl) byte a byte, com três casos e 243 comparações. O ambiente se manteve igual. A partir de `tudo-caro-queda-2-1280x720`, foram refeitas as duas tomadas da base e concluídos os 17 casos restantes. As 1.427 comparações novas coincidiram nas duas tomadas e no trio.
 
 Nas [séries concluídas](dados/etapas.tsv), o estado e a câmera coincidiram e todos os hashes do trio apareceram na base. A tabela mostra quantas tomadas da base produziram a imagem do trio em cada índice variável. Os índices começam em zero. As [frequências](dados/frequencias.tsv) discriminam todos os SHA-256 e a primeira tomada. Os [PNG e RGBA](dados/rgba) permitem verificar as variantes.
 
