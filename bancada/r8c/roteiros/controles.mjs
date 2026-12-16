@@ -4,7 +4,7 @@ import {conferir, novaCena, finalizarTrio} from "./captura.mjs";
 import assert from "node:assert/strict";
 
 export async function compararImagem({tomar, emitir, prefixo}) {
-  const {estado, fim, total, inicial, intervalo, salvar} = JSON.parse(process.env.R8_TRIOS);
+  const {estado, fim, total, inicial, intervalo, salvar, cadencia} = JSON.parse(process.env.R8_TRIOS);
   const digest = q => createHash("sha256").update(JSON.stringify(q.map(x=>x.estado))).digest("hex");
   assert(total >= 3 && total%3===0);
   let ancora;
@@ -17,7 +17,7 @@ export async function compararImagem({tomar, emitir, prefixo}) {
         assert.equal(q.length,inicial.length);
         assert.equal(digest(q),estado);
         ancora=q;
-        emitir({tipo:"ancora",total,intervalo,fim,estado,prefixo:digest(q.slice(0,fim+1))});
+        emitir({tipo:"ancora",total,intervalo,cadencia,fim,estado,prefixo:digest(q.slice(0,fim+1))});
       }
       assert.equal(q.length,i>0&&prefixo?fim+1:inicial.length);
       assert.deepEqual(q.map(x=>x.estado),ancora.slice(0,q.length).map(x=>x.estado));
