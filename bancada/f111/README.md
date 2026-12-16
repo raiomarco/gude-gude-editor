@@ -1,8 +1,8 @@
 # F111 · GUDE GUDE v2.97
 
-**Publicação pendente.** As 48 séries passaram. Faltam os controles adicionais dos dez índices variáveis da RTX.
+**Veredito técnico de 16/12/2026 — publicar 13, 14 e 17.** As 48 séries passaram nas 41.536 comparações. Estado e câmera coincidiram em todos os quadros. A base reproduziu cada hash do trio no mesmo perfil e índice. Nenhuma variante ficou exclusiva do trio.
 
-Ensaios do porte 17 em `7bf25bc`, do 14 em `389067e` e do trio com 13 em `1fe4434`. Referência do autor em `d0b95ec`. Só mudam os arquivos desta auditoria.
+A matriz de imagem compara o trio formado por 13 em `1fe4434`, 14 em `389067e` e 17 em `7bf25bc` com a v2.97 do Felps em `d0b95ec`. As provas individuais de física e transporte do 17 e de montagem do 14 estão abaixo. Esta auditoria só atualiza a bancada do fork.
 
 ## Prova de imagem em 16/12/2026
 
@@ -18,20 +18,39 @@ Cada combinação de raster, DPR, custo e Worker cobre 644 comparações R5, 282
 
 Em 16/12 às 10h24 (Brasília), a [série 48](dados/f73-software-2-9-w1.jsonl.gz) fechou a F73 em SwiftShader, DPR 2, a 9 ms com Worker. A [retomada](RETOMADA.md) preservou as primeiras 19 linhas do [bruto da pausa](pausa/f73-software-2-9-w1.jsonl) byte a byte, com três casos e 243 comparações. O ambiente se manteve igual. A partir de `tudo-caro-queda-2-1280x720`, foram refeitas as duas tomadas da base e concluídos os 17 casos restantes. As 1.427 comparações novas coincidiram nas duas tomadas e no trio.
 
-Nas [séries concluídas](dados/etapas.tsv), o estado e a câmera coincidiram e todos os hashes do trio apareceram na base. A tabela mostra quantas tomadas da base produziram a imagem do trio em cada índice variável. Os índices começam em zero. As [frequências](dados/frequencias.tsv) discriminam todos os SHA-256 e a primeira tomada. Os [PNG e RGBA](dados/rgba) permitem verificar as variantes.
+## Controles da base
 
-| Raster e DPR | Caso | Quadro | Custo | Worker | Ocorrências da imagem do trio na base |
-| --- | --- | ---: | ---: | --- | --- |
-| RTX 1 | F52 cima1 3D | 12 | 2 e 9 ms | sem e com | 3/5 em cada um dos quatro perfis |
-| RTX 1 | Ciclo longo | 11 | 9 ms | com | 4/5 |
-| RTX 2 | F52 cima4 3D | 11 | 2 ms | sem | 6/7 |
-| RTX 2 | F52 cima4 3D | 11 | 2 ms | com | 5/7, outras duas variantes com 1/7 cada |
-| RTX 2 | HTML 760 px | 6 | 2 ms | com | 4/5 |
-| RTX 2 | HTML 761 px | 0 | 9 ms | sem | 4/5 |
-| RTX 2 | Tudo Caro com queda, 320 × 239 | 1 | 9 ms | com | 3/4 |
-| SwiftShader 1 | HTML 759 px, Recomeçar | 6 | 2 ms | com | 13/302 |
+Em 16/12, das 10h24 às 12h59 (Brasília), a bancada fez [3.000 tomadas adicionais da RTX](dados/controles), 300 por índice variável das [48 séries](dados/etapas.tsv). Oito casos usaram três páginas concorrentes no mesmo Chromium. As duas composições HTML usaram uma página por vez para preservar o foco. A tomada inicial completa de cada caso validou estado e câmera e ficou fora da contagem. Na F52 a repetição terminou no índice de interesse.
 
-O trio diferiu da primeira tomada da base na F52 cima4 em ambos os modos, na abertura HTML a 761 px e em Recomeçar a 759 px. O último caso já atingiu o mínimo de 300 tomadas, com 289 ocorrências da outra imagem. Os dez índices da RTX ainda precisam da etapa `controles`.
+A tabela conta quantas vezes a base produziu a imagem do trio, primeiro nas tomadas extras e depois no conjunto da prova. Os quadros começam em zero. As repetições da base ficam fora das 41.536 comparações.
+
+| DPR da RTX | Caso | Quadro | Custo | Worker | Extras | Total |
+| ---: | --- | ---: | ---: | --- | ---: | ---: |
+| 1 | F52 cima1 3D | 12 | 2 ms | sem | 102/300 | 105/305 |
+| 1 | F52 cima1 3D | 12 | 2 ms | com | 102/300 | 105/305 |
+| 1 | F52 cima1 3D | 12 | 9 ms | sem | 100/300 | 103/305 |
+| 1 | F52 cima1 3D | 12 | 9 ms | com | 101/300 | 104/305 |
+| 1 | Ciclo longo | 11 | 9 ms | com | 268/300 | 272/305 |
+| 2 | F52 cima4 3D | 11 | 2 ms | sem | 268/300 | 274/307 |
+| 2 | F52 cima4 3D | 11 | 2 ms | com | 25/300 | 30/307 |
+| 2 | HTML 760 px | 6 | 2 ms | com | 298/300 | 302/305 |
+| 2 | HTML 761 px | 0 | 9 ms | sem | 298/300 | 302/305 |
+| 2 | Tudo Caro com queda, 320 × 239 | 1 | 9 ms | com | 273/300 | 276/304 |
+
+As mesmas tomadas revelaram outros 15 índices variáveis na base. Em todos, o trio coincidiu com a primeira tomada. Cada fração abaixo vale por quadro.
+
+| Caso e perfil da tabela acima | Quadros | Ocorrências no total |
+| --- | --- | --- |
+| Ciclo longo | 4, 5 e 6 | 304/305 cada |
+| F52 cima4 3D sem Worker | 6 a 10 | 306/307 cada |
+| F52 cima4 3D com Worker | 6 | 301/307 |
+| HTML 760 px | 5 | 288/305 |
+| HTML 761 px | 2, 5 e 6 | 301/305, 289/305 e 300/305, respectivamente |
+| Tudo Caro com queda | 2 e 3 | 296/304 cada |
+
+O trio diferiu da primeira tomada na F52 cima4 em ambos os modos, na abertura HTML a 761 px e em Recomeçar a 759 px. Este último caso, em SwiftShader DPR 1 a 2 ms com Worker, já tinha 13/302 ocorrências no quadro 6. Pelo [critério da bancada](../AGENTS.md), vale o conjunto de hashes que a base produziu em cada quadro, inclusive as variantes menos frequentes.
+
+A conferência dos dados de execução e da cópia compactada produziu as mesmas [frequências por SHA-256](dados/frequencias.tsv) para os 26 índices variáveis e validou as [44 imagens PNG e RGBA](dados/rgba). Para conferir os dados arquivados, rode `python3 -I bancada/f111/conferir.py bancada/f111/dados` na raiz do repositório.
 
 ## Mesclas
 
@@ -67,5 +86,3 @@ O [diferencial do 14](dados/montagem.jsonl) confere 92 análises completas com 2
 - Na mesma aba com `?worker=1`, o Circuito Espacial largou no passo 4. O controlador sintético entrou no passo 12, com um voo e uma entrada injetada em cada uma das quatro estruturas do desenho. Ao migrar, a simulação manteve a identidade e trocou as bolinhas. As quatro estruturas foram recriadas vazias, sem abandonar o 3D. O motor local de controle e a batalha coincidiram até o passo 43 com 930 impulsos e assinatura `a3fde017`. Recomeçar nessa abertura continuou local.
 - Após sair e abrir Salões e Turbos, houve um novo pedido de criação ao Worker. Já após cada uma das duas falhas, o modo local permaneceu e não houve tentativa de criar outra simulação no Worker. Para cada transição, as 30 bolinhas coincidiram com a simulação de controle em todos os passos de 0 a 300, incluindo oito campos e a assinatura. O arquivo registra as 301 assinaturas de cada corrida.
 - [Lista](dados/lista.jsonl) na base, no 14 e no trio. Abrir códigos de 200, 100 e 200 blocos, usar Testar com corrida de 12 passos e sair da construção entre as pistas. A análise, a pista e a assinatura coincidiram com a base. Em cada volta à lista, a referência guardada foi nula no 14 e no trio. Em cada abertura houve uma montagem nova e no Testar nenhuma montagem adicional. A base não tem esse cache, por isso o indicador de soltura só se aplica aos portes.
-
-A etapa `controles` complementa também os casos em que só a base oscilou. Para cada caso variável ainda abaixo de 300, repete a base 300 vezes no mesmo perfil, em grupos de três páginas no mesmo Chromium, com uma página por vez quando a composição HTML exige foco. A tomada inicial completa de cada série extra valida o SHA-256 do estado e da câmera contra a prova original e fica fora das frequências. Na F52 o controle pode terminar no último quadro em questão. O verificador final exige ao menos 300 tomadas por índice variável.

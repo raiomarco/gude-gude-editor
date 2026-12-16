@@ -1,5 +1,7 @@
 # Retomada da F111 após a manutenção do surge
 
+> **Registro histórico.** A retomada abaixo partiu de `a585e19` e terminou em 16/12/2026 às 12h59 (Brasília). Para conferir as 48 séries e os controles concluídos, veja o [relatório final](README.md).
+
 **16/12/2026, 3h15, horário de Brasília.** A fila parou no horário combinado para a manutenção do T3. O encerramento com `systemctl --user stop` gerou SIGTERM, saída 143 da série e erros de navegador fechado. As unidades saíram e a fila de carga ficou sem registro da F111. O veredito segue pendente para 13 em `1fe4434`, 14 em `389067e` e 17 em `7bf25bc` sobre `d0b95ec`.
 
 ## Ponto exato
