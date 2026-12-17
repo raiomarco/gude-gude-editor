@@ -339,3 +339,8 @@ M113 (codex-hub gpt-6.3-astra; `aud/m113` 665a44c): ganho na v2.97, CPU 4×, med
 17/12 ~2h30 — corpos dos PRs 8, 9, 11 e 22 atualizados pela liderança com o ganho da v2.97; o do 8 declara o custo do passo e diz que estamos tentando tirá-lo. Readback: os quatro open e clean.
 113. (feito) M113.
 119. Próximo: F112 — tirar o custo do passo do PR 8 sem mudar a física (achar onde está o `Map.get` no passo e trocá-lo por acesso direto/índice); depois a frente de memória com os menores de A32, A33 e A34; F109 sobre a v2.97.
+
+F112 (codex gpt-6.3-astra; `aud/f112` 00dd34c): o custo do passo do 8 era o `Map.get` do bloco em `indiceDaCelula` (zona antes do passo, piso depois). 8-2 `v297/grade-fina-2` 77b641c (+13/−1 sobre 53dfe01): índice `Uint32Array` na caixa de blocos (zero = ausente), com Map só acima de 64 bytes por chave grossa. Passo base → 8 → 8-2: Maratona RTX 14,54 → 15,51 → 14,83 (+2,05% / A/A 3,26%), SwiftShader 11,22 → 11,63 → 11,44 (+1,98% / 2,83%); Tudo Caro inconclusiva (sinais trocam entre repetições, de −3,35% a +7,26%). Criação ~94% mais rápida mantida; grade Maratona 7,06 vs 41,22 MiB. Física 57/57 (6.705 resumos, 16 quedas, 714 cortes), 6/6 checkpoints com 300 passos, diagnósticos iguais. Liderança conferiu o diff (chaves únicas, fora da faixa dá undefined como no Map).
+17/12 — PR 8 avançado de 53dfe01 para 77b641c (lease), corpo novo e comentário; open, clean. O novo 8 mescla com os outros oito PRs abertos.
+119. (feito) F112: PR 8 sem custo no passo na Maratona.
+120. Próximo: frente de memória e limpeza da otimizada com os menores de A32, A33 e A34, incluindo trocar o 8 antigo pelo 8-2 na `otimizado-2.97`; F109 sobre a v2.97.
