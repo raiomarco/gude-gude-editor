@@ -840,13 +840,14 @@ export function ligarPontas(blocos, conexoes) {
   // Procura pela faixa em x. A escolha continua na ordem de bloco e de ponta,
   // inclusive quando duas saídas disputam a mesma entrada.
   const entradas = [];
-  for (const b of blocos) conexoes.get(b.id)?.entradas.forEach((e, j) => {
-    if (Number.isFinite(e.p[0])) entradas.push({ b, e, j, ordem: entradas.length, chave: `${b.id}:${j}` });
+  for (const b of blocos) conexoes.get(b.id)?.entradas?.forEach((e, j) => {
+    if (Number.isFinite(e?.p?.[0])) entradas.push({ b, e, j, ordem: entradas.length, chave: `${b.id}:${j}` });
   });
   entradas.sort((a, b) => a.e.p[0] - b.e.p[0]);
   const ligacoes = [], ocupada = new Set();
-  for (const a of blocos) conexoes.get(a.id)?.saidas.forEach((s, i) => {
-    const [x, y] = s.p;
+  for (const a of blocos) conexoes.get(a.id)?.saidas?.forEach((s, i) => {
+    if (!s?.p) return;
+    const x = s.p[0], y = s.p[1];
     if (!Number.isFinite(x)) return;
     const minimo = x - DISTANCIA_DA_JUNTA, maximo = x + DISTANCIA_DA_JUNTA;
     let inicio = 0, fim = entradas.length;
