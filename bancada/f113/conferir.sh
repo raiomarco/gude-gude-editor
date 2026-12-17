@@ -1,6 +1,8 @@
 #!/usr/bin/bash
 # Verificação offline a partir de aud/f113, com o histórico das árvores.
 set -euo pipefail
+# O manifesto da demo usa ordem de bytes, inclusive na unidade systemd.
+export LC_ALL=C.UTF-8
 t=$(mktemp -d /tmp/gude-f113-conferir.XXXXXXXX)
 trap 'find "$t" -depth -delete' EXIT
 mkdir -p "$t/roteiros"

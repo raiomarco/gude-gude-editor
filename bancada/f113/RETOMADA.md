@@ -1,5 +1,9 @@
 # F113 · retomada
 
+**Encerrada em 17/12/2026. NÃO PUBLICAR.** O [relatório final](README.md) substitui as instruções de retomada abaixo. As 48 séries foram concluídas. A coleta terminou às 11h56min53, seguida pelos dois trios de recuperação de RGBA e pela conferência integral. A verificação offline confirmou os registros e terminou com código 1 pelas cinco exclusivas. A primeira execução da conferência offline parou por diferença de ordenação no manifesto de arquivos. Fixada a mesma localidade do terminal e do systemd no gerador do manifesto e no conferidor, todos os hashes dos 43 arquivos coincidiram.
+
+## Histórico da execução
+
 17/12/2026, 03h28 de Brasília. A liderança autorizou apenas duas novas branches de produto. Remoto conferido.
 
 - otimizado-2.97-b em `96a7ae80355789431e8aa210461080595112f09d` sobre cea94e1

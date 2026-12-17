@@ -10,7 +10,7 @@ sed -i "s/cea94e1010d961232c3e26d91ea0de82e89781f3/$opt/g; s/cea94e1/$opt/g; s/d
 sed -i '/^cp -r bancada\/r8c\/roteiros/d' "$t/r/montar.sh"
 sed -i 's/otimizado-2.97/otimizado-2.97-b/g;s@aud/r8c/bancada/r8c@aud/f113/bancada/f113@g;s/replace(.2.95.,.2.97.)/&.replace("pages-2.97`","pages-2.97-b`")/' "$t/r/pages.py"
 bash "$t/r/montar.sh" "$t"
-bash "$t/r/conferir-pages.sh" "$t" > "$t/e/pages.txt"
+LC_ALL=C.UTF-8 bash "$t/r/conferir-pages.sh" "$t" > "$t/e/pages.txt"
 # A demo verifica assinaturas sob relógio real.
 sed -i '2a while ! awk \x27{exit ($1>=10)}\x27 /proc/loadavg; do sleep 10; done' "$t/r/pages.sh"
 # A branch bancada não traz as pistas de estresse. Usar as mesmas da R8c.
