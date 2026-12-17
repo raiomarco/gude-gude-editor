@@ -37,3 +37,15 @@ Para verificar se o histórico de janelas influencia os índices 69 e 72, há um
 09h07. A unidade anterior da matriz fechou 29 séries e parou na 30ª, f73-rtx-2-2-w1, Tudo Caro normal 1280×720, quadros 3 e 64 exclusivos em 0/302. As 36 tomadas de vizinhos em DPR 1 acabaram sem reproduzir os hashes 69 e 72, agora 0/641. A unidade vizinhos2 repete esse controle para DPR 2 com o script atualizado, copiado para vizinhos2.py e argumentos "$PWD" 12 2. Uma fila já espera para retomar matriz, sem duplicar a coleta. Conferir antes de qualquer lançamento.
 
 O roteiro arquivar.sh copia as provas mesmo se o placar final reprovar. No fim, recuperar os RGBA faltantes pelo procedimento da R8c e gerar o detalhamento das exclusivas com `node bancada/f113/pixels.mjs bancada/f113/dados/imagens`. Nenhuma alteração ou novo push das branches do produto está autorizado.
+
+10h11. A segunda rodada de históricos terminou. A base não reproduziu os índices 3 e 64 em 338 tomadas cada. O caso tudo-caro-normal-2-911x697, índice 72, também ficou exclusivo em 305 tomadas. A matriz foi retomada às 10h08min13, com esses cinco hashes preservados. Antes de retomar confira a unidade, a fila, a carga e etapas.tsv. São esperadas 48 séries com saída zero após percorrer todos os casos, mesmo que casos reprovados já registrados na tentativa anterior façam o placar final retornar 1.
+
+Depois da matriz, em /tmp/gude-f113, use uma unidade por vez e confira o término de cada uma. O lançador assíncrono grava em <etapa>.log e espera carga e vez. O placar da R8c valida os SHA-256 dos RGBA. O roteiro copias busca trios da base para obter os pixels descartados por igualdade inicial que variaram nos controles posteriores.
+
+```bash
+bash r/lancar.sh "$PWD" copias bash "$PWD/aud/bancada/f113/copias.sh" "$PWD"
+bash r/lancar.sh "$PWD" arquivo bash "$PWD/aud/bancada/f113/arquivar.sh" "$PWD"
+bash r/lancar.sh "$PWD" conferencia bash -c 'cd "$1/aud"; bash bancada/f113/conferir.sh' verificar "$PWD"
+```
+
+A saída 1 é esperada em arquivo e conferencia somente por EXCLUSIVA. Conferir o fim dos logs, incluindo a mensagem Registros conferidos. Registrar frequências finais, deltas de pixels e medições no README antes da limpeza.

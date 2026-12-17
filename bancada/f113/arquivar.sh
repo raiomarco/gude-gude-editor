@@ -18,4 +18,7 @@ node aud/bancada/f113/resumir-memoria.mjs "$d" > "$d/memoria.tsv"
 rc=0
 bash r/arquivar.sh "$t" "${2:---final}" || rc=$?
 cp -r e/imagens "$d/"
+if [[ ${2:---final} == --final ]]; then
+  node aud/bancada/f113/pixels.mjs "$d/imagens" > "$d/pixels.tsv"
+fi
 exit "$rc"
