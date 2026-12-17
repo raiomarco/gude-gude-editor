@@ -666,6 +666,10 @@ function camada(caixa, escala, desenhar) {
 }
 // As camadas paradas (feitas uma vez por pista/ajuste): sombras borradas
 function preparar(d) {
+  // Uma nova preparação substitui a sombra e todos os atlas da pista.
+  const mascara = d.sombraDaPlataforma?.mascara;
+  if (mascara) mascara.width = mascara.height = 0;
+  if (d.atlasPorZoom) for (const zoom of d.atlasPorZoom.keys()) descartarAtlas(d.atlasPorZoom, zoom);
   const { pista, visual: v } = d, p = paletaDoTema(v.tema), k = v.camera;
   const L = [Math.cos((v.luz * Math.PI) / 180), Math.sin((v.luz * Math.PI) / 180)];
   d.paleta = p; d.L = L;
