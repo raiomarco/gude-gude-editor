@@ -24,7 +24,7 @@ import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, l
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
 import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, criarSimulacaoDoTeste, largar, liberar, limparMundoVazioDoTeste, lugaresNoCheckpoint, passo, prepararPista } from "./fisica.js";
-import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharBotoesEPortasSimples, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, esquecerDesenhosProntos, paletaDoTema } from "./desenho.js";
+import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharBotoesEPortasSimples, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, esquecerDesenhosProntos, liberarDesenho, paletaDoTema } from "./desenho.js";
 import { usaRasterDeCobertura } from "./raster.js";
 import { CORES } from "./bolinhas.js";
 // (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
@@ -381,6 +381,9 @@ function sairDoTeste() {
   clearTimeout(tempoDoAviso3d);
   // A próxima abertura monta outra pista e outro desenho. O editor já pode
   // devolver os anteriores ao coletor, inclusive as sombras do 3D.
+  liberarDesenho(teste.desenho);
+  basesDoSimples.delete(ctx);
+  camadasDoTeste = fazerCamadas();
   teste.desenho = teste.pista = teste.def = teste.checkpoints = null;
   const voltar = teste.voltar; teste.voltar = null;
   if (voltar) voltar();
