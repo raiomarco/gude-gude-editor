@@ -29,7 +29,7 @@ const TUNEL_DO_PORTAL = PORTAL.tunel;
 export const PUXAO_DA_BOCA = 0.25;
 const CHOQUE_DESTAQUES = 8, CHOQUE_ALFA_COMUNS = 0.7, CHOQUE_ADIANTE = 8;
 import { TEMAS, TEMA_PADRAO } from "./temas.js";
-import { usaRasterDeCobertura } from "./raster.js";
+import { esquecerRasterDeCobertura, usaRasterDeCobertura } from "./raster.js";
 import { adesivoDaSkin, adesivosDeImagem, brilhoDeSub, luzDaBolinha } from "./bolinhas.js";
 // ARTE EXTERNA (04/12, Test-Branch): imagens opcionais do artista no lugar do
 // desenho de código (ver cima/arte.js; sem imagem = o desenho de sempre)
@@ -3367,6 +3367,7 @@ let TELA_DO_CANHAO = null;
 // (14/12: a placa de vídeo caiu e o navegador devolveu as telas VAZIAS: os
 // desenhos guardados aqui são refeitos na próxima vez que forem usados)
 export function esquecerDesenhosProntos() {
+  esquecerRasterDeCobertura();
   PADROES_DAS_LISTRAS.clear();
   TELA_DO_CANHAO = camadaDaRampa = camadaDoChao = camadaDasPontas = null;
   TEXTURAS_DO_PISO.clear(); TEXTURAS_DO_TEMA.clear(); TEXTURAS_DO_CENARIO.clear();

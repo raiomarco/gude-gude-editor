@@ -1,9 +1,11 @@
-const rasterDeCobertura = new WeakMap();
+let rasterDeCobertura = new WeakMap();
+
+export function esquecerRasterDeCobertura() { rasterDeCobertura = new WeakMap(); }
 
 // Nesse raster, a composição intermediária já está resolvida em pixels.
 // Outros backends podem alterar o RGBA ao copiar o fundo para outra superfície.
 export function usaRasterDeCobertura(documento) {
-  if (typeof OffscreenCanvas !== "function") return false;
+  if (typeof documento?.createElement !== "function" || typeof OffscreenCanvas !== "function") return false;
   if (rasterDeCobertura.has(documento)) return rasterDeCobertura.get(documento);
   const tela = documento.createElement("canvas");
   tela.width = 340; tela.height = 32;
