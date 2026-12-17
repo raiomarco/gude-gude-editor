@@ -490,9 +490,10 @@ function testar() {
   $("editor").hidden = true;
   fecharTemas();
   const copia = JSON.parse(JSON.stringify({ nome: rascunho.nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, jogo: rascunho.jogo, checkpoints: checkpointsNoMundo() }));
+  // Invalida também o preparo ocioso que ainda espera uma janela livre.
+  preparoAgendado = null;
   const erro = aoTestar(copia, (falha) => {
     $("editor").hidden = false;
-    if (montagemCompleta) agendarPreparoDoTeste(montagemCompleta);
     ajustarTela();
     requestAnimationFrame(quadro);
     if (falha) recado(`Para testar: ${falha}`, "erro");
@@ -662,7 +663,7 @@ function reanalisar() {
 function agendarPreparoDoTeste(montagem) {
   if (!EXTERNO || montagem.chave === null || preparoAgendado === montagem || !globalThis.requestIdleCallback) return;
   preparoAgendado = montagem;
-  const revisaoAtual = () => montagemCompleta === montagem && aberto && rascunho && !$("editor").hidden;
+  const revisaoAtual = () => preparoAgendado === montagem && montagemCompleta === montagem && aberto && rascunho && !$("editor").hidden;
   const cancelar = () => { if (preparoAgendado === montagem) preparoAgendado = null; };
   const esperar = () => {
     if (!revisaoAtual()) return cancelar();
