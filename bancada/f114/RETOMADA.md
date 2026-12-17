@@ -55,3 +55,5 @@ python3 -I bancada/f114/f114b-conferir.py tsv bancada/f114/dados/rgba "$t"/visua
 # Retomar só o que falta, com nomes de lote novos (os antigos não podem ser sobrescritos):
 bash bancada/f114/f114b-lancar.sh "$t" base2 "trio3:3 par2:2 iso2:1"
 ```
+
+18h52. Unidade `gude-f114b-base` iniciada às 15h33min15 (load1 20,56). Concluídos, sem nenhum dos três alvos: `b-trio1` e `b-trio2` (2 × 300 trios por caso) e `b-par1` em DPR 1 (300 em pares). O load1 passou de 60 uma vez, durante `b-trio2` DPR 2 (máximo 64,24, sem início de unidade nesse momento). Em andamento: `b-par1` DPR 2, depois `b-iso1`. Os JSONL completos ficam em `$t/visual/e/b-*`; ainda não arquivados.
