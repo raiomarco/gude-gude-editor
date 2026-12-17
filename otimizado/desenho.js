@@ -29,7 +29,7 @@ const TUNEL_DO_PORTAL = PORTAL.tunel;
 export const PUXAO_DA_BOCA = 0.25;
 const CHOQUE_DESTAQUES = 8, CHOQUE_ALFA_COMUNS = 0.7, CHOQUE_ADIANTE = 8;
 import { TEMAS, TEMA_PADRAO } from "./temas.js";
-import { usaRasterDeCobertura } from "./raster.js";
+import { esquecerRasterDeCobertura, usaRasterDeCobertura } from "./raster.js";
 import { adesivoDaSkin, adesivosDeImagem, brilhoDeSub, luzDaBolinha } from "./bolinhas.js";
 // ARTE EXTERNA (04/12, Test-Branch): imagens opcionais do artista no lugar do
 // desenho de código (ver cima/arte.js; sem imagem = o desenho de sempre)
@@ -666,6 +666,10 @@ function camada(caixa, escala, desenhar) {
 }
 // As camadas paradas (feitas uma vez por pista/ajuste): sombras borradas
 function preparar(d) {
+  // Uma nova preparação substitui a sombra e todos os atlas da pista.
+  const mascara = d.sombraDaPlataforma?.mascara;
+  if (mascara) mascara.width = mascara.height = 0;
+  if (d.atlasPorZoom) for (const zoom of d.atlasPorZoom.keys()) descartarAtlas(d.atlasPorZoom, zoom);
   const { pista, visual: v } = d, p = paletaDoTema(v.tema), k = v.camera;
   const L = [Math.cos((v.luz * Math.PI) / 180), Math.sin((v.luz * Math.PI) / 180)];
   d.paleta = p; d.L = L;
@@ -3164,7 +3168,8 @@ function desenharChegadas(ctx, sim, bx, by, gira, fracao) {
 // desenharam algo com os blocos, e o meio não aparecia). Até 02/12, pista longa
 // mostrava só o COMEÇO, uma barra "/" e o FINAL (28/11); saiu: a inteira é até
 // mais leve (desenha uma vez, a cortada desenhava duas).
-const MINIATURAS = new Map(), IDS_DAS_MINIATURAS = new WeakMap();
+const MINIATURAS = new Map();
+let idsDasMiniaturas = new WeakMap();
 const LIMITE_DE_MINIATURAS = 64, LIMITE_DE_PIXELS_DAS_MINIATURAS = 4_000_000;
 const MINIMO_DE_SEGMENTOS_PARA_CACHE = 1_000;
 let proximaMiniatura = 0, pixelsDasMiniaturas = 0;
@@ -3178,12 +3183,14 @@ export function desenharPistaPequena(g, p, w, h, margem, definicao = null) {
   }
   let id = definicao;
   if (typeof definicao === "object") {
-    if (!IDS_DAS_MINIATURAS.has(definicao)) IDS_DAS_MINIATURAS.set(definicao, ++proximaMiniatura);
-    id = IDS_DAS_MINIATURAS.get(definicao);
+    if (!idsDasMiniaturas.has(definicao)) idsDasMiniaturas.set(definicao, ++proximaMiniatura);
+    id = idsDasMiniaturas.get(definicao);
   }
   // A mesma definição pode ter outra caixa conforme o número de bolinhas na largada.
   const { x1, y1, x2, y2 } = p.caixa;
-  const chave = JSON.stringify([id, p.jogo, p.tema || "classico", x1, y1, x2, y2, w, h, margem]);
+  // A definição dos cartões já é JSON. O comprimento separa seu conteúdo da chave curta.
+  const prefixo = typeof id === "string" ? `s${id.length}:${id}` : `i${id}`;
+  const chave = prefixo + JSON.stringify([p.jogo, p.tema || "classico", x1, y1, x2, y2, w, h, margem]);
   const pronta = MINIATURAS.get(chave);
   if (pronta) {
     MINIATURAS.delete(chave); MINIATURAS.set(chave, pronta);
@@ -3367,9 +3374,12 @@ let TELA_DO_CANHAO = null;
 // (14/12: a placa de vídeo caiu e o navegador devolveu as telas VAZIAS: os
 // desenhos guardados aqui são refeitos na próxima vez que forem usados)
 export function esquecerDesenhosProntos() {
+  esquecerRasterDeCobertura();
   PADROES_DAS_LISTRAS.clear();
   TELA_DO_CANHAO = camadaDaRampa = camadaDoChao = camadaDasPontas = null;
   TEXTURAS_DO_PISO.clear(); TEXTURAS_DO_TEMA.clear(); TEXTURAS_DO_CENARIO.clear();
+  for (const tela of MINIATURAS.values()) tela.width = tela.height = 0;
+  idsDasMiniaturas = new WeakMap(); proximaMiniatura = 0;
   MINIATURAS.clear(); pixelsDasMiniaturas = 0;
   esquecerAtlas();
 }

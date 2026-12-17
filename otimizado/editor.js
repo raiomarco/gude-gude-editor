@@ -25,7 +25,7 @@
 //  - Pista nova começa VAZIA (28/11); blocos novos vêm com o giro padrão (30°).
 // As pistas ficam no PROGRAMA (pistas_personalizadas.json, com modo "cima").
 
-import { BLOCOS, GIRO_PADRAO, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, caixaDaPonta, chaoParaChoques, chaveDaMontagem, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
+import { BLOCOS, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, caixaDaPonta, chaoParaChoques, chaveDaMontagem, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
          TAMANHO_DO_CAMPO, contornoDaPorta, contornoDaSaidaDePortal, geometriaDoBloco, gradeEspacial, ligarPontas, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
 import { COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, esquecerDesenhosProntos, paletaDoTema } from "./desenho.js";
 import { TEMAS } from "./temas.js";
@@ -331,6 +331,7 @@ function sairDaConstrucao() {
   fecharTemas();
   if (mudou() && !confirmar($("ed-sair"), EXTERNO ? "Sair sem gerar o código?" : "Sair sem salvar?")) return;
   rascunho = montagemCompleta = preparoAgendado = null;
+  if (EXTERNO) opcoesExternas.aoSairDaConstrucao?.();
   mostrarLista();
   buscarLista();
 }
@@ -489,9 +490,10 @@ function testar() {
   $("editor").hidden = true;
   fecharTemas();
   const copia = JSON.parse(JSON.stringify({ nome: rascunho.nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, jogo: rascunho.jogo, checkpoints: checkpointsNoMundo() }));
+  // Invalida também o preparo ocioso que ainda espera uma janela livre.
+  preparoAgendado = null;
   const erro = aoTestar(copia, (falha) => {
     $("editor").hidden = false;
-    if (montagemCompleta) agendarPreparoDoTeste(montagemCompleta);
     ajustarTela();
     requestAnimationFrame(quadro);
     if (falha) recado(`Para testar: ${falha}`, "erro");
@@ -661,7 +663,7 @@ function reanalisar() {
 function agendarPreparoDoTeste(montagem) {
   if (!EXTERNO || montagem.chave === null || preparoAgendado === montagem || !globalThis.requestIdleCallback) return;
   preparoAgendado = montagem;
-  const revisaoAtual = () => montagemCompleta === montagem && aberto && rascunho && !$("editor").hidden;
+  const revisaoAtual = () => preparoAgendado === montagem && montagemCompleta === montagem && aberto && rascunho && !$("editor").hidden;
   const cancelar = () => { if (preparoAgendado === montagem) preparoAgendado = null; };
   const esperar = () => {
     if (!revisaoAtual()) return cancelar();

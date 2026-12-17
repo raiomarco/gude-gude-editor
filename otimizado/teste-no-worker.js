@@ -95,6 +95,12 @@ function abrirSessao() {
   return estado;
 }
 
+export function encerrarPreparoDoTeste() {
+  if (!sessao || sessao.atual) return;
+  sessao.worker.terminate();
+  sessao = null;
+}
+
 export function prepararPistaNoWorker(pista) {
   const estado = sessao ??= abrirSessao();
   if (estado.atual || estado.pista === pista) return;
@@ -117,7 +123,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
     portas: (pista.portas || []).map(() => ({ inicio: null, deslize: 0, anterior: 0 })),
   };
   const fila = new Map();
-  let emSoftware = true, janela = JANELA_DE_PASSOS;
+  let janela = JANELA_DE_PASSOS;
   let revisao = 0, pedidoAte = 0, abriu = false, fechou = false;
   let faltaPasso, pendente, temporizador;
   let resolver, rejeitar;
@@ -154,7 +160,8 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
       estado.atual = null;
       encerrar();
       resolver();
-      worker.postMessage({ acao: "liberar", rodada, sair });
+      if (sair) encerrarPreparoDoTeste();
+      else worker.postMessage({ acao: "liberar", rodada });
     },
   };
   function limitarEspera(mensagem, prazo = PRAZO_DA_RESPOSTA) {
@@ -180,7 +187,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
     if (pendente) return pendente.pronto.then(ok => ok && mudar(acao, ids));
     if (faltaPasso) throw new Error("A ação deve ficar entre dois quadros do Testar.");
     if (acao === "largar") {
-      emSoftware = typeof document !== "object" || usaRasterDeCobertura(document);
+      const emSoftware = typeof document !== "object" || usaRasterDeCobertura(document);
       janela = emSoftware ? JANELA_DE_PASSOS : JANELA_ACELERADA;
     }
     fila.clear();
@@ -188,7 +195,8 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
     const enviados = Object.fromEntries(LISTAS.map(k => [k, sim[k].length]));
     pendente = {};
     pendente.pronto = new Promise(ok => { pendente.ok = ok; });
-    worker.postMessage({ acao, rodada, revisao: ++revisao, passo: sim.passos, ids, enviados, marcos: !emSoftware });
+    // O Testar não agenda cortes. O Worker passa a salvar marcos no primeiro recuo.
+    worker.postMessage({ acao, rodada, revisao: ++revisao, passo: sim.passos, ids, enviados });
     limitarEspera(acao === "largar" ? "A física em segundo plano não confirmou a largada."
       : "A física em segundo plano não confirmou o corte.");
     return pendente.pronto;

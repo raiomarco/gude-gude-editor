@@ -840,13 +840,14 @@ export function ligarPontas(blocos, conexoes) {
   // Procura pela faixa em x. A escolha continua na ordem de bloco e de ponta,
   // inclusive quando duas saídas disputam a mesma entrada.
   const entradas = [];
-  for (const b of blocos) conexoes.get(b.id)?.entradas.forEach((e, j) => {
-    if (Number.isFinite(e.p[0])) entradas.push({ b, e, j, ordem: entradas.length, chave: `${b.id}:${j}` });
+  for (const b of blocos) conexoes.get(b.id)?.entradas?.forEach((e, j) => {
+    if (Number.isFinite(e?.p?.[0])) entradas.push({ b, e, j, ordem: entradas.length, chave: `${b.id}:${j}` });
   });
   entradas.sort((a, b) => a.e.p[0] - b.e.p[0]);
   const ligacoes = [], ocupada = new Set();
-  for (const a of blocos) conexoes.get(a.id)?.saidas.forEach((s, i) => {
-    const [x, y] = s.p;
+  for (const a of blocos) conexoes.get(a.id)?.saidas?.forEach((s, i) => {
+    if (!s?.p) return;
+    const x = s.p[0], y = s.p[1];
     if (!Number.isFinite(x)) return;
     const minimo = x - DISTANCIA_DA_JUNTA, maximo = x + DISTANCIA_DA_JUNTA;
     let inicio = 0, fim = entradas.length;
@@ -871,7 +872,7 @@ function largurasDasLigacoes(conexoes, ligacoes) {
   for (const [a, b, i, j] of ligacoes) if (j === 0) larguras.set(b, conexoes.get(a).saidas[i].W);
   return larguras;
 }
-function transicoesDaMontagem(blocos, conexoes, ligacoes, quantas) {
+function transicoesDaMontagem(blocos, conexoes, ligacoes, quantas, sInteiro) {
   const larguraQueChega = largurasDasLigacoes(conexoes, ligacoes), sQueChega = new Map();
   // o S que não terminou num trecho passa para o seguinte (04/12; ver
   // PASSA_O_S): segue os encaixes a partir de cada trecho, na ordem dos blocos
@@ -894,7 +895,7 @@ function transicoesDaMontagem(blocos, conexoes, ligacoes, quantas) {
     let b = b0, voltas = 0;
     while (b && PASSA_O_S.has(b.tipo) && voltas++ < blocos.length) {
       let g;
-      try { g = geometriaDoBloco(b.tipo, b.params, quantas, larguraQueChega.get(b.id), sQueChega.get(b.id), passaDe(b)); } catch (erro) { break; }
+      try { g = geometriaDoBloco(b.tipo, b.params, quantas, larguraQueChega.get(b.id), sQueChega.get(b.id), passaDe(b), sInteiro); } catch (erro) { break; }
       const s = g.saidas[0], n = proximo.get(b.id);
       if (!s || !s.segue || n === undefined || sQueChega.has(n)) break;
       larguraQueChega.set(n, s.W); sQueChega.set(n, s.segue);
@@ -909,12 +910,13 @@ const canhaoNoMundo = (c, b, P, D) => ({ ...c, gatilho: [...P(c.gatilho.slice(0,
 // Para esse aviso basta o chão e os tiros, sem montar a pista inteira.
 export function chaoParaChoques(blocos, jogo) {
   const { conexoes, ligacoes } = ligarBlocos(blocos);
-  const { larguraQueChega, sQueChega, passaDe } = transicoesDaMontagem(blocos, conexoes, ligacoes, 1000);
+  const sInteiro = typeof jogo === "string" && versaoDepoisDe(jogo, ULTIMA_VERSAO_SEM_S_NO_PORTAL);
+  const { larguraQueChega, sQueChega, passaDe } = transicoesDaMontagem(blocos, conexoes, ligacoes, 1000, sInteiro);
   const pisos = [], canhoes = [];
   for (const b of blocos) {
     if (!BLOCOS[b.tipo] || BLOCOS[b.tipo].solto) continue;
     let g;
-    try { g = geometriaDoBloco(b.tipo, b.params, 1000, larguraQueChega.get(b.id), sQueChega.get(b.id), passaDe(b), typeof jogo === "string" && versaoDepoisDe(jogo, ULTIMA_VERSAO_SEM_S_NO_PORTAL)); } catch (erro) { continue; }
+    try { g = geometriaDoBloco(b.tipo, b.params, 1000, larguraQueChega.get(b.id), sQueChega.get(b.id), passaDe(b), sInteiro); } catch (erro) { continue; }
     const { ponto: P, dir: D } = transformacao(b);
     for (const q of g.pisos) pisos.push(q.map(P));
     for (const c of g.canhoes || []) canhoes.push(canhaoNoMundo(c, b, P, D));
@@ -927,6 +929,7 @@ export function chaoParaChoques(blocos, jogo) {
 export function chaveDaMontagem({ nome, tema, jogo, blocos }) {
   let exata = true;
   const chave = JSON.stringify([nome, tema, jogo ?? null, blocos], (_, v) => {
+    if (v instanceof Map || v instanceof Set) exata = false;
     if (typeof v === "number" && (!Number.isFinite(v) || Object.is(v, -0))) exata = false;
     if (typeof v === "undefined" || typeof v === "function" || typeof v === "symbol" || typeof v === "bigint") {
       exata = false;
@@ -1022,8 +1025,8 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
   const info = new Map(), chaoDosBlocos = new Map();
   const { conexoes, ligacoes } = ligarBlocos(blocos, quantas, cacheDoArrasto);
   // a largura de quem chega na 1ª entrada (para o funil da transição)
-  const { larguraQueChega, sQueChega, passaDe } = transicoesDaMontagem(blocos, conexoes, ligacoes, quantas);
   const sInteiro = !!(definicao && typeof definicao.jogo === "string" && versaoDepoisDe(definicao.jogo, ULTIMA_VERSAO_SEM_S_NO_PORTAL));   // (o S inteiro no PORTAL — ver geometriaDoBloco)
+  const { larguraQueChega, sQueChega, passaDe } = transicoesDaMontagem(blocos, conexoes, ligacoes, quantas, sInteiro);
   for (const b of blocos) {
     let preparado;
     try {

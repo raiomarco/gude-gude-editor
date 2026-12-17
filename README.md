@@ -10,7 +10,7 @@ A tabela informa FPS, tempo de trabalho no callback de cada quadro (média e p95
 
 ## Rodar localmente
 
-No checkout de `pages-2.97`, rode o servidor local.
+No checkout de `pages-2.97-b`, rode o servidor local.
 
 ```sh
 python3 -m http.server 48726 --bind 127.0.0.1
@@ -23,6 +23,6 @@ Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_
 A estrutura e os ganchos vêm de `pages-2.95` em `1086e21a885a7173e617aee5289fc479e23aef57`.
 
 - `original/` usa a v2.97 em `d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b` com o [gancho do Testar](bancada/gancho-original-v2.97.diff).
-- `otimizado/` usa `cea94e1010d961232c3e26d91ea0de82e89781f3` com os [ganchos do Testar e do Worker](bancada/gancho-otimizado-v2.97.diff).
+- `otimizado/` usa `96a7ae80355789431e8aa210461080595112f09d` com os [ganchos do Testar e do Worker](bancada/gancho-otimizado-v2.97.diff).
 
-A [auditoria da v2.97](https://github.com/raiomarco/gude-gude-editor/tree/aud/r8c/bancada/r8c) compara a física, o Recomeçar, a câmera e as imagens. As duas versões preservam a leitura compartilhada da velocidade no empurrão da batalha.
+A [auditoria da v2.97](https://github.com/raiomarco/gude-gude-editor/tree/aud/f113/bancada/f113) compara a física, o Recomeçar, a câmera e as imagens. As duas versões preservam a leitura compartilhada da velocidade no empurrão da batalha.
