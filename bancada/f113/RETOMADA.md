@@ -49,3 +49,5 @@ bash r/lancar.sh "$PWD" conferencia bash -c 'cd "$1/aud"; bash bancada/f113/conf
 ```
 
 A saída 1 é esperada em arquivo e conferencia somente por EXCLUSIVA. Conferir o fim dos logs, incluindo a mensagem Registros conferidos. Registrar frequências finais, deltas de pixels e medições no README antes da limpeza.
+
+11h40. 44 séries fechadas, incluindo todas as da RTX. Em voo na F73 SwiftShader DPR 2 a 9 ms sem Worker, na mesma unidade desde 10h08. Permanecem cinco hashes exclusivos em três provas. O README local já contém as seções de alterações, física, demo e memória. Completar imagem e conferência após as 48 séries e os trios de recuperação, revisar o veredito com o placar definitivo e limpar conforme acima. Nenhuma etapa de cópias, arquivamento final ou conferência foi lançada ainda.
