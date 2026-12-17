@@ -13,6 +13,9 @@ for f in visual/e/piloto-*.jsonl; do gzip -nc "$f" > "$d/pilotos/${f##*/}.gz"; d
 python3 -I r/pilotos.py "$d/pilotos" > "$d/pilotos/resumo.txt"
 grep '^{' pages.log | jq -c 'if .modo then {modo,original:(.original|{passo,hash}),otimizado:(.otimizado|{passo,hash})} else . end' > e/pages-ensaio.jsonl
 cp e/{catalogo,bandeiras,recuos,recuos-sem-pedido,guardas,controle-*}.log e/{lista,recuperacao,pages-ensaio,checkpoint-*,memoria-*}.jsonl e/pages.txt "$d/"
-bash r/arquivar.sh "$t" --final
-cp -r e/imagens "$d/"
 node aud/bancada/f113/resumir-memoria.mjs "$d" > "$d/memoria.tsv"
+# Mesmo se houver reprovação, preserve os controles e o código de saída.
+rc=0
+bash r/arquivar.sh "$t" "${2:---final}" || rc=$?
+cp -r e/imagens "$d/"
+exit "$rc"

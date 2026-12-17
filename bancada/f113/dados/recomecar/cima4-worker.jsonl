@@ -1,0 +1,3 @@
+{"id":"cima4","modo":"worker","caso":"largada","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":104375,"capturas":1,"restauros":20,"bytesMax":0}
+{"id":"cima4","modo":"worker","caso":"checkpoint","repeticoes":20,"passos":300,"bolinhas":30,"camposPorPasso":100635,"capturas":1,"restauros":41,"bytesMax":0}
+{"id":"cima4","modo":"worker","caso":"ajuste","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":104375,"capturas":2,"restauros":61,"bytesMax":0}

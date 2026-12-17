@@ -1,0 +1,3 @@
+{"id":"diagonal","modo":"worker","caso":"largada","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":7196,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"diagonal","modo":"worker","caso":"checkpoint","repeticoes":20,"passos":300,"bolinhas":30,"camposPorPasso":3456,"capturas":0,"restauros":0,"bytesMax":0}
+{"id":"diagonal","modo":"worker","caso":"ajuste","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":7196,"capturas":0,"restauros":0,"bytesMax":0}

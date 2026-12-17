@@ -1,0 +1,3 @@
+{"id":"funis","modo":"principal","caso":"largada","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":211475,"capturas":1,"restauros":20,"bytesMax":5383514}
+{"id":"funis","modo":"principal","caso":"checkpoint","repeticoes":20,"passos":300,"bolinhas":30,"camposPorPasso":207735,"capturas":1,"restauros":41,"bytesMax":5383514}
+{"id":"funis","modo":"principal","caso":"ajuste","repeticoes":20,"passos":300,"bolinhas":200,"camposPorPasso":211475,"capturas":2,"restauros":61,"bytesMax":5383514}
