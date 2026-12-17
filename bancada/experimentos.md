@@ -334,3 +334,8 @@ R8c/R8c-2 (codex gpt-6.3-astra; `aud/r8c` 3210199): `otimizado-2.97` cea94e1 + `
 16/12 23h41 — Pages trocado de `pages-2.95` para `pages-2.97` (d5ab872), build `built`; os 79 arquivos publicados conferidos byte a byte contra a branch.
 117. (feito) R8c: otimizada da v2.97 publicada no Pages.
 118. Próximo: frente de memória e limpeza da otimizada com os menores de A32, A33 e A34; item 113 quando houver load1 < 10; F109 sobre a v2.97.
+
+M113 (codex-hub gpt-6.3-astra; `aud/m113` 665a44c): ganho na v2.97, CPU 4×, mediana com / sem placa, load1 < 10 e MHz registrados (560 tomadas + 120 trios de controle). 8: criar simulação Maratona 12.418 → 721 / 9.515 → 612 ms, Tudo Caro 13.038 → 767 / 10.841 → 661. 9: recomeçar Maratona → 68 / 46, Tudo Caro → 103 / 81. 11: montagem rápida Maratona 81,5 → 32,3 / 73,4 → 30,9, Grande 41,6 → 7,2 / 27,8 → 4,6; pista de 5 peças sem ganho mensurável. 22: `ladosDasParedes` Tudo Caro 171,0 → 84,3 / 171,9 → 84,7 (p95 pior em software), montagem completa 271,3 → 171,6 / 272,0 → 166,0; na Grande, no ruído. CUSTO DO PASSO DO 8: Maratona com 1.000 bolinhas 9,47 → 10,11 / 9,66 → 10,05 ms/passo (+6,7% / +4,0% no total, acima do A/A; 45/60 lotes mais lentos), Tudo Caro neutro.
+17/12 ~2h30 — corpos dos PRs 8, 9, 11 e 22 atualizados pela liderança com o ganho da v2.97; o do 8 declara o custo do passo e diz que estamos tentando tirá-lo. Readback: os quatro open e clean.
+113. (feito) M113.
+119. Próximo: F112 — tirar o custo do passo do PR 8 sem mudar a física (achar onde está o `Map.get` no passo e trocá-lo por acesso direto/índice); depois a frente de memória com os menores de A32, A33 e A34; F109 sobre a v2.97.
