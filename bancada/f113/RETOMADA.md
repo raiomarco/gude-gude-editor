@@ -19,3 +19,7 @@ bash bancada/f113/fila.sh "$t" fisica reinicios dirigida2 pages controles memori
 ```
 
 Cada etapa grava em $t/<etapa>.log. A matriz grava visual/e/etapas.tsv e visual/e/*.jsonl. Retomar com a etapa matriz preserva as tomadas. Se houver hash ausente, conferir os 300 controles e o estado antes de prosseguir. Não descartar resultados negativos. A R8c documenta como coletar controles adicionais com r/controles.py e conferir com r/arquivar.sh e r/placar.py. Na entrega, versionar as provas, remover só os worktrees prod e demo e a pasta temporária da F113, conferir unidades e carga.
+
+03h41. Passaram os 138 cenários de Recomeçar, os pilotos (370), a recuperação, a lista, a demo (9ac326d3 no passo 420 e passo 60 ao vivo) e controles (vetor próprio negativo idêntico, 6 checkpoints em cada motor e recuo sem marcos no primeiro corte). A fila de memória está esperando load1 < 10 e o fim da unidade de extras, que roda os checkpoints da RTX. Na primeira preparação faltava o diretório de estresse na branch bancada. Depois faltou o módulo de relógio no recorte de pistas. Corrigido o link para a bancada inteira de 39535c1, com os arquivos idênticos aos de 3210199. As duas saídas aconteceram antes da primeira amostra de checkpoints. O arrasto da RTX já tinha passado e a retomada o preservou.
+
+Após a memória e os extras, iniciar a matriz. Depois rodar `bash bancada/f113/arquivar.sh "$t"`, verificar `bash bancada/f113/conferir.sh` sob a unidade e o registro de carga, conferir a memória e redigir o relatório.
