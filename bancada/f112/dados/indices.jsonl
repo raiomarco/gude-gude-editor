@@ -1,0 +1,5 @@
+{"nome":"cima4","consultas":135842,"blocos":26777,"mapa":false,"bytesIndice":543368,"bytesValores":6854912,"bytesGradeOriginal":43225875}
+{"nome":"tudo-caro","consultas":57190,"blocos":18686,"mapa":false,"bytesIndice":228760,"bytesValores":4783616,"bytesGradeOriginal":18206760}
+{"nome":"diagonal","consultas":70225,"blocos":2939,"mapa":true,"bytesIndice":null,"bytesValores":752384,"bytesGradeOriginal":22366125}
+{"nome":"longa","consultas":55527,"blocos":18844,"mapa":false,"bytesIndice":222108,"bytesValores":4824064,"bytesGradeOriginal":17665470}
+{"nome":"esparsa","consultas":17530869,"blocos":698,"mapa":true,"bytesIndice":null,"bytesValores":178688,"bytesGradeOriginal":5607700650}
