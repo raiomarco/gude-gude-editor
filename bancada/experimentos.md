@@ -329,3 +329,8 @@ F111/F111b/F111c (codex gpt-6.3-astra; `aud/f111` 4b6a906): trio 13 1fe4434 + 14
 16/12 publicado pela liderança (lease sobre os heads da v2.95): PR 13 → 1fe4434 (`git revert 1fe4434`); PR 14 → 389067e (`git revert 389067e c74bdf8`); PR 17 → 7bf25bc (`git revert 7bf25bc dba0472`). Corpo novo com os ganhos da R8b-2 na v2.97 e comentário em cada um; todos clean. Os nove PRs abertos (4, 8, 9, 11, 13, 14, 17, 22, 23) estão sobre a v2.97.
 115. (feito) F111: 13, 14 e 17 publicados.
 116. Próximo: item 113 (ganho na v2.97 de 8, 9, 11 e 22, com o custo do passo do 8) quando houver load1 < 10; depois R7c/R8c (`otimizado-2.97` e `pages-2.97`) e F109 sobre a v2.97.
+
+R8c/R8c-2 (codex gpt-6.3-astra; `aud/r8c` 3210199): `otimizado-2.97` cea94e1 + `pages-2.97` d5ab872 sobre d0b95ec — 48/48 séries, 43.904 comparações de imagem (RTX e SwiftShader, DPR 1/2, Worker e sem Worker), 57 casos + 2 diagnósticos por motor, 2.760 reinícios e 869.400 passos iguais; demo conferida byte a byte (43 arquivos). Único hash fora da base no caminho (`ef6cb7df`, editor/zoom/9 quadro 88, RTX DPR 2, 9 ms, Worker) foi reproduzido pela d0b95ec intacta em trios sincronizados (2/608 controles): variante de tempo da RTX, regra (d), sem ajuste do produto. A34 (Fable) sem cenário alcançável pelo editor distribuído. Pausa: restart do T3 em 16/12 19h54 (a unit seguiu viva; a R8c-2 assumiu sem reiniciar).
+16/12 23h41 — Pages trocado de `pages-2.95` para `pages-2.97` (d5ab872), build `built`; os 79 arquivos publicados conferidos byte a byte contra a branch.
+117. (feito) R8c: otimizada da v2.97 publicada no Pages.
+118. Próximo: frente de memória e limpeza da otimizada com os menores de A32, A33 e A34; item 113 quando houver load1 < 10; F109 sobre a v2.97.
