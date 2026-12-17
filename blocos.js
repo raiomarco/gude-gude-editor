@@ -928,6 +928,7 @@ export function chaoParaChoques(blocos, jogo) {
 export function chaveDaMontagem({ nome, tema, jogo, blocos }) {
   let exata = true;
   const chave = JSON.stringify([nome, tema, jogo ?? null, blocos], (_, v) => {
+    if (v instanceof Map || v instanceof Set) exata = false;
     if (typeof v === "number" && (!Number.isFinite(v) || Object.is(v, -0))) exata = false;
     if (typeof v === "undefined" || typeof v === "function" || typeof v === "symbol" || typeof v === "bigint") {
       exata = false;
