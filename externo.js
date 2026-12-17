@@ -196,7 +196,7 @@ const tela = $("teste-tela");
 let ctx = tela.getContext("2d");
 window.testeDoEditor = teste;   // (para conferir nos testes: só leitura)
 const querWorker = new URLSearchParams(location.search).get("worker") === "1" && typeof Worker === "function";
-let abrirMotorDoTeste;
+let abrirMotorDoTeste, encerrarPreparoDoTeste;
 // CHECKPOINT (01/12, igual ao do programa): com a bandeira do editor, o teste
 // começa nela (30 bolinhas) e as bandeiras Início/Checkpoint, antes de largar,
 // trocam onde começa; o teste roda também sem o Final. Parado até largar (lá não
@@ -206,9 +206,10 @@ const noCheckpoint = () => teste.comeco >= 0 && !!(teste.checkpoints || [])[test
 async function aoPrepararTeste(montagem, revisaoAtual) {
   if (!querWorker || teste.workerIndisponivel) return;
   try {
-    const { prepararPistaNoWorker } = await import("./teste-no-worker.js");
+    const motor = await import("./teste-no-worker.js");
     if (!revisaoAtual() || teste.workerIndisponivel) return;
-    prepararPistaNoWorker(montagem.analise.pista);
+    encerrarPreparoDoTeste = motor.encerrarPreparoDoTeste;
+    motor.prepararPistaNoWorker(montagem.analise.pista);
   } catch {
     // O Testar ainda pode abrir o Worker ou acionar o fallback habitual.
   }
@@ -372,6 +373,7 @@ function sairDoTeste() {
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
   teste.quadroPendente = null;
   fecharMotorDoTeste(true);
+  encerrarPreparoDoTeste?.();
   limparMundoVazioDoTeste();
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   situacaoDoTeste("");
@@ -953,6 +955,6 @@ window.addEventListener("popstate", () => {
   if (!$("ed-construcao").hidden) { $("ed-sair").click(); ficar(); return; }
   history.back();   // (no começo: sai do site de verdade)
 });
-abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gerarCodigo, aoPedirNomes: pedirNomes, aoTestar, aoPrepararTeste, aoSair: () => {} });
+abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gerarCodigo, aoPedirNomes: pedirNomes, aoTestar, aoPrepararTeste, aoSairDaConstrucao: () => encerrarPreparoDoTeste?.(), aoSair: () => {} });
 // fechar a página com mudança sem código gerado: o navegador pergunta antes
 window.addEventListener("beforeunload", (e) => { if (temMudancaSemCodigo()) { e.preventDefault(); e.returnValue = ""; } });

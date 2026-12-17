@@ -331,6 +331,7 @@ function sairDaConstrucao() {
   fecharTemas();
   if (mudou() && !confirmar($("ed-sair"), EXTERNO ? "Sair sem gerar o código?" : "Sair sem salvar?")) return;
   rascunho = montagemCompleta = preparoAgendado = null;
+  if (EXTERNO) opcoesExternas.aoSairDaConstrucao?.();
   mostrarLista();
   buscarLista();
 }

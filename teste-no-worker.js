@@ -94,6 +94,12 @@ function abrirSessao() {
   return estado;
 }
 
+export function encerrarPreparoDoTeste() {
+  if (!sessao || sessao.atual) return;
+  sessao.worker.terminate();
+  sessao = null;
+}
+
 export function prepararPistaNoWorker(pista) {
   const estado = sessao ??= abrirSessao();
   if (estado.atual || estado.pista === pista) return;
@@ -153,7 +159,8 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar) {
       estado.atual = null;
       encerrar();
       resolver();
-      worker.postMessage({ acao: "liberar", rodada, sair });
+      if (sair) encerrarPreparoDoTeste();
+      else worker.postMessage({ acao: "liberar", rodada });
     },
   };
   function limitarEspera(mensagem, prazo = PRAZO_DA_RESPOSTA) {
