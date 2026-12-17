@@ -55,7 +55,12 @@ def validar(registros, lado, sha, serie, caso, indices):
     fitas = [x for x in registros if x['tipo']=='fita']
     controles = [x for x in registros if x['tipo']=='controle']
     assert len(fitas)==len(controles)==ancora['total'] and len(controles)%3==0
-    assert len(registros)==2+2*len(controles)
+    # Navegação repetida antes da abertura da fita, sem amostra de imagem.
+    repeticoes = [x for x in registros if x['tipo']=='repeticao']
+    for x in repeticoes:
+        assert x['motivo']=='O módulo do Testar ainda não inicializou'
+        assert not x['erros'] and x['caso']==prova['caso']
+    assert len(registros)==2+2*len(controles)+len(repeticoes)
     ref = next(x for x in orig if x['tipo']=='fita' and x['caso']==prova['caso'] and x['id']=='opt')
     for f in fitas:
         assert f['id']==('base' if lado=='base' else 'opt')
