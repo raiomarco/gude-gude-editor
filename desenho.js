@@ -3188,7 +3188,9 @@ export function desenharPistaPequena(g, p, w, h, margem, definicao = null) {
   }
   // A mesma definição pode ter outra caixa conforme o número de bolinhas na largada.
   const { x1, y1, x2, y2 } = p.caixa;
-  const chave = JSON.stringify([id, p.jogo, p.tema || "classico", x1, y1, x2, y2, w, h, margem]);
+  // A definição dos cartões já é JSON. O comprimento separa seu conteúdo da chave curta.
+  const prefixo = typeof id === "string" ? `s${id.length}:${id}` : `i${id}`;
+  const chave = prefixo + JSON.stringify([p.jogo, p.tema || "classico", x1, y1, x2, y2, w, h, margem]);
   const pronta = MINIATURAS.get(chave);
   if (pronta) {
     MINIATURAS.delete(chave); MINIATURAS.set(chave, pronta);
