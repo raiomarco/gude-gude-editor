@@ -15,3 +15,4 @@ grep '^{' pages.log | jq -c 'if .modo then {modo,original:(.original|{passo,hash
 cp e/{catalogo,bandeiras,recuos,recuos-sem-pedido,guardas,controle-*}.log e/{lista,recuperacao,pages-ensaio,checkpoint-*,memoria-*}.jsonl e/pages.txt "$d/"
 bash r/arquivar.sh "$t" --final
 cp -r e/imagens "$d/"
+node aud/bancada/f113/resumir-memoria.mjs "$d" > "$d/memoria.tsv"

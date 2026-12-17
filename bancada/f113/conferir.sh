@@ -17,3 +17,4 @@ diff -u <(jq -c 'del(.worker)' checkpoint-principal.jsonl) <(jq -c 'del(.worker)
 jq -es 'length==6 and all(.[]; .worker and .passos==300)' checkpoint-worker.jsonl
 diff -u <(jq -c 'del(.marco)' recuos.log) <(jq -c 'del(.marco)' recuos-sem-pedido.log)
 jq -es '.[0].marco==null and .[1].marco==29 and .[2].passoFinal==52' recuos-sem-pedido.log
+node "$OLDPWD/bancada/f113/resumir-memoria.mjs" . | diff -u memoria.tsv -
