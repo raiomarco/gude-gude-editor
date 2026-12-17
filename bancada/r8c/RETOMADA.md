@@ -1,5 +1,7 @@
 # R8c · Revisão corrigida
 
+**Encerrada em 16/12/2026.** As 48 séries passaram. Consulte o [veredito e o roteiro de conferência](README.md). Os registros abaixo descrevem o andamento na época de cada coleta.
+
 16/12/2026 às 17h08 de Brasília. Produto cea94e10 e página d5ab8728 conferidos no remoto. Não publicar até a conclusão de todas as provas. Não mudar a origem do Pages. A [primeira revisão](primeira/README.md) está arquivada em separado com os dois resultados negativos, os RGBA e as contagens da base. Em /tmp/gude-r8c, os dados antigos da matriz ficaram em visual/reprovada. O diretório visual/e é exclusivo da nova revisão.
 
 Os pilotos dos dois casos que reprovaram passaram em 370/370 comparações. O quadro 42 da Maratona coincidiu com 13/13 controles e a janela a 759 px no Recomeçar com 10/10. No índice 0 da Maratona a candidata repetiu a variante de 12/13. Os cinco cenários de recuperação e a lista passaram. Os diretórios da página passaram pelo diff integral. A fila ativa começou por pages e segue para fisica, reinicios e extras. A matriz ainda não começou nesta revisão. Assim que terminar a fila, rodar `bash r/fila.sh "$PWD" matriz` em /tmp/gude-r8c. Conferir a carga, as unidades e os arquivos antes de repetir etapas.
@@ -12,10 +14,12 @@ Use o histórico do fork, incluindo 4b6a906 e 885435e, Node 26, Chromium 159 do 
 t=$(mktemp -d /tmp/gude-r8c.XXXXXXXX)
 bash bancada/r8c/roteiros/montar.sh "$t"
 cd "$t"
-bash r/conferir-pages.sh "$t"
+bash r/conferir-pages.sh "$t" > e/pages.txt
 bash r/fila.sh "$t" dirigida2 pages fisica reinicios extras matriz
 python3 -I r/pilotos.py visual/e
 python3 -I r/resumir-fisica.py e
+cp visual/e/{lista,recuperacao}.jsonl e/
+grep '^{' pages.log | jq -c 'if .modo then {modo,original:(.original|{passo,hash}),otimizado:(.otimizado|{passo,hash})} else . end' > e/pages-ensaio.jsonl
 bash r/arquivar.sh "$t" --final
 ```
 
@@ -38,3 +42,5 @@ Na retomada, conferir a unit e a fila antes de qualquer lançamento. Em /tmp/gud
 Às 22h23 de 16/12, 35/48 séries completas, 29.482/29.482 comparações aprovadas. A R5 na RTX com DPR 2, 9 ms e Worker parou às 22h10 no índice 88 de editor/zoom/9. A candidata deu ef6cb7df, ausente das 305 tomadas originais. O segundo lote de 300 controles da base em trios sincronizados, sem espera extra, reproduziu ef6cb7df nas tomadas 49 e 291. Estado e câmera iguais nos 89 quadros. Frequências acumuladas no último quadro de zoom, 600 f0f9f762, 3 bf19b2b2 e 2 ef6cb7df. Contra f0f9f762, o RGBA de ef6cb7df difere em 5.121 pixels de 1920×1280, com diferença máxima de 22 níveis de canal.
 
 Para repetir esse segundo lote, após a interrupção e antes de retomar a matriz, execute na raiz do ensaio `bash r/lancar.sh "$PWD" zoom python3 -I "$PWD/r/controles.py" "$PWD/visual" r5-rtx-2-9-w1 editor/zoom/9 88 300 0`. Espere a saída da unidade, confira o total e arquive com `bash r/arquivar.sh "$PWD"` para incluir os controles. A retomada às 22h21 preservou os 24 casos e mediu só os dois restantes, 26 casos distintos. O histórico inclui uma linha de falha seguida da saída zero da mesma série. Conte séries únicas com saída zero. A fila agora está em f73-rtx-2-9-w1. A unidade leve gude-r8c-observar arquiva as séries fechadas e sai ao terminar a matriz.
+
+Às 23h34min54, a matriz terminou em SwiftShader com 48 séries aprovadas. Às 23h37, dois trios da base recuperaram as cópias RGBA que faltavam dos índices 57 do zoom e 19 da Maratona. O comando usado antes do arquivamento final foi `bash r/lancar.sh "$PWD" copias /usr/bin/bash "$PWD/r/copias.sh" "$PWD"`. Os trios entram na contagem final. O índice 88 do zoom ficou em 2/608.

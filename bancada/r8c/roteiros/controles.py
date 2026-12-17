@@ -17,6 +17,9 @@ assert primeira['estadoSHA256']==prova['estadoSHA256']
 cfg=dict(inicial=primeira['hashes'],estado=prova['estadoSHA256'],fim=int(indice),total=int(total),intervalo=int(intervalo))
 cfg['cadencia']=cadencia
 cfg['salvar']=[h for i,h in enumerate(cfg['inicial']) if any(x['tipo']=='controle' and len(x['hashes'])>i and x['hashes'][i]!=h for x in dados)]
+# Uma variação pode aparecer só nos controles extras, quando o trio original
+# já descartou os bytes. Preserve também o quadro pedido se o trio concordar.
+cfg['salvar'].append(prova['quadrosB'][int(indice)])
 dest=t/'e/controles'
 dest.mkdir(exist_ok=True)
 saida=dest/(serie+'_'+caso.replace('/','-')+'_'+indice+'_'+intervalo+('_cadencia'+str(cadencia) if cadencia else '')+'.jsonl')

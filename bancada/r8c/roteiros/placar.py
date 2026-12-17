@@ -118,7 +118,7 @@ for p in sorted(d.iterdir()):
    if len(cont)>1:
     assert sum(cont.values())>=5
     for a,n in sorted(cont.items()):
-     if final and a not in arquivos: print('Sem cópia RGBA, SHA presente na fita',serie,k,i,a,file=sys.stderr)
+     if final: assert a in arquivos,('Sem cópia RGBA',serie,k,i,a)
      variantes.append([serie,k,str(i),a,str(n),str(sum(cont.values())),str(int(h==a))])
   soma+=q['quadros']
   placar[grupo]+=q['quadros']
