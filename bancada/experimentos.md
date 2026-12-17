@@ -344,3 +344,7 @@ F112 (codex gpt-6.3-astra; `aud/f112` 00dd34c): o custo do passo do 8 era o `Map
 17/12 — PR 8 avançado de 53dfe01 para 77b641c (lease), corpo novo e comentário; open, clean. O novo 8 mescla com os outros oito PRs abertos.
 119. (feito) F112: PR 8 sem custo no passo na Maratona.
 120. Próximo: frente de memória e limpeza da otimizada com os menores de A32, A33 e A34, incluindo trocar o 8 antigo pelo 8-2 na `otimizado-2.97`; F109 sobre a v2.97.
+
+F113 (codex-hub gpt-6.3-astra; `aud/f113` 86ca243): `otimizado-2.97-b` 96a7ae8 (13 commits sobre cea94e1: 8-2, snapshots do Worker, terminate, bases/camadas/3D liberados, import, guardas, sInteiro, sonda de raster, máscara/atlas, miniaturas, chave JSON, preparo pendente) + `pages-2.97-b` 2b5a2c8. Física 57/57, 2/2, 6/6, 869.400 passos iguais; imagem 43.899/43.904 — NÃO PUBLICAR: 5 hashes exclusivos, todos Tudo Caro sem queda, RTX, Worker, 2 ms (DPR 1 911×697 índices 69/72; DPR 2 1280×720 índices 3/64; DPR 2 911×697 índice 72), 0/308–641 na base, ≤1 nível RGB, alfa igual. Memória com Worker na 10ª volta do Testar 10,19 → 5,98 MiB de heap e 3,74 → 1,64 de buffers; sem Worker 8,22 → 6,76. Ficaram de fora: orçamento de lentidão, prazo de 20 s, ramo de batalha, fracionamento do preparo ocioso e reuso de camadas.
+120. (feito, reprovado na imagem) F113.
+121. (em voo) F114: trios sincronizados da base nos 3 casos (como F110/R8c-2), depois cea94e1, depois bisseção dos 13 commits; veredito sobre a `-b` ou `-c`.
