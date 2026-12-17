@@ -28,3 +28,30 @@ Se restar variante só da F113, testar repetibilidade em 96a7ae8, fazer bisseç�
 13h51. Base encerrada às 13h50min29. Dados arquivados em dados/base. As tomadas 111 e 243 repetiram juntas os índices 3 e 64 em 1280×720 DPR 2, inclusive RGBA byte a byte. Os três alvos em 911×697 não apareceram. A unidade opt começou às 13h50min57 com load1 14,65 e a fila terminou. Verifique opt.log e visual/e/opt. Após as 900 tomadas use `bash bancada/f114/arquivar.sh "$t"` na raiz. Ainda não publicar.
 
 17/12 15h30 (liderança). A executora codex parou às 15h20 por limite de uso do provider. A unidade opt terminou às 15h19 com 3 × 300 tomadas, arquivadas pela liderança com `arquivar.sh`. Resultado: a otimizada publicada cea94e1 também gera os cinco alvos — `4cff04e3` e `0af777b5` (DPR 1 911×697, tomada 28), `6544104c` (DPR 2 911×697), `3667078c` e `4866cc8b` (DPR 2 1280×720, 3/300). Os dois de 1280×720 já foram reproduzidos pela base (tomadas 111 e 243): liberados pela regra (d). Os três de 911×697 vêm de antes da F113 e ainda não apareceram na base (0/300 em trios + 0/641 da F113). Cauda longa nos dois lados: a base também gera variantes de uma ocorrência que a opt não gerou (ex.: `a6d1105d`, DPR 2 911×697). Próximo: mais tomadas da base em 911×697 (DPR 1 e 2), em trios e em outros formatos de concorrência, com carga registrada.
+
+## F114b · 17/12/2026, 15h35 de Brasília
+
+Executora Claude (T3, worktree própria, branch local `f114b` que acompanha `aud/f114`). Só a base d0b95ec, só os três alvos de 911×697: `4cff04e3` (DPR 1, índice 69), `0af777b5` (DPR 1, índice 72) e `6544104c` (DPR 2, índice 72). O laço para assim que a base reproduzir os três com RGBA byte a byte igual a `dados/rgba`.
+
+Roteiros novos, todos em `bancada/f114/`:
+
+- `f114b-preparar.py` copia `r/controles.{py,mjs}` para `$t/<lote>/` com N páginas por grupo e barreira de N (3 = trio, 2 = par, 1 = página isolada), saída em `visual/e/<lote>/` e RGBA próprio em `visual/e/<lote>/rgba/` (os alvos gravados pela otimizada em `visual/e/rgba` ficam fora da prova). Cada controle grava `formato`, `load1` e `mhz` (média das CPUs 8–15).
+- `f114b.sh` é o corpo da unidade: lotes `b-trio1` e `b-trio2` (300 por caso cada, total 600 em trios), depois `b-par1` (300) e `b-iso1` (300), sempre só nos casos que ainda faltam. Espera load1 ≤ 60 antes de cada caso e registra data, load e MHz no log.
+- `f114b-conferir.py` valida os JSONL como o `conferir.py` (ambiente RTX, base, âncora e estados da F113, fitas iguais) e conta os hashes. `faltam` sai com 3 quando nada falta.
+- `f114b-lancar.sh` copia os roteiros para `$t/f114b/` e lança `gude-f114b-<etapa>` com `f114b-carga.sh` (linha `gude-f114b-<etapa>-<pid>` no `carga.tsv`, removida por trap).
+
+O symlink `visual/aud` passou a apontar para a worktree desta executora (`t3-2644d7b8…`); antes apontava para a worktree da executora codex.
+
+Piloto `gude-f114b-piloto` (15h25–15h32, load1 19,7–39,7): 6 tomadas por caso em cada formato (`b-pt`, `b-pp`, `b-pi`), validação completa, nenhum alvo. Ritmo: trio ≈ 10 s, par ≈ 8 s, isolada ≈ 15 s por tomada.
+
+Para conferir ou retomar:
+
+```bash
+t=/tmp/gude-f114.CgQyeZh6
+systemctl --user list-units 'gude-f114b*' --no-pager --plain | cut -c1-78
+grep '^gude' ~/liderancas/carga.tsv
+tail -20 "$t/f114b-base.log"
+python3 -I bancada/f114/f114b-conferir.py tsv bancada/f114/dados/rgba "$t"/visual/e/b-{trio1,trio2,par1,iso1}
+# Retomar só o que falta, com nomes de lote novos (os antigos não podem ser sobrescritos):
+bash bancada/f114/f114b-lancar.sh "$t" base2 "trio3:3 par2:2 iso2:1"
+```
