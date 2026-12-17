@@ -3168,7 +3168,8 @@ function desenharChegadas(ctx, sim, bx, by, gira, fracao) {
 // desenharam algo com os blocos, e o meio não aparecia). Até 02/12, pista longa
 // mostrava só o COMEÇO, uma barra "/" e o FINAL (28/11); saiu: a inteira é até
 // mais leve (desenha uma vez, a cortada desenhava duas).
-const MINIATURAS = new Map(), IDS_DAS_MINIATURAS = new WeakMap();
+const MINIATURAS = new Map();
+let idsDasMiniaturas = new WeakMap();
 const LIMITE_DE_MINIATURAS = 64, LIMITE_DE_PIXELS_DAS_MINIATURAS = 4_000_000;
 const MINIMO_DE_SEGMENTOS_PARA_CACHE = 1_000;
 let proximaMiniatura = 0, pixelsDasMiniaturas = 0;
@@ -3182,8 +3183,8 @@ export function desenharPistaPequena(g, p, w, h, margem, definicao = null) {
   }
   let id = definicao;
   if (typeof definicao === "object") {
-    if (!IDS_DAS_MINIATURAS.has(definicao)) IDS_DAS_MINIATURAS.set(definicao, ++proximaMiniatura);
-    id = IDS_DAS_MINIATURAS.get(definicao);
+    if (!idsDasMiniaturas.has(definicao)) idsDasMiniaturas.set(definicao, ++proximaMiniatura);
+    id = idsDasMiniaturas.get(definicao);
   }
   // A mesma definição pode ter outra caixa conforme o número de bolinhas na largada.
   const { x1, y1, x2, y2 } = p.caixa;
@@ -3375,6 +3376,8 @@ export function esquecerDesenhosProntos() {
   PADROES_DAS_LISTRAS.clear();
   TELA_DO_CANHAO = camadaDaRampa = camadaDoChao = camadaDasPontas = null;
   TEXTURAS_DO_PISO.clear(); TEXTURAS_DO_TEMA.clear(); TEXTURAS_DO_CENARIO.clear();
+  for (const tela of MINIATURAS.values()) tela.width = tela.height = 0;
+  idsDasMiniaturas = new WeakMap(); proximaMiniatura = 0;
   MINIATURAS.clear(); pixelsDasMiniaturas = 0;
   esquecerAtlas();
 }
