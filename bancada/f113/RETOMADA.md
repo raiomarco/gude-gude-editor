@@ -1,0 +1,21 @@
+# F113 · retomada
+
+17/12/2026, 03h28 de Brasília. A liderança autorizou apenas duas novas branches de produto. Remoto conferido.
+
+- otimizado-2.97-b em `96a7ae80355789431e8aa210461080595112f09d` sobre cea94e1
+- pages-2.97-b em `2b5a2c8d552c1bfabbaa947c8ffeb6ce5e7c0ec5` sobre d5ab872
+- aud/f113 sobre 8ccc5522. Só gravar em bancada/f113. Não publicar o Pages.
+
+Tudo em /tmp/gude-f113, inclusive prod e demo (worktrees), aud (link para a auditoria), r (roteiros da R8c adaptados), ensaio, visual, e (resultados). Na retomada confira primeiro `systemctl --user list-units 'gude-f113*'`, `grep '^gude' ~/liderancas/carga.tsv`, os processos de fila e os logs. Não duplique as unidades. Uma por vez, com registro sob flock e trap EXIT da R8c. Limite de load1 de 60, menos de 10 para memória e tempo.
+
+A primeira fila é fisica reinicios dirigida2 pages. A física passou nos dois motores, 57 + 2 por motor. O diff integral da demo passou nos 43 arquivos. Os reinícios estão em voo. A seguir rodar controles, memoria, extras e matriz pela fila abaixo. O controle de vetor próprio deve falhar igual à d0b95ec.
+
+Para reproduzir do zero na raiz de aud/f113, com o histórico local do fork, Chromium 159 do Playwright, Node 26, Xvfb e Vulkan da NVIDIA, use uma pasta nova.
+
+```bash
+t=$(mktemp -d /tmp/gude-f113.XXXXXXXX)
+bash bancada/f113/preparar.sh "$t"
+bash bancada/f113/fila.sh "$t" fisica reinicios dirigida2 pages controles memoria extras matriz
+```
+
+Cada etapa grava em $t/<etapa>.log. A matriz grava visual/e/etapas.tsv e visual/e/*.jsonl. Retomar com a etapa matriz preserva as tomadas. Se houver hash ausente, conferir os 300 controles e o estado antes de prosseguir. Não descartar resultados negativos. A R8c documenta como coletar controles adicionais com r/controles.py e conferir com r/arquivar.sh e r/placar.py. Na entrega, versionar as provas, remover só os worktrees prod e demo e a pasta temporária da F113, conferir unidades e carga.
