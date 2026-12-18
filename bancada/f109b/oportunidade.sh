@@ -11,3 +11,6 @@ fi
 if [[ ! -e $t/falha-repintura ]]; then
   node "$a/repinturas.mjs" "$t" "$a" >> "$t/repinturas.log" 2>&1 || touch "$t/falha-repintura"
 fi
+if [[ -e "$t/publicar-auditoria" ]]; then
+  bash "$a/registrar.sh" "$t" "$a" >> "$t/registrar.log" 2>&1 || echo "Falha no registro em $(date -Is)" >> "$t/registrar.log"
+fi
