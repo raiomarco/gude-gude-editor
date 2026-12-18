@@ -34,3 +34,5 @@ A unidade gude-f109b-imagem começou pela arena. Usa as árvores da coluna 2 de 
 18/12 09h12 · 34/48 séries. Por candidata, 3340 comparações F73, 4.512 de cortes e 912 de arena. 9 lotes de 300 controles. 3 ocorrências ainda sem reprodução. 112 trios válidos de ganho.
 
 Às 09h14, a base atingiu 1455144a na porteira nas iterações 144 e 404 de dois trios e, seguindo a fita normal com o próprio desenho, produziu os dois alvos 3d35b8b1 e d8eb32dc, um em cada trio. O verificador passou a contar explicitamente essas ocorrências no quadro original da fita adicional em colunas separadas. Ainda falta 37e7b21c. A próxima sonda o busca também no instante do quadro 84, antes de mover a câmera outra vez, repetindo a mesma chamada integral da base.
+
+18/12 11h34 · 35/48 séries. Por candidata, 5010 comparações F73, 4.512 de cortes e 912 de arena. 12 lotes de 300 controles. 1 ocorrências ainda sem reprodução. 112 trios válidos de ganho.
