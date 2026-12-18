@@ -18,7 +18,7 @@ for(const n of nomes){
 }
 const tabela=["serie\tcaso\tquadro\tsha256\tbase\ttomadas\tcandidatas"];
 const totais={}, exclusivas=[], ausentes=[];
-const repinturas=[], pasta="imagem/repinturas";
+const repinturas=[], entradas=[], pasta="imagem/repinturas";
 const arquivos=existsSync(pasta)?readdirSync(pasta):[];
 function repintar(serie,k,i,h,estado,ambiente,alvos){
   const prefixo=[serie,k,i,h.slice(0,12)].join("_")+"_";
@@ -110,6 +110,27 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
     const [lote]=filtrar("lote");
     assert.equal(filtrar("lote").length,extra?1:0);
     if(extra)assert(lote.paginas===3&&lote.quantidade===300&&lote.primeira===inicio+1);
+    const complemento=pasta+"/"+serie+"_"+k+"_entradas.jsonl.gz";
+    const novas=[];
+    if(existsSync(complemento)){
+      const dados=gunzipSync(readFileSync(complemento)).toString().trim().split("\n").map(JSON.parse);
+      for(const campo of ["renderer","base","canvas","raster","chromium"])assert.equal(dados[0][campo],ambiente[campo]);
+      const fitas=dados.filter(x=>x.tipo==="fita");
+      assert.equal(fitas.length,300);
+      for(const q of fitas){
+        assert(q.id==="base"&&!q.worker&&q.porteira&&q.caso.nome===k&&q.custo===custo);
+        assert.deepEqual(q.cameras,f[0].cameras.slice(0,3));
+      }
+      for(const q of dados.filter(x=>x.tipo==="entrada")){
+        assert.equal(q.trio,Math.floor(novas.length/3));
+        assert.equal(q.hashes.length,4);
+        assert.equal(q.estadoSHA256,lote.estadoPrefixo);
+        novas.push(q);
+      }
+      assert.equal(novas.length,300);
+      controles+=novas.length;
+      lotes++;
+    }
     assert.equal(extra,am.some(q=>q.ausentes.length>0));
     assert.equal(inicio,cc[0].hashes.some((h,i)=>cc[1].hashes[i]!==h)?5:2);
     if(grupo!=="r5"){
@@ -144,11 +165,13 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
       for(const i of am[j].ausentes)ausentes.push([serie,k,i,q.nome,am[j].quadrosB[i],cc.slice(inicio).filter(c=>c.hashes[i]===am[j].quadrosB[i]).length]);
       for(const i of q.rgba){
         const h=am[j].quadrosB[i];
-        if(!repintar(serie,k,i,h,q.estadoSHA256,ambiente,am[j].quadrosB))exclusivas.push([serie,k,i,q.nome,h]);
+        const vezes=novas.filter(x=>x.hashes[i]===h).length;
+        if(novas.length&&i<=3)entradas.push([serie,k,i,h,vezes,novas.length]);
+        if(!repintar(serie,k,i,h,q.estadoSHA256,ambiente,am[j].quadrosB)&&!vezes)exclusivas.push([serie,k,i,q.nome,h]);
       }
     }
     for(let i=0;i<quadros;i++){
-      const base=cc.filter(q=>q.hashes.length>i);
+      const base=cc.concat(novas).filter(q=>q.hashes.length>i);
       const hashes=new Set([...base.map(q=>q.hashes[i]),...am.map(q=>q.quadrosB[i])]);
       for(const h of hashes){
         assert.match(h,/^[a-f0-9]{64}$/);
@@ -169,5 +192,5 @@ if(!parcial){
   }
   writeFileSync("frequencias.tsv",tabela.join("\n")+"\n");
 }
-console.log(JSON.stringify({series,totais,controles,lotes,ausentes,repinturas,exclusivas}));
+console.log(JSON.stringify({series,totais,controles,lotes,ausentes,entradas,repinturas,exclusivas}));
 if(exclusivas.length)process.exitCode=1;

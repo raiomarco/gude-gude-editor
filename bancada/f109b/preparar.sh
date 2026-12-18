@@ -33,3 +33,4 @@ done
 sed -i '/^cd "\$t\/aud"/a bash "$PWD/bancada/f109b/oportunidade.sh" "${t%/visual}" "$PWD/bancada/f109b"' "$v/r/perfil.sh"
 node "$a/porteira.mjs" "$v"
 node "$a/repintar.mjs" "$v"
+node "$a/entradas.mjs" "$v"
