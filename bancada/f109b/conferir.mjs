@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync,existsSync,writeFileSync,readdirSync} from "node:fs";
 import {gunzipSync} from "node:zlib";
-import {createHash} from "node:crypto";
+import {conferirRGBA} from "./rgba.mjs";
 import {fileURLToPath} from "node:url";
 process.chdir(fileURLToPath(new URL("dados/",import.meta.url)));
 const parcial=process.argv.includes("--parcial");
@@ -184,12 +184,18 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
   series++;
 }
 if(!parcial){
-  for(const arq of readdirSync("imagem/rgba")){
-    const [hash,w,h]=arq.split(/[x.-]/);
-    const bytes=gunzipSync(readFileSync("imagem/rgba/"+arq));
-    assert.equal(bytes.length,Number(w)*Number(h)*4);
-    assert.equal(createHash("sha256").update(bytes).digest("hex"),hash);
+  const hashes=conferirRGBA();
+  const matriz=["serie\tcaso\tquadro\tporte\tsha256\tacertos300\tentradas\tacertosEntradas\trepinturas\tacertosRepinturas\tfitasExtras\tacertosFitas\texclusivo\tbytes"];
+  for(const linha of ausentes){
+    const [s,k,i,n,h]=linha;
+    const mesmo=([serie,caso,quadro,hash])=>s===serie&&k===caso&&i===quadro&&h===hash;
+    const [acertos=0,total=0,originais=0,fitas=0]=repinturas.find(mesmo)?.slice(4)??[];
+    const [positivos=0,novas=0]=entradas.find(mesmo)?.slice(4)??[];
+    const exclusiva=exclusivas.some(([a,b,c,d,e])=>mesmo([a,b,c,e])&&d===n);
+    if(exclusiva)assert(hashes.has(h),"Sem RGBA da exclusiva "+h);
+    matriz.push([...linha,novas,positivos,total,acertos,fitas,originais,+exclusiva,+hashes.has(h)].join("\t"));
   }
+  writeFileSync("ausentes.tsv",matriz.join("\n")+"\n");
   writeFileSync("frequencias.tsv",tabela.join("\n")+"\n");
 }
 console.log(JSON.stringify({series,totais,controles,lotes,ausentes,entradas,repinturas,exclusivas}));
