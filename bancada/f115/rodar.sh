@@ -25,7 +25,9 @@ export LADO=opt FORMATO=trio
 python3 -I "$f/f114b-preparar.py" "$t" "$lote" 3
 if [[ ${SONDA:-0} = 1 ]]; then python3 -I "$t/$lote-scripts/sonda.py" "$t/$lote/controles.py"; fi
 if [[ ${REPETIR:-0} != 0 ]]; then python3 -I "$t/$lote-scripts/repetir.py" "$t/$lote/sonda.mjs" "$REPETIR"; fi
-if [[ ${BARREIRA:-0} = 1 ]]; then python3 -I "$t/$lote-scripts/barreira.py" "$t/$lote/sonda.mjs"; fi
+if [[ ${BARREIRA:-0} != 0 ]]; then python3 -I "$t/$lote-scripts/barreira.py" "$t/$lote/sonda.mjs" "$BARREIRA"; fi
+if [[ ${TROCAR:-0} = 1 ]]; then python3 -I "$t/$lote-scripts/trocar.py" "$t/$lote/sonda.mjs"; fi
+if [[ ${VIZINHO:-0} = 1 ]]; then python3 -I "$t/$lote-scripts/vizinho.py" "$t/$lote/sonda.mjs"; fi
 for k in 1 2; do
   while ! awk '{exit ($1>60)}' /proc/loadavg; do sleep 15; done
   registro

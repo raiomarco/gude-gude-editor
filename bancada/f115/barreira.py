@@ -35,3 +35,11 @@ trocar('f.novo=i===0?', 'if(i>1 && i>operacoes.length) break;\n        pos=0; al
 trocar('const tile=await ler(g,f.novo.canvas);','alvo=0; const tile=await ler(g,f.novo.canvas);')
 trocar('fontes,controle,repeticoes};','fontes,controle,repeticoes,operacoes};')
 p.write_text(s)
+# Depois das primeiras 300 operações, divide as 618 restantes entre três páginas.
+if len(sys.argv)>2 and sys.argv[2]=='2':
+    trocar('async function emPagina(browser, id, caso, medir,', 'let proximaPagina=0;\nasync function emPagina(browser, id, caso, medir,')
+    trocar('r.sonda = await pagina.evaluate(async () => {','r.sonda = await pagina.evaluate(async ordem => {')
+    trocar('if(i>1 && i>operacoes.length) break;', 'const ponto=300+206*ordem+i;')
+    trocar('if(pos===alvo)', 'if(pos===300+206*ordem+alvo)')
+    trocar('fontes,controle,repeticoes,operacoes};\n    });','fontes,controle,repeticoes,operacoes,ordem};\n    },proximaPagina++);')
+    p.write_text(s)

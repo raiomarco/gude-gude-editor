@@ -78,3 +78,9 @@ Fila leve para repbase, 3 tomadas por DPR com 300 repinturas por página, após 
 Arquivado em dados/externo. Com 300 tomadas por DPR, deu 0/300 em 4cff04e3 e 1/300 em cada 0af777b5 e 6544104c. O último veio na tomada 39, com 17 das 18 fontes iguais à moda e só -4|0|0 diferente (f27314c2 em vez de 650238db). A 37 do mesmo trio fez 5a2f4de9, mudando a fonte -4|-1|1. Em ambos os DPRs o híbrido conservou as matrizes de cópia.
 
 A fila encerrou e repbase iniciou às 01h02min52, load1 15,35 e 2.447 MHz nas CPUs 8–15. Ver repbase.log.
+
+### Isolamento por troca de uma única fonte, 01h15
+
+O lote troca executou uma fita de cada página de um trio da base d0b95ec por DPR. Depois da fita, com a câmera e o passo 71 preservados, refez a cena. Com as fontes originais, deu o mesmo quadro nas seis páginas. A sonda transferiu separadamente sete conteúdos RGBA de -4|0|0, conferindo o hash ao reler o canvas. A troca apenas por bb364a91 reproduziu exatamente 4cff04e3 e 0af777b5, e por f27314c2 reproduziu 6544104c, em 3/3 por DPR. Os bytes conferem com a F114. bb364a91 saiu inclusive no próprio pintor da base, em repbase no DPR 2. Isso isola a fonte. Não é uma tomada da base para efeito de liberação. Nos lotes repbase e repopt houve 900 repinturas por DPR após a fita, em três páginas. A primeira série de leituras depois de cada operação encontrou pelo menos uma fonte comum em todos os 600 pontos (300 por DPR). O restante está em barbase2 e baropt2.
+
+Aguardar baropt2. A fila leve com PID em "$t/fila-baropt2/pid" inicia sensibilidade e depois vizinho, com 600 repinturas por página do par de ladrilhos da base, na mesma ordem da fita. Usar arquivar-sondas.sh com os lotes repbase repopt troca barbase baropt barbase2 baropt2 vizinho após o fechamento. Em sensibilidade a tabela sai na raiz de /tmp do ensaio. O script comparar.py recebe a pasta dos lotes e os sufixos vazio e 2.
