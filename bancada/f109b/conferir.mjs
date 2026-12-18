@@ -22,7 +22,7 @@ const repinturas=[], pasta="imagem/repinturas";
 const arquivos=existsSync(pasta)?readdirSync(pasta):[];
 function repintar(serie,k,i,h,estado,ambiente){
   const prefixo=[serie,k,i,h.slice(0,12)].join("_")+"_";
-  let acertos=0,total=0;
+  let acertos=0,total=0,originais=0,fitasCompletas=0;
   for(const arq of arquivos.filter(a=>a.startsWith(prefixo)&&a.endsWith(".jsonl.gz"))){
     const linhas=gunzipSync(readFileSync(pasta+"/"+arq)).toString().trim().split("\n").map(JSON.parse);
     for(const campo of ["renderer","base","canvas","raster","chromium"])assert.equal(linhas[0][campo],ambiente[campo]);
@@ -42,10 +42,18 @@ function repintar(serie,k,i,h,estado,ambiente){
       }
       total+=q.hashes.length;
       acertos+=q.hashes.filter(x=>x===h).length;
+      fitasCompletas++;
+      assert.match(q.original,/^[0-9a-f]{64}$/);
+      if(q.cfg.previa){
+        assert.equal(q.anteriores.length,trio[0].anteriores.length);
+        const {camera}=q.entradas[3];
+        assert.deepEqual([camera.x,camera.y,camera.zoom],fitas[0].cameras[2]);
+      }
+      if(q.original===h)originais++;
     }
   }
-  if(total)repinturas.push([serie,k,i,h,acertos,total]);
-  return acertos;
+  if(total)repinturas.push([serie,k,i,h,acertos,total,originais,fitasCompletas]);
+  return acertos+originais;
 }
 let series=0, controles=0, lotes=0;
 for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])for(const dpr of [1,2])for(const custo of [2,9])for(const worker of [0,1]){

@@ -47,8 +47,9 @@ async function porteira(alvo){
   performance.now=relogio;
   f.repetindo=false;
 }
-async function repetir({alvo,indice,inicio,repeticoes}){
+async function repetir({alvo,indice,inicio,repeticoes,imediata}){
   const f=window.repintura, tela=document.getElementById("teste-tela");
+  const relogio=performance.now;
   if(!window.testeDoEditor.pausado||indice<=f.n-12||inicio<=f.n-12||indice>f.n)throw Error("Fora do trecho pausado");
   const ctx=new OffscreenCanvas(tela.width,tela.height).getContext("2d",{willReadFrequently:true});
   ctx.globalCompositeOperation="copy";
@@ -62,11 +63,13 @@ async function repetir({alvo,indice,inicio,repeticoes}){
     const bytes=ctx.getImageData(0,0,tela.width,tela.height).data;
     const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes.buffer)).toHex();
     hashes.push(hash);
-    if(hash===alvo){
+    if(hash===alvo||(imediata&&j===0)){
       const fluxo=new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"));
       await window.receberRGBA(hash,tela.width,tela.height,new Uint8Array(await new Response(fluxo).arrayBuffer()).toBase64());
     }
   }
+  performance.now=relogio;
+  f.repetindo=false;
   return {entradas:f.entradas,hashes,anteriores:f.anteriores};
 }
 trocar('import { compararImagem } from "./comparar-imagem.mjs";',`
@@ -102,6 +105,7 @@ async function compararImagem({tomar,emitir}){
     }
     const original=fita[cfg.indice].hash;
     if(hashes.includes(cfg.alvo)||original===cfg.alvo)conferir(cfg.alvo,true);
+    if(cfg.imediata)conferir(hashes[0],true);
     emitir({tipo:"repintura",cfg,estadoSHA256,original,entradas,hashes,anteriores});
   }
 }`);
@@ -110,9 +114,10 @@ trocar('          if (usarWorker && modo === "prova"', `          if(arquivo==="
           }
           if (usarWorker && modo === "prova"`);
 trocar("    const r = await pagina.evaluate(medir,",`    await pagina.exposeFunction("barreira",barreira);
+    if(cfg.imediata)await pagina.addScriptTag({content:"window.repetirAgora=("+(${repetir}).toString()+").bind(null,"+JSON.stringify(cfg)+");window.quadroAlvo="+cfg.indice});
     if(cfg.previa)await pagina.addScriptTag({content:"window.repetirPorteira=("+(${porteira}).toString()+").bind(null,"+JSON.stringify(cfg.previa)+")"});
     const r = await pagina.evaluate(medir,`);
-trocar("    if (r.captura)",`    r.sonda=await pagina.evaluate(${repetir},cfg);
+trocar("    if (r.captura)",`    r.sonda=cfg.imediata?await pagina.evaluate(()=>window.sondaImediata):await pagina.evaluate(${repetir},cfg);
     if (r.captura)`);
 trocar("      return [{ hash: r.abertura,","      return Object.assign([{ hash: r.abertura,");
 trocar("cortes: i<3 ? [] : r.cortes }) }))];","cortes: i<3 ? [] : r.cortes }) }))],{sonda:r.sonda});");
@@ -120,6 +125,7 @@ trocar('"./pagina-f85.mjs"','"./pagina-repintura.mjs"');
 writeFileSync(v+"/f/repintar.mjs",s);
 const pagina=readFileSync(v+"/f/pagina-f85.mjs","utf8");
 writeFileSync(v+"/f/pagina-repintura.mjs",
-  pagina.replace('if (porteira) return {quadros,cortes,','if(window.repetirPorteira)await window.repetirPorteira();\n  if (porteira) return {quadros,cortes,'));
+  pagina.replace('if (porteira) return {quadros,cortes,','if(window.repetirPorteira)await window.repetirPorteira();\n  if (porteira) return {quadros,cortes,')
+    .replace('await quadro("turbo de perto", 17.125);', '$&\n      if(window.quadroAlvo===quadros.length)window.sondaImediata=await window.repetirAgora();'));
 let perfil=readFileSync(v+"/r/perfil.sh","utf8").replace("programa=provar","programa=repintar").split("\n").filter(l=>!l.includes("oportunidade.sh")).join("\n");
 writeFileSync(v+"/r/repintar.sh",perfil);

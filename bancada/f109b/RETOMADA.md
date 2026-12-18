@@ -32,3 +32,5 @@ A unidade gude-f109b-imagem começou pela arena. Usa as árvores da coluna 2 de 
 Às 08h56 a unidade da madrugada continua. A F73 com Worker na RTX, DPR 1 a 2 ms, passou nas quatro versões após os controles de Cima4 em 585×464 e Tudo Caro em 911×697. O alvo 37e7b21c ainda está ausente em 10.950 repinturas. O script registrar.sh permite gravar o progresso entre perfis. A reprodução de terceiros não ativa os registros automáticos nem publica dados.
 
 18/12 09h12 · 34/48 séries. Por candidata, 3340 comparações F73, 4.512 de cortes e 912 de arena. 9 lotes de 300 controles. 3 ocorrências ainda sem reprodução. 112 trios válidos de ganho.
+
+Às 09h14, a base atingiu 1455144a na porteira nas iterações 144 e 404 de dois trios e, seguindo a fita normal com o próprio desenho, produziu os dois alvos 3d35b8b1 e d8eb32dc, um em cada trio. O verificador passou a contar explicitamente essas ocorrências no quadro original da fita adicional em colunas separadas. Ainda falta 37e7b21c. A próxima sonda o busca também no instante do quadro 84, antes de mover a câmera outra vez, repetindo a mesma chamada integral da base.
