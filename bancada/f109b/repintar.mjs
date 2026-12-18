@@ -12,7 +12,7 @@ function capturar(d,ctx,cam,w,h,dpr,sim,fracao,agora,pintar){
   const f=window.repintura??={n:0,entradas:{},cenas:{}};
   if(f.repetindo)return;
   const n=++f.n;
-  if(n<64&&n!==3)return;
+  if(n<64&&n>3)return;
   const camera={...cam}, instante=performance.now(), passo=sim.passos;
   const novo=d=>({...d,ladrilhos:new Map(d.ladrilhos),telasLivres:[...(d.telasLivres||[])],
     telasSaindo:[...(d.telasSaindo||[])],turbosGuardados:new Map(d.turbosGuardados||[])});
@@ -47,19 +47,21 @@ async function porteira(alvo){
   performance.now=relogio;
   f.repetindo=false;
 }
-async function repetir({alvo,indice,inicio,repeticoes,imediata,cadencia}){
+async function repetir({alvo,indice,inicio,repeticoes,imediata,cadencia,largada}){
   const f=window.repintura, tela=document.getElementById("teste-tela");
   const relogio=performance.now;
   if(!window.testeDoEditor.pausado||indice<=f.n-12||inicio<=f.n-12||indice>f.n)throw Error("Fora do trecho pausado");
   const ctx=new OffscreenCanvas(tela.width,tela.height).getContext("2d",{willReadFrequently:true});
   ctx.globalCompositeOperation="copy";
   const hashes=[];
+  if(largada&&(!imediata||f.n!==1||window.testeDoEditor.sim.largou))throw Error("Porteira fora de ordem");
   f.repetindo=true;
   for(let j=0;j<repeticoes;j++){
     if(await window.barreira(j,hashes.at(-1)===alvo))break;
     if(cadencia)await new Promise(ok=>setTimeout(ok,(j*7+window.ordemDaPagina*13)%23));
     let desenho;
     for(let i=inicio;i<=indice;i++)desenho=f.cenas[i](desenho);
+    if(largada)window.testeDoEditor.desenho=desenho;
     ctx.drawImage(tela,0,0);
     const bytes=ctx.getImageData(0,0,tela.width,tela.height).data;
     const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes.buffer)).toHex();
@@ -99,7 +101,7 @@ async function compararImagem({tomar,emitir}){
     const estadoSHA256=createHash("sha256").update(JSON.stringify(fita.map(q=>q.estado))).digest("hex");
     assert.equal(estadoSHA256,cfg.estado);
     const {entradas,hashes,anteriores}=fita.sonda;
-    for(let i=cfg.previa?3:cfg.inicio;i<=cfg.indice;i=i===3?cfg.inicio:i+1){
+    for(let i=cfg.previa?3:cfg.inicio;i<=cfg.indice;i=cfg.previa&&i===3?cfg.inicio:i+1){
       const {camera,passo,fracao,agora}=entradas[i];
       const q=JSON.parse(fita[i].estado);
       assert.deepEqual([camera.x,camera.y,camera.zoom],q.cameraPintada);
@@ -108,7 +110,13 @@ async function compararImagem({tomar,emitir}){
     const original=fita[cfg.indice].hash;
     if(hashes.includes(cfg.alvo)||original===cfg.alvo)conferir(cfg.alvo,true);
     if(cfg.imediata)conferir(hashes[0],true);
-    emitir({tipo:"repintura",cfg,estadoSHA256,original,entradas,hashes,anteriores});
+    if(cfg.largada)for(let i=1;i<=3;i++){
+      const {camera,passo,fracao,agora}=entradas[i], q=JSON.parse(fita[i].estado);
+      assert.deepEqual([camera.x,camera.y,camera.zoom,passo,fracao,agora],[...q.cameraPintada,q.passo,q.fracao,q.agora]);
+      if(cfg.largada[i]===fita[i].hash)conferir(fita[i].hash,true);
+    }
+    emitir({tipo:"repintura",cfg,estadoSHA256,original,entradas,hashes,anteriores,
+      porteira:cfg.largada?fita.slice(0,4).map(q=>q.hash):undefined});
   }
 }`);
 trocar('          if (usarWorker && modo === "prova"', `          if(arquivo==="desenho.js") {
@@ -129,6 +137,8 @@ writeFileSync(v+"/f/repintar.mjs",s);
 const pagina=readFileSync(v+"/f/pagina-f85.mjs","utf8");
 writeFileSync(v+"/f/pagina-repintura.mjs",
   pagina.replace('if (porteira) return {quadros,cortes,','if(window.repetirPorteira)await window.repetirPorteira();\n  if (porteira) return {quadros,cortes,')
+    .replace('if (normal) {\n  for (let i = 0; i < 3; i++) await quadro("porteira", 70);',
+      'if (normal) {\n  for (let i = 0; i < 3; i++) { await quadro("porteira", 70); if(window.quadroAlvo===quadros.length)window.sondaImediata=await window.repetirAgora(); }')
     .replace('await quadro("turbo de perto", 17.125);', '$&\n      if(window.quadroAlvo===quadros.length)window.sondaImediata=await window.repetirAgora();'));
 let perfil=readFileSync(v+"/r/perfil.sh","utf8").replace("programa=provar","programa=repintar").split("\n").filter(l=>!l.includes("oportunidade.sh")).join("\n");
 writeFileSync(v+"/r/repintar.sh",perfil);

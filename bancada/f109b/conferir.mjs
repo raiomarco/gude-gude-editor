@@ -20,10 +20,11 @@ const tabela=["serie\tcaso\tquadro\tsha256\tbase\ttomadas\tcandidatas"];
 const totais={}, exclusivas=[], ausentes=[];
 const repinturas=[], pasta="imagem/repinturas";
 const arquivos=existsSync(pasta)?readdirSync(pasta):[];
-function repintar(serie,k,i,h,estado,ambiente){
+function repintar(serie,k,i,h,estado,ambiente,alvos){
   const prefixo=[serie,k,i,h.slice(0,12)].join("_")+"_";
+  const primeira=[serie,k,1,alvos[1].slice(0,12)].join("_")+"_6.jsonl.gz";
   let acertos=0,total=0,originais=0,fitasCompletas=0;
-  for(const arq of arquivos.filter(a=>a.startsWith(prefixo)&&a.endsWith(".jsonl.gz"))){
+  for(const arq of arquivos.filter(a=>(a.startsWith(prefixo)&&a.endsWith(".jsonl.gz"))||(i>1&&i<=3&&a===primeira))){
     const linhas=gunzipSync(readFileSync(pasta+"/"+arq)).toString().trim().split("\n").map(JSON.parse);
     for(const campo of ["renderer","base","canvas","raster","chromium"])assert.equal(linhas[0][campo],ambiente[campo]);
     const fitas=linhas.filter(x=>x.tipo==="fita");
@@ -32,7 +33,20 @@ function repintar(serie,k,i,h,estado,ambiente){
     assert.equal(fitas.length,3);
     for(const f of fitas)assert(f.id==="base"&&!f.worker&&f.caso.nome===k);
     for(const q of trio){
-      assert(q.caso.nome===k&&q.cfg.indice===i&&q.cfg.alvo===h&&q.cfg.estado===estado&&q.estadoSHA256===estado);
+      assert(q.caso.nome===k&&q.cfg.estado===estado&&q.estadoSHA256===estado);
+      if(q.cfg.largada){
+        assert.equal(q.cfg.indice,1);
+        assert.equal(q.cfg.largada[i],h);
+        assert.equal(q.cfg.alvo,alvos[1]);
+        assert.equal(q.porteira.length,4);
+        if(i>1){
+          const {camera}=q.entradas[i];
+          assert.deepEqual([camera.x,camera.y,camera.zoom],fitas[0].cameras[i-1]);
+          fitasCompletas++;
+          if(q.porteira[i]===h)originais++;
+          continue;
+        }
+      }else assert(q.cfg.indice===i&&q.cfg.alvo===h);
       assert.equal(q.hashes.length,trio[0].hashes.length);
       assert(q.hashes.length>0&&q.hashes.length<=q.cfg.repeticoes);
       for(let j=q.cfg.inicio;j<=i;j++){
@@ -52,7 +66,7 @@ function repintar(serie,k,i,h,estado,ambiente){
       if(q.original===h)originais++;
     }
   }
-  if(total)repinturas.push([serie,k,i,h,acertos,total,originais,fitasCompletas]);
+  if(fitasCompletas)repinturas.push([serie,k,i,h,acertos,total,originais,fitasCompletas]);
   return acertos+originais;
 }
 let series=0, controles=0, lotes=0;
@@ -130,7 +144,7 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
       for(const i of am[j].ausentes)ausentes.push([serie,k,i,q.nome,am[j].quadrosB[i],cc.slice(inicio).filter(c=>c.hashes[i]===am[j].quadrosB[i]).length]);
       for(const i of q.rgba){
         const h=am[j].quadrosB[i];
-        if(!repintar(serie,k,i,h,q.estadoSHA256,ambiente))exclusivas.push([serie,k,i,q.nome,h]);
+        if(!repintar(serie,k,i,h,q.estadoSHA256,ambiente,am[j].quadrosB))exclusivas.push([serie,k,i,q.nome,h]);
       }
     }
     for(let i=0;i<quadros;i++){

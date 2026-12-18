@@ -12,20 +12,21 @@ for(const arq of readdirSync(pasta).filter(x=>x.startsWith("f73-rtx")&&x.endsWit
   for(const q of linhas.filter(q=>q.tipo==="prova"&&q.rgba.length)){
     const am=linhas.find(x=>x.tipo==="amostra"&&x.caso.nome===q.caso.nome&&x.nome===q.nome);
     for(const indice of q.rgba){
-      if(indice<=q.quadros-13)continue;
+      if(indice<=q.quadros-13&&indice!==1)continue;
       const alvo=am.quadrosB[indice];
       const base=saida+"/"+serie+"_"+q.caso.nome+"_"+indice+"_"+alvo.slice(0,12);
       const porteira=am.ausentes.includes(3)&&!q.caso.queda;
       const inicioZoom=indice-(indice-(q.quadros-12))%4;
       const planos=[indice,q.quadros-12,indice];
       if(porteira||inicioZoom!==indice)planos.push(porteira&&indice===72?69:inicioZoom);
-      const etapas=[...planos.entries(),[4,indice]];
+      const etapas=indice===1?[[6,1]]:[...planos.entries(),[4,indice]];
       if(alvo.startsWith("37e7b21c"))etapas.push([5,indice]);
       for(const [j,inicio] of etapas){
         const caminho=base+"_"+j+".jsonl.gz";
         if(!existsSync(caminho)){
           if(loadavg()[0]>60)process.exit(0);
-          const cfg={alvo,indice,inicio,repeticoes:[450,600,1800,800,2400,3600][j],estado:q.estadoSHA256};
+          const cfg={alvo,indice,inicio,repeticoes:[450,600,1800,800,2400,3600,1800][j],estado:q.estadoSHA256};
+          if(j===6){cfg.imediata=true;cfg.largada=am.quadrosB.slice(0,4);}
           if(j===5)cfg.cadencia=true;
           if(j===4)cfg.imediata=true;
           if(j===3&&porteira)cfg.previa=am.quadrosB[3];
