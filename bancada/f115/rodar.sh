@@ -23,6 +23,7 @@ echo "$sha" > "$t/visual/opt.sha"
 echo "$sha" > "$t/visual/opt.worker"
 export LADO=opt FORMATO=trio
 python3 -I "$f/f114b-preparar.py" "$t" "$lote" 3
+if [[ ${SONDA:-0} = 1 ]]; then python3 -I "$t/$lote-scripts/sonda.py" "$t/$lote/controles.py"; fi
 for k in 1 2; do
   while ! awk '{exit ($1>60)}' /proc/loadavg; do sleep 15; done
   registro

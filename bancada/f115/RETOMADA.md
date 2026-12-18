@@ -22,3 +22,16 @@ bash bancada/f115/lancar.sh "$t" sem 0 600 cea94e1
 ```
 
 Próximo passo previsto: comparar um híbrido com desenho.js de d0b95ec e Worker ativo. raster.js não existe na base e continua necessário para os imports de externo.js. Examinar separadamente a limpeza no passo zero condicionada a teste.motor, introduzida antes da F113. Os quadros sob investigação vêm da fase de turbos com a simulação pausada. Sem conclusão sobre o mecanismo até agora.
+
+### Diagnóstico inicial, 22h11
+
+A tomada 53 sem Worker tem uma variante adicional 6cbe6a0f no índice 69 e a 54 tem bf34085a, já vista na base. O verificador parcial confirmou o estado e as câmeras dos primeiros 93 controles contra as duas séries da F113. Acompanhar a unidade acima. Só arquivar com os dois DPRs completos via `bash bancada/f115/arquivar.sh "$t" sem`.
+
+A abertura conta como índice zero, fora do vetor de câmeras 3D. Nos índices 69 e 72 as câmeras são [2637,7955; −1611,0625; 0,13] e [2637,7955; 9988,9375; 0,04]. Projetar os centros dos pixels alterados para o mundo coloca os 298 + 1 + 119 dentro de x de −6 a 7670 e y de 188 a 7083, compatível com um ladrilho de 8192 com a margem de cópia. O 4cff04e3 contém 312 canais diferentes de 8ca30014, todos também em 3c037cf8, que tem mais 15. O único canal diferente de 0af777b5 aparece também em e49b61a2. Nos trios da F113 e da F114 cada ocorrência do par alvo em DPR 1 coincide com outra página produzindo o par 3c037cf8/e49b61a2. O 6544104c coincide com outra página produzindo 5a2f4de9 nas duas campanhas. Investigar composição concorrente. O roteiro desliga motor.adiantar() na prova e o tempo de avanço é zero na pausa.
+
+Híbridos reproduzíveis com índice temporário, sem criar branches de produto. Desenho original com Worker em 21625f2f9b5aa6aafc0f1f5bcf71d60f37d5c7e6. Externo original sem Worker em f7048de3ff730578ed51ba2995c95ce909331218. A sonda anota nascimento e cópias no desenho, mas só lê o RGBA das fontes depois do último quadro da fita. Ainda sem execução no navegador.
+
+```bash
+h=$(bash bancada/f115/hibrido.sh "$t" desenho)
+SONDA=1 bash bancada/f115/lancar.sh "$t" desenho 1 300 "$h"
+```
