@@ -30,3 +30,5 @@ for grupo in f r5; do
   sed -i 's/let trio=false;/let trio=false, tamanho, referencia;/;s/function novaCena() {/function novaCena(n, inicial) { tamanho=n; referencia=inicial;/;s/fila.length===3/fila.length===tamanho/;s/q.resolve(!iguais)/q.resolve(!iguais || (referencia \&\& hash!==referencia[i]))/;s/90000/180000/' "$v/$grupo/captura.mjs"
   node --check "$v/$grupo/provar.mjs"
 done
+sed -i '/^cd "\$t\/aud"/a bash "$PWD/bancada/f109b/oportunidade.sh" "${t%/visual}" "$PWD/bancada/f109b"' "$v/r/perfil.sh"
+node "$a/porteira.mjs" "$v"

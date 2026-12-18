@@ -1,0 +1,10 @@
+#!/usr/bin/bash
+# Entre perfis, aproveite a vaga já registrada pela unidade de imagem.
+set -euo pipefail
+t=$1 a=$2
+if [[ ! -e $t/software.ok ]] && awk '{exit $1>=10}' /proc/loadavg; then
+  rc=0
+  bash "$a/ganho.sh" "$t" "$a" >> "$t/ganho.log" 2>&1 || rc=$?
+  printf '%s\tganho\t%s\n' "$(date -Is)" "$rc" >> "$t/visual/e/etapas.tsv"
+  if [[ $rc != 0 && $rc != 3 ]]; then tail "$t/ganho.log" >&2; exit "$rc"; fi
+fi

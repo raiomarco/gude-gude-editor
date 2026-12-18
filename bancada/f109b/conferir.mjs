@@ -55,6 +55,9 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
     const extra=cc.length>5;
     if(extra)lotes++;
     const inicio=cc.length-(extra?300:0);
+    const [lote]=filtrar("lote");
+    assert.equal(filtrar("lote").length,extra?1:0);
+    if(extra)assert(lote.paginas===3&&lote.quantidade===300&&lote.primeira===inicio+1);
     assert.equal(extra,am.some(q=>q.ausentes.length>0));
     assert.equal(inicio,cc[0].hashes.some((h,i)=>cc[1].hashes[i]!==h)?5:2);
     if(grupo!=="r5"){
@@ -62,17 +65,19 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
       for(const q of f){
         assert.equal(q.caso.dpr,dpr);
         assert.equal(q.worker,q.id!=="base"&&!!worker);
-        assert.equal(q.cameras.length,quadros-1);
+        assert.equal(q.cameras.length,q.porteira?3:quadros-1);
         assert(q.cameras.every(cam=>cam.length===3&&cam.every(Number.isFinite)));
-        assert.deepEqual(q.cameras,f[0].cameras);
+        assert.deepEqual(q.cameras,f[0].cameras.slice(0,q.cameras.length));
+        if(q.porteira){assert(lote.porteira&&q.id==="base"&&!q.cortes.length);continue;}
         assert.deepEqual(q.cortes,f[0].cortes);
         assert.equal(q.cortes.length,grupo==="cortes"?6:q.caso.queda?4:0);
       }
     }else assert.equal(k,"arena/"+custo);
     for(const [j,q] of cc.entries()){
       assert.equal(q.tomada,j+1);
-      assert.equal(q.hashes.length,quadros);
-      assert.equal(q.estadoSHA256,cc[0].estadoSHA256);
+      const curto=lote?.porteira&&j>=inicio;
+      assert.equal(q.hashes.length,curto?4:quadros);
+      assert.equal(q.estadoSHA256,curto?lote.estadoPrefixo:cc[0].estadoSHA256);
     }
     for(const [j,q] of pp.entries()){
       assert.equal(q.custo,custo);
@@ -88,10 +93,11 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
       for(const i of q.rgba)exclusivas.push([serie,k,i,q.nome,am[j].quadrosB[i]]);
     }
     for(let i=0;i<quadros;i++){
-      const hashes=new Set([...cc.map(q=>q.hashes[i]),...am.map(q=>q.quadrosB[i])]);
+      const base=cc.filter(q=>q.hashes.length>i);
+      const hashes=new Set([...base.map(q=>q.hashes[i]),...am.map(q=>q.quadrosB[i])]);
       for(const h of hashes){
         assert.match(h,/^[a-f0-9]{64}$/);
-        if(hashes.size>1)tabela.push([serie,k,i,h,cc.filter(q=>q.hashes[i]===h).length,cc.length,am.filter(q=>q.quadrosB[i]===h).map(q=>q.nome).join(",")].join("\t"));
+        if(hashes.size>1)tabela.push([serie,k,i,h,base.filter(q=>q.hashes[i]===h).length,base.length,am.filter(q=>q.quadrosB[i]===h).map(q=>q.nome).join(",")].join("\t"));
       }
     }
   }
