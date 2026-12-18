@@ -8,3 +8,6 @@ if [[ ! -e $t/software.ok ]] && awk '{exit $1>=10}' /proc/loadavg; then
   printf '%s\tganho\t%s\n' "$(date -Is)" "$rc" >> "$t/visual/e/etapas.tsv"
   if [[ $rc != 0 && $rc != 3 ]]; then tail "$t/ganho.log" >&2; exit "$rc"; fi
 fi
+if [[ ! -e $t/falha-repintura ]]; then
+  node "$a/repinturas.mjs" "$t" "$a" >> "$t/repinturas.log" 2>&1 || touch "$t/falha-repintura"
+fi

@@ -32,3 +32,4 @@ for grupo in f r5; do
 done
 sed -i '/^cd "\$t\/aud"/a bash "$PWD/bancada/f109b/oportunidade.sh" "${t%/visual}" "$PWD/bancada/f109b"' "$v/r/perfil.sh"
 node "$a/porteira.mjs" "$v"
+node "$a/repintar.mjs" "$v"

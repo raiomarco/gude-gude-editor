@@ -1,0 +1,39 @@
+import {readFileSync,existsSync,readdirSync,writeFileSync,mkdirSync,appendFileSync} from "node:fs";
+import {spawnSync} from "node:child_process";
+import {gunzipSync,gzipSync} from "node:zlib";
+import {loadavg} from "node:os";
+const [t,a]=process.argv.slice(2);
+const v=t+"/visual", pasta=a+"/dados/imagem", saida=pasta+"/repinturas";
+mkdirSync(saida,{recursive:true});
+const ler=p=>gunzipSync(readFileSync(p)).toString().trim().split("\n").map(JSON.parse);
+for(const arq of readdirSync(pasta).filter(x=>x.startsWith("f73-rtx")&&x.endsWith(".gz"))){
+  const serie=arq.split(".")[0], [grupo,perfil,dpr,custo,worker]=serie.split("-");
+  const linhas=ler(pasta+"/"+arq);
+  for(const q of linhas.filter(q=>q.tipo==="prova"&&q.rgba.length)){
+    const am=linhas.find(x=>x.tipo==="amostra"&&x.caso.nome===q.caso.nome&&x.nome===q.nome);
+    for(const indice of q.rgba){
+      if(indice<=q.quadros-13)continue;
+      const alvo=am.quadrosB[indice];
+      const base=saida+"/"+serie+"_"+q.caso.nome+"_"+indice+"_"+alvo.slice(0,12);
+      for(const [j,inicio] of [indice,q.quadros-12,indice].entries()){
+        const caminho=base+"_"+j+".jsonl.gz";
+        if(!existsSync(caminho)){
+          if(loadavg()[0]>60)process.exit(0);
+          const cfg={alvo,indice,inicio,repeticoes:[450,600,1800][j],estado:q.estadoSHA256};
+          appendFileSync(t+"/repinturas.log",JSON.stringify({data:new Date(),serie,caso:q.caso.nome,cfg})+"\n");
+          const r=spawnSync("bash",[v+"/r/repintar.sh",v,grupo,perfil,dpr,custo,worker.slice(1),"^"+q.caso.nome+"$"],{
+            cwd:v,encoding:"utf8",maxBuffer:10000000,env:{...process.env,ALVOS:"recorte",F109_REPETIR:JSON.stringify(cfg),R8_RETOMAR:""}});
+          if(r.status!==0){
+            appendFileSync(t+"/repinturas.log",r.stderr+"\n"+r.stdout.slice(-2000)+"\n");
+            writeFileSync(t+"/falha-repintura","Ver repinturas.log");
+            process.exit(1);
+          }
+          writeFileSync(caminho,gzipSync(r.stdout));
+        }
+        const trios=ler(caminho).filter(q=>q.tipo==="repintura");
+        if(trios.length!==3)throw Error("Trio incompleto");
+        if(trios.some(x=>x.original===alvo||x.hashes.includes(alvo)))break;
+      }
+    }
+  }
+}
