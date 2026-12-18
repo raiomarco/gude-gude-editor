@@ -60,3 +60,9 @@ A unidade sem continuou ativa durante a interrupção. DPR 1 fechado, 1/600 em c
 Desenho da base, DPR 1, 0/300 em ambos e só a moda. O DPR 2 ainda está em curso. O ladrilho -4|0|0 é criado no 72 em DPR 2 e tem o mesmo SHA-256 modal do DPR 1, 650238db. Para o hash de tela 365fd5d0 o ladrilho muda para 12a9210c. A outra página do trio que produz 5a2f4de9 muda outro ladrilho, -4|-1|1.
 
 Há uma espera leve (PID em "$t/fila-desenho/pid") que só lança externo após o fim normal de desenho. Verificar o PID, os arquivos de log, systemd e a carga antes de retomar. O segundo híbrido usa externo.js da base e desenho otimizado, com sonda, w0, 300 por DPR. Arquivar os completos. O teste piso de 0723b3ff troca apenas o uso de Path2D pelo caminho corrente no raster acelerado da publicada. Ainda não rodou. O roteiro repetir.py é uma sonda opcional de repintura depois da fita que não conta como tomada independente.
+
+### Híbrido desenho concluído, 00h14min28
+
+Arquivado em dados/desenho. Sem Worker, desenho de d0b95ec e resto de cea94e1. Zero em 300 por alvo. DPR 1 com 300 imagens comuns em cada índice. DPR 2 com 292 comuns e 8 outras, incluindo fbadc2d8 e 8dfeba9f, também vistas na F114 na otimizada. A sonda está em dados/fontes.tsv e os RGBA dos ladrilhos de coordenadas 0,0 estão em dados/desenho/rgba. Não atribuir o resultado de um evento raro só à ausência em 300.
+
+A espera leve encerrou e externo iniciou às 00h14min31 com load1 21,76 e 2.525 MHz. Viável com w0. A próxima sonda é uma repetição diagnóstica na base, fora da contagem das provas. Confere o quadro com o ladrilho antigo, depois repinta apenas -4|0|0. Lote repbase. Verificar a fila em "$t/fila-externo/pid".
