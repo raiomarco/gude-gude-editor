@@ -44,3 +44,7 @@ SONDA=1 bash bancada/f115/lancar.sh "$t" desenho 1 300 "$h"
 h=$(bash bancada/f115/hibrido.sh "$t" desenho)
 SONDA=1 bash bancada/f115/lancar.sh "$t" desenho 0 300 "$h"
 ```
+
+### Retomada, 23h11
+
+A unidade sem continuou ativa durante a interrupção. DPR 1 fechado, 1/600 em cada índice, ambos na 470. **DPR 2 também reproduz 6544104c sem Worker**, na tomada 185 (load1 10,45 e 2.673 MHz). A 184 do mesmo trio produziu 5a2f4de9 e a 186, a moda. Validado byte a byte e contra as duas referências de estado e câmeras. Aguardando fechar as 600 de DPR 2. O ensaio seguinte será desenho com w0.
