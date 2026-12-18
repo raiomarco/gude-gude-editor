@@ -42,3 +42,5 @@ A unidade gude-f109b-imagem começou pela arena. Usa as árvores da coluna 2 de 
 Às 13h, as quatro séries RTX DPR 1 estão gravadas. No último perfil (9 ms, com Worker) ficaram nove ocorrências após os trios, seis delas nos índices 1 a 3 de Cima4 ainda antes da largada. A sonda adicional repete a chamada 1 completa, sempre com o passo e o relógio originais, e acompanha também 2 e 3 no restante da fita da base. Há um alvo anterior no pouso ainda sem reprodução.
 
 Às 13h10 a coleta de ganho terminou, com 144 trios válidos e cinco interrompidos. A análise está em GANHO.md. A série anterior à F73 em software executa as repinturas da RTX. O ganho não precisa ser reiniciado.
+
+18/12 13h55 · 36/48 séries. Por candidata, 6680 comparações F73, 4.512 de cortes e 912 de arena. 16 lotes de 300 controles. 9 ocorrências ainda sem reprodução. 144 trios válidos de ganho.
