@@ -110,25 +110,28 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
     const [lote]=filtrar("lote");
     assert.equal(filtrar("lote").length,extra?1:0);
     if(extra)assert(lote.paginas===3&&lote.quantidade===300&&lote.primeira===inicio+1);
-    const complemento=pasta+"/"+serie+"_"+k+"_entradas.jsonl.gz";
     const novas=[];
-    if(existsSync(complemento)){
+    for(const completa of [false,true]){
+      const complemento=pasta+"/"+serie+"_"+k+(completa?"_completas":"_entradas")+".jsonl.gz";
+      if(!existsSync(complemento))continue;
       const dados=gunzipSync(readFileSync(complemento)).toString().trim().split("\n").map(JSON.parse);
       for(const campo of ["renderer","base","canvas","raster","chromium"])assert.equal(dados[0][campo],ambiente[campo]);
       const fitas=dados.filter(x=>x.tipo==="fita");
       assert.equal(fitas.length,300);
       for(const q of fitas){
-        assert(q.id==="base"&&!q.worker&&q.porteira&&q.caso.nome===k&&q.custo===custo);
-        assert.deepEqual(q.cameras,f[0].cameras.slice(0,3));
+        assert(q.id==="base"&&!q.worker&&q.porteira===!completa&&q.caso.nome===k&&q.custo===custo);
+        assert.deepEqual(q.cameras,completa?f[0].cameras:f[0].cameras.slice(0,3));
+        assert.deepEqual(q.cortes,completa?f[0].cortes:[]);
       }
-      for(const q of dados.filter(x=>x.tipo==="entrada")){
-        assert.equal(q.trio,Math.floor(novas.length/3));
-        assert.equal(q.hashes.length,4);
-        assert.equal(q.estadoSHA256,lote.estadoPrefixo);
+      const tomadas=dados.filter(x=>x.tipo==="entrada");
+      assert.equal(tomadas.length,300);
+      for(const [j,q] of tomadas.entries()){
+        assert.equal(q.trio,Math.floor(j/3));
+        assert.equal(q.hashes.length,completa?quadros:4);
+        assert.equal(q.estadoSHA256,completa?cc[0].estadoSHA256:lote.estadoPrefixo);
         novas.push(q);
       }
-      assert.equal(novas.length,300);
-      controles+=novas.length;
+      controles+=tomadas.length;
       lotes++;
     }
     assert.equal(extra,am.some(q=>q.ausentes.length>0));
@@ -166,7 +169,8 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
       for(const i of q.rgba){
         const h=am[j].quadrosB[i];
         const vezes=novas.filter(x=>x.hashes[i]===h).length;
-        if(novas.length&&i<=3)entradas.push([serie,k,i,h,vezes,novas.length]);
+        const n=novas.filter(x=>x.hashes.length>i).length;
+        if(n)entradas.push([serie,k,i,h,vezes,n]);
         if(!repintar(serie,k,i,h,q.estadoSHA256,ambiente,am[j].quadrosB)&&!vezes)exclusivas.push([serie,k,i,q.nome,h]);
       }
     }

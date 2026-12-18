@@ -11,16 +11,20 @@ for(const arq of readdirSync(pasta).filter(x=>x.startsWith("f73-rtx")&&x.endsWit
   const linhas=ler(pasta+"/"+arq);
   for(const q of linhas.filter(q=>q.tipo==="prova"&&q.rgba.length)){
     const am=linhas.find(x=>x.tipo==="amostra"&&x.caso.nome===q.caso.nome&&x.nome===q.nome);
-    if(q.rgba.some(i=>i<=3)){
-      const caminho=saida+"/"+serie+"_"+q.caso.nome+"_entradas.jsonl.gz";
+    for(const completa of [false,true]){
+      const precisa=q.rgba.some(i=>completa
+        ? (i>3&&i<=q.quadros-13)||/^(776791fe|79594145)/.test(am.quadrosB[i])
+        : i<=3);
+      if(!precisa)continue;
+      const caminho=saida+"/"+serie+"_"+q.caso.nome+(completa?"_completas":"_entradas")+".jsonl.gz";
       if(!existsSync(caminho)){
         if(loadavg()[0]>60)process.exit(0);
         const caso=linhas.filter(x=>x.caso?.nome===q.caso.nome);
-        const cfg={estado:caso.find(x=>x.tipo==="lote").estadoPrefixo,
-          inicial:caso.find(x=>x.tipo==="controle").hashes.slice(0,4)};
-        appendFileSync(t+"/repinturas.log",JSON.stringify({data:new Date(),serie,caso:q.caso.nome,entradas:300})+"\n");
+        const cfg={completa,estado:completa?q.estadoSHA256:caso.find(x=>x.tipo==="lote").estadoPrefixo,
+          inicial:caso.find(x=>x.tipo==="controle").hashes.slice(0,completa?q.quadros:4)};
+        appendFileSync(t+"/repinturas.log",JSON.stringify({data:new Date(),serie,caso:q.caso.nome,entradas:300,completa})+"\n");
         const r=spawnSync("bash",[v+"/r/entradas.sh",v,grupo,perfil,dpr,custo,worker.slice(1),"^"+q.caso.nome+"$"],{
-          cwd:v,encoding:"utf8",maxBuffer:10000000,env:{...process.env,ALVOS:"recorte",F109_ENTRADA:JSON.stringify(cfg),R8_RETOMAR:""}});
+          cwd:v,encoding:"utf8",maxBuffer:30000000,env:{...process.env,ALVOS:"recorte",F109_ENTRADA:JSON.stringify(cfg),R8_RETOMAR:""}});
         if(r.status!==0)throw Error(r.stderr+"\n"+r.stdout.slice(-2000));
         writeFileSync(caminho,gzipSync(r.stdout));
       }

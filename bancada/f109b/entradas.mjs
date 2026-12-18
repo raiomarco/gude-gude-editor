@@ -1,4 +1,5 @@
-// No perfil original da F73, abre 100 trios adicionais até a porteira.
+// No perfil original da F73, abre 100 trios adicionais até a porteira
+// ou até o fim, se a divergência for posterior à largada.
 // O atraso real antes de entrar na fita não avança o relógio do desenho.
 import {readFileSync,writeFileSync} from "node:fs";
 import assert from "node:assert/strict";
@@ -15,7 +16,7 @@ let ordem=0;
 async function compararImagem({tomar,emitir}){
   for(let j=0;j<100;j++){
     novaCena(3,cfg.inicial);
-    const fitas=await Promise.all(Array.from({length:3},()=>tomar("base",true)));
+    const fitas=await Promise.all(Array.from({length:3},()=>tomar("base",!cfg.completa)));
     finalizarTrio();
     for(const fita of fitas){
       const hashes=fita.map(q=>q.hash);
