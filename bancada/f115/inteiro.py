@@ -67,3 +67,16 @@ js.write_text(js.read_text().replace('emitir({tipo:"controle",','''const unicos=
       }
       for(const h of unicos) conferir(h,true);
       emitir({tipo:"controle",'''))
+
+# Na busca adicional a barreira pós-fita termina o lote no primeiro acerto.
+# As 76 barreiras da fita e a tomada original não usam o sinal de parada.
+if len(sys.argv)>3 and sys.argv[3]=='1':
+    trocar("await window.compararPixels('f115-quadro-'+i);", """const ant=repeticoes.at(-1)?.hashes ?? [];
+        const achou=dpr===1 ? ant[0]?.startsWith('4cff04e3') && ant[3]?.startsWith('0af777b5') : ant[0]?.startsWith('6544104c');
+        if(await window.compararPixels(achou?'f115-fim':'f115-continua')) break;""")
+    p.write_text(s)
+    gerador=p.with_name('controles.py')
+    original=gerador.read_text()
+    alvo='q.resolve(!iguais || gravar.has(hash) || hash!==inicial[i])'
+    assert original.count(alvo)==1
+    gerador.write_text(original.replace(alvo,'q.resolve(hash.startsWith("f115-") ? fila.some(x=>x.hash==="f115-fim") : (!iguais || gravar.has(hash) || hash!==inicial[i]))'))

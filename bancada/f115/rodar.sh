@@ -28,8 +28,8 @@ if [[ ${REPETIR:-0} != 0 ]]; then python3 -I "$t/$lote-scripts/repetir.py" "$t/$
 if [[ ${BARREIRA:-0} != 0 ]]; then python3 -I "$t/$lote-scripts/barreira.py" "$t/$lote/sonda.mjs" "$BARREIRA"; fi
 if [[ ${TROCAR:-0} = 1 ]]; then python3 -I "$t/$lote-scripts/trocar.py" "$t/$lote/sonda.mjs"; fi
 if [[ ${VIZINHO:-0} = 1 ]]; then python3 -I "$t/$lote-scripts/vizinho.py" "$t/$lote/sonda.mjs"; fi
-if [[ ${INTEIRO:-0} != 0 ]]; then python3 -I "$t/$lote-scripts/inteiro.py" "$t/$lote/sonda.mjs" "$INTEIRO"; fi
-for k in 1 2; do
+if [[ ${INTEIRO:-0} != 0 ]]; then python3 -I "$t/$lote-scripts/inteiro.py" "$t/$lote/sonda.mjs" "$INTEIRO" "${PARAR:-0}"; fi
+for k in ${DPRS:-1 2}; do
   while ! awk '{exit ($1>60)}' /proc/loadavg; do sleep 15; done
   registro
   python3 -I "$t/$lote/controles.py" "$t/visual" "f73-rtx-$k-2-w$w" "tudo-caro-normal-$k-911x697" 72 "$total" 0
