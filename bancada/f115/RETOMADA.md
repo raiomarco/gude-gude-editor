@@ -35,3 +35,12 @@ Híbridos reproduzíveis com índice temporário, sem criar branches de produto.
 h=$(bash bancada/f115/hibrido.sh "$t" desenho)
 SONDA=1 bash bancada/f115/lancar.sh "$t" desenho 1 300 "$h"
 ```
+
+### Primeiro resultado, 22h38
+
+**O Worker não é necessário no DPR 1.** No lote sem, a tomada 470 de cea94e1 reproduziu 4cff04e3 e 0af777b5 byte a byte. As câmeras e o estado coincidem com w0 e w1. A 469 fez 3c037cf8 e e49b61a2 e a 471 voltou à moda nos dois índices. Load1 de 18,53 e média de 3.000 MHz na 470. A unidade continua até 600 em cada DPR. Por este resultado, usar Worker 0 no primeiro híbrido com desenho da base, mantendo o resto de cea94e1.
+
+```bash
+h=$(bash bancada/f115/hibrido.sh "$t" desenho)
+SONDA=1 bash bancada/f115/lancar.sh "$t" desenho 0 300 "$h"
+```
