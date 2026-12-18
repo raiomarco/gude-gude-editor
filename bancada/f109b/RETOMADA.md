@@ -40,3 +40,5 @@ A unidade gude-f109b-imagem começou pela arena. Usa as árvores da coluna 2 de 
 Às 11h36, o caso do canhão d2c9c98a passou em 4.092 repinturas, o do pouso 96d8e82e em 936. Resta 37e7b21c no primeiro perfil, ausente em 18.150 repinturas. Comparado à variante mais frequente c7698df5, há 83 canais diferentes em [1447,1] até [1567,81], máximo de um nível de RGB e mesmo alfa. Para esse caso o roteiro tenta um último trio variando somente a espera externa após a barreira. A hora de desenho continua fixa.
 
 Às 13h, as quatro séries RTX DPR 1 estão gravadas. No último perfil (9 ms, com Worker) ficaram nove ocorrências após os trios, seis delas nos índices 1 a 3 de Cima4 ainda antes da largada. A sonda adicional repete a chamada 1 completa, sempre com o passo e o relógio originais, e acompanha também 2 e 3 no restante da fita da base. Há um alvo anterior no pouso ainda sem reprodução.
+
+Às 13h10 a coleta de ganho terminou, com 144 trios válidos e cinco interrompidos. A análise está em GANHO.md. A série anterior à F73 em software executa as repinturas da RTX. O ganho não precisa ser reiniciado.

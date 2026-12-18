@@ -1,0 +1,12 @@
+{
+  perfil: 'rtx',
+  trios: 72,
+  load: [ 4.11, 9.31 ],
+  MHz: [ 671.278, 5100 ]
+}
+{
+  perfil: 'software',
+  trios: 72,
+  load: [ 1.12, 8.76 ],
+  MHz: [ 796.699, 5574.41 ]
+}
