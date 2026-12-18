@@ -1,4 +1,5 @@
 # F115 · Tudo Caro, RTX, 911×697, custo de 2 ms
+**Encerrada em 18/12.** A base repetiu os três alvos na sonda de desenho inteiro. Leia [o resultado](README.md) e a última seção. As instruções de monitoramento abaixo são o histórico da execução.
 
 Investigação da publicada cea94e1. Sem publicação. Auditoria sobre origin/bancada 919bee57. Referências da F113 86ca243 e da F114 687614e. Alvos de DPR 1 nos índices 69 e 72 (4cff04e3 e 0af777b5) e de DPR 2 no 72 (6544104c). No DPR 1 ambos vieram da mesma tomada na F114. Uma ausência em 600 tomadas, por si só, não prova causalidade.
 
@@ -98,3 +99,9 @@ A sonda inteiro vai além. Chama desenharQuadro da v2.97 inteira, inclusive sele
 O lote inteiro passou a conferência de estado e câmera das fitas e de controle pós-fita, com 600 repetições por página de cada trio. Em 1.800 repinturas por DPR, o par no índice 69 seguido de 72 e o alvo de DPR 2 não saíram. No DPR 2 a base gerou bb364a91 na repetição 409, novamente com eeaf556e em outra página. Não se somam essas repinturas a uma estatística de navegações completas.
 
 A unidade gude-f115-busca iniciou às 01h27min00, load1 11,55, 2.458 MHz. Mantém a sonda inteiro e para por DPR quando uma das páginas acertar o par ou o alvo, até 2.400 repetições por página. Para reconstituir: PARAR=1 INTEIRO=2400 SONDA=1 bash bancada/f115/lancar.sh "$t" busca 0 3 d0b95ec. O mecanismo de parada vale apenas após o término da fita original. Arquivar com arquivar-sondas.sh "$t" busca.
+
+### Resultado final, 18/12
+
+Busca terminou às 01h35min06. A v2.97 d0b95ec, desenho inteiro em estado pausado sem Worker, reproduziu os três RGBA exatos, sem troca de fontes. O par de DPR 1 saiu na página 2 da repetição 676 com o ladrilho bb364a91. Houve 2.028 repinturas de 69 e 28 continuações até 72. O de DPR 2 saiu na página 2 da repetição 1.614 com f27314c2, em 4.842 repinturas. Parada no primeiro acerto de cada DPR. O verificador de arquivos passou às 01h38min58, unidade de conferência iniciada com load1 4,84 e 1.797 MHz. As contagens não são de novas navegações da F73.
+
+Sem alteração no produto ou no Pages. Manter a publicada. A -c fica dispensada. A liderança decide a aceitação da repintura pós-fita na prova da -b. A hipótese de restringir o cache de caminhos foi descartada, pois a base usa o caminho corrente e reproduz os alvos.
