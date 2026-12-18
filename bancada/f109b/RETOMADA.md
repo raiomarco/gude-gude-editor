@@ -56,3 +56,5 @@ A unidade gude-f109b-imagem começou pela arena. Usa as árvores da coluna 2 de 
 Às 16h08, 38 séries concluídas. A base reproduziu simultaneamente os três quadros da porteira do recorte nos trios 26 e 41 e os três do canhão nos trios 10 e 58, contados a partir de zero. Cada um dos seis hashes deu 2/300 no segundo lote, 2/602 com os anteriores. A câmera e o estado do prefixo coincidiram em todas as tomadas. Resta o pouso no quadro 68. Há 5.804 tomadas de controle na matriz até aqui, incluindo 18 lotes extras de 300.
 
 18/12 16h18 · 38/48 séries. Por candidata, 10020 comparações F73, 4.512 de cortes e 912 de arena. 18 lotes de 300 controles. 1 ocorrências ainda sem reprodução. 144 trios válidos de ganho.
+
+18/12 16h25 · 39/48 séries. Por candidata, 11690 comparações F73, 4.512 de cortes e 912 de arena. 18 lotes de 300 controles. 1 ocorrências ainda sem reprodução. 144 trios válidos de ganho.
