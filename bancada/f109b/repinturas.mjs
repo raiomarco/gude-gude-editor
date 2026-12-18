@@ -20,11 +20,13 @@ for(const arq of readdirSync(pasta).filter(x=>x.startsWith("f73-rtx")&&x.endsWit
       const planos=[indice,q.quadros-12,indice];
       if(porteira||inicioZoom!==indice)planos.push(porteira&&indice===72?69:inicioZoom);
       const etapas=[...planos.entries(),[4,indice]];
+      if(alvo.startsWith("37e7b21c"))etapas.push([5,indice]);
       for(const [j,inicio] of etapas){
         const caminho=base+"_"+j+".jsonl.gz";
         if(!existsSync(caminho)){
           if(loadavg()[0]>60)process.exit(0);
-          const cfg={alvo,indice,inicio,repeticoes:[450,600,1800,800,2400][j],estado:q.estadoSHA256};
+          const cfg={alvo,indice,inicio,repeticoes:[450,600,1800,800,2400,3600][j],estado:q.estadoSHA256};
+          if(j===5)cfg.cadencia=true;
           if(j===4)cfg.imediata=true;
           if(j===3&&porteira)cfg.previa=am.quadrosB[3];
           appendFileSync(t+"/repinturas.log",JSON.stringify({data:new Date(),serie,caso:q.caso.nome,cfg})+"\n");

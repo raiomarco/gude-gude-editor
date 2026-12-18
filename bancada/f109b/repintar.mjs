@@ -47,7 +47,7 @@ async function porteira(alvo){
   performance.now=relogio;
   f.repetindo=false;
 }
-async function repetir({alvo,indice,inicio,repeticoes,imediata}){
+async function repetir({alvo,indice,inicio,repeticoes,imediata,cadencia}){
   const f=window.repintura, tela=document.getElementById("teste-tela");
   const relogio=performance.now;
   if(!window.testeDoEditor.pausado||indice<=f.n-12||inicio<=f.n-12||indice>f.n)throw Error("Fora do trecho pausado");
@@ -57,6 +57,7 @@ async function repetir({alvo,indice,inicio,repeticoes,imediata}){
   f.repetindo=true;
   for(let j=0;j<repeticoes;j++){
     if(await window.barreira(j,hashes.at(-1)===alvo))break;
+    if(cadencia)await new Promise(ok=>setTimeout(ok,(j*7+window.ordemDaPagina*13)%23));
     let desenho;
     for(let i=inicio;i<=indice;i++)desenho=f.cenas[i](desenho);
     ctx.drawImage(tela,0,0);
@@ -76,6 +77,7 @@ trocar('import { compararImagem } from "./comparar-imagem.mjs";',`
 import {novaCena,finalizarTrio,conferir} from "./captura.mjs";
 import {createHash} from "node:crypto";
 const cfg=JSON.parse(process.env.F109_REPETIR);
+let ordemDaPagina=0;
 const filas=new Map();
 function barreira(j,achou){
   const lote=filas.get(j)??[];
@@ -114,6 +116,7 @@ trocar('          if (usarWorker && modo === "prova"', `          if(arquivo==="
           }
           if (usarWorker && modo === "prova"`);
 trocar("    const r = await pagina.evaluate(medir,",`    await pagina.exposeFunction("barreira",barreira);
+    if(cfg.cadencia)await pagina.evaluate(ordem=>{window.ordemDaPagina=ordem;},ordemDaPagina++);
     if(cfg.imediata)await pagina.addScriptTag({content:"window.repetirAgora=("+(${repetir}).toString()+").bind(null,"+JSON.stringify(cfg)+");window.quadroAlvo="+cfg.indice});
     if(cfg.previa)await pagina.addScriptTag({content:"window.repetirPorteira=("+(${porteira}).toString()+").bind(null,"+JSON.stringify(cfg.previa)+")"});
     const r = await pagina.evaluate(medir,`);

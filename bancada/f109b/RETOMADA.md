@@ -36,3 +36,5 @@ A unidade gude-f109b-imagem começou pela arena. Usa as árvores da coluna 2 de 
 Às 09h14, a base atingiu 1455144a na porteira nas iterações 144 e 404 de dois trios e, seguindo a fita normal com o próprio desenho, produziu os dois alvos 3d35b8b1 e d8eb32dc, um em cada trio. O verificador passou a contar explicitamente essas ocorrências no quadro original da fita adicional em colunas separadas. Ainda falta 37e7b21c. A próxima sonda o busca também no instante do quadro 84, antes de mover a câmera outra vez, repetindo a mesma chamada integral da base.
 
 18/12 11h34 · 35/48 séries. Por candidata, 5010 comparações F73, 4.512 de cortes e 912 de arena. 12 lotes de 300 controles. 1 ocorrências ainda sem reprodução. 112 trios válidos de ganho.
+
+Às 11h36, o caso do canhão d2c9c98a passou em 4.092 repinturas, o do pouso 96d8e82e em 936. Resta 37e7b21c no primeiro perfil, ausente em 18.150 repinturas. Comparado à variante mais frequente c7698df5, há 83 canais diferentes em [1447,1] até [1567,81], máximo de um nível de RGB e mesmo alfa. Para esse caso o roteiro tenta um último trio variando somente a espera externa após a barreira. A hora de desenho continua fixa.
