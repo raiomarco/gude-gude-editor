@@ -54,6 +54,7 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
   if(parcial&&!existsSync(arq))continue;
   const linhas=gunzipSync(readFileSync(arq)).toString().trim().split("\n").map(JSON.parse);
   const casos=new Map();
+  const ambiente=linhas[0];
   const arvores=Object.fromEntries(nomes.map(n=>[n,rev.find(r=>r[0].startsWith(n+"-")&&r[2]==="worker-testar")[worker?4:1]]));
   for(const q of linhas){
     if(["ambiente","perfil"].includes(q.tipo)){
@@ -121,7 +122,7 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
       for(const i of am[j].ausentes)ausentes.push([serie,k,i,q.nome,am[j].quadrosB[i],cc.slice(inicio).filter(c=>c.hashes[i]===am[j].quadrosB[i]).length]);
       for(const i of q.rgba){
         const h=am[j].quadrosB[i];
-        if(!repintar(serie,k,i,h,q.estadoSHA256,linhas[0]))exclusivas.push([serie,k,i,q.nome,h]);
+        if(!repintar(serie,k,i,h,q.estadoSHA256,ambiente))exclusivas.push([serie,k,i,q.nome,h]);
       }
     }
     for(let i=0;i<quadros;i++){
