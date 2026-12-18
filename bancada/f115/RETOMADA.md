@@ -54,3 +54,9 @@ A unidade sem continuou ativa durante a interrupção. DPR 1 fechado, 1/600 em c
 Às 23h29min14 terminou sem, 600 tomadas de cada DPR. Ambos os índices de DPR 1 deram 1/600, juntos na tomada 470. DPR 2 deu 1/600 na 185. Estado e câmeras iguais à F113 nas duas séries. Os três RGBA são iguais aos arquivos da F114. O número 591 no log de cada DPR é a contagem do índice 72 da referência w0, que é a variante comum. Ver dados/frequencias.tsv para os alvos. Load1 durante a coleta de 10,25 a 25,08 em DPR 1 e 4,51 a 106,27 em DPR 2, CPUs 8–15 de 1.920 a 4.774 e 1.857 a 5.028 MHz. O pico ocorreu no meio do ensaio. Os dois casos começaram abaixo de 60.
 
 Às 23h29min21 iniciou gude-f115-desenho, load1 44,73 e 2.144 MHz, comando w0 acima. Híbrido viável. A primeira fita do DPR 1 confirma que os índices 69 e 72 usam o mesmo ladrilho -4|0|0, nascido no 69, e simulação pausada no passo 71. Monitorar desenho.log e visual/e/desenho. Arquivar com o mesmo comando trocando sem por desenho.
+
+### 18/12 00h10
+
+Desenho da base, DPR 1, 0/300 em ambos e só a moda. O DPR 2 ainda está em curso. O ladrilho -4|0|0 é criado no 72 em DPR 2 e tem o mesmo SHA-256 modal do DPR 1, 650238db. Para o hash de tela 365fd5d0 o ladrilho muda para 12a9210c. A outra página do trio que produz 5a2f4de9 muda outro ladrilho, -4|-1|1.
+
+Há uma espera leve (PID em "$t/fila-desenho/pid") que só lança externo após o fim normal de desenho. Verificar o PID, os arquivos de log, systemd e a carga antes de retomar. O segundo híbrido usa externo.js da base e desenho otimizado, com sonda, w0, 300 por DPR. Arquivar os completos. O teste piso de 0723b3ff troca apenas o uso de Path2D pelo caminho corrente no raster acelerado da publicada. Ainda não rodou. O roteiro repetir.py é uma sonda opcional de repintura depois da fita que não conta como tomada independente.

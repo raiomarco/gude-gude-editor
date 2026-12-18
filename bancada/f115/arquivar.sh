@@ -12,9 +12,17 @@ for lote in "$@"; do
   for f in "$t/visual/e/$lote/"*.jsonl; do
     gzip -nc "$f" > "$p/$(basename "$f").gz"
   done
-  for f in "$t/visual/e/$lote/rgba/"{4cff04e3,0af777b5,6544104c}*.rgba.gz; do
+  for f in "$t/visual/e/$lote/rgba/"{4cff04e3*,0af777b5*,6544104c*,*-520x520}.rgba.gz; do
     if [[ -e $f ]]; then cp "$f" "$p/rgba/"; fi
   done
 done
 python3 -I "$t/conferir.py" "$d"/*/ > "$t/frequencias.tsv"
 cp "$t/frequencias.tsv" "$d/"
+cp bancada/f115/fontes.py "$t/"
+sondas=()
+for p in "$d"/*/; do
+  if gzip -dc "$p"/*.jsonl.gz | grep '"sonda":' > /dev/null; then sondas+=("$p"); fi
+done
+if [[ ${#sondas[@]} -gt 0 ]]; then
+  python3 -I "$t/fontes.py" "${sondas[@]}" > "$d/fontes.tsv"
+fi
