@@ -8,7 +8,7 @@ function trocar(de,para){
   assert.equal(s.split(de).length,2,de);
   s=s.replace(de,()=>para);
 }
-function capturar(d,ctx,cam,w,h,dpr,sim,fracao,agora,pintar){
+function capturar(d,ctx,cam,w,h,dpr,sim,fracao,agora,pintar,criar,liberar){
   const f=window.repintura??={n:0,entradas:{},cenas:{}};
   if(f.repetindo)return;
   const n=++f.n;
@@ -17,6 +17,13 @@ function capturar(d,ctx,cam,w,h,dpr,sim,fracao,agora,pintar){
   const novo=d=>({...d,ladrilhos:new Map(d.ladrilhos),telasLivres:[...(d.telasLivres||[])],
     telasSaindo:[...(d.telasSaindo||[])],turbosGuardados:new Map(d.turbosGuardados||[])});
   const salvo=novo(d);
+  if(n===1)f.refazer=()=>{
+    const desenho=criar(d.pista,d.visual);
+    desenho.numerosDosBotoes=d.numerosDosBotoes;
+    desenho.queda=d.queda;
+    liberar(window.testeDoEditor.desenho);
+    return desenho;
+  };
   f.entradas[n]={camera,instante,passo,fracao,agora,w,h,dpr};
   f.cenas[n]=anterior=>{
     if(sim.passos!==passo)throw Error("Mudou o passo durante a repintura");
@@ -47,7 +54,7 @@ async function porteira(alvo){
   performance.now=relogio;
   f.repetindo=false;
 }
-async function repetir({alvo,indice,inicio,repeticoes,imediata,cadencia,largada}){
+async function repetir({alvo,indice,inicio,repeticoes,imediata,cadencia,largada,preparar}){
   const f=window.repintura, tela=document.getElementById("teste-tela");
   const relogio=performance.now;
   if(!window.testeDoEditor.pausado||indice<=f.n-12||inicio<=f.n-12||indice>f.n)throw Error("Fora do trecho pausado");
@@ -59,7 +66,7 @@ async function repetir({alvo,indice,inicio,repeticoes,imediata,cadencia,largada}
   for(let j=0;j<repeticoes;j++){
     if(await window.barreira(j,hashes.at(-1)===alvo))break;
     if(cadencia)await new Promise(ok=>setTimeout(ok,(j*7+window.ordemDaPagina*13)%23));
-    let desenho;
+    let desenho=preparar?f.refazer():undefined;
     for(let i=inicio;i<=indice;i++)desenho=f.cenas[i](desenho);
     if(largada)window.testeDoEditor.desenho=desenho;
     ctx.drawImage(tela,0,0);
@@ -120,7 +127,7 @@ async function compararImagem({tomar,emitir}){
   }
 }`);
 trocar('          if (usarWorker && modo === "prova"', `          if(arquivo==="desenho.js") {
-            corpo=corpo.replace(/export function desenharQuadro\\(.*?\\) \\{/, "$&\\n (" + (${capturar}).toString() + ")(d,ctx,cam,w,h,dpr,sim,fracao,agora,desenharQuadro);");
+            corpo=corpo.replace(/export function desenharQuadro\\(.*?\\) \\{/, "$&\\n (" + (${capturar}).toString() + ")(d,ctx,cam,w,h,dpr,sim,fracao,agora,desenharQuadro,criarDesenho,liberarDesenho);");
           }
           if (usarWorker && modo === "prova"`);
 trocar("    const r = await pagina.evaluate(medir,",`    await pagina.exposeFunction("barreira",barreira);

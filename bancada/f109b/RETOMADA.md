@@ -44,3 +44,5 @@ A unidade gude-f109b-imagem começou pela arena. Usa as árvores da coluna 2 de 
 Às 13h10 a coleta de ganho terminou, com 144 trios válidos e cinco interrompidos. A análise está em GANHO.md. A série anterior à F73 em software executa as repinturas da RTX. O ganho não precisa ser reiniciado.
 
 18/12 13h55 · 36/48 séries. Por candidata, 6680 comparações F73, 4.512 de cortes e 912 de arena. 16 lotes de 300 controles. 9 ocorrências ainda sem reprodução. 144 trios válidos de ganho.
+
+Às 13h58, 37e7b21c reproduzido em uma das 26.547 repinturas. Passou a série RTX DPR 1 sem Worker a 2 ms. Os nove alvos ainda sem reprodução são do perfil a 9 ms com Worker. Os 5.400 desenhos adicionais do índice 1 em Cima4 a 911×697 deram somente c1a3715b. A sonda seguinte inclui criarDesenho antes da repintura do primeiro quadro, para reconstruir também as sombras. A unidade já começou a matriz SwiftShader DPR 1. A verificação da carga se repete depois dos controles antes de abrir o próximo navegador.

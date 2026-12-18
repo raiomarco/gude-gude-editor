@@ -14,3 +14,7 @@ fi
 if [[ -e "$t/publicar-auditoria" ]]; then
   bash "$a/registrar.sh" "$t" "$a" >> "$t/registrar.log" 2>&1 || echo "Falha no registro em $(date -Is)" >> "$t/registrar.log"
 fi
+# A carga pode mudar durante a série de controles anterior ao perfil.
+while ! awk '{exit ($1>60)}' /proc/loadavg; do sleep 15; done
+printf '%s\t' "$(date -Is)" >> "$t/carga-perfis.tsv"
+cat /proc/loadavg >> "$t/carga-perfis.tsv"

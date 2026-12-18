@@ -19,14 +19,15 @@ for(const arq of readdirSync(pasta).filter(x=>x.startsWith("f73-rtx")&&x.endsWit
       const inicioZoom=indice-(indice-(q.quadros-12))%4;
       const planos=[indice,q.quadros-12,indice];
       if(porteira||inicioZoom!==indice)planos.push(porteira&&indice===72?69:inicioZoom);
-      const etapas=indice===1?[[6,1]]:[...planos.entries(),[4,indice]];
+      const etapas=indice===1?[[6,1],[7,1]]:[...planos.entries(),[4,indice]];
       if(alvo.startsWith("37e7b21c"))etapas.push([5,indice]);
       for(const [j,inicio] of etapas){
         const caminho=base+"_"+j+".jsonl.gz";
         if(!existsSync(caminho)){
           if(loadavg()[0]>60)process.exit(0);
-          const cfg={alvo,indice,inicio,repeticoes:[450,600,1800,800,2400,3600,1800][j],estado:q.estadoSHA256};
-          if(j===6){cfg.imediata=true;cfg.largada=am.quadrosB.slice(0,4);}
+          const cfg={alvo,indice,inicio,repeticoes:[450,600,1800,800,2400,3600,1800,600][j],estado:q.estadoSHA256};
+          if(j>=6){cfg.imediata=true;cfg.largada=am.quadrosB.slice(0,4);}
+          if(j===7){cfg.preparar=true;cfg.cadencia=true;}
           if(j===5)cfg.cadencia=true;
           if(j===4)cfg.imediata=true;
           if(j===3&&porteira)cfg.previa=am.quadrosB[3];

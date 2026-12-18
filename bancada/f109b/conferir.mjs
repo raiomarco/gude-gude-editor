@@ -22,9 +22,9 @@ const repinturas=[], pasta="imagem/repinturas";
 const arquivos=existsSync(pasta)?readdirSync(pasta):[];
 function repintar(serie,k,i,h,estado,ambiente,alvos){
   const prefixo=[serie,k,i,h.slice(0,12)].join("_")+"_";
-  const primeira=[serie,k,1,alvos[1].slice(0,12)].join("_")+"_6.jsonl.gz";
+  const primeira=[serie,k,1,alvos[1].slice(0,12)].join("_")+"_";
   let acertos=0,total=0,originais=0,fitasCompletas=0;
-  for(const arq of arquivos.filter(a=>(a.startsWith(prefixo)&&a.endsWith(".jsonl.gz"))||(i>1&&i<=3&&a===primeira))){
+  for(const arq of arquivos.filter(a=>a.endsWith(".jsonl.gz")&&(a.startsWith(prefixo)||(i>1&&i<=3&&a.startsWith(primeira))))){
     const linhas=gunzipSync(readFileSync(pasta+"/"+arq)).toString().trim().split("\n").map(JSON.parse);
     for(const campo of ["renderer","base","canvas","raster","chromium"])assert.equal(linhas[0][campo],ambiente[campo]);
     const fitas=linhas.filter(x=>x.tipo==="fita");
