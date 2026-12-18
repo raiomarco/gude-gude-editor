@@ -75,7 +75,7 @@ def conferir(lote, dpr):
         for h in sorted(set(freq)|{alvo}):
             ns = [str(x['tomada']) for x in controles if x['hashes'][i]==h]
             print(lote.name,sha,w,dpr,i,h,int(h==alvo),freq[h],total,min(carga),max(carga),
-                  min(mhz),max(mhz),len(nav),','.join(ns) if len(ns)<100 else '*',sep='\t')
+                  min(mhz),max(mhz),len(nav),(','.join(ns) or '-') if len(ns)<100 else '*',sep='\t')
 
 
 print('lote sha worker dpr índice hash alvo ocorrências total load_min load_max mhz_min mhz_max navegações_repetidas tomadas'.replace(' ','\t'))
