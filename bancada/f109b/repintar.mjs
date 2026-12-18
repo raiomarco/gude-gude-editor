@@ -12,7 +12,7 @@ function capturar(d,ctx,cam,w,h,dpr,sim,fracao,agora,pintar){
   const f=window.repintura??={n:0,entradas:{},cenas:{}};
   if(f.repetindo)return;
   const n=++f.n;
-  if(n<64)return;
+  if(n<64&&n!==3)return;
   const camera={...cam}, instante=performance.now(), passo=sim.passos;
   const novo=d=>({...d,ladrilhos:new Map(d.ladrilhos),telasLivres:[...(d.telasLivres||[])],
     telasSaindo:[...(d.telasSaindo||[])],turbosGuardados:new Map(d.turbosGuardados||[])});
@@ -25,6 +25,27 @@ function capturar(d,ctx,cam,w,h,dpr,sim,fracao,agora,pintar){
     pintar(desenho,ctx,camera,w,h,dpr,sim,fracao,agora);
     return desenho;
   };
+}
+// Com a simulação ainda parada na porteira, repete a chamada inteira do
+// terceiro quadro. Continua a fita com o desenho que a própria base gerou.
+async function porteira(alvo){
+  const teste=window.testeDoEditor, f=window.repintura;
+  if(!teste.pausado||f.n!==3||teste.sim.largou)throw Error("Fora da porteira");
+  const tela=document.getElementById("teste-tela"), relogio=performance.now;
+  const ctx=new OffscreenCanvas(tela.width,tela.height).getContext("2d",{willReadFrequently:true});
+  ctx.globalCompositeOperation="copy";
+  f.anteriores=[];
+  f.repetindo=true;
+  for(let j=0;j<1200;j++){
+    if(await window.barreira("p"+j,f.anteriores.at(-1)===alvo))break;
+    const desenho=f.cenas[3]();
+    ctx.drawImage(tela,0,0);
+    const dados=ctx.getImageData(0,0,tela.width,tela.height).data;
+    f.anteriores.push(new Uint8Array(await crypto.subtle.digest("SHA-256",dados.buffer)).toHex());
+    teste.desenho=desenho;
+  }
+  performance.now=relogio;
+  f.repetindo=false;
 }
 async function repetir({alvo,indice,inicio,repeticoes}){
   const f=window.repintura, tela=document.getElementById("teste-tela");
@@ -46,7 +67,7 @@ async function repetir({alvo,indice,inicio,repeticoes}){
       await window.receberRGBA(hash,tela.width,tela.height,new Uint8Array(await new Response(fluxo).arrayBuffer()).toBase64());
     }
   }
-  return {entradas:f.entradas,hashes};
+  return {entradas:f.entradas,hashes,anteriores:f.anteriores};
 }
 trocar('import { compararImagem } from "./comparar-imagem.mjs";',`
 import {novaCena,finalizarTrio,conferir} from "./captura.mjs";
@@ -72,8 +93,8 @@ async function compararImagem({tomar,emitir}){
   for(const fita of fitas){
     const estadoSHA256=createHash("sha256").update(JSON.stringify(fita.map(q=>q.estado))).digest("hex");
     assert.equal(estadoSHA256,cfg.estado);
-    const {entradas,hashes}=fita.sonda;
-    for(let i=cfg.inicio;i<=cfg.indice;i++){
+    const {entradas,hashes,anteriores}=fita.sonda;
+    for(let i=cfg.previa?3:cfg.inicio;i<=cfg.indice;i=i===3?cfg.inicio:i+1){
       const {camera,passo,fracao,agora}=entradas[i];
       const q=JSON.parse(fita[i].estado);
       assert.deepEqual([camera.x,camera.y,camera.zoom],q.cameraPintada);
@@ -81,18 +102,24 @@ async function compararImagem({tomar,emitir}){
     }
     const original=fita[cfg.indice].hash;
     if(hashes.includes(cfg.alvo)||original===cfg.alvo)conferir(cfg.alvo,true);
-    emitir({tipo:"repintura",cfg,estadoSHA256,original,entradas,hashes});
+    emitir({tipo:"repintura",cfg,estadoSHA256,original,entradas,hashes,anteriores});
   }
 }`);
 trocar('          if (usarWorker && modo === "prova"', `          if(arquivo==="desenho.js") {
             corpo=corpo.replace(/export function desenharQuadro\\(.*?\\) \\{/, "$&\\n (" + (${capturar}).toString() + ")(d,ctx,cam,w,h,dpr,sim,fracao,agora,desenharQuadro);");
           }
           if (usarWorker && modo === "prova"`);
-trocar("    if (r.captura)",`    await pagina.exposeFunction("barreira",barreira);
-    r.sonda=await pagina.evaluate(${repetir},cfg);
+trocar("    const r = await pagina.evaluate(medir,",`    await pagina.exposeFunction("barreira",barreira);
+    if(cfg.previa)await pagina.addScriptTag({content:"window.repetirPorteira=("+(${porteira}).toString()+").bind(null,"+JSON.stringify(cfg.previa)+")"});
+    const r = await pagina.evaluate(medir,`);
+trocar("    if (r.captura)",`    r.sonda=await pagina.evaluate(${repetir},cfg);
     if (r.captura)`);
 trocar("      return [{ hash: r.abertura,","      return Object.assign([{ hash: r.abertura,");
 trocar("cortes: i<3 ? [] : r.cortes }) }))];","cortes: i<3 ? [] : r.cortes }) }))],{sonda:r.sonda});");
+trocar('"./pagina-f85.mjs"','"./pagina-repintura.mjs"');
 writeFileSync(v+"/f/repintar.mjs",s);
+const pagina=readFileSync(v+"/f/pagina-f85.mjs","utf8");
+writeFileSync(v+"/f/pagina-repintura.mjs",
+  pagina.replace('if (porteira) return {quadros,cortes,','if(window.repetirPorteira)await window.repetirPorteira();\n  if (porteira) return {quadros,cortes,'));
 let perfil=readFileSync(v+"/r/perfil.sh","utf8").replace("programa=provar","programa=repintar").split("\n").filter(l=>!l.includes("oportunidade.sh")).join("\n");
 writeFileSync(v+"/r/repintar.sh",perfil);
