@@ -48,3 +48,9 @@ SONDA=1 bash bancada/f115/lancar.sh "$t" desenho 0 300 "$h"
 ### Retomada, 23h11
 
 A unidade sem continuou ativa durante a interrupção. DPR 1 fechado, 1/600 em cada índice, ambos na 470. **DPR 2 também reproduz 6544104c sem Worker**, na tomada 185 (load1 10,45 e 2.673 MHz). A 184 do mesmo trio produziu 5a2f4de9 e a 186, a moda. Validado byte a byte e contra as duas referências de estado e câmeras. Aguardando fechar as 600 de DPR 2. O ensaio seguinte será desenho com w0.
+
+### Etapa sem Worker concluída e arquivada
+
+Às 23h29min14 terminou sem, 600 tomadas de cada DPR. Ambos os índices de DPR 1 deram 1/600, juntos na tomada 470. DPR 2 deu 1/600 na 185. Estado e câmeras iguais à F113 nas duas séries. Os três RGBA são iguais aos arquivos da F114. O número 591 no log de cada DPR é a contagem do índice 72 da referência w0, que é a variante comum. Ver dados/frequencias.tsv para os alvos. Load1 durante a coleta de 10,25 a 25,08 em DPR 1 e 4,51 a 106,27 em DPR 2, CPUs 8–15 de 1.920 a 4.774 e 1.857 a 5.028 MHz. O pico ocorreu no meio do ensaio. Os dois casos começaram abaixo de 60.
+
+Às 23h29min21 iniciou gude-f115-desenho, load1 44,73 e 2.144 MHz, comando w0 acima. Híbrido viável. A primeira fita do DPR 1 confirma que os índices 69 e 72 usam o mesmo ladrilho -4|0|0, nascido no 69, e simulação pausada no passo 71. Monitorar desenho.log e visual/e/desenho. Arquivar com o mesmo comando trocando sem por desenho.
