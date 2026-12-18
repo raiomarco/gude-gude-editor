@@ -1,0 +1,112 @@
+import assert from "node:assert/strict";
+import {readFileSync,existsSync,writeFileSync,readdirSync} from "node:fs";
+import {gunzipSync} from "node:zlib";
+import {createHash} from "node:crypto";
+import {fileURLToPath} from "node:url";
+process.chdir(fileURLToPath(new URL("dados/",import.meta.url)));
+const parcial=process.argv.includes("--parcial");
+const ler=p=>readFileSync(p,"utf8").trim().split("\n");
+const nomes=["recorte","canhao","pouso","quedas"];
+const rev=ler("mesclas.tsv").map(l=>l.split("\t"));
+assert.equal(rev.length,36);
+const ant=ler("base-negativo.log");
+for(const n of nomes){
+  const logs=ler("fisica-"+n+".log");
+  assert.equal(logs.filter(x=>x.startsWith("IGUAL ")).length,59);
+  assert.deepEqual(logs.filter(x=>x.startsWith("DIFERENTE")||x.startsWith("FALHOU")),ant);
+  assert.equal(new Set(rev.filter(r=>r[0].startsWith(n+"-")).map(r=>r[2])).size,9);
+}
+const tabela=["serie\tcaso\tquadro\tsha256\tbase\ttomadas\tcandidatas"];
+const totais={}, exclusivas=[], ausentes=[];
+let series=0, controles=0, lotes=0;
+for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])for(const dpr of [1,2])for(const custo of [2,9])for(const worker of [0,1]){
+  const serie=[grupo,perfil,dpr,custo,"w"+worker].join("-");
+  const arq="imagem/"+serie+".jsonl.gz";
+  if(parcial&&!existsSync(arq))continue;
+  const linhas=gunzipSync(readFileSync(arq)).toString().trim().split("\n").map(JSON.parse);
+  const casos=new Map();
+  const arvores=Object.fromEntries(nomes.map(n=>[n,rev.find(r=>r[0].startsWith(n+"-")&&r[2]==="worker-testar")[worker?4:1]]));
+  for(const q of linhas){
+    if(["ambiente","perfil"].includes(q.tipo)){
+      assert.equal(q.base,"d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b");
+      assert.deepEqual(q.arvores,arvores);
+      assert.equal(q.canvas,perfil==="rtx"?"enabled":"disabled_software");
+      assert.equal(q.raster,q.canvas);
+      assert.match(q.renderer,perfil==="rtx"?/NVIDIA, Vulkan/:/SwiftShader/);
+      continue;
+    }
+    if(!q.caso)continue;
+    const k=q.caso.nome??q.caso;
+    if(!casos.has(k))casos.set(k,[]);
+    casos.get(k).push(q);
+  }
+  const [quantidade,soma]={r5:[1,57],cortes:[3,282],f73:[20,1670]}[grupo];
+  assert.equal(casos.size,quantidade);
+  let contagem=0;
+  for(const [k,linhas] of casos){
+    const filtrar=tipo=>linhas.filter(q=>q.tipo===tipo);
+    const cc=filtrar("controle"), pp=filtrar("prova"), am=filtrar("amostra"), f=filtrar("fita");
+    assert.deepEqual(pp.map(q=>q.nome),nomes);
+    assert.deepEqual(am.map(q=>q.nome),nomes);
+    assert([2,5,302,305].includes(cc.length));
+    const quadros=cc[0].hashes.length;
+    contagem+=quadros;
+    controles+=cc.length;
+    const extra=cc.length>5;
+    if(extra)lotes++;
+    const inicio=cc.length-(extra?300:0);
+    assert.equal(extra,am.some(q=>q.ausentes.length>0));
+    assert.equal(inicio,cc[0].hashes.some((h,i)=>cc[1].hashes[i]!==h)?5:2);
+    if(grupo!=="r5"){
+      assert.equal(f.length,cc.length+4);
+      for(const q of f){
+        assert.equal(q.caso.dpr,dpr);
+        assert.equal(q.worker,q.id!=="base"&&!!worker);
+        assert.equal(q.cameras.length,quadros-1);
+        assert(q.cameras.every(cam=>cam.length===3&&cam.every(Number.isFinite)));
+        assert.deepEqual(q.cameras,f[0].cameras);
+        assert.deepEqual(q.cortes,f[0].cortes);
+        assert.equal(q.cortes.length,grupo==="cortes"?6:q.caso.queda?4:0);
+      }
+    }else assert.equal(k,"arena/"+custo);
+    for(const [j,q] of cc.entries()){
+      assert.equal(q.tomada,j+1);
+      assert.equal(q.hashes.length,quadros);
+      assert.equal(q.estadoSHA256,cc[0].estadoSHA256);
+    }
+    for(const [j,q] of pp.entries()){
+      assert.equal(q.custo,custo);
+      assert.equal(q.worker,!!worker);
+      assert.equal(q.controles,cc.length);
+      assert.equal(q.quadros,quadros);
+      assert.equal(am[j].quadrosB.length,quadros);
+      for(const p of [q,am[j]])assert.equal(p.estadoSHA256,cc[0].estadoSHA256);
+      const faltam=n=>am[j].quadrosB.flatMap((h,i)=>cc.slice(0,n).some(c=>c.hashes[i]===h)?[]:[i]);
+      assert.deepEqual(am[j].ausentes,faltam(inicio));
+      assert.deepEqual(q.rgba,faltam(cc.length));
+      for(const i of am[j].ausentes)ausentes.push([serie,k,i,q.nome,am[j].quadrosB[i],cc.slice(inicio).filter(c=>c.hashes[i]===am[j].quadrosB[i]).length]);
+      for(const i of q.rgba)exclusivas.push([serie,k,i,q.nome,am[j].quadrosB[i]]);
+    }
+    for(let i=0;i<quadros;i++){
+      const hashes=new Set([...cc.map(q=>q.hashes[i]),...am.map(q=>q.quadrosB[i])]);
+      for(const h of hashes){
+        assert.match(h,/^[a-f0-9]{64}$/);
+        if(hashes.size>1)tabela.push([serie,k,i,h,cc.filter(q=>q.hashes[i]===h).length,cc.length,am.filter(q=>q.quadrosB[i]===h).map(q=>q.nome).join(",")].join("\t"));
+      }
+    }
+  }
+  assert.equal(contagem,soma);
+  totais[grupo]=(totais[grupo]??0)+soma;
+  series++;
+}
+if(!parcial){
+  for(const arq of readdirSync("imagem/rgba")){
+    const [hash,w,h]=arq.split(/[x.-]/);
+    const bytes=gunzipSync(readFileSync("imagem/rgba/"+arq));
+    assert.equal(bytes.length,Number(w)*Number(h)*4);
+    assert.equal(createHash("sha256").update(bytes).digest("hex"),hash);
+  }
+  writeFileSync("frequencias.tsv",tabela.join("\n")+"\n");
+}
+console.log(JSON.stringify({series,totais,controles,lotes,ausentes,exclusivas}));
+if(exclusivas.length)process.exitCode=1;
