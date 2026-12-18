@@ -28,6 +28,7 @@ if [[ ${REPETIR:-0} != 0 ]]; then python3 -I "$t/$lote-scripts/repetir.py" "$t/$
 if [[ ${BARREIRA:-0} != 0 ]]; then python3 -I "$t/$lote-scripts/barreira.py" "$t/$lote/sonda.mjs" "$BARREIRA"; fi
 if [[ ${TROCAR:-0} = 1 ]]; then python3 -I "$t/$lote-scripts/trocar.py" "$t/$lote/sonda.mjs"; fi
 if [[ ${VIZINHO:-0} = 1 ]]; then python3 -I "$t/$lote-scripts/vizinho.py" "$t/$lote/sonda.mjs"; fi
+if [[ ${INTEIRO:-0} != 0 ]]; then python3 -I "$t/$lote-scripts/inteiro.py" "$t/$lote/sonda.mjs" "$INTEIRO"; fi
 for k in 1 2; do
   while ! awk '{exit ($1>60)}' /proc/loadavg; do sleep 15; done
   registro

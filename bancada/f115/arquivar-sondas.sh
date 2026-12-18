@@ -13,7 +13,7 @@ for lote in "$@"; do
   for f in "$t/visual/e/$lote/"*.jsonl; do
     gzip -nc "$f" > "$p/$(basename "$f").gz"
   done
-  for f in "$t/visual/e/$lote/rgba/"{4cff04e3,0af777b5,6544104c}*.rgba.gz; do
+  for f in "$t/visual/e/$lote/rgba/"{4cff04e3,0af777b5,6544104c,bb364a91,f27314c2,eeaf556e,12a9210c,650238db}*.rgba.gz; do
     if [[ -e $f ]]; then cp "$f" "$p/rgba/"; fi
   done
 done
