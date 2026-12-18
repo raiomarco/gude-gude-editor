@@ -72,3 +72,9 @@ A espera leve encerrou e externo iniciou às 00h14min31 com load1 21,76 e 2.525 
 A tomada 56 em DPR 1 reproduziu 0af777b5. Nas duas imagens em estudo as sete fontes mantêm o hash modal, exceto o ladrilho -4|0|0, que passa de 650238db a a7b3db1a. No 69 saiu becebeb7. Os 305 canais que diferem da moda são subconjunto dos 312 de 4cff04e3. O teste com o desenho otimizado e externo da base confirma que o controlador otimizado não é necessário para 0af777b5. A sonda informa rasterDeCobertura falso, sem atlas parcial, lotes de pontas ou recorte do ladrilho da otimização para software.
 
 Fila leve para repbase, 3 tomadas por DPR com 300 repinturas por página, após o término de externo. A opção BARREIRA=1, se usada em lote separado com SONDA=1 e REPETIR positivo, faz uma leitura de 1×1 em pontos sucessivos de uma repintura do ladrilho. Tudo depois da fita. Isso é uma sonda de mecanismo, não uma prova de liberação.
+
+### Híbrido externo concluído, 01h02
+
+Arquivado em dados/externo. Com 300 tomadas por DPR, deu 0/300 em 4cff04e3 e 1/300 em cada 0af777b5 e 6544104c. O último veio na tomada 39, com 17 das 18 fontes iguais à moda e só -4|0|0 diferente (f27314c2 em vez de 650238db). A 37 do mesmo trio fez 5a2f4de9, mudando a fonte -4|-1|1. Em ambos os DPRs o híbrido conservou as matrizes de cópia.
+
+A fila encerrou e repbase iniciou às 01h02min52, load1 15,35 e 2.447 MHz nas CPUs 8–15. Ver repbase.log.
