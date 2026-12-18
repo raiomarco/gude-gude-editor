@@ -20,3 +20,5 @@ A unidade gude-f109b-imagem começou pela arena. Usa as árvores da coluna 2 de 
 Às 03h11, concluídos os 100 trios de Tudo Caro. A base reproduziu cada um dos três hashes em 4 das 300 tomadas extras, com a mesma câmera e o mesmo estado. A primeira série de cortes e as duas primeiras arenas passaram. A unidade continua com Worker.
 
 Às 04h11, 20 séries conferidas. Passaram a arena e os cortes em todos os perfis DPR 1 e na RTX DPR 2 a 2 ms, com e sem Worker. Nos três lotes de 300 tomadas (100 trios por lote, 900 tomadas ao todo), nenhum hash exclusivo. Na RTX DPR 2 os controles reproduziram de71e468 em 6/300, 56685148 em 1/300 e 58569efd em 1/300 sem Worker. Com Worker, 56685148 deu 4/300 na base. A janela de ganho ainda não rendeu trio válido.
+
+Às 04h31, concluídas as 32 séries de arena e cortes. Por candidata, 912 + 4.512 comparações aprovadas nos 16 perfis, sem exclusivas. Conferidos 1.034 controles compartilhados, inclusive os 900 dos três lotes. A F73 iniciou na RTX DPR 1. Há 34 trios de ganho válidos na RTX.
