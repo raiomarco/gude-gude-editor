@@ -66,3 +66,9 @@ Há uma espera leve (PID em "$t/fila-desenho/pid") que só lança externo após 
 Arquivado em dados/desenho. Sem Worker, desenho de d0b95ec e resto de cea94e1. Zero em 300 por alvo. DPR 1 com 300 imagens comuns em cada índice. DPR 2 com 292 comuns e 8 outras, incluindo fbadc2d8 e 8dfeba9f, também vistas na F114 na otimizada. A sonda está em dados/fontes.tsv e os RGBA dos ladrilhos de coordenadas 0,0 estão em dados/desenho/rgba. Não atribuir o resultado de um evento raro só à ausência em 300.
 
 A espera leve encerrou e externo iniciou às 00h14min31 com load1 21,76 e 2.525 MHz. Viável com w0. A próxima sonda é uma repetição diagnóstica na base, fora da contagem das provas. Confere o quadro com o ladrilho antigo, depois repinta apenas -4|0|0. Lote repbase. Verificar a fila em "$t/fila-externo/pid".
+
+### Híbrido externo em curso, 00h35
+
+A tomada 56 em DPR 1 reproduziu 0af777b5. Nas duas imagens em estudo as sete fontes mantêm o hash modal, exceto o ladrilho -4|0|0, que passa de 650238db a a7b3db1a. No 69 saiu becebeb7. Os 305 canais que diferem da moda são subconjunto dos 312 de 4cff04e3. O teste com o desenho otimizado e externo da base confirma que o controlador otimizado não é necessário para 0af777b5. A sonda informa rasterDeCobertura falso, sem atlas parcial, lotes de pontas ou recorte do ladrilho da otimização para software.
+
+Fila leve para repbase, 3 tomadas por DPR com 300 repinturas por página, após o término de externo. A opção BARREIRA=1, se usada em lote separado com SONDA=1 e REPETIR positivo, faz uma leitura de 1×1 em pontos sucessivos de uma repintura do ladrilho. Tudo depois da fita. Isso é uma sonda de mecanismo, não uma prova de liberação.
