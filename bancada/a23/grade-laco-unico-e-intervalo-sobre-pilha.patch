@@ -1,0 +1,64 @@
+--- a/fisica.js	2026-12-19 19:39:16.112206312 -0300
++++ b/fisica.js	2026-12-19 19:59:46.938699603 -0300
+@@ -89,16 +89,20 @@
+ const CELULA_PADRAO = CELULA;
+ function montarGrade(zonas, folga = 0, CELULA = CELULA_PADRAO) {
+   const grade = new Map();
+-  zonas.forEach((z, indice) => {
+-    const xs = z.poligono.map((p) => p[0]), ys = z.poligono.map((p) => p[1]);
+-    for (let i = Math.floor((Math.min(...xs) - folga) / CELULA); i <= Math.floor((Math.max(...xs) + folga) / CELULA); i++) {
+-      for (let j = Math.floor((Math.min(...ys) - folga) / CELULA); j <= Math.floor((Math.max(...ys) + folga) / CELULA); j++) {
+-        const k = i * 65536 + j;
+-        if (!grade.has(k)) grade.set(k, []);
+-        grade.get(k).push(indice);
++  for (let indice = 0; indice < zonas.length; indice++) {
++    const poligono = zonas[indice].poligono;
++    let x1 = Infinity, x2 = -Infinity, y1 = Infinity, y2 = -Infinity;
++    // (sem os vetores xs/ys e sem o spread: o mesmo mínimo e máximo, um laço só)
++    for (let n = 0; n < poligono.length; n++) { const q = poligono[n]; x1 = Math.min(x1, q[0]); x2 = Math.max(x2, q[0]); y1 = Math.min(y1, q[1]); y2 = Math.max(y2, q[1]); }
++    const i0 = Math.floor((x1 - folga) / CELULA), i1 = Math.floor((x2 + folga) / CELULA);
++    const j0 = Math.floor((y1 - folga) / CELULA), j1 = Math.floor((y2 + folga) / CELULA);
++    for (let i = i0; i <= i1; i++) {
++      for (let j = j0; j <= j1; j++) {
++        const k = i * 65536 + j, lista = grade.get(k);
++        if (lista) lista.push(indice); else grade.set(k, [indice]);
+       }
+     }
+-  });
++  }
+   return grade;
+ }
+ // (o editor: as setas do "Sentido da pista" usam a MESMA regra da física —
+@@ -202,15 +206,21 @@
+ const LIMITE_DO_CONTORNO = MEIA_DIAGONAL + 1e-9;
+ function contornoNaLinha(p, y) {
+   const cortes = [], segmentos = [];
++  let lo = Infinity, hi = -Infinity;
+   for (let k = 0, j = p.length - 1; k < p.length; j = k++) {
+     const a = p[j], b = p[k], ay = a[1], by = b[1];
+-    if ((by > y) !== (ay > y)) cortes.push(((a[0] - b[0]) * (y - by)) / (ay - by) + b[0]);
++    if ((by > y) !== (ay > y)) { const cx = ((a[0] - b[0]) * (y - by)) / (ay - by) + b[0]; cortes.push(cx); if (cx < lo) lo = cx; if (cx > hi) hi = cx; }
+     const dy = by - ay, ry = y - ay;
+     if (ry - Math.max(0, dy) > LIMITE_DO_CONTORNO || ry - Math.min(0, dy) < -LIMITE_DO_CONTORNO) continue;
+     const dx = b[0] - a[0];
+     segmentos.push(a[0], dx, dy, ry, dx * dx + dy * dy || 1);
+-  }
+-  return { cortes, segmentos, x: NaN, classe: 0 };
++    const e = a[0] + Math.min(0, dx) - LIMITE_DO_CONTORNO - 1e-6, f = a[0] + Math.max(0, dx) + LIMITE_DO_CONTORNO + 1e-6;
++    if (e < lo) lo = e; if (f > hi) hi = f;
++    if (!(Number.isFinite(e) && Number.isFinite(f))) { lo = -Infinity; hi = Infinity; }
++  }
++  // (fora de [lo, hi] a classe é 0: sem segmento perto e sem corte à direita — vale o mesmo para qualquer x)
++  for (const q of cortes) if (!Number.isFinite(q)) { lo = -Infinity; hi = Infinity; }
++  return { cortes, segmentos, x: NaN, classe: 0, lo, hi };
+ }
+ function dentroNaLinha(x, cortes) {
+   let dentro = false;
+@@ -230,6 +240,7 @@
+   return false;
+ }
+ function classeNoContorno(x, c) {
++  if (x < c.lo || x > c.hi) return 0;
+   if (c.x !== x) {
+     c.x = x;
+     c.classe = pertoDoContorno(x, c.segmentos) ? 2 : dentroNaLinha(x, c.cortes) ? 1 : 0;

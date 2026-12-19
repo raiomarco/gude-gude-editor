@@ -1,0 +1,21 @@
+## /tmp/gude-a23-pilha rtx tudo-caro simples 1 load=17.85
+tudo-caro rtx simples {"cliqueAteFisicaPronta":1788,"quadros":222,"maiores5":[227,49,48,46,45],"regimeMed":18.9,"regimeP95":42.1,"intervaloMed":26,"load":18.42}
+## /tmp/gude-a23-pilha rtx tudo-caro 3d 1 load=18.23
+tudo-caro rtx 3d {"cliqueAteFisicaPronta":5009,"quadros":65,"maiores5":[2141,757,744,206,131],"regimeMed":49.2,"regimeP95":89.3,"intervaloMed":84,"load":18.29}
+## /tmp/gude-a23-pilha rtx canhoes-198 simples 1 load=19.01
+canhoes-198 rtx simples {"cliqueAteFisicaPronta":1700,"quadros":218,"maiores5":[182,43,42,41,41],"regimeMed":18.5,"regimeP95":36.9,"intervaloMed":25,"load":19.57}
+## /tmp/gude-a23-pilha rtx canhoes-198 3d 1 load=20.17
+canhoes-198 rtx 3d {"cliqueAteFisicaPronta":6753,"quadros":21,"maiores5":[4059,1028,762,703,701],"regimeMed":277,"regimeP95":1027.7,"intervaloMed":354,"load":19.08}
+## /tmp/gude-a23-pilha sw tudo-caro simples 1 load=24.62
+tudo-caro sw simples {"cliqueAteFisicaPronta":3932,"quadros":56,"maiores5":[440,246,64,59,53],"regimeMed":34,"regimeP95":52.6,"intervaloMed":127,"load":24.89}
+## /tmp/gude-a23-pilha sw tudo-caro 3d 1 load=26.79
+tudo-caro sw 3d {"cliqueAteFisicaPronta":31495,"quadros":41,"maiores5":[26717,1634,1403,437,170],"regimeMed":53.8,"regimeP95":100.2,"intervaloMed":123,"load":26.4}
+## /tmp/gude-a23-pilha sw canhoes-198 simples 1 load=25.54
+canhoes-198 sw simples {"cliqueAteFisicaPronta":2543,"quadros":70,"maiores5":[158,113,91,83,76],"regimeMed":41.2,"regimeP95":75.6,"intervaloMed":100,"load":25.41}
+## /tmp/gude-a23-pilha sw canhoes-198 3d 1 load=25.37
+canhoes-198 sw 3d {"cliqueAteFisicaPronta":11533,"quadros":10,"maiores5":[8723,3310,2389,1597,719],"regimeMed":1597.2,"regimeP95":8722.8,"intervaloMed":803,"load":24.82}
+## /tmp/gude-a23 rtx tudo-caro simples 1 load=23.02
+tudo-caro rtx simples {"cliqueAteFisicaPronta":25427,"quadros":244,"maiores5":[217,120,42,41,36],"regimeMed":16,"regimeP95":31.3,"intervaloMed":23,"load":23.74}
+## /tmp/gude-a23 rtx tudo-caro 3d 1 load=22.17
+tudo-caro rtx 3d {"cliqueAteFisicaPronta":26567,"quadros":51,"maiores5":[1807,848,449,192,143],"regimeMed":102,"regimeP95":112.5,"intervaloMed":153,"load":22.08}
+FIM
