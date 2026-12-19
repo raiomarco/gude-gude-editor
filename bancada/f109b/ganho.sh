@@ -2,6 +2,7 @@
 set -euo pipefail
 t=$1 a=$2
 export TMPDIR="$t/visual/tmp" R5_TMP="$t/visual/tmp" R5_CHROMIUM="$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+if [[ -x "$t/chrome-linux64/chrome" ]]; then export R5_CHROMIUM="$t/chrome-linux64/chrome"; fi
 cd "$a"
 for perfil in rtx software; do
   if [[ -f "$t/$perfil.ok" ]]; then continue; fi

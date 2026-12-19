@@ -22,3 +22,5 @@ Use Bash, Node 26, Python 3, jq, Xvfb, Playwright Core do ambiente Codex, Chromi
 4. Recalcule `node bancada/f109b/resumir.mjs > bancada/f109b/dados/ganho.tsv 2> bancada/f109b/dados/faixas.txt`. Execute `bash bancada/f109b/unidade.sh fechar` para empacotar os RGBA, verificar os dados e gerar as tabelas. A conferência de mesclas exige os mesmos heads da tabela original.
 
 A unidade pula séries já compactadas. Uma retomada de série parcial usa R8_RETOMAR e conserva o log anterior. Antes de retomar, confira em etapas.tsv e nos arquivos JSONL se houve interrupção durante um caso. O conferidor exige todas as fitas e as quantidades exatas de controles. A execução de terceiros não cria o marcador local publicar-auditoria e não faz push.
+
+Se o Chromium 1255 tiver saído do cache, depois da preparação rode `bash bancada/f109b/unidade.sh navegador` antes das medições. O roteiro baixa o Chrome for Testing 159.0.8154.6 oficial na pasta temporária, confere o SHA-256 do pacote e a versão, e aponta os lançadores para a cópia privada. O navegador da segunda unidade de imagem veio desse pacote. A primeira unidade usou a mesma versão pelo cache do Playwright.
