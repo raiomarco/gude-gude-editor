@@ -54,20 +54,29 @@ async function porteira(alvo){
   performance.now=relogio;
   f.repetindo=false;
 }
-async function repetir({alvo,indice,inicio,repeticoes,imediata,cadencia,largada,preparar}){
+async function repetir({alvo,indice,inicio,repeticoes,imediata,cadencia,largada,preparar,dupla}){
   const f=window.repintura, tela=document.getElementById("teste-tela");
   const relogio=performance.now;
   if(!window.testeDoEditor.pausado||indice<=f.n-12||inicio<=f.n-12||indice>f.n)throw Error("Fora do trecho pausado");
   const ctx=new OffscreenCanvas(tela.width,tela.height).getContext("2d",{willReadFrequently:true});
   ctx.globalCompositeOperation="copy";
   const hashes=[];
+  if(dupla)f.anteriores=[];
   if(largada&&(!imediata||f.n!==1||window.testeDoEditor.sim.largou))throw Error("Porteira fora de ordem");
   f.repetindo=true;
   for(let j=0;j<repeticoes;j++){
     if(await window.barreira(j,hashes.at(-1)===alvo))break;
     if(cadencia)await new Promise(ok=>setTimeout(ok,(j*7+window.ordemDaPagina*13)%23));
     let desenho=preparar?f.refazer():undefined;
-    for(let i=inicio;i<=indice;i++)desenho=f.cenas[i](desenho);
+    for(let i=inicio;i<=indice;i++){
+      desenho=f.cenas[i](desenho);
+      if(dupla&&i<indice){
+        ctx.drawImage(tela,0,0);
+        const bytes=ctx.getImageData(0,0,tela.width,tela.height).data;
+        f.anteriores.push(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes.buffer)).toHex());
+        await window.barreira("anterior"+j,false);
+      }
+    }
     if(largada)window.testeDoEditor.desenho=desenho;
     ctx.drawImage(tela,0,0);
     const bytes=ctx.getImageData(0,0,tela.width,tela.height).data;

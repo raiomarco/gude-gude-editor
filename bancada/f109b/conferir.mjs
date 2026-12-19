@@ -63,6 +63,11 @@ function repintar(serie,k,i,h,estado,ambiente,alvos){
         const {camera}=q.entradas[3];
         assert.deepEqual([camera.x,camera.y,camera.zoom],fitas[0].cameras[2]);
       }
+      if(q.cfg.dupla){
+        assert.equal(q.cfg.inicio,i-1);
+        assert.equal(q.anteriores.length,q.hashes.length);
+        assert(q.anteriores.every(h=>/^[0-9a-f]{64}$/.test(h)));
+      }
       if(q.original===h)originais++;
     }
   }

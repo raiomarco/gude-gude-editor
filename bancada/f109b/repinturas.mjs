@@ -39,12 +39,14 @@ for(const arq of readdirSync(pasta).filter(x=>x.startsWith("f73-rtx")&&x.endsWit
       if(porteira||inicioZoom!==indice)planos.push(porteira&&indice===72?69:inicioZoom);
       const etapas=indice===1?[[6,1],[7,1]]:[...planos.entries(),[4,indice]];
       if(/^(37e7b21c|79594145)/.test(alvo))etapas.push([5,indice]);
+      if(/^(776791fe|79594145)/.test(alvo))etapas.push([8,indice-1]);
       for(const [j,inicio] of etapas){
         const caminho=base+"_"+j+".jsonl.gz";
         if(!existsSync(caminho)){
           if(loadavg()[0]>60)process.exit(0);
-          const cfg={alvo,indice,inicio,repeticoes:[450,600,1800,800,2400,3600,1800,600][j],estado:q.estadoSHA256};
-          if(j>=6){cfg.imediata=true;cfg.largada=am.quadrosB.slice(0,4);}
+          const cfg={alvo,indice,inicio,repeticoes:[450,600,1800,800,2400,3600,1800,600,600][j],estado:q.estadoSHA256};
+          if(j===6||j===7){cfg.imediata=true;cfg.largada=am.quadrosB.slice(0,4);}
+          if(j===8){cfg.imediata=true;cfg.dupla=true;}
           if(j===7){cfg.preparar=true;cfg.cadencia=true;}
           if(j===5)cfg.cadencia=true;
           if(j===4)cfg.imediata=true;
