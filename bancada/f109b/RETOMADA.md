@@ -64,3 +64,5 @@ A unidade gude-f109b-imagem começou pela arena. Usa as árvores da coluna 2 de 
 18/12 19h39 · 41/48 séries. Por candidata, 15030 comparações F73, 4.512 de cortes e 912 de arena. 24 lotes de 300 controles. 2 ocorrências ainda sem reprodução. 144 trios válidos de ganho.
 
 Às 19h42, na RTX DPR 2 a 2 ms sem Worker, a base reproduziu 47c7d506 em 1/1.944 repinturas. No quadro 87 de Tudo Caro com queda a 1280×720, 776791fe do recorte deu 0/302 nas tomadas, 0/15.750 nas repinturas e 0/12 nas fitas da sonda. Difere da imagem mais frequente em três canais do pixel (1419,239). A primeira repintura isolada deu um terceiro hash, fa40f7f3. O diagnóstico seguinte usa mais 100 trios completos de páginas novas nos dois casos pendentes, com todos os cortes e todas as câmeras da fita original. A fila está no segundo perfil F73 em DPR 2.
+
+18/12 21h34 · 42/48 séries. Por candidata, 16700 comparações F73, 4.512 de cortes e 912 de arena. 27 lotes de 300 controles. 4 ocorrências ainda sem reprodução. 144 trios válidos de ganho.
