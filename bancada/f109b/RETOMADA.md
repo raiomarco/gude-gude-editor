@@ -68,3 +68,5 @@ A unidade gude-f109b-imagem começou pela arena. Usa as árvores da coluna 2 de 
 18/12 21h34 · 42/48 séries. Por candidata, 16700 comparações F73, 4.512 de cortes e 912 de arena. 27 lotes de 300 controles. 4 ocorrências ainda sem reprodução. 144 trios válidos de ganho.
 
 Às 21h34 a primeira unidade terminou depois da série 42. A abertura do Chromium para os novos controles e para a série 43 falhou com saída 127 porque o binário saiu do cache do Playwright. O JSONL da série 43 tinha zero bytes. Conferidos o fim dos processos, a saída da linha de carga e os 42 arquivos íntegros. A unidade navegador baixou a mesma versão oficial 159.0.8154.6 para a pasta privada e conferiu o pacote. Às 21h35 voltou a unidade imagem, PID 1044544, partindo dos controles pendentes antes da série 43. Os dois novos alvos são e354cc60 e 3772cb5d, índices 1 e 2 do canhão na Tudo Caro com queda a 585×464 na RTX DPR 2, 2 ms com Worker.
+
+18/12 23h58 · 42/48 séries. Por candidata, 16700 comparações F73, 4.512 de cortes e 912 de arena. 30 lotes de 300 controles. 2 ocorrências ainda sem reprodução. 144 trios válidos de ganho.
