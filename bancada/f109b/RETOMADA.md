@@ -82,3 +82,5 @@ A unidade gude-f109b-imagem começou pela arena. Usa as árvores da coluna 2 de 
 19/12 08h10 · 46/48 séries. Por candidata, 23380 comparações F73, 4.512 de cortes e 912 de arena. 45 lotes de 300 controles. 4 ocorrências ainda sem reprodução. 144 trios válidos de ganho.
 
 19/12 08h26 · 47/48 séries. Por candidata, 25050 comparações F73, 4.512 de cortes e 912 de arena. 45 lotes de 300 controles. 4 ocorrências ainda sem reprodução. 144 trios válidos de ganho.
+
+19/12 08h48 · 48/48 séries. Por candidata, 26720 comparações F73, 4.512 de cortes e 912 de arena. 45 lotes de 300 controles. 4 ocorrências ainda sem reprodução. 144 trios válidos de ganho.
