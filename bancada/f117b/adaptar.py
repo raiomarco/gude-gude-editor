@@ -81,3 +81,21 @@ for nome in ['provar.mjs','pagina-f85.mjs']:
   const centros = new Map();''')
   trocar('cameraAbertura: f69.cameraAbertura, captura, canhao,','cameraAbertura: f69.cameraAbertura, canhoes:teste.pista.canhoes.length,alvo:alvo.de,captura,canhao,')
  p.write_text(s)
+# Nos controles extras, encerrar no fim do zoom caso todas as ausências
+# estejam antes do primeiro corte. A matriz e o A/A permanecem integrais.
+p=f/'comparar-imagem.mjs'
+s=p.read_text()
+trocar('    emitir({tipo:"lote", porteira, estadoPrefixo:digest(base.slice(0,4)),', '''    const zoom = !porteira && alvos.flatMap(faltam).every(i=>i<=13);
+    emitir({tipo:"lote", porteira, zoom, estadoPrefixo:digest(base.slice(0,zoom?14:4)),''')
+trocar('await trio(porteira);','await trio(zoom?"zoom":porteira);')
+p.write_text(s)
+p=f/'provar.mjs'
+s=p.read_text()
+trocar('porteira ? 3 : normal ?', 'porteira==="zoom" ? 13 : porteira ? 3 : normal ?')
+trocar('cortes: i<3 ? [] : r.cortes', 'cortes: i<13 ? [] : r.cortes')
+p.write_text(s)
+p=f/'pagina-f85.mjs'
+s=p.read_text().replace('if (porteira) return','if (porteira===true) return')
+trocar('  Object.assign(teste.cam,cameraInicial);','''  if(porteira==="zoom")return {quadros,cortes,abertura:f69.rgbaAbertura,cameraAbertura:f69.cameraAbertura,camerasPintadas};
+  Object.assign(teste.cam,cameraInicial);''')
+p.write_text(s)
