@@ -629,6 +629,10 @@ function preparar(d) {
   const area = (q) => { let a = 0; for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]); return a; };
   const pisos = (pista.pisos || pista.zonas.map((z) => z.poligono)).map((q) => (area(q) < 0 ? [...q].reverse() : q));
   d.pisos = pisos;
+  // As caixas de cada pedaço (para cada ladrilho desenhar só o que cai nele)
+  const caixaDe = (pts) => { let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity; for (const [x, y] of pts) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); } return { x1, y1, x2, y2 }; };
+  d.caixasDosPisos = pisos.map(caixaDe);
+  d.caixasDosObstaculos = (pista.obstaculos || []).map(caixaDe);
   // 1) A sombra da plataforma no cenário (o cenário está "plataforma" px
   //    abaixo: aparece deslocado para baixo na tela, e a sombra vai pela luz)
   d.sombraDaPlataforma = camada(pista.caixa, 0.35, (g, s) => {
@@ -653,7 +657,21 @@ function preparar(d) {
     caminhoDasParedes(g, pista.paredes, sx * 0.5, sy * 0.5);
     g.strokeStyle = css(PRETO, 0.5 * v.sombra); g.lineWidth = ESPESSURA + v.parede * 0.6 * v.comprimento; g.stroke();
     g.fillStyle = css(PRETO, 0.5 * v.sombra);
-    for (const o of pista.obstaculos || []) { g.beginPath(); o.forEach((q, i) => (i ? g.lineTo(q[0] + sx, q[1] + sy) : g.moveTo(q[0] + sx, q[1] + sy))); g.closePath(); g.fill(); }
+    // Cada pedra mantém seu borrão. Cortar só à direita conserva a origem
+    // e a altura da camada (o recorte nos outros lados mudou pixels).
+    // Folga de seis desvios do filtro e mais quatro pixels da camada.
+    const x0 = pista.caixa.x1 - MARGEM, y0 = pista.caixa.y1 - MARGEM;
+    (pista.obstaculos || []).forEach((o, i) => {
+      const fim = Math.ceil((d.caixasDosObstaculos[i].x2 + sx + 18 - x0) * s) + 4;
+      g.save();
+      g.beginPath();
+      g.rect(x0 - 1 / s, y0 - 1 / s, (fim + 1) / s, (g.canvas.height + 2) / s);
+      g.clip();
+      g.beginPath();
+      o.forEach((q, j) => (j ? g.lineTo(q[0] + sx, q[1] + sy) : g.moveTo(q[0] + sx, q[1] + sy)));
+      g.closePath(); g.fill();
+      g.restore();
+    });
     const px = L[0] * v.poste * 0.9 * v.comprimento, py = L[1] * v.poste * 0.9 * v.comprimento;
     g.beginPath();
     for (const [x, y, r] of pista.postes || []) { g.moveTo(x + px * 0.6 + r * 1.1, y + py * 0.6); g.arc(x + px * 0.6, y + py * 0.6, r * 1.1, 0, Math.PI * 2); }
@@ -684,10 +702,6 @@ function preparar(d) {
   const gs = sc.getContext("2d");
   for (const [x, y, t, alfa] of partes) { gs.globalAlpha = alfa; gs.drawImage(c, (x - sx0) * Q, (y - sy0) * Q, t * Q, t * Q); }
   d.sombraDeContato = { canvas: sc, x0: sx0, y0: sy0, w: sc.width / Q, h: sc.height / Q };
-  // As caixas de cada pedaço (para cada ladrilho desenhar só o que cai nele)
-  const caixaDe = (pts) => { let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity; for (const [x, y] of pts) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); } return { x1, y1, x2, y2 }; };
-  d.caixasDosPisos = pisos.map(caixaDe);
-  d.caixasDosObstaculos = (pista.obstaculos || []).map(caixaDe);
   // onde há plataforma (com a lateral e a beirada): fora disso, ladrilho vazio
   const folga = v.plataforma * (1 + v.lateral + v.camera) + BEIRADA + ESPESSURA + 60;
   d.caixaDaPlataforma = { x1: pista.caixa.x1 - folga, y1: pista.caixa.y1 - folga, x2: pista.caixa.x2 + folga, y2: pista.caixa.y2 + folga };
