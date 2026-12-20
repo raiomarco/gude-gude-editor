@@ -9,3 +9,7 @@ Dois controles e a candidata avançam juntos, com barreira a cada SHA-256 de RGB
 Cada fita tem abertura, três quadros de porteira, dez de zoom no primeiro canhão e os seis cortes da F85 (três seguindo e três parados, 15 quadros cada). A sonda posiciona uma bolinha dois pixels antes do gatilho e define a velocidade de largada na direção da boca, nas três páginas. A física faz o disparo. A sonda registra a idade do tiro dentro de desenharClarao e o roteiro exige o clarão nessa câmera. Nenhum pixel é injetado. Os custos de 2 e 9 ms são valores fixos do roteiro. Sem medição de desempenho.
 
 A primeira série (RTX, DPR 1, 2 ms, w0) usa o comparador do commit 9570c3b1. Para as seguintes, o lote extra também pode terminar no fim do zoom (índice 13), se todos os hashes procurados forem anteriores aos cortes. O resumo do estado até o índice 13 exclui a lista de cortes futuros nesse caso em todas as páginas. O roteiro compara os cortes completos em todas as fitas integrais.
+
+## Registro da coleta
+
+Na primeira série da RTX, Cima4 apresentou quatro hashes fora das duas primeiras tomadas da base. Na tomada 95, a v2.97 reproduziu juntos 0d5d868e, 0df01084, 13264133 e bf83e301 nos índices 1, 2, 3 e 13. O roteiro continua até 302 controles nesse caso.
