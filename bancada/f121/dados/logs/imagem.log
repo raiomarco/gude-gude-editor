@@ -1,0 +1,33 @@
+20.93 31.94 29.58 8/8235 3409368
+2026-12-20T01:13:15-03:00 r5-rtx-1-2-w0
+2026-12-20T01:13:15-03:00 cortes-software-1-2-w0
+/usr/bin/xvfb-run: linha 185: kill: (3409456) - Processo inexistente
+2026-12-20T01:24:36-03:00 r5-rtx-1-2-w1
+2026-12-20T01:27:16-03:00 r5-rtx-1-9-w0
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+Error: O Testar não carregou em base/f52:
+    at tomar (file:///tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/provar.mjs:283:36)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9)
+    at async tomar (file:///tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/provar.mjs:525:29)
+    at async Promise.all (index 2)
+    at async lote (file:///tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/comparar-imagem.mjs:13:19)
+    at async trio (file:///tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/comparar-imagem.mjs:40:43)
+    at async compararImagem (file:///tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/comparar-imagem.mjs:49:35)
+    at async file:///tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/provar.mjs:518:7 {
+  [cause]: page.waitForFunction: Timeout 15000ms exceeded.
+      at tomar (/tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/provar.mjs:280:22)
+      at async tomar (/tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/provar.mjs:525:29)
+      at async lote (/tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/comparar-imagem.mjs:13:19)
+      at async trio (/tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/comparar-imagem.mjs:40:43)
+      at async compararImagem (/tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/comparar-imagem.mjs:49:35)
+      at async file:///tmp/gude-f121/visual/bancada295/bancada/rodada-v2.9/provar.mjs:518:7 {
+    log: [],
+    name: 'TimeoutError'
+  }
+}
+
+Node.js v26.15.0

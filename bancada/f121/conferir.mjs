@@ -196,7 +196,7 @@ for(const grupo of ["r5","cortes","f73"])for(const perfil of ["rtx","software"])
       const hashes=new Set([...base.map(q=>q.hashes[i]),...am.map(q=>q.quadrosB[i])]);
       for(const h of hashes){
         assert.match(h,/^[a-f0-9]{64}$/);
-        if(hashes.size>1)tabela.push([serie,k,i,h,base.filter(q=>q.hashes[i]===h).length,base.length,am.filter(q=>q.quadrosB[i]===h).map(q=>q.nome).join(",")].join("\t"));
+        if(hashes.size>1)tabela.push([serie,k,i,h,base.filter(q=>q.hashes[i]===h).length,base.length,am.filter(q=>q.quadrosB[i]===h).map(q=>q.nome).join(",")||"-"].join("\t"));
       }
     }
   }
