@@ -1,0 +1,39 @@
+diff --git a/desenho.js b/desenho.js
+index 0d3e797f..e6b5a495 100644
+--- a/desenho.js
++++ b/desenho.js
+@@ -1484,6 +1484,17 @@ function desenharCanosDosFunis(ctx, d, janela, alto) {
+     }
+   }
+ }
++// A janela já inclui a borda. Deixe mais dois pixels da origem e dois do
++// ladrilho além dela. Só corte se as pontas forem exatas em precisão simples:
++// reconstituir a largura por diferença não pode mudar a escala do drawImage.
++function divisorDaSombra(inicio, tamanho, pixels, de, ate) {
++  const x = Math.fround(inicio), w = Math.fround(tamanho);
++  if (x !== inicio || Math.fround(x + w) !== x + w) return 1;
++  const limite = ate + 2 * (w / pixels + (ate - de) / (LADRILHO + 2 * BORDA));
++  let n = 1;
++  while (n < 16 && x + w / (2 * n) >= limite && Math.fround(x + w / (2 * n)) === x + w / (2 * n)) n *= 2;
++  return n;
++}
+ function desenharPlataforma(d, ctx, zoom, pula, janela) {
+   const { pista, visual: v, paleta: p } = d;
+   const vx = -v.lateral, vy = -v.camera, alto = (h2) => [vx * h2, vy * h2];
+@@ -1525,7 +1536,15 @@ function desenharPlataforma(d, ctx, zoom, pula, janela) {
+   const sb = d.sombrasDoPiso;
+   if (!pula.has("sombras")) {
+     if (fora || so !== undefined) { ctx.save(); caminhoDosPisos(ctx, pisos); ctx.clip(); }
+-    ctx.drawImage(sb.canvas, sb.x0, sb.y0, sb.w, sb.h);
++    // Só no ladrilho (sem giro): mantenha a origem e divida pela mesma potência
++    // de dois nos dois retângulos. Não recorte a foto do bloco nem a tela direta.
++    let nx = 1, ny = 1;
++    if (janela && so === undefined && ctx.imageSmoothingEnabled && ctx.imageSmoothingQuality === "low") {
++      nx = divisorDaSombra(sb.x0, sb.w, sb.canvas.width, janela.x1, janela.x2);
++      ny = divisorDaSombra(sb.y0, sb.h, sb.canvas.height, janela.y1, janela.y2);
++    }
++    if (nx === 1 && ny === 1) ctx.drawImage(sb.canvas, sb.x0, sb.y0, sb.w, sb.h);
++    else ctx.drawImage(sb.canvas, 0, 0, sb.canvas.width / nx, sb.canvas.height / ny, sb.x0, sb.y0, sb.w / nx, sb.h / ny);
+     if (fora || so !== undefined) ctx.restore();
+   }
+   if (pista.riscos) desenharRiscos(ctx, pista, p, zoom, pisos, janela);
