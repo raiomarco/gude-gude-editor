@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {existsSync, readFileSync, readdirSync} from "node:fs";
 import {gunzipSync} from "node:zlib";
-import {createHash} from "node:crypto";
+import {conferirRGBA} from "./rgba.mjs";
 import {fileURLToPath} from "node:url";
 process.chdir(fileURLToPath(new URL("dados/imagem/",import.meta.url)));
 const parcial=process.argv.includes("--parcial");
@@ -12,7 +12,14 @@ const pistas={"canhoes-198":198,"tudo-caro":18,cima4:7};
 const zoom=[.49,.76,1.15,1.6,1.15,.76,.49,.25,.13,.04];
 const sha=/^[a-f0-9]{64}$/;
 const variacoes=["serie\tpista\tindice\tsha256\tbase\ttomadas\tcores"];
-const falhas=[], recuperados=[], imagens=new Set();
+const falhas=[], recuperados=[], imagens=new Set(), obrigatorias=new Set();
+const sondas=new Map();
+for(const arq of (existsSync("../sonda")?readdirSync("../sonda"):[])){
+  const [amb,...linhas]=gunzipSync(readFileSync("../sonda/"+arq)).toString().trim().split("\n").map(JSON.parse);
+  assert.equal(linhas.filter(q=>q.tipo==="repintura").length,3);
+  assert.equal(linhas.filter(q=>q.tipo==="fita").length,3);
+  sondas.set(arq,{amb,linhas});
+}
 let series=0, casos=0, comparacoes=0, tomadas=0, claroes=0, cortes=0, lotes=0;
 function cobertura(f){
   assert.equal(f.canhoes,pistas[f.caso.pista]);
@@ -107,11 +114,46 @@ for(const custo of [2,9])for(const w of [0,1]){
       const hashes=cc.map(c=>c.hashes[i]).filter(Boolean), distintos=new Set([...hashes,h]);
       if(distintos.size>1)for(const d of distintos){
         imagens.add(d);
+        // O trio inicial salva todos os RGBA se divergir. Os trios extras
+        // salvam apenas variantes que diferem da primeira tomada da base.
+        if(d!==cc[0].hashes[i]||new Set([cc[0].hashes[i],cc[1].hashes[i],h]).size>1)obrigatorias.add(d);
         variacoes.push([serie,pista,i,d,hashes.filter(x=>x===d).length,hashes.length,Number(h===d)].join("\t"));
       }
       if(a.ausentes.includes(i)){
         const acertos=hashes.slice(inicial).filter(x=>x===h).length;
-        (acertos?recuperados:falhas).push({serie,pista,i,h,acertos,base:hashes.length});
+        const item={serie,pista,i,h,acertos,base:hashes.length};
+        let total=0, repetidas=0, extras=0, originais=0;
+        for(const [arq,sonda] of sondas){
+          if(!arq.startsWith(serie+"-"+pista+"-"))continue;
+          for(const key of ["base","renderer","chromium","canvas","raster","arvores"])assert.deepEqual(sonda.amb[key],amb[key]);
+          for(const q of sonda.linhas){
+            assert.equal(q.custo,custo);
+            assert.equal(q.caso.nome,p.caso.nome);
+            if(q.tipo==="fita"){
+              assert.equal(q.id,"base");assert(!q.worker);
+              for(const k of ["cameras","fases","cortes","claroes","abertura"])assert.deepEqual(q[k],ref[k]);
+              continue;
+            }
+            assert.equal(q.tipo,"repintura");
+            const k=q.cfg.indice, e=q.entradas[k];
+            assert.equal(q.estadoSHA256,a.estadoSHA256);
+            assert.equal(q.cfg.estado,a.estadoSHA256);
+            assert.equal(q.cfg.alvo,a.quadrosB[k]);
+            assert.equal(q.cfg.inicio,k); assert(q.cfg.imediata);
+            assert.deepEqual([e.camera.x,e.camera.y,e.camera.zoom],ref.cameras[k-1]);
+            assert.deepEqual([e.w,e.h,e.dpr],[1280*dpr,720*dpr,dpr]);
+            assert(q.hashes.length>0&&q.hashes.length<=q.cfg.repeticoes&&q.hashes.every(x=>sha.test(x)));
+            assert.equal(q.originais.length,104);assert.equal(q.original,q.originais[k]);
+            if(k===i){
+              total+=q.hashes.length;
+              repetidas+=q.hashes.filter(x=>x===h).length;
+            }
+            extras++;originais+=Number(q.originais[i]===h);
+          }
+          sonda.validada=true;
+        }
+        if(extras)Object.assign(item,{repinturas:total,acertosRepintura:repetidas,fitasExtras:extras,acertosExtras:originais});
+        (acertos||repetidas||originais?recuperados:falhas).push(item);
       }
     }
     casos++; tomadas+=cc.length; comparacoes+=p.quadros; cortes+=ref.cortes.length; claroes+=ref.claroes.filter(x=>x!==null).length;
@@ -119,16 +161,10 @@ for(const custo of [2,9])for(const w of [0,1]){
 }
 if(!parcial){
   assert.equal(series,16);assert.equal(comparacoes,4992);
-  const dir="rgba";
-  const arquivos=existsSync(dir)?readdirSync(dir):[];
-  for(const arquivo of arquivos){
-    const [,h,w,alt]=/^([a-f0-9]{64})-(\d+)x(\d+)\.rgba\.gz$/.exec(arquivo);
-    const bytes=gunzipSync(readFileSync(dir+"/"+arquivo));
-    assert.equal(bytes.length,Number(w)*Number(alt)*4);
-    assert.equal(createHash("sha256").update(bytes).digest("hex"),h);
-    assert(imagens.has(h));
-  }
-  for(const h of imagens)assert(arquivos.some(n=>n.startsWith(h+"-")),h);
+  const salvas=conferirRGBA();
+  for(const h of salvas)assert(imagens.has(h),h);
+  for(const h of obrigatorias)assert(salvas.has(h),h);
+  for(const [arq,s] of sondas)assert(s.validada,arq);
 }
 if(process.argv.includes("--tabela"))console.log(variacoes.join("\n"));
 else console.log(JSON.stringify({series,casos,comparacoes,tomadas,cortes,claroes,lotes,variantes:imagens.size,recuperados,falhas},null,2));
