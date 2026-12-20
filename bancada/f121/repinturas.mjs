@@ -47,7 +47,7 @@ for(const arq of readdirSync(pasta).filter(x=>/^(f73|cortes)-.*\.jsonl\.gz$/.tes
       if(i>0) {
         const cfg={alvo:h,indice:i,inicio:i,repeticoes:150,estado:q.estadoSHA256,imediata:true,cadencia:true};
         const dados=await executar("repintar",i+"_"+h.slice(0,12)+"_0",cfg);
-        achou=dados.some(x=>x.tipo==="repintura"&&(x.original===h||x.hashes.includes(h)));
+        achou=dados.some(x=>x.tipo==="repintura"&&x.hashes.includes(h));
       }
       if(!achou)pendentes.push(i);
     }

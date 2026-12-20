@@ -217,6 +217,7 @@ if(!parcial){
     const [acertos=0,total=0,originais=0,fitas=0]=repinturas.find(mesmo)?.slice(4)??[];
     const [positivos=0,novas=0]=entradas.find(mesmo)?.slice(4)??[];
     const exclusiva=exclusivas.some(([a,b,c,d,e])=>mesmo([a,b,c,e])&&d===n);
+    assert(acertos>0 || novas>=300 || s.startsWith("r5-"),"Sem repintura coincidente ou 300 controles em "+s+" "+k+" "+i);
     if(exclusiva)assert(hashes.has(h),"Sem RGBA da exclusiva "+h);
     matriz.push([...linha,novas,positivos,total,acertos,fitas,originais,+exclusiva,+hashes.has(h)].join("\t"));
   }
