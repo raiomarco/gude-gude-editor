@@ -2,6 +2,8 @@
 set -euo pipefail
 t=$1
 node --no-warnings "$2/pistas.mjs" "$t/visual/portal-bumper-v295.json" > "$2/dados/pistas.tsv"
+mkdir -p "$t/pistas"
+node --no-warnings "$2/codigo.mjs" "$t/pistas" >> "$2/dados/pistas.tsv"
 mkdir -p fisica
 for v in base direita; do
   rc=0
