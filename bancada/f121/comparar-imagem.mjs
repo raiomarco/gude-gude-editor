@@ -1,11 +1,12 @@
 // Trio com duas bases e a candidata e a barreira por quadro da R8c.
 // Controles adicionais usam trios de páginas novas da base intacta.
+import {readFileSync} from "node:fs";
 import { createHash } from "node:crypto";
 import { loadavg } from "node:os";
 import assert from "node:assert/strict";
 import { conferir, novaCena, finalizarTrio } from "./captura.mjs";
 const digest = fita => createHash("sha256").update(JSON.stringify(fita.map(q => q.estado))).digest("hex");
-export async function compararImagem({tomar, nomes, emitir}) {
+export async function compararImagem({tomar, nomes, emitir, campo}) {
   const r5=process.env.F121_GRUPO==="r5";
   const lote = async (ids, inicial, porteira=false) => {
     while (loadavg()[0]>60) await new Promise(ok=>setTimeout(ok,15000));
@@ -23,6 +24,30 @@ export async function compararImagem({tomar, nomes, emitir}) {
     return fitas;
   };
   assert.deepEqual(nomes,["direita"]);
+  // Uma interrupção em controles da R5 não descarta a candidata nem as
+  // tomadas concluídas. O resumo inclui a câmera efetiva de cada quadro.
+  if(r5 && process.env.R8_RETOMAR){
+    const linhas=readFileSync(process.env.R8_RETOMAR,"utf8").trim().split("\n").map(JSON.parse).filter(x=>x.caso===campo);
+    const am=linhas.find(x=>x.tipo==="amostra");
+    if(am){
+      const cc=linhas.filter(x=>x.tipo==="controle");
+      const {primeira,quantidade}=linhas.find(x=>x.tipo==="lote");
+      assert.equal(quantidade,300);
+      const total=primeira-1+quantidade;
+      assert.equal((total-cc.length)%3,0);
+      while(cc.length<total){
+        const trio=await lote(["base","base","base"],cc[0].hashes);
+        for(const fita of trio){
+          assert.equal(digest(fita),am.estadoSHA256);
+          const registro={tipo:"controle",tomada:cc.length+1,estadoSHA256:digest(fita),hashes:fita.map(x=>x.hash)};
+          emitir(registro); cc.push(registro);
+        }
+      }
+      const rgba=am.quadrosB.flatMap((h,i)=>cc.some(c=>c.hashes[i]===h)?[]:[i]);
+      emitir({tipo:"prova",nome:am.nome,estadoSHA256:am.estadoSHA256,quadros:am.quadrosB.length,controles:cc.length,rgba});
+      return;
+    }
+  }
   const [base,segunda,b] = await lote(["base","base",...nomes]);
   const inicial = base.map(q => q.hash);
   const alvos=[b];

@@ -35,3 +35,4 @@ adaptar('r/perfil.sh', [
     ('"$t/f/provar.mjs" prova','"$t/f/${F121_PROGRAMA:-provar}.mjs" prova'),
     ('grupo=$2 perfil=$3 dpr=$4 custo=$5 worker=$6','grupo=$2 perfil=$3 dpr=$4 custo=$5 worker=$6\nexport F121_GRUPO="$grupo"'),
 ])
+adaptar('r5/provar.mjs', [('await compararImagem({','await compararImagem({ campo,')])
