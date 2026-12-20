@@ -81,6 +81,7 @@ for nome in ['provar.mjs','pagina-f85.mjs']:
   const centros = new Map();''')
   trocar('cameraAbertura: f69.cameraAbertura, captura, canhao,','cameraAbertura: f69.cameraAbertura, canhoes:teste.pista.canhoes.length,alvo:alvo.de,captura,canhao,')
  p.write_text(s)
+if "--primeira" in sys.argv: sys.exit(0)
 # Nos controles extras, encerrar no fim do zoom caso todas as ausências
 # estejam antes do primeiro corte. A matriz e o A/A permanecem integrais.
 p=f/'comparar-imagem.mjs'

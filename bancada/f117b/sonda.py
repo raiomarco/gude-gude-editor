@@ -14,6 +14,7 @@ def trocar(a,b):
 for p in (v/'f').glob('*'):
  if p.is_file() and p.name not in ['repintar.mjs','pagina-repintura.mjs']:
   (r/'f'/p.name).write_bytes(p.read_bytes())
+(r/'f/chromium.sh').chmod(0o755)
 s=(v/'r/perfil.sh').read_text()
 trocar('"$t/f/provar.mjs" prova','"${t%/visual}/sonda/f/repintar.mjs" prova')
 trocar('RGBA="$t/e/rgba"', 'RGBA="${t%/visual}/sonda/rgba"')

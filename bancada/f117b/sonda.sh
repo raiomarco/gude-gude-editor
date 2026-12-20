@@ -11,6 +11,7 @@ while read -r serie pista indice tentativas rodada; do
   while ! awk '{exit ($1>60)}' /proc/loadavg; do sleep 20; done
   IFS=- read -r grupo perfil dpr custo worker <<< "$serie"
   echo "$(date -Is) $nome"
+  python3 -I "$a/adaptar.py" "$t"
   python3 -I "$a/sonda.py" "$t" "$serie"
   F109_REPETIR=$(gzip -dc "$a/dados/imagem/$serie.jsonl.gz" | jq -ec --arg p "$pista" --argjson i "$indice" --argjson n "$tentativas" '
     select(.tipo=="amostra" and .caso.pista==$p) | {estado:.estadoSHA256,alvo:.quadrosB[$i],indice:$i,inicio:$i,

@@ -1,0 +1,69 @@
+{
+  "series": 16,
+  "casos": 48,
+  "comparacoes": 4992,
+  "tomadas": 699,
+  "cortes": 288,
+  "claroes": 384,
+  "lotes": 2,
+  "variantes": 57,
+  "recuperados": [
+    {
+      "serie": "cortes-rtx-1-2-w0",
+      "pista": "cima4",
+      "i": 1,
+      "h": "0d5d868e531f0d95ba90f6437841fdc2fcaf061b45024b8ff75978884303898c",
+      "acertos": 2,
+      "base": 302
+    },
+    {
+      "serie": "cortes-rtx-1-2-w0",
+      "pista": "cima4",
+      "i": 2,
+      "h": "0df01084cd6505275eb2020695bfb6f078e923151f2f71e9fcb63e80a8e33d34",
+      "acertos": 2,
+      "base": 302
+    },
+    {
+      "serie": "cortes-rtx-1-2-w0",
+      "pista": "cima4",
+      "i": 3,
+      "h": "132641336ad8499584c4e11725497f83f699b1d30f0c1e4a50af94088a4ef3e2",
+      "acertos": 2,
+      "base": 302
+    },
+    {
+      "serie": "cortes-rtx-1-2-w0",
+      "pista": "cima4",
+      "i": 13,
+      "h": "bf83e3017f045b15da23d5a0218039e0b7d2d4b1f0c58c7307cbf89ce300d3e9",
+      "acertos": 2,
+      "base": 302
+    },
+    {
+      "serie": "cortes-rtx-2-2-w0",
+      "pista": "canhoes-198",
+      "i": 2,
+      "h": "266400796b3ba0533e922a7c98f7e95090de27c1fbce57ecb4c7be543eb01668",
+      "acertos": 0,
+      "base": 305,
+      "repinturas": 333,
+      "acertosRepintura": 1,
+      "fitasExtras": 3,
+      "acertosExtras": 0
+    },
+    {
+      "serie": "cortes-rtx-2-2-w0",
+      "pista": "canhoes-198",
+      "i": 33,
+      "h": "a221cdf4d1b2ace253b39980a09a67885a998e56c1226bcb1d8d4ca62e2ee7b6",
+      "acertos": 1,
+      "base": 305,
+      "repinturas": 0,
+      "acertosRepintura": 0,
+      "fitasExtras": 3,
+      "acertosExtras": 0
+    }
+  ],
+  "falhas": []
+}
