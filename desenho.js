@@ -3007,6 +3007,8 @@ function superAmostrar(ctx, c, desenhar) {
   ctx.drawImage(tela, 0, 0, w * F, h * F, x0, y0, w, h); ctx.restore();
   return true;
 }
+// as cores das fatias do canhão por paleta e altura (as mesmas strings, feitas uma vez só)
+const CORES_DO_CANHAO = new WeakMap();
 function desenharCanhao(ctx, c, d, alto, disparo, parte = null, jaAmostrado = false, dentro = null) {
   if (parte !== "clarao" && !jaAmostrado && superAmostrar(ctx, c, (g) => desenharCanhao(g, c, d, alto, disparo, "corpo", true, dentro))) {
     if (parte !== "corpo") desenharCanhao(ctx, c, d, alto, disparo, "clarao");
@@ -3084,12 +3086,16 @@ function desenharCanhao(ctx, c, d, alto, disparo, parte = null, jaAmostrado = fa
   const alturas = new Set([Hb, HL - CL, HL]);
   for (let h = 0; h <= HL; h += passoH) alturas.add(h);
   if (deFrente) encaixes();
+  let cores = CORES_DO_CANHAO.get(p);
+  if (!cores) CORES_DO_CANHAO.set(p, cores = new Map());
   for (const h of [...alturas].sort((x, y) => x - y)) {
     const [ox, oy] = alto(h);
+    let k = cores.get(h);
+    if (!k) cores.set(h, k = [escuro(0.35 + (h / Hc) * 0.4), metal(h / Hb), css(misturar(misturar(ferroBaixo, ferroAlto, 0.2 + 0.8 * (h / HL)), BRANCO, 0.04))]);
     em(ox, oy, () => {
-      if (h <= Hc) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, 0.3 * h / Hc, 0.6) : escuro(0.35 + (h / Hc) * 0.4); carreta(ctx); ctx.fill(); }
-      if (h <= Hb) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, h / Hb) : metal(h / Hb); traseira(ctx, h); ctx.fill(); }
-      ctx.fillStyle = arteTorre ? arteNaAltura(ctx, arteTorre, h / HL) : css(misturar(misturar(ferroBaixo, ferroAlto, 0.2 + 0.8 * (h / HL)), BRANCO, 0.04)); torre(ctx, h); ctx.fill();
+      if (h <= Hc) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, 0.3 * h / Hc, 0.6) : k[0]; carreta(ctx); ctx.fill(); }
+      if (h <= Hb) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, h / Hb) : k[1]; traseira(ctx, h); ctx.fill(); }
+      ctx.fillStyle = arteTorre ? arteNaAltura(ctx, arteTorre, h / HL) : k[2]; torre(ctx, h); ctx.fill();
       if (h === HL - CL) { ctx.strokeStyle = fio(0.25); ctx.lineWidth = 1.6; ctx.stroke(); }
       if (h === HL) { ctx.strokeStyle = fio(0.45); ctx.lineWidth = 1.4; ctx.stroke(); }
     });
