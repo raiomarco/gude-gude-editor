@@ -1484,6 +1484,25 @@ function desenharCanosDosFunis(ctx, d, janela, alto) {
     }
   }
 }
+// Só nos ladrilhos: pintarLadrilho usa escala potência de dois, sem giro, e
+// a janela inclui a borda. Só recorte se a cópia for 1:1 em pixels do canvas.
+function copiarSombraDoPiso(ctx, sb, janela) {
+  const c = sb.canvas;
+  if (janela && ctx.imageSmoothingQuality === "low" && ctx.filter === "none") {
+    const lado = LADRILHO + 2 * BORDA, s = lado / (janela.x2 - janela.x1);
+    const ox = sb.x0 * s, oy = sb.y0 * s;
+    if (sb.w * s === c.width && sb.h * s === c.height && Number.isInteger(ox) && Number.isInteger(oy)
+        && Math.abs(ox) + c.width < 2 ** 24 && Math.abs(oy) + c.height < 2 ** 24) {
+      const x = janela.x1 * s - ox, y = janela.y1 * s - oy;
+      // Mais dois pixels de folga para o filtro, sem deslocar a amostragem.
+      const u = Math.max(0, x - 2), v = Math.max(0, y - 2);
+      const w = Math.min(c.width, x + lado + 2) - u, h = Math.min(c.height, y + lado + 2) - v;
+      if (w > 0 && h > 0) ctx.drawImage(c, u, v, w, h, sb.x0 + u / s, sb.y0 + v / s, w / s, h / s);
+      return;
+    }
+  }
+  ctx.drawImage(c, sb.x0, sb.y0, sb.w, sb.h);
+}
 function desenharPlataforma(d, ctx, zoom, pula, janela) {
   const { pista, visual: v, paleta: p } = d;
   const vx = -v.lateral, vy = -v.camera, alto = (h2) => [vx * h2, vy * h2];
@@ -1525,7 +1544,7 @@ function desenharPlataforma(d, ctx, zoom, pula, janela) {
   const sb = d.sombrasDoPiso;
   if (!pula.has("sombras")) {
     if (fora || so !== undefined) { ctx.save(); caminhoDosPisos(ctx, pisos); ctx.clip(); }
-    ctx.drawImage(sb.canvas, sb.x0, sb.y0, sb.w, sb.h);
+    copiarSombraDoPiso(ctx, sb, so === undefined ? janela : null);
     if (fora || so !== undefined) ctx.restore();
   }
   if (pista.riscos) desenharRiscos(ctx, pista, p, zoom, pisos, janela);
