@@ -13,3 +13,5 @@ A primeira série (RTX, DPR 1, 2 ms, w0) usa o comparador do commit 9570c3b1. Pa
 ## Registro da coleta
 
 Na primeira série da RTX, Cima4 apresentou quatro hashes fora das duas primeiras tomadas da base. Na tomada 95, a v2.97 reproduziu juntos 0d5d868e, 0df01084, 13264133 e bf83e301 nos índices 1, 2, 3 e 13. O roteiro continua até 302 controles nesse caso.
+
+A segunda reprodução dos quatro hashes de Cima4 ocorreu na tomada 181. Na RTX em DPR 2 a 2 ms sem Worker, em canhoes-198, a base reproduziu a221cdf4 (índice 33) na tomada 261. O índice 2 (26640079) ficou em 0/305, com cinco canais RGB diferentes em relação a b7c50628. A sonda da F109b foi adaptada para repetir a função inteira imediatamente após a captura do quadro, antes de qualquer avanço da física.
