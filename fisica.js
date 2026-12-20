@@ -202,15 +202,23 @@ const LADO_DO_BLOCO = CELULA / LADO, CELULAS_POR_BLOCO = LADO_DO_BLOCO ** 2;
 const LIMITE_DO_CONTORNO = MEIA_DIAGONAL + 1e-9;
 function contornoNaLinha(p, y) {
   const cortes = [], segmentos = [];
+  let lo = Infinity, hi = -Infinity;
   for (let k = 0, j = p.length - 1; k < p.length; j = k++) {
     const a = p[j], b = p[k], ay = a[1], by = b[1];
-    if ((by > y) !== (ay > y)) cortes.push(((a[0] - b[0]) * (y - by)) / (ay - by) + b[0]);
+    if ((by > y) !== (ay > y)) {
+      const corte = ((a[0] - b[0]) * (y - by)) / (ay - by) + b[0];
+      cortes.push(corte); lo = Math.min(lo, corte); hi = Math.max(hi, corte);
+    }
     const dy = by - ay, ry = y - ay;
     if (ry - Math.max(0, dy) > LIMITE_DO_CONTORNO || ry - Math.min(0, dy) < -LIMITE_DO_CONTORNO) continue;
     const dx = b[0] - a[0];
     segmentos.push(a[0], dx, dy, ry, dx * dx + dy * dy || 1);
+    lo = Math.min(lo, a[0] + Math.min(0, dx) - LIMITE_DO_CONTORNO - 1e-6);
+    hi = Math.max(hi, a[0] + Math.max(0, dx) + LIMITE_DO_CONTORNO + 1e-6);
   }
-  return { cortes, segmentos, x: NaN, classe: 0 };
+  // Com número ímpar de cortes, o teste de dentro pode valer à esquerda.
+  if (cortes.length % 2) lo = -Infinity;
+  return { cortes, segmentos, x: NaN, classe: 0, lo, hi };
 }
 function dentroNaLinha(x, cortes) {
   let dentro = false;
@@ -230,6 +238,7 @@ function pertoDoContorno(x, s) {
   return false;
 }
 function classeNoContorno(x, c) {
+  if (x < c.lo || x > c.hi) return 0;
   if (c.x !== x) {
     c.x = x;
     c.classe = pertoDoContorno(x, c.segmentos) ? 2 : dentroNaLinha(x, c.cortes) ? 1 : 0;
