@@ -13,3 +13,6 @@ trocar('r5/navegador.sh','taskset -c 8-15','taskset -c "$F73_CPUS"')
 trocar('r5/provar.mjs',r'/^Cpus_allowed_list:\s+8-15$/m',r'rtx ? /^Cpus_allowed_list:\s+8-15$/m : /^Cpus_allowed_list:\s+16-23$/m')
 trocar('r5/provar.mjs','cpus: "8-15"', 'cpus: process.env.F73_CPUS')
 trocar('f/provar.mjs','cpuNode: 15', 'cpuNode: +process.env.F121_NODE')
+trocar("r/perfil.sh","exec xvfb-run -a -s",'''tela=$((1195+F121_NODE))
+[[ ! -e /tmp/.X$tela-lock ]]
+exec xvfb-run -n "$tela" -s''')
