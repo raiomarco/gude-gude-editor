@@ -1,5 +1,5 @@
 // Prova adicional por quadro. O estado de referência inclui a câmera efetiva.
-import {readFileSync,existsSync,readdirSync,writeFileSync,mkdirSync} from "node:fs";
+import {openSync,closeSync,readFileSync,existsSync,readdirSync,writeFileSync,mkdirSync} from "node:fs";
 import {spawnSync} from "node:child_process";
 import {gunzipSync,gzipSync} from "node:zlib";
 import {loadavg} from "node:os";
@@ -24,8 +24,12 @@ for(const arq of readdirSync(pasta).filter(x=>/^(f73|cortes)-.*\.jsonl\.gz$/.tes
         const env={...process.env,ALVOS:"direita",R8_RETOMAR:"",F121_PROGRAMA:tipo,
           [tipo==="entradas"?"F109_ENTRADA":"F109_REPETIR"]:JSON.stringify(cfg)};
         console.log(new Date().toISOString(),serie,nome,arquivo);
+        const bruto=t+"/"+prefixo+arquivo+"-"+Date.now()+".jsonl";
+        const fd=openSync(bruto,"wx");
         const r=spawnSync("bash",[v+"/r/"+tipo+".sh",v,grupo,perfil,dpr,custo,worker.slice(1),"^"+nome+"$"],
-          {cwd:v,encoding:"utf8",maxBuffer:64000000,env});
+          {cwd:v,encoding:"utf8",stdio:["ignore",fd,"pipe"],maxBuffer:64000000,env});
+        closeSync(fd);
+        r.stdout=readFileSync(bruto,"utf8");
         if(r.status!==0){
           writeFileSync(t+"/"+prefixo+arquivo+".falha",r.stderr+"\n"+r.stdout);
           throw Error("Falhou "+prefixo+arquivo);
