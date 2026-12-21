@@ -247,7 +247,7 @@ function indiceDosBlocos(tamanho, chaves) {
     get(k) { const n = numeros[k]; return n ? (n - 1) * CELULAS_POR_BLOCO : undefined; },
   };
 }
-function montarCelulas(sim) {
+function montarCelulas(sim, adiar) {
   const zonas = sim.pista.zonas || [];
   if (!zonas.length) return null;
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
@@ -286,7 +286,7 @@ function montarCelulas(sim) {
   const indicesDosPisos = pisos?.map((p, i) => indiceDoPoligono.get(p) ?? zonas.length + i);
   // (12/12) Esta classificação e a de refazerCelula (depois da queda)
   // têm que mudar juntas pra dar a mesma resposta.
-  for (const [by, linha] of linhas) {
+  function preencherLinha(by, linha) {
     const j0 = by * LADO_DO_BLOCO - dy;
     for (let j = Math.max(0, j0); j < Math.min(ny, j0 + LADO_DO_BLOCO); j++) {
       const cy = y1 + (j + 0.5) * LADO, deslocamento = (j - j0) * LADO_DO_BLOCO;
@@ -318,7 +318,22 @@ function montarCelulas(sim) {
       }
     }
   }
-  return { x1, y1, nx, ny, dx, dy, colunas, blocos, valores, vazio };
+  const grade = { x1, y1, nx, ny, dx, dy, colunas, blocos, valores, vazio };
+  if (!adiar) {
+    for (const [by, linha] of linhas) preencherLinha(by, linha);
+    return grade;
+  }
+  // No checkpoint a pista fica parada até Largar. Só entrega a grade inteira.
+  const fila = linhas.entries();
+  sim.completarCelulas = (pausar) => {
+    for (const [by, linha] of fila) {
+      preencherLinha(by, linha);
+      if (pausar && pausar()) return;
+    }
+    sim.celulas = grade;
+    sim.completarCelulas = null;
+  };
+  return null;
 }
 function indiceDaCelula(c, i, j) {
   const ix = i + c.dx, iy = j + c.dy;
@@ -389,7 +404,7 @@ function classeNoPonto(x, y, poligono) {
 export function criarSimulacao(RAPIER, pista, opcoes = {}) {
   return colocarBolinhas(criarMundo(RAPIER, pista, opcoes), opcoes);
 }
-export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
+export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO, adiarCelulas = false } = {}) {
   const a = { ...AJUSTE_PADRAO, ...ajuste };
   const mundo = new RAPIER.World({ x: 0, y: 0 });
   const sim = { RAPIER, mundo, pista, ajuste: a, semente: null, passos: 0, tempo: 0, largou: false, tempoDaLargada: null,
@@ -457,7 +472,7 @@ export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
   sim.canhoes = pista.canhoes || [];
   sim.funis = pista.funis || [];
   sim.temPinosNoFunil = sim.funis.some((f) => f.pinos && f.pinos.length);
-  sim.celulas = montarCelulas(sim);
+  sim.celulas = montarCelulas(sim, adiarCelulas);
   // PULO DA PAREDE: quais paredes são da roleta (o limite dela é maior)
   if (pista.blocoDaParede && pista.blocos) {
     const roletas = new Set(pista.blocos.filter((k) => k.tipo === "roleta").map((k) => k.id));
@@ -639,6 +654,7 @@ export function mudarAjuste(sim, novo) {
 }
 
 export function largar(sim) {
+  sim.completarCelulas?.();
   if (sim.largou) return;
   sim.largou = true;
   sim.tempoDaLargada = sim.tempo;
@@ -1070,6 +1086,7 @@ export function turboEmbaixo(sim, b) {
 function velocidadeEm(corpo, alvo) { return corpo.velocidadeEm?.(alvo) ?? corpo.linvel(); }
 function posicaoEm(corpo, alvo) { return corpo.posicaoEm?.(alvo) ?? corpo.translation(); }
 export function passo(sim) {
+  sim.completarCelulas?.();
   const { mundo, ajuste: a, pista } = sim;
   const leitura = sim.leituraDoPasso ??= { x: 0, y: 0 };
   if (!sim.pecasPertoProntas) prepararPecasPerto(sim);
@@ -1780,6 +1797,7 @@ function tirarDaGrade(grade, formas, indices, folga, C) {
   }
 }
 export function derrubarBlocos(sim, ids) {
+  sim.completarCelulas?.();
   const P = sim.pista, cai = (id) => ids.has(id);
   if (!sim.blocosCaidos) sim.blocosCaidos = new Set();
   for (const id of ids) sim.blocosCaidos.add(id);
