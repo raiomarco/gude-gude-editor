@@ -1,0 +1,14 @@
+set -eu
+t=/tmp/gude-rdt
+v=$t/visual
+export ALVOS="b1 b2 b3 b4" TAMANHOS=1280x720
+for w in 0 1; do for d in 1 2; do for p in software rtx; do for c in 2 9; do for VISUAL in simples 3d; do
+ export VISUAL
+ n=$p-$d-$c-w$w-$VISUAL
+ if [[ -s $t/dados/$n.jsonl ]]; then continue; fi
+ while ! awk '{exit ($1>60)}' /proc/loadavg; do sleep 20; done
+ echo "$(date -Is) $n"
+ bash "$v/r/perfil.sh" "$v" f73 "$p" "$d" "$c" "$w" normal > "$t/$n.part" 2>"$t/$n.err" || { tail -c1600 "$t/$n.err"; exit 1; }
+ [[ $(grep -c '"tipo":"prova"' "$t/$n.part") == 8 ]]
+ mv "$t/$n.part" "$t/dados/$n.jsonl"
+done; done; done; done; done

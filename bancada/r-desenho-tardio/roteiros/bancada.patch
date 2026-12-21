@@ -1,0 +1,95 @@
+--- a/f/pagina-f85.mjs
++++ b/f/pagina-f85.mjs
+@@ -20,3 +20,3 @@
+
+-export async function abrir({ pista, worker, dpr, espalhar, queda, somenteAbertura }) {
++export async function abrir({ visual, pista, worker, dpr, espalhar, queda, somenteAbertura }) {
+   await document.fonts.ready;
+@@ -40,2 +40,6 @@
+   $("teste-quantas").value = quantas;
++  document.querySelector(".ext-botoes button").click();
++  const limite = Date.now()+10000;
++  while ($("ed-construcao").hidden && Date.now()<limite) await new Promise(r=>setTimeout(r,5));
++  if ($("ed-construcao").hidden) throw Error("Editor não abriu");
+   const erro = f69.aoTestar(structuredClone(definicao), () => {});
+@@ -44,2 +48,4 @@
+     if (teste.sim) throw Error("A prova de carregamento requer a física ainda indisponível");
++    await new Promise(r=>setTimeout(r,0));
++    if (!teste.rodando) throw Error("Sem RAF de abertura");
+     await window.f69Quadro(16.75);
+@@ -62,6 +68,6 @@
+   }
+-  document.querySelector('[data-modo="3d"]').click();
++  document.querySelector('[data-modo="' + visual + '"]').click();
+   f69.camera = (await import("/apoio/camera.mjs")).prepararCamera(teste.pista);
+   if (Boolean(teste.motor) !== worker || teste.sim.bolinhas.length !== quantas ||
+-      $("teste-tela").width !== innerWidth * dpr || teste.modo !== "3d") {
++      $("teste-tela").width !== innerWidth * dpr || teste.modo !== visual) {
+     throw Error("Modo, número de bolinhas ou DPR inesperado");
+@@ -121,3 +127,3 @@
+   f69.quadro = (raf, sim) => {
+-    if (teste.modo !== "3d") throw Error("O Testar saiu do 3D");
++    if (teste.modo !== visual) throw Error("O Testar saiu do 3D");
+     if (perfil && !quadros.length) console.timeStamp("f69-coletaInicio");
+@@ -149,3 +155,3 @@
+
+-export async function provar({ porteira, normal, worker, queda, corteOcupado, dt, capturar, dtF84, igualarCamera }) {
++export async function provar({ visual, porteira, normal, worker, queda, corteOcupado, dt, capturar, dtF84, igualarCamera }) {
+   function blocoComBolinhas(teste, B) {
+@@ -201,3 +207,3 @@
+     await window.f69Quadro(dt);
+-    if (!retrato || teste.erro || teste.modo !== "3d") throw Error("O quadro fixo não foi desenhado");
++    if (!retrato || teste.erro || teste.modo !== visual) throw Error("O quadro fixo não foi desenhado");
+     const sim = teste.sim, assinatura = worker ? sim.provaF69 : f69.F.assinatura(sim);
+@@ -235,3 +241,3 @@
+   const instantes = [8, 21, 34];
+-  for (let i = 0; i < 48; i++) {
++  for (let i = 0; i < 8; i++) {
+     if (queda) {
+@@ -252,2 +258,3 @@
+   }
++  return {quadros,cortes,abertura:f69.rgbaAbertura,cameraAbertura:f69.cameraAbertura,camerasPintadas};
+   if (quedasAntesDoCorteOcupado !== undefined) {
+--- a/f/provar.mjs
++++ b/f/provar.mjs
+@@ -1,3 +1,3 @@
+ import { instalar } from "./captura.mjs";
+-function usaWorker(id) { return id !== "base" && process.env.R6B1_WORKER === "1"; }
++function usaWorker(id) { return process.env.R6B1_WORKER === "1"; }
+ import { habilitarCortes } from "./cortes.mjs";
+@@ -200,3 +200,3 @@
+       const nome = [pista, queda ? "queda" : "normal", dpr, w+"x"+h].join("-");
+-      if (!filtro || new RegExp(filtro).test(nome)) casos.push({ pista, queda, dpr, nome, w, h });
++      if (!filtro || new RegExp(filtro).test(nome)) casos.push({ visual: process.env.VISUAL, pista, queda, dpr, nome, w, h });
+     }
+@@ -360,3 +360,3 @@
+       const r = await emPagina(browser, id, {...caso,porteira}, provar);
+-      assert.equal(r.quadros.length, porteira ? 3 : normal ? caso.queda ? 90 : 75 : 93);
++      assert.equal(r.quadros.length, porteira ? 3 : 11);
+       assert.equal(r.cortes.length, porteira ? 0 : normal ? caso.queda ? 4 : 0 : 6);
+@@ -364,3 +364,3 @@
+       emitir({ tipo: "fita", id, caso, porteira, worker: usaWorker(id), custo: Number(process.env.F84_CUSTO),
+-        cortes: r.cortes, cameras: r.camerasPintadas, fases: r.quadros.map(q => [q.fase, q.tremendo]),
++        abertura: r.cameraAbertura, passos: r.quadros.map(q=>q.passo), poses:r.quadros.map(q=>q.fisica), assinaturas:r.quadros.map(q=>q.assinatura), cortes: r.cortes, cameras: r.camerasPintadas, fases: r.quadros.map(q => [q.fase, q.tremendo]),
+         quedas: Math.max(...r.quadros.map(q => q.quedas)) });
+--- a/f/instrumentar-f85.mjs
++++ b/f/instrumentar-f85.mjs
+@@ -38,3 +38,3 @@
+     texto=texto.replace(/(function desenharSimples\(sim, fracao, dpr, agora(, cam = teste\.cam)?\) \{)/,
+-      (_,assinatura,cam)=>assinatura+"\n  window.f69.aberturaEfetiva = { ..."+(cam?"cam":"teste.cam")+" };");
++      (_,assinatura,cam)=>assinatura+"\n  window.f69.cameraPintada = window.f69.aberturaEfetiva = { ..."+(cam?"cam":"teste.cam")+" };");
+     const placar = '$("teste-chegaram").textContent = sim.chegaram.length;';
+--- a/r/perfil.sh
++++ b/r/perfil.sh
+@@ -4,4 +4,4 @@
+ grupo=$2 perfil=$3 dpr=$4 custo=$5 worker=$6
+-export TMPDIR="$t/tmp" R5_TMP="$t/tmp" R5_SCOPE="gude-f109b-chromium-$$"
+-export R5_CHROMIUM="$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
++export TMPDIR="$t/tmp" R5_TMP="$t/tmp" R5_SCOPE="gude-rdt-chromium-$$"
++export R5_CHROMIUM="/tmp/gude-rdt/chrome-linux64/chrome"
+ export R5_LAUNCHER="$t/r5/navegador.sh"
+@@ -19,3 +19,3 @@
+   sha=$(cat "$t/$id.sha")
+-  if [[ $worker = 1 && $id != base ]]; then sha=$(cat "$t/$id.worker"); fi
++  if [[ $worker = 1 ]]; then sha=$(cat "$t/$id.worker"); fi
+   if [[ $id = base ]]; then R6B1_BASE=$sha; continue; fi

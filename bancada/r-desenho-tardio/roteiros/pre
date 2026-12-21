@@ -1,0 +1,5 @@
+set -eu
+t=/tmp/gude-rdt
+cd "$t/ref"
+mkdir -p ../logs
+printf '%s\n' bancada/{desvio-d0b95ec,referencia-d0b95ec*}.json | xargs -P6 -n1 bash -ec 'node --no-warnings bancada/conferir.mjs comparar /tmp/gude-rdt/b "$1" > "../logs/$(basename "$1").log"' _

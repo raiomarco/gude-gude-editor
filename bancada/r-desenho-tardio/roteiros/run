@@ -1,0 +1,9 @@
+set -euo pipefail
+uptime
+awk '{exit ($1>60)}' /proc/loadavg
+f=$HOME/liderancas/carga.tsv
+id=gude-rdt-$1-$$
+trap 'flock -x "$f.lock" sed -i "/^gude\t$id\t/d" "$f"' EXIT
+( flock -x 9; printf 'gude\t%s\t%s\t%s\t%s\n' "$id" "$(date -Is)" "Revisão desenho tardio $1" "$$" >> "$f" ) 9>"$f.lock"
+shift
+"$@"

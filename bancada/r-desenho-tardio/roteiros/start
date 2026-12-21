@@ -1,0 +1,2 @@
+uptime
+systemd-run --user --unit=gude-rdt-$1-$$ --collect --working-directory="$PWD" -p AllowedCPUs=8-15 -p CPUQuota=800% -p MemoryMax=4G /bin/bash /tmp/gude-rdt/run "$@"
