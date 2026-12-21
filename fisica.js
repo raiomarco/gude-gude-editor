@@ -86,7 +86,21 @@ function dentroDoPoligono(x, y, p) {
   return dentro;
 }
 const CELULA = 120;  // px: a grade para achar a zona de um ponto rápido
-const CELULA_PADRAO = CELULA, LIMITE_DA_GRADE_PLANA = 262144;
+const CELULA_PADRAO = CELULA, LIMITE_DA_GRADE_PLANA = 262144, LIMITE_COORD_PLANA = 34359738368;
+function cabeNaGradePlana(gi0, gi1, gj0, gj1) {
+  if (gi0 < -LIMITE_COORD_PLANA || gi1 > LIMITE_COORD_PLANA || gj0 < -LIMITE_COORD_PLANA || gj1 > LIMITE_COORD_PLANA) return false;
+  const ni = gi1 - gi0 + 1, nj = gj1 - gj0 + 1, total = ni * nj;
+  return nj <= 65536 && Number.isSafeInteger(total) && total <= LIMITE_DA_GRADE_PLANA;
+}
+// Fora do retângulo, resolve qualquer alias (i, j) com mesma chave i * 65536 + j
+// para a única posição canônica (i0 + di, j0 + dj) quando nj <= 65536.
+function indiceNaGradePlana(i0, j0, ni, nj, chave) {
+  if (!ni || !Number.isInteger(chave)) return -1;
+  const kMin = i0 * 65536 + j0;
+  if (chave < kMin || chave > kMin + (ni - 1) * 65536 + nj - 1) return -1;
+  const d = chave - kMin, di = Math.floor(d / 65536), dj = d - di * 65536;
+  return dj < nj ? di * nj + dj : -1;
+}
 // Grade retangular contígua: consulta por índice direto em vez de Map,
 // mantendo get/iteradores para conferência e dados planos para o Worker.
 class GradePlana {
@@ -94,9 +108,14 @@ class GradePlana {
     this.i0 = i0; this.j0 = j0; this.ni = ni; this.nj = nj; this.slots = slots;
   }
   get(chave) {
-    if (!this.ni || !Number.isInteger(chave)) return undefined;
-    const d = chave - this.j0, i = Math.floor(d / 65536), dj = d - i * 65536, di = i - this.i0;
-    return di >= 0 && di < this.ni && dj < this.nj ? this.slots[di * this.nj + dj] : undefined;
+    const s = indiceNaGradePlana(this.i0, this.j0, this.ni, this.nj, chave);
+    return s >= 0 ? this.slots[s] : undefined;
+  }
+  has(chave) { return this.get(chave) !== undefined; }
+  get size() {
+    let n = 0;
+    for (let s = 0; s < this.slots.length; s++) if (this.slots[s]) n++;
+    return n;
   }
   *keys() {
     const { i0, j0, ni, nj, slots } = this;
@@ -120,7 +139,9 @@ function celulaDaGrade(grade, i, j) {
   const slots = grade.slots;
   if (slots) {
     const di = i - grade.i0, dj = j - grade.j0;
-    return di >= 0 && dj >= 0 && di < grade.ni && dj < grade.nj ? slots[di * grade.nj + dj] : undefined;
+    if (di >= 0 && dj >= 0 && di < grade.ni && dj < grade.nj) return slots[di * grade.nj + dj];
+    const s = indiceNaGradePlana(grade.i0, grade.j0, grade.ni, grade.nj, i * 65536 + j);
+    return s >= 0 ? slots[s] : undefined;
   }
   return grade.get(i * 65536 + j);
 }
@@ -147,9 +168,8 @@ function montarGrade(zonas, folga = 0, CELULA = CELULA_PADRAO) {
     }
   }
   if (!(gi0 <= gi1)) return new GradePlana(0, 0, 0, 0, []);
-  const ni = gi1 - gi0 + 1, nj = gj1 - gj0 + 1, total = ni * nj;
-  if (Number.isSafeInteger(total) && total <= LIMITE_DA_GRADE_PLANA && nj <= 65536) {
-    const slots = new Array(total);
+  if (cabeNaGradePlana(gi0, gi1, gj0, gj1)) {
+    const ni = gi1 - gi0 + 1, nj = gj1 - gj0 + 1, slots = new Array(ni * nj);
     for (let indice = 0; indice < n; indice++) {
       const b = indice * 4, i0 = caixas[b], i1 = caixas[b + 1], j0 = caixas[b + 2], j1 = caixas[b + 3];
       for (let i = i0; i <= i1; i++) {
@@ -1283,9 +1303,8 @@ function pecasPerto(lista, caixa) {
     }
   }
   if (!(gi0 <= gi1)) return () => VAZIA;
-  const ni = gi1 - gi0 + 1, nj = gj1 - gj0 + 1, total = ni * nj;
-  if (Number.isSafeInteger(total) && total <= LIMITE_DA_GRADE_PLANA && nj <= 65536) {
-    const slots = new Array(total);
+  if (cabeNaGradePlana(gi0, gi1, gj0, gj1)) {
+    const ni = gi1 - gi0 + 1, nj = gj1 - gj0 + 1, slots = new Array(ni * nj);
     for (let p = 0; p < n; p++) {
       const b = p * 4, i0 = caixas[b], i1 = caixas[b + 1];
       if (!(i0 <= i1)) continue;
@@ -1299,8 +1318,11 @@ function pecasPerto(lista, caixa) {
       }
     }
     return (x, y) => {
-      const di = Math.floor(x / CELULA) - gi0, dj = Math.floor(y / CELULA) - gj0;
-      return di >= 0 && dj >= 0 && di < ni && dj < nj ? slots[di * nj + dj] || VAZIA : VAZIA;
+      const i = Math.floor(x / CELULA), j = Math.floor(y / CELULA);
+      const di = i - gi0, dj = j - gj0;
+      if (di >= 0 && dj >= 0 && di < ni && dj < nj) return slots[di * nj + dj] || VAZIA;
+      const s = indiceNaGradePlana(gi0, gj0, ni, nj, i * 65536 + j);
+      return (s >= 0 && slots[s]) || VAZIA;
     };
   }
   const g = new Map();
@@ -2138,20 +2160,30 @@ function tirarDaGrade(grade, forma, indices, folga, C) {
   for (const n of indices) {
     let a1 = Infinity, a2 = -Infinity, b1 = Infinity, b2 = -Infinity;
     for (const [x, y] of forma(n)) { if (x < a1) a1 = x; if (x > a2) a2 = x; if (y < b1) b1 = y; if (y > b2) b2 = y; }
+    const fi0 = Math.floor((a1 - folga) / C), fi1 = Math.floor((a2 + folga) / C);
+    const fj0 = Math.floor((b1 - folga) / C), fj1 = Math.floor((b2 + folga) / C);
     if (slots) {
-      const i0 = Math.max(grade.i0, Math.floor((a1 - folga) / C)), i1 = Math.min(grade.i0 + grade.ni - 1, Math.floor((a2 + folga) / C));
-      const j0 = Math.max(grade.j0, Math.floor((b1 - folga) / C)), j1 = Math.min(grade.j0 + grade.nj - 1, Math.floor((b2 + folga) / C));
-      for (let i = i0; i <= i1; i++) {
-        const base = (i - grade.i0) * grade.nj - grade.j0;
-        for (let j = j0; j <= j1; j++) {
-          const s = base + j, l = slots[s];
+      if (fi0 >= grade.i0 && fi1 < grade.i0 + grade.ni && fj0 >= grade.j0 && fj1 < grade.j0 + grade.nj) {
+        for (let i = fi0; i <= fi1; i++) {
+          const base = (i - grade.i0) * grade.nj - grade.j0;
+          for (let j = fj0; j <= fj1; j++) {
+            const s = base + j, l = slots[s];
+            if (!l) continue;
+            const fica = l.filter((x) => x !== n);
+            slots[s] = fica.length ? fica : undefined;
+          }
+        }
+      } else if (grade.ni) {
+        for (let i = fi0; i <= fi1; i++) for (let j = fj0; j <= fj1; j++) {
+          const s = indiceNaGradePlana(grade.i0, grade.j0, grade.ni, grade.nj, i * 65536 + j);
+          const l = s >= 0 ? slots[s] : undefined;
           if (!l) continue;
           const fica = l.filter((x) => x !== n);
           slots[s] = fica.length ? fica : undefined;
         }
       }
     } else {
-      for (let i = Math.floor((a1 - folga) / C); i <= Math.floor((a2 + folga) / C); i++) for (let j = Math.floor((b1 - folga) / C); j <= Math.floor((b2 + folga) / C); j++) {
+      for (let i = fi0; i <= fi1; i++) for (let j = fj0; j <= fj1; j++) {
         const k = i * 65536 + j, l = grade.get(k);
         if (!l) continue;
         const fica = l.filter((x) => x !== n);
