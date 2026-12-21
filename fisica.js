@@ -86,16 +86,85 @@ function dentroDoPoligono(x, y, p) {
   return dentro;
 }
 const CELULA = 120;  // px: a grade para achar a zona de um ponto rápido
-const CELULA_PADRAO = CELULA;
+const CELULA_PADRAO = CELULA, LIMITE_DA_GRADE_PLANA = 262144;
+// Grade retangular contígua: consulta por índice direto em vez de Map,
+// mantendo get/iteradores para conferência e dados planos para o Worker.
+class GradePlana {
+  constructor(i0, j0, ni, nj, slots) {
+    this.i0 = i0; this.j0 = j0; this.ni = ni; this.nj = nj; this.slots = slots;
+  }
+  get(chave) {
+    if (!this.ni || !Number.isInteger(chave)) return undefined;
+    const d = chave - this.j0, i = Math.floor(d / 65536), dj = d - i * 65536, di = i - this.i0;
+    return di >= 0 && di < this.ni && dj < this.nj ? this.slots[di * this.nj + dj] : undefined;
+  }
+  *keys() {
+    const { i0, j0, ni, nj, slots } = this;
+    for (let di = 0; di < ni; di++) {
+      const base = di * nj, k0 = (i0 + di) * 65536 + j0;
+      for (let dj = 0; dj < nj; dj++) if (slots[base + dj]) yield k0 + dj;
+    }
+  }
+  *[Symbol.iterator]() {
+    const { i0, j0, ni, nj, slots } = this;
+    for (let di = 0; di < ni; di++) {
+      const base = di * nj, k0 = (i0 + di) * 65536 + j0;
+      for (let dj = 0; dj < nj; dj++) {
+        const v = slots[base + dj];
+        if (v) yield [k0 + dj, v];
+      }
+    }
+  }
+}
+function celulaDaGrade(grade, i, j) {
+  const slots = grade.slots;
+  if (slots) {
+    const di = i - grade.i0, dj = j - grade.j0;
+    return di >= 0 && dj >= 0 && di < grade.ni && dj < grade.nj ? slots[di * grade.nj + dj] : undefined;
+  }
+  return grade.get(i * 65536 + j);
+}
+function clonarGrade(grade) {
+  return grade.slots ? new GradePlana(grade.i0, grade.j0, grade.ni, grade.nj, grade.slots.slice()) : new Map(grade);
+}
 function montarGrade(zonas, folga = 0, CELULA = CELULA_PADRAO) {
-  const grade = new Map();
-  for (let indice = 0; indice < zonas.length; indice++) {
+  const n = zonas.length;
+  if (!n) return new GradePlana(0, 0, 0, 0, []);
+  const caixas = new Float64Array(n * 4);
+  let gi0 = Infinity, gi1 = -Infinity, gj0 = Infinity, gj1 = -Infinity;
+  for (let indice = 0; indice < n; indice++) {
     const poligono = zonas[indice].poligono;
     let x1 = Infinity, x2 = -Infinity, y1 = Infinity, y2 = -Infinity;
     // (sem os vetores xs/ys e sem o spread: o mesmo mínimo e máximo, um laço só)
-    for (let n = 0; n < poligono.length; n++) { const q = poligono[n]; x1 = Math.min(x1, q[0]); x2 = Math.max(x2, q[0]); y1 = Math.min(y1, q[1]); y2 = Math.max(y2, q[1]); }
+    for (let p = 0; p < poligono.length; p++) { const q = poligono[p]; x1 = Math.min(x1, q[0]); x2 = Math.max(x2, q[0]); y1 = Math.min(y1, q[1]); y2 = Math.max(y2, q[1]); }
     const i0 = Math.floor((x1 - folga) / CELULA), i1 = Math.floor((x2 + folga) / CELULA);
     const j0 = Math.floor((y1 - folga) / CELULA), j1 = Math.floor((y2 + folga) / CELULA);
+    const b = indice * 4;
+    caixas[b] = i0; caixas[b + 1] = i1; caixas[b + 2] = j0; caixas[b + 3] = j1;
+    if (i0 <= i1 && j0 <= j1) {
+      if (i0 < gi0) gi0 = i0; if (i1 > gi1) gi1 = i1;
+      if (j0 < gj0) gj0 = j0; if (j1 > gj1) gj1 = j1;
+    }
+  }
+  if (!(gi0 <= gi1)) return new GradePlana(0, 0, 0, 0, []);
+  const ni = gi1 - gi0 + 1, nj = gj1 - gj0 + 1, total = ni * nj;
+  if (Number.isSafeInteger(total) && total <= LIMITE_DA_GRADE_PLANA && nj <= 65536) {
+    const slots = new Array(total);
+    for (let indice = 0; indice < n; indice++) {
+      const b = indice * 4, i0 = caixas[b], i1 = caixas[b + 1], j0 = caixas[b + 2], j1 = caixas[b + 3];
+      for (let i = i0; i <= i1; i++) {
+        const base = (i - gi0) * nj - gj0;
+        for (let j = j0; j <= j1; j++) {
+          const s = base + j, lista = slots[s];
+          if (lista) lista.push(indice); else slots[s] = [indice];
+        }
+      }
+    }
+    return new GradePlana(gi0, gj0, ni, nj, slots);
+  }
+  const grade = new Map();
+  for (let indice = 0; indice < n; indice++) {
+    const b = indice * 4, i0 = caixas[b], i1 = caixas[b + 1], j0 = caixas[b + 2], j1 = caixas[b + 3];
     for (let i = i0; i <= i1; i++) {
       for (let j = j0; j <= j1; j++) {
         const k = i * 65536 + j, lista = grade.get(k);
@@ -114,7 +183,7 @@ export function direcoesDaPista(pista) {
 }
 // A direção da força no ponto (ou null fora de qualquer zona) e a zona
 export function direcaoNoPonto(sim, x, y) {
-  const lista = sim.grade.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA));
+  const lista = celulaDaGrade(sim.grade, Math.floor(x / CELULA), Math.floor(y / CELULA));
   if (!lista) return null;
   let achada = null;
   for (let n = lista.length - 1; n >= 0 && !achada; n--) {  // a última da lista vale
@@ -170,13 +239,13 @@ function distanciaAoSegmento(x, y, ax, ay, bx, by) {
 export function blocoEmbaixo(sim, x, y) {
   const P = sim.pista;
   if (!sim.gradeDosPisos || !P.blocoDoPiso) return null;
-  const lista = sim.gradeDosPisos.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA));
+  const lista = celulaDaGrade(sim.gradeDosPisos, Math.floor(x / CELULA), Math.floor(y / CELULA));
   if (lista) for (const i of lista) if (dentroDoPoligono(x, y, P.pisos[i])) return P.blocoDoPiso[i];
   return null;
 }
 export function emCimaDoPiso(sim, x, y) {
   if (!sim.gradeDosPisos) return true;  // pista sem piso marcado: nunca cai
-  const lista = sim.gradeDosPisos.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA));
+  const lista = celulaDaGrade(sim.gradeDosPisos, Math.floor(x / CELULA), Math.floor(y / CELULA));
   if (!lista) return false;
   for (const i of lista) if (dentroDoPoligono(x, y, sim.pista.pisos[i])) return true;
   // fora de todos: ainda na beirada?
@@ -353,8 +422,8 @@ function celula(c, x, y) {
 // montarCelulas, pra dar a mesma resposta.
 function refazerCelula(sim, c, i, j) {
   const x = c.x1 + (i + 0.5) * LADO, y = c.y1 + (j + 0.5) * LADO;
-  const chave = Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA);
-  const zonas = sim.grade.get(chave), pisos = sim.gradeDosPisos?.get(chave);
+  const gx = Math.floor(x / CELULA), gy = Math.floor(y / CELULA);
+  const zonas = celulaDaGrade(sim.grade, gx, gy), pisos = sim.gradeDosPisos ? celulaDaGrade(sim.gradeDosPisos, gx, gy) : undefined;
   let zona = -1, piso = c.vazio;
   if (zonas) for (const n of zonas) {
     const classe = classeNoPonto(x, y, sim.pista.zonas[n].poligono);
@@ -806,7 +875,7 @@ export const TRILHO = { ligado: true, largura: 60, freio: 0.3, paralelas: 0.85 }
 // lado (sim.ladoDasParedes ≠ 0) não empurra quem está do outro lado dela (a
 // ponte colada ao lado de um caminho com paredes não tem rampa).
 function empurraoDasParedes(sim, x, y) {
-  const lista = sim.gradeDasParedes.get(Math.floor(x / CELULA_DAS_PAREDES) * 65536 + Math.floor(y / CELULA_DAS_PAREDES));
+  const lista = celulaDaGrade(sim.gradeDasParedes, Math.floor(x / CELULA_DAS_PAREDES), Math.floor(y / CELULA_DAS_PAREDES));
   if (!lista) return null;
   const P = sim.pontasDasParedes, L = sim.ladoDasParedes, alcance = CONTATO + RAMPA.faixa;
   if (ACHADOS.length < lista.length * 4) ACHADOS = new Float64Array(lista.length * 4);
@@ -1036,17 +1105,55 @@ function andarPedacos(sim) {
 // pista a cada passo.
 const VAZIA = [];
 function pecasPerto(lista, caixa) {
+  const n = lista.length;
+  if (!n) return () => VAZIA;
+  const caixas = new Float64Array(n * 4);
+  let gi0 = Infinity, gi1 = -Infinity, gj0 = Infinity, gj1 = -Infinity;
+  for (let p = 0; p < n; p++) {
+    const c = caixa(lista[p]), b = p * 4;
+    if (!c) { caixas[b] = 1; caixas[b + 1] = 0; continue; }
+    const i0 = Math.floor(c[0] / CELULA), i1 = Math.floor(c[2] / CELULA);
+    const j0 = Math.floor(c[1] / CELULA), j1 = Math.floor(c[3] / CELULA);
+    caixas[b] = i0; caixas[b + 1] = i1; caixas[b + 2] = j0; caixas[b + 3] = j1;
+    if (i0 <= i1 && j0 <= j1) {
+      if (i0 < gi0) gi0 = i0; if (i1 > gi1) gi1 = i1;
+      if (j0 < gj0) gj0 = j0; if (j1 > gj1) gj1 = j1;
+    }
+  }
+  if (!(gi0 <= gi1)) return () => VAZIA;
+  const ni = gi1 - gi0 + 1, nj = gj1 - gj0 + 1, total = ni * nj;
+  if (Number.isSafeInteger(total) && total <= LIMITE_DA_GRADE_PLANA && nj <= 65536) {
+    const slots = new Array(total);
+    for (let p = 0; p < n; p++) {
+      const b = p * 4, i0 = caixas[b], i1 = caixas[b + 1];
+      if (!(i0 <= i1)) continue;
+      const j0 = caixas[b + 2], j1 = caixas[b + 3], peca = lista[p];
+      for (let i = i0; i <= i1; i++) {
+        const base = (i - gi0) * nj - gj0;
+        for (let j = j0; j <= j1; j++) {
+          const s = base + j, l = slots[s];
+          if (l) l.push(peca); else slots[s] = [peca];
+        }
+      }
+    }
+    return (x, y) => {
+      const di = Math.floor(x / CELULA) - gi0, dj = Math.floor(y / CELULA) - gj0;
+      return di >= 0 && dj >= 0 && di < ni && dj < nj ? slots[di * nj + dj] || VAZIA : VAZIA;
+    };
+  }
   const g = new Map();
-  lista.forEach((peca, i) => {
-    const c = caixa(peca);
-    if (!c) return;
-    for (let x = Math.floor(c[0] / CELULA); x <= Math.floor(c[2] / CELULA); x++)
-      for (let y = Math.floor(c[1] / CELULA); y <= Math.floor(c[3] / CELULA); y++) {
-        const k = x * 65536 + y;
+  for (let p = 0; p < n; p++) {
+    const b = p * 4, i0 = caixas[b], i1 = caixas[b + 1];
+    if (!(i0 <= i1)) continue;
+    const j0 = caixas[b + 2], j1 = caixas[b + 3], peca = lista[p];
+    for (let i = i0; i <= i1; i++) {
+      for (let j = j0; j <= j1; j++) {
+        const k = i * 65536 + j;
         let l = g.get(k); if (!l) g.set(k, l = []);
         l.push(peca);
       }
-  });
+    }
+  }
   return (x, y) => g.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA)) || VAZIA;
 }
 function prepararPecasPerto(sim) {
@@ -1133,7 +1240,7 @@ function apertarBotao(sim, u) {
 export const CCD_SO_NAS_RAPIDAS = { ligado: true, minimo: 16 };
 // O turbo em que a bolinha está (null = nenhum)
 export function turboEmbaixo(sim, b) {
-  const lista = sim.gradeDosTurbos.get(Math.floor(b.x / CELULA) * 65536 + Math.floor(b.y / CELULA));
+  const lista = celulaDaGrade(sim.gradeDosTurbos, Math.floor(b.x / CELULA), Math.floor(b.y / CELULA));
   if (lista) for (const i of lista) if (dentroDoPoligono(b.x, b.y, sim.pista.turbos[i].poligono)) return sim.pista.turbos[i];
   return null;
 }
@@ -1172,7 +1279,7 @@ export function passo(sim) {
     // que é a do trecho em que ele está (regra de direção). Igual ao turbo da
     // corrida original: força constante enquanto a bolinha está dentro.
     if (sim.gradeDosTurbos) {
-      const lista = sim.gradeDosTurbos.get(Math.floor(b.x / CELULA) * 65536 + Math.floor(b.y / CELULA));
+      const lista = celulaDaGrade(sim.gradeDosTurbos, Math.floor(b.x / CELULA), Math.floor(b.y / CELULA));
       if (lista) for (const i of lista) {
         const t = pista.turbos[i];
         if (dentroDoPoligono(b.x, b.y, t.poligono)) { const kt = t.forca * b.massa * PASSO; b.corpo.applyImpulse({ x: t.dir[0] * kt, y: t.dir[1] * kt }, true); v0 = null; break; }
@@ -1680,7 +1787,7 @@ export function alturaDoQuique(sim, b, fracao = 0) {
 }
 // A parede com rampa que a bolinha está encostando (do lado dela), ou null
 function paredeEncostada(sim, x, y) {
-  const lista = sim.gradeDasParedes.get(Math.floor(x / CELULA_DAS_PAREDES) * 65536 + Math.floor(y / CELULA_DAS_PAREDES));
+  const lista = celulaDaGrade(sim.gradeDasParedes, Math.floor(x / CELULA_DAS_PAREDES), Math.floor(y / CELULA_DAS_PAREDES));
   if (!lista) return null;
   const P = sim.pontasDasParedes, L = sim.ladoDasParedes, limite = CONTATO + SALTO_DA_PAREDE.encosta;
   let melhor = -1, md = Infinity, nx = 0, ny = 0, cx = 0, cy = 0;
@@ -1705,9 +1812,9 @@ function paredeEncostada(sim, x, y) {
 // do nariz da Divisão ou em cima de paredes (65 paradas na Maratona)
 function lugarDePouso(sim, x, y) {
   if (!emCimaDoPiso(sim, x, y)) return "fora";
-  const zonas = sim.grade.get(Math.floor(x / CELULA) * 65536 + Math.floor(y / CELULA));
+  const zonas = celulaDaGrade(sim.grade, Math.floor(x / CELULA), Math.floor(y / CELULA));
   if (!zonas || !zonas.some((i) => dentroDoPoligono(x, y, sim.pista.zonas[i].poligono))) return "ruim";
-  const lista = sim.gradeDasParedes.get(Math.floor(x / CELULA_DAS_PAREDES) * 65536 + Math.floor(y / CELULA_DAS_PAREDES));
+  const lista = celulaDaGrade(sim.gradeDasParedes, Math.floor(x / CELULA_DAS_PAREDES), Math.floor(y / CELULA_DAS_PAREDES));
   if (lista) {
     const P = sim.pontasDasParedes;
     for (const w of lista) {
@@ -1749,7 +1856,7 @@ function talvezPularAParede(sim, b) {
   // do outro lado: chão do MESMO bloco = pedra/ilha (não conta)
   const pista = sim.pista, alem = ESPESSURA / 2 + RAIO * 2 + 8, qx = p.cx - p.nx * alem, qy = p.cy - p.ny * alem;
   if (pista.blocoDaParede && pista.blocoDoPiso && sim.gradeDosPisos) {
-    const lista = sim.gradeDosPisos.get(Math.floor(qx / CELULA) * 65536 + Math.floor(qy / CELULA));
+    const lista = celulaDaGrade(sim.gradeDosPisos, Math.floor(qx / CELULA), Math.floor(qy / CELULA));
     if (lista) for (const i of lista) if (pista.blocoDoPiso[i] === pista.blocoDaParede[p.w] && dentroDoPoligono(qx, qy, pista.pisos[i])) return false;
   }
   const sorte = sorteador(((sim.semente || 1) ^ Math.imul(b.id + 1, 0x2c1b3c6d) ^ Math.imul(sim.passos + 1, 0x297a2d39)) >>> 0);
@@ -1845,14 +1952,29 @@ function choquesNoAr(sim) {
 // (as listas da grade são compartilhadas entre corridas da mesma pista: troque a
 // lista inteira, nunca altere uma por dentro com push/splice)
 function tirarDaGrade(grade, forma, indices, folga, C) {
+  const slots = grade.slots;
   for (const n of indices) {
     let a1 = Infinity, a2 = -Infinity, b1 = Infinity, b2 = -Infinity;
     for (const [x, y] of forma(n)) { if (x < a1) a1 = x; if (x > a2) a2 = x; if (y < b1) b1 = y; if (y > b2) b2 = y; }
-    for (let i = Math.floor((a1 - folga) / C); i <= Math.floor((a2 + folga) / C); i++) for (let j = Math.floor((b1 - folga) / C); j <= Math.floor((b2 + folga) / C); j++) {
-      const k = i * 65536 + j, l = grade.get(k);
-      if (!l) continue;
-      const fica = l.filter((x) => x !== n);
-      if (fica.length) grade.set(k, fica); else grade.delete(k);
+    if (slots) {
+      const i0 = Math.max(grade.i0, Math.floor((a1 - folga) / C)), i1 = Math.min(grade.i0 + grade.ni - 1, Math.floor((a2 + folga) / C));
+      const j0 = Math.max(grade.j0, Math.floor((b1 - folga) / C)), j1 = Math.min(grade.j0 + grade.nj - 1, Math.floor((b2 + folga) / C));
+      for (let i = i0; i <= i1; i++) {
+        const base = (i - grade.i0) * grade.nj - grade.j0;
+        for (let j = j0; j <= j1; j++) {
+          const s = base + j, l = slots[s];
+          if (!l) continue;
+          const fica = l.filter((x) => x !== n);
+          slots[s] = fica.length ? fica : undefined;
+        }
+      }
+    } else {
+      for (let i = Math.floor((a1 - folga) / C); i <= Math.floor((a2 + folga) / C); i++) for (let j = Math.floor((b1 - folga) / C); j <= Math.floor((b2 + folga) / C); j++) {
+        const k = i * 65536 + j, l = grade.get(k);
+        if (!l) continue;
+        const fica = l.filter((x) => x !== n);
+        if (fica.length) grade.set(k, fica); else grade.delete(k);
+      }
     }
   }
 }
@@ -1861,10 +1983,10 @@ export function derrubarBlocos(sim, ids) {
   if (!sim.blocosCaidos) {
     sim.blocosCaidos = new Set();
     // A preparação serve a várias corridas. Só esta simulação perde os blocos.
-    sim.grade = new Map(sim.grade);
-    if (sim.gradeDosPisos) sim.gradeDosPisos = new Map(sim.gradeDosPisos);
-    if (sim.gradeDosTurbos) sim.gradeDosTurbos = new Map(sim.gradeDosTurbos);
-    sim.gradeDasParedes = new Map(sim.gradeDasParedes);
+    sim.grade = clonarGrade(sim.grade);
+    if (sim.gradeDosPisos) sim.gradeDosPisos = clonarGrade(sim.gradeDosPisos);
+    if (sim.gradeDosTurbos) sim.gradeDosTurbos = clonarGrade(sim.gradeDosTurbos);
+    sim.gradeDasParedes = clonarGrade(sim.gradeDasParedes);
     if (sim.celulas) {
       // As coordenadas e os índices são só de leitura. A queda escreve nos vetores.
       const celulas = { ...sim.celulas };
