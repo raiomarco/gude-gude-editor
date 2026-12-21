@@ -181,8 +181,10 @@ export function direcoesDaPista(pista) {
   const sim = { pista, grade: montarGrade(pista.zonas || []) };
   return (x, y) => direcaoNoPonto(sim, x, y);
 }
+// Buffer reaproveitado no passo para evitar alocar um objeto por bolinha.
+const DIRECAO_DO_PASSO = { zona: null, ux: 0, uy: 0, r: 0 };
 // A direção da força no ponto (ou null fora de qualquer zona) e a zona
-export function direcaoNoPonto(sim, x, y) {
+export function direcaoNoPonto(sim, x, y, saida = null) {
   const lista = celulaDaGrade(sim.grade, Math.floor(x / CELULA), Math.floor(y / CELULA));
   if (!lista) return null;
   let achada = null;
@@ -201,31 +203,30 @@ export function direcaoNoPonto(sim, x, y) {
       }
     }
   }
-  return achada ? direcaoDaZona(achada, x, y) : null;
+  return achada ? direcaoDaZona(achada, x, y, saida) : null;
 }
-function direcaoDaZona(z, x, y) {
-  if (z.tipo === "arco") {
+function direcaoDaZona(z, x, y, saida = null) {
+  let ux, uy, r = 0, temR = false;
+  if (z.tipo === "arco" || z.tipo === "roleta") {
     const rx = x - z.centro[0], ry = y - z.centro[1], d = Math.hypot(rx, ry) || 1;
-    return { zona: z, ux: (-ry / d) * z.sentido, uy: (rx / d) * z.sentido };
-  }
-  if (z.tipo === "roleta") {
-    const rx = x - z.centro[0], ry = y - z.centro[1], d = Math.hypot(rx, ry) || 1;
-    return { zona: z, ux: (-ry / d) * z.sentido, uy: (rx / d) * z.sentido };
-  }
-  if (z.tipo === "funil3d") {
+    ux = (-ry / d) * z.sentido; uy = (rx / d) * z.sentido;
+  } else if (z.tipo === "funil3d") {
     // FUNIL 3D: a força aponta para o centro (o chão afunda até o buraco)
     const rx = z.centro[0] - x, ry = z.centro[1] - y, d = Math.hypot(rx, ry) || 1;
-    return { zona: z, ux: rx / d, uy: ry / d, r: d };
-  }
-  if (z.tipo === "saida") {
+    ux = rx / d; uy = ry / d; r = d; temR = true;
+  } else if (z.tipo === "saida") {
     // Salão/área: de cada ponto, na direção da SAÍDA (alvo). Com uma direção
     // só para a área toda, o canto do lado de lá da saída vira armadilha
     // (medido: 40 de 300 presas ali); assim, todo ponto "desce" para a boca
     const dx = z.alvo[0] - x, dy = z.alvo[1] - y, d = Math.hypot(dx, dy);
-    if (d > 1) return { zona: z, ux: dx / d, uy: dy / d };
-    return { zona: z, ux: z.dir[0], uy: z.dir[1] };
+    if (d > 1) { ux = dx / d; uy = dy / d; }
+    else { ux = z.dir[0]; uy = z.dir[1]; }
+  } else {
+    ux = z.dir[0]; uy = z.dir[1];
   }
-  return { zona: z, ux: z.dir[0], uy: z.dir[1] };
+  if (!saida) return temR ? { zona: z, ux, uy, r } : { zona: z, ux, uy };
+  saida.zona = z; saida.ux = ux; saida.uy = uy; saida.r = r;
+  return saida;
 }
 
 // ---------- O piso (onde a bolinha pode estar sem cair) ----------
@@ -1049,7 +1050,7 @@ function quebrarCaixa(sim, c, quem) {
   const naParede = quem ? Math.min(n, CAIXA.parede) : 0, vooDaParede = Math.max(1, Math.round(CAIXA.vooDaParede / PASSO)), lugares = [];
   if (naParede) {
     const vq = quem.corpo.linvel(), onde = [quem.x + vq.x * ESCALA * CAIXA.vooDaParede, quem.y + vq.y * ESCALA * CAIXA.vooDaParede];
-    const dz = direcaoNoPonto(sim, quem.x, quem.y);
+    const dz = direcaoNoPonto(sim, quem.x, quem.y, DIRECAO_DO_PASSO);
     let ux = dz ? dz.ux : vq.x, uy = dz ? dz.uy : vq.y;
     if (Math.hypot(ux, uy) < 1e-6) { ux = c.centro[0] - quem.x; uy = c.centro[1] - quem.y; }
     const nu = Math.hypot(ux, uy) || 1; ux /= nu; uy /= nu;
@@ -1286,7 +1287,7 @@ export function passo(sim) {
       }
     }
     const zi = sim.celulas ? (celula(sim.celulas, b.x, b.y) >>> 1) - 1 : -1;
-    const d = zi >= 0 ? direcaoDaZona(pista.zonas[zi], b.x, b.y) : direcaoNoPonto(sim, b.x, b.y);
+    const d = zi >= 0 ? direcaoDaZona(pista.zonas[zi], b.x, b.y, DIRECAO_DO_PASSO) : direcaoNoPonto(sim, b.x, b.y, DIRECAO_DO_PASSO);
     if (!d) continue;
     if (ESCORREGAR_NO_PINO.ligado && b.parada >= ESCORREGAR_NO_PINO.espera && sim.largou) { escorregarNoPino(sim, b, d); v0 = null; }
     // ROLETA: a força acompanha o giro e, com o tempo lá dentro, vira para a
@@ -1553,7 +1554,7 @@ export function passo(sim) {
         // virava gargalo): o empurrão é de lado em relação à direção da pista
         // ali (o lado de onde bateu); para a frente ela continua com o que tinha
         // (sem voltar). Batida bem de frente: o lado sai do número da bolinha.
-        const espelho = sim.reboteDoBumper === "espelho", dz = espelho ? null : direcaoNoPonto(sim, b.x, b.y);
+        const espelho = sim.reboteDoBumper === "espelho", dz = espelho ? null : direcaoNoPonto(sim, b.x, b.y, DIRECAO_DO_PASSO);
         if (espelho) {
           // (espelha só se vinha para dentro; a velocidade fica no mínimo a força)
           const vn = Math.min(0, v.x * nx + v.y * ny), ex = v.x - 2 * vn * nx, ey = v.y - 2 * vn * ny;
@@ -1785,6 +1786,7 @@ export function alturaDoQuique(sim, b, fracao = 0) {
   if (t >= 1) { b.quique = null; return 0; }
   return t <= 0 ? 0 : q.altura * 4 * t * (1 - t);
 }
+const PAREDE_ENCOSTADA = { w: 0, nx: 0, ny: 0, cx: 0, cy: 0 };
 // A parede com rampa que a bolinha está encostando (do lado dela), ou null
 function paredeEncostada(sim, x, y) {
   const lista = celulaDaGrade(sim.gradeDasParedes, Math.floor(x / CELULA_DAS_PAREDES), Math.floor(y / CELULA_DAS_PAREDES));
@@ -1803,7 +1805,10 @@ function paredeEncostada(sim, x, y) {
     if (d > limite || d < 1e-6 || d >= md) continue;
     melhor = w; md = d; nx = rx / d; ny = ry / d; cx = ax + t * dx; cy = ay + t * dy;
   }
-  return melhor < 0 ? null : { w: melhor, nx, ny, cx, cy };
+  if (melhor < 0) return null;
+  PAREDE_ENCOSTADA.w = melhor; PAREDE_ENCOSTADA.nx = nx; PAREDE_ENCOSTADA.ny = ny;
+  PAREDE_ENCOSTADA.cx = cx; PAREDE_ENCOSTADA.cy = cy;
+  return PAREDE_ENCOSTADA;
 }
 // O lugar de POUSO (do pulo da parede e do choque no ar): "fora" (sem chão:
 // cai), "bom" (um trecho da pista, longe de toda parede) ou "ruim" (em cima
