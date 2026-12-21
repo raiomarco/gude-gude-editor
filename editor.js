@@ -2093,14 +2093,31 @@ function alcaEm(sx, sy) {
 // deslocamento que levam o grupo até lá
 function imaPara(movendo) {
   if (!$("ed-ima").checked || !analise || !analise.pista) return null;
-  const parados = rascunho.blocos.filter((b) => !movendo.has(b.id));
+  const porId = new Map(), parados = [];
+  for (const b of rascunho.blocos) {
+    if (!porId.has(b.id)) porId.set(b.id, b);
+    if (!movendo.has(b.id)) parados.push(b);
+  }
   // (as conexões já ocupadas entre blocos PARADOS não servem)
-  const ocupadas = new Set();
-  for (const [a, b, i, j] of analise.ligacoes || []) if (!movendo.has(a) && !movendo.has(b)) { ocupadas.add(`${a}:s${i}`); ocupadas.add(`${b}:e${j}`); }
   // (01/12, o usuário: "o ímã ainda está puxando a curva do meio"): as juntas ENTRE
   // peças que se mexem juntas não são pontas livres — o grupo não encaixa pelo meio
-  const internas = new Set();
-  for (const [a, b, i, j] of analise.ligacoes || []) if (movendo.has(a) && movendo.has(b)) { internas.add(`${a}:s${i}`); internas.add(`${b}:e${j}`); }
+  const ocupadas = new Set(), internas = new Set();
+  for (const [a, b, i, j] of analise.ligacoes || []) {
+    const ma = movendo.has(a), mb = movendo.has(b);
+    if (!ma && !mb) { ocupadas.add(`${a}:s${i}`); ocupadas.add(`${b}:e${j}`); }
+    else if (ma && mb) { internas.add(`${a}:s${i}`); internas.add(`${b}:e${j}`); }
+  }
+  const grupo = [];
+  let temEntrada = false, temSaida = false, mIdx = 0;
+  for (const id of movendo) {
+    const c = conexoesDoBloco(porId.get(id));
+    const entradas = c.entradas.filter((_, j) => !internas.has(`${id}:e${j}`)), saidas = c.saidas.filter((_, i) => !internas.has(`${id}:s${i}`));
+    if (entradas.length) temEntrada = true;
+    if (saidas.length) temSaida = true;
+    if (entradas.length || saidas.length) grupo.push({ mIdx, entradas, saidas });
+    mIdx++;
+  }
+  if ((!temEntrada && !temSaida) || !parados.length) return null;
   let melhor = null;
   const alcance = IMA.alcance / cam.zoom;   // (px na tela)
   // PONTA JÁ TOMADA (01/12, o usuário: a reta usou o ímã numa curva já
@@ -2110,22 +2127,28 @@ function imaPara(movendo) {
   const tomada = (q, p) => {
     for (const [id, k] of conexoesParadas) {
       if (id === q.id) continue;
-      for (const o of [...k.entradas, ...k.saidas]) if (Math.hypot(o.p[0] - p[0], o.p[1] - p[1]) < IMA.tomada) return true;
+      for (const o of k.entradas) if (Math.hypot(o.p[0] - p[0], o.p[1] - p[1]) < IMA.tomada) return true;
+      for (const o of k.saidas) if (Math.hypot(o.p[0] - p[0], o.p[1] - p[1]) < IMA.tomada) return true;
     }
     return false;
   };
-  for (const id of movendo) {
-    const c = conexoesDoBloco(blocoPorId(id));
-    const minhasE = c.entradas.filter((_, j) => !internas.has(`${id}:e${j}`)), minhasS = c.saidas.filter((_, i) => !internas.has(`${id}:s${i}`));
+  for (const { entradas, saidas } of grupo) {
     for (const q of parados) {
       const k = conexoesParadas.get(q.id);
       // as entradas de quem se mexe nas saídas livres dos parados; e as saídas nas entradas
-      const pares = [];
-      for (const e of minhasE) k.saidas.forEach((s, i) => { if (!ocupadas.has(`${q.id}:s${i}`)) pares.push([e, s]); });
-      for (const s of minhasS) k.entradas.forEach((e, j) => { if (!ocupadas.has(`${q.id}:e${j}`)) pares.push([s, e]); });
-      for (const [minha, deles] of pares) {
-        const d = Math.hypot(minha.p[0] - deles.p[0], minha.p[1] - deles.p[1]);
-        if (d < alcance && (!melhor || d < melhor.d) && !tomada(q, deles.p)) melhor = { d, minha, deles };
+      for (const minha of entradas) {
+        for (let i = 0; i < k.saidas.length; i++) {
+          if (ocupadas.has(`${q.id}:s${i}`)) continue;
+          const deles = k.saidas[i], d = Math.hypot(minha.p[0] - deles.p[0], minha.p[1] - deles.p[1]);
+          if (d < alcance && (!melhor || d < melhor.d) && !tomada(q, deles.p)) melhor = { d, minha, deles };
+        }
+      }
+      for (const minha of saidas) {
+        for (let j = 0; j < k.entradas.length; j++) {
+          if (ocupadas.has(`${q.id}:e${j}`)) continue;
+          const deles = k.entradas[j], d = Math.hypot(minha.p[0] - deles.p[0], minha.p[1] - deles.p[1]);
+          if (d < alcance && (!melhor || d < melhor.d) && !tomada(q, deles.p)) melhor = { d, minha, deles };
+        }
       }
     }
   }
@@ -2140,17 +2163,30 @@ function imaPara(movendo) {
   // fica a medida do que falta (resultado.falta), para o desenho mostrar.
   const a = resultado.giro, co = Math.cos(a), si = Math.sin(a), [px, py] = resultado.de;
   const leva = ([x, y]) => [resultado.para[0] + (x - px) * co - (y - py) * si, resultado.para[1] + (x - px) * si + (y - py) * co];
+  const alcanceSegunda = IMA.segunda / cam.zoom;
   let segunda = null;
-  for (const id of movendo) {
-    const c0 = conexoesDoBloco(blocoPorId(id)), c = { entradas: c0.entradas.filter((_, j) => !internas.has(`${id}:e${j}`)), saidas: c0.saidas.filter((_, i) => !internas.has(`${id}:s${i}`)) };
+  for (const { entradas, saidas } of grupo) {
     for (const q of parados) {
-      const k = conexoesParadas.get(q.id), pares = [];
-      for (const e of c.entradas) k.saidas.forEach((s, i) => { if (!ocupadas.has(`${q.id}:s${i}`) && !tomada(q, s.p)) pares.push([e, s, "saida"]); });
-      for (const s of c.saidas) k.entradas.forEach((e, j) => { if (!ocupadas.has(`${q.id}:e${j}`) && !tomada(q, e.p)) pares.push([s, e, "entrada"]); });
-      for (const [minha, deles, lado] of pares) {
-        if (minha === melhor.minha || deles === melhor.deles || (Math.hypot(minha.p[0] - melhor.minha.p[0], minha.p[1] - melhor.minha.p[1]) < 1 && Math.hypot(deles.p[0] - melhor.deles.p[0], deles.p[1] - melhor.deles.p[1]) < 1)) continue;
-        const m = leva(minha.p), d = Math.hypot(m[0] - deles.p[0], m[1] - deles.p[1]);
-        if (d < IMA.segunda / cam.zoom && (!segunda || d < segunda.d)) segunda = { d, m, t: minha.t + a, deles, q, lado };
+      const k = conexoesParadas.get(q.id);
+      for (const minha of entradas) {
+        const m = leva(minha.p), mPerto = Math.hypot(minha.p[0] - melhor.minha.p[0], minha.p[1] - melhor.minha.p[1]) < 1;
+        for (let i = 0; i < k.saidas.length; i++) {
+          if (ocupadas.has(`${q.id}:s${i}`)) continue;
+          const deles = k.saidas[i];
+          if (deles === melhor.deles || (mPerto && Math.hypot(deles.p[0] - melhor.deles.p[0], deles.p[1] - melhor.deles.p[1]) < 1)) continue;
+          const d = Math.hypot(m[0] - deles.p[0], m[1] - deles.p[1]);
+          if (d < alcanceSegunda && (!segunda || d < segunda.d) && !tomada(q, deles.p)) segunda = { d, m, t: minha.t + a, deles, q, lado: "saida" };
+        }
+      }
+      for (const minha of saidas) {
+        const m = leva(minha.p), mPerto = Math.hypot(minha.p[0] - melhor.minha.p[0], minha.p[1] - melhor.minha.p[1]) < 1;
+        for (let j = 0; j < k.entradas.length; j++) {
+          if (ocupadas.has(`${q.id}:e${j}`)) continue;
+          const deles = k.entradas[j];
+          if (deles === melhor.deles || (mPerto && Math.hypot(deles.p[0] - melhor.deles.p[0], deles.p[1] - melhor.deles.p[1]) < 1)) continue;
+          const d = Math.hypot(m[0] - deles.p[0], m[1] - deles.p[1]);
+          if (d < alcanceSegunda && (!segunda || d < segunda.d) && !tomada(q, deles.p)) segunda = { d, m, t: minha.t + a, deles, q, lado: "entrada" };
+        }
       }
     }
   }
