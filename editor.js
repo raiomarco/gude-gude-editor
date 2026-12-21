@@ -31,7 +31,7 @@ import { COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenhar
 import { TEMAS } from "./temas.js";
 import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista } from "./fisica.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
-import { MAXIMO_DE_BLOCOS } from "./codigo.js";
+import { MAXIMO_DE_BLOCOS, marcarMontagem } from "./codigo.js";
 
 const $ = (id) => document.getElementById(id);
 // EDITOR EXTERNO (etapa 2, 30/11, pedido do usuário: o editor público no
@@ -521,6 +521,8 @@ async function salvar() {
 // (30/11, pedido do usuário: o nome da pista e o do autor são pedidos numa
 // janela no meio da tela ao clicar em Gerar código; OK = gera)
 function gerarCodigo() {
+  arraste = null;
+  montagemPendente = false;
   rascunho.nome = $("ed-nome").value.replace(/\s+/g, " ").trim();
   $("ed-nome").value = rascunho.nome;
   reanalisar();
@@ -640,7 +642,7 @@ function reanalisar() {
   arrumarBotoes();
   anotarMudanca();
   analise = montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO });   // (campo: 02/12, o limite do campo)
-  analise.dosBlocos = rascunho.blocos; analise.doJogo = rascunho.jogo || null;
+  marcarMontagem(analise, rascunho, 1000);
   msDosEncontros = analise.pista.msDosEncontros || 0;
   conferirCampo(analise);
   avisarChoquesNoAr(analise);
@@ -2580,7 +2582,7 @@ $("ed-grupo-toque").addEventListener("click", () => { grupoNoToque = !grupoNoToq
 // foi leve — com dezenas de peças umas por cima das outras ela passa de 8 ms e
 // o arrasto ficaria lento; ao soltar, reanalisar() abre tudo)
 let msDosEncontros = 0;
-function reanalisarRapido() { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); analise.dosBlocos = rascunho.blocos; analise.doJogo = rascunho.jogo || null; if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true); }
+function reanalisarRapido() { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); marcarMontagem(analise, rascunho, 1000); if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true); }
 // (arrasto de bloco/alça: a pista é montada no máximo uma vez por quadro, no
 // começo do quadro; ao soltar, reanalisar() monta completa e anota no histórico)
 let montagemPendente = false;

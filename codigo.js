@@ -927,15 +927,34 @@ function tentar9(blocos, con, nome, quem, tema, modo, cascas = cascasDosBlocos(b
 // os pulos (a conta pode mudar no futuro sem estragar nenhum código).
 const MARGEM_DA_ORDEM = 80;
 // a casca convexa de cada bloco no mundo (chão, paredes, postes, peças), ou null
-function mesmosBlocos(a, b) {
-  if (a === b) return true;
-  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
-  return JSON.stringify(a) === JSON.stringify(b);
+function listaParaFoto(lista) {
+  let blocos = Array.isArray(lista) ? lista.filter((b) => b && BLOCOS[b.tipo]) : [];
+  if (emSequencia(blocos)) blocos = encadear(blocos);
+  return blocos;
+}
+function fotoDosBlocos(lista) {
+  return JSON.stringify(listaParaFoto(lista).map((b) => [b.id, b.tipo, b.x, b.y, parametrosDoBloco(b.tipo, b.params)]));
+}
+function blocosJaNormalizados(lista) {
+  return listaParaFoto(lista).every((b) => {
+    const p = parametrosDoBloco(b.tipo, b.params), q = b.params || {};
+    return Object.keys(p).every((k) => q[k] === p[k]);
+  });
+}
+export function marcarMontagem(analise, definicao, quantas) {
+  if (!analise) return analise;
+  analise.quantas = quantas;
+  analise.doJogo = (definicao && definicao.jogo) || null;
+  analise.fotoDosBlocos = fotoDosBlocos(definicao && definicao.blocos);
+  analise.blocosNormalizados = blocosJaNormalizados(definicao && definicao.blocos);
+  return analise;
 }
 function montagemDaMesmaPista(pista, blocos, analise) {
   if (!pista || !analise || !analise.pista || !Array.isArray(analise.pista.blocos) || analise.pista.blocos.length !== blocos.length) return false;
+  if (analise.quantas !== 1000 || !analise.blocosNormalizados) return false;
   if ((analise.doJogo || null) !== (pista.jogo || null)) return false;
-  if (!mesmosBlocos(analise.dosBlocos, pista.blocos)) return false;
+  if (typeof analise.fotoDosBlocos !== "string" || analise.fotoDosBlocos !== fotoDosBlocos(pista.blocos)) return false;
+  if (new Set(blocos.map((b) => b.id)).size !== blocos.length) return false;
   return blocos.every((b, i) => analise.pista.blocos[i].id === b.id && analise.pista.blocos[i].tipo === b.tipo);
 }
 function campoCabeNaMontagem(pista, blocos, analise) {
@@ -951,7 +970,7 @@ function pistaDaMontagemParaCascas(analise, blocos) {
   const mapa = new Map(blocos.map((b, i) => [b.id, i + 1]));
   const id = (x) => mapa.get(x);
   const p = analise.pista;
-  if (blocos.some((b) => !mapa.has(b.id))) return null;
+  if (mapa.size !== blocos.length || blocos.some((b) => !mapa.has(b.id))) return null;
   const troca = (lista) => lista.map((x) => ({ ...x, bloco: id(x.bloco) }));
   return {
     zonas: p.zonas.map((z) => ({ ...z, bloco: id(z.bloco) })),
