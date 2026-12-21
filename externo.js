@@ -340,7 +340,7 @@ function opcoesDaSimulacaoDoTeste() {
 function montarSimulacaoDoTeste(manterCamera, opcoes) {
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   opcoes ??= opcoesDaSimulacaoDoTeste();
-  const sim = criarSimulacao(RAPIER, teste.pista, opcoes);
+  const sim = criarSimulacao(RAPIER, teste.pista, { ...opcoes, adiarCelulas: noCheckpoint() });
   mostrarSimulacaoDoTeste(sim, opcoes.lugares, manterCamera);
 }
 function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
@@ -351,6 +351,16 @@ function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
   }
   sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
+  if (sim.completarCelulas) {
+    // Aproveita as folgas entre quadros. Se clicar antes, largar termina a conta.
+    function adiantar() {
+      if (teste.sim !== sim || !sim.completarCelulas) return;
+      const ate = performance.now() + 10;
+      sim.completarCelulas(() => performance.now() >= ate);
+      if (sim.completarCelulas) setTimeout(adiantar, 0);
+    }
+    requestAnimationFrame(() => setTimeout(adiantar, 0));
+  }
   $("teste-largar").disabled = false;
 }
 function sairDoTeste() {
