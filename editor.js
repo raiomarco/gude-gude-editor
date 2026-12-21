@@ -25,7 +25,7 @@
 //  - Pista nova começa VAZIA (28/11); blocos novos vêm com o giro padrão (30°).
 // As pistas ficam no PROGRAMA (pistas_personalizadas.json, com modo "cima").
 
-import { BLOCOS, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, chaveDaMontagem, garantirLados, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
+import { BLOCOS, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, chaveDaMontagem, adiantarLados, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
          TAMANHO_DO_CAMPO, contornoDaPorta, contornoDaSaidaDePortal, geometriaDoBloco, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
 import { COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { TEMAS } from "./temas.js";
@@ -176,6 +176,7 @@ function fecharEditor() {
   aberto = false;
   $("editor").hidden = true;
   rascunho = null;
+  clearTimeout(loteDosLados);
   montagemCompleta = null;
   if (aoSair) aoSair();
 }
@@ -330,6 +331,7 @@ function sairDaConstrucao() {
   fecharTemas();
   if (mudou() && !confirmar($("ed-sair"), EXTERNO ? "Sair sem gerar o código?" : "Sair sem salvar?")) return;
   rascunho = null;
+  clearTimeout(loteDosLados);
   montagemCompleta = null;   // (não segura a última pista montada na lista)
   mostrarLista();
   buscarLista();
@@ -489,7 +491,7 @@ function testar() {
   $("editor").hidden = true;
   fecharTemas();
   const copia = JSON.parse(JSON.stringify({ nome: rascunho.nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, jogo: rascunho.jogo, checkpoints: checkpointsNoMundo() }));
-  garantirLados(montagemCompleta.analise.pista);
+  clearTimeout(loteDosLados);
   const erro = aoTestar(copia, (falha) => {
     $("editor").hidden = false;
     ajustarTela();
@@ -640,6 +642,18 @@ function refazer() {
   recado("Refeito.", "ok");
 }
 
+// Entre edições, antecipa em lotes curtos o trabalho do Testar.
+let loteDosLados;
+function agendarLados(pista) {
+  clearTimeout(loteDosLados);
+  if (pista.ladoDasParedes !== null) return;
+  function lote() {
+    const limite = performance.now() + 2;
+    if (!adiantarLados(pista, () => performance.now() >= limite)) loteDosLados = setTimeout(lote, 0);
+  }
+  loteDosLados = setTimeout(lote, 0);
+}
+
 // Confere e monta a pista de novo (depois de qualquer mudança)
 function reanalisar() {
   arrumarPortais();
@@ -650,6 +664,7 @@ function reanalisar() {
   const chave = chaveDaMontagem(rascunho);
   if (chave === null || montagemCompleta?.chave !== chave) montagemCompleta = { chave, analise: montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO }) };
   const montada = montagemCompleta.analise;
+  agendarLados(montada.pista);
   // (a lista na pista lida e no Testar é a original, sem os avisos do editor)
   analise = { ...montada, avisos: [...montada.avisos] };
   msDosEncontros = analise.pista.msDosEncontros || 0;
@@ -2594,7 +2609,7 @@ $("ed-grupo-toque").addEventListener("click", () => { grupoNoToque = !grupoNoToq
 // foi leve — com dezenas de peças umas por cima das outras ela passa de 8 ms e
 // o arrasto ficaria lento; ao soltar, reanalisar() abre tudo)
 let msDosEncontros = 0;
-function reanalisarRapido() { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true); }
+function reanalisarRapido() { clearTimeout(loteDosLados); analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true); }
 // (arrasto de bloco/alça: a pista é montada no máximo uma vez por quadro, no
 // começo do quadro; ao soltar, reanalisar() monta completa e anota no histórico)
 let montagemPendente = false;

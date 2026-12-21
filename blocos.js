@@ -806,12 +806,18 @@ export const emSequencia = (blocos) => blocos.length > 0 && blocos.every((b) => 
 // ---------- Montar uma pista (a corrida, o editor e as oficiais) ----------
 // A edição em 2D dispensa os lados. Guarde o chão da própria montagem
 // até o Testar, sem prender na memória as pistas já descartadas.
-const chaoPendente = new WeakMap();
+const ladosPendentes = new WeakMap();
+export function adiantarLados(pista, parar) {
+  const continuar = ladosPendentes.get(pista);
+  if (!continuar) return true;
+  const lados = continuar(parar);
+  if (!lados) return false;
+  pista.ladoDasParedes = lados;
+  ladosPendentes.delete(pista);
+  return true;
+}
 export function garantirLados(pista) {
-  const chao = chaoPendente.get(pista);
-  if (!chao) return;
-  pista.ladoDasParedes = ladosDasParedes(pista.paredes, pista.blocoDaParede, chao);
-  chaoPendente.delete(pista);
+  adiantarLados(pista);
 }
 
 // definicao: {nome, tema, blocos}; quantas: o tamanho da caixa da largada (o
@@ -1036,8 +1042,9 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
       pista.cruzados.add(a.id); pista.cruzados.add(b.id);
     }
   }
-  pista.ladoDasParedes = lados ? ladosDasParedes(pista.paredes, pista.blocoDaParede, chaoDosBlocos) : null;
-  if (!lados) chaoPendente.set(pista, chaoDosBlocos);
+  const calcular = ladosDasParedes(pista.paredes, pista.blocoDaParede, chaoDosBlocos);
+  pista.ladoDasParedes = lados ? calcular() : null;
+  if (!lados) ladosPendentes.set(pista, calcular);
   return { ok: erros.length === 0, pista, erros, avisos, ligacoes, cruzados: pista.cruzados || new Set() };
 }
 // ENCONTRO DE PISTAS (02/12, pedido do usuário: "quando uma pista entra
@@ -1221,7 +1228,7 @@ const CELULA_DOS_LADOS = 64;
 function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
   // (uma grade das paredes, para olhar só as perto)
   const grade = new Map(), chave = (cx, cy) => cx * 100003 + cy;
-  paredes.forEach(([x1, y1, x2, y2], i) => {
+  const incluir = ([x1, y1, x2, y2], i) => {
     const m = CABE_UMA_BOLINHA;
     for (let cx = Math.floor((Math.min(x1, x2) - m) / CELULA_DOS_LADOS); cx <= Math.floor((Math.max(x1, x2) + m) / CELULA_DOS_LADOS); cx++)
       for (let cy = Math.floor((Math.min(y1, y2) - m) / CELULA_DOS_LADOS); cy <= Math.floor((Math.max(y1, y2) + m) / CELULA_DOS_LADOS); cy++) {
@@ -1229,7 +1236,7 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
         if (!grade.has(k)) grade.set(k, []);
         grade.get(k).push(i);
       }
-  });
+  };
   const preparados = new Map();
   const dentro = (x, y, q) => {
     if (q.length < 16) return dentroDoPoligono(x, y, q);
@@ -1249,7 +1256,7 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
     }
     return true;
   };
-  return paredes.map((w, i) => {
+  const lado = (w, i) => {
     const chao = chaoDosBlocos.get(blocoDaParede[i]);
     if (!chao) return 0;
     const [x1, y1, x2, y2] = w, dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
@@ -1258,7 +1265,23 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
     const noChao = (x, y) => chao.pisos.some((q) => dentro(x, y, q)) && !chao.miolos.some((q) => dentro(x, y, q)) && cabe(x, y, i);
     const esquerda = noChao(mx + nx * k, my + ny * k), direita = noChao(mx - nx * k, my - ny * k);
     return esquerda && direita ? 0 : esquerda ? 1 : direita ? -1 : 2;
-  });
+  };
+
+  // Cada etapa só avança depois de concluir a parede. Nunca publique um
+  // vetor parcial. Sem limite (montagem normal ou Testar), vai até o fim.
+  let inseridas = 0;
+  const lados = [];
+  return (parar) => {
+    while (inseridas < paredes.length) {
+      incluir(paredes[inseridas], inseridas);
+      if (++inseridas % 16 === 0 && parar?.()) return null;
+    }
+    while (lados.length < paredes.length) {
+      lados.push(lado(paredes[lados.length], lados.length));
+      if (lados.length % 16 === 0 && parar?.()) return null;
+    }
+    return lados;
+  };
 }
 export function dentroDoPoligono(x, y, p) {
   let d = false;
