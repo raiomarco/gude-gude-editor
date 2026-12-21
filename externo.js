@@ -699,7 +699,7 @@ window.addEventListener("popstate", () => {
 abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gerarCodigo, aoPedirNomes: pedirNomes, aoTestar, aoSair: () => {} });
 // fechar a página com mudança sem código gerado: o navegador pergunta antes
 window.addEventListener("beforeunload", (e) => { if (temMudancaSemCodigo()) { e.preventDefault(); e.returnValue = ""; } });
-const LADO_DO_BALDE_2D = 512, MARGEM_DO_RECORTE_2D = 2048, LADO_DA_CAMADA_2D = 2048;
+const LADO_DO_BALDE_2D = 512, MARGEM_DO_RECORTE_2D = 6144, LADO_DA_CAMADA_2D = 2048;
 const indicesDoTeste2D = new WeakMap();
 let cacheDoQuadro2D = null;
 const caixaDePontos = (pts, folga) => {
