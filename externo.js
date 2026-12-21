@@ -318,6 +318,12 @@ async function recomecarNoWorker(vez, opcoes) {
     mostrarErroDoTeste(new Error("A física em segundo plano parou. Recomeçar usa o modo normal."), "avançar a física");
   }, aberturaDoTeste);
   teste.motor = motor;
+  // A pista já foi enviada. Enquanto o Worker monta a física, prepare as
+  // camadas juntas, na mesma ordem do primeiro quadro.
+  if (teste.modo === "3d" && !teste.desenho) {
+    try { prepararDesenhoDoTeste(); }
+    catch { /* O primeiro quadro tenta de novo e trata a falha do 3D. */ }
+  }
   await motor.pronto;
   if (vez !== teste.vez) return;
   teste.erro = false;
@@ -698,11 +704,14 @@ async function continuarBatalhaNaPagina(sim, motor, passos) {
   Object.assign(sim, local);
   if (teste.desenho) teste.desenho.simDosChoques = null;   // (as bolinhas agora são outros objetos)
 }
+function prepararDesenhoDoTeste() {
+  teste.desenho ??= criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
+}
 function pintarQuadroDoTeste(sim, agora, cam) {
   const fracao = teste.acumulado / PASSO, dpr = Math.min(2, window.devicePixelRatio || 1);
   if (teste.modo === "3d") {
     try {
-      if (!teste.desenho) teste.desenho = criarDesenho(teste.pista, { ...VISUAL_PADRAO, tema: teste.pista.tema });
+      prepararDesenhoDoTeste();
       teste.desenho.numerosDosBotoes = true;   // (o teste do editor: com os números do Botão e Porta)
       teste.desenho.limparSuperficie = !!teste.motor;
       desenharQuadro(teste.desenho, ctx, cam, tela.width, tela.height, dpr, sim, fracao, agora);
