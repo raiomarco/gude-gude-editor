@@ -699,7 +699,7 @@ window.addEventListener("popstate", () => {
 abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gerarCodigo, aoPedirNomes: pedirNomes, aoTestar, aoSair: () => {} });
 // fechar a página com mudança sem código gerado: o navegador pergunta antes
 window.addEventListener("beforeunload", (e) => { if (temMudancaSemCodigo()) { e.preventDefault(); e.returnValue = ""; } });
-const LADO_DO_BALDE_2D = 512, MARGEM_DO_RECORTE_2D = 6144, LADO_DA_CAMADA_2D = 2048;
+const LADO_DO_BALDE_2D = 512, MARGEM_DO_RECORTE_2D = 6144, MARGEM_DO_RECORTE_2D_LONGA = 90000, LADO_DA_PISTA_LONGA_2D = 100000, LADO_DA_CAMADA_2D = 2048;
 const indicesDoTeste2D = new WeakMap();
 let cacheDoQuadro2D = null;
 const caixaDePontos = (pts, folga) => {
@@ -718,6 +718,11 @@ function camadaDoTesteNaoCabe(p, zoom, dpr) {
 }
 function vistaDoTeste2D(cam, z, w, h, margem) {
   return { x1: cam.x - (w / 2) / z - margem, y1: cam.y - (h / 2) / z - margem, x2: cam.x + (w / 2) / z + margem, y2: cam.y + (h / 2) / z + margem };
+}
+function margemDoRecorte2D(p) {
+  const cx = p.caixa;
+  if (!cx) return MARGEM_DO_RECORTE_2D;
+  return Math.max(cx.x2 - cx.x1, cx.y2 - cx.y1) > LADO_DA_PISTA_LONGA_2D ? MARGEM_DO_RECORTE_2D_LONGA : MARGEM_DO_RECORTE_2D;
 }
 function indiceDoTeste2D(p) {
   const atual = indicesDoTeste2D.get(p);
@@ -782,7 +787,7 @@ function valeRecorteDoTeste2D(p, cam, z, w, h, dpr) {
   if (!(p.paredes.length > 150 || p.pisos.length > 8)) return false;
   const cx = p.caixa;
   if (!cx) return false;
-  const vista = vistaDoTeste2D(cam, z, w, h, MARGEM_DO_RECORTE_2D);
+  const vista = vistaDoTeste2D(cam, z, w, h, margemDoRecorte2D(p));
   const areaVis = Math.max(0, vista.x2 - vista.x1) * Math.max(0, vista.y2 - vista.y1);
   const areaPista = Math.max(1, (cx.x2 - cx.x1) * (cx.y2 - cx.y1));
   return areaVis / areaPista < 0.25;
@@ -790,7 +795,7 @@ function valeRecorteDoTeste2D(p, cam, z, w, h, dpr) {
 function caminhosDoQuadro2D(p, caminhos, camadas, cam, z, w, h, dpr) {
   if (camadas || !valeRecorteDoTeste2D(p, cam, z, w, h, dpr)) return caminhos;
   if (cacheDoQuadro2D && cacheDoQuadro2D.p === p && cacheDoQuadro2D.x === cam.x && cacheDoQuadro2D.y === cam.y && cacheDoQuadro2D.zoom === cam.zoom && cacheDoQuadro2D.z === z && cacheDoQuadro2D.w === w && cacheDoQuadro2D.h === h) return cacheDoQuadro2D.c;
-  const c = caminhosVisiveisDoTeste(p, caminhos, vistaDoTeste2D(cam, z, w, h, MARGEM_DO_RECORTE_2D));
+  const c = caminhosVisiveisDoTeste(p, caminhos, vistaDoTeste2D(cam, z, w, h, margemDoRecorte2D(p)));
   cacheDoQuadro2D = { p, x: cam.x, y: cam.y, zoom: cam.zoom, z, w, h, c };
   return c;
 }
