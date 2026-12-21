@@ -1,0 +1,3 @@
+2026-12-19T20:37:32-03:00 aguardando janela (load1 < 10, sem outra unidade gude na carga); prazo 24 h
+2026-12-20T09:05:11-03:00 janela aberta: medindo (load1 9.04)
+2026-12-20T18:30:40-03:00 fim da medição rc=0; resumo em /home/raiomarco/gude-f116-ganho/resumo.md

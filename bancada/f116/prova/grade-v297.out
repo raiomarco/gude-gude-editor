@@ -1,0 +1,24 @@
+campos comparados: grade,gradeDosPisos,gradeDosTurbos,gradeDasParedes,pontasDasParedes,ladoDasParedes
+IGUAL     cima1                  zonas 46 pisos 26 turbos 1 paredes 427 grade:539 gradeDosPisos:588 gradeDosTurbos:9 gradeDasParedes:2885 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     cima2                  zonas 23 pisos 23 turbos 2 paredes 683 grade:588 gradeDosPisos:636 gradeDosTurbos:15 gradeDasParedes:2997 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     cima3                  zonas 69 pisos 49 turbos 2 paredes 1071 grade:911 gradeDosPisos:970 gradeDosTurbos:18 gradeDasParedes:4782 pontasDasParedes:- ladoDasParedes:- paredeDaRoleta:- 
+IGUAL     cima4                  zonas 866 pisos 712 turbos 7 paredes 13986 grade:26031 gradeDosPisos:26777 gradeDosTurbos:75 gradeDasParedes:115819 pontasDasParedes:- ladoDasParedes:- paredeDaRoleta:- 
+IGUAL     apocalipse             zonas 12 pisos 12 turbos 1 paredes 329 grade:465 gradeDosPisos:490 gradeDosTurbos:8 gradeDasParedes:1290 pontasDasParedes:- ladoDasParedes:- paredeDaRoleta:- 
+IGUAL     botao-e-porta          zonas 5 pisos 5 turbos 0 paredes 55 grade:132 gradeDosPisos:132 gradeDasParedes:790 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     bumper-e-caixa         zonas 5 pisos 5 turbos 0 paredes 55 grade:132 gradeDosPisos:132 gradeDasParedes:790 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     canhoes-cruzados       zonas 41 pisos 40 turbos 0 paredes 336 grade:368 gradeDosPisos:396 gradeDasParedes:2103 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     diagonal-200           zonas 202 pisos 202 turbos 0 paredes 457 grade:8871 gradeDosPisos:9696 gradeDasParedes:57633 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     diagonal-602           zonas 604 pisos 604 turbos 0 paredes 1261 grade:26408 gradeDosPisos:28898 gradeDasParedes:172109 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     funil-com-pinos        zonas 8 pisos 8 turbos 0 paredes 245 grade:370 gradeDosPisos:393 gradeDasParedes:1700 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     pecas-v25              zonas 34 pisos 33 turbos 0 paredes 519 grade:437 gradeDosPisos:462 gradeDasParedes:1716 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     portal-e-encontro      zonas 9 pisos 9 turbos 0 paredes 146 grade:276 gradeDosPisos:279 gradeDasParedes:733 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     canhoes-16             zonas 100 pisos 100 turbos 0 paredes 801 grade:1884 gradeDosPisos:1973 gradeDasParedes:10498 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     canhoes-198            zonas 994 pisos 994 turbos 0 paredes 8777 grade:7299 gradeDosPisos:7890 gradeDasParedes:37548 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     canhoes-4              zonas 28 pisos 28 turbos 0 paredes 249 grade:428 gradeDosPisos:485 gradeDasParedes:2570 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     canhoes-8              zonas 52 pisos 52 turbos 0 paredes 433 grade:1052 gradeDosPisos:1117 gradeDasParedes:5826 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     diagonal               zonas 202 pisos 202 turbos 0 paredes 455 grade:2819 gradeDosPisos:2939 gradeDasParedes:12036 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     funis                  zonas 574 pisos 574 turbos 0 paredes 33665 grade:28679 gradeDosPisos:29870 gradeDasParedes:74280 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     longa                  zonas 1330 pisos 1330 turbos 0 paredes 21835 grade:18734 gradeDosPisos:18844 gradeDasParedes:46132 pontasDasParedes:- ladoDasParedes:- 
+IGUAL     roletas                zonas 576 pisos 576 turbos 0 paredes 25167 grade:26378 gradeDosPisos:27714 gradeDasParedes:70774 pontasDasParedes:- ladoDasParedes:- paredeDaRoleta:- 
+IGUAL     tudo-caro              zonas 1446 pisos 1050 turbos 18 paredes 24909 grade:18073 gradeDosPisos:18699 gradeDosTurbos:200 gradeDasParedes:54084 pontasDasParedes:- ladoDasParedes:- paredeDaRoleta:- 
+OK: 22/22 pistas idênticas

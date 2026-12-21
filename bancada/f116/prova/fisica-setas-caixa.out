@@ -1,0 +1,23 @@
+IGUAL     botao-e-porta/30/20s assinatura ddf801cf (ref ddf801cf)
+OK: tudo idêntico ao original
+IGUAL     funis/200/60s assinatura db615544 (ref db615544)
+IGUAL     funis/1000/60s assinatura 6c439dce (ref 6c439dce)
+OK: tudo idêntico ao original
+IGUAL     cima4/30/15s @final assinatura 3b78a00c (ref 3b78a00c)
+IGUAL     pecas-v25/200/90s assinatura fde18936 (ref fde18936)
+OK: tudo idêntico ao original
+IGUAL     cima4/200/60s assinatura 4f58115f (ref 4f58115f)
+IGUAL     cima4/1000/60s assinatura 4dcb358a (ref 4dcb358a)
+OK: tudo idêntico ao original
+IGUAL     apocalipse/200 com queda assinatura 39b4d776 (ref 39b4d776)
+IGUAL     apocalipse/1000 com queda assinatura 02648ea6 (ref 02648ea6)
+OK: tudo idêntico ao original
+IGUAL     parede-em-pedacos/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+IGUAL     ccd-rapidas/3/1s assinatura bf6ac7a7 (ref bf6ac7a7)
+OK: tudo idêntico ao original
+IGUAL     arena-quique-zero/1/1s assinatura 3ba7c098 (ref 3ba7c098)
+IGUAL     arena-quebra/1/1s assinatura 5cd0ca10 (ref 5cd0ca10)
+OK: tudo idêntico ao original
+IGUAL     leitura-portal/1/1s assinatura 9db45fe6 (ref 9db45fe6)
+OK: tudo idêntico ao original
+FIM fisica /tmp/gude-f116-setas r=0

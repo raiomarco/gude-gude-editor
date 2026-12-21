@@ -1,0 +1,18 @@
+prova/imagem-rtx.jsonl
+  ('tudo-caro', 1) S em base (base 1 hash distintos) {'A': 'ce90ffee74d1e822', 'S': 'ce90ffee74d1e822', 'A2': 'ce90ffee74d1e822', 'A3': 'ce90ffee74d1e822'}
+  ('tudo-caro', 2) S em base (base 1 hash distintos) {'A': '1a73531a658374dd', 'S': '1a73531a658374dd', 'A2': '1a73531a658374dd', 'A3': '1a73531a658374dd'}
+  ('longa', 1) S em base (base 1 hash distintos) {'A': 'fdd55bda6759b91e', 'S': 'fdd55bda6759b91e', 'A2': 'fdd55bda6759b91e', 'A3': 'fdd55bda6759b91e'}
+  ('longa', 2) S em base (base 1 hash distintos) {'A': '37e7711f586ac0c2', 'S': '37e7711f586ac0c2', 'A2': '37e7711f586ac0c2', 'A3': '37e7711f586ac0c2'}
+  ('diagonal', 1) S em base (base 1 hash distintos) {'A': 'c7ecf04b5b8635d1', 'S': 'c7ecf04b5b8635d1', 'A2': 'c7ecf04b5b8635d1', 'A3': 'c7ecf04b5b8635d1'}
+  ('diagonal', 2) S FORA (base 1 hash distintos) {'A': '2d78566b846246ee', 'S': 'c97a55099fedf4b7', 'A2': '2d78566b846246ee', 'A3': '2d78566b846246ee'}
+  ('canhoes-198', 1) S em base (base 1 hash distintos) {'A': '761ae10a7f7532a7', 'S': '761ae10a7f7532a7', 'A2': '761ae10a7f7532a7', 'A3': '761ae10a7f7532a7'}
+  ('canhoes-198', 2) S em base (base 1 hash distintos) {'A': '5a8179d8c58a0233', 'S': '5a8179d8c58a0233', 'A2': '5a8179d8c58a0233', 'A3': '5a8179d8c58a0233'}
+prova/imagem-sw.jsonl
+  ('tudo-caro', 1) S em base (base 1 hash distintos) {'A': '7fd2df6370646bba', 'S': '7fd2df6370646bba', 'A2': '7fd2df6370646bba', 'A3': '7fd2df6370646bba'}
+  ('tudo-caro', 2) S em base (base 1 hash distintos) {'A': '03b2238961b651f3', 'S': '03b2238961b651f3', 'A2': '03b2238961b651f3', 'A3': '03b2238961b651f3'}
+  ('longa', 1) S em base (base 1 hash distintos) {'A': 'ddaaa8f41cbac733', 'S': 'ddaaa8f41cbac733', 'A2': 'ddaaa8f41cbac733', 'A3': 'ddaaa8f41cbac733'}
+  ('longa', 2) S em base (base 1 hash distintos) {'A': '424f04b5627bcb00', 'S': '424f04b5627bcb00', 'A2': '424f04b5627bcb00', 'A3': '424f04b5627bcb00'}
+  ('diagonal', 1) S em base (base 1 hash distintos) {'A': 'c5b1eade219a19fc', 'S': 'c5b1eade219a19fc', 'A2': 'c5b1eade219a19fc', 'A3': 'c5b1eade219a19fc'}
+  ('diagonal', 2) S em base (base 1 hash distintos) {'A': 'fdd61af58c896a8b', 'S': 'fdd61af58c896a8b', 'A2': 'fdd61af58c896a8b', 'A3': 'fdd61af58c896a8b'}
+  ('canhoes-198', 1) S em base (base 1 hash distintos) {'A': 'bd32086f429fa035', 'S': 'bd32086f429fa035', 'A2': 'bd32086f429fa035', 'A3': 'bd32086f429fa035'}
+  ('canhoes-198', 2) S em base (base 1 hash distintos) {'A': '6a798cee0cf9f840', 'S': '6a798cee0cf9f840', 'A2': '6a798cee0cf9f840', 'A3': '6a798cee0cf9f840'}
