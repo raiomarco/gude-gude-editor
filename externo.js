@@ -582,6 +582,93 @@ function bandeiraNoTeste(cx, cy) {
 }
 // SIMPLES: o mesmo jeito do editor (sem sombra, sem relevo) + as bolinhas
 let camadasDoTeste = fazerCamadas();
+const LADO_DO_BALDE_2D = 512, MARGEM_DO_RECORTE_2D = 512, LADO_DA_CAMADA_2D = 2048;
+const indicesDoTeste2D = new WeakMap();
+const caixaDePontos = (pts, folga) => {
+  let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  for (const [x, y] of pts) { if (x < x1) x1 = x; if (x > x2) x2 = x; if (y < y1) y1 = y; if (y > y2) y2 = y; }
+  return { x1: x1 - folga, y1: y1 - folga, x2: x2 + folga, y2: y2 + folga };
+};
+const cruzaVista = (c, v) => c.x1 <= v.x2 && c.x2 >= v.x1 && c.y1 <= v.y2 && c.y2 >= v.y1;
+function camadaDoTesteNaoCabe(p, zoom, dpr) {
+  const cx = p.caixa;
+  if (!cx || !p.blocos || !p.blocos.length) return true;
+  const escala = Math.pow(2, Math.ceil(Math.log2(zoom * dpr)));
+  const margem = 60, w = cx.x2 - cx.x1 + margem * 2, h = cx.y2 - cx.y1 + margem * 2;
+  const W = Math.ceil(w * escala), H = Math.ceil(h * escala);
+  return W > LADO_DA_CAMADA_2D || H > LADO_DA_CAMADA_2D || W < 1 || H < 1;
+}
+function vistaDoTeste2D(cam, z, w, h, margem) {
+  return { x1: cam.x - (w / 2) / z - margem, y1: cam.y - (h / 2) / z - margem, x2: cam.x + (w / 2) / z + margem, y2: cam.y + (h / 2) / z + margem };
+}
+function indiceDoTeste2D(p) {
+  const atual = indicesDoTeste2D.get(p);
+  if (atual && atual.pisos === p.pisos && atual.paredes === p.paredes && atual.postes === p.postes && atual.obstaculos === p.obstaculos
+    && atual.nPisos === p.pisos.length && atual.nParedes === p.paredes.length && atual.nPostes === (p.postes || []).length && atual.nObstaculos === (p.obstaculos || []).length) return atual;
+  const pisos = p.pisos.map((q) => caixaDePontos(q, 16));
+  const obstaculos = (p.obstaculos || []).map((o) => caixaDePontos(o, 4));
+  const paredes = p.paredes.map(([x1, y1, x2, y2]) => ({ x1: Math.min(x1, x2) - 32, y1: Math.min(y1, y2) - 32, x2: Math.max(x1, x2) + 32, y2: Math.max(y1, y2) + 32 }));
+  const postes = (p.postes || []).map(([x, y, r]) => ({ x1: x - r - 4, y1: y - r - 4, x2: x + r + 4, y2: y + r + 4 }));
+  const baldes = new Map();
+  const porNoBalde = (caixa, lista, i) => {
+    const i1 = Math.floor(caixa.x1 / LADO_DO_BALDE_2D), i2 = Math.floor(caixa.x2 / LADO_DO_BALDE_2D);
+    const j1 = Math.floor(caixa.y1 / LADO_DO_BALDE_2D), j2 = Math.floor(caixa.y2 / LADO_DO_BALDE_2D);
+    for (let j = j1; j <= j2; j++) for (let i0 = i1; i0 <= i2; i0++) {
+      const k = i0 * 65536 + j;
+      let b = baldes.get(k);
+      if (!b) baldes.set(k, (b = { pisos: [], obstaculos: [], paredes: [], postes: [] }));
+      b[lista].push(i);
+    }
+  };
+  pisos.forEach((c, i) => porNoBalde(c, "pisos", i));
+  obstaculos.forEach((c, i) => porNoBalde(c, "obstaculos", i));
+  paredes.forEach((c, i) => porNoBalde(c, "paredes", i));
+  postes.forEach((c, i) => porNoBalde(c, "postes", i));
+  const ix = { pisos: p.pisos, paredes: p.paredes, postes: p.postes, obstaculos: p.obstaculos, nPisos: p.pisos.length, nParedes: p.paredes.length, nPostes: (p.postes || []).length, nObstaculos: (p.obstaculos || []).length, caixasPisos: pisos, caixasObstaculos: obstaculos, caixasParedes: paredes, caixasPostes: postes, baldes };
+  indicesDoTeste2D.set(p, ix);
+  return ix;
+}
+function caminhosVisiveisDoTeste(p, caminhos, vista) {
+  const ix = indiceDoTeste2D(p);
+  const vistosP = new Set(), vistosO = new Set(), vistosA = new Set(), vistosT = new Set();
+  const i1 = Math.floor(vista.x1 / LADO_DO_BALDE_2D), i2 = Math.floor(vista.x2 / LADO_DO_BALDE_2D);
+  const j1 = Math.floor(vista.y1 / LADO_DO_BALDE_2D), j2 = Math.floor(vista.y2 / LADO_DO_BALDE_2D);
+  for (let j = j1; j <= j2; j++) for (let i = i1; i <= i2; i++) {
+    const b = ix.baldes.get(i * 65536 + j);
+    if (!b) continue;
+    for (const n of b.pisos) if (cruzaVista(ix.caixasPisos[n], vista)) vistosP.add(n);
+    for (const n of b.obstaculos) if (cruzaVista(ix.caixasObstaculos[n], vista)) vistosO.add(n);
+    for (const n of b.paredes) if (cruzaVista(ix.caixasParedes[n], vista)) vistosA.add(n);
+    for (const n of b.postes) if (cruzaVista(ix.caixasPostes[n], vista)) vistosT.add(n);
+  }
+  const nItens = vistosP.size + vistosO.size + vistosA.size + vistosT.size;
+  const nTotal = ix.nPisos + ix.nObstaculos + ix.nParedes + ix.nPostes;
+  if (!nTotal || nItens > nTotal * 0.7) return caminhos;
+  const pisos = new Path2D();
+  for (const n of [...vistosP].sort((a, b) => a - b)) {
+    const q = p.pisos[n];
+    let a = 0;
+    for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]);
+    const r = a < 0 ? [...q].reverse() : q;
+    pisos.moveTo(...r[0]); for (let i = 1; i < r.length; i++) pisos.lineTo(...r[i]); pisos.closePath();
+  }
+  const obstaculos = [...vistosO].sort((a, b) => a - b).map((n) => caminhos.obstaculos[n]);
+  const paredes = new Path2D();
+  for (const n of [...vistosA].sort((a, b) => a - b)) { const [x1, y1, x2, y2] = p.paredes[n]; paredes.moveTo(x1, y1); paredes.lineTo(x2, y2); }
+  const postes = new Path2D();
+  for (const n of [...vistosT].sort((a, b) => a - b)) { const [x, y, r] = p.postes[n]; postes.moveTo(x + r, y); postes.arc(x, y, r, 0, Math.PI * 2); }
+  return { pisos, obstaculos, paredes, postes };
+}
+function valeRecorteDoTeste2D(p, cam, z, w, h, dpr) {
+  if (!camadaDoTesteNaoCabe(p, cam.zoom, dpr)) return false;
+  if (!(p.paredes.length > 150 || p.pisos.length > 8)) return false;
+  const cx = p.caixa;
+  if (!cx) return false;
+  const vista = vistaDoTeste2D(cam, z, w, h, MARGEM_DO_RECORTE_2D);
+  const areaVis = Math.max(0, vista.x2 - vista.x1) * Math.max(0, vista.y2 - vista.y1);
+  const areaPista = Math.max(1, (cx.x2 - cx.x1) * (cx.y2 - cx.y1));
+  return areaVis / areaPista < 0.25;
+}
 function desenharSimples(sim, fracao, dpr, agora) {
   const p = teste.pista, paleta = paletaDoTema(p.tema), cam = teste.cam, z = cam.zoom * dpr, w = tela.width, h = tela.height;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -594,8 +681,10 @@ function desenharSimples(sim, fracao, dpr, agora) {
   // editor.js) — antes o chão era montado 2 vezes por quadro (pintar e recortar
   // o turbo) e as paredes pintadas de novo a cada quadro
   const caminhos = caminhosDaPista(p), camadas = camadasDoTeste(p, paleta, p.tema, cam.zoom, dpr, agora);
+  // Recorte 2D: só quando a camada não cabe e a vista é pequena; o turbo continua no chão inteiro.
+  const caminhosDoQuadro = (!camadas && valeRecorteDoTeste2D(p, cam, z, w, h, dpr)) ? caminhosVisiveisDoTeste(p, caminhos, vistaDoTeste2D(cam, z, w, h, MARGEM_DO_RECORTE_2D)) : caminhos;
   if (camadas) { ctx.drawImage(camadas.chao, camadas.x, camadas.y, camadas.w, camadas.h); ctx.lineJoin = "round"; ctx.lineCap = "round"; }
-  else desenharChaoDaPista(ctx, caminhos, paleta);
+  else desenharChaoDaPista(ctx, caminhosDoQuadro, paleta);
   const segundos = agora / 1000;
   // (o turbo só aparece onde tem pista: recortado pelo chão — pedido do usuário, 30/11)
   if (p.turbos.length) { ctx.save(); ctx.clip(caminhos.pisos); }
@@ -610,7 +699,7 @@ function desenharSimples(sim, fracao, dpr, agora) {
   }
   if (p.turbos.length) ctx.restore();
   if (camadas) ctx.drawImage(camadas.paredes, camadas.x, camadas.y, camadas.w, camadas.h);
-  else desenharParedesDaPista(ctx, caminhos, paleta, 1.5 / cam.zoom);
+  else desenharParedesDaPista(ctx, caminhosDoQuadro, paleta, 1.5 / cam.zoom);
   // BUMPER e CAIXA: a caixa só até quebrar; depois, os pedaços (como a física)
   const inteiras = (p.caixas || []).filter((_, i) => !sim.caixas || !sim.caixas[i] || sim.caixas[i].quebrou === null);
   desenharSoltosSimples(ctx, { bumpers: p.bumpers, caixas: inteiras }, paleta, cam.zoom, false);
