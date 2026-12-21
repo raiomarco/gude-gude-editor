@@ -1,0 +1,48 @@
+# F125 · Grade antes da largada
+
+Candidata local `v297/grade-adiada` em `925df57e2c5a8f1b2e3e6e12a2c2ea7bd548f477`, filha de `origin/pr/grade-fina` em `77b641cd763054d9796d4d4d4a3e39d770780ab8`. Auditoria em `aud/f125`, a partir de `origin/bancada` em `2f4521dad638a15abb8ca51644062a3cd21ce118`.
+
+**Há ganho de abertura no checkpoint.** A candidata de 10 ms (`dez`) foi comparada à grade compacta síncrona (`fina`). Na Tudo Caro 2D, o primeiro desenho de carregamento oscilou de 444 para 449 ms. O primeiro quadro com bolinhas passou de 1.299 para 1.021 ms e a entrada no primeiro passo de 2.833 para 2.541 ms. No 3D os mesmos marcos passaram de 446 para 464, 7.342 para 6.580 e 8.877 para 8.118 ms. A diferença do 3D inclui variação de desenho, maior que o próprio custo da grade. Sem checkpoint não há justificativa para adiar a montagem na página.
+
+Nas 12 tomadas de checkpoint, a grade ficou pronta antes de Largar em 10. Nas duas restantes, na Tudo Caro, a conclusão síncrona terminou 22,4 e 25,6 ms depois do clique. Do clique de Largar à entrada no passo a mediana da Tudo Caro ficou em 3 ms em ambos os visuais, nas duas versões. A garantia é ter a grade inteira ao entrar no primeiro passo. Uma largada imediata ainda pode pagar quase todo o custo. A fatia de 10 ms disputa a thread com o desenho e pode atrasar quadros intermediários. Este ensaio não mede fluidez durante gestos.
+
+## Onde há tempo
+
+**Só o checkpoint dá uma espera explícita.** O editor seleciona a primeira bandeira quando existe. No Início, as bolinhas já se acomodam antes de Largar. Não há contagem regressiva. A grade é necessária inclusive para esse movimento. No checkpoint a página consome o acumulador sem chamar a física até Largar. O tempo disponível depende de quem está testando.
+
+- Na página, `editor.js` em `testar` reanalisa e copia a pista. Em `externo.js`, `aoTestar` monta a pista de novo, seleciona a largada e enquadra a câmera. `recomecar` agenda o quadro e, na primeira abertura, espera o Rapier. Nesse intervalo já pode sair o desenho simples sem bolinhas, inclusive com 3D selecionado.
+- Na v2.97 (`d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b`), a página cria o mundo, grades e corpos em sequência. Instala a simulação, zera o acumulador, atualiza o relógio e habilita Largar. A cada quadro, calcula o tempo acumulado, avança até quatro passos de 1/60 s e desenha. O primeiro quadro com bolinhas pode ter zero passos. O 3D e as sombras ocupam a própria página. Não há folga garantida durante esse desenho.
+- Com `?worker=1` em `7bf25bcb9138860082cd94c5825d9a6ac21dacce`, a página envia a pista e as opções. O Worker importa e inicializa Rapier, cria o mundo e as bolinhas e envia o retrato pronto. A página atualiza o relógio e pede avanços. O Worker executa o passo e devolve o retrato. Antes de Largar, `motor.adiantar()` não produz futuros. Após Largar, o Worker já pode antecipar o primeiro passo. A página continua responsável por todo o desenho. Se o primeiro quadro vem sem passo, o Worker poderia preencher a grade durante o 3D. Isso depende da ordem de chegada do quadro e exigiria alteração no protocolo ou agendamento do Worker. A candidata só mexe na página sem esse PR.
+- Na Tudo Caro 2D, do retorno de criarMundo ao primeiro passo no Início foram 30,0 ms na página e 88,7 ms com Worker. Parte disso já é criação de bolinhas, comunicação e pintura. A própria grade custou 9.950 e 10.039 ms. Em 3D os intervalos cresceram para 8.505 e 5.019 ms, dos quais 8.467 e 4.962 ms decorreram entre o início do quadro e as bandeiras desenhadas. No checkpoint nenhum dos oito ensaios avançou antes do clique de largada.
+
+## Implementação
+
+A v2.97 densa deixaria segundos de trabalho para um clique cedo na Tudo Caro. Por isso esta proposta depende da grade compacta. Em `fisica.js` a mesma função preenche uma linha de blocos de cada vez na ordem do Map. A alocação e o índice continuam síncronos. A versão adiada guarda o iterador e só publica a grade completa. Em `externo.js`, apenas no checkpoint, a página agenda o trabalho depois do primeiro quadro. Cada tarefa de setTimeout tem alvo de 10 ms e devolve o controle antes da próxima fatia. Uma linha pode superar o alvo. Sair ou recomeçar invalida o callback pela identidade da simulação. Largar conclui o que faltar antes de abrir a porteira. Passo e derrubada de blocos também se protegem contra chamadas diretas. No Início e no uso normal da física a montagem continua síncrona.
+
+## Medição
+
+[Tempos por cenário](linha.md) em ms desde o clique. [Eventos originais](antes.jsonl) e [pares da candidata](dez.jsonl) com carga e thread. Chromium headless shell 158.0.8127.18, 1280 × 720, DPR 1, software, página nova por tomada. Adaptação de ganho.mjs e carga.sh da F109b (`cc29dde05d0922750536da835bfdc81f0d97ddf5`). O roteiro abre a definição no editor, posiciona a bandeira no meio de uma reta, seleciona o visual e dispara o clique DOM. As marcas usam timeOrigin + now para alinhar as threads. Vazio e Bolinhas marcam a conclusão do desenho das bandeiras no canvas, sem medir a apresentação pelo compositor. Fim do mundo é a entrada em colocarBolinhas. Intervalo vai desse ponto até a entrada em passo. Na segunda tabela cada coluna é a mediana independente, com versões em ordem alternada. A espera de 1.500 ms após observar Bolinhas é artificial e igual nas duas versões. Não estima o tempo de reação humano. A carga e o custo de rasterização variaram. Os resultados dimensionam o efeito e não são uma previsão para a GPU do jogador.
+
+## Controle da física e da grade
+
+- [Conferidor](fisica.log) com `origin/bancada-2.97` em `39535c19b2e2a7419da390d8d965c381053ea816`. Os 57 casos de referência coincidiram, incluindo cima4/30/15s @final e os 16 casos com queda. Os dois casos de desvio também coincidiram. A API chamada diretamente aqui monta a grade síncrona.
+- [Grade](grade.tsv) contém pista, bolinhas, chamadas até esgotar o iterador, células, assinatura após um passo e resultado. O teste cria 30 lugares de checkpoint a partir de um ponto da área de largada nas quatro oficiais, nove pistas de estresse e nove de teste. Para cada uma compara dois modos de conclusão, uma linha por chamada até o fim e Largar depois de uma única linha. Antes da primeira integração exige as mesmas dimensões, índices de blocos acessados e Uint32Array integral da grade compacta, além de decodificar zona e piso contra a grade densa da v2.97 em todas as 664.132.381 células por modo. Os 44 resultados coincidiram, inclusive a assinatura após um passo.
+- O primeiro ensaio usou `4267112d1c463b4ad4729019ef743a462699e5d7` com requestIdleCallback. Os dois commits seguintes só alteram o agendamento em externo.js. O código da física comparado acima é byte a byte o da candidata final. No [ensaio inicial](pares.jsonl), a Tudo Caro ainda exigia trabalho ao largar nas seis tomadas de checkpoint. Do clique em Largar ao passo, as medianas foram 197 ms em 2D e 180 ms em 3D. Foi por isso que saímos do requestIdleCallback.
+
+## Reprodução
+
+Em bancada/f125, usar `bash reproduzir.sh /tmp/gude-f125-repeticao` com destino novo. As versões são extraídas com git archive. O roteiro usa o Playwright Core do runtime local, Chromium headless shell do cache (substituível pela variável CHROME em tempo.mjs), Node 26.15 e unidades de usuário do systemd. Os dados são gravados no destino. Para conferir os dados anexos, executar `node validar.mjs` nesta pasta. A conferência da diagonal com 602 blocos chegou a 3,4 GiB de memória da unidade. Não foi criado marcador de publicação.
+
+### Ensaios complementares
+
+- O [ensaio com fatias de 5 ms](fatias.jsonl) em `21fac86fffe02bd3566997efc0333743e567c0fb` terminou a grade antes de Largar em 6/12. A Tudo Caro ainda levou 79 ms em 2D e 104 ms em 3D do clique ao passo, em mediana. Com 10 ms o navegador precisou de menos tarefas para fazer o mesmo trabalho. Uma navegação local teve ERR_NETWORK_CHANGED na tomada do Início em 2D. O roteiro retomou o conjunto de 10 ms após nove medições, preservando-as.
+- [Opção forçada](forcada.log) repete os mesmos 57 casos com um módulo intermediário que pede a montagem adiada e executa só uma linha antes de devolver a simulação ao conferidor. Cada caso foi comparado em processo separado com sua própria referência, sem alterar os valores esperados. Todas as assinaturas e resumos coincidiram, inclusive nas quedas. Os três agendamentos compartilham a mesma física.
+
+### Controle visual pontual
+
+A Maratona oficial é recusada pelo editor público por ter peça fora do campo de 32.000 × 32.000. Ela está na conferência das grades e na física. Os tempos e o controle visual usam Cima1 e Tudo Caro, ambas aceitas sem desativar validações.
+
+A primeira [dupla com relógio real](imagem-relogio-real.jsonl) divergiu após o passo em Cima1 2D, já entre a v2.97 e o PR da grade compacta. O laço de externo.js zera o acumulador ao ultrapassar 25 ms. Mesmo com o mesmo passo integrado, isso muda a fração usada para interpolar a imagem. A própria v2.97 reproduziu os dois hashes com o relógio controlado, um em cada ramo.
+
+Em [passo curto](imagem.jsonl) e [passo de 30 ms](lento.jsonl), o roteiro fixa a semente e compara câmera e SHA-256 do RGBA de todo o canvas de teste no checkpoint antes de largar e após um passo. Para isolar a interpolação usa timestamps de 1.000 e 1.017 ms e fixa o custo medido em zero ou 30 ms. Faz duas tomadas da base e uma de cada variante por cenário. A largada é imediata, exercitando a conclusão síncrona. É um controle pontual headless em software. Ficam fora desta prova a RTX, o DPR 2, os gestos e a bateria visual completa dos seis cortes.
+As 16 comparações da candidata com a base coincidiram, assim como as repetições da base em cada ramo.
