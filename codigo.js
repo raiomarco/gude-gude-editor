@@ -314,7 +314,11 @@ function primeiroEncaixe(minhas, delas, i, o, modo) {
   return null;
 }
 
+// Cada codificação cria sua própria lista normalizada. Os formatos 5, 8 e
+// 9 (modo zero) só leem a mesma ordem curta dessa lista.
+const ordensCurtas = new WeakMap();
 function ordemDosBlocos(blocos, con, curto) {
+  if (curto && ordensCurtas.has(blocos)) return ordensCurtas.get(blocos);
   const lista = [], posto = new Set(), encaixes = [];
   let ultimo = [0, 0];
   while (lista.length < blocos.length) {
@@ -339,6 +343,7 @@ function ordemDosBlocos(blocos, con, curto) {
         primeiroEncaixe(atual.saidas, vizinho.entradas, k, o, "saida");
     }
   }
+  if (curto) ordensCurtas.set(blocos, lista);
   return lista;
 }
 // Formatos 1–4 (o jeito de sempre)
