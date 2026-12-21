@@ -299,7 +299,7 @@ function montarSimulacaoDoTeste(manterCamera) {
     // Aproveita as folgas entre quadros. Se clicar antes, largar termina a conta.
     function adiantar() {
       if (teste.sim !== sim || !sim.completarCelulas) return;
-      const ate = performance.now() + 5;
+      const ate = performance.now() + 10;
       sim.completarCelulas(() => performance.now() >= ate);
       if (sim.completarCelulas) setTimeout(adiantar, 0);
     }
