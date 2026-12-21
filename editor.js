@@ -3111,6 +3111,8 @@ function conferirCampo(an) {
 //      tela, é barato). A ordem do desenho continua a mesma (chão, destaques,
 //      turbos, paredes...).
 const caminhosGuardados = new WeakMap();
+const blocosPorIdGuardados = new WeakMap();
+const caminhosDoDestaque = new WeakMap();
 export function caminhosDaPista(p) {
   let c = caminhosGuardados.get(p);
   if (c) return c;
@@ -3220,6 +3222,9 @@ function quadro(agora = performance.now()) {
       ctx.setLineDash([]);
     }
   }
+  const meiaLarg = w / (2 * z), meiaAlt = h / (2 * z);
+  const visX1 = cam.x - meiaLarg, visX2 = cam.x + meiaLarg;
+  const visY1 = cam.y - meiaAlt, visY2 = cam.y + meiaAlt;
   if (p) {
     const minimo = 1.5 / cam.zoom;
     ctx.lineJoin = "round"; ctx.lineCap = "round";
@@ -3228,21 +3233,47 @@ function quadro(agora = performance.now()) {
     if (camadas) ctx.drawImage(camadas.chao, camadas.x, camadas.y, camadas.w, camadas.h);
     else desenharChaoDaPista(ctx, caminhosDaPista(p), paleta);
     if (p.vistaDaLargada) { /* (a caixa da largada já é piso) */ }
+    let porId = null;
+    const folgaDestaque = Math.max(4, 2.5 / cam.zoom) + 4 / cam.zoom;
+    const recortarBlocos = p.blocos.length >= 24 && (!p.caixa || visX1 > p.caixa.x1 - folgaDestaque || visX2 < p.caixa.x2 + folgaDestaque || visY1 > p.caixa.y1 - folgaDestaque || visY2 < p.caixa.y2 + folgaDestaque);
     const destacar = (id, cor, linha) => {
-      const b = p.blocos.find((x) => x.id === id);
-      if (!b) return;
-      // (todos os pedaços no MESMO sentido: pedaços em sentidos opostos se
-      // anulavam no preenchimento e só parte do bloco ficava pintada — visto na
-      // Bifurcação, 30/11)
-      ctx.beginPath();
-      for (const f of b.formas) {
-        let area = 0;
-        for (let k = 0, j = f.length - 1; k < f.length; j = k++) area += f[j][0] * f[k][1] - f[k][0] * f[j][1];
-        const pts = area < 0 ? [...f].reverse() : f;
-        ctx.moveTo(...pts[0]); for (let k = 1; k < pts.length; k++) ctx.lineTo(...pts[k]); ctx.closePath();
+      if (!porId) {
+        porId = blocosPorIdGuardados.get(p);
+        if (!porId) {
+          porId = new Map(p.blocos.map((x) => [x.id, x]));
+          blocosPorIdGuardados.set(p, porId);
+        }
       }
-      ctx.fillStyle = cor; ctx.fill();
-      if (linha) { ctx.strokeStyle = linha; ctx.lineWidth = Math.max(4, 2.5 / cam.zoom); ctx.stroke(); }
+      const b = porId.get(id);
+      if (!b) return;
+      if (recortarBlocos) {
+        const cx = b.caixa;
+        if (cx.x2 < visX1 - folgaDestaque || cx.x1 > visX2 + folgaDestaque || cx.y2 < visY1 - folgaDestaque || cx.y1 > visY2 + folgaDestaque) return;
+      }
+      let caminho = caminhosDoDestaque.get(b);
+      if (!caminho) {
+        caminho = new Path2D();
+        // (todos os pedaços no MESMO sentido: pedaços em sentidos opostos se
+        // anulavam no preenchimento e só parte do bloco ficava pintada — visto na
+        // Bifurcação, 30/11)
+        for (const f of b.formas) {
+          if (!f.length) continue;
+          let area = 0;
+          for (let k = 0, j = f.length - 1; k < f.length; j = k++) area += f[j][0] * f[k][1] - f[k][0] * f[j][1];
+          if (area < 0) {
+            const ult = f.length - 1;
+            caminho.moveTo(f[ult][0], f[ult][1]);
+            for (let k = ult - 1; k >= 0; k--) caminho.lineTo(f[k][0], f[k][1]);
+          } else {
+            caminho.moveTo(f[0][0], f[0][1]);
+            for (let k = 1; k < f.length; k++) caminho.lineTo(f[k][0], f[k][1]);
+          }
+          caminho.closePath();
+        }
+        caminhosDoDestaque.set(b, caminho);
+      }
+      ctx.fillStyle = cor; ctx.fill(caminho);
+      if (linha) { ctx.strokeStyle = linha; ctx.lineWidth = Math.max(4, 2.5 / cam.zoom); ctx.stroke(caminho); }
     };
     for (const id of marcados) destacar(id, "rgba(167, 139, 250, 0.22)", "rgba(196, 181, 253, 0.95)");
     // um bloco dentro do outro: os dois em VERMELHO (é erro: não salva nem testa)
