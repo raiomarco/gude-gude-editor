@@ -40,7 +40,11 @@ try {
   const { msDosEncontros: tempoA, ...pistaA } = a.sim.pista;
   const { msDosEncontros: tempoB, ...pistaB } = b.sim.pista;
   assert.ok(isDeepStrictEqual(pistaA, pistaB), `${id}: pista diferente`);
-  for (const k of ["grade", "gradeDosPisos", "gradeDosTurbos", "pontasDasParedes", "narizes"]) {
+  const comoMapa = (g) => (g ? new Map(g) : g);
+  for (const k of ["grade", "gradeDosPisos", "gradeDosTurbos"]) {
+    assert.ok(isDeepStrictEqual(comoMapa(b.sim[k]), comoMapa(a.sim[k])), `${id}: ${k} diferente`);
+  }
+  for (const k of ["pontasDasParedes", "narizes"]) {
     assert.ok(isDeepStrictEqual(b.sim[k], a.sim[k]), `${id}: ${k} diferente`);
   }
   const c = a.sim.celulas, d = b.sim.celulas;
