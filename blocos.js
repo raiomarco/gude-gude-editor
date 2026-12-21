@@ -804,13 +804,22 @@ export function encadear(blocos, quantas = 1000) {
 export const emSequencia = (blocos) => blocos.length > 0 && blocos.every((b) => !b.params || !Number.isFinite(Number(b.params.giro)));
 
 // ---------- Montar uma pista (a corrida, o editor e as oficiais) ----------
+// A edição em 2D dispensa os lados. Guarde o chão da própria montagem
+// até o Testar, sem prender na memória as pistas já descartadas.
+const chaoPendente = new WeakMap();
+export function garantirLados(pista) {
+  const chao = chaoPendente.get(pista);
+  if (!chao) return;
+  pista.ladoDasParedes = ladosDasParedes(pista.paredes, pista.blocoDaParede, chao);
+  chaoPendente.delete(pista);
+}
+
 // definicao: {nome, tema, blocos}; quantas: o tamanho da caixa da largada (o
 // limite de bolinhas do programa). Devolve {ok, pista, erros, avisos, ligacoes}
 // (ligacoes: [idDeQuemSai, idDeQuemEntra, saida, entrada]): erros impedem
 // correr; avisos não (montagem livre: conexão solta é aviso).
-// lados: false = sem o lado da rampa de cada parede (ladoDasParedes = null). Só o
-// editor usa, DURANTE um arrasto (é ~metade do custo e o desenho 2D não usa);
-// ao soltar, ele monta de novo completo. Física, 3D e corrida: sempre completo.
+// lados: false adia o cálculo. Antes da física, do 3D ou de copiar a
+// pista para outro contexto, chame garantirLados na pista original.
 // campo: o tamanho máximo da pista (px; o editor e a leitura dos códigos usam
 // TAMANHO_DO_CAMPO — 02/12, pedido do usuário). Sem ele (as oficiais), não confere.
 export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true } = {}) {
@@ -1028,6 +1037,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
     }
   }
   pista.ladoDasParedes = lados ? ladosDasParedes(pista.paredes, pista.blocoDaParede, chaoDosBlocos) : null;
+  if (!lados) chaoPendente.set(pista, chaoDosBlocos);
   return { ok: erros.length === 0, pista, erros, avisos, ligacoes, cruzados: pista.cruzados || new Set() };
 }
 // ENCONTRO DE PISTAS (02/12, pedido do usuário: "quando uma pista entra

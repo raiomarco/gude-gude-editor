@@ -1342,7 +1342,7 @@ function ler5(l, versao, tabela = TABELAS[5]) {
 // O resto (a seleção, colar para correr) continua recusando.
 export function lerPista(texto, { paraEditar = false } = {}) {
   const pista = decodificar(texto);
-  const analise = montarPista(pista, { quantas: 1000, campo: TAMANHO_DO_CAMPO });
+  const analise = montarPista(pista, { quantas: 1000, lados: !paraEditar, campo: TAMANHO_DO_CAMPO });
   const impedem = paraEditar ? analise.erros.filter((e) => !e.campo) : analise.erros;
   if (!analise.ok && (impedem.length || !paraEditar)) erro(`A pista tem um problema: ${impedem[0] ? impedem[0].texto : "não dá para correr."}`);
   return { pista, analise, grande: analise.erros.some((e) => e.campo) };
