@@ -406,3 +406,8 @@ F109b (codex-hub gpt-6.3-astra até 43/48 séries; fechamento claudeAgent sonnet
     - o campo só dispensa a remontagem quando a caixa de 1000 cabe;
     - as cascas só são reaproveitadas sem parede tirada por encontro e sem efeito do `jogo` no portal.
     Provas: 30 conferências byte a byte iguais, incluindo depois de editar, desfazer e trocar de pista. Sob carga: Tudo Caro 180 → 80 ms e 198 canhões 190 → 39 ms. Revisão R-codificar (antigravity gemini-4-neon) em voo. A liderança também apagou 53 branches locais `perf/*` antigas, todas já contidas no fork.
+142. (21/12) A revisão R-codificar (antigravity gemini-4-neon) achou **3 problemas importantes** no b4b5bb6, todos reproduzidos com código ou validação diferentes da v2.97:
+    - `analise.dosBlocos` guarda a referência viva do array do editor, e o atalho `a === b` deixa passar uma mudança no lugar. Caminho real: `Ctrl+S` durante o arrasto.
+    - A checagem de ids repetidos é tautológica.
+    - O `quantas` da análise não é conferido, e as prévias usam 300.
+    E 3 nits: giro não normalizado, `NaN`/`null` no JSON e `reanalisarRapido` depois de `gerarCodigo`. A revisão também provou que, com montagem genuína, a caixa de 300 cabe na de 1000. Correção em voo como F127b (cursor grok-4.7). A nova versão volta a passar por uma revisão independente antes de qualquer PR.
