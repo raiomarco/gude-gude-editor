@@ -2123,13 +2123,41 @@ function imaPara(movendo) {
   // PONTA JÁ TOMADA (01/12, o usuário: a reta usou o ímã numa curva já
   // conectada): uma ponta livre que tem a ponta de OUTRA peça parada encostada
   // (a menos de IMA.tomada px, mesmo sem encaixe exato) também conta como ocupada
+  const chaveCelula = (cx, cy) => (cx >= -16384 && cx < 16384 && cy >= -16384 && cy < 16384 ? ((cx + 16384) << 15) | (cy + 16384) : `${cx}:${cy}`);
   const conexoesParadas = new Map(parados.map((q) => [q.id, conexoesDoBloco(q)]));
-  const tomada = (q, p) => {
-    for (const [id, k] of conexoesParadas) {
-      if (id === q.id) continue;
-      for (const o of k.entradas) if (Math.hypot(o.p[0] - p[0], o.p[1] - p[1]) < IMA.tomada) return true;
-      for (const o of k.saidas) if (Math.hypot(o.p[0] - p[0], o.p[1] - p[1]) < IMA.tomada) return true;
+  const celTomada = IMA.tomada, memoTomada = new Map();
+  let gradeTomada = null;
+  const tomada = (q, ponta) => {
+    const visto = memoTomada.get(ponta);
+    if (visto !== undefined) return visto;
+    const [px, py] = ponta.p;
+    if (!Number.isFinite(px) || !Number.isFinite(py)) { memoTomada.set(ponta, false); return false; }
+    if (!gradeTomada) {
+      gradeTomada = new Map();
+      const guardar = (id, p) => {
+        if (!Number.isFinite(p[0]) || !Number.isFinite(p[1])) return;
+        const chave = chaveCelula(Math.floor(p[0] / celTomada), Math.floor(p[1] / celTomada));
+        let lista = gradeTomada.get(chave);
+        if (!lista) { lista = []; gradeTomada.set(chave, lista); }
+        lista.push({ id, p });
+      };
+      for (const [id, k] of conexoesParadas) {
+        for (const o of k.entradas) guardar(id, o.p);
+        for (const o of k.saidas) guardar(id, o.p);
+      }
     }
+    const cx = Math.floor(px / celTomada), cy = Math.floor(py / celTomada);
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        const lista = gradeTomada.get(chaveCelula(cx + dx, cy + dy));
+        if (!lista) continue;
+        for (let n = 0; n < lista.length; n++) {
+          const o = lista[n];
+          if (o.id !== q.id && Math.hypot(o.p[0] - px, o.p[1] - py) < celTomada) { memoTomada.set(ponta, true); return true; }
+        }
+      }
+    }
+    memoTomada.set(ponta, false);
     return false;
   };
   for (const { entradas, saidas } of grupo) {
@@ -2140,14 +2168,14 @@ function imaPara(movendo) {
         for (let i = 0; i < k.saidas.length; i++) {
           if (ocupadas.has(`${q.id}:s${i}`)) continue;
           const deles = k.saidas[i], d = Math.hypot(minha.p[0] - deles.p[0], minha.p[1] - deles.p[1]);
-          if (d < alcance && (!melhor || d < melhor.d) && !tomada(q, deles.p)) melhor = { d, minha, deles };
+          if (d < alcance && (!melhor || d < melhor.d) && !tomada(q, deles)) melhor = { d, minha, deles };
         }
       }
       for (const minha of saidas) {
         for (let j = 0; j < k.entradas.length; j++) {
           if (ocupadas.has(`${q.id}:e${j}`)) continue;
           const deles = k.entradas[j], d = Math.hypot(minha.p[0] - deles.p[0], minha.p[1] - deles.p[1]);
-          if (d < alcance && (!melhor || d < melhor.d) && !tomada(q, deles.p)) melhor = { d, minha, deles };
+          if (d < alcance && (!melhor || d < melhor.d) && !tomada(q, deles)) melhor = { d, minha, deles };
         }
       }
     }
@@ -2175,7 +2203,7 @@ function imaPara(movendo) {
           const deles = k.saidas[i];
           if (deles === melhor.deles || (mPerto && Math.hypot(deles.p[0] - melhor.deles.p[0], deles.p[1] - melhor.deles.p[1]) < 1)) continue;
           const d = Math.hypot(m[0] - deles.p[0], m[1] - deles.p[1]);
-          if (d < alcanceSegunda && (!segunda || d < segunda.d) && !tomada(q, deles.p)) segunda = { d, m, t: minha.t + a, deles, q, lado: "saida" };
+          if (d < alcanceSegunda && (!segunda || d < segunda.d) && !tomada(q, deles)) segunda = { d, m, t: minha.t + a, deles, q, lado: "saida" };
         }
       }
       for (const minha of saidas) {
@@ -2185,7 +2213,7 @@ function imaPara(movendo) {
           const deles = k.entradas[j];
           if (deles === melhor.deles || (mPerto && Math.hypot(deles.p[0] - melhor.deles.p[0], deles.p[1] - melhor.deles.p[1]) < 1)) continue;
           const d = Math.hypot(m[0] - deles.p[0], m[1] - deles.p[1]);
-          if (d < alcanceSegunda && (!segunda || d < segunda.d) && !tomada(q, deles.p)) segunda = { d, m, t: minha.t + a, deles, q, lado: "entrada" };
+          if (d < alcanceSegunda && (!segunda || d < segunda.d) && !tomada(q, deles)) segunda = { d, m, t: minha.t + a, deles, q, lado: "entrada" };
         }
       }
     }
