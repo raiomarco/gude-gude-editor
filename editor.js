@@ -3314,7 +3314,9 @@ function quadro(agora = performance.now()) {
       if (!porId) {
         porId = blocosPorIdGuardados.get(p);
         if (!porId) {
-          porId = new Map(p.blocos.map((x) => [x.id, x]));
+          // (com id repetido vale o primeiro, como no find de antes)
+          porId = new Map();
+          for (const x of p.blocos) if (!porId.has(x.id)) porId.set(x.id, x);
           blocosPorIdGuardados.set(p, porId);
         }
       }
