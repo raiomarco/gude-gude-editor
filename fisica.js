@@ -423,21 +423,27 @@ function montarCelulas(sim) {
 function marcarAtalhosDasCelulas(pista, c) {
   const { x1, y1, nx, ny, atalhos } = c;
   const paredes = pista.paredes || [], turbos = pista.turbos || [], bumpers = pista.bumpers || [], caixas = pista.caixas || [], canhoes = pista.canhoes || [];
+  const gCol0 = Math.floor((x1 - 0.01) / CELULA), gCol1 = Math.floor((x1 + nx * LADO + 0.01) / CELULA);
+  const gLin0 = Math.floor((y1 - 0.01) / CELULA), gLin1 = Math.floor((y1 + ny * LADO + 0.01) / CELULA);
+  const caixaSegura = Number.isFinite(gCol0) && Number.isFinite(gCol1) && Number.isFinite(gLin0) && Number.isFinite(gLin1) &&
+    gCol0 >= -LIMITE_COORD_PLANA && gCol1 <= LIMITE_COORD_PLANA && gLin0 >= -LIMITE_COORD_PLANA && gLin1 <= LIMITE_COORD_PLANA;
   const alcanceDaParede = CONTATO + Math.max(RAMPA.faixa, SALTO_DA_PAREDE.encosta);
-  let temSemParede = Number.isFinite(alcanceDaParede);
+  let temSemParede = caixaSegura && Number.isFinite(alcanceDaParede);
   if (temSemParede) {
     for (const [ax, ay, bx, by] of paredes) {
       if (!Number.isFinite(ax) || !Number.isFinite(ay) || !Number.isFinite(bx) || !Number.isFinite(by)) { temSemParede = false; break; }
     }
   }
-  let temSemTurbo = true;
-  for (const t of turbos) {
-    for (const [px, py] of t.poligono) {
-      if (!Number.isFinite(px) || !Number.isFinite(py)) { temSemTurbo = false; break; }
+  let temSemTurbo = caixaSegura;
+  if (temSemTurbo) {
+    for (const t of turbos) {
+      for (const [px, py] of t.poligono) {
+        if (!Number.isFinite(px) || !Number.isFinite(py)) { temSemTurbo = false; break; }
+      }
+      if (!temSemTurbo) break;
     }
-    if (!temSemTurbo) break;
   }
-  let temSemPeca = Number.isFinite(BUMPER.folga) && Number.isFinite(CAIXA.folga);
+  let temSemPeca = caixaSegura && Number.isFinite(BUMPER.folga) && Number.isFinite(CAIXA.folga);
   const dadosBumpers = new Float64Array(bumpers.length * 3);
   if (temSemPeca) {
     for (let idx = 0; idx < bumpers.length; idx++) {
@@ -456,15 +462,36 @@ function marcarAtalhosDasCelulas(pista, c) {
       dadosCaixas[b4] = qx; dadosCaixas[b4 + 1] = qy; dadosCaixas[b4 + 2] = ang; dadosCaixas[b4 + 3] = lim;
     }
   }
+  const dadosCanhoes = new Float64Array(canhoes.length * 4);
+  const chavesDosCanhoes = new Set();
   if (temSemPeca) {
-    for (const cn of canhoes) {
-      const [gx1, gy1, gx2, gy2] = cn.gatilho;
+    let totalCelulasCanhoes = 0;
+    for (let idx = 0; idx < canhoes.length; idx++) {
+      const [gx1, gy1, gx2, gy2] = canhoes[idx].gatilho;
       if (!Number.isFinite(gx1) || !Number.isFinite(gy1) || !Number.isFinite(gx2) || !Number.isFinite(gy2)) { temSemPeca = false; break; }
+      const b4 = idx * 4;
+      dadosCanhoes[b4] = gx1; dadosCanhoes[b4 + 1] = gy1; dadosCanhoes[b4 + 2] = gx2; dadosCanhoes[b4 + 3] = gy2;
+      const ci0 = Math.floor((Math.min(gx1, gx2) - MARGEM_DO_GATILHO) / CELULA), ci1 = Math.floor((Math.max(gx1, gx2) + MARGEM_DO_GATILHO) / CELULA);
+      const cj0 = Math.floor((Math.min(gy1, gy2) - MARGEM_DO_GATILHO) / CELULA), cj1 = Math.floor((Math.max(gy1, gy2) + MARGEM_DO_GATILHO) / CELULA);
+      if (ci0 < -LIMITE_COORD_PLANA || ci1 > LIMITE_COORD_PLANA || cj0 < -LIMITE_COORD_PLANA || cj1 > LIMITE_COORD_PLANA) { temSemPeca = false; break; }
+      totalCelulasCanhoes += (ci1 - ci0 + 1) * (cj1 - cj0 + 1);
+      if (totalCelulasCanhoes > LIMITE_DA_GRADE_PLANA) { temSemPeca = false; break; }
+      for (let ci = ci0; ci <= ci1; ci++) for (let cj = cj0; cj <= cj1; cj++) chavesDosCanhoes.add(ci * 65536 + cj);
+    }
+    if (temSemPeca && chavesDosCanhoes.size) {
+      let totalAliases = 0;
+      for (const chave of chavesDosCanhoes) {
+        const inicio = Math.max(gLin0, chave - gCol1 * 65536), fim = Math.min(gLin1, chave - gCol0 * 65536);
+        if (inicio <= fim) {
+          totalAliases += Math.floor((fim - inicio) / 65536) + 1;
+          if (totalAliases > LIMITE_DA_GRADE_PLANA) { temSemPeca = false; break; }
+        }
+      }
     }
   }
   const inicial = (temSemParede ? SEM_PAREDE : 0) | (temSemTurbo ? SEM_TURBO : 0) | (temSemPeca ? SEM_PECA_PERTO : 0);
   atalhos.fill(inicial);
-  c.regrasDosAtalhos = { pista, alcanceDaParede, temSemParede, temSemTurbo, temSemPeca, dadosBumpers, dadosCaixas, canhoes };
+  c.regrasDosAtalhos = { pista, alcanceDaParede, temSemParede, temSemTurbo, temSemPeca, dadosBumpers, dadosCaixas, dadosCanhoes };
   if (temSemParede && alcanceDaParede >= 0) {
     const rp = alcanceDaParede + MEIA_DIAGONAL + 0.01;
     for (const [ax, ay, bx, by] of paredes) {
@@ -531,17 +558,16 @@ function marcarAtalhosDasCelulas(pista, c) {
         }
       }
     }
-    for (const cn of canhoes) {
-      const [gx1, gy1, gx2, gy2] = cn.gatilho;
-      const cx0 = Math.floor((Math.min(gx1, gx2) - MARGEM_DO_GATILHO) / CELULA) * CELULA - 0.01;
-      const cx1 = (Math.floor((Math.max(gx1, gx2) + MARGEM_DO_GATILHO) / CELULA) + 1) * CELULA + 0.01;
-      const cy0 = Math.floor((Math.min(gy1, gy2) - MARGEM_DO_GATILHO) / CELULA) * CELULA - 0.01;
-      const cy1 = (Math.floor((Math.max(gy1, gy2) + MARGEM_DO_GATILHO) / CELULA) + 1) * CELULA + 0.01;
-      const i0 = Math.max(0, Math.floor((cx0 - x1) / LADO)), i1 = Math.min(nx - 1, Math.floor((cx1 - x1) / LADO));
-      const j0 = Math.max(0, Math.floor((cy0 - y1) / LADO)), j1 = Math.min(ny - 1, Math.floor((cy1 - y1) / LADO));
-      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-        const k = indiceDaCelula(c, i, j);
-        if (k >= 0) atalhos[k] &= ~SEM_PECA_PERTO;
+    for (const chave of chavesDosCanhoes) {
+      const inicio = Math.max(gLin0, chave - gCol1 * 65536), fim = Math.min(gLin1, chave - gCol0 * 65536);
+      for (let gy = chave - Math.floor((chave - inicio) / 65536) * 65536; gy <= fim; gy += 65536) {
+        const gx = (chave - gy) / 65536;
+        const i0 = Math.max(0, Math.floor((gx * CELULA - 0.01 - x1) / LADO)), i1 = Math.min(nx - 1, Math.floor(((gx + 1) * CELULA + 0.01 - x1) / LADO));
+        const j0 = Math.max(0, Math.floor((gy * CELULA - 0.01 - y1) / LADO)), j1 = Math.min(ny - 1, Math.floor(((gy + 1) * CELULA + 0.01 - y1) / LADO));
+        for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+          const k = indiceDaCelula(c, i, j);
+          if (k >= 0) atalhos[k] &= ~SEM_PECA_PERTO;
+        }
       }
     }
   }
@@ -551,7 +577,15 @@ function atalhosValidosNoPasso(sim, cel) {
   if (!r || sim.pista !== r.pista) return 0;
   const semParede = r.temSemParede && r.alcanceDaParede >= CONTATO + Math.max(RAMPA.faixa, SALTO_DA_PAREDE.encosta) ? SEM_PAREDE : 0;
   const semTurbo = r.temSemTurbo ? SEM_TURBO : 0;
-  let semPeca = r.temSemPeca && sim.canhoes === r.canhoes ? SEM_PECA_PERTO : 0;
+  let semPeca = r.temSemPeca ? SEM_PECA_PERTO : 0;
+  if (semPeca) {
+    const cns = sim.canhoes, dcn = r.dadosCanhoes;
+    if (cns.length * 4 !== dcn.length) semPeca = 0;
+    else for (let i = 0; i < cns.length; i++) {
+      const g = cns[i].gatilho, b4 = i * 4;
+      if (g[0] !== dcn[b4] || g[1] !== dcn[b4 + 1] || g[2] !== dcn[b4 + 2] || g[3] !== dcn[b4 + 3]) { semPeca = 0; break; }
+    }
+  }
   if (semPeca) {
     const bs = sim.bumpers, db = r.dadosBumpers, fb = BUMPER.folga;
     if (bs.length * 3 !== db.length || !Number.isFinite(fb)) semPeca = 0;
