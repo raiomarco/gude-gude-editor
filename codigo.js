@@ -284,7 +284,9 @@ export function codificar(pista, autor, opcoes = {}) {
   if (doCampo) erro(doCampo.texto);
   // (com PORTAL só o formato 6 e com corredor de 1 bolinha só o 7, os dois do jeito curto)
   const formato = formatoCurto(blocos);
-  const cascas = cascasDosBlocos(blocos);
+  // Uma corrente única já fixa todos os pares. A lista vazia dispensa
+  // os testes geométricos sem desativar a conferência em guardaAOrdem.
+  const cascas = correntesDaOrdem(blocos).length === blocos.length - 1 ? [] : cascasDosBlocos(blocos);
   if (opcoes.so === "formato9") { let m = null; for (const modo of modosDaOrdem(blocos)) { const c = tentar9(blocos, con, nome, quem, pista.tema, modo, cascas); if (c && (!m || c.length < m.length)) m = c; } if (!m) erro("O formato 9 não voltou igual."); return m; }
   if (opcoes.so === "aritmetico") { const c = tentar8(blocos, con, nome, quem, pista.tema); if (!c) erro("O formato 8 não voltou igual."); return c; }
   const antigo = opcoes.so === "curto" || formato > 5 ? null : escreverAntigo(blocos, con, nome, quem, pista.tema);
