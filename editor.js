@@ -27,7 +27,17 @@
 
 import { BLOCOS, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
          TAMANHO_DO_CAMPO, contornoDaPorta, contornoDaSaidaDePortal, geometriaDoBloco, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
-import { COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+import { garantirDesenho } from "./desenho-carga.js";
+let COR_DO_PORTAL;
+let desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema;
+let prontoDesenhoEditor = null;
+function vincularDesenhoEditor(m) {
+  ({ COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } = m);
+}
+function prontoDesenhoEditorFn() {
+  if (!prontoDesenhoEditor) prontoDesenhoEditor = garantirDesenho().then(vincularDesenhoEditor);
+  return prontoDesenhoEditor;
+}
 import { TEMAS } from "./temas.js";
 import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista } from "./fisica.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
@@ -237,7 +247,8 @@ function cartaoDaPista(p, oficial) {
     acoes.append(copiar);
   }
   cartao.append(previa, titulo, info, estado, acoes);
-  requestAnimationFrame(() => {
+  requestAnimationFrame(async () => {
+    await prontoDesenhoEditorFn();
     const w = Math.round(previa.clientWidth * dpr), h = Math.round(previa.clientHeight * dpr);
     if (!w || !h || !a.pista) return;
     previa.width = w; previa.height = h;
@@ -278,7 +289,8 @@ $("ed-nova").addEventListener("click", () => { if (podeMexer()) novaPista(); });
 $("ed-voltar-selecao").addEventListener("click", fecharEditor);
 
 // ---------- Construção ----------
-function abrirConstrucao() {
+function abrirConstrucao() { void abrirConstrucaoAsync(); }
+async function abrirConstrucaoAsync() { await prontoDesenhoEditorFn();
   $("ed-lista").hidden = true;
   $("ed-construcao").hidden = false;
   proximoId = Math.max(0, ...rascunho.blocos.map((b) => b.id)) + 1;
