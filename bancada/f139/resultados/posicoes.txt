@@ -1,0 +1,2 @@
+Polígono degenerado de 2 pontos com dentroDoPoligono===true exercitado: true
+{"ok":true,"pistasBancada":22,"checkpointsReais":2425,"lugaresReais30":58401,"lugaresReais1000":752014,"casosSinteticos":15081,"totalChamadas":19931,"totalCoordenadasObjectIs":2420614}
