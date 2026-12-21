@@ -1,0 +1,16 @@
+{"modo":"individual","pr":"origin/pr/codificar","ok":true,"arquivos":"codigo.js"}
+{"modo":"individual","pr":"origin/pr/grade-fina","ok":true,"arquivos":"fisica.js"}
+{"modo":"individual","pr":"origin/pr/preparar-pista","ok":true,"arquivos":"fisica.js"}
+{"modo":"individual","pr":"origin/pr/montagem-editor","ok":true,"arquivos":"blocos.js"}
+{"modo":"individual","pr":"origin/pr/desenho-cache","ok":true,"arquivos":"desenho.js,editor.js"}
+{"modo":"individual","pr":"origin/pr/reuso-editor","ok":true,"arquivos":"blocos.js,editor.js,externo.js"}
+{"modo":"individual","pr":"origin/pr/worker-testar","ok":true,"arquivos":"desenho.js,externo.js,teste-no-worker.js,teste-worker.js"}
+{"modo":"individual","pr":"origin/pr/lados-faixas","ok":true,"arquivos":"blocos.js"}
+{"modo":"individual","pr":"origin/pr/batalha-vetor","ok":true,"arquivos":"fisica.js"}
+{"modo":"individual","pr":"origin/pr/canhao-indice","ok":true,"arquivos":"desenho.js"}
+{"modo":"individual","pr":"origin/pr/grade-laco","ok":true,"arquivos":"fisica.js"}
+{"modo":"individual","pr":"origin/pr/setas-caixa","ok":true,"arquivos":"editor.js"}
+{"modo":"individual","pr":"origin/pr/cores-canhao","ok":true,"arquivos":"desenho.js"}
+{"modo":"individual","pr":"origin/pr/passo-js","ok":true,"arquivos":"fisica.js"}
+{"modo":"individual","pr":"origin/pr/gosma","ok":true,"arquivos":"editor.js"}
+{"modo":"todos-15","total":15,"ok":true,"tree":"c0a2aedc"}
