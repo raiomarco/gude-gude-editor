@@ -1229,15 +1229,24 @@ const CELULA_DOS_LADOS = 64;
 function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
   // (uma grade das paredes, para olhar só as perto)
   const grade = new Map(), chave = (cx, cy) => cx * 100003 + cy;
+  // Listas encadeadas da grade num só vetor de pares (parede, anterior).
+  // O índice zero encerra a lista. Para cabe(), basta qualquer obstáculo.
+  let pares, livre = 2;
   const incluir = (w, i) => {
     const x1 = w[0], y1 = w[1], x2 = w[2], y2 = w[3];
     const m = CABE_UMA_BOLINHA;
     for (let cx = Math.floor((Math.min(x1, x2) - m) / CELULA_DOS_LADOS); cx <= Math.floor((Math.max(x1, x2) + m) / CELULA_DOS_LADOS); cx++)
       for (let cy = Math.floor((Math.min(y1, y2) - m) / CELULA_DOS_LADOS); cy <= Math.floor((Math.max(y1, y2) + m) / CELULA_DOS_LADOS); cy++) {
         const k = chave(cx, cy);
-        const lista = grade.get(k);
-        if (lista) lista.push(i);
-        else grade.set(k, [i]);
+        if (livre === pares.length) {
+          const maior = new Uint32Array(livre * 2);
+          maior.set(pares);
+          pares = maior;
+        }
+        pares[livre] = i;
+        pares[livre + 1] = grade.get(k) || 0;
+        grade.set(k, livre);
+        livre += 2;
       }
   };
   const preparados = new Map();
@@ -1248,10 +1257,10 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
     return dentroDaFaixa(x, y, poligono) ?? dentroDoPoligono(x, y, q);
   };
   const cabe = (x, y, eu) => {
-    const l = grade.get(chave(Math.floor(x / CELULA_DOS_LADOS), Math.floor(y / CELULA_DOS_LADOS))) || [];
+    const inicio = grade.get(chave(Math.floor(x / CELULA_DOS_LADOS), Math.floor(y / CELULA_DOS_LADOS)));
     const m = CABE_UMA_BOLINHA;  // um pixel de sobra em relação ao teste exato
-    for (let j = 0; j < l.length; j++) {
-      const i = l[j];
+    for (let j = inicio; j; j = pares[j + 1]) {
+      const i = pares[j];
       if (i === eu) continue;
       const w = paredes[i];
       if (x < Math.min(w[0], w[2]) - m || x > Math.max(w[0], w[2]) + m ||
@@ -1280,6 +1289,7 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
   let inseridas = 0;
   const lados = [];
   return (parar) => {
+    pares ??= new Uint32Array(2 + 8 * paredes.length);
     while (inseridas < paredes.length) {
       incluir(paredes[inseridas], inseridas);
       inseridas++;
