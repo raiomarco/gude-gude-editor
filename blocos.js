@@ -1193,7 +1193,8 @@ function contornosFechados(paredes) {
 // caminho ao lado não são). Resultado: 1/−1 = rampa só desse lado, 0 = dos
 // dois lados, 2 = de nenhum (não há chão de verdade junto da parede).
 const CABE_UMA_BOLINHA = RAIO_DA_BOLINHA + ESPESSURA / 2;
-function distanciaAoPedaco(x, y, [ax, ay, bx, by]) {
+function distanciaAoPedaco(x, y, w) {
+  const ax = w[0], ay = w[1], bx = w[2], by = w[3];
   const dx = bx - ax, dy = by - ay, n = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / n));
   return Math.hypot(x - ax - t * dx, y - ay - t * dy);
 }
@@ -1228,13 +1229,15 @@ const CELULA_DOS_LADOS = 64;
 function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
   // (uma grade das paredes, para olhar só as perto)
   const grade = new Map(), chave = (cx, cy) => cx * 100003 + cy;
-  const incluir = ([x1, y1, x2, y2], i) => {
+  const incluir = (w, i) => {
+    const x1 = w[0], y1 = w[1], x2 = w[2], y2 = w[3];
     const m = CABE_UMA_BOLINHA;
     for (let cx = Math.floor((Math.min(x1, x2) - m) / CELULA_DOS_LADOS); cx <= Math.floor((Math.max(x1, x2) + m) / CELULA_DOS_LADOS); cx++)
       for (let cy = Math.floor((Math.min(y1, y2) - m) / CELULA_DOS_LADOS); cy <= Math.floor((Math.max(y1, y2) + m) / CELULA_DOS_LADOS); cy++) {
         const k = chave(cx, cy);
-        if (!grade.has(k)) grade.set(k, []);
-        grade.get(k).push(i);
+        const lista = grade.get(k);
+        if (lista) lista.push(i);
+        else grade.set(k, [i]);
       }
   };
   const preparados = new Map();
@@ -1247,7 +1250,8 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
   const cabe = (x, y, eu) => {
     const l = grade.get(chave(Math.floor(x / CELULA_DOS_LADOS), Math.floor(y / CELULA_DOS_LADOS))) || [];
     const m = CABE_UMA_BOLINHA;  // um pixel de sobra em relação ao teste exato
-    for (const i of l) {
+    for (let j = 0; j < l.length; j++) {
+      const i = l[j];
       if (i === eu) continue;
       const w = paredes[i];
       if (x < Math.min(w[0], w[2]) - m || x > Math.max(w[0], w[2]) + m ||
@@ -1256,14 +1260,18 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
     }
     return true;
   };
+  const contem = (poligonos, x, y) => {
+    for (let j = 0; j < poligonos.length; j++) if (dentro(x, y, poligonos[j])) return true;
+    return false;
+  };
+  const noChao = (chao, i, x, y) => contem(chao.pisos, x, y) && !contem(chao.miolos, x, y) && cabe(x, y, i);
   const lado = (w, i) => {
     const chao = chaoDosBlocos.get(blocoDaParede[i]);
     if (!chao) return 0;
-    const [x1, y1, x2, y2] = w, dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
+    const x1 = w[0], y1 = w[1], x2 = w[2], y2 = w[3], dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
     if (l < 1e-6) return 0;
     const nx = -dy / l, ny = dx / l, mx = (x1 + x2) / 2, my = (y1 + y2) / 2, k = CABE_UMA_BOLINHA + 1;
-    const noChao = (x, y) => chao.pisos.some((q) => dentro(x, y, q)) && !chao.miolos.some((q) => dentro(x, y, q)) && cabe(x, y, i);
-    const esquerda = noChao(mx + nx * k, my + ny * k), direita = noChao(mx - nx * k, my - ny * k);
+    const esquerda = noChao(chao, i, mx + nx * k, my + ny * k), direita = noChao(chao, i, mx - nx * k, my - ny * k);
     return esquerda && direita ? 0 : esquerda ? 1 : direita ? -1 : 2;
   };
 
@@ -1274,11 +1282,12 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
   return (parar) => {
     while (inseridas < paredes.length) {
       incluir(paredes[inseridas], inseridas);
-      if (++inseridas % 16 === 0 && parar?.()) return null;
+      inseridas++;
+      if (parar?.()) return null;
     }
     while (lados.length < paredes.length) {
       lados.push(lado(paredes[lados.length], lados.length));
-      if (lados.length % 16 === 0 && parar?.()) return null;
+      if (parar?.()) return null;
     }
     return lados;
   };

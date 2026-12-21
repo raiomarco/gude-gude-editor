@@ -648,8 +648,10 @@ function agendarLados(pista) {
   clearTimeout(loteDosLados);
   if (pista.ladoDasParedes !== null) return;
   function lote() {
-    const limite = performance.now() + 2;
-    if (!adiantarLados(pista, () => performance.now() >= limite)) loteDosLados = setTimeout(lote, 0);
+    // Deixe margem para o coletor e consulte o relógio a cada 16 paredes.
+    const limite = performance.now() + 1.2;
+    let feitas = 0;
+    if (!adiantarLados(pista, () => ++feitas % 16 === 0 && performance.now() >= limite)) loteDosLados = setTimeout(lote, 0);
   }
   loteDosLados = setTimeout(lote, 0);
 }
