@@ -416,3 +416,7 @@ F109b (codex-hub gpt-6.3-astra até 43/48 séries; fechamento claudeAgent sonnet
     - `quantas === 1000` e ids únicos exigidos;
     - `gerarCodigo()` zerando `arraste` e `montagemPendente`.
     Provas: um teste por achado, todos iguais à v2.97, e o caso 1 reproduz a divergência antiga; fuzz de 400/400; as 30/30 conferências da F127. Ganho mantido sob carga: Tudo Caro 139 → 71 ms e 198 canhões 160 → 33 ms. Nova revisão adversarial, R-codificar-b (antigravity gemini-4-carbon), em voo.
+144. (21/12) F128 (codex-hub; `aud/f128` 1b018d5, `v297/desenho-antes` 23e6ce6 sobre `pr/worker-testar` 7bf25bc).
+    - **Causa da F123:** os três hashes da F123 foram reproduzidos na 11ª tentativa. A divergência de 19.166 px estava inteira no ladrilho `−8|−1|0`; as duas camadas de sombra e os outros ladrilhos coincidiram. O mecanismo interno do Chromium continua em aberto.
+    - **Candidata:** prepara o desenho 3D inteiro, na mesma ordem, logo depois de enviar a pista ao Worker. A imagem passou (384 comparações, 204 controles, zero exclusivas) e a física também (57/57). Mas o clique até o 1º quadro ficou 24,6% mais LENTO com a CPU normal e só 1,0% mais rápido com a CPU 4× mais lenta, sem ganho consistente. **ARQUIVADA.**
+    - As sombras das pedras ficam sem caminho idêntico e com ganho, depois de F119, F120, F121, F123 e F128. Próxima ideia, se alguém retomar: entender por que aquele ladrilho específico muda com a ordem de criação.
