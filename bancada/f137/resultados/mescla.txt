@@ -1,0 +1,32 @@
+Candidata 638a44b9 sobre d0b95eca
+OK codificar 7a0641a3 -> bfcd9c8c431aaf62f43c9e076b93c5e53af0386e
+OK grade-fina 77b641cd -> 71c324dfe7c57e427ca6253451484569c065fc1b
+OK preparar-pista 75e4975b -> d469060cb22ac7343c419130f96de64880f079e6
+OK montagem-editor 1dad782d -> 728a67bbb58f062471ab1d3427b4c75ef2140c2d
+OK desenho-cache 1fe44345 -> 84586b43a1734172e7d11622ee549f2eeadd8cd8
+OK reuso-editor 389067ee -> 7776e569bc59d64285f9b4936f57b7cd26cf7677
+OK worker-testar 7bf25bcb -> 6b5b536f4b2f4d9b596ffaf16ad015449e3e8404
+OK lados-faixas b1b9fe0d -> 40b7325d4147bb0b38dab2aa468e9c7e52cc2714
+OK batalha-vetor e55561d4 -> ab545b46d5f6903e2ee91a58db2206788c6580d8
+OK canhao-indice a8a634f4 -> 8ad827d7b2b3811bfdc841faa5c581d105f6abdf
+OK grade-laco bf8bbd76 -> fa645a712cb7974a5b6c88ae498f46ecadab290f
+OK setas-caixa f3e4ad08 -> 8fcd71c9fefbcdcabf85861d51fc61aad7f2fc31
+OK cores-canhao b4e4a95c -> 84e9b7847d3cf64322fa1b8055083b9a4cb265cf
+OK passo-js c6b6b34e -> e423380dc76f68bca21b576051a66d797ded0780
+OK gosma 9665fb2c -> c9c85a761187192cfa5bc460d52d9c599276514f
+CADEIA +codificar -> 745bd9ce
+CADEIA +grade-fina -> b64fce93
+CADEIA +preparar-pista -> 728d0025
+CADEIA +montagem-editor -> 8675cd74
+CADEIA +desenho-cache -> ea054d7c
+CADEIA +reuso-editor -> 0016d33e
+CADEIA +worker-testar -> 8ccd2bb8
+CADEIA +lados-faixas -> c1b09610
+CADEIA +batalha-vetor -> c2b9baa0
+CADEIA +canhao-indice -> 0d8f8980
+CADEIA +grade-laco -> 10dda007
+CADEIA +setas-caixa -> 6c7fbd86
+CADEIA +cores-canhao -> 0a5ed3f8
+CADEIA +passo-js -> b46a8911
+CADEIA +gosma -> aaf2e311
+MESCLA_OK aaf2e311
