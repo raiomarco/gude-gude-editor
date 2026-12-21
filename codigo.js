@@ -279,7 +279,7 @@ export function codificar(pista, autor, opcoes = {}) {
   if (blocos.some((b) => !(Math.abs(b.x) <= COORDENADA_MAXIMA && Math.abs(b.y) <= COORDENADA_MAXIMA))) erro("A pista passou do tamanho máximo do campo.");
   const con = blocos.map((b) => conexoesDoBloco(b));
   // o CAMPO (02/12, pedido do usuário): a pista inteira cabe em TAMANHO_DO_CAMPO × TAMANHO_DO_CAMPO
-  const montada = montarPista({ ...pista, blocos }, { quantas: 300, lados: false, campo: TAMANHO_DO_CAMPO });
+  const montada = montarPista({ ...pista, blocos }, { quantas: 300, lados: false, campo: TAMANHO_DO_CAMPO, ate: "campo" });
   const doCampo = montada.erros.find((x) => x.campo);
   if (doCampo) erro(doCampo.texto);
   // (com PORTAL só o formato 6 e com corredor de 1 bolinha só o 7, os dois do jeito curto)
@@ -926,7 +926,7 @@ const MARGEM_DA_ORDEM = 80;
 // a casca convexa de cada bloco no mundo (chão, paredes, postes, peças), ou null
 function cascasDosBlocos(blocos) {
   let pista;
-  try { pista = montarPista({ blocos: blocos.map((b, k) => ({ ...b, id: k + 1 })) }, { lados: false, encontros: false }).pista; } catch (e) { return null; }
+  try { pista = montarPista({ blocos: blocos.map((b, k) => ({ ...b, id: k + 1 })) }, { lados: false, encontros: false, ate: "cascas" }).pista; } catch (e) { return null; }
   if (!pista || !pista.zonas) return null;
   const pts = blocos.map(() => []), por = (id) => pts[id - 1];
   const circ = (q, [x, y], r) => { if (q) q.push([x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]); };
