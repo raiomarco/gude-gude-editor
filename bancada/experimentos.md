@@ -385,3 +385,12 @@ F109b (codex-hub gpt-6.3-astra até 43/48 séries; fechamento claudeAgent sonnet
     - A revisão R-grade-fina (cursor, Composer 2.5, a primeira tarefa no Composer desde 15/12) não achou divergência entre 06640f4 e 77b641c. Testou ~2.005 polígonos aleatórios, os centros reais da grade e NaN. Deixou dois nits: o título do commit fala em pular colunas, mas a mudança só poda a classificação; e, com cortes ímpares, o `hi` não é infinito. Não muda o arquivamento, que foi por falta de ganho.
     - O arc não tem credencial da conta raiomarco. A executora entregou um bundle verificado, que a liderança trouxe por SSH e publicou: `aud/f122` c36ba60.
 136. (em voo, 20/12 21h30, três trilhas em paralelo) F122b (antigravity gemini-4-neon, no arc): remedição das cores do canhão com o ajuste 4a5da51. F123 (codex-hub, no surge): protótipo para produzir as sombras das pedras antes do 1º quadro 3D, em fatias ou num Worker, com camada e quadros idênticos. A25 (cursor grok-4.7, só leitura): nova caça de ideias na v2.97 com os 12 PRs.
+137. (20/12) A25 (cursor grok-4.7, só leitura, sobre a v2.97 com os 12 PRs; carga de 16 a 35, só dimensionamento). Quatro ideias acima de 10% na etapa medida, com física e imagem iguais em Node:
+    1. adiar `montarCelulas` até o primeiro passo: `criarMundo` −70% (Maratona 368 → 110 ms, Tudo Caro 263 → 84 ms), risco médio, só ganha se houver janela ociosa antes do 1º passo;
+    2. contorno da gosma sob demanda no editor (198 canhões, 687 choques): abrir 212 → 167 ms, gesto 51,8 → 19,8 ms, contornos iguais, risco baixo;
+    3. `codificar` reusando a montagem do editor: Tudo Caro 170 → 66 ms, 198 canhões 84 → 45 ms, código byte a byte igual, risco médio;
+    4. carregar `desenho.js` só ao abrir o editor ou o Testar: 12,6 ms em Node, ganho no navegador não medido.
+
+    Descartes: polígono do piso compartilhado, grade das paredes sem embrulho, caixa sem `flatMap`, arestas pré-calculadas e recorte da tela por grade.
+
+    Em voo: F124 (antigravity gemini-4-carbon) para a ideia 2 e F125 (codex-hub) para a ideia 1, começando pela linha do tempo do Testar para provar a janela ociosa. A ideia 3 fica na Fila.
