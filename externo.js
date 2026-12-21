@@ -24,7 +24,7 @@ import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, l
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
 import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, passo } from "./fisica.js";
-import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharBotoesEPortasSimples, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, esquecerDesenhosProntos, paletaDoTema } from "./desenho.js";
+import { VISUAL_PADRAO, iniciarSombras, criarDesenho as criarDesenhoDaPista, desenharBandeira, desenharBotoesEPortasSimples, desenharFaixasDaChegada, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, esquecerDesenhosProntos, paletaDoTema } from "./desenho.js";
 import { CORES } from "./bolinhas.js";
 // (a física — Rapier, ~1,5 MB — só é baixada ao abrir o TESTE: o site abre mais rápido)
 let RAPIER = null;
@@ -220,6 +220,7 @@ function aoTestar(def, aoVoltar) {
     verPistaToda();
   } catch (e) { mostrarErroDoTeste(e, "preparar a tela"); return null; }
   recomecar();
+  anteciparSombras();
   return null;
 }
 // O QUE O TESTE ESTÁ FAZENDO (02/12, pedido do usuário: no celular, aberto pelo
@@ -307,6 +308,7 @@ function sairDoTeste() {
   clearTimeout(tempoDoAviso3d);
   // A próxima abertura monta outra pista e outro desenho. O editor já pode
   // devolver os anteriores ao coletor, inclusive as sombras do 3D.
+  sombrasPendentes = null;
   teste.desenho = teste.pista = teste.def = teste.checkpoints = null;
   const voltar = teste.voltar; teste.voltar = null;
   if (voltar) voltar();
@@ -314,8 +316,33 @@ function sairDoTeste() {
 $("teste-largar").addEventListener("click", () => { if (teste.sim && !teste.sim.largou) { largar(teste.sim); $("teste-largar").disabled = true; } });
 $("teste-recomecar").addEventListener("click", () => recomecar(true));   // (Recomeçar não mexe na câmera)
 $("teste-voltar").addEventListener("click", sairDoTeste);
+// Só há tempo livre enquanto a física carrega ou é montada em outra thread.
+// O teste simples e as pistas sem pedras não pagam por essa preparação.
+let sombrasPendentes = null;
+function anteciparSombras() {
+  const { pista } = teste;
+  if (teste.modo !== "3d" || teste.sim || !pista?.obstaculos?.length || sombrasPendentes) return;
+  const trabalho = iniciarSombras(pista);
+  sombrasPendentes = trabalho;
+  function fatia() {
+    if (trabalho !== sombrasPendentes || teste.sim) return;
+    try {
+      trabalho.avancar();
+      if (!trabalho.pronta) setTimeout(fatia, 0);
+    } catch {
+      sombrasPendentes = null;   // o quadro tenta novamente com o tratamento normal de erro
+    }
+  }
+  setTimeout(fatia, 0);
+}
+function criarDesenho(pista, visual) {
+  const sombras = sombrasPendentes;
+  sombrasPendentes = null;
+  return criarDesenhoDaPista(pista, visual, sombras);
+}
 function escolherModoDoTeste(modo) {
   teste.modo = modo;
+  if (modo === "3d") anteciparSombras(); else sombrasPendentes = null;
   for (const b of document.querySelectorAll("[data-modo]")) b.classList.toggle("escolhido", b.dataset.modo === modo);
 }
 for (const b of document.querySelectorAll("[data-modo]")) {
@@ -357,7 +384,7 @@ function conferirCanvasDoTeste() {
 }
 tela.addEventListener("contextrestored", () => {
   // (as imagens prontas foram junto; de novo 1 s depois: cada tela volta na sua hora)
-  const refazer = () => { teste.desenho = null; camadasDoTeste = fazerCamadas(); esquecerDesenhosProntos(); };
+  const refazer = () => { sombrasPendentes = null; teste.desenho = null; camadasDoTeste = fazerCamadas(); esquecerDesenhosProntos(); };
   refazer(); setTimeout(refazer, 1000);
   if ($("teste-externo").hidden || !teste.pista || !teste.erro) return;
   if (!teste.sim) { recomecar(!teste.enquadrar); return; }

@@ -585,10 +585,10 @@ function encherPiso(g, pisos, cor) {
 }
 
 // ---------- Criar o desenho de uma pista ----------
-export function criarDesenho(pista, visualInicial = VISUAL_PADRAO) {
+export function criarDesenho(pista, visualInicial = VISUAL_PADRAO, antecipadas) {
   const d = { pista, visual: { ...VISUAL_PADRAO, ...visualInicial }, camadas: null };
   d.preparar = () => preparar(d);
-  d.preparar();
+  preparar(d, antecipadas);
   return d;
 }
 // O chão de UM bloco para pintar (a arena dá a forma pronta: ver contornos em arena.js)
@@ -599,18 +599,65 @@ function chaoDaArena(d, fora) {
   return [];
 }
 const MARGEM = 1400;
-function camada(caixa, escala, desenhar) {
+function criarCamada(caixa, escala) {
   const x0 = caixa.x1 - MARGEM, y0 = caixa.y1 - MARGEM, w = caixa.x2 - caixa.x1 + 2 * MARGEM, h = caixa.y2 - caixa.y1 + 2 * MARGEM;
   const s = Math.min(escala, Math.sqrt(9e6 / (w * h)));
   const c = document.createElement("canvas");
   c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
   const g = c.getContext("2d");
   g.setTransform(s, 0, 0, s, -x0 * s, -y0 * s);
+  return { imagem: { canvas: c, x0, y0, w, h }, g, s };
+}
+function camada(caixa, escala, desenhar) {
+  const { imagem, g, s } = criarCamada(caixa, escala);
   desenhar(g, s);
-  return { canvas: c, x0, y0, w, h };
+  return imagem;
 }
 // As camadas paradas (feitas uma vez por pista/ajuste): sombras borradas
-function preparar(d) {
+function pisosOrientados(pista) {
+  // (todos no MESMO sentido — 02/12, ENCONTRO DE PISTAS: o chão é pintado num
+  // caminho só, e dois pisos de sentidos contrários se sobrepondo se anulam:
+  // ficava um buraco mostrando a lateral onde uma pista entra na outra)
+  const area = (q) => { let a = 0; for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]); return a; };
+  return (pista.pisos || pista.zonas.map((z) => z.poligono)).map((q) => (area(q) < 0 ? [...q].reverse() : q));
+}
+function* pintarSombras(pista, v, pisos) {
+  const L = [Math.cos((v.luz * Math.PI) / 180), Math.sin((v.luz * Math.PI) / 180)];
+  // 2) As sombras no piso: o escurecido junto às paredes e a sombra das
+  //    paredes, das pedras e dos pinos (só dentro do piso)
+  const { imagem, g, s } = criarCamada(pista.caixa, 0.6);
+  g.save();
+  caminhoDosPisos(g, pisos);
+  g.lineWidth = BEIRADA * 2; g.lineJoin = "round";
+  g.clip();  // (o contorno grosso não entra no recorte: a beirada fica sem sombra, tudo bem)
+  g.filter = `blur(${(6 * s).toFixed(2)}px)`;
+  g.lineCap = "round"; g.lineJoin = "round";
+  caminhoDasParedes(g, pista.paredes);
+  g.strokeStyle = css(PRETO, 0.28 * v.sombra + 0.06); g.lineWidth = ESPESSURA + 14; g.stroke();
+  const sx = L[0] * v.parede * 0.9 * v.comprimento, sy = L[1] * v.parede * 0.9 * v.comprimento;
+  g.filter = `blur(${(3 * s).toFixed(2)}px)`;
+  caminhoDasParedes(g, pista.paredes, sx * 0.5, sy * 0.5);
+  g.strokeStyle = css(PRETO, 0.5 * v.sombra); g.lineWidth = ESPESSURA + v.parede * 0.6 * v.comprimento; g.stroke();
+  g.fillStyle = css(PRETO, 0.5 * v.sombra);
+  let n = 0;
+  for (const o of pista.obstaculos || []) {
+    if (n++ % 8 === 0) yield;
+    g.beginPath(); o.forEach((q, i) => (i ? g.lineTo(q[0] + sx, q[1] + sy) : g.moveTo(q[0] + sx, q[1] + sy))); g.closePath(); g.fill();
+  }
+  const px = L[0] * v.poste * 0.9 * v.comprimento, py = L[1] * v.poste * 0.9 * v.comprimento;
+  g.beginPath();
+  for (const [x, y, r] of pista.postes || []) { g.moveTo(x + px * 0.6 + r * 1.1, y + py * 0.6); g.arc(x + px * 0.6, y + py * 0.6, r * 1.1, 0, Math.PI * 2); }
+  g.fill();
+  g.restore();
+  return imagem;
+}
+// Entre tarefas pintamos um lote de pedras. Se a física terminar antes,
+// o primeiro quadro completa o mesmo canvas, sem repetir nenhum traço.
+export function iniciarSombras(pista, v = VISUAL_PADRAO, pisos = pisosOrientados(pista)) {
+  const pintura = pintarSombras(pista, v, pisos);
+  return { pronta: null, avancar() { this.pronta = pintura.next().value; } };
+}
+function preparar(d, antecipadas) {
   const { pista, visual: v } = d, p = paletaDoTema(v.tema), k = v.camera;
   const L = [Math.cos((v.luz * Math.PI) / 180), Math.sin((v.luz * Math.PI) / 180)];
   d.paleta = p; d.L = L;
@@ -623,11 +670,7 @@ function preparar(d) {
   d.manchasDoChao = d.arte.chao ? null : manchasDoChaoDoTema(v.tema);
   d.corDoCenario = corMediaDoCenario(`${v.tema}|${v.cenario}|${d.arte.chao ? d.versaoDaArte : ""}`, d.texturaDoCenario, d.manchasDoChao) || p.terreno;
   d.padroesDoChao = null;
-  // (todos no MESMO sentido — 02/12, ENCONTRO DE PISTAS: o chão é pintado num
-  // caminho só, e dois pisos de sentidos contrários se sobrepondo se anulam:
-  // ficava um buraco mostrando a lateral onde uma pista entra na outra)
-  const area = (q) => { let a = 0; for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]); return a; };
-  const pisos = (pista.pisos || pista.zonas.map((z) => z.poligono)).map((q) => (area(q) < 0 ? [...q].reverse() : q));
+  const pisos = pisosOrientados(pista);
   d.pisos = pisos;
   // 1) A sombra da plataforma no cenário (o cenário está "plataforma" px
   //    abaixo: aparece deslocado para baixo na tela, e a sombra vai pela luz)
@@ -637,29 +680,9 @@ function preparar(d) {
     g.translate(ox, oy);
     encherPiso(g, pisos, css(PRETO, 0.6 * v.sombra + 0.25));
   });
-  // 2) As sombras no piso: o escurecido junto às paredes e a sombra das
-  //    paredes, das pedras e dos pinos (só dentro do piso)
-  d.sombrasDoPiso = camada(pista.caixa, 0.6, (g, s) => {
-    g.save();
-    caminhoDosPisos(g, pisos);
-    g.lineWidth = BEIRADA * 2; g.lineJoin = "round";
-    g.clip();  // (o contorno grosso não entra no recorte: a beirada fica sem sombra, tudo bem)
-    g.filter = `blur(${(6 * s).toFixed(2)}px)`;
-    g.lineCap = "round"; g.lineJoin = "round";
-    caminhoDasParedes(g, pista.paredes);
-    g.strokeStyle = css(PRETO, 0.28 * v.sombra + 0.06); g.lineWidth = ESPESSURA + 14; g.stroke();
-    const sx = L[0] * v.parede * 0.9 * v.comprimento, sy = L[1] * v.parede * 0.9 * v.comprimento;
-    g.filter = `blur(${(3 * s).toFixed(2)}px)`;
-    caminhoDasParedes(g, pista.paredes, sx * 0.5, sy * 0.5);
-    g.strokeStyle = css(PRETO, 0.5 * v.sombra); g.lineWidth = ESPESSURA + v.parede * 0.6 * v.comprimento; g.stroke();
-    g.fillStyle = css(PRETO, 0.5 * v.sombra);
-    for (const o of pista.obstaculos || []) { g.beginPath(); o.forEach((q, i) => (i ? g.lineTo(q[0] + sx, q[1] + sy) : g.moveTo(q[0] + sx, q[1] + sy))); g.closePath(); g.fill(); }
-    const px = L[0] * v.poste * 0.9 * v.comprimento, py = L[1] * v.poste * 0.9 * v.comprimento;
-    g.beginPath();
-    for (const [x, y, r] of pista.postes || []) { g.moveTo(x + px * 0.6 + r * 1.1, y + py * 0.6); g.arc(x + px * 0.6, y + py * 0.6, r * 1.1, 0, Math.PI * 2); }
-    g.fill();
-    g.restore();
-  });
+  const sombras = antecipadas || iniciarSombras(pista, v, pisos);
+  while (!sombras.pronta) sombras.avancar();
+  d.sombrasDoPiso = sombras.pronta;
   // A sombra de contato da bolinha (um adesivo borrado)
   const c = document.createElement("canvas"); c.width = c.height = 64;
   const g = c.getContext("2d"), s = g.createRadialGradient(32, 32, 2, 32, 32, 32);
