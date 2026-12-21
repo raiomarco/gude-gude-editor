@@ -97,9 +97,19 @@ function mostrarInicio(caixa, { nova, abrir }) {
 }
 
 // ---------- Gerar código ----------
+let ultimoCodigo = null;
 function gerarCodigo(pista, autor) {
   let codigo;
-  try { codigo = codificar(pista, autor); } catch (e) { return e instanceof ErroDeCodigo ? e.message : "Não consegui gerar o código."; }
+  // A chave inclui nome, tema, jogo e os blocos inteiros, na ordem do editor.
+  // Sem chave exata, a geração continua disponível, sem reaproveitamento.
+  let chave = null;
+  try { chave = chaveDaMontagem(pista); } catch {}
+  if (chave !== null && ultimoCodigo?.chave === chave && ultimoCodigo.autor === autor) {
+    codigo = ultimoCodigo.codigo;
+  } else {
+    try { codigo = codificar(pista, autor); } catch (e) { return e instanceof ErroDeCodigo ? e.message : "Não consegui gerar o código."; }
+    ultimoCodigo = chave !== null && typeof autor === "string" ? { chave, autor, codigo } : null;
+  }
   $("codigo-texto").value = codigo;
   $("codigo-info").textContent = `${pista.blocos.length} blocos · ${codigo.length} letras`;
   $("codigo-copiado").textContent = "";
