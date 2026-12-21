@@ -1,0 +1,119 @@
+{
+  "cam": {
+    "x": -4365.7035,
+    "y": 25232.216584376234,
+    "zoom": 0.55
+  },
+  "casos": [
+    {
+      "nome": "margem512-tudo",
+      "margem": 512,
+      "nP": 9,
+      "nA": 50,
+      "nT": 0,
+      "nO": 0,
+      "diff": {
+        "pix": 209,
+        "canais": 459,
+        "m": 4
+      }
+    },
+    {
+      "nome": "margem2048-tudo",
+      "margem": 2048,
+      "nP": 66,
+      "nA": 552,
+      "nT": 35,
+      "nO": 0,
+      "diff": {
+        "pix": 0,
+        "canais": 0,
+        "m": 0
+      }
+    },
+    {
+      "nome": "margem8192-tudo",
+      "margem": 8192,
+      "nP": 279,
+      "nA": 4661,
+      "nT": 590,
+      "nO": 29,
+      "diff": {
+        "pix": 0,
+        "canais": 0,
+        "m": 0
+      }
+    },
+    {
+      "nome": "so-pisos",
+      "margem": 512,
+      "nP": 9,
+      "nA": 13986,
+      "nT": 2065,
+      "nO": 91,
+      "diff": {
+        "pix": 98,
+        "canais": 184,
+        "m": 4
+      }
+    },
+    {
+      "nome": "so-paredes",
+      "margem": 512,
+      "nP": 712,
+      "nA": 50,
+      "nT": 2065,
+      "nO": 91,
+      "diff": {
+        "pix": 111,
+        "canais": 275,
+        "m": 4
+      }
+    },
+    {
+      "nome": "so-postes",
+      "margem": 512,
+      "nP": 712,
+      "nA": 13986,
+      "nT": 0,
+      "nO": 91,
+      "diff": {
+        "pix": 0,
+        "canais": 0,
+        "m": 0
+      }
+    },
+    {
+      "nome": "so-obst",
+      "margem": 512,
+      "nP": 712,
+      "nA": 13986,
+      "nT": 2065,
+      "nO": 0,
+      "diff": {
+        "pix": 0,
+        "canais": 0,
+        "m": 0
+      }
+    },
+    {
+      "nome": "sem-cull",
+      "margem": 512,
+      "nP": 712,
+      "nA": 13986,
+      "nT": 2065,
+      "nO": 91,
+      "diff": {
+        "pix": 0,
+        "canais": 0,
+        "m": 0
+      }
+    }
+  ],
+  "n": {
+    "pisos": 712,
+    "paredes": 13986,
+    "postes": 2065,
+    "obst": 91
+  }
+}
