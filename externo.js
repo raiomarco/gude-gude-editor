@@ -286,7 +286,7 @@ function montarSimulacaoDoTeste(manterCamera) {
   else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
   const semente = 100000000 + Math.floor(Math.random() * 4194967295);
   const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
-  const adiarCelulas = noCheckpoint() && typeof requestIdleCallback === "function";
+  const adiarCelulas = noCheckpoint();
   const sim = criarSimulacao(RAPIER, teste.pista, { quantas, semente, lugares, adiarCelulas });
   if (lugares && lugares.length && !manterCamera) {   // (a câmera nas bolinhas do checkpoint)
     const xs = lugares.map((q) => q[0]), ys = lugares.map((q) => q[1]), topo = $("teste-barra").getBoundingClientRect().bottom + 10;
@@ -297,13 +297,13 @@ function montarSimulacaoDoTeste(manterCamera) {
   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
   if (sim.completarCelulas) {
     // Aproveita as folgas entre quadros. Se clicar antes, largar termina a conta.
-    function adiantar(prazo) {
+    function adiantar() {
       if (teste.sim !== sim || !sim.completarCelulas) return;
-      const ate = performance.now() + 6;
-      sim.completarCelulas(() => performance.now() >= ate || prazo.timeRemaining() < 1);
-      if (sim.completarCelulas) requestIdleCallback(adiantar, { timeout: 100 });
+      const ate = performance.now() + 5;
+      sim.completarCelulas(() => performance.now() >= ate);
+      if (sim.completarCelulas) setTimeout(adiantar, 0);
     }
-    requestIdleCallback(adiantar, { timeout: 100 });
+    requestAnimationFrame(() => setTimeout(adiantar, 0));
   }
   $("teste-largar").disabled = false;
 }
