@@ -11,12 +11,13 @@ const raiz=resolve("../../..");
 const local=(rev,file)=>resolve(raiz,rev,file);
 const modulo=(rev,file)=>import(pathToFileURL(local(rev,file)));
 const def=pista=>JSON.parse(execFileSync("git",["show","035ccbe6:bancada/pistas-estresse/"+pista+".json"],{windowsHide:true}));
-const arquivo="brutos.jsonl";
+const arquivo=process.argv[5]||"brutos.jsonl";
 const gravar=o=>appendFileSync(arquivo,JSON.stringify({data:new Date(),...o})+"\n");
-const anteriores=existsSync(arquivo)?readFileSync(arquivo,"utf8").trim().split("\n").map(JSON.parse):[];
+const anteriores=existsSync(arquivo)?readFileSync(arquivo,"utf8").trim().split("\n").filter(Boolean).map(JSON.parse):[];
 const ticks=()=>cpus().reduce(([idle,total],{times:t})=>[idle+t.idle,total+t.user+t.nice+t.sys+t.irq+t.idle],[0,0]);
+const totalRodadas=Number(process.argv[6])||12;
 async function rodadas(modo,pista,medir){
-  for(let i=1;i<=12;i++){
+  for(let i=1;i<=totalRodadas;i++){
     if(anteriores.some(x=>x.modo===modo&&x.pista===pista&&x.i===i&&x.valida))continue;
     const tomadas=[];
     for(const rot of ["A","B","A2"]){
@@ -41,7 +42,7 @@ async function rodadas(modo,pista,medir){
     if(!valida){await new Promise(ok=>setTimeout(ok,1500));i--;}
   }
 }
-gravar({cpu:cpus()[0].model,node:process.version,modo:process.argv[2]});
+gravar({cpu:cpus()[0].model,node:process.version,modo:process.argv[2],...(process.argv[4]?{alvos:[process.argv[3],process.argv[4]]}:{})});
 if(process.argv[2]==="F118"){
   const base="77b641c",cand="06640f4";
   const B=await modulo(base,"blocos.js");
@@ -81,11 +82,12 @@ if(process.argv[2]==="F118"){
   }
 }
 if(process.argv[2]==="F117"){
-  const alvos=["d0b95ec","5ac40ee"];
+  const alvos=[process.argv[3]||"d0b95ec",process.argv[4]||"5ac40ee"];
   const server=createServer((req,res)=>{
     if(req.url==="/")return res.setHeader("Content-Type","text/html").end('<!doctype html><body style="margin:0"><canvas width="1280" height="720"></canvas>');
-    if(!/^\/(d0b95ec|5ac40ee)\/[\w.-]+\.js$/.test(req.url))return res.writeHead(404).end();
-    try{res.setHeader("Content-Type","text/javascript").end(readFileSync(raiz+req.url))}
+    const m=req.url.match(/^\/([^/]+)\/([\w.-]+\.js)$/);
+    if(!m||!alvos.includes(m[1]))return res.writeHead(404).end();
+    try{res.setHeader("Content-Type","text/javascript").end(readFileSync(local(m[1],m[2])))}
     catch{res.writeHead(404).end()}
   });
   await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
@@ -104,7 +106,7 @@ if(process.argv[2]==="F117"){
       await page.goto("http://127.0.0.1:"+server.address().port);
       const entrada=def(pista);
     const info=await page.evaluate(async({def,alvos})=>{
-      const B=await import("/d0b95ec/blocos.js");
+      const B=await import("/"+alvos[0]+"/blocos.js");
       const {pista,ok,erros}=B.montarPista(def,{quantas:1000});
       if(!ok)throw Error(JSON.stringify(erros));
       const mods={};
