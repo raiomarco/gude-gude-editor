@@ -725,7 +725,7 @@ export function colocarBolinhas(sim, { quantas = 100, semente = 1, lugares: luga
     const corpo = mundo.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(m(x + tx), m(y + ty))
       .setCcdEnabled(true).setLinearDamping(a.atrito).setAngularDamping(a.giro));
     const colisor = mundo.createCollider(RAPIER.ColliderDesc.ball(m(RAIO * (sim.pista.tamanhoDaBolinha || 1))).setRestitution(a.quiqueBolinha).setFriction(0.05).setDensity(1), corpo);
-    sim.bolinhas.push({ id: i, corpo, colisor, massa: corpo.mass(), invMassa: corpo.invMass(), x: x + tx, y: y + ty, ax: x + tx, ay: y + ty, g: 0, ag: 0,
+    sim.bolinhas.push({ id: i, corpo, colisor, massa: corpo.mass(), x: x + tx, y: y + ty, ax: x + tx, ay: y + ty, g: 0, ag: 0,
                         viva: true, chegou: false, tempo: null, parada: 0, lenta: 0,
                         ccd: true });   // (ccd: já nasce aqui — campo novo no meio da corrida mudava o formato do objeto e o V8 desotimizava o passo sem parar; ver CCD_SO_NAS_RAPIDAS)
   }
@@ -1434,44 +1434,23 @@ export function passo(sim) {
         ex += px * b.massa * PASSO; ey += py * b.massa * PASSO;
       }
     }
-    let vx0 = 0, vy0 = 0;
     if (noTrilho) {
-      const v = v0 || (v0 = velocidadeEm(b.corpo, leitura));
-      vx0 = v.x; vy0 = v.y;
-      const frente = vx0 * d.ux + vy0 * d.uy, lx = vx0 - frente * d.ux, ly = vy0 - frente * d.uy;
+      const v = v0 || velocidadeEm(b.corpo, leitura), frente = v.x * d.ux + v.y * d.uy, lx = v.x - frente * d.ux, ly = v.y - frente * d.uy;
       ex -= lx * TRILHO.freio * b.massa; ey -= ly * TRILHO.freio * b.massa;
     } else if (fatorDeLado < 1 || freio > 0) {
       // devolve a parte do atrito que o motor tira do movimento de lado (e,
       // com freio, tira mais: FUNIL 3D encostada)
-      const v = v0 || (v0 = velocidadeEm(b.corpo, leitura));
-      vx0 = v.x; vy0 = v.y;
-      const frente = vx0 * d.ux + vy0 * d.uy, lx = vx0 - frente * d.ux, ly = vy0 - frente * d.uy;
+      const v = v0 || velocidadeEm(b.corpo, leitura), frente = v.x * d.ux + v.y * d.uy, lx = v.x - frente * d.ux, ly = v.y - frente * d.uy;
       const c = ((1 - fatorDeLado) * a.atrito - freio) * PASSO * b.massa;
       ex += lx * c; ey += ly * c;
-    } else if (v0) {
-      vx0 = v0.x; vy0 = v0.y;
-    }
-    const ix = d.ux * k + ex, iy = d.uy * k + ey;
-    b.corpo.applyImpulse({ x: ix, y: iy }, true);
+    }    b.corpo.applyImpulse({ x: d.ux * k + ex, y: d.uy * k + ey }, true);
     // Anti-travamento: devagar no sentido da zona? Primeiro um empurrão a mais
     // para a frente; se continuar devagar por meio segundo (encostada atrás de
     // um pino ou de outra bolinha), o empurrão vira ~70° para um lado, para ela
     // contornar o obstáculo (o lado troca a cada 6 s; é escolhido pela
     // bolinha e pelo passo, sem sorteio: todas as páginas fazem igual)
     if (a.forcaDoMinimo > 0 && d.zona.minimo !== false && sim.largou) {
-      let vx, vy;
-      if (v0 && b.invMassa !== undefined) {
-        // Mesmos f32.mul e f32.add do rbApplyImpulse no WASM, sem reler o corpo.
-        const ix32 = Math.fround(ix), iy32 = Math.fround(iy);
-        if (ix32 !== 0 || iy32 !== 0) {
-          vx = Math.fround(vx0 + Math.fround(b.invMassa * ix32));
-          vy = Math.fround(vy0 + Math.fround(b.invMassa * iy32));
-        } else { vx = vx0; vy = vy0; }
-      } else {
-        const v = velocidadeEm(b.corpo, leitura);
-        vx = v.x; vy = v.y;
-      }
-      const noSentido = vx * d.ux + vy * d.uy;
+      const v = velocidadeEm(b.corpo, leitura), noSentido = v.x * d.ux + v.y * d.uy;
       if (noSentido < a.minimo) {
         b.lenta++;
         let ux = d.ux, uy = d.uy;
