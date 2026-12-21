@@ -411,3 +411,8 @@ F109b (codex-hub gpt-6.3-astra até 43/48 séries; fechamento claudeAgent sonnet
     - A checagem de ids repetidos é tautológica.
     - O `quantas` da análise não é conferido, e as prévias usam 300.
     E 3 nits: giro não normalizado, `NaN`/`null` no JSON e `reanalisarRapido` depois de `gerarCodigo`. A revisão também provou que, com montagem genuína, a caixa de 300 cabe na de 1000. Correção em voo como F127b (cursor grok-4.7). A nova versão volta a passar por uma revisão independente antes de qualquer PR.
+143. (21/12) F127b (cursor grok-4.7; `v297/codificar-reuso` 6a6a263, +81/−12 contra a v2.97). Corrige os 6 achados com:
+    - uma foto imutável dos blocos já normalizados;
+    - `quantas === 1000` e ids únicos exigidos;
+    - `gerarCodigo()` zerando `arraste` e `montagemPendente`.
+    Provas: um teste por achado, todos iguais à v2.97, e o caso 1 reproduz a divergência antiga; fuzz de 400/400; as 30/30 conferências da F127. Ganho mantido sob carga: Tudo Caro 139 → 71 ms e 198 canhões 160 → 33 ms. Nova revisão adversarial, R-codificar-b (antigravity gemini-4-carbon), em voo.
