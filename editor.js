@@ -649,11 +649,12 @@ function agendarLados(pista) {
   if (pista.ladoDasParedes !== null) return;
   function lote() {
     // Deixe margem para o coletor e consulte o relógio a cada 16 paredes.
-    const limite = performance.now() + 1.2;
+    const limite = performance.now() + 0.8;
     let feitas = 0;
     if (!adiantarLados(pista, () => ++feitas % 16 === 0 && performance.now() >= limite)) loteDosLados = setTimeout(lote, 0);
   }
-  loteDosLados = setTimeout(lote, 0);
+  // Aguarde o próximo quadro antes de começar, inclusive para agrupar edições.
+  loteDosLados = setTimeout(lote, 32);
 }
 
 // Confere e monta a pista de novo (depois de qualquer mudança)
