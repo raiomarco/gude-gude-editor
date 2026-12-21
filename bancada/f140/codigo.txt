@@ -1,0 +1,6 @@
+gude-f140-codigo-a-3365481 load1=15.48
+{"ramo":"a","textos":2961,"erros":659,"leituras":511,"recusas":2450,"geracoes":0,"acertos":0}
+gude-f140-codigo-b-3387276 load1=18.25
+{"ramo":"b","textos":2961,"erros":659,"leituras":511,"recusas":2450,"geracoes":1505,"acertos":578}
+gude-f140-codigo-todos-prod-3412381 load1=19.60
+{"ramo":"todos-prod","textos":2961,"erros":659,"leituras":511,"recusas":2450,"geracoes":1505,"acertos":578}
