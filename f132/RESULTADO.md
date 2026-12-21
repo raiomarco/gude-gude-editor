@@ -1,6 +1,6 @@
 # F132 recorte espacial 2D
 
-Estado: identidade de pixel nas séries concluídas. Faltam RTX DPR 2 e Worker. Sem push.
+Estado: pixel idêntico nas 6 séries. O ganho de desenho não passa o critério. Sem push.
 
 Candidata: `v297/recorte-2d` `b753ae86ca239a51e1485bcc55f6a2f1a146f5f1` sobre `d0b95ec`.
 Auditoria: esta pasta. Física: `git diff d0b95ec -- fisica.js` vazio.
@@ -27,42 +27,81 @@ Smoke de 8 quadros, semente 123456789, 0 px:
 | software | 1 | não | 52 | 0 |
 | software | 2 | não | 52 | 0 |
 | RTX 4090 | 1 | não | 52 | 0 |
-| RTX 4090 | 2 | não | 0 | não rodou |
-| software | 1 | sim | 0 | não rodou |
-| RTX 4090 | 1 | sim | 0 | não rodou |
+| RTX 4090 | 2 | não | 52 | 0 |
+| software | 1 | sim | 52 | 0 |
+| RTX 4090 | 1 | sim | 52 | 0 |
+
+A v2.97 não tem Worker: `?worker=1` não liga motor. As séries com Worker rodaram mesmo assim.
+
+`apocalipse-medio-dpr1-w1-rtx` divergiu da primeira tomada da base nos quadros 10–119. Uma tomada extra da base reproduziu os hashes da candidata. Exclusivos: 0.
 
 Pistas: Cima1, Cima4, Tudo Caro, 198 canhões, cruz, apocalipse, botão e porta, bumper e caixa, funil, portal, peças v25, diagonal-200, diagonal-602. Vistas: perto, médio, toda, seguir.
 
-## Ganho A/B/A′ p50, DPR 1, 120 quadros
+## Ganho do desenho, sem vsync
 
-O relógio de quadro satura perto de 16,7 ms. Ganho abaixo de 1 ms fica no ruído.
+`performance.now()` real em volta de `desenharSimples`. 7 trios A/B/A′ intercalados, 60 quadros, DPR 1. p50 em ms. Ruído = |A − A′|. load1 entre 11 e 28.
+
+Critério: ganho acima do ruído nas grandes; nenhuma piora acima do ruído nas pequenas e na vista toda. **Não passou.**
 
 ### Software
 
-| pista | vista | A p50 | B p50 | A′ p50 | ganho % |
-|---|---|---|---|---|---|
-| Cima4 | perto | 19,7 | 16,5 | 16,7 | 16,2 |
-| Cima4 | médio | 21,2 | 16,9 | 16,9 | 20,3 |
-| Cima4 | toda | 16,6 | 16,7 | 16,7 | -0,6 |
-| Cima4 | seguir | 16,8 | 16,7 | 17,3 | 0,6 |
-| Tudo Caro | perto | 30,7 | 17,0 | 25,9 | 44,6 |
-| Tudo Caro | toda | 16,8 | 16,7 | 17,2 | 0,6 |
-| 198 canhões | perto | 17,6 | 16,8 | 17,3 | 4,5 |
-| 198 canhões | toda | 16,7 | 16,7 | 17,3 | 0 |
-| Cima1 | perto | 16,8 | 16,6 | 16,8 | 1,2 |
-| Cima1 | toda | 16,7 | 16,7 | 16,7 | 0 |
-| bumper | perto | 16,7 | 16,7 | 16,6 | 0 |
-| bumper | toda | 16,7 | 16,6 | 16,7 | 0,6 |
-| apocalipse | perto | 16,6 | 16,7 | 16,8 | -0,6 |
-| apocalipse | toda | 16,6 | 16,6 | 16,6 | 0 |
-
-Tudo Caro perto: A e A′ divergem 15,6%. A candidata ficou em 17,0 ms, abaixo das duas bases.
-
-Pista pequena: Cima1, bumper e apocalipse ficaram em 16,6–16,7 ms. Sem piora medida.
+| pista | vista | A | B | A′ | ruído | ganho | load1 |
+|---|---|---|---|---|---|---|---|
+| Cima4 | perto | 0,80 | 0,90 | 0,50 | 0,30 | -0,10 | 26,6 |
+| Cima4 | médio | 0,50 | 0,60 | 0,50 | 0 | -0,10 | 21,0 |
+| Cima4 | toda | 0,40 | 0,50 | 0,40 | 0 | -0,10 | 17,7 |
+| Cima4 | seguir | 0,70 | 1,90 | 0,90 | 0,20 | -1,20 | 28,3 |
+| Tudo Caro | perto | 1,00 | 1,30 | 1,00 | 0 | -0,30 | 23,6 |
+| Tudo Caro | médio | 0,60 | 0,80 | 0,60 | 0 | -0,20 | 17,1 |
+| Tudo Caro | toda | 0,90 | 1,00 | 0,90 | 0 | -0,10 | 17,4 |
+| Tudo Caro | seguir | 0,60 | 1,40 | 0,60 | 0 | -0,80 | 17,1 |
+| diagonal-602 | perto | 0,20 | 0,30 | 0,20 | 0 | -0,10 | 17,0 |
+| diagonal-602 | médio | 0,10 | 0,10 | 0,10 | 0 | 0 | 18,6 |
+| diagonal-602 | toda | 0,30 | 0,30 | 0,20 | 0,10 | 0 | 20,2 |
+| diagonal-602 | seguir | 0,10 | 0,20 | 0,20 | 0,10 | -0,10 | 24,6 |
+| Cima1 | perto | 0,20 | 0,30 | 0,30 | 0,10 | -0,10 | 24,6 |
+| Cima1 | médio | 0,20 | 0,20 | 0,20 | 0 | 0 | 23,5 |
+| Cima1 | toda | 0,20 | 0,20 | 0,20 | 0 | 0 | 22,7 |
+| Cima1 | seguir | 0,20 | 0,20 | 0,20 | 0 | 0 | 22,3 |
+| bumper | perto | 0,20 | 0,20 | 0,10 | 0,10 | 0 | 21,7 |
+| bumper | médio | 0,10 | 0,20 | 0,10 | 0 | -0,10 | 21,7 |
+| bumper | toda | 0,10 | 0,20 | 0,10 | 0 | -0,10 | 21,7 |
+| bumper | seguir | 0,10 | 0,20 | 0,10 | 0 | -0,10 | 21,3 |
+| apocalipse | perto | 0,20 | 0,20 | 0,20 | 0 | 0 | 21,3 |
+| apocalipse | médio | 0,20 | 0,20 | 0,20 | 0 | 0 | 19,9 |
+| apocalipse | toda | 0,20 | 0,30 | 0,20 | 0 | -0,10 | 19,0 |
+| apocalipse | seguir | 0,20 | 0,40 | 0,30 | 0,10 | -0,20 | 18,8 |
 
 ### RTX
 
-Cima4 e as pistas pequenas ficaram no teto de 16,7 ms. Tudo Caro perto: A 18,9, B 16,8, A′ 16,7. 198 canhões toda: A 23,4, B 20,8, A′ 21,5.
+| pista | vista | A | B | A′ | ruído | ganho | load1 |
+|---|---|---|---|---|---|---|---|
+| Cima4 | perto | 0,80 | 0,70 | 0,70 | 0,10 | 0,10 | 19,6 |
+| Cima4 | médio | 0,80 | 0,80 | 0,80 | 0 | 0 | 20,8 |
+| Cima4 | toda | 0,60 | 0,60 | 0,60 | 0 | 0 | 18,2 |
+| Cima4 | seguir | 0,50 | 0,80 | 0,40 | 0,10 | -0,30 | 17,0 |
+| Tudo Caro | perto | 0,70 | 0,60 | 0,60 | 0,10 | 0,10 | 14,2 |
+| Tudo Caro | médio | 0,80 | 0,90 | 0,80 | 0 | -0,10 | 12,4 |
+| Tudo Caro | toda | 1,10 | 1,10 | 1,00 | 0,10 | 0 | 12,1 |
+| Tudo Caro | seguir | 1,20 | 1,90 | 1,00 | 0,20 | -0,70 | 11,3 |
+| diagonal-602 | perto | 0,10 | 0,10 | 0,10 | 0 | 0 | 13,7 |
+| diagonal-602 | médio | 0,20 | 0,20 | 0,20 | 0 | 0 | 19,5 |
+| diagonal-602 | toda | 0,20 | 0,30 | 0,20 | 0 | -0,10 | 17,2 |
+| diagonal-602 | seguir | 0,20 | 0,20 | 0,20 | 0 | 0 | 19,1 |
+| Cima1 | perto | 0,20 | 0,20 | 0,20 | 0 | 0 | 18,8 |
+| Cima1 | médio | 0,30 | 0,20 | 0,20 | 0,10 | 0,10 | 18,8 |
+| Cima1 | toda | 0,20 | 0,20 | 0,20 | 0 | 0 | 18,5 |
+| Cima1 | seguir | 0,20 | 0,30 | 0,20 | 0 | -0,10 | 18,5 |
+| bumper | perto | 0,20 | 0,30 | 0,20 | 0 | -0,10 | 18,3 |
+| bumper | médio | 0,30 | 0,30 | 0,20 | 0,10 | 0 | 18,1 |
+| bumper | toda | 0,40 | 0,40 | 0,40 | 0 | 0 | 18,6 |
+| bumper | seguir | 0,30 | 0,40 | 0,30 | 0 | -0,10 | 18,6 |
+| apocalipse | perto | 0,30 | 0,40 | 0,30 | 0 | -0,10 | 19,1 |
+| apocalipse | médio | 0,30 | 0,50 | 0,40 | 0,10 | -0,20 | 19,5 |
+| apocalipse | toda | 0,40 | 0,40 | 0,40 | 0 | 0 | 19,5 |
+| apocalipse | seguir | 0,30 | 0,50 | 0,30 | 0 | -0,20 | 19,2 |
+
+Nas grandes, o único ganho acima do ruído foi RTX Cima4 perto: 0,10 ms, igual ao ruído A/A. Seguir piora 0,3–1,2 ms. Hipótese: remontar o Path2D visível a cada quadro custa mais do que pintar o caminho completo já em cache.
 
 ## Mesclas
 
