@@ -3091,11 +3091,11 @@ function desenharCanhao(ctx, c, d, alto, disparo, parte = null, jaAmostrado = fa
   for (const h of [...alturas].sort((x, y) => x - y)) {
     const [ox, oy] = alto(h);
     let k = cores.get(h);
-    if (!k) cores.set(h, k = [escuro(0.35 + (h / Hc) * 0.4), metal(h / Hb), css(misturar(misturar(ferroBaixo, ferroAlto, 0.2 + 0.8 * (h / HL)), BRANCO, 0.04))]);
+    if (!k) cores.set(h, k = []);  // (cada cor só é feita na primeira vez que é usada)
     em(ox, oy, () => {
-      if (h <= Hc) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, 0.3 * h / Hc, 0.6) : k[0]; carreta(ctx); ctx.fill(); }
-      if (h <= Hb) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, h / Hb) : k[1]; traseira(ctx, h); ctx.fill(); }
-      ctx.fillStyle = arteTorre ? arteNaAltura(ctx, arteTorre, h / HL) : k[2]; torre(ctx, h); ctx.fill();
+      if (h <= Hc) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, 0.3 * h / Hc, 0.6) : (k[0] ??= escuro(0.35 + (h / Hc) * 0.4)); carreta(ctx); ctx.fill(); }
+      if (h <= Hb) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, h / Hb) : (k[1] ??= metal(h / Hb)); traseira(ctx, h); ctx.fill(); }
+      ctx.fillStyle = arteTorre ? arteNaAltura(ctx, arteTorre, h / HL) : (k[2] ??= css(misturar(misturar(ferroBaixo, ferroAlto, 0.2 + 0.8 * (h / HL)), BRANCO, 0.04))); torre(ctx, h); ctx.fill();
       if (h === HL - CL) { ctx.strokeStyle = fio(0.25); ctx.lineWidth = 1.6; ctx.stroke(); }
       if (h === HL) { ctx.strokeStyle = fio(0.45); ctx.lineWidth = 1.4; ctx.stroke(); }
     });
