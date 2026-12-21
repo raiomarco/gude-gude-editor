@@ -172,6 +172,7 @@ export function abrirEditor(opcoes) {
   buscarLista();
 }
 function fecharEditor() {
+  voosAnteriores.clear();
   aberto = false;
   $("editor").hidden = true;
   rascunho = null;
@@ -284,6 +285,7 @@ function abrirConstrucao() {
   proximoId = Math.max(0, ...rascunho.blocos.map((b) => b.id)) + 1;
   marcados = new Set();
   historico = []; refeitos = []; fotoAtual = null;
+  voosAnteriores.clear();
   $("ed-nome").value = rascunho.nome;
   if (EXTERNO) $("ed-autor-campo").value = rascunho.autor || "";
   prepararEngrenagem();
@@ -587,7 +589,6 @@ document.addEventListener("pointerdown", (e) => { if (!$("ed-temas").hidden && !
 // com o último; se mudou, o anterior vai para o histórico. Um gesto inteiro
 // do mouse (arrastar uma barra) vira UM passo. O nome fica de fora.
 const MAXIMO_DO_HISTORICO = 150;
-let gestoDosVoos = null;
 let historico = [], refeitos = [], fotoAtual = null, emGesto = false, gestoGravado = false;
 const fotoDoDesenho = () => JSON.stringify({ tema: rascunho.tema, blocos: rascunho.blocos });
 function anotarMudanca() {
@@ -603,8 +604,8 @@ function anotarMudanca() {
   }
   fotoAtual = f;
 }
-window.addEventListener("pointerdown", () => { emGesto = true; gestoGravado = false; gestoDosVoos = null; }, true);
-const fimDoGesto = () => { emGesto = false; gestoDosVoos = null; if (gestoGravado && historico.at(-1) === fotoAtual) historico.pop(); gestoGravado = false; };
+window.addEventListener("pointerdown", () => { emGesto = true; gestoGravado = false; }, true);
+const fimDoGesto = () => { emGesto = false; if (gestoGravado && historico.at(-1) === fotoAtual) historico.pop(); gestoGravado = false; };
 window.addEventListener("pointerup", fimDoGesto, true);
 window.addEventListener("pointercancel", fimDoGesto, true);
 function voltarPara(f) {
@@ -777,35 +778,35 @@ function intersecaoDosVoos(A, Bv) {
   if (!pontos.size) return null;
   return { pts: [...pontos.values()], forca: Math.sqrt((totalA / A.n) * (totalB / Bv.n)) };
 }
-// Só a última montagem do gesto. Compare os dados já transformados, inclusive
-// quando é outra peça que muda o voo. O chão não faz parte da interseção.
+// Guarde só a última montagem da pista. A chave compara todas as entradas
+// de voosDoCanhao já transformadas, inclusive se outra peça mudou o tiro.
+// A interseção depende apenas dos dois voos. O chão é consultado de novo.
+let voosAnteriores = new Map();
 function choquesDosCanhoes(p) {
-  const gesto = gestoDosVoos;
   const canhoes = (p && p.canhoes) || [];
-  const anteriores = gesto?.voos;
-  if (gesto) gesto.voos = new Map();
+  const anteriores = voosAnteriores;
+  voosAnteriores = new Map();
   if (canhoes.length < 2) return [];
   const pisos = p.pisos || [];
   // Em pistas pequenas a busca direta evita o custo de montar a grade.
   const indexarPisos = canhoes.length >= 4 && pisos.length >= 48;
   let gradeDosPisos;
   const voos = canhoes.map(c => {
-    if (!gesto) return voosDoCanhao(c);
     const a = c.area, chave = [...c.gatilho, ...c.de, ...c.dir, c.altura, !!a,
       ...(a ? [a.perto, a.longe, a.lado] : [c.velocidade, c.duracao])];
-    const antes = anteriores?.get(c.bloco);
+    const antes = anteriores.get(c.bloco);
     const voo = antes && chave.every((v, i) => Object.is(v, antes.chave[i])) ? antes.voo : voosDoCanhao(c);
-    gesto.voos.set(c.bloco, { chave, voo, pares: new Map() });
+    voosAnteriores.set(c.bloco, { chave, voo, pares: new Map() });
     return voo;
   });
   const C = CHOQUE.celula, lista = [];
   for (let a = 0; a < canhoes.length; a++) for (let b = a + 1; b < canhoes.length; b++) {
     const A = voos[a], Bv = voos[b], ca = A.caixa, cb = Bv.caixa;
     if (ca[2] + C < cb[0] || cb[2] + C < ca[0] || ca[3] + C < cb[1] || cb[3] + C < ca[1]) continue;   // (as faixas nem se tocam)
-    const antes = anteriores?.get(canhoes[a].bloco);
+    const antes = anteriores.get(canhoes[a].bloco);
     let par = antes?.voo === A ? antes.pares.get(Bv) : undefined;
     if (par === undefined) par = intersecaoDosVoos(A, Bv);
-    const atual = gesto?.voos.get(canhoes[a].bloco);
+    const atual = voosAnteriores.get(canhoes[a].bloco);
     if (atual?.voo === A) atual.pares.set(Bv, par);
     if (!par) continue;
     const { pts, forca } = par;
@@ -899,8 +900,6 @@ function desenharChoquePossivel(ctx, q, z) {
 // os choques vão junto da análise (desenho) e viram avisos na lista da situação
 let choquesDoArrasto = { quando: -Infinity, lista: [] };
 function avisarChoquesNoAr(an, arrastando = false) {
-  if (arrastando && emGesto) gestoDosVoos ??= {};
-  else gestoDosVoos = null;
   if (!an) return;
   // (no ARRASTO, no máximo a cada 120 ms: entre uma conta e outra fica a de antes)
   const agora = performance.now();
