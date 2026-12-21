@@ -341,21 +341,99 @@ export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
 // Só o lugar onde nascem muda: a física é a de sempre.
 export function lugaresNoCheckpoint(pista, ponto, quantas = 30) {
   const direcao = direcoesDaPista(pista), passoDaFila = RAIO * 2.4, folga = RAIO + ESPESSURA / 2 + 2;
-  const noChao = (x, y) => (pista.pisos || []).some((q) => dentroDoPoligono(x, y, q));
-  const longeDasParedes = (x, y) => !(pista.paredes || []).some(([x1, y1, x2, y2]) => {
-    const dx = x2 - x1, dy = y2 - y1, n = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / n));
-    return Math.hypot(x - x1 - t * dx, y - y1 - t * dy) < folga;
-  });
-  const lugares = [], perto = (x, y) => lugares.some(([a, b]) => Math.hypot(a - x, b - y) < RAIO * 2.2);
+  const margem = folga + 1, LIM = 2 ** 48, ordem = [0, 1, -1, 2, -2, 3, -3];
+  const pisosBrutos = pista.pisos || [], paredes = pista.paredes || [];
+  let faixasDosPisos = null;
+  const pisosDaFila = [], paredesDaFila = [];
+  const xs = [0, 0, 0, 0, 0, 0, 0], ys = [0, 0, 0, 0, 0, 0, 0];
+  const cxs = [0, 0, 0, 0, 0, 0, 0], cys = [0, 0, 0, 0, 0, 0, 0];
+  const lugares = [], perto = (x, y) => {
+    for (let i = 0; i < lugares.length; i++) {
+      const l = lugares[i];
+      if (Math.hypot(l[0] - x, l[1] - y) < RAIO * 2.2) return true;
+    }
+    return false;
+  };
   let c = [ponto[0], ponto[1]];
   for (let fila = 0; fila < 80 && lugares.length < quantas; fila++) {
     const d = direcao(c[0], c[1]);
     if (!d) break;
+    if (!faixasDosPisos) {
+      // Em dentroDoPoligono, uma aresta só inverte o estado quando x, y e os dois
+      // vértices não são NaN e (yi > y) !== (yj > y), isto é, min(yi, yj) <= y < max(yi, yj).
+      faixasDosPisos = [];
+      for (let i = 0; i < pisosBrutos.length; i++) {
+        const q = pisosBrutos[i];
+        let y1 = Infinity, y2 = -Infinity;
+        for (let j = 0; j < q.length; j++) {
+          const yv = q[j][1];
+          if (yv < y1) y1 = yv;
+          if (yv > y2) y2 = yv;
+        }
+        if (y1 < y2) faixasDosPisos.push({ q, y1, y2 });
+      }
+    }
     const ux = d.ux, uy = d.uy, nx = -uy, ny = ux;
-    for (const k of [0, 1, -1, 2, -2, 3, -3]) {
-      if (lugares.length >= quantas) break;
-      const x = c[0] + nx * k * passoDaFila, y = c[1] + ny * k * passoDaFila;
-      if (noChao(x, y) && longeDasParedes(x, y) && !perto(x, y)) lugares.push([x, y]);
+    let fy1 = Infinity, fy2 = -Infinity;
+    for (let m = 0; m < 7; m++) {
+      const k = ordem[m], x = c[0] + nx * k * passoDaFila, y = c[1] + ny * k * passoDaFila;
+      xs[m] = x; ys[m] = y;
+      if (y < fy1) fy1 = y;
+      if (y > fy2) fy2 = y;
+    }
+    pisosDaFila.length = 0;
+    if (fy1 <= fy2) {
+      for (let i = 0; i < faixasDosPisos.length; i++) {
+        const f = faixasDosPisos[i];
+        if (f.y2 > fy1 && f.y1 <= fy2) pisosDaFila.push(f);
+      }
+    }
+    if (pisosDaFila.length) {
+      let nc = 0, cx1 = Infinity, cx2 = -Infinity, cy1 = Infinity, cy2 = -Infinity;
+      for (let m = 0; m < 7; m++) {
+        const x = xs[m], y = ys[m];
+        let chao = false;
+        for (let i = 0; i < pisosDaFila.length; i++) {
+          const f = pisosDaFila[i];
+          if (y >= f.y1 && y < f.y2 && dentroDoPoligono(x, y, f.q)) { chao = true; break; }
+        }
+        if (chao) {
+          cxs[nc] = x; cys[nc] = y; nc++;
+          if (x < cx1) cx1 = x;
+          if (x > cx2) cx2 = x;
+          if (y < cy1) cy1 = y;
+          if (y > cy2) cy2 = y;
+        }
+      }
+      if (nc) {
+        // Em [-2^48, 2^48], os arredondamentos de dx, t*dx, x-x1 e da margem somam <= 0,25 px (< 1 px).
+        paredesDaFila.length = 0;
+        if (cx1 >= -LIM && cx2 <= LIM && cy1 >= -LIM && cy2 <= LIM) {
+          const bx1 = cx1 - margem, bx2 = cx2 + margem, by1 = cy1 - margem, by2 = cy2 + margem;
+          for (let i = 0; i < paredes.length; i++) {
+            const w = paredes[i], x1 = w[0], x2 = w[2];
+            if (x1 < bx1 && x2 < bx1 && x1 >= -LIM && x2 >= -LIM) continue;
+            if (x1 > bx2 && x2 > bx2 && x1 <= LIM && x2 <= LIM) continue;
+            const y1 = w[1], y2 = w[3];
+            if (y1 < by1 && y2 < by1 && y1 >= -LIM && y2 >= -LIM) continue;
+            if (y1 > by2 && y2 > by2 && y1 <= LIM && y2 <= LIM) continue;
+            paredesDaFila.push(w);
+          }
+        } else {
+          for (let i = 0; i < paredes.length; i++) paredesDaFila.push(paredes[i]);
+        }
+        for (let m = 0; m < nc; m++) {
+          if (lugares.length >= quantas) break;
+          const x = cxs[m], y = cys[m];
+          let longe = true;
+          for (let i = 0; i < paredesDaFila.length; i++) {
+            const w = paredesDaFila[i], x1 = w[0], y1 = w[1], x2 = w[2], y2 = w[3];
+            const dx = x2 - x1, dy = y2 - y1, n = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / n));
+            if (Math.hypot(x - x1 - t * dx, y - y1 - t * dy) < folga) { longe = false; break; }
+          }
+          if (longe && !perto(x, y)) lugares.push([x, y]);
+        }
+      }
     }
     c = [c[0] - ux * passoDaFila, c[1] - uy * passoDaFila];
   }
