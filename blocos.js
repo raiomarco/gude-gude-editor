@@ -770,6 +770,21 @@ export const DISTANCIA_DA_JUNTA = 1.5;
 export const conectados = (a, b) => !!a && !!b && Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) < DISTANCIA_DA_JUNTA &&
   Math.abs(normalizarGiro(((a.t - b.t) * 180) / Math.PI)) < 1.5;
 
+// Só reaproveita a montagem completa quando nome, tema, versão e ordem dos
+// blocos são iguais. Checkpoints são do Testar.
+export function chaveDaMontagem({ nome, tema, jogo, blocos }) {
+  let exata = true;
+  const chave = JSON.stringify([nome, tema, jogo ?? null, blocos], (_, v) => {
+    if (typeof v === "number" && (!Number.isFinite(v) || Object.is(v, -0))) exata = false;
+    if (typeof v === "undefined" || typeof v === "function" || typeof v === "symbol" || typeof v === "bigint") {
+      exata = false;
+      return null;
+    }
+    return v;
+  });
+  return exata ? chave : null;
+}
+
 // Pista em SEQUÊNCIA (sem giro: as oficiais e as salvas antes da montagem
 // livre): cada bloco encaixado no fim do anterior, como era
 export function encadear(blocos, quantas = 1000) {
