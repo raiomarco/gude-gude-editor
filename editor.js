@@ -526,7 +526,7 @@ function gerarCodigo() {
   reanalisar();
   if (!analise.ok) { recado(`Ainda não dá: ${contar(analise.erros.length, "problema", "problemas")}: clique na situação, em cima, para ver.`, "erro"); marcados.clear(); mostrarPainel(); return; }
   opcoesExternas.aoPedirNomes({ nome: rascunho.nome, autor: rascunho.autor || "" }, (nome, autor) => {
-    const erro = opcoesExternas.aoGerarCodigo({ nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, jogo: rascunho.jogo }, autor);
+    const erro = opcoesExternas.aoGerarCodigo({ nome, tema: rascunho.tema, modo: "cima", blocos: rascunho.blocos, jogo: rascunho.jogo }, autor, analise);
     if (erro) return erro;   // (a janela mostra e continua aberta)
     rascunho.nome = nome; rascunho.autor = autor;
     $("ed-nome").value = nome; $("ed-autor-campo").value = autor;
@@ -640,6 +640,7 @@ function reanalisar() {
   arrumarBotoes();
   anotarMudanca();
   analise = montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO });   // (campo: 02/12, o limite do campo)
+  analise.dosBlocos = rascunho.blocos; analise.doJogo = rascunho.jogo || null;
   msDosEncontros = analise.pista.msDosEncontros || 0;
   conferirCampo(analise);
   avisarChoquesNoAr(analise);
@@ -2579,7 +2580,7 @@ $("ed-grupo-toque").addEventListener("click", () => { grupoNoToque = !grupoNoToq
 // foi leve — com dezenas de peças umas por cima das outras ela passa de 8 ms e
 // o arrasto ficaria lento; ao soltar, reanalisar() abre tudo)
 let msDosEncontros = 0;
-function reanalisarRapido() { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true); }
+function reanalisarRapido() { analise = montarPista(rascunho, { quantas: 1000, lados: false, campo: TAMANHO_DO_CAMPO, encontros: msDosEncontros < 8 }); analise.dosBlocos = rascunho.blocos; analise.doJogo = rascunho.jogo || null; if (analise.pista.msDosEncontros) msDosEncontros = analise.pista.msDosEncontros; conferirCampo(analise); avisarChoquesNoAr(analise, true); }
 // (arrasto de bloco/alça: a pista é montada no máximo uma vez por quadro, no
 // começo do quadro; ao soltar, reanalisar() monta completa e anota no histórico)
 let montagemPendente = false;

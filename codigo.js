@@ -32,7 +32,7 @@
 // fim de TIPOS_1 (e em PARAMETROS_1), sem mexer nas que já existem.
 
 import { BLOCOS, TAMANHO_DO_CAMPO, conexoesDoBloco, conectados, emSequencia, encadear, encaixar, montarPista, normalizarGiro, parametrosDoBloco, transformacao } from "./blocos.js";
-import { VERSAO_DO_JOGO, ULTIMA_VERSAO_DO_BUMPER_DE_LADO, reboteDaPista } from "./versao.js";
+import { VERSAO_DO_JOGO, ULTIMA_VERSAO_DO_BUMPER_DE_LADO, ULTIMA_VERSAO_SEM_S_NO_PORTAL, reboteDaPista, versaoDepoisDe } from "./versao.js";
 // A VERSÃO QUE VAI NO CÓDIGO (09/12): a da pista — feita até a 2.9 (ou sem
 // versão: as salvas de antes, as oficiais) sai como 2.9, para continuar com o
 // BUMPER "de lado" em quem abrir; feita depois, a deste jogo. Posta por codificar.
@@ -279,12 +279,15 @@ export function codificar(pista, autor, opcoes = {}) {
   if (blocos.some((b) => !(Math.abs(b.x) <= COORDENADA_MAXIMA && Math.abs(b.y) <= COORDENADA_MAXIMA))) erro("A pista passou do tamanho máximo do campo.");
   const con = blocos.map((b) => conexoesDoBloco(b));
   // o CAMPO (02/12, pedido do usuário): a pista inteira cabe em TAMANHO_DO_CAMPO × TAMANHO_DO_CAMPO
-  const montada = montarPista({ ...pista, blocos }, { quantas: 300, lados: false, campo: TAMANHO_DO_CAMPO });
-  const doCampo = montada.erros.find((x) => x.campo);
-  if (doCampo) erro(doCampo.texto);
+  // (a montagem do editor usa 1000 bolinhas: só dispensa esta se a caixa de lá já cabe)
+  if (!campoCabeNaMontagem(pista, blocos, opcoes.analise)) {
+    const montada = montarPista({ ...pista, blocos }, { quantas: 300, lados: false, campo: TAMANHO_DO_CAMPO });
+    const doCampo = montada.erros.find((x) => x.campo);
+    if (doCampo) erro(doCampo.texto);
+  }
   // (com PORTAL só o formato 6 e com corredor de 1 bolinha só o 7, os dois do jeito curto)
   const formato = formatoCurto(blocos);
-  const cascas = cascasDosBlocos(blocos);
+  const cascas = cascasDosBlocos(blocos, pista, opcoes.analise);
   if (opcoes.so === "formato9") { let m = null; for (const modo of modosDaOrdem(blocos)) { const c = tentar9(blocos, con, nome, quem, pista.tema, modo, cascas); if (c && (!m || c.length < m.length)) m = c; } if (!m) erro("O formato 9 não voltou igual."); return m; }
   if (opcoes.so === "aritmetico") { const c = tentar8(blocos, con, nome, quem, pista.tema); if (!c) erro("O formato 8 não voltou igual."); return c; }
   const antigo = opcoes.so === "curto" || formato > 5 ? null : escreverAntigo(blocos, con, nome, quem, pista.tema);
@@ -924,9 +927,53 @@ function tentar9(blocos, con, nome, quem, tema, modo, cascas = cascasDosBlocos(b
 // os pulos (a conta pode mudar no futuro sem estragar nenhum código).
 const MARGEM_DA_ORDEM = 80;
 // a casca convexa de cada bloco no mundo (chão, paredes, postes, peças), ou null
-function cascasDosBlocos(blocos) {
+function mesmosBlocos(a, b) {
+  if (a === b) return true;
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+function montagemDaMesmaPista(pista, blocos, analise) {
+  if (!pista || !analise || !analise.pista || !Array.isArray(analise.pista.blocos) || analise.pista.blocos.length !== blocos.length) return false;
+  if ((analise.doJogo || null) !== (pista.jogo || null)) return false;
+  if (!mesmosBlocos(analise.dosBlocos, pista.blocos)) return false;
+  return blocos.every((b, i) => analise.pista.blocos[i].id === b.id && analise.pista.blocos[i].tipo === b.tipo);
+}
+function campoCabeNaMontagem(pista, blocos, analise) {
+  if (!montagemDaMesmaPista(pista, blocos, analise) || !analise.pista.caixa) return false;
+  if ((analise.erros || []).some((x) => x.campo)) return false;
+  const c = analise.pista.caixa;
+  return c.x2 - c.x1 <= TAMANHO_DO_CAMPO && c.y2 - c.y1 <= TAMANHO_DO_CAMPO;
+}
+function jogoMudaOPortal(pista, blocos) {
+  return !!(pista && typeof pista.jogo === "string" && versaoDepoisDe(pista.jogo, ULTIMA_VERSAO_SEM_S_NO_PORTAL) && blocos.some((b) => b.tipo === "portal"));
+}
+function pistaDaMontagemParaCascas(analise, blocos) {
+  const mapa = new Map(blocos.map((b, i) => [b.id, i + 1]));
+  const id = (x) => mapa.get(x);
+  const p = analise.pista;
+  if (blocos.some((b) => !mapa.has(b.id))) return null;
+  const troca = (lista) => lista.map((x) => ({ ...x, bloco: id(x.bloco) }));
+  return {
+    zonas: p.zonas.map((z) => ({ ...z, bloco: id(z.bloco) })),
+    paredes: p.paredes, blocoDaParede: p.blocoDaParede.map(id),
+    postes: p.postes, blocoDoPoste: p.blocoDoPoste.map(id),
+    obstaculos: p.obstaculos, blocoDoObstaculo: p.blocoDoObstaculo.map(id),
+    pisos: p.pisos, blocoDoPiso: p.blocoDoPiso.map(id),
+    turbos: troca(p.turbos), bumpers: troca(p.bumpers), caixas: troca(p.caixas),
+    funis: troca(p.funis), rotores: troca(p.rotores), canhoes: troca(p.canhoes),
+    saidasDePortal: troca(p.saidasDePortal), portais: troca(p.portais),
+    botoes: troca(p.botoes), portas: troca(p.portas),
+  };
+}
+function cascasDosBlocos(blocos, pistaDaVez, analise) {
   let pista;
-  try { pista = montarPista({ blocos: blocos.map((b, k) => ({ ...b, id: k + 1 })) }, { lados: false, encontros: false }).pista; } catch (e) { return null; }
+  // (cascas: quantas 1000, sem encontros e sem o S do portal; a do editor só vale se isso não muda o desenho)
+  if (montagemDaMesmaPista(pistaDaVez, blocos, analise) && !(analise.pista.paredesTiradas || []).length && !jogoMudaOPortal(pistaDaVez, blocos)) {
+    pista = pistaDaMontagemParaCascas(analise, blocos);
+  }
+  if (!pista) {
+    try { pista = montarPista({ blocos: blocos.map((b, k) => ({ ...b, id: k + 1 })) }, { lados: false, encontros: false }).pista; } catch (e) { return null; }
+  }
   if (!pista || !pista.zonas) return null;
   const pts = blocos.map(() => []), por = (id) => pts[id - 1];
   const circ = (q, [x, y], r) => { if (q) q.push([x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]); };

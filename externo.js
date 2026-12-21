@@ -97,9 +97,9 @@ function mostrarInicio(caixa, { nova, abrir }) {
 }
 
 // ---------- Gerar código ----------
-function gerarCodigo(pista, autor) {
+function gerarCodigo(pista, autor, analise) {
   let codigo;
-  try { codigo = codificar(pista, autor); } catch (e) { return e instanceof ErroDeCodigo ? e.message : "Não consegui gerar o código."; }
+  try { codigo = codificar(pista, autor, analise ? { analise } : {}); } catch (e) { return e instanceof ErroDeCodigo ? e.message : "Não consegui gerar o código."; }
   $("codigo-texto").value = codigo;
   $("codigo-info").textContent = `${pista.blocos.length} blocos · ${codigo.length} letras`;
   $("codigo-copiado").textContent = "";
