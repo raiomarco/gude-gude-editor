@@ -43,6 +43,7 @@ $env:ARC_INICIO_BATERIA=[DateTimeOffset]::Now.ToString('o')
 $env:ARC_FIM_JANELA=[DateTimeOffset]::Now.AddMinutes($Minutos).ToString('o')
 $fim='OK'
 function Save-Marco([string]$Texto){
+ if((Split-Path $Plano) -ne $PSScriptRoot){return}   # (plano de teste, fora da bancada)
  git add -- bancada/arc-2212
  git commit -q -m $Texto -m 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>' -- bancada/arc-2212
 }
