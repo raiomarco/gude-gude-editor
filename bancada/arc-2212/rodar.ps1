@@ -7,10 +7,12 @@ $Plano=(Resolve-Path $Plano).Path
 $base=Join-Path (Split-Path $Plano) ([IO.Path]::GetFileNameWithoutExtension($Plano))
 if($Iniciar){
  if(Test-Path -LiteralPath "$base.FIM"){Remove-Item -LiteralPath "$base.FIM"}
- $a=@('-NoProfile','-NonInteractive','-File',"`"$PSCommandPath`"",'-Plano',"`"$Plano`"",'-Minutos',$Minutos)
- if($Ensaio){$a+='-Ensaio'}
- $p=Start-Process pwsh -WindowStyle Hidden -PassThru -ArgumentList $a -RedirectStandardOutput "$base.log" -RedirectStandardError "$base.erros.log"
- "PID=$($p.Id)"; exit
+ # (criado pelo WMI: fora da árvore do T3, que pode reiniciar sem derrubar a medição)
+ $linha="cmd.exe /d /s /c `"pwsh -NoProfile -NonInteractive -File `"$PSCommandPath`" -Plano `"$Plano`" -Minutos $Minutos$(if($Ensaio){' -Ensaio'}) >> `"$base.log`" 2>> `"$base.erros.log`"`""
+ $oculto=New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{ShowWindow=[uint16]0}
+ $r=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=$linha;CurrentDirectory=(Split-Path $Plano);ProcessStartupInformation=$oculto}
+ if($r.ReturnValue -ne 0){throw "WMI não criou o processo: $($r.ReturnValue)"}
+ "PID=$($r.ProcessId)"; exit
 }
 $p=Get-Process -Id $PID; $p.PriorityClass='BelowNormal'; $p.ProcessorAffinity=[intptr]0xffffff
 # (o Job Object faz o Chrome herdar prioridade baixa e 24 dos 32 processadores)
@@ -43,6 +45,7 @@ $fim='OK'
 try {
  foreach($s in (Get-Content -LiteralPath $Plano -Raw | ConvertFrom-Json)){
   $lados=@($s.lados)
+  $env:ARC_PORTAO=if($s.portao){$s.portao}else{'natural'}
   & node (Join-Path $PSScriptRoot 'medir-1bloco.mjs') (Join-Path (Split-Path $Plano) "$($s.serie).jsonl") $s.semente $s.rodadas $s.caso @lados
   if($LASTEXITCODE -ne 0){throw "Série $($s.serie): node terminou com código $LASTEXITCODE"}
  }

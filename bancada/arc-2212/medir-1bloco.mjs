@@ -18,6 +18,8 @@ const [pista, blocos, enc] = casoArg.split(":");
 const caso = { pista, blocos: Number(blocos), encaixe: enc === "com" };
 const lados = Object.fromEntries(ladosArg.map((s) => s.split("=")));
 const nomes = Object.keys(lados);
+// ARC_PORTAO: natural (padrão), aberto ou fechado. Forçado, todos os lados fazem o mesmo trabalho no quadro.
+const portaoForcado = process.env.ARC_PORTAO || "natural";
 const LONGA = { minimo: 60, maximo: 240, janela: 20, tolerancia: 0.03, medidos: 120 };
 const gravar = (obj) => appendFileSync(saida, JSON.stringify(obj) + "\n");
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -36,7 +38,7 @@ while (ordens.length < rodadas) {
 const feitas = new Map();
 if (existsSync(saida)) for (const l of readFileSync(saida, "utf8").split("\n").filter(Boolean)) {
   const r = JSON.parse(l);
-  if (r.tipo === "plano" && (r.semente !== semente || r.caso !== casoArg || JSON.stringify(r.lados) !== JSON.stringify(lados))) throw new Error("O arquivo é de outro plano.");
+  if (r.tipo === "plano" && (r.semente !== semente || r.caso !== casoArg || (r.portao || "natural") !== portaoForcado || JSON.stringify(r.lados) !== JSON.stringify(lados))) throw new Error("O arquivo é de outro plano.");
   if (r.tipo !== "tomada") continue;
   const k = `${r.rodada}:${r.tentativa}`;
   if (!feitas.has(k)) feitas.set(k, new Set());
@@ -52,6 +54,7 @@ const SONDA = `
   imaPara = function (m) { const t0 = performance.now(), r = _ima(m); t.ima += performance.now() - t0; return r; };
   prepararSetas = function () { const t0 = performance.now(); _setas(); t.setas += performance.now() - t0; };
   reanalisarRapido = function () {
+    if (PORTAO !== "natural") msDosEncontros = PORTAO === "aberto" ? 0 : 99;
     t.msAntes = msDosEncontros; t.portao = msDosEncontros < 8; t.reanalises++;
     const t0 = performance.now(); _rap(); t.montagem += performance.now() - t0;
     t.msEncontros = analise.pista.msDosEncontros;
@@ -80,7 +83,7 @@ const server = createServer((req, res) => {
     const chave = `${ref}:${nome}`;
     if (!recursos.has(chave)) {
       let fonte = execFileSync("git", ["show", chave], { maxBuffer: 32 * 1024 * 1024, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
-      if (nome === "editor.js") fonte = Buffer.from(fonte.toString("utf8") + SONDA);
+      if (nome === "editor.js") fonte = Buffer.from(fonte.toString("utf8") + SONDA.replaceAll("PORTAO", JSON.stringify(portaoForcado)));
       recursos.set(chave, fonte);
     }
     res.end(recursos.get(chave));
@@ -179,7 +182,7 @@ async function tomada(lado) {
 }
 
 try {
-  if (!existsSync(saida)) gravar({ tipo: "plano", semente, rodadas, caso: casoArg, lados, ordens, longa: LONGA, hora: new Date().toISOString() });
+  if (!existsSync(saida)) gravar({ tipo: "plano", semente, rodadas, caso: casoArg, portao: portaoForcado, lados, ordens, longa: LONGA, hora: new Date().toISOString() });
   for (let r = 1; r <= rodadas; r++) {
     const antigas = tentativasDe(r);
     if (antigas.some(([, s]) => s.size === nomes.length)) continue;

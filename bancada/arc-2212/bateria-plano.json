@@ -1,2 +1,3 @@
 [{"serie":"tudo-caro-1-sem","semente":2212,"rodadas":16,"caso":"tudo-caro:1:sem","lados":["A1=d0b95eca","A2=d0b95eca","A3=d0b95eca","B=500eea6"]},
+ {"serie":"tudo-caro-1-sem-aberto","portao":"aberto","semente":2214,"rodadas":8,"caso":"tudo-caro:1:sem","lados":["A1=d0b95eca","A2=d0b95eca","A3=d0b95eca","B=500eea6"]},
  {"serie":"cima4-1-sem","semente":2213,"rodadas":8,"caso":"cima4:1:sem","lados":["A1=d0b95eca","A2=d0b95eca","A3=d0b95eca","B=500eea6"]}]

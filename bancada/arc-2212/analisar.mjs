@@ -16,11 +16,15 @@ const porChave = new Map();
 for (const t of linhas.filter((l) => l.tipo === "tomada")) { const k = `${t.rodada}:${t.tentativa}`; if (!porChave.has(k)) porChave.set(k, {}); porChave.get(k)[t.lado] = t; }
 const rodadas = new Map();
 for (const [k, r] of porChave) if (Object.keys(r).length === nomes.length) rodadas.set(+k.split(":")[0], r);
-console.log(`${arq}\n${plano.caso}, semente ${plano.semente}: ${rodadas.size} rodadas completas de ${plano.rodadas}`);
+console.log(`${arq}\n${plano.caso}, semente ${plano.semente}, portão ${plano.portao || "natural"}: ${rodadas.size} rodadas completas de ${plano.rodadas}`);
 
 const fatia = (t) => { const q = t.longa.quadros, n = t.longa.aquecimento; return Object.fromEntries(Object.entries(q).map(([c, v]) => [c, v.slice(n)])); };
 const portaoLonga = (t) => fatia(t).portao.join(""), portaoCurta = (t) => [...t.curta.frio.portao, ...t.curta.quadros.portao].join("");
+// (dentro da mesma tomada o portão pode fechar no meio: separa os quadros por estado; exige 20 quadros)
+const soEstado = (t, e, c = "total") => { const q = fatia(t), v = q[c].filter((_, i) => q.portao[i] === e); return v.length >= 20 ? med(v) : NaN; };
 const medidas = {
+  "longa: mediana só com portão FECHADO": [(t) => soEstado(t, 0), () => ""],
+  "longa: mediana só com portão ABERTO": [(t) => soEstado(t, 1), () => ""],
   "curta: média dos 4 quadros": [(t) => t.curta.msQuadro, portaoCurta],
   "curta: 1º quadro": [(t) => t.curta.quadros.total[0], portaoCurta],
   "curta: montagem": [(t) => media(t.curta.quadros.montagem), portaoCurta],
@@ -36,8 +40,8 @@ function sorteador(s) { return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.im
 function sinal(contra, n) { let p = 0, c = 1; const k = Math.max(contra, n - contra); for (let i = 0; i <= n; i++) { if (i >= k) p += c; c = (c * (n - i)) / (i + 1); } return Math.min(1, (2 * p) / 2 ** n); }
 
 for (const alvo of alvos) for (const [nome, [valor, portao]] of Object.entries(medidas)) {
-  const usadas = [...rodadas.values()].filter((r) => new Set([...controles, alvo].map((n) => portao(r[n]))).size === 1);
-  if (!usadas.length) { console.log(`\n${nome} [${alvo}]: nenhuma rodada com portão igual`); continue; }
+  const usadas = [...rodadas.values()].filter((r) => new Set([...controles, alvo].map((n) => portao(r[n]))).size === 1 && [...controles, alvo].every((n) => Number.isFinite(valor(r[n]))));
+  if (!usadas.length) { console.log(`\n${nome} [${alvo}]: nenhuma rodada comparável`); continue; }
   const v = usadas.map((r) => [valor(r[alvo]), ...controles.map((c) => valor(r[c]))]);
   const dif = (linha, i) => { const o = linha.filter((_, j) => j !== i), m = media(o); return (100 * (linha[i] - m)) / m; };
   const d = v.map((l) => dif(l, 0)), ms = v.map((l) => l[0] - media(l.slice(1)));
@@ -46,7 +50,7 @@ for (const alvo of alvos) for (const [nome, [valor, portao]] of Object.entries(m
   const todas = v.map((l) => l.map((_, i) => dif(l, i)));
   for (let k = 0; k < N; k++) if (Math.abs(med(todas.map((l) => l[Math.floor(rnd() * l.length)]))) >= obs - 1e-12) iguais++;
   const contra = d.filter((x) => x > 0).length;
-  console.log(`\n${nome} [${alvo}]  (${usadas.length} rodadas; ${rodadas.size - usadas.length} fora por portão diferente)`);
+  console.log(`\n${nome} [${alvo}]  (${usadas.length} rodadas; ${rodadas.size - usadas.length} fora: portão diferente ou sem quadros nesse estado)`);
   console.log(`  A ${med(v.flatMap((l) => l.slice(1))).toFixed(3)} ms | ${alvo} ${med(v.map((l) => l[0])).toFixed(3)} ms | diferença mediana ${f(med(d))}% (${f(med(ms), 3)} ms) | contra ${contra}/${d.length} | sinal p=${sinal(contra, d.length).toFixed(3)} | permutação p=${((iguais + 1) / (N + 1)).toFixed(4)}`);
   console.log(`  A/A: medianas ${aa.map((x) => f(med(x))).join(" / ")}% | |ruído| mediano ${med(aa.flat().map(Math.abs)).toFixed(2)}%`);
 }
@@ -56,6 +60,20 @@ for (const n of nomes) {
   const c = ts.flatMap((t) => [...t.curta.frio.portao, ...t.curta.quadros.portao]), l = ts.flatMap((t) => t.longa.quadros.portao);
   const abertos = ts.flatMap((t) => [...t.curta.frio.msEncontros, ...t.curta.quadros.msEncontros, ...t.longa.quadros.msEncontros]).filter((x) => x > 0);
   console.log(`  ${n}: curta ${c.filter(Boolean).length}/${c.length}, longa ${l.filter(Boolean).length}/${l.length}; msDosEncontros ${abertos.length ? `mediana ${med(abertos).toFixed(2)}, máx ${Math.max(...abertos).toFixed(2)}` : "-"}; aquecimento ${med(ts.map((t) => t.longa.aquecimento))}; não estáveis ${ts.filter((t) => !t.longa.estavel).length}`);
+}
+// Em quantas rodadas cada lado caiu de cada lado do portão (aberto = conta os encontros em TODOS os quadros da fase)
+const classe = (v) => (v.every(Boolean) ? "aberto" : v.some(Boolean) ? "misto" : "fechado");
+console.log("\nPortão por tomada (aberto / misto / fechado):");
+for (const n of nomes) {
+  const ts = [...rodadas.values()].map((r) => r[n]);
+  const conta = (g) => ["aberto", "misto", "fechado"].map((c) => ts.filter((t) => classe(g(t)) === c).length).join(" / ");
+  console.log(`  ${n}: 4 quadros curtos ${conta((t) => t.curta.quadros.portao)} | 120 longos ${conta((t) => fatia(t).portao)}`);
+}
+// Pareado sem exigir os quatro lados iguais: alvo contra os A da MESMA rodada que têm o mesmo portão
+for (const alvo of alvos) for (const [rot, valor, g] of [["curta", (t) => t.curta.msQuadro, (t) => classe(t.curta.quadros.portao)], ["longa", (t) => med(fatia(t).total), (t) => classe(fatia(t).portao)]]) {
+  const d = [];
+  for (const r of rodadas.values()) { const c = controles.filter((n) => g(r[n]) === g(r[alvo])).map((n) => valor(r[n])); if (c.length && g(r[alvo]) !== "misto") d.push((100 * (valor(r[alvo]) - media(c))) / media(c)); }
+  if (d.length) console.log(`  ${rot} [${alvo}] contra os A de mesmo portão: ${d.length} rodadas, mediana ${f(med(d))}%, contra ${d.filter((x) => x > 0).length}`);
 }
 const posicoes = nomes.map((_, i) => [...rodadas.values()].flatMap((r) => { const m = media(controles.map((c) => med(fatia(r[c]).total))); return controles.filter((c) => r[c].posicao === i + 1).map((c) => (100 * (med(fatia(r[c]).total) - m)) / m); }));
 console.log(`Efeito de posição nos A (longa, % da média dos A): ${posicoes.map((p, i) => `${i + 1}ª ${p.length ? f(med(p)) : "-"}`).join(", ")}`);
