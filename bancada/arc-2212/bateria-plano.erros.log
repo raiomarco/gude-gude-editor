@@ -1,0 +1,46 @@
+Carga acima do limite h  10 min; aguardando. CPU=85.8466569767442; vmmemWSL=10.9239676339078
+Carga acima do limite h  20 min; aguardando. CPU=71.4934593023256; vmmemWSL=7.76286237693819
+Carga acima do limite h  30 min; aguardando. CPU=88.5013623978202; vmmemWSL=11.1421271596313
+Carga acima do limite h  40 min; aguardando. CPU=35.7873210633947; vmmemWSL=3.53342062983242
+Carga acima do limite h  10 min; aguardando. CPU=45.625; vmmemWSL=6.09594257318286
+Carga acima do limite h  20 min; aguardando. CPU=34.6726608597921; vmmemWSL=2.95642145458079
+Carga acima do limite h  31 min; aguardando. CPU=61.1142113095238; vmmemWSL=7.97892854369031
+Amostra de GPU incompleta: aguardando nova leitura.
+Carga acima do limite h  10 min; aguardando. CPU=67.5149700598802; vmmemWSL=14.6818168784266
+Carga acima do limite h  20 min; aguardando. CPU=25.1660585648798; vmmemWSL=3.07879583506987
+Carga acima do limite h  10 min; aguardando. CPU=28.9202844311377; vmmemWSL=3.42619878372977
+Carga acima do limite h  10 min; aguardando. CPU=73.7207602339181; vmmemWSL=5.35599933316671
+Carga acima do limite h  10 min; aguardando. CPU=83.3418715846995; vmmemWSL=2.2083696091918
+Carga acima do limite h  20 min; aguardando. CPU=67.9347826086957; vmmemWSL=1.63810211138046
+Carga acima do limite h  31 min; aguardando. CPU=69.1684861717613; vmmemWSL=13.4416858284144
+Carga acima do limite h  41 min; aguardando. CPU=95.2868852459016; vmmemWSL=5.00699499114535
+Carga acima do limite h  51 min; aguardando. CPU=56.9797904191617; vmmemWSL=2.86898855568116
+[31;1mException: [0mC:\Users\mbenl\.t3\worktrees\gude-gude-editor\t3-857cbe8f-2057cf6ba29e1534\bancada\arc-2112\m139\ambiente.ps1:32[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m  32 | [0m . :Parse($env:ARC_FIM_JANELA)) { [36;1mthrow 'Janela da bateria encerrada.'[0m }[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mJanela da bateria encerrada.[0m
+node:internal/errors:999
+  const err = new Error(message);
+              ^
+
+Error: Command failed: pwsh -NoProfile -NonInteractive -File C:\Users\mbenl\.t3\worktrees\gude-gude-editor\t3-857cbe8f-2057cf6ba29e1534\bancada\arc-2112\m139\ambiente.ps1 -Raiz 94852
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at checkExecSyncError (node:child_process:990:11)
+    at execFileSync (node:child_process:1026:15)
+    at ps1 (file:///C:/Users/mbenl/.t3/worktrees/gude-gude-editor/t3-857cbe8f-2057cf6ba29e1534/bancada/arc-2212/medir-1bloco.mjs:99:42)
+    at ambiente (file:///C:/Users/mbenl/.t3/worktrees/gude-gude-editor/t3-857cbe8f-2057cf6ba29e1534/bancada/arc-2212/medir-1bloco.mjs:106:34)
+    at file:///C:/Users/mbenl/.t3/worktrees/gude-gude-editor/t3-857cbe8f-2057cf6ba29e1534/bancada/arc-2212/medir-1bloco.mjs:203:21 {
+  status: 1,
+  signal: null,
+  output: [ null, '', null ],
+  pid: 88332,
+  stdout: '',
+  stderr: null
+}
+
+Node.js v26.12.1
+PAUSADO_JANELA
+warning: in the working copy of 'bancada/arc-2212/bateria-plano.erros.log', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'bancada/arc-2212/bateria-plano.erros.log', CRLF will be replaced by LF the next time Git touches it
