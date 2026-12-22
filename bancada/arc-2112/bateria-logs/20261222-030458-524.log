@@ -1,0 +1,22 @@
+ETAPA 1
+INICIO 01-m139-tudo-caro-sem-worker-01 2026-12-22T03:05:00.0812726-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-m139-tudo-caro-sem-worker-01-20261222-030458-524.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-m139-tudo-caro-sem-worker-01-20261222-030458-524.node.err.log
+FIM 01-m139-tudo-caro-sem-worker-01 2026-12-22T03:06:20.4845806-03:00
+INICIO 01-m139-cima4-sem-worker-01 2026-12-22T03:06:20.4936082-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-m139-cima4-sem-worker-01-20261222-030458-524.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-m139-cima4-sem-worker-01-20261222-030458-524.node.err.log
+FIM 01-m139-cima4-sem-worker-01 2026-12-22T03:08:38.7336309-03:00
+INICIO 01-m139-canhoes-198-sem-worker-01 2026-12-22T03:08:38.7403640-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-m139-canhoes-198-sem-worker-01-20261222-030458-524.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-m139-canhoes-198-sem-worker-01-20261222-030458-524.node.err.log
+[aud/arc-ganhos b4fdd8ac] Preserva dados parciais da bateria do arc
+ 11 files changed, 1834 insertions(+)
+ create mode 100644 bancada/arc-2112/m139/bateria-incompletos/01-m139-canhoes-198-sem-worker-01-20261222-030458-524.monitor.jsonl
+ create mode 100644 bancada/arc-2112/m139/bateria-incompletos/01-m139-canhoes-198-sem-worker-01-20261222-030458-524.node.err.log
+ create mode 100644 bancada/arc-2112/m139/bateria-incompletos/01-m139-canhoes-198-sem-worker-01-20261222-030458-524.node.out.log
+ create mode 100644 bancada/arc-2112/m139/bateria-monitoramento/01-m139-cima4-sem-worker-01.jsonl
+ create mode 100644 bancada/arc-2112/m139/bateria-monitoramento/01-m139-cima4-sem-worker-01.node.err.log
+ create mode 100644 bancada/arc-2112/m139/bateria-monitoramento/01-m139-cima4-sem-worker-01.node.out.log
+ create mode 100644 bancada/arc-2112/m139/bateria-monitoramento/01-m139-tudo-caro-sem-worker-01.jsonl
+ create mode 100644 bancada/arc-2112/m139/bateria-monitoramento/01-m139-tudo-caro-sem-worker-01.node.err.log
+ create mode 100644 bancada/arc-2112/m139/bateria-monitoramento/01-m139-tudo-caro-sem-worker-01.node.out.log
+ create mode 100644 bancada/arc-2112/m139/bateria-unidades/01-m139-cima4-sem-worker-01.jsonl
+ create mode 100644 bancada/arc-2112/m139/bateria-unidades/01-m139-tudo-caro-sem-worker-01.jsonl

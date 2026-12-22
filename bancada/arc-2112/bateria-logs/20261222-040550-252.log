@@ -1,0 +1,521 @@
+ETAPA 1
+PULOU 01-pr33-c06-01
+PULOU 01-pr33-c06-02
+PULOU 01-pr33-c06-03
+PULOU 01-pr33-c06-04
+PULOU 01-pr33-c06-05
+PULOU 01-pr33-c06-06
+PULOU 01-pr33-c06-07
+PULOU 01-pr33-c06-08
+PULOU 01-pr33-c06-09
+PULOU 01-pr33-c06-10
+PULOU 01-pr33-c06-11
+PULOU 01-pr33-c06-12
+PULOU 01-pr33-c06-13
+PULOU 01-pr33-c06-14
+PULOU 01-pr33-c06-15
+PULOU 01-pr33-c13-01
+PULOU 01-pr33-c13-02
+PULOU 01-pr33-c13-03
+PULOU 01-pr33-c13-04
+PULOU 01-pr33-c13-05
+PULOU 01-pr33-c13-06
+PULOU 01-pr33-c13-07
+PULOU 01-pr33-c13-08
+PULOU 01-pr33-c13-09
+PULOU 01-pr33-c13-10
+PULOU 01-pr33-c13-11
+PULOU 01-pr33-c13-12
+PULOU 01-pr33-c13-13
+PULOU 01-pr33-c13-14
+PULOU 01-pr33-c13-15
+PULOU 01-pr33-c19-01
+PULOU 01-pr33-c19-02
+PULOU 01-pr33-c19-03
+PULOU 01-pr33-c19-04
+PULOU 01-pr33-c19-05
+PULOU 01-pr33-c19-06
+PULOU 01-pr33-c19-07
+PULOU 01-pr33-c19-08
+PULOU 01-pr33-c19-09
+PULOU 01-pr33-c19-10
+PULOU 01-pr33-c19-11
+PULOU 01-pr33-c19-12
+PULOU 01-pr33-c19-13
+PULOU 01-pr33-c19-14
+PULOU 01-pr33-c19-15
+INICIO 01-pr33-c06-07-repeticao 2026-12-22T04:05:54.6116996-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-pr33-c06-07-repeticao-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-pr33-c06-07-repeticao-20261222-040550-252.node.err.log
+FIM 01-pr33-c06-07-repeticao 2026-12-22T04:07:31.1539592-03:00
+INICIO 01-pr33-c06-08-repeticao 2026-12-22T04:07:31.1589887-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-pr33-c06-08-repeticao-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-pr33-c06-08-repeticao-20261222-040550-252.node.err.log
+FIM 01-pr33-c06-08-repeticao 2026-12-22T04:08:47.9905436-03:00
+INICIO 01-pr33-c06-09-repeticao 2026-12-22T04:08:47.9979669-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-pr33-c06-09-repeticao-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-pr33-c06-09-repeticao-20261222-040550-252.node.err.log
+FIM 01-pr33-c06-09-repeticao 2026-12-22T04:10:05.2215402-03:00
+INICIO 01-pr33-c06-10-repeticao 2026-12-22T04:10:05.2282476-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-pr33-c06-10-repeticao-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-pr33-c06-10-repeticao-20261222-040550-252.node.err.log
+FIM 01-pr33-c06-10-repeticao 2026-12-22T04:11:02.9032854-03:00
+INICIO 01-pr33-c06-11-repeticao 2026-12-22T04:11:02.9090204-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-pr33-c06-11-repeticao-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-pr33-c06-11-repeticao-20261222-040550-252.node.err.log
+FIM 01-pr33-c06-11-repeticao 2026-12-22T04:12:39.3531481-03:00
+[aud/arc-ganhos 41e1083e] Registra etapa 1 da bateria do arc
+ 20 files changed, 3442 insertions(+)
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-07-repeticao.jsonl
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-07-repeticao.node.err.log
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-07-repeticao.node.out.log
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-08-repeticao.jsonl
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-08-repeticao.node.err.log
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-08-repeticao.node.out.log
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-09-repeticao.jsonl
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-09-repeticao.node.err.log
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-09-repeticao.node.out.log
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-10-repeticao.jsonl
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-10-repeticao.node.err.log
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-10-repeticao.node.out.log
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-11-repeticao.jsonl
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-11-repeticao.node.err.log
+ create mode 100644 bancada/arc-2112/pr33/bateria-monitoramento/01-pr33-c06-11-repeticao.node.out.log
+ create mode 100644 bancada/arc-2112/pr33/bateria-unidades/01-pr33-c06-07-repeticao.jsonl
+ create mode 100644 bancada/arc-2112/pr33/bateria-unidades/01-pr33-c06-08-repeticao.jsonl
+ create mode 100644 bancada/arc-2112/pr33/bateria-unidades/01-pr33-c06-09-repeticao.jsonl
+ create mode 100644 bancada/arc-2112/pr33/bateria-unidades/01-pr33-c06-10-repeticao.jsonl
+ create mode 100644 bancada/arc-2112/pr33/bateria-unidades/01-pr33-c06-11-repeticao.jsonl
+ETAPA 2
+INICIO 02-pr31-cima4-ganho-01 2026-12-22T04:12:40.1027963-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-01-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-01-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-01 2026-12-22T04:13:55.2904072-03:00
+INICIO 02-pr31-cima4-ganho-02 2026-12-22T04:13:55.2958914-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-02-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-02-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-02 2026-12-22T04:14:33.3414787-03:00
+INICIO 02-pr31-cima4-ganho-03 2026-12-22T04:14:33.3476287-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-03-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-03-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-03 2026-12-22T04:16:44.7230983-03:00
+INICIO 02-pr31-cima4-ganho-04 2026-12-22T04:16:44.7290598-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-04-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-04-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-04 2026-12-22T04:17:59.5827658-03:00
+INICIO 02-pr31-cima4-ganho-05 2026-12-22T04:17:59.5894689-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-05-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-05-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-05 2026-12-22T04:18:38.6011175-03:00
+INICIO 02-pr31-cima4-ganho-06 2026-12-22T04:18:38.6076791-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-06-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-06-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-06 2026-12-22T04:20:49.7130962-03:00
+INICIO 02-pr31-cima4-ganho-07 2026-12-22T04:20:49.7192544-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-07-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-07-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-07 2026-12-22T04:21:46.0131515-03:00
+INICIO 02-pr31-cima4-ganho-08 2026-12-22T04:21:46.0181497-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-08-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-08-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-08 2026-12-22T04:23:20.1189096-03:00
+INICIO 02-pr31-cima4-ganho-09 2026-12-22T04:23:20.1252835-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-09-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-09-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-09 2026-12-22T04:24:34.4198287-03:00
+INICIO 02-pr31-cima4-ganho-10 2026-12-22T04:24:34.4288875-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-10-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-10-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-10 2026-12-22T04:25:12.2597189-03:00
+INICIO 02-pr31-cima4-ganho-11 2026-12-22T04:25:12.2653479-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-11-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-11-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-11 2026-12-22T04:25:49.4153049-03:00
+INICIO 02-pr31-cima4-ganho-12 2026-12-22T04:25:49.4217989-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-12-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-12-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-12 2026-12-22T04:26:45.8702641-03:00
+INICIO 02-pr31-cima4-ganho-13 2026-12-22T04:26:45.8782225-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-13-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-13-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-13 2026-12-22T04:29:14.9469170-03:00
+INICIO 02-pr31-cima4-ganho-14 2026-12-22T04:29:14.9520662-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-14-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-14-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-14 2026-12-22T04:29:52.1575894-03:00
+INICIO 02-pr31-cima4-ganho-15 2026-12-22T04:29:52.1628181-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-15-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-cima4-ganho-15-20261222-040550-252.node.err.log
+FIM 02-pr31-cima4-ganho-15 2026-12-22T04:31:25.2668709-03:00
+INICIO 02-pr31-tudo-caro-partida-01 2026-12-22T04:31:25.2731762-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-01-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-01-20261222-040550-252.node.err.log
+FIM 02-pr31-tudo-caro-partida-01 2026-12-22T04:32:09.9176982-03:00
+INICIO 02-pr31-tudo-caro-partida-02 2026-12-22T04:32:09.9228948-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-02-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-02-20261222-040550-252.node.err.log
+FIM 02-pr31-tudo-caro-partida-02 2026-12-22T04:33:12.6408584-03:00
+INICIO 02-pr31-tudo-caro-partida-03 2026-12-22T04:33:12.6465388-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-03-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-03-20261222-040550-252.node.err.log
+FIM 02-pr31-tudo-caro-partida-03 2026-12-22T04:34:33.5939182-03:00
+INICIO 02-pr31-tudo-caro-partida-04 2026-12-22T04:34:33.5999246-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-04-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-04-20261222-040550-252.node.err.log
+FIM 02-pr31-tudo-caro-partida-04 2026-12-22T04:35:36.6965476-03:00
+INICIO 02-pr31-tudo-caro-partida-05 2026-12-22T04:35:36.7024194-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-05-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-05-20261222-040550-252.node.err.log
+FIM 02-pr31-tudo-caro-partida-05 2026-12-22T04:36:21.3685546-03:00
+INICIO 02-pr31-tudo-caro-partida-06 2026-12-22T04:36:21.3825996-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-06-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-06-20261222-040550-252.node.err.log
+FIM 02-pr31-tudo-caro-partida-06 2026-12-22T04:37:07.0940195-03:00
+INICIO 02-pr31-tudo-caro-partida-07 2026-12-22T04:37:07.1000682-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-07-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-tudo-caro-partida-07-20261222-040550-252.node.err.log
+FIM 02-pr31-tudo-caro-partida-07 2026-12-22T04:37:52.0265563-03:00
+INICIO 02-pr31-canhoes-198-partida-01 2026-12-22T04:37:52.0315062-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-01-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-01-20261222-040550-252.node.err.log
+FIM 02-pr31-canhoes-198-partida-01 2026-12-22T04:38:30.5279700-03:00
+INICIO 02-pr31-canhoes-198-partida-02 2026-12-22T04:38:30.5337118-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-02-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-02-20261222-040550-252.node.err.log
+FIM 02-pr31-canhoes-198-partida-02 2026-12-22T04:39:09.1447567-03:00
+INICIO 02-pr31-canhoes-198-partida-03 2026-12-22T04:39:09.1504857-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-03-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-03-20261222-040550-252.node.err.log
+FIM 02-pr31-canhoes-198-partida-03 2026-12-22T04:39:47.8857041-03:00
+INICIO 02-pr31-canhoes-198-partida-04 2026-12-22T04:39:47.8916193-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-04-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-04-20261222-040550-252.node.err.log
+FIM 02-pr31-canhoes-198-partida-04 2026-12-22T04:40:44.6178084-03:00
+INICIO 02-pr31-canhoes-198-partida-05 2026-12-22T04:40:44.6233294-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-05-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-05-20261222-040550-252.node.err.log
+FIM 02-pr31-canhoes-198-partida-05 2026-12-22T04:41:41.9554100-03:00
+INICIO 02-pr31-canhoes-198-partida-06 2026-12-22T04:41:41.9607296-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-06-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-06-20261222-040550-252.node.err.log
+FIM 02-pr31-canhoes-198-partida-06 2026-12-22T04:42:39.0588056-03:00
+INICIO 02-pr31-canhoes-198-partida-07 2026-12-22T04:42:39.0640137-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-07-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\02-pr31-canhoes-198-partida-07-20261222-040550-252.node.err.log
+FIM 02-pr31-canhoes-198-partida-07 2026-12-22T04:43:17.8738350-03:00
+[aud/arc-ganhos 7ba58977] Registra etapa 2 da bateria do arc
+ 116 files changed, 16598 insertions(+)
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-01.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-01.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-01.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-02.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-02.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-02.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-03.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-03.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-03.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-04.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-04.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-04.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-05.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-05.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-05.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-06.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-06.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-06.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-07.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-07.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-canhoes-198-partida-07.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-01.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-01.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-01.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-02.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-02.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-02.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-03.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-03.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-03.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-04.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-04.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-04.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-05.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-05.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-05.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-06.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-06.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-06.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-07.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-07.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-07.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-08.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-08.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-08.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-09.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-09.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-09.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-10.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-10.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-10.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-11.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-11.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-11.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-12.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-12.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-12.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-13.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-13.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-13.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-14.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-14.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-14.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-15.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-15.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-cima4-ganho-15.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-01.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-01.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-01.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-02.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-02.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-02.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-03.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-03.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-03.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-04.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-04.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-04.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-05.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-05.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-05.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-06.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-06.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-06.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-07.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-07.node.err.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-monitoramento/02-pr31-tudo-caro-partida-07.node.out.log
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-canhoes-198-partida-01.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-canhoes-198-partida-02.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-canhoes-198-partida-03.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-canhoes-198-partida-04.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-canhoes-198-partida-05.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-canhoes-198-partida-06.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-canhoes-198-partida-07.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-01.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-02.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-03.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-04.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-05.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-06.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-07.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-08.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-09.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-10.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-11.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-12.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-13.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-14.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-cima4-ganho-15.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-tudo-caro-partida-01.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-tudo-caro-partida-02.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-tudo-caro-partida-03.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-tudo-caro-partida-04.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-tudo-caro-partida-05.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-tudo-caro-partida-06.jsonl
+ create mode 100644 bancada/arc-2112/pr31/bateria-unidades/02-pr31-tudo-caro-partida-07.jsonl
+ETAPA 3
+INICIO 03-f142-tudo-caro-1-gpu-01 2026-12-22T04:43:18.6718974-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-01-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-01-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-1-gpu-01 2026-12-22T04:44:23.6032688-03:00
+INICIO 03-f142-tudo-caro-1-gpu-02 2026-12-22T04:44:23.6085227-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-02-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-02-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-1-gpu-02 2026-12-22T04:45:47.2218230-03:00
+INICIO 03-f142-tudo-caro-1-gpu-03 2026-12-22T04:45:47.2276122-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-03-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-03-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-1-gpu-03 2026-12-22T04:47:11.3224097-03:00
+INICIO 03-f142-tudo-caro-1-gpu-04 2026-12-22T04:47:11.3297439-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-04-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-04-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-1-gpu-04 2026-12-22T04:48:34.4614906-03:00
+INICIO 03-f142-tudo-caro-1-gpu-05 2026-12-22T04:48:34.4681408-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-05-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-05-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-1-gpu-05 2026-12-22T04:49:39.2291795-03:00
+INICIO 03-f142-tudo-caro-1-gpu-06 2026-12-22T04:49:39.2345243-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-06-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-06-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-1-gpu-06 2026-12-22T04:51:01.6338195-03:00
+INICIO 03-f142-tudo-caro-1-gpu-07 2026-12-22T04:51:01.6650443-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-07-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-1-gpu-07-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-1-gpu-07 2026-12-22T04:52:05.6797074-03:00
+INICIO 03-f142-tudo-caro-20-gpu-01 2026-12-22T04:52:05.6856204-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-01-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-01-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-20-gpu-01 2026-12-22T04:53:10.5497260-03:00
+INICIO 03-f142-tudo-caro-20-gpu-02 2026-12-22T04:53:10.5554211-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-02-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-02-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-20-gpu-02 2026-12-22T04:54:16.1654380-03:00
+INICIO 03-f142-tudo-caro-20-gpu-03 2026-12-22T04:54:16.1713840-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-03-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-03-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-20-gpu-03 2026-12-22T04:55:39.6972870-03:00
+INICIO 03-f142-tudo-caro-20-gpu-04 2026-12-22T04:55:39.7022557-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-04-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-04-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-20-gpu-04 2026-12-22T04:57:03.2394253-03:00
+INICIO 03-f142-tudo-caro-20-gpu-05 2026-12-22T04:57:03.2454255-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-05-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-05-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-20-gpu-05 2026-12-22T04:58:26.1741536-03:00
+INICIO 03-f142-tudo-caro-20-gpu-06 2026-12-22T04:58:26.1788596-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-06-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-06-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-20-gpu-06 2026-12-22T04:59:31.7149587-03:00
+INICIO 03-f142-tudo-caro-20-gpu-07 2026-12-22T04:59:31.7204388-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-07-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-tudo-caro-20-gpu-07-20261222-040550-252.node.err.log
+FIM 03-f142-tudo-caro-20-gpu-07 2026-12-22T05:00:37.4519823-03:00
+INICIO 03-f142-cima4-1-gpu-01 2026-12-22T05:00:37.4574623-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-01-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-01-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-1-gpu-01 2026-12-22T05:02:11.4357953-03:00
+INICIO 03-f142-cima4-1-gpu-02 2026-12-22T05:02:11.4406477-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-02-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-02-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-1-gpu-02 2026-12-22T05:03:09.7186163-03:00
+INICIO 03-f142-cima4-1-gpu-03 2026-12-22T05:03:09.7237166-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-03-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-03-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-1-gpu-03 2026-12-22T05:04:44.4960397-03:00
+INICIO 03-f142-cima4-1-gpu-04 2026-12-22T05:04:44.5018119-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-04-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-04-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-1-gpu-04 2026-12-22T05:05:43.4303012-03:00
+INICIO 03-f142-cima4-1-gpu-05 2026-12-22T05:05:43.4365017-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-05-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-05-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-1-gpu-05 2026-12-22T05:06:41.5197862-03:00
+INICIO 03-f142-cima4-1-gpu-06 2026-12-22T05:06:41.5256162-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-06-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-06-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-1-gpu-06 2026-12-22T05:07:58.2656491-03:00
+INICIO 03-f142-cima4-1-gpu-07 2026-12-22T05:07:58.2714387-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-07-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-1-gpu-07-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-1-gpu-07 2026-12-22T05:08:56.3315563-03:00
+INICIO 03-f142-cima4-20-gpu-01 2026-12-22T05:08:56.3362278-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-01-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-01-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-20-gpu-01 2026-12-22T05:09:54.8650031-03:00
+INICIO 03-f142-cima4-20-gpu-02 2026-12-22T05:09:54.8720035-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-02-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-02-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-20-gpu-02 2026-12-22T05:11:11.5943882-03:00
+INICIO 03-f142-cima4-20-gpu-03 2026-12-22T05:11:11.6002308-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-03-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-03-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-20-gpu-03 2026-12-22T05:12:10.3176521-03:00
+INICIO 03-f142-cima4-20-gpu-04 2026-12-22T05:12:10.3243428-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-04-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-04-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-20-gpu-04 2026-12-22T05:13:27.0171175-03:00
+INICIO 03-f142-cima4-20-gpu-05 2026-12-22T05:13:27.0240526-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-05-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-05-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-20-gpu-05 2026-12-22T05:14:28.5009790-03:00
+INICIO 03-f142-cima4-20-gpu-06 2026-12-22T05:14:28.5074603-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-06-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-06-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-20-gpu-06 2026-12-22T05:17:04.9160494-03:00
+INICIO 03-f142-cima4-20-gpu-07 2026-12-22T05:17:04.9229032-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-07-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-cima4-20-gpu-07-20261222-040550-252.node.err.log
+FIM 03-f142-cima4-20-gpu-07 2026-12-22T05:18:03.4000765-03:00
+INICIO 03-f142-canhoes-198-1-gpu-01 2026-12-22T05:18:03.4080413-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-canhoes-198-1-gpu-01-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-canhoes-198-1-gpu-01-20261222-040550-252.node.err.log
+FIM 03-f142-canhoes-198-1-gpu-01 2026-12-22T05:19:55.0115362-03:00
+INICIO 03-f142-canhoes-198-1-gpu-02 2026-12-22T05:19:55.0171340-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-canhoes-198-1-gpu-02-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-canhoes-198-1-gpu-02-20261222-040550-252.node.err.log
+FIM 03-f142-canhoes-198-1-gpu-02 2026-12-22T05:21:40.7424666-03:00
+INICIO 03-f142-canhoes-198-1-gpu-03 2026-12-22T05:21:40.7502485-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-canhoes-198-1-gpu-03-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-canhoes-198-1-gpu-03-20261222-040550-252.node.err.log
+FIM 03-f142-canhoes-198-1-gpu-03 2026-12-22T05:23:27.0996171-03:00
+INICIO 03-f142-canhoes-198-1-gpu-04 2026-12-22T05:23:27.1064835-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-canhoes-198-1-gpu-04-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-canhoes-198-1-gpu-04-20261222-040550-252.node.err.log
+FIM 03-f142-canhoes-198-1-gpu-04 2026-12-22T05:26:12.0196583-03:00
+INICIO 03-f142-canhoes-198-1-gpu-05 2026-12-22T05:26:12.0251460-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-canhoes-198-1-gpu-05-20261222-040550-252.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\03-f142-canhoes-198-1-gpu-05-20261222-040550-252.node.err.log
+[aud/arc-ganhos 91de96bf] Preserva dados parciais da bateria do arc
+ 131 files changed, 21769 insertions(+)
+ create mode 100644 bancada/arc-2112/f142/bateria-incompletos/03-f142-canhoes-198-1-gpu-05-20261222-040550-252.monitor.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-incompletos/03-f142-canhoes-198-1-gpu-05-20261222-040550-252.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-incompletos/03-f142-canhoes-198-1-gpu-05-20261222-040550-252.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-01.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-01.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-01.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-02.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-02.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-02.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-03.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-03.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-03.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-04.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-04.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-canhoes-198-1-gpu-04.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-01.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-01.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-01.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-02.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-02.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-02.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-03.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-03.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-03.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-04.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-04.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-04.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-05.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-05.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-05.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-06.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-06.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-06.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-07.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-07.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-1-gpu-07.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-01.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-01.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-01.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-02.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-02.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-02.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-03.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-03.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-03.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-04.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-04.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-04.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-05.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-05.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-05.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-06.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-06.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-06.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-07.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-07.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-cima4-20-gpu-07.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-01.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-01.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-01.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-02.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-02.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-02.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-03.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-03.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-03.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-04.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-04.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-04.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-05.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-05.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-05.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-06.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-06.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-06.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-07.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-07.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-1-gpu-07.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-01.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-01.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-01.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-02.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-02.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-02.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-03.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-03.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-03.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-04.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-04.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-04.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-05.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-05.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-05.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-06.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-06.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-06.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-07.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-07.node.err.log
+ create mode 100644 bancada/arc-2112/f142/bateria-monitoramento/03-f142-tudo-caro-20-gpu-07.node.out.log
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-canhoes-198-1-gpu-01.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-canhoes-198-1-gpu-02.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-canhoes-198-1-gpu-03.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-canhoes-198-1-gpu-04.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-1-gpu-01.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-1-gpu-02.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-1-gpu-03.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-1-gpu-04.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-1-gpu-05.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-1-gpu-06.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-1-gpu-07.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-20-gpu-01.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-20-gpu-02.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-20-gpu-03.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-20-gpu-04.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-20-gpu-05.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-20-gpu-06.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-cima4-20-gpu-07.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-1-gpu-01.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-1-gpu-02.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-1-gpu-03.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-1-gpu-04.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-1-gpu-05.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-1-gpu-06.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-1-gpu-07.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-20-gpu-01.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-20-gpu-02.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-20-gpu-03.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-20-gpu-04.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-20-gpu-05.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-20-gpu-06.jsonl
+ create mode 100644 bancada/arc-2112/f142/bateria-unidades/03-f142-tudo-caro-20-gpu-07.jsonl

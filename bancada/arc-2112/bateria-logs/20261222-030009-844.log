@@ -1,0 +1,9 @@
+ETAPA 1
+INICIO 01-m139-tudo-caro-sem-worker-01 2026-12-22T03:00:11.3867148-03:00
+LOGS_NODE C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-m139-tudo-caro-sem-worker-01-20261222-030009-844.node.out.log C:\Users\mbenl\AppData\Local\Temp\gude-marc-bateria\01-m139-tudo-caro-sem-worker-01-20261222-030009-844.node.err.log
+[aud/arc-ganhos 16c404e8] Preserva dados parciais da bateria do arc
+ 4 files changed, 2456 insertions(+)
+ create mode 100644 bancada/arc-2112/m139/bateria-incompletos/01-m139-tudo-caro-sem-worker-01-20261222-030009-844.monitor.jsonl
+ create mode 100644 bancada/arc-2112/m139/bateria-incompletos/01-m139-tudo-caro-sem-worker-01-20261222-030009-844.node.err.log
+ create mode 100644 bancada/arc-2112/m139/bateria-incompletos/01-m139-tudo-caro-sem-worker-01-20261222-030009-844.node.out.log
+ create mode 100644 bancada/arc-2112/m139/bateria-incompletos/01-m139-tudo-caro-sem-worker-01.jsonl-20261222-030457-672.jsonl
