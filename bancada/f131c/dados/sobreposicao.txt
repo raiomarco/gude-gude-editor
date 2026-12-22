@@ -1,0 +1,43 @@
+| quadro | hash só da candidata | pixels | também na v2.97, mesmo quadro | também na v2.97, qualquer quadro |
+|---|---|---|---|---|
+| normal 16 | 8a106fd7 | 1758 | 1486 | 1486 |
+| normal 19 | f914798a | 4679 | 2599 | 2634 |
+| normal 21 | 15be0b13 | 1 | 0 | 0 |
+| normal 37 | 0ba43d69 | 2443 | 2353 | 2353 |
+| normal 45 | 2ee19ad5 | 2554 | 404 | 474 |
+| normal 57 | d12f0f6b | 1 | 0 | 1 |
+| normal 62 | 2b401aaf | 1 | 0 | 1 |
+
+Mesma conta para cada variante da v2.97 contra as OUTRAS variantes da v2.97 (controle):
+| quadro | hash | pixels | em outra variante da v2.97 |
+|---|---|---|---|
+| normal 12 | 5ff44d2b | 45 | 19 |
+| normal 12 | 6e9489ed | 1902 | 276 |
+| normal 14 | 15103f57 | 961 | 0 |
+| normal 16 | 6cd87b65 | 2967 | 6 |
+| normal 19 | 53c2f141 | 2746 | 101 |
+| normal 21 | 9466cc5d | 3 | 0 |
+| normal 27 | 936b94ad | 2 | 0 |
+| normal 33 | 8d253bf8 | 2826 | 2702 |
+| normal 33 | d9bdc673 | 4931 | 2731 |
+| normal 35 | b001a1d3 | 1 | 0 |
+| normal 37 | 01a545cc | 5261 | 50 |
+| normal 39 | 5e3c1910 | 3597 | 1930 |
+| normal 39 | 70dd6c6c | 2015 | 1932 |
+| normal 45 | 98d6a80b | 419 | 0 |
+| normal 46 | 1f5d0055 | 2215 | 1093 |
+| normal 46 | a362650a | 1168 | 1093 |
+| normal 51 | bab9c4bb | 1 | 1 |
+| normal 51 | d31c3724 | 2 | 2 |
+| normal 52 | 2cf40021 | 2 | 2 |
+| normal 52 | ff3f3e06 | 1 | 1 |
+| normal 57 | aef9bb54 | 2 | 2 |
+| normal 59 | af7ab67a | 1 | 1 |
+| normal 59 | b140ae2b | 2 | 2 |
+| normal 62 | 33534cb4 | 2 | 2 |
+| normal 63 | 2240fd20 | 1 | 1 |
+| normal 63 | d46f31b9 | 2 | 2 |
+| normal 70 | 5afd9cb4 | 2443 | 2 |
+| normal 70 | 6e8157bd | 1048 | 1044 |
+| normal 70 | f6c72d45 | 1044 | 1044 |
+| queda 12 | 0bfc4ea1 | 366 | 261 |

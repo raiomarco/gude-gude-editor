@@ -1,0 +1,137 @@
+repetições: 253; válidas: 253; (i) 127, (ii) 126
+primeira 2026-12-21T23:35:14-03:00, última 2026-12-22T04:19:46-03:00; carga 22.0 a 102.1
+estados distintos: [('normal', 'bc2d8649', '555f1997', 76), ('queda', 'c2898b28', '555f1997', 13)]
+
+## páginas com variante: qualquer quadro
+| condição | posição | lado | páginas | com variante | taxa |
+|---|---|---|---|---|---|
+| (i) | 1 | v2.97 | 127 | 5 | 3.9% |
+| (i) | 2 | v2.97 | 127 | 9 | 7.1% |
+| (i) | 3 | candidata | 127 | 6 | 4.7% |
+| (ii) | 1 | v2.97 | 126 | 6 | 4.8% |
+| (ii) | 2 | v2.97 | 126 | 6 | 4.8% |
+| (ii) | 3 | v2.97 | 126 | 6 | 4.8% |
+candidata x v2.97 (todas as páginas): 6/127 x 32/632, p = 1.000
+posição 3: candidata (i) x v2.97 (ii): 6/127 x 6/126, p = 1.000
+posições 1 e 2: (i) x (ii): 14/254 x 12/252, p = 0.841
+
+## páginas com variante: normal (76 quadros)
+| condição | posição | lado | páginas | com variante | taxa |
+|---|---|---|---|---|---|
+| (i) | 1 | v2.97 | 127 | 5 | 3.9% |
+| (i) | 2 | v2.97 | 127 | 8 | 6.3% |
+| (i) | 3 | candidata | 127 | 6 | 4.7% |
+| (ii) | 1 | v2.97 | 126 | 5 | 4.0% |
+| (ii) | 2 | v2.97 | 126 | 6 | 4.8% |
+| (ii) | 3 | v2.97 | 126 | 6 | 4.8% |
+candidata x v2.97 (todas as páginas): 6/127 x 30/632, p = 1.000
+posição 3: candidata (i) x v2.97 (ii): 6/127 x 6/126, p = 1.000
+posições 1 e 2: (i) x (ii): 13/254 x 11/252, p = 0.835
+
+## páginas com variante: queda (índices 0 a 12)
+| condição | posição | lado | páginas | com variante | taxa |
+|---|---|---|---|---|---|
+| (i) | 1 | v2.97 | 127 | 0 | 0.0% |
+| (i) | 2 | v2.97 | 127 | 1 | 0.8% |
+| (i) | 3 | candidata | 127 | 0 | 0.0% |
+| (ii) | 1 | v2.97 | 126 | 1 | 0.8% |
+| (ii) | 2 | v2.97 | 126 | 0 | 0.0% |
+| (ii) | 3 | v2.97 | 126 | 0 | 0.0% |
+candidata x v2.97 (todas as páginas): 0/127 x 2/632, p = 1.000
+posição 3: candidata (i) x v2.97 (ii): 0/127 x 0/126, p = 1.000
+posições 1 e 2: (i) x (ii): 1/254 x 1/252, p = 1.000
+
+## páginas com variante: queda, quadro 10
+| condição | posição | lado | páginas | com variante | taxa |
+|---|---|---|---|---|---|
+| (i) | 1 | v2.97 | 127 | 0 | 0.0% |
+| (i) | 2 | v2.97 | 127 | 0 | 0.0% |
+| (i) | 3 | candidata | 127 | 0 | 0.0% |
+| (ii) | 1 | v2.97 | 126 | 0 | 0.0% |
+| (ii) | 2 | v2.97 | 126 | 0 | 0.0% |
+| (ii) | 3 | v2.97 | 126 | 0 | 0.0% |
+candidata x v2.97 (todas as páginas): 0/127 x 0/632, p = 1.000
+posição 3: candidata (i) x v2.97 (ii): 0/127 x 0/126, p = 1.000
+posições 1 e 2: (i) x (ii): 0/254 x 0/252, p = 1.000
+
+## variantes por caso, quadro e hash
+normal 12 5ff44d2b {'(ii) p3 v2.97': 1}
+normal 12 6e9489ed {'(ii) p2 v2.97': 1}
+normal 14 15103f57 {'(ii) p2 v2.97': 1}
+normal 16 6cd87b65 {'(i) p2 v2.97': 1}
+normal 16 8a106fd7 {'(i) p3 candidata': 1}
+normal 19 53c2f141 {'(i) p2 v2.97': 1}
+normal 19 f914798a {'(i) p3 candidata': 1}
+normal 21 15be0b13 {'(i) p3 candidata': 1}
+normal 21 9466cc5d {'(i) p1 v2.97': 1}
+normal 27 936b94ad {'(ii) p2 v2.97': 1}
+normal 33 8d253bf8 {'(i) p2 v2.97': 1}
+normal 33 d9bdc673 {'(i) p1 v2.97': 1}
+normal 35 b001a1d3 {'(i) p1 v2.97': 1, '(i) p2 v2.97': 1}
+normal 37 01a545cc {'(i) p2 v2.97': 1}
+normal 37 0ba43d69 {'(i) p3 candidata': 1}
+normal 39 5e3c1910 {'(ii) p3 v2.97': 1}
+normal 39 70dd6c6c {'(ii) p2 v2.97': 1}
+normal 45 2ee19ad5 {'(i) p3 candidata': 1}
+normal 45 98d6a80b {'(i) p1 v2.97': 1}
+normal 46 1f5d0055 {'(i) p2 v2.97': 1}
+normal 46 a362650a {'(i) p1 v2.97': 1}
+normal 51 bab9c4bb {'(ii) p1 v2.97': 1}
+normal 51 d31c3724 {'(ii) p3 v2.97': 1}
+normal 52 2cf40021 {'(ii) p1 v2.97': 1}
+normal 52 ff3f3e06 {'(ii) p3 v2.97': 1}
+normal 57 aef9bb54 {'(i) p1 v2.97': 1}
+normal 57 d12f0f6b {'(i) p3 candidata': 1}
+normal 59 af7ab67a {'(ii) p1 v2.97': 1}
+normal 59 b140ae2b {'(ii) p2 v2.97': 1}
+normal 62 2b401aaf {'(i) p3 candidata': 1}
+normal 62 33534cb4 {'(i) p2 v2.97': 1}
+normal 63 2240fd20 {'(ii) p2 v2.97': 1}
+normal 63 d46f31b9 {'(ii) p1 v2.97': 1}
+normal 70 5afd9cb4 {'(ii) p3 v2.97': 1, '(i) p2 v2.97': 1}
+normal 70 6e8157bd {'(ii) p3 v2.97': 1}
+normal 70 f6c72d45 {'(ii) p1 v2.97': 1}
+queda 12 0bfc4ea1 {'(i) p2 v2.97': 1, '(ii) p1 v2.97': 1}
+aad3b9de saiu 0 vez(es)
+0708de4b saiu 0 vez(es)
+
+## pixels contra o quadro comum
+| caso | quadro | hash | pixels | caixa x0,y0 a x1,y1 | maior diferença R,G,B,A | média do máximo por pixel |
+|---|---|---|---|---|---|---|
+| normal | 12 | 5ff44d2b | 45 | 0,0 a 795,719 | 1,1,1,0 | 1.0 |
+| normal | 12 | 6e9489ed | 1902 | 0,0 a 1057,719 | 2,2,2,0 | 1.0 |
+| normal | 14 | 15103f57 | 961 | 0,294 a 1008,719 | 1,2,1,0 | 1.0 |
+| normal | 16 | 6cd87b65 | 2967 | 0,0 a 996,719 | 2,2,2,0 | 1.0 |
+| normal | 16 | 8a106fd7 | 1758 | 0,0 a 996,719 | 2,2,2,0 | 1.0 |
+| normal | 19 | 53c2f141 | 2746 | 10,0 a 941,719 | 2,2,2,0 | 1.0 |
+| normal | 19 | f914798a | 4679 | 10,0 a 941,719 | 2,3,2,0 | 1.0 |
+| normal | 21 | 15be0b13 | 1 | 764,664 a 764,664 | 1,0,0,0 | 1.0 |
+| normal | 21 | 9466cc5d | 3 | 808,49 a 810,51 | 19,18,16,0 | 8.0 |
+| normal | 27 | 936b94ad | 2 | 151,353 a 744,614 | 1,1,0,0 | 1.0 |
+| normal | 33 | 8d253bf8 | 2826 | 27,7 a 927,719 | 5,7,8,0 | 1.0 |
+| normal | 33 | d9bdc673 | 4931 | 27,6 a 927,719 | 2,2,2,0 | 1.0 |
+| normal | 35 | b001a1d3 | 1 | 895,363 a 895,363 | 1,0,1,0 | 1.0 |
+| normal | 37 | 01a545cc | 5261 | 0,0 a 947,719 | 2,2,2,0 | 1.0 |
+| normal | 37 | 0ba43d69 | 2443 | 0,0 a 947,719 | 2,2,2,0 | 1.0 |
+| normal | 39 | 5e3c1910 | 3597 | 0,0 a 974,719 | 3,2,2,0 | 1.0 |
+| normal | 39 | 70dd6c6c | 2015 | 0,0 a 974,719 | 3,2,2,0 | 1.0 |
+| normal | 45 | 2ee19ad5 | 2554 | 0,284 a 1064,719 | 2,2,3,0 | 1.0 |
+| normal | 45 | 98d6a80b | 419 | 0,286 a 1064,719 | 2,2,1,0 | 1.0 |
+| normal | 46 | 1f5d0055 | 2215 | 786,280 a 1087,719 | 2,2,2,0 | 1.0 |
+| normal | 46 | a362650a | 1168 | 786,280 a 1087,719 | 1,1,1,0 | 1.0 |
+| normal | 51 | bab9c4bb | 1 | 1073,372 a 1073,372 | 0,1,0,0 | 1.0 |
+| normal | 51 | d31c3724 | 2 | 1041,294 a 1166,349 | 2,1,0,0 | 1.5 |
+| normal | 52 | 2cf40021 | 2 | 1041,294 a 1166,349 | 2,1,0,0 | 1.5 |
+| normal | 52 | ff3f3e06 | 1 | 1073,372 a 1073,372 | 0,1,0,0 | 1.0 |
+| normal | 57 | aef9bb54 | 2 | 1041,294 a 1166,349 | 2,1,0,0 | 1.5 |
+| normal | 57 | d12f0f6b | 1 | 1073,372 a 1073,372 | 0,1,0,0 | 1.0 |
+| normal | 59 | af7ab67a | 1 | 1073,372 a 1073,372 | 0,1,0,0 | 1.0 |
+| normal | 59 | b140ae2b | 2 | 1041,294 a 1166,349 | 2,1,0,0 | 1.5 |
+| normal | 62 | 2b401aaf | 1 | 1073,372 a 1073,372 | 0,1,0,0 | 1.0 |
+| normal | 62 | 33534cb4 | 2 | 1041,294 a 1166,349 | 2,1,0,0 | 1.5 |
+| normal | 63 | 2240fd20 | 1 | 1073,372 a 1073,372 | 0,1,0,0 | 1.0 |
+| normal | 63 | d46f31b9 | 2 | 1041,294 a 1166,349 | 2,1,0,0 | 1.5 |
+| normal | 70 | 5afd9cb4 | 2443 | 123,214 a 1152,540 | 2,2,2,0 | 1.0 |
+| normal | 70 | 6e8157bd | 1048 | 123,220 a 1153,540 | 1,2,2,0 | 1.0 |
+| normal | 70 | f6c72d45 | 1044 | 123,220 a 1153,540 | 1,2,2,0 | 1.0 |
+| queda | 12 | 0bfc4ea1 | 366 | 0,0 a 1057,719 | 2,1,1,0 | 1.0 |
