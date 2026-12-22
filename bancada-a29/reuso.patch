@@ -1,0 +1,68 @@
+--- int/blocos.js	2026-12-21 19:30:00.000000000 -0300
++++ cand2/blocos.js	2026-12-21 23:10:36.984926366 -0300
+@@ -880,7 +880,14 @@
+ // ao soltar, ele monta de novo completo. Física, 3D e corrida: sempre completo.
+ // campo: o tamanho máximo da pista (px; o editor e a leitura dos códigos usam
+ // TAMANHO_DO_CAMPO — 02/12, pedido do usuário). Sem ele (as oficiais), não confere.
+-export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true, ate = null } = {}) {
++// (arrasto no editor) As peças de um bloco que não mudou de lugar, de giro nem de
++// geometria são as mesmas do quadro anterior. Só na montagem rápida (lados: false).
++const pecasGuardadas = new WeakMap();
++const LISTAS_DA_PECA = ["zonas", "pisos", "paredes", "postes", "obstaculos", "turbos", "bumpers", "caixas", "rotores", "canhoes", "funis"];
++const DONOS_DA_PECA = [["pisos", "blocoDoPiso"], ["paredes", "blocoDaParede"], ["postes", "blocoDoPoste"], ["obstaculos", "blocoDoObstaculo"]];
++const pecaSemEstado = (b, g) => !ehComeco(b.tipo) && !BLOCOS[b.tipo].final && !g.arco && !g.portal && !(g.saidasDePortal || []).length && !(g.botoes || []).length && !(g.portas || []).length;
++export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true, ate = null, reuso = false } = {}) {
++  reuso = reuso && !lados && ate === null;
+   const erros = [], avisos = [];
+   let blocos = Array.isArray(definicao && definicao.blocos) ? definicao.blocos.filter((b) => b && typeof b === "object") : [];
+   for (const b of blocos) if (!BLOCOS[b.tipo]) erros.push({ texto: `Bloco desconhecido: ${b.tipo}.`, bloco: b.id });
+@@ -932,6 +939,20 @@
+     let g;
+     try { g = geometriaDoBloco(b.tipo, b.params, quantas, larguraQueChega.get(b.id), sQueChega.get(b.id), passaDe(b), sInteiro); } catch (erro) { erros.push({ texto: `Não consegui montar ${nomeDoBloco(b.tipo)}.`, bloco: b.id }); continue; }
+     const T = transformacao(b), P = T.ponto, D = T.dir;
++    const guardada = reuso ? pecasGuardadas.get(b) : undefined;
++    if (guardada && guardada.g === g && guardada.id === b.id && guardada.tipo === b.tipo && Object.is(guardada.x, T.x) && Object.is(guardada.y, T.y) && Object.is(guardada.angulo, T.angulo)) {
++      const z0 = pista.zonas.length;
++      for (const k of LISTAS_DA_PECA) { const de = guardada.listas[k], para = pista[k]; for (let i = 0; i < de.length; i++) para.push(de[i]); }
++      for (const [k, dono] of DONOS_DA_PECA) { const n = guardada.listas[k].length, para = pista[dono]; for (let i = 0; i < n; i++) para.push(b.id); }
++      const c = conexoes.get(b.id) || conexoesDoBloco(b, quantas);
++      const registro = { id: b.id, tipo: b.tipo, zonas: [z0, pista.zonas.length], formas: guardada.formas, caixa: guardada.caixa,
++                         entradas: c.entradas, saidas: c.saidas, entrada: c.entrada, saida: c.saida, caminho: guardada.caminho,
++                         inicio: c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 }, fim: c.saida || c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 } };
++      pista.blocos.push(registro);
++      info.set(b.id, registro);
++      continue;
++    }
++    const marcas = reuso && pecaSemEstado(b, g) ? LISTAS_DA_PECA.map((k) => pista[k].length) : null;
+     const z0 = pista.zonas.length, formas = [];
+     for (const z of g.zonas) {
+       const zona = { ...z, poligono: z.poligono.map(P), bloco: b.id };   // (bloco: a QUEDA DE BLOCOS desliga a zona junto)
+@@ -986,6 +1007,8 @@
+                        inicio: c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 }, fim: c.saida || c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 } };
+     pista.blocos.push(registro);
+     info.set(b.id, registro);
++    if (marcas) pecasGuardadas.set(b, { g, id: b.id, tipo: b.tipo, x: T.x, y: T.y, angulo: T.angulo, formas, caixa: registro.caixa, caminho: registro.caminho,
++                                        listas: Object.fromEntries(LISTAS_DA_PECA.map((k, i) => [k, pista[k].slice(marcas[i])])) });
+   }
+   // PORTAL: cada Azul vai para o Rosa do mesmo canal (sem Rosa = erro: a
+   // bolinha não teria para onde ir); Rosa sem Azul = aviso. O Rosa tem a
+@@ -1065,8 +1088,17 @@
+       return false;
+     });
+   }
+-  const pontos = pista.blocos.flatMap((b) => b.formas.flat()).concat(pista.paredes.flatMap(([a, b, c, d]) => [[a, b], [c, d]]));
+-  pista.caixa = pontos.length ? caixaDe(pontos) : { x1: -500, y1: -300, x2: 500, y2: 300 };
++  // (a caixa de tudo sem juntar os pontos numa lista: a de cada bloco já está pronta)
++  {
++    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity, algum = pista.paredes.length > 0;
++    for (const r of pista.blocos) {
++      if (!algum) algum = r.formas.some((f) => f.length > 0);
++      const c = r.caixa;
++      x1 = Math.min(x1, c.x1); y1 = Math.min(y1, c.y1); x2 = Math.max(x2, c.x2); y2 = Math.max(y2, c.y2);
++    }
++    for (const [a, b, c, d] of pista.paredes) { x1 = Math.min(x1, a, c); y1 = Math.min(y1, b, d); x2 = Math.max(x2, a, c); y2 = Math.max(y2, b, d); }
++    pista.caixa = algum ? { x1, y1, x2, y2 } : { x1: -500, y1: -300, x2: 500, y2: 300 };
++  }
+   if (campo && (pista.caixa.x2 - pista.caixa.x1 > campo || pista.caixa.y2 - pista.caixa.y1 > campo)) {
+     const f = (v) => Math.round(v).toLocaleString("pt-BR");
+     erros.push({ texto: `A pista passou do tamanho do campo (${f(campo)} × ${f(campo)}): ela tem ${f(pista.caixa.x2 - pista.caixa.x1)} × ${f(pista.caixa.y2 - pista.caixa.y1)}.`, campo: true });
