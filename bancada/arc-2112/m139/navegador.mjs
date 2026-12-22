@@ -83,13 +83,13 @@ assert(
 );
 
 function gitRev(ref) {
-  return execFileSync("git", ["rev-parse", ref], { encoding: "utf8" }).trim();
+  return execFileSync("git", ["rev-parse", ref], { encoding: "utf8", windowsHide: true }).trim();
 }
 function gitMergeTree(a, b) {
-  return execFileSync("git", ["merge-tree", "--write-tree", a, b], { encoding: "utf8" }).trim().split(/\s+/)[0];
+  return execFileSync("git", ["merge-tree", "--write-tree", a, b], { encoding: "utf8", windowsHide: true }).trim().split(/\s+/)[0];
 }
 function commitSintetico(tree, p1, p2) {
-  return execFileSync("git", ["commit-tree", tree, "-p", p1, "-p", p2, "-m", "temp-merge"], { encoding: "utf8" }).trim();
+  return execFileSync("git", ["commit-tree", tree, "-p", p1, "-p", p2, "-m", "temp-merge"], { encoding: "utf8", windowsHide: true }).trim();
 }
 function empilharPrs(baseCommit, refs) {
   let atual = baseCommit;
@@ -211,6 +211,7 @@ function criarServidorGit() {
       try {
         let buf = execFileSync("git", ["show", chave], {
           maxBuffer: 32 * 1024 * 1024,
+          windowsHide: true,
           stdio: ["ignore", "pipe", "ignore"],
         });
         if (rel === "editor.js" || rel === "externo.js") {
@@ -326,6 +327,7 @@ async function comPaginaPronta(perfil, porta, rota, usarWorker, congelarRaf, dpr
     let carregou = false;
     try {
       const pag = await prepararPagina(sessao.browser, porta, rota, usarWorker, congelarRaf, dpr);
+      execFileSync("pwsh", ["-NoProfile", "-NonInteractive", "-File", fileURLToPath(new URL("./verificar-processos.ps1", import.meta.url)), "-Raiz", String(process.pid)], { windowsHide: true, stdio: "inherit" });
       carregou = true;
       return await fn(sessao, pag);
     } catch (e) {

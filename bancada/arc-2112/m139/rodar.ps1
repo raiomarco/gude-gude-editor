@@ -1,5 +1,7 @@
 param([string]$Serie = 'ensaio', [int]$Trios = 1)
 $ErrorActionPreference = 'Stop'
+$dir = Split-Path -Parent $MyInvocation.MyCommand.Path
+trap { [Console]::Error.WriteLine($_.ToString()); [IO.File]::WriteAllText((Join-Path $dir "$Serie.FIM"),"ERRO: $_"); exit 1 }
 $p = Get-Process -Id $PID; $p.PriorityClass = 'BelowNormal'; $p.ProcessorAffinity = [intptr]0xffffff
 Add-Type @'
 using System;
@@ -22,7 +24,6 @@ public static class ArcJob {
 }
 '@
 [ArcJob]::Aplicar()
-$dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $raiz = Resolve-Path (Join-Path $dir '../../..')
 Set-Location $raiz
 $env:PLAYWRIGHT_CORE = 'C:\Users\mbenl\AppData\Local\npm-cache\_npx\9833c18b2d85bc59\node_modules\playwright-core\index.mjs'

@@ -1,0 +1,12 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:50486/A2/blocos.js
+    at abrirLado (C:\Users\mbenl\AppData\Local\Temp\gude-marc-auditoria\bancada\arc-2112\pr33\medir-ganho.mjs:57:16)
+    at async file:///C:/Users/mbenl/AppData/Local/Temp/gude-marc-auditoria/bancada/arc-2112/pr33/medir-ganho.mjs:284:22 {
+  log: []
+}
+
+Node.js v26.12.1
+Node terminou com c¢digo 1

@@ -1,0 +1,26 @@
+Get-Counter: C:\Users\mbenl\AppData\Local\Temp\gude-marc-auditoria\bancada\arc-2112\m139\ambiente.ps1:59
+Line |
+  59 |    $gpu = Get-Counter '\GPU Engine(*)\Utilization Percentage' -SampleI .
+     |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Os dados em uma das amostras do contador de desempenho n∆o s∆o v†lidos. Exiba a propriedade Status de cada
+     | objeto PerformanceCounterSample para verificar se ela contÇm dados v†lidos.
+node:internal/errors:999
+  const err = new Error(message);
+              ^
+
+Error: Command failed: pwsh -NoProfile -NonInteractive -File C:\Users\mbenl\AppData\Local\Temp\gude-marc-auditoria\bancada\arc-2112\m139\ambiente.ps1 -Raiz 92772
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at checkExecSyncError (node:child_process:990:11)
+    at execFileSync (node:child_process:1026:15)
+    at file:///C:/Users/mbenl/AppData/Local/Temp/gude-marc-auditoria/bancada/arc-2112/pr33/medir-ganho.mjs:277:30 {
+  status: 1,
+  signal: null,
+  output: [ null, '', null ],
+  pid: 82872,
+  stdout: '',
+  stderr: null
+}
+
+Node.js v26.12.1
+Node terminou com c¢digo 1
