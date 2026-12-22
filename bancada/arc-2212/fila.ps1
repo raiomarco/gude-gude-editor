@@ -2,19 +2,20 @@
 #   pwsh -NoProfile -File bancada/arc-2212/fila.ps1 -Iniciar     lança fora da árvore do T3 (WMI); repetir retoma
 #   pwsh -NoProfile -File bancada/arc-2212/fila.ps1 -Verificar   confere plano, SHAs e o Job Object, sem medir
 # Se uma série falhar, a próxima continua. Commit local a cada série. Resultado em fila.FIM.
-param([switch]$Iniciar,[switch]$Verificar,
+#   pwsh -NoProfile -File bancada/arc-2212/fila.ps1 -Ensaio -Iniciar   1 bloco de cada PR novo, só para ver funcionar
+param([switch]$Iniciar,[switch]$Verificar,[switch]$Ensaio,
  [string]$Abertura='2026-12-23T02:00:00-03:00',[string]$Fim='2026-12-23T04:55:00-03:00',[int]$TetoPr33=90)
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $dir=$PSScriptRoot; $antigo=Join-Path $dir '../arc-2112'; $raiz=(Resolve-Path (Join-Path $dir '../..')).Path
-$base=Join-Path $dir $(if($Verificar){'fila-verificacao'}else{'fila'})
+$base=Join-Path $dir $(if($Verificar){'fila-verificacao'}elseif($Ensaio){'fila-ensaio'}else{'fila'})
 $abre=[DateTimeOffset]::Parse($Abertura); $fecha=[DateTimeOffset]::Parse($Fim)
 if($Iniciar){
- if(-not $Verificar -and ([DateTimeOffset]::Now -lt $abre -or [DateTimeOffset]::Now -ge $fecha)){throw "Fora da janela: $Abertura a $Fim."}
+ if(-not $Verificar -and -not $Ensaio -and ([DateTimeOffset]::Now -lt $abre -or [DateTimeOffset]::Now -ge $fecha)){throw "Fora da janela: $Abertura a $Fim."}
  $vivos=@(Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.Name -in 'node.exe','pwsh.exe' -and $_.CommandLine -match 'medir-1bloco\.mjs|arc-2212[\\/](fila|rodar)\.ps1' -and $_.CommandLine -notmatch '-Iniciar' })
  if($vivos.Count){throw "Já há medição desta bancada viva: $($vivos.ProcessId -join ', ')"}
  if(Test-Path -LiteralPath "$base.FIM"){Remove-Item -LiteralPath "$base.FIM"}
- $extra=if($Verificar){' -Verificar'}else{''}
+ $extra=if($Verificar){' -Verificar'}elseif($Ensaio){' -Ensaio'}else{''}
  $linha="cmd.exe /d /s /c `"pwsh -NoProfile -NonInteractive -File `"$PSCommandPath`" -Abertura $Abertura -Fim $Fim -TetoPr33 $TetoPr33$extra >> `"$base.log`" 2>> `"$base.erros.log`"`""
  $oculto=New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{ShowWindow=[uint16]0}
  $r=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=$linha;CurrentDirectory=$dir;ProcessStartupInformation=$oculto}
@@ -43,6 +44,7 @@ public static class ArcFila {
  public static void Por(IntPtr h,IntPtr p){ if(!AssignProcessToJobObject(h,p)) throw new Win32Exception(); }
  // {tudo, uso, uso deste job}, em unidades de 100 ns
  public static long[] Cpu(IntPtr h){ long i,k,u; Conta c; if(!GetSystemTimes(out i,out k,out u)) throw new Win32Exception(); if(!QueryInformationJobObject(h,1,out c,(uint)Marshal.SizeOf<Conta>(),IntPtr.Zero)) throw new Win32Exception(); return new long[]{k+u,k+u-i,c.User+c.Kernel}; }
+ public static uint Ativos(IntPtr h){ Conta c; if(!QueryInformationJobObject(h,1,out c,(uint)Marshal.SizeOf<Conta>(),IntPtr.Zero)) throw new Win32Exception(); return c.Active; }
  public static void Encerrar(IntPtr h){ TerminateJobObject(h,1); CloseHandle(h); }
 }
 '@
@@ -62,7 +64,10 @@ function Invoke-Filho([string]$Exe,[string[]]$Lista,[DateTimeOffset]$Limite,[str
    if([DateTimeOffset]::Now -ge $Limite){$codigo=-1;break}
   } while(-not $f.WaitForExit(1000))
   $amostras.Add(@([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())+[ArcFila]::Cpu($job))
-  if($null -eq $codigo){$codigo=$f.ExitCode}
+  if($null -eq $codigo){
+   $codigo=$f.ExitCode; $k=0; while([ArcFila]::Ativos($job) -and $k++ -lt 20){Start-Sleep -Milliseconds 100}
+   $script:sobras=[ArcFila]::Ativos($job); if($sobras){Write-Linha "AVISO: $sobras processo(s) sobraram depois do node e foram encerrados"}
+  }
  } finally {
   [ArcFila]::Encerrar($job)   # (só o que este filho abriu)
   if($to){[void][Threading.Tasks.Task]::WaitAll(@($to,$te),5000)}
@@ -160,6 +165,32 @@ try {
   Write-Linha "filho: código $($r.Codigo) (esperado 3); corte: código $($c.Codigo) (esperado -1); neto vivo: $([bool](Get-Process -Id $neto -ErrorAction SilentlyContinue)) (esperado False); terceiros: $t%"
   if($r.Codigo -ne 3 -or $c.Codigo -ne -1 -or (Get-Process -Id $neto -ErrorAction SilentlyContinue)){throw 'Autoteste do executor falhou.'}
   $resumo.Add('VERIFICADO')
+ } elseif($Ensaio) {
+  # Só funcionamento: não exige o limite de carga, grava em ensaio-blocos/, fora da fila e do resumo
+  $limite=[DateTimeOffset]::Now.AddMinutes(20); $env:ARC_ENSAIO='1'; $pasta=Join-Path $dir 'ensaio-blocos'; New-Item -ItemType Directory -Force $pasta | Out-Null
+  foreach($s in $fila | Where-Object tipo -eq 'bloco'){
+   $nome="ensaio-$($s.serie)-$([DateTime]::Now.ToString('HHmmss'))"; $arq=Join-Path $pasta "$nome.jsonl"; $reg=Join-Path $env:TEMP $nome
+   while($true){
+    if([DateTimeOffset]::Now -ge $limite){throw 'Ensaio: a CPU ficou acima de 75% ou havia jogo por 20 min.'}
+    $q=[ArcFila]::Criar(); $a=[ArcFila]::Cpu($q); Start-Sleep 5; $b=[ArcFila]::Cpu($q); [ArcFila]::Encerrar($q); $cpu=100*($b[2]-$a[2])/($b[1]-$a[1])
+    if($cpu -gt 75){Write-Linha "espera: CPU em $([int]$cpu)%"; Start-Sleep 10; continue}
+    Write-Linha "ENSAIO $($s.serie), CPU em $([int]$cpu)%"
+    $r=Invoke-Filho 'node' @("$dir/bloco.mjs",$s.pr,$arq,'1',$s.base,$s.candidata,$s.pista) $limite $reg
+    if(Test-Path -LiteralPath $env:ARC_MOTIVO){Remove-Item -LiteralPath $env:ARC_MOTIVO; if(Test-Path -LiteralPath $arq){Move-Item -LiteralPath $arq "$arq.jogo"}; Write-Linha 'espera: jogo aberto'; Start-Sleep 60; continue}
+    break
+   }
+   if($r.Codigo -ne 0){Get-Content -LiteralPath "$reg.err.log" -Tail 12 | ForEach-Object {[Console]::Error.WriteLine($_)}; $falhou=$true; $resumo.Add("$($s.serie): FALHOU, código $($r.Codigo)"); continue}
+   & node "$dir/unidade.mjs" validar $arq 1; $ok=$LASTEXITCODE -eq 0
+   $t=@(Get-Content -LiteralPath $arq | ForEach-Object {$_|ConvertFrom-Json} | Where-Object tipo -eq 'tomada'); $prova=if($s.pr -eq 'pr35'){'editor.js'}else{'codigo.js'}
+   foreach($x in $t){ $ref=if($x.lado -eq 'A'){$s.base}else{$s.candidata}; $blob=(& git rev-parse "${ref}:$prova"); $certo=$x.sha -eq $ref -and $x.fontes.$prova -eq $blob; if(-not $certo){$ok=$false}
+    Write-Linha "  $($x.posicao)ª $($x.tomada) sha=$($x.sha) $prova=$("$($x.fontes.$prova)".Substring(0,8)) certo=$certo tempos=$(@($x.res.PSObject.Properties).Count) chrome=$($x.chrome) canvas=$($x.canvas) placa=$($x.renderer) cpu=$($x.cpuTotalPct)" }
+   if(@($t | Where-Object lado -eq 'A')[0].fontes.$prova -eq @($t | Where-Object lado -eq 'B')[0].fontes.$prova){$ok=$false}
+   & node "$dir/unidade.mjs" marcar $arq ensaio
+   $vaos=for($k=1;$k -lt $t.Count;$k++){[Math]::Round(((Get-Instante $t[$k].hora)-(Get-Instante $t[$k-1].fimMedida))/1000,1)}
+   $seg=[int](($r.Amostras[-1][0]-$r.Amostras[0][0])/1000); if($sobras){$ok=$false}; if(-not $ok){$falhou=$true}
+   $resumo.Add("$($s.serie): $(if($ok){'FUNCIONOU'}else{'PROBLEMA'}); $seg s; processos que sobraram: $sobras; vãos entre tomadas: $($vaos -join ', ') s")
+  }
+  Save-Marco 'Registra o ensaio de funcionamento dos blocos com o Chrome'
  } else {
   $agora=[DateTimeOffset]::Now
   if($agora -lt $abre -or $agora -ge $fecha){throw "Fora da janela: $Abertura a $Fim."}
@@ -189,4 +220,4 @@ try {
  }
 } catch { $falhou=$true; $resumo.Add("ERRO: $_"); [Console]::Error.WriteLine("$_") }
 [IO.File]::WriteAllText("$base.FIM","$(if($falhou){'COM FALHA'}else{'OK'})`n$($resumo -join "`n")`n")
-Save-Marco 'Fecha a fila da janela da madrugada'
+Save-Marco $(if($Ensaio){'Fecha o ensaio de funcionamento'}else{'Fecha a fila da janela da madrugada'})

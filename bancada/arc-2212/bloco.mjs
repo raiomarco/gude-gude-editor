@@ -17,7 +17,13 @@ assert(["pr34", "pr35"].includes(pr) && pista, "Uso: node bloco.mjs <pr34|pr35> 
 const bloco = Number(blocoArg), refs = { A: base, B: candidata }, antigo = new URL("../arc-2112/", import.meta.url);
 const gravar = (o) => appendFileSync(saida, JSON.stringify(o) + "\n");
 const ps1 = (nome) => execFileSync("pwsh", ["-NoProfile", "-NonInteractive", "-File", fileURLToPath(new URL(`m139/${nome}`, antigo)), "-Raiz", String(process.pid)], { encoding: "utf8", windowsHide: true, stdio: ["ignore", "pipe", "inherit"] });
-const doGit = (ref, nome) => execFileSync("git", ["show", `${ref}:${nome}`], { maxBuffer: 32 * 1024 * 1024, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+const blobs = new Map(), pedidos = new Set();   // (o que o navegador pediu nesta tomada, pelo hash de blob do git)
+const doGit = (ref, nome) => {
+  const corpo = execFileSync("git", ["show", `${ref}:${nome}`], { maxBuffer: 32 * 1024 * 1024, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+  blobs.set(`${ref}:${nome}`, createHash("sha1").update(`blob ${corpo.length}\0`).update(corpo).digest("hex"));
+  return corpo;
+};
+const fontes = (ref) => Object.fromEntries(["editor.js", "codigo.js", "blocos.js"].filter((n) => pedidos.has(n) && blobs.has(`${ref}:${n}`)).map((n) => [n, blobs.get(`${ref}:${n}`)]));
 const cache = new Map();
 const guardado = (chave, ler) => { if (!cache.has(chave)) cache.set(chave, ler()); return cache.get(chave); };
 const pistaDeEstresse = (id) => readFileSync(new URL(`pistas-estresse/${id}.json`, antigo));
@@ -28,6 +34,7 @@ async function tomadaPr34(navegador, lado) {
   await pagina.route("**/*", (rota) => {
     const url = new URL(rota.request().url());
     if (url.host !== "f140.test" || !/^\/[\w.-]+\.(html|js)$/.test(url.pathname)) return rota.abort();
+    pedidos.add(url.pathname.slice(1));
     const body = guardado(`${lado}:${url.pathname}`, () => doGit(refs[lado], url.pathname.slice(1)).toString("utf8") + (url.pathname === "/externo.js" ? "\nwindow.gerar = gerarCodigo;" : ""));
     return rota.fulfill({ body, contentType: url.pathname.endsWith(".js") ? "text/javascript" : "text/html" });
   });
@@ -52,6 +59,7 @@ const server = createServer((req, res) => {
   const [, lado, ...partes] = new URL(req.url, "http://127.0.0.1").pathname.split("/"), nome = partes.join("/");
   if (!refs[lado] || !nome || nome.includes("..")) { res.writeHead(404).end(); return; }
   try {
+    pedidos.add(nome);
     const corpo = guardado(`${lado}:${nome}`, () => nome.startsWith("bancada/pistas-estresse/") ? pistaDeEstresse(nome.split("/").at(-1).replace(/\.json$/, "")) : nome !== "editor.js" ? doGit(refs[lado], nome)
       : `${doGit(refs[lado], nome).toString("utf8")}\nwindow.f138 = { abrirDefinicao, quadro, ajustarTela, mostrarPainel, get arraste() { return arraste; }, get pairando() { return pairando; }, set pairando(v) { pairando = v; } };\n`);
     res.writeHead(200, { "Content-Type": mime[extname(nome)] || "application/octet-stream" }); res.end(corpo);
@@ -92,6 +100,7 @@ baseUrl = `http://127.0.0.1:${server.address().port}`;
 try {
   const tomadas = [];
   for (const [i, tomada] of ordemDoBloco(bloco).entries()) {
+    pedidos.clear();
     const amb = JSON.parse(ps1("ambiente.ps1"));
     const navegador = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM, args: pr === "pr35" ? ["--enable-gpu", "--window-size=1440,900"] : [] });
     try {
@@ -99,7 +108,7 @@ try {
       const cdp = await navegador.newBrowserCDPSession(), { gpu } = await cdp.send("SystemInfo.getInfo");
       const placa = { renderer: gpu.auxAttributes?.glRenderer, canvas: gpu.featureStatus?.["2d_canvas"] }, lado = tomada[0];
       const r = await (pr === "pr34" ? tomadaPr34 : tomadaPr35)(navegador, lado, placa);
-      const linha = { tipo: "tomada", pr, bloco, posicao: i + 1, tomada, lado, sha: refs[lado], ...amb, ...placa, chrome: navegador.version(), ...r };
+      const linha = { tipo: "tomada", pr, bloco, posicao: i + 1, tomada, lado, sha: refs[lado], ...amb, ...placa, chrome: navegador.version(), fontes: fontes(refs[lado]), ...r };
       gravar(linha); tomadas.push(linha);
     } finally { await navegador.close(); }
   }

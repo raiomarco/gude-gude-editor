@@ -1,5 +1,5 @@
 // Contas, validação, marcação e resumo das unidades da janela da madrugada (blocos A/B/B/A e o trio 7 do PR 34).
-//   node unidade.mjs validar <arquivo> <bloco>     node unidade.mjs marcar <arquivo>     node unidade.mjs resumir [pasta]
+//   node unidade.mjs validar <arquivo> <bloco>     node unidade.mjs marcar <arquivo> [ensaio]     node unidade.mjs resumir [pasta]
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -31,7 +31,7 @@ export function validarBloco(linhas, n) {
 
 const f = (x) => (x >= 0 ? "+" : "") + x.toFixed(2);
 function resumir(dir) {
-  const antigo = path.join(dir, "../arc-2112/pr34/bateria-unidades");
+  const antigo = path.join(dir, "../arc-2112/pr34/bateria-unidades");   // (só lê pr34/ e pr35/; ensaio-blocos/ fica fora)
   for (const [pr, serie] of [["pr35", "pr35-ganho"], ["pr34", "pr34-canhoes-198"]]) {
     const pasta = path.join(dir, pr), arqs = existsSync(pasta) ? readdirSync(pasta).filter((a) => new RegExp(`^${serie}-\\d+\\.jsonl$`).test(a)) : [];
     const blocos = arqs.map((a) => { const l = ler(path.join(pasta, a)); validarBloco(l, l.find((x) => x.tipo === "bloco").bloco); return l; });
@@ -58,7 +58,7 @@ function resumir(dir) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [modo, arq, n] = process.argv.slice(2);
   if (modo === "validar") validarBloco(ler(arq), Number(n));
-  else if (modo === "marcar") writeFileSync(arq, ler(arq).map((l) => JSON.stringify({ ...l, outroDia: true, monitorPwsh: false })).join("\n") + "\n");
+  else if (modo === "marcar") writeFileSync(arq, ler(arq).map((l) => JSON.stringify(n === "ensaio" ? { ensaio: true, ...l } : { ...l, outroDia: true, monitorPwsh: false })).join("\n") + "\n");
   else if (modo === "resumir") resumir(path.resolve(arq || import.meta.dirname));
   else { console.error("Uso: node unidade.mjs <validar|marcar|resumir> ..."); process.exit(2); }
 }
