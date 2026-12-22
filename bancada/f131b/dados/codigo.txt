@@ -1,0 +1,25 @@
+{
+  ids: [
+    'cima1',             'cima2',
+    'cima3',             'cima4',
+    'apocalipse',        'botao-e-porta',
+    'bumper-e-caixa',    'canhoes-cruzados',
+    'diagonal-200',      'diagonal-602',
+    'funil-com-pinos',   'pecas-v25',
+    'portal-e-encontro', 'canhoes-16',
+    'canhoes-198',       'canhoes-4',
+    'canhoes-8',         'diagonal',
+    'funis',             'longa',
+    'roletas',           'tudo-caro',
+    'bumper-espelho',    'bumper-lado',
+    'portal-s',          'portal-legado',
+    'parede-em-pedacos', 'ccd-rapidas',
+    'leitura-copia',     'arena-tamanho',
+    'arena-turbo',       'arena-fixa',
+    'arena-quique-zero', 'arena-quebra',
+    'leitura-portal',    'arena-batalha',
+    'leitura-retida',    'leitura-solo'
+  ],
+  pistas: 48
+}
+{"ramo":"vinte","textos":2961,"erros":659,"leituras":511,"recusas":2450,"geracoes":1505,"acertos":0}

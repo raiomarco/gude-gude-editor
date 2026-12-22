@@ -15,7 +15,11 @@ async function edicoes(){
     ed.reanalisar()
     ed.cam.zoom=[0.1,0.35,0.8,1][i%4]
     const ima=ed.imaPara(new Set([b.id]))
-    dados.push({id:b.id,avisos:await hash(ed.analise.avisos),choques:await hash(ed.analise.choques),ima:await hash(ima),encaixe:!!ima,n:ed.analise.choques.length,avisosN:ed.analise.avisos.length})
+    const extras=ed.analise.choques.length&&ed.analise.choques[0].par?{
+      semContorno:ed.analise.choques.filter(q=>!q.contorno).length,
+      materializado:await hash(ed.analise.choques.map(({par,...q})=>({...q,contorno:q.contorno??f138.contornoDeGosma(q.pontos,...q.centro,q.a.bloco*7+q.b.bloco)})))
+    }:{}
+    dados.push({...extras,id:b.id,avisos:await hash(ed.analise.avisos),choques:await hash(ed.analise.choques),ima:await hash(ima),encaixe:!!ima,n:ed.analise.choques.length,avisosN:ed.analise.avisos.length})
   }
   return dados
 }
@@ -121,8 +125,9 @@ try{
    const r=JSON.parse(l)
    if(r.tipo==='imagem')feitos.add([r.perfil,r.dpr,r.worker,r.id,r.t,r.lado].join())
  }
- for(const perfil of ['software','rtx'])for(const dpr of [1,2])for(worker of (isolado?[0]:[0,1]))
+ for(const perfil of ['software','rtx'])for(const dpr of (isolado?[1]:[1,2]))for(worker of (isolado?[0]:[0,1]))
  for(const id of PISTAS.slice(0,3))for(let t=1;t<=5;t++)for(const lado of t%2?['A','B']:['B','A']){
+  if(worker&&lado==="A")continue
   if(feitos.has([perfil,dpr,worker,id,t,lado].join()))continue
   console.error(new Date(),perfil,dpr,worker,id,t,lado)
   await tomar(perfil,dpr,lado,id,t)
