@@ -1,0 +1,27 @@
+[shard 0/4] OK cima1 (17 cps, 14870 coords)
+[shard 1/4] OK cima2 (15 cps, 13262 coords)
+[shard 0/4] OK canhoes-16 (35 cps, 7104 coords)
+[shard 2/4] OK cima3 (27 cps, 20876 coords)
+[shard 2/4] OK canhoes-4 (11 cps, 3024 coords)
+[shard 1/4] OK canhoes-198 (201 cps, 1278 coords)
+[shard 0/4] OK diagonal (201 cps, 235696 coords)
+[shard 1/4] OK funis (201 cps, 86474 coords)
+[shard 1/4] OK apocalipse (8 cps, 3956 coords)
+[shard 3/4] OK cima4 (277 cps, 202580 coords)
+[shard 3/4] OK canhoes-8 (19 cps, 4384 coords)
+[shard 1/4] OK diagonal-200 (201 cps, 172398 coords)
+[shard 1/4] OK portal-e-encontro (7 cps, 4668 coords)
+{"ok":true,"shard":"1/4","pistasBancada":6,"checkpointsReais":633,"lugaresReais30":13021,"lugaresReais1000":127997,"casosSinteticos":0,"casosComErro":0,"totalChamadas":1266,"totalCoordenadasObjectIs":282036}
+[shard 0/4] OK tudo-caro (165 cps, 90728 coords)
+[shard 0/4] OK canhoes-cruzados (13 cps, 8054 coords)
+[shard 0/4] OK pecas-v25 (9 cps, 5422 coords)
+[shard 0/4] OK sinteticos (15124 casos, 7 com erro)
+{"ok":true,"shard":"0/4","pistasBancada":6,"checkpointsReais":440,"lugaresReais30":11443,"lugaresReais1000":169494,"casosSinteticos":15124,"casosComErro":7,"totalChamadas":16004,"totalCoordenadasObjectIs":1163520}
+[shard 2/4] OK longa (201 cps, 206542 coords)
+[shard 2/4] OK botao-e-porta (4 cps, 3656 coords)
+[shard 2/4] OK diagonal-602 (603 cps, 518118 coords)
+{"ok":true,"shard":"2/4","pistasBancada":5,"checkpointsReais":846,"lugaresReais30":25191,"lugaresReais1000":350917,"casosSinteticos":0,"casosComErro":0,"totalChamadas":1692,"totalCoordenadasObjectIs":752216}
+[shard 3/4] OK roletas (201 cps, 11890 coords)
+[shard 3/4] OK bumper-e-caixa (4 cps, 3656 coords)
+[shard 3/4] OK funil-com-pinos (5 cps, 2194 coords)
+{"ok":true,"shard":"3/4","pistasBancada":5,"checkpointsReais":506,"lugaresReais30":8746,"lugaresReais1000":103606,"casosSinteticos":0,"casosComErro":0,"totalChamadas":1012,"totalCoordenadasObjectIs":224704}

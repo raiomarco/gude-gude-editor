@@ -1,0 +1,7 @@
+{"tipo":"pista","id":"cima1","checkpointsReais":17,"lugaresReais30":510,"lugaresReais1000":6925,"totalChamadas":34,"totalCoordenadasObjectIs":14870}
+{"tipo":"pista","id":"canhoes-16","checkpointsReais":35,"lugaresReais30":560,"lugaresReais1000":2992,"totalChamadas":70,"totalCoordenadasObjectIs":7104}
+{"tipo":"pista","id":"diagonal","checkpointsReais":201,"lugaresReais30":6030,"lugaresReais1000":111818,"totalChamadas":402,"totalCoordenadasObjectIs":235696}
+{"tipo":"pista","id":"tudo-caro","checkpointsReais":165,"lugaresReais30":3743,"lugaresReais1000":41621,"totalChamadas":330,"totalCoordenadasObjectIs":90728}
+{"tipo":"pista","id":"canhoes-cruzados","checkpointsReais":13,"lugaresReais30":330,"lugaresReais1000":3697,"totalChamadas":26,"totalCoordenadasObjectIs":8054}
+{"tipo":"pista","id":"pecas-v25","checkpointsReais":9,"lugaresReais30":270,"lugaresReais1000":2441,"totalChamadas":18,"totalCoordenadasObjectIs":5422}
+{"tipo":"sinteticos","casosSinteticos":15124,"casosComErro":7,"totalChamadas":15124,"totalCoordenadasObjectIs":801646}

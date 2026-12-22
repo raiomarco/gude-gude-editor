@@ -1,22 +1,24 @@
-cima1	bloco:9:curva	464	3600	d47ca4f5	IGUAL
-cima2	bloco:24:curva	384	3600	85935a0c	IGUAL
-cima3	bloco:44:reta	301	3600	bfce5312	IGUAL
-cima4	bloco:195:reta	410	3600	b2b8fed1	IGUAL
-canhoes-16	bloco:19:reta	140	3600	5902cb0c	IGUAL
-canhoes-198	bloco:199:final	171	3600	f66c661f	IGUAL
-canhoes-4	bloco:7:reta	140	3600	5902cb0c	IGUAL
-canhoes-8	bloco:11:reta	140	3600	5902cb0c	IGUAL
-diagonal	bloco:101:reta	560	3600	0114ea21	IGUAL
-funis	bloco:101:funil3d	172	3600	a6f90448	IGUAL
-longa	bloco:101:zigue	480	3600	b2ca6421	IGUAL
-roletas	bloco:101:roleta	1	3600	773048d4	IGUAL
-tudo-caro	bloco:83:turbo	278	3600	3bb214df	IGUAL
-apocalipse	bloco:7:roleta	1	3600	773048d4	IGUAL
-botao-e-porta	bloco:2:reta	506	3600	6278e32c	IGUAL
-bumper-e-caixa	bloco:2:reta	506	3600	1e237e8a	IGUAL
-canhoes-cruzados	bloco:7:curva	381	3600	42185533	IGUAL
-diagonal-200	bloco:101:reta	400	3600	e857bf01	IGUAL
-diagonal-602	bloco:302:reta	400	3600	628922e5	IGUAL
-funil-com-pinos	bloco:3:reta	95	3600	e945e26b	IGUAL
-pecas-v25	bloco:5:divisao	96	3600	143b9fca	IGUAL
-portal-e-encontro	bloco:5:reta	336	3600	ee1210db	IGUAL
+pista	checkpoint	pedidas	lugares	bolinhas_criadas	passos	assinatura	estado
+cima1	bloco:9:curva	1000	464	464	3600	d47ca4f5	IGUAL
+cima2	bloco:24:curva	1000	384	384	3600	85935a0c	IGUAL
+cima3	bloco:44:reta	1000	301	301	3600	bfce5312	IGUAL
+cima4	bloco:195:reta	1000	410	410	3600	b2b8fed1	IGUAL
+canhoes-16	bloco:19:reta	1000	140	140	3600	5902cb0c	IGUAL
+canhoes-198	bloco:199:final	1000	171	171	3600	f66c661f	IGUAL
+canhoes-4	bloco:7:reta	1000	140	140	3600	5902cb0c	IGUAL
+canhoes-8	bloco:11:reta	1000	140	140	3600	5902cb0c	IGUAL
+diagonal	bloco:101:reta	1000	560	560	3600	0114ea21	IGUAL
+funis	bloco:101:funil3d	1000	172	172	3600	a6f90448	IGUAL
+longa	bloco:101:zigue	1000	480	480	3600	b2ca6421	IGUAL
+roletas	bloco:101:roleta	1000	1	1	3600	773048d4	IGUAL
+tudo-caro	bloco:83:turbo	1000	278	278	3600	3bb214df	IGUAL
+apocalipse	bloco:7:roleta	1000	1	1	3600	773048d4	IGUAL
+botao-e-porta	bloco:2:reta	1000	506	506	3600	6278e32c	IGUAL
+bumper-e-caixa	bloco:2:reta	1000	506	506	3600	1e237e8a	IGUAL
+canhoes-cruzados	bloco:7:curva	1000	381	381	3600	42185533	IGUAL
+diagonal-200	bloco:101:reta	1000	400	400	3600	e857bf01	IGUAL
+diagonal-602	bloco:302:reta	1000	400	400	3600	628922e5	IGUAL
+funil-com-pinos	bloco:3:reta	1000	95	95	3600	e945e26b	IGUAL
+pecas-v25	bloco:5:divisao	1000	96	96	3600	143b9fca	IGUAL
+portal-e-encontro	bloco:5:reta	1000	336	336	3600	ee1210db	IGUAL
+TOTAL	22_pistas	22000	6362	6362	79200	-	OK

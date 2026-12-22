@@ -61,6 +61,7 @@ git worktree add --detach "$impl_dir" "$cand" >/dev/null
 rodar_etapa() {
   local nome=$1
   shift
+  case " ${F139_ETAPAS:-$nome} " in *" $nome "*) ;; *) return 0 ;; esac
   esperar_carga
   echo "=== INICIO $nome $(agora_brt) load1=$(cut -d' ' -f1 /proc/loadavg 2>/dev/null || echo -) ==="
   set +e
@@ -115,16 +116,20 @@ xvfb() {
 
 rodar_img_sw() {
   : > "$out/imagem-software.jsonl"
-  nice -n 10 xvfb node "$f/navegador.mjs" imagem "$out/imagem-software.jsonl" software "$cand" "$base_ref" > "$out/imagem-software.log" 2>&1
+  xvfb nice -n 10 node "$f/navegador.mjs" imagem "$out/imagem-software.jsonl" software "$cand" "$base_ref" > "$out/imagem-software.log" 2>&1
 }
 
 rodar_img_rtx() {
   : > "$out/imagem-rtx.jsonl"
-  nice -n 10 xvfb node "$f/navegador.mjs" imagem "$out/imagem-rtx.jsonl" rtx "$cand" "$base_ref" > "$out/imagem-rtx.log" 2>&1
+  # Outra carga na mesma placa pode mudar o raster (F130): espera a vez.
+  while systemctl --user list-units --no-legend 'gude-f131b-*.service' 2>/dev/null | grep -q .; do sleep 20; done
+  xvfb nice -n 10 node "$f/navegador.mjs" imagem "$out/imagem-rtx.jsonl" rtx "$cand" "$base_ref" > "$out/imagem-rtx.log" 2>&1
 }
 
 rodar_resumo_img() {
   nice -n 10 node "$f/resumo.mjs" imagem "$out/imagem-software.jsonl" "$out/imagem-rtx.jsonl" > "$out/resumo-imagem.tsv" 2>&1
+  # Resumo de arquivo vazio nao vale como prova: 48 cenarios, 10 tomadas cada.
+  grep -q "cenarios=48.*tomadas=480" "$out/resumo-imagem.tsv"
 }
 
 rodar_etapa mescla rodar_mescla
