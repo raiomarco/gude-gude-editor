@@ -14,17 +14,19 @@ const f = (x, n = 2) => (x >= 0 ? "+" : "") + x.toFixed(n);
 
 const porChave = new Map();
 for (const t of linhas.filter((l) => l.tipo === "tomada")) { const k = `${t.rodada}:${t.tentativa}`; if (!porChave.has(k)) porChave.set(k, {}); porChave.get(k)[t.lado] = t; }
-const rodadas = new Map();
-for (const [k, r] of porChave) if (Object.keys(r).length === nomes.length) rodadas.set(+k.split(":")[0], r);
-console.log(`${arq}\n${plano.caso}, semente ${plano.semente}, portão ${plano.portao || "natural"}: ${rodadas.size} rodadas completas de ${plano.rodadas}`);
+const rodadas = new Map(), validas = new Set(linhas.filter((l) => l.tipo === "rodada").map((l) => `${l.rodada}:${l.tentativa}`));
+const antigo = !linhas.some((l) => l.tipo === "rodada" || l.tipo === "descartada");   // (ensaio de 06h47, sem validação)
+for (const [k, r] of porChave) if ((antigo || validas.has(k)) && Object.keys(r).length === nomes.length) rodadas.set(+k.split(":")[0], r);
+console.log(`${arq}\n${plano.caso}, semente ${plano.semente}, portão ${plano.portao || "natural"}: ${rodadas.size} rodadas úteis de ${plano.rodadas}; ${linhas.filter((l) => l.tipo === "descartada").length} tentativas descartadas por carga`);
 
 const fatia = (t) => { const q = t.longa.quadros, n = t.longa.aquecimento; return Object.fromEntries(Object.entries(q).map(([c, v]) => [c, v.slice(n)])); };
-const portaoLonga = (t) => fatia(t).portao.join(""), portaoCurta = (t) => [...t.curta.frio.portao, ...t.curta.quadros.portao].join("");
+const natural = (plano.portao || "natural") === "natural";
+const portaoLonga = (t) => (natural ? fatia(t).portao.join("") : ""), portaoCurta = (t) => !natural ? "" : [...t.curta.frio.portao, ...t.curta.quadros.portao].join("");
 // (dentro da mesma tomada o portão pode fechar no meio: separa os quadros por estado; exige 20 quadros)
 const soEstado = (t, e, c = "total") => { const q = fatia(t), v = q[c].filter((_, i) => q.portao[i] === e); return v.length >= 20 ? med(v) : NaN; };
 const medidas = {
-  "longa: mediana só com portão FECHADO": [(t) => soEstado(t, 0), () => ""],
-  "longa: mediana só com portão ABERTO": [(t) => soEstado(t, 1), () => ""],
+  ...(natural ? { "longa: mediana só com portão FECHADO": [(t) => soEstado(t, 0), () => ""],
+  "longa: mediana só com portão ABERTO": [(t) => soEstado(t, 1), () => ""] } : {}),
   "curta: média dos 4 quadros": [(t) => t.curta.msQuadro, portaoCurta],
   "curta: 1º quadro": [(t) => t.curta.quadros.total[0], portaoCurta],
   "curta: montagem": [(t) => media(t.curta.quadros.montagem), portaoCurta],
@@ -69,6 +71,19 @@ for (const n of nomes) {
   const conta = (g) => ["aberto", "misto", "fechado"].map((c) => ts.filter((t) => classe(g(t)) === c).length).join(" / ");
   console.log(`  ${n}: 4 quadros curtos ${conta((t) => t.curta.quadros.portao)} | 120 longos ${conta((t) => fatia(t).portao)}`);
 }
+// Taxa do portão: alvo contra os A juntos (teste exato de Fisher, bicaudal)
+function fisher(a, b, c, d) {
+  const lf = [0]; for (let i = 1; i <= a + b + c + d; i++) lf.push(lf[i - 1] + Math.log(i));
+  const n1 = a + b, n2 = c + d, k = a + c, p = (x) => Math.exp(lf[n1] + lf[n2] + lf[k] + lf[n1 + n2 - k] - lf[n1 + n2] - lf[x] - lf[n1 - x] - lf[k - x] - lf[n2 - k + x]);
+  const p0 = p(a); let s = 0; for (let x = Math.max(0, k - n2); x <= Math.min(k, n1); x++) if (p(x) <= p0 * (1 + 1e-9)) s += p(x); return Math.min(1, s);
+}
+if (natural) for (const alvo of alvos) for (const [rot, g] of [["4 curtos, todos abertos", (t) => classe(t.curta.quadros.portao) === "aberto"], ["120 longos, algum aberto", (t) => classe(fatia(t).portao) !== "fechado"], ["120 longos, todos abertos", (t) => classe(fatia(t).portao) === "aberto"]]) {
+  const conta = (ns) => { const v = [...rodadas.values()].flatMap((r) => ns.map((n) => g(r[n]))); return [v.filter(Boolean).length, v.length]; };
+  const [a, na] = conta([alvo]), [c, nc] = conta(controles);
+  console.log(`  ${rot}: ${alvo} ${a}/${na} (${((100 * a) / na).toFixed(0)}%) x A ${c}/${nc} (${((100 * c) / nc).toFixed(0)}%), Fisher p=${fisher(a, na - a, c, nc - c).toFixed(4)}`);
+}
+const custo = [...rodadas.values()].flatMap((r) => controles.map((c) => soEstado(r[c], 1) - soEstado(r[c], 0))).filter(Number.isFinite);
+if (custo.length) console.log(`  Portão aberto - fechado, dentro da mesma tomada da v2.97: mediana ${f(med(custo))} ms em ${custo.length} tomadas (o aberto vem sempre antes, então inclui o JIT)`);
 // Pareado sem exigir os quatro lados iguais: alvo contra os A da MESMA rodada que têm o mesmo portão
 for (const alvo of alvos) for (const [rot, valor, g] of [["curta", (t) => t.curta.msQuadro, (t) => classe(t.curta.quadros.portao)], ["longa", (t) => med(fatia(t).total), (t) => classe(fatia(t).portao)]]) {
   const d = [];

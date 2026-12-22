@@ -3,9 +3,13 @@
 // Cada tomada abre um Chrome novo e tem duas fases:
 //   curta: o protocolo da bateria de 21-22/12 (2 quadros de aquecimento, 4 cronometrados), quadro a quadro;
 //   longa: na mesma página, aquece até estabilizar (60 a 240 quadros) e cronometra 120, cedendo a vez entre quadros.
-// Retoma pelo arquivo: rodada completa é pulada; rodada parcial é refeita inteira, com outra `tentativa`.
+// Um lado pode forçar o portão dos encontros: F=ref@fechado ou F=ref@aberto.
+// Retoma pelo arquivo: rodada validada é pulada; as outras são refeitas inteiras, com outra `tentativa`.
+// Carga: a mesma régua (ambiente.ps1) antes de cada tomada e no fim da rodada, e CPU de terceiros DURANTE a
+// tomada até 20%. Se passar em qualquer ponto depois da 1ª tomada, a rodada inteira é descartada e refeita.
 import { appendFileSync, existsSync, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
+import { cpus } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -39,12 +43,9 @@ const feitas = new Map();
 if (existsSync(saida)) for (const l of readFileSync(saida, "utf8").split("\n").filter(Boolean)) {
   const r = JSON.parse(l);
   if (r.tipo === "plano" && (r.semente !== semente || r.caso !== casoArg || (r.portao || "natural") !== portaoForcado || JSON.stringify(r.lados) !== JSON.stringify(lados))) throw new Error("O arquivo é de outro plano.");
-  if (r.tipo !== "tomada") continue;
-  const k = `${r.rodada}:${r.tentativa}`;
-  if (!feitas.has(k)) feitas.set(k, new Set());
-  feitas.get(k).add(r.lado);
+  if (r.tipo === "tomada") feitas.set(r.rodada, { ...feitas.get(r.rodada), ultima: r.tentativa });
+  if (r.tipo === "rodada") feitas.set(r.rodada, { ...feitas.get(r.rodada), ok: true });
 }
-const tentativasDe = (r) => [...feitas].filter(([k]) => k.startsWith(`${r}:`));
 
 // ---------- Servidor: lê as refs do git e acrescenta a sonda (igual em todos os lados) ----------
 const SONDA = `
@@ -74,16 +75,16 @@ const SONDA = `
 const recursos = new Map();
 const server = createServer((req, res) => {
   const [lado, ...partes] = new URL(req.url, "http://127.0.0.1").pathname.slice(1).split("/");
-  const ref = lados[lado], nome = partes.join("/");
+  const [ref, portaoDoLado] = (lados[lado] || "").split("@"), nome = partes.join("/");
   if (!ref || !nome || nome.includes("..")) { res.writeHead(404).end(); return; }
   res.setHeader("Content-Type", ({ ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2" })[path.extname(nome)] || "application/octet-stream");
   // (página isolada: performance.now passa de 0,1 ms para 5 µs)
   res.setHeader("Cross-Origin-Opener-Policy", "same-origin"); res.setHeader("Cross-Origin-Embedder-Policy", "require-corp");
   try {
-    const chave = `${ref}:${nome}`;
+    const objeto = `${ref}:${nome}`, chave = `${lado}:${nome}`;
     if (!recursos.has(chave)) {
-      let fonte = execFileSync("git", ["show", chave], { maxBuffer: 32 * 1024 * 1024, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
-      if (nome === "editor.js") fonte = Buffer.from(fonte.toString("utf8") + SONDA.replaceAll("PORTAO", JSON.stringify(portaoForcado)));
+      let fonte = execFileSync("git", ["show", objeto], { maxBuffer: 32 * 1024 * 1024, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+      if (nome === "editor.js") fonte = Buffer.from(fonte.toString("utf8") + SONDA.replaceAll("PORTAO", JSON.stringify(portaoDoLado || portaoForcado)));
       recursos.set(chave, fonte);
     }
     res.end(recursos.get(chave));
@@ -150,9 +151,13 @@ function faseLonga(page) {
 const COLUNAS = ["total", "evento", "ima", "montagem", "setas", "desenho", "msEncontros", "msAntes", "portao", "reanalises"];
 const compacto = (qs) => Object.fromEntries(COLUNAS.map((c) => [c, qs.map((q) => (typeof q[c] === "number" ? +q[c].toFixed(4) : q[c] === true ? 1 : q[c] === false ? 0 : q[c]))]));
 
-async function tomada(lado) {
+// (uma leitura limpa leva ~10 s; acima de 16 s a régua esperou, ou seja, a carga passou do limite)
+const passou = (amb) => amb.esperaMs > 16000;
+const lerCpu = () => cpus().reduce((s, c) => { const t = c.times; return { uso: s.uso + t.user + t.sys + t.irq, tudo: s.tudo + t.user + t.sys + t.irq + t.idle }; }, { uso: 0, tudo: 0 });
+const cpuDoChrome = async (cdp) => (await cdp.send("SystemInfo.getProcessInfo")).processInfo.reduce((s, p) => s + p.cpuTime * 1000, 0);
+
+async function tomada(lado, amb) {
   for (let falha = 1; ; falha++) {
-    const amb = await ambiente();
     const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM, args: ["--disable-background-timer-throttling", "--disable-renderer-backgrounding"] });
     try {
       const cdp = await browser.newBrowserCDPSession(), { gpu } = await cdp.send("SystemInfo.getInfo");
@@ -169,9 +174,10 @@ async function tomada(lado) {
       });
       await prepararCaso(page, caso, pistasExtras);
       ps1("verificar-processos.ps1");
-      const inicio = new Date().toISOString();
+      const inicio = new Date().toISOString(), c0 = lerCpu(), b0 = await cpuDoChrome(cdp);
       const frio = await tomadaCurta(page, 3, 2), curta = await tomadaCurta(page, 25, 4), longa = await faseLonga(page);
-      return { ...amb, inicio, fim: new Date().toISOString(), renderer: gpu.auxAttributes?.glRenderer, canvas: gpu.featureStatus?.["2d_canvas"], versao: browser.version(),
+      const c1 = lerCpu(), b1 = await cpuDoChrome(cdp), cpuOutrosDurante = +((100 * (c1.uso - c0.uso - (b1 - b0))) / (c1.tudo - c0.tudo)).toFixed(2);
+      return { ...amb, cpuOutrosDurante, inicio, fim: new Date().toISOString(), renderer: gpu.auxAttributes?.glRenderer, canvas: gpu.featureStatus?.["2d_canvas"], versao: browser.version(),
         curta: { msIma: curta.msIma, msQuadro: curta.msQuadro, frio: compacto(frio.quadros), quadros: compacto(curta.quadros) },
         longa: { aquecimento: longa.aquecimento, estavel: longa.estavel, isolada: longa.isolada, quadros: compacto(longa.quadros) } };
     } catch (e) {
@@ -183,20 +189,24 @@ async function tomada(lado) {
 
 try {
   if (!existsSync(saida)) gravar({ tipo: "plano", semente, rodadas, caso: casoArg, portao: portaoForcado, lados, ordens, longa: LONGA, hora: new Date().toISOString() });
+  let amb = null;
   for (let r = 1; r <= rodadas; r++) {
-    const antigas = tentativasDe(r);
-    if (antigas.some(([, s]) => s.size === nomes.length)) continue;
-    let tentativa = antigas.length + 1;
-    refazer: for (;;) {
-      const ordem = ordens[r - 1];
-      for (let pos = 0; pos < ordem.length; pos++) {
-        const m = await tomada(ordem[pos]);
-        // (espera longa no meio separa os lados no tempo: refaz a rodada inteira)
-        if (pos > 0 && m.esperaMs > 300000) { gravar({ tipo: "refeita", rodada: r, tentativa, hora: new Date().toISOString() }); tentativa++; continue refazer; }
+    if (feitas.get(r)?.ok) continue;
+    const ordem = ordens[r - 1];
+    for (let tentativa = (feitas.get(r)?.ultima || 0) + 1; ; tentativa++) {
+      let motivo = null;
+      if (!amb) amb = await ambiente();
+      for (let pos = 0; pos < ordem.length && !motivo; pos++) {
+        const m = await tomada(ordem[pos], amb);
         gravar({ tipo: "tomada", ...caso, rodada: r, tentativa, posicao: pos + 1, lado: ordem[pos], ref: lados[ordem[pos]], ...m });
+        // (a leitura depois da tomada vale como a de antes da próxima)
+        amb = await ambiente();
+        if (m.cpuOutrosDurante > 20) motivo = `CPU de terceiros durante a tomada: ${m.cpuOutrosDurante}%`;
+        else if (passou(amb)) motivo = "carga acima do limite depois da tomada";
       }
-      break;
+      const hora = new Date().toISOString();
+      if (!motivo) { gravar({ tipo: "rodada", rodada: r, tentativa, hora }); console.log(`${hora} rodada ${r}/${rodadas}`); break; }
+      gravar({ tipo: "descartada", rodada: r, tentativa, motivo, hora }); console.log(`${hora} rodada ${r} descartada: ${motivo}`);
     }
-    console.log(`${new Date().toISOString()} rodada ${r}/${rodadas}`);
   }
 } finally { server.closeAllConnections(); await new Promise((r) => server.close(r)); }

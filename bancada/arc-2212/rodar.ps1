@@ -42,12 +42,18 @@ $env:ARC_ENSAIO=if($Ensaio){'1'}else{'0'}
 $env:ARC_INICIO_BATERIA=[DateTimeOffset]::Now.ToString('o')
 $env:ARC_FIM_JANELA=[DateTimeOffset]::Now.AddMinutes($Minutos).ToString('o')
 $fim='OK'
+function Save-Marco([string]$Texto){
+ git add -- bancada/arc-2212
+ git commit -q -m $Texto -m 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>' -- bancada/arc-2212
+}
 try {
  foreach($s in (Get-Content -LiteralPath $Plano -Raw | ConvertFrom-Json)){
   $lados=@($s.lados)
   $env:ARC_PORTAO=if($s.portao){$s.portao}else{'natural'}
   & node (Join-Path $PSScriptRoot 'medir-1bloco.mjs') (Join-Path (Split-Path $Plano) "$($s.serie).jsonl") $s.semente $s.rodadas $s.caso @lados
   if($LASTEXITCODE -ne 0){throw "Série $($s.serie): node terminou com código $LASTEXITCODE"}
+  Save-Marco "Registra a série $($s.serie) completa"
  }
-} catch { $fim="ERRO: $_"; [Console]::Error.WriteLine($fim) }
+} catch { $fim=if([DateTimeOffset]::Now -ge [DateTimeOffset]::Parse($env:ARC_FIM_JANELA)){'PAUSADO_JANELA'}else{"ERRO: $_"}; [Console]::Error.WriteLine($fim) }
 [IO.File]::WriteAllText("$base.FIM",$fim)
+Save-Marco "Registra a bateria até aqui: $fim"
