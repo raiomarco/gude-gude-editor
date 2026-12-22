@@ -15,12 +15,15 @@ const F0 = await imp(baseDir, "fisica.js");
 const F1 = await imp(implDir, "fisica.js");
 
 const pastaBancada = new URL("..", import.meta.url).pathname;
-const nomes = [
+const todas = [
   "cima1", "cima2", "cima3", "cima4",
   ...readdirSync(join(pastaBancada, "pistas-estresse")).filter((x) => x.endsWith(".json")).map((x) => x.slice(0, -5)).sort(),
   ...readdirSync(join(pastaBancada, "pistas-teste")).filter((x) => x.endsWith(".json")).map((x) => x.slice(0, -5)).sort(),
 ];
-assert.equal(nomes.length, 22, `Esperava 22 pistas, achou ${nomes.length}`);
+const filtro = process.env.F139_PISTAS ? new Set(process.env.F139_PISTAS.split(",").filter(Boolean)) : null;
+const nomes = filtro ? todas.filter((n) => filtro.has(n)) : todas;
+if (!filtro) assert.equal(nomes.length, 22, `Esperava 22 pistas, achou ${nomes.length}`);
+assert(nomes.length > 0, "Nenhuma pista selecionada");
 
 function pontoDeBloco(b) {
   const c = b.caminho || [];
