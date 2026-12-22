@@ -3,7 +3,7 @@
 //        [--vista perto|tudo] [--quadros 180] [--dpr 1]
 // O quadro = pointermove (ímã) + quadro() do editor + a leitura de 1 px (obriga o canvas a pintar: "pintura").
 // Um por requestAnimationFrame, como na página: assim o limite de 120 ms dos choques vale igual.
-import { appendFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { ESCOLHER, abrir, agora, cpu, navegador, pista, servir, uso } from "./comum.mjs";
 import { execFileSync } from 'node:child_process';
@@ -49,6 +49,11 @@ window.f142 = async (def, id, n, vista, quadros) => {
   return { blocos: rascunho.blocos.length, quadros: partes.length, comEncontros: analise.pista.msDosEncontros > 0, partes: s };
 };
 `; };
+const controle = new URL('../bateria-ajustes/corte-autorizado.txt', import.meta.url);
+if (process.env.ARC_ENSAIO === '0' && existsSync(controle) && readFileSync(controle, 'utf8').trim() === '2026-12-22T06:30:00-03:00' && Date.parse(process.env.ARC_FIM_JANELA) < Date.parse('2026-12-22T06:29:00-03:00')) {
+  writeFileSync(new URL('../bateria-ajustes/reiniciar-limite.flag', import.meta.url), 'extensão autorizada; reinício entre trios\n');
+  process.exit(76);
+}
 const srv = await servir({ A, B, A2: A }, sonda);
 try {
   for (const caso of o.casos.split(",")) {

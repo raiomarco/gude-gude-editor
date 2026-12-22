@@ -1,6 +1,11 @@
-param([Parameter(Mandatory)][ValidatePattern('^[0-9A-Za-z-]+$')][string]$IdExec, [ValidateRange(1,300)][int]$Minutos=180, [switch]$Verificar, [switch]$EnsaioRetomada, [ValidateSet('gpu','software')][string]$RasterEnsaio='gpu', [ValidateRange(1,2)][int]$TriosEnsaio=2, [ValidateSet('tudo-caro','cima4','canhoes-198')][string]$PistaEnsaio='tudo-caro', [ValidateSet(1,20)][int]$BlocosEnsaio=1, [ValidateRange(0,300)][int]$SegundosEnsaio=0, [ValidateRange(2,240)][int]$IntervaloJogoEnsaio=240)
+param([Parameter(Mandatory)][ValidatePattern('^[0-9A-Za-z-]+$')][string]$IdExec, [ValidateRange(1,300)][int]$Minutos=180, [switch]$Verificar, [switch]$EnsaioRetomada, [ValidateSet('gpu','software')][string]$RasterEnsaio='gpu', [ValidateRange(1,2)][int]$TriosEnsaio=2, [ValidateSet('tudo-caro','cima4','canhoes-198')][string]$PistaEnsaio='tudo-caro', [ValidateSet(1,20)][int]$BlocosEnsaio=1, [ValidateRange(0,300)][int]$SegundosEnsaio=0, [ValidateRange(2,240)][int]$IntervaloJogoEnsaio=240, [string]$ArquivoCorteTeste='')
 $ErrorActionPreference='Stop'
 $p=Get-Process -Id $PID; $p.PriorityClass='BelowNormal'; $p.ProcessorAffinity=[intptr]0xffffff
+function Ler-Corte([string]$Arquivo){
+ $valor=if(Test-Path -LiteralPath $Arquivo){[IO.File]::ReadAllText($Arquivo).Trim()}else{'2026-12-22T06:00:00-03:00'}
+ if($valor -notin @('2026-12-22T06:00:00-03:00','2026-12-22T06:30:00-03:00')){throw 'Corte não autorizado ou inválido.'}
+ return [DateTimeOffset]::Parse($valor)
+}
 $unidades=[Collections.Generic.List[object]]::new()
 function Acrescentar($Etapa,$Tipo,$Pista,$Modo,$Caso,$Trio) {
  $nome=('{0:D2}-{1}-{2}-{3}-{4:D2}' -f $Etapa,$Tipo,$Pista,$Modo,$Trio) -replace '[^a-zA-Z0-9-]','-'
@@ -18,7 +23,7 @@ foreach($trio in @(7,8,9,10,11)){Acrescentar 1 'pr33' $casos[6].Pista 'repeticao
 foreach($trio in 1..15){Acrescentar 2 'pr31' 'cima4' 'ganho' -1 $trio}
 foreach($pista in @('tudo-caro','canhoes-198')){foreach($trio in 1..7){Acrescentar 2 'pr31' $pista 'partida' -1 $trio}}
 foreach($pista in @('tudo-caro','cima4','canhoes-198')){foreach($blocos in @(1,20)){foreach($trio in 1..7){Acrescentar 3 'f142' $pista 'gpu' $blocos $trio}}}
-foreach($modo in @('sem-worker','com-worker')){foreach($trio in 1..5){foreach($pista in @('tudo-caro','cima4')){Acrescentar 4 'm139' $pista $modo 1 $trio}}}
+foreach($pista in @('tudo-caro','cima4')){foreach($modo in @('sem-worker','com-worker')){foreach($trio in 1..5){Acrescentar 4 'm139' $pista $modo 1 $trio}}}
 foreach($pista in @('tudo-caro','canhoes-198')){foreach($trio in 1..7){Acrescentar 5 'pr34' $pista 'primeira' -1 $trio}}
 foreach($trio in 1..7){Acrescentar 5 'pr35' 'todas' 'ganho' -1 $trio}
 foreach($pista in @('tudo-caro','cima4','canhoes-198')){foreach($blocos in @(1,20)){foreach($trio in 1..7){Acrescentar 6 'f142' $pista 'software' $blocos $trio}}}
@@ -29,6 +34,8 @@ if($Verificar){
  $esperados=@(50,29,42,20,21,231)
  for($e=1;$e -le 6;$e++){ $n=@($unidades | Where-Object Etapa -eq $e).Count; if($n -ne $esperados[$e-1]){throw "Quantidade inválida na etapa $e`: $n"}; [Console]::Out.WriteLine("etapa $e`: $n trios") }
  if($casos[6].Pista -ne 'cima4' -or $casos[6].Blocos -ne 1 -or -not $casos[6].Encaixe -or $casos[13].Pista -ne 'tudo-caro' -or $casos[13].Blocos -ne 1 -or $casos[13].Encaixe -or $casos[19].Pista -ne 'cima1' -or $casos[19].Blocos -ne 1 -or $casos[19].Encaixe){throw 'Matriz dos casos suspeitos divergente.'}
+ $m139=@($unidades | Where-Object Etapa -eq 4); if(@($m139[0..9] | Where-Object Pista -ne 'tudo-caro').Count -or @($m139[10..19] | Where-Object Pista -ne 'cima4').Count){throw 'Ordem do M139 empilhado divergente.'}
+ if($ArquivoCorteTeste){[Console]::Out.WriteLine("corte_lido=$((Ler-Corte $ArquivoCorteTeste).ToString('o'))")}
  if(@($unidades.Nome | Select-Object -Unique).Count -ne $unidades.Count){throw 'Nomes de unidades repetidos.'}; exit 0
 }
 if($EnsaioRetomada){$unidades.Clear();foreach($trio in 1..$TriosEnsaio){Acrescentar 1 'f142' $PistaEnsaio $RasterEnsaio $BlocosEnsaio $trio}}
@@ -109,7 +116,7 @@ public static class ArcJobBateria {
  if($EnsaioRetomada -and $SegundosEnsaio -gt 0){$fimJanela=$inicio.AddSeconds($SegundosEnsaio)}
  if(-not $EnsaioRetomada){
   $brt=[DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(-3)); $dia='2026-12-22'
-  $abertura=[DateTimeOffset]::Parse("${dia}T03:00:00-03:00"); $corte=[DateTimeOffset]::Parse("${dia}T06:00:00-03:00")
+  $abertura=[DateTimeOffset]::Parse("${dia}T03:00:00-03:00"); $corte=Ler-Corte (Join-Path $dirAud 'bateria-ajustes/corte-autorizado.txt')
   if($brt -lt $abertura -or $brt -ge $corte){throw 'Fora da janela confirmada de 03h00 a 06h00 BRT.'}
   # Reserva um minuto para fechar, salvar, commitar e escrever o FIM antes das 06h.
   $fimMedicao=$corte.AddMinutes(-1)
@@ -120,6 +127,7 @@ public static class ArcJobBateria {
  $etapaAtual=0
  foreach($u in $unidades){
   if("$($u.Etapa):$($u.Tipo)" -in $pulos){continue}
+  if(-not $EnsaioRetomada){$corte=Ler-Corte (Join-Path $dirAud 'bateria-ajustes/corte-autorizado.txt');$fimMedicao=$corte.AddMinutes(-1);$limiteDuracao=$inicio.AddMinutes($Minutos);$fimJanela=if($fimMedicao -lt $limiteDuracao){$fimMedicao}else{$limiteDuracao};$env:ARC_FIM_JANELA=$fimJanela.ToString('o')}
   if($u.Etapa -eq 2){$pendente=Join-Path $dirAud 'pr33/repeticao-pendente.flag';if(Test-Path -LiteralPath $pendente){$completas=$true;foreach($t in @(7,8,9,10,11)){$rf=Join-Path $dirAud ('pr33/bateria-unidades/01-pr33-c06-{0:D2}-repeticao.jsonl' -f $t);if(-not (Test-Path -LiteralPath $rf)){$completas=$false}};if($completas -or '1:pr33' -in $pulos){Remove-Item -LiteralPath $pendente -Force}else{throw 'Repetições contaminadas ainda incompletas.'}}}
   if($u.Etapa -ne $etapaAtual){if($etapaAtual -ne 0){Commit-Dados "Registra etapa $etapaAtual da bateria do arc"}; $etapaAtual=$u.Etapa; Write-Output "ETAPA $etapaAtual"}
   $unidadesDir=Join-Path (Join-Path $dirAud $u.Tipo) $(if($EnsaioRetomada){'ensaio-retomada-unidades'}else{'bateria-unidades'}); $incompletos=Join-Path (Join-Path $dirAud $u.Tipo) $(if($EnsaioRetomada){'ensaio-retomada-incompletos'}else{'bateria-incompletos'})

@@ -14,7 +14,7 @@ function Avisar-ThreadLocal([string]$Texto){
 function Contar([string]$Bloco,[string]$Filtro){$c=Join-Path $dir "$Bloco/bateria-unidades";if(-not (Test-Path -LiteralPath $c)){return 0};return @(Get-ChildItem -LiteralPath $c -Filter $Filtro -File).Count}
 try {
  New-Item -ItemType Directory -Force $falhasDir | Out-Null
- $pidAtual=$ProcessoInicial; $fimAtual=$FimInicial; $logAtual=$LogInicial; $revisouPrazo=$false
+ $pidAtual=$ProcessoInicial; $fimAtual=$FimInicial; $logAtual=$LogInicial; $revisouPrazo=($env:ARC_ALERTA_PRAZO_FEITO -eq '1')
  while($true){
   if(-not $revisouPrazo){
    $alvo=[DateTimeOffset]::Parse('2026-12-22T05:20:00-03:00'); $seg=[int][Math]::Max(0,[Math]::Ceiling(($alvo-[DateTimeOffset]::Now).TotalSeconds))
@@ -54,7 +54,7 @@ try {
   & git diff --cached --quiet; if($LASTEXITCODE -ne 0){throw 'Há alterações staged externas; falha preservada sem commit automático.'}
   & git add -- 'bancada/arc-2112/bateria-falhas'; if($LASTEXITCODE -ne 0){throw 'Não foi possível adicionar registro de falha.'}
   & git commit -m "Registra falha da etapa $etapa do arc"; if($LASTEXITCODE -ne 0){throw 'Não foi possível commitar registro de falha.'}
-  $brt=[DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(-3)); if($brt -ge [DateTimeOffset]::Parse('2026-12-22T05:54:00-03:00')){$status='PAUSADO_JANELA';$detalhe="Sem tempo para próximo bloco; falhas=$($falhas -join ',')";break}
+  $controle=Join-Path $dir 'bateria-ajustes/corte-autorizado.txt'; $textoCorte=if(Test-Path -LiteralPath $controle){[IO.File]::ReadAllText($controle).Trim()}else{'2026-12-22T06:00:00-03:00'}; if($textoCorte -notin @('2026-12-22T06:00:00-03:00','2026-12-22T06:30:00-03:00')){throw 'Corte inválido.'}; $brt=[DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(-3)); if($brt -ge ([DateTimeOffset]::Parse($textoCorte)).AddMinutes(-6)){$status='PAUSADO_JANELA';$detalhe="Sem tempo para próximo bloco; falhas=$($falhas -join ',')";break}
   $env:ARC_PULAR_BLOCOS=$falhas -join ','
   $run=[DateTimeOffset]::Now.ToString('yyyyMMdd-HHmmss-fff'); $fimAtual=Join-Path $logs "$run.FIM"; $logAtual=Join-Path $logs "$run.log"
   $worker=Start-Process pwsh -WindowStyle Hidden -PassThru -ArgumentList @('-NoProfile','-NonInteractive','-File',"`"$dir\bateria.ps1`"",'-IdExec',$run,'-Minutos','180') -RedirectStandardOutput $logAtual -RedirectStandardError (Join-Path $logs "$run.erros.log")
