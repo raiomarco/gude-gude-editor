@@ -26,7 +26,7 @@ O editor é do Felps (upstream FelpsFelpsFelps/gude-gude-editor, só leitura); a
   - o quadro da candidata tem de ser igual a uma das variantes que a v2.7 produziu nas suas repetições, coletando pelo menos 5 repetições da v2.7;
   - todos os quadros seguintes têm de ser idênticos.
 
-**Série longa roda como unidade systemd (05/12, depois do T3 5766):** medição que passa de alguns minutos vai em `systemd-run --user --unit=gude-<frente>-<o-quê> --collect …`, gravando em disco a cada tomada, e não como processo solto do turno. Processo solto morre quando o turno ou o CLI sai, e foi isso que interrompeu a F36. Navegador continua com `systemd-run --user --scope -p MemoryMax=4G`; se a unidade falhar, `systemctl --user reset-failed`.
+**Série longa roda como unidade systemd (05/12, depois do T3 5766):** medição que passa de alguns minutos vai em `systemd-run --user --slice=app-carga.slice --unit=gude-<frente>-<o-quê> --collect …`, gravando em disco a cada tomada, e não como processo solto do turno. Processo solto morre quando o turno ou o CLI sai, e foi isso que interrompeu a F36. Navegador continua com `systemd-run --user --slice=app-carga.slice --scope -p MemoryMax=4G`. O `app-carga.slice` (22/12, Busbar) cede CPU e disco ao que o Marco estiver usando no surge; sem ele a carga disputa de igual para igual. Se um tempo ficar instável por isso, avise a liderança em vez de tirar do grupo. Roteiro antigo copiado sem o `--slice`: acrescente; se a unidade falhar, `systemctl --user reset-failed`.
 
 **Carga do surge (pedido da ClusterOps, 05/12, 22h05; padrões §4):**
 - Uma unidade pesada por vez em todo o GUDE (no máximo duas, se cada uma usar menos da metade das CPUs).
