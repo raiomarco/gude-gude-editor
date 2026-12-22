@@ -1,8 +1,12 @@
 // Consolida trios completos; valores positivos significam candidata mais rápida.
 import { readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 const [bloco,...arquivos]=process.argv.slice(2);
 if(!['m139','pr31','pr33','pr34','pr35','f142'].includes(bloco)||!arquivos.length) throw Error('Uso: node resumir.mjs <m139|pr31|pr33|pr34|pr35|f142> <arquivo.jsonl>...');
-const dados=arquivos.flatMap(f=>readFileSync(f,'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse));
+const manifesto=new URL('./pr33/bateria-contaminados/manifesto.json',import.meta.url);
+const contaminados=bloco==='pr33'&&existsSync(manifesto)?new Set(JSON.parse(readFileSync(manifesto,'utf8')).arquivos):new Set();
+const dados=arquivos.filter(f=>!contaminados.has(path.basename(f))).flatMap(f=>readFileSync(f,'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse));
 const mapa=new Map();
 function porTrio(caso,trio){ const chave=JSON.stringify([caso,trio]); if(!mapa.has(chave))mapa.set(chave,{caso,trio,cpu:[]}); return mapa.get(chave); }
 function incluir(caso,trio,lado,valor,cpu){ if(typeof valor!=='number'||!Number.isFinite(valor))return; const v=porTrio(caso,trio); v[lado==='A2'||lado==="A'"?'Ap':lado]=valor; if(Number.isFinite(cpu))v.cpu.push(cpu); }

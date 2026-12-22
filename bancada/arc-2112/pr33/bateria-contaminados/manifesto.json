@@ -1,0 +1,20 @@
+{
+  "motivo": "varredura de disco",
+  "janelaInicio": "2026-12-22T03:20:00-03:00",
+  "arquivos": [
+    "01-pr33-c06-07.jsonl",
+    "01-pr33-c06-08.jsonl",
+    "01-pr33-c06-09.jsonl",
+    "01-pr33-c06-10.jsonl",
+    "01-pr33-c06-11.jsonl"
+  ],
+  "trios": [
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "janelaFim": "2026-12-22T03:26:00-03:00",
+  "casoIndice": 6
+}

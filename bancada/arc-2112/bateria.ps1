@@ -4,7 +4,7 @@ $p=Get-Process -Id $PID; $p.PriorityClass='BelowNormal'; $p.ProcessorAffinity=[i
 $unidades=[Collections.Generic.List[object]]::new()
 function Acrescentar($Etapa,$Tipo,$Pista,$Modo,$Caso,$Trio) {
  $nome=('{0:D2}-{1}-{2}-{3}-{4:D2}' -f $Etapa,$Tipo,$Pista,$Modo,$Trio) -replace '[^a-zA-Z0-9-]','-'
- if($Tipo -eq 'pr33'){$nome=('{0:D2}-pr33-c{1:D2}-{2:D2}' -f $Etapa,$Caso,$Trio)}
+ if($Tipo -eq 'pr33'){$nome=('{0:D2}-pr33-c{1:D2}-{2:D2}' -f $Etapa,$Caso,$Trio);if($Modo -eq 'repeticao'){$nome+='-repeticao'}}
  if($Tipo -eq 'f142'){$nome=('{0:D2}-f142-{1}-{2}-{3}-{4:D2}' -f $Etapa,$Pista,$Caso,$Modo,$Trio)}
  $preparo=($Tipo -eq 'm139' -and $Caso -eq 1)
  if($Tipo -eq 'm139'){$nome=if($preparo){('04-m139-preparo-{0}-{1}-{2:D2}' -f $Pista,$Modo,$Trio)}else{('01-m139-{0}-{1}-{2:D2}' -f $Pista,$Modo,$Trio)}}
@@ -14,6 +14,7 @@ $casos=[Collections.Generic.List[object]]::new()
 foreach($pista in @('canhoes-198','cima4','tudo-caro')){foreach($blocos in @(1,20,50)){foreach($encaixe in @($true,$false)){$casos.Add([pscustomobject]@{Pista=$pista;Blocos=$blocos;Encaixe=$encaixe})}}}
 foreach($blocos in @(1,5)){foreach($encaixe in @($true,$false)){$casos.Add([pscustomobject]@{Pista='cima1';Blocos=$blocos;Encaixe=$encaixe})}}
 foreach($i in @(6,13,19)){foreach($trio in 1..15){Acrescentar 1 'pr33' $casos[$i].Pista 'suspeito' $i $trio}}
+foreach($trio in @(7,8,9,10,11)){Acrescentar 1 'pr33' $casos[6].Pista 'repeticao' 6 $trio}
 foreach($trio in 1..15){Acrescentar 2 'pr31' 'cima4' 'ganho' -1 $trio}
 foreach($pista in @('tudo-caro','canhoes-198')){foreach($trio in 1..7){Acrescentar 2 'pr31' $pista 'partida' -1 $trio}}
 foreach($pista in @('tudo-caro','cima4','canhoes-198')){foreach($blocos in @(1,20)){foreach($trio in 1..7){Acrescentar 3 'f142' $pista 'gpu' $blocos $trio}}}
@@ -25,7 +26,7 @@ for($i=0;$i -lt $casos.Count;$i++){if($i -notin @(6,13,19)){foreach($trio in 1..
 foreach($pista in @('tudo-caro','canhoes-198')){foreach($trio in 1..7){Acrescentar 6 'pr31' $pista 'ganho' -1 $trio}}
 foreach($modo in @('sem-worker','com-worker')){foreach($trio in 1..7){foreach($pista in @('tudo-caro','cima4','canhoes-198')){Acrescentar 6 'm139' $pista $modo -1 $trio}}}
 if($Verificar){
- $esperados=@(45,29,42,20,21,231)
+ $esperados=@(50,29,42,20,21,231)
  for($e=1;$e -le 6;$e++){ $n=@($unidades | Where-Object Etapa -eq $e).Count; if($n -ne $esperados[$e-1]){throw "Quantidade inválida na etapa $e`: $n"}; [Console]::Out.WriteLine("etapa $e`: $n trios") }
  if($casos[6].Pista -ne 'cima4' -or $casos[6].Blocos -ne 1 -or -not $casos[6].Encaixe -or $casos[13].Pista -ne 'tudo-caro' -or $casos[13].Blocos -ne 1 -or $casos[13].Encaixe -or $casos[19].Pista -ne 'cima1' -or $casos[19].Blocos -ne 1 -or $casos[19].Encaixe){throw 'Matriz dos casos suspeitos divergente.'}
  if(@($unidades.Nome | Select-Object -Unique).Count -ne $unidades.Count){throw 'Nomes de unidades repetidos.'}; exit 0
@@ -67,9 +68,9 @@ function Fechar-Captura($Captura) {
 }
 function Commit-Dados([string]$Mensagem) {
  if($EnsaioRetomada){return}
- foreach($bloco in @('m139','pr31','pr33','pr34','pr35','f142')){foreach($pasta in @('bateria-unidades','bateria-incompletos','bateria-monitoramento')){ $caminho="bancada/arc-2112/$bloco/$pasta"; if(Test-Path -LiteralPath (Join-Path $raiz $caminho)){& git add -- $caminho; if($LASTEXITCODE -ne 0){throw 'git add falhou'}} }}
+ foreach($bloco in @('m139','pr31','pr33','pr34','pr35','f142')){foreach($pasta in @('bateria-unidades','bateria-incompletos','bateria-monitoramento','bateria-contaminados')){ $caminho="bancada/arc-2112/$bloco/$pasta"; if(Test-Path -LiteralPath (Join-Path $raiz $caminho)){& git add -- $caminho; if($LASTEXITCODE -ne 0){throw 'git add falhou'}} }}
  $staged=@(& git diff --cached --name-only)
- foreach($arq in $staged){if($arq -notmatch '^bancada/arc-2112/(m139|pr31|pr33|pr34|pr35|f142)/bateria-(unidades|incompletos|monitoramento)/'){throw "Arquivo staged fora da bateria: $arq"}}
+ foreach($arq in $staged){if($arq -notmatch '^bancada/arc-2112/(m139|pr31|pr33|pr34|pr35|f142)/bateria-(unidades|incompletos|monitoramento|contaminados)/'){throw "Arquivo staged fora da bateria: $arq"}}
  & git diff --cached --quiet
  if($LASTEXITCODE -eq 1){& git commit -m $Mensagem; if($LASTEXITCODE -ne 0){throw 'git commit falhou'}} elseif($LASTEXITCODE -ne 0){throw 'git diff falhou'}
 }
@@ -119,6 +120,7 @@ public static class ArcJobBateria {
  $etapaAtual=0
  foreach($u in $unidades){
   if("$($u.Etapa):$($u.Tipo)" -in $pulos){continue}
+  if($u.Etapa -eq 2){$pendente=Join-Path $dirAud 'pr33/repeticao-pendente.flag';if(Test-Path -LiteralPath $pendente){$completas=$true;foreach($t in @(7,8,9,10,11)){$rf=Join-Path $dirAud ('pr33/bateria-unidades/01-pr33-c06-{0:D2}-repeticao.jsonl' -f $t);if(-not (Test-Path -LiteralPath $rf)){$completas=$false}};if($completas -or '1:pr33' -in $pulos){Remove-Item -LiteralPath $pendente -Force}else{throw 'Repetições contaminadas ainda incompletas.'}}}
   if($u.Etapa -ne $etapaAtual){if($etapaAtual -ne 0){Commit-Dados "Registra etapa $etapaAtual da bateria do arc"}; $etapaAtual=$u.Etapa; Write-Output "ETAPA $etapaAtual"}
   $unidadesDir=Join-Path (Join-Path $dirAud $u.Tipo) $(if($EnsaioRetomada){'ensaio-retomada-unidades'}else{'bateria-unidades'}); $incompletos=Join-Path (Join-Path $dirAud $u.Tipo) $(if($EnsaioRetomada){'ensaio-retomada-incompletos'}else{'bateria-incompletos'})
   $pastaMonitor=Join-Path (Join-Path $dirAud $u.Tipo) $(if($EnsaioRetomada){'ensaio-retomada-monitoramento'}else{'bateria-monitoramento'})

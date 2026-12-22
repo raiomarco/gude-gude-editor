@@ -1,4 +1,4 @@
-import { readFileSync, appendFileSync } from "node:fs";
+import { readFileSync, appendFileSync, existsSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { homedir, loadavg } from "node:os";
 import { setTimeout as esperar } from "node:timers/promises";
@@ -6,6 +6,11 @@ import assert from "node:assert/strict";
 import { pathToFileURL, fileURLToPath } from 'node:url';
 const {chromium} = await import(pathToFileURL(process.env.PLAYWRIGHT_CORE).href);
 const [modo, arquivo, rodadas, filtro] = process.argv.slice(2);
+if(process.env.ARC_ENSAIO==='0' && modo==='ganho' && filtro==='cima4' && existsSync(new URL('../pr33/repeticao-pendente.flag',import.meta.url))) {
+  writeFileSync(new URL('../bateria-ajustes/reiniciar-limite.flag',import.meta.url),'reinício planejado para repetir trios contaminados');
+  console.error('REPETICAO_PENDENTE: reiniciar entre blocos antes do PR 31.');
+  process.exit(76);
+}
 assert(["imagem","ganho","partida"].includes(modo) && arquivo);
 const refs = {A:"d0b95eca", "A'":"d0b95eca", B:"6ab486ac"};
 const ler = caminho => readFileSync(new URL(caminho,import.meta.url),"utf8");
