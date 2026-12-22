@@ -798,7 +798,15 @@ export const emSequencia = (blocos) => blocos.length > 0 && blocos.every((b) => 
 // ao soltar, ele monta de novo completo. Física, 3D e corrida: sempre completo.
 // campo: o tamanho máximo da pista (px; o editor e a leitura dos códigos usam
 // TAMANHO_DO_CAMPO — 02/12, pedido do usuário). Sem ele (as oficiais), não confere.
-export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true } = {}) {
+// reuso: true = as peças de um bloco que não mudou de lugar, de giro nem de geometria
+// são as MESMAS (os mesmos objetos) da última montagem com reuso. Só o editor usa,
+// DURANTE um arrasto, e sempre com lados: false. Ninguém pode escrever nelas: os blocos
+// com estado (Começo, Final, Portal, Botão, Porta) ficam de fora, e a corrida, que guarda
+// contas no canhão (ateAsParedes2), só recebe a montagem completa.
+const LISTAS_DAS_PECAS = { zonas: null, pisos: "blocoDoPiso", paredes: "blocoDaParede", postes: "blocoDoPoste", obstaculos: "blocoDoObstaculo", turbos: null, bumpers: null, caixas: null, rotores: null, canhoes: null, funis: null };   // (lista: a dos donos)
+const pecasGuardadas = new WeakMap();   // bloco do rascunho -> as peças dele
+const temEstado = (b, g) => BLOCOS[b.tipo].unico || g.portal || [g.saidasDePortal, g.botoes, g.portas].some((l) => l && l.length);
+export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true, reuso = false } = {}) {
   const erros = [], avisos = [];
   let blocos = Array.isArray(definicao && definicao.blocos) ? definicao.blocos.filter((b) => b && typeof b === "object") : [];
   for (const b of blocos) if (!BLOCOS[b.tipo]) erros.push({ texto: `Bloco desconhecido: ${b.tipo}.`, bloco: b.id });
@@ -859,11 +867,33 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
       b = porId.get(n);
     }
   }
+  const registrar = (b, T, z0, formas, caixa, caminho) => {
+    const c = conexoes.get(b.id) || conexoesDoBloco(b, quantas);
+    const registro = { id: b.id, tipo: b.tipo, zonas: [z0, pista.zonas.length], formas, caixa,
+                       entradas: c.entradas, saidas: c.saidas, entrada: c.entrada, saida: c.saida, caminho,
+                       inicio: c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 }, fim: c.saida || c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 } };
+    pista.blocos.push(registro);
+    info.set(b.id, registro);
+    return registro;
+  };
+  reuso = reuso && !lados;   // (os lados das paredes pedem o chão de cada bloco)
   for (const b of blocos) {
     let g;
     try { g = geometriaDoBloco(b.tipo, b.params, quantas, larguraQueChega.get(b.id), sQueChega.get(b.id), passaDe(b), sInteiro); } catch (erro) { erros.push({ texto: `Não consegui montar ${nomeDoBloco(b.tipo)}.`, bloco: b.id }); continue; }
     const T = transformacao(b), P = T.ponto, D = T.dir;
     const z0 = pista.zonas.length, formas = [];
+    const ja = reuso && pecasGuardadas.get(b);
+    // (o g vem do cache: o mesmo objeto = o mesmo tipo, parâmetros e largura que chega)
+    if (ja && ja.g === g && ja.id === b.id && ja.x === T.x && ja.y === T.y && ja.angulo === T.angulo) {
+      for (const k in LISTAS_DAS_PECAS) {
+        const donos = pista[LISTAS_DAS_PECAS[k]];
+        for (const peca of ja.listas[k]) { pista[k].push(peca); if (donos) donos.push(b.id); }
+      }
+      registrar(b, T, z0, ja.formas, ja.caixa, ja.caminho);
+      continue;
+    }
+    const antes = {};
+    if (reuso) for (const k in LISTAS_DAS_PECAS) antes[k] = pista[k].length;
     for (const z of g.zonas) {
       const zona = { ...z, poligono: z.poligono.map(P), bloco: b.id };   // (bloco: a QUEDA DE BLOCOS desliga a zona junto)
       if (z.dir) zona.dir = D(z.dir);
@@ -911,12 +941,12 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
       formas.push(cantos);
     }
     if (BLOCOS[b.tipo].final) { pista.chegada = [...P(g.chegada.slice(0, 2)), ...P(g.chegada.slice(2))]; pista.chegadaAtras = !!g.chegadaAtras; }
-    const c = conexoes.get(b.id) || conexoesDoBloco(b, quantas);
-    const registro = { id: b.id, tipo: b.tipo, zonas: [z0, pista.zonas.length], formas, caixa: caixaDe(formas.flat()),
-                       entradas: c.entradas, saidas: c.saidas, entrada: c.entrada, saida: c.saida, caminho: g.caminho.map(P),
-                       inicio: c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 }, fim: c.saida || c.entrada || { p: [T.x, T.y], t: T.angulo, W: 0 } };
-    pista.blocos.push(registro);
-    info.set(b.id, registro);
+    const { caixa, caminho } = registrar(b, T, z0, formas, caixaDe(formas.flat()), g.caminho.map(P));
+    if (reuso && !temEstado(b, g)) {
+      const listas = {};
+      for (const k in antes) listas[k] = pista[k].slice(antes[k]);
+      pecasGuardadas.set(b, { g, id: b.id, x: T.x, y: T.y, angulo: T.angulo, listas, formas, caixa, caminho });
+    }
   }
   // PORTAL: cada Azul vai para o Rosa do mesmo canal (sem Rosa = erro: a
   // bolinha não teria para onde ir); Rosa sem Azul = aviso. O Rosa tem a
