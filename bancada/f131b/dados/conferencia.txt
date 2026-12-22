@@ -1,0 +1,29 @@
+{
+  trios: 600,
+  h: [
+    {
+      '23422b107ea13dbd0efbb78e428832905931bfa6b0bd145fd62ee4d0fbe306ec': 600
+    },
+    {
+      '23422b107ea13dbd0efbb78e428832905931bfa6b0bd145fd62ee4d0fbe306ec': 600
+    },
+    {
+      '23422b107ea13dbd0efbb78e428832905931bfa6b0bd145fd62ee4d0fbe306ec': 600
+    }
+  ],
+  alvo: [ 0, 0, 0 ]
+}
+recorte { f138: { n: 480, falhas: 0 }, duplicado: { n: 20, falhas: 0 } } 0 []
+vinte {
+  editor: { n: 840, falhas: 0 },
+  inicio: { n: 480, falhas: 0 },
+  checkpoint: { n: 480, falhas: 0 }
+} 0 []
+tudo-caro choques brutos diferentes 0
+tudo-caro 40 edições iguais 34 encaixes
+cima4 choques brutos diferentes 0
+cima4 40 edições iguais 40 encaixes
+canhoes-198 choques brutos diferentes 40
+canhoes-198 40 edições iguais 10 encaixes
+software controle anterior detectado
+rtx controle anterior detectado

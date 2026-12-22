@@ -3,6 +3,7 @@ cd "$t/bancada/f138"
 sed 's/"$R5_SCOPE"/"$R5_SCOPE-$$"/' "$v/r5/navegador.sh" > "$t/b/browser.sh"; chmod +x "$t/b/browser.sh"
 sed 's/q.contorno.map/(q.contorno ?? q.pontos).map/' pagina.mjs > pagina-b.mjs
 sed '/^async function rodarImagem()/,$d
+s@polling: 50@polling: 50, timeout: 90000@
 s@./pagina.mjs@./pagina-b.mjs@
 s@{ abrirDefinicao, quadro@{ contornoDeGosma, abrirDefinicao, quadro@
 s@/index.html`@/index.html?worker=${lado==="B" ? worker : 0}`@

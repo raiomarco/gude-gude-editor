@@ -62,6 +62,7 @@ for(const nome of ['recorte','vinte']){
   }
  }
  console.log(nome,resultados,pendentes.length,pendentes.slice(0,10))
+ if(!parcial)assert.equal(pendentes.length,0)
  if(!parcial&&nome==='vinte'){
   assert.equal(ed.size,3)
   assert.equal(resultados.editor.n,840)
@@ -75,5 +76,22 @@ for(const nome of ['recorte','vinte']){
   console.log(id,'choques brutos diferentes',brutos.length)
   assert.deepEqual(A,B.map(({materializado,semContorno,...x})=>({...x,choques:materializado??x.choques})))
   console.log(id,A.length,'edições iguais',A.filter(e=>e.encaixe).length,'encaixes')
+ }
+}
+if(!parcial){
+ const horas=readFileSync(dir+'horas.tsv','utf8').trim().split('\n').slice(1).map(l=>l.split('\t'))
+ assert.equal(horas.length,492)
+ horas.forEach(([i,data,carga],j)=>{
+  assert.equal(+i,j+108)
+  assert(Date.parse(data)>Date.parse('2026-12-21T19:52:00-03:00')&&Number.isFinite(+carga))
+ })
+ trios.forEach((r,i)=>assert.equal(i,r.i))
+ const antiga=ler('anterior.jsonl')
+ assert.equal(antiga.length,2)
+ for(const r of antiga){
+  const base=ler('recorte.jsonl').find(b=>b.lado==='A'&&b.id===r.id&&b.perfil===r.perfil&&b.t===r.t)
+  assert.equal(r.fotos['duplicado-0'].hash,base.fotos['duplicado-0'].hash)
+  assert.notEqual(r.fotos['duplicado-1'].hash,base.fotos['duplicado-1'].hash)
+  console.log(r.perfil,'controle anterior detectado')
  }
 }

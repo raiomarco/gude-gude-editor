@@ -4,7 +4,7 @@ t=/tmp/gude-f131
 atual=$(git rev-parse d0b95eca)
 export GIT_AUTHOR_DATE='2026-12-21T19:30:00-0300' GIT_COMMITTER_DATE='2026-12-21T19:30:00-0300' GIT_AUTHOR_NAME=F131b GIT_COMMITTER_NAME=F131b GIT_AUTHOR_EMAIL=f131b@localhost GIT_COMMITTER_EMAIL=f131b@localhost
 for p in codificar grade-fina preparar-pista montagem-editor desenho-cache reuso-editor worker-testar lados-faixas batalha-vetor canhao-indice grade-laco setas-caixa cores-canhao passo-js gosma miniatura-cache choques-cache grade-adiada ima-grade codificar-rapido quadro-recorte; do
- head=$(git rev-parse origin/pr/$p)
+ head=$(awk -v p="$p" '$1==p{print $3}' "$a/dados/mesclas.tsv")
  if ! git merge-tree --write-tree "$atual" "$head" > "$t/b/merge"; then
   cat "$t/b/merge" >&2
   [[ $p == grade-adiada ]] || exit 1

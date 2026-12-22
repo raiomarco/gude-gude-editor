@@ -1,4 +1,5 @@
-const isolado=candDir.endsWith('/recorte')
+const anterior=candDir.endsWith('/anterior')
+const isolado=anterior||candDir.endsWith('/recorte')
 let worker=0
 async function edicoes(){
   const ed=editorDeCima, dados=[]
@@ -76,7 +77,7 @@ async function tomar(perfil,dpr,lado,id,t){
     assert.equal(b.id,c.id);assert.notDeepEqual(b.caixa,c.caixa)
     const x=(b.caixa.x1+b.caixa.x2)/2,y=(b.caixa.y1+b.caixa.y2)/2
     for(const sel of [[],[b.id]])fotos['duplicado-'+sel.length]=await page.evaluate(desenharECapturar,{x,y,zoom:0.5,sel})
-    assert.notEqual(fotos['duplicado-0'].hash,fotos['duplicado-1'].hash)
+    if(!anterior)assert.notEqual(fotos['duplicado-0'].hash,fotos['duplicado-1'].hash)
    }
   }else{
    const {x,y,w,h}=info.telaCss, mx=x+w/2,my=y+h/2
@@ -120,16 +121,24 @@ async function tomar(perfil,dpr,lado,id,t){
 }
 try{
  const feitos=new Set()
- const arquivo=process.env.a+'/dados/'+(isolado?'recorte':'vinte')+'.jsonl'
+ const arquivo=process.env.a+'/dados/'+(anterior?'anterior':isolado?'recorte':'vinte')+'.jsonl'
  for(const l of readFileSync(arquivo,'utf8').split('\n').filter(Boolean)){
    const r=JSON.parse(l)
    if(r.tipo==='imagem')feitos.add([r.perfil,r.dpr,r.worker,r.id,r.t,r.lado].join())
  }
  for(const perfil of ['software','rtx'])for(const dpr of (isolado?[1]:[1,2]))for(worker of (isolado?[0]:[0,1]))
  for(const id of PISTAS.slice(0,3))for(let t=1;t<=5;t++)for(const lado of t%2?['A','B']:['B','A']){
+  if(anterior&&(id!=='canhoes-198'||t!==1||lado==='A'))continue
   if(worker&&lado==="A")continue
   if(feitos.has([perfil,dpr,worker,id,t,lado].join()))continue
   console.error(new Date(),perfil,dpr,worker,id,t,lado)
-  await tomar(perfil,dpr,lado,id,t)
+  for(let tentativa=1;;tentativa++){
+   try{await tomar(perfil,dpr,lado,id,t);break}
+   catch(e){
+    if(tentativa>=4||!String(e).match(/waitForFunction: Timeout|Failed to launch|browserType.launch|page.goto: Timeout/))throw e
+    console.error('Falha de inicialização',tentativa,String(e).slice(0,180))
+    await esperar(5000)
+   }
+  }
  }
 }finally{server.close()}
