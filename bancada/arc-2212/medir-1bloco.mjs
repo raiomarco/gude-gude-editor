@@ -202,7 +202,7 @@ try {
         // (a leitura depois da tomada vale como a de antes da próxima)
         amb = await ambiente();
         if (m.cpuOutrosDurante > 20) motivo = `CPU de terceiros durante a tomada: ${m.cpuOutrosDurante}%`;
-        else if (passou(amb)) motivo = "carga acima do limite depois da tomada";
+        else if (passou(amb)) motivo = `carga acima do limite depois da tomada (a régua esperou ${Math.round(amb.esperaMs / 1000)} s; o normal é 10)`;
       }
       const hora = new Date().toISOString();
       if (!motivo) { gravar({ tipo: "rodada", rodada: r, tentativa, hora }); console.log(`${hora} rodada ${r}/${rodadas}`); break; }
