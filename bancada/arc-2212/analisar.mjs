@@ -1,0 +1,62 @@
+// Analisa uma série de medir-1bloco.mjs a partir do dado bruto.
+// Uso: node analisar.mjs <serie.jsonl> [--bruto] [--alvo=B]
+// Diferença de uma rodada: 100 * (X - média dos A) / média dos A; positivo = X mais LENTO.
+// Para o controle, cada A é comparado com a média dos OUTROS A. Permutação: sob a hipótese nula
+// o rótulo do alvo pode trocar com o de qualquer A dentro da rodada (20 mil sorteios, semente fixa).
+import { readFileSync } from "node:fs";
+const [arq, ...ops] = process.argv.slice(2);
+const linhas = readFileSync(arq, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+const plano = linhas.find((l) => l.tipo === "plano"), nomes = Object.keys(plano.lados);
+const controles = nomes.filter((n) => /^A\d*$/.test(n)), alvos = nomes.filter((n) => !controles.includes(n));
+const med = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const media = (v) => v.reduce((a, b) => a + b, 0) / v.length;
+const f = (x, n = 2) => (x >= 0 ? "+" : "") + x.toFixed(n);
+
+const porChave = new Map();
+for (const t of linhas.filter((l) => l.tipo === "tomada")) { const k = `${t.rodada}:${t.tentativa}`; if (!porChave.has(k)) porChave.set(k, {}); porChave.get(k)[t.lado] = t; }
+const rodadas = new Map();
+for (const [k, r] of porChave) if (Object.keys(r).length === nomes.length) rodadas.set(+k.split(":")[0], r);
+console.log(`${arq}\n${plano.caso}, semente ${plano.semente}: ${rodadas.size} rodadas completas de ${plano.rodadas}`);
+
+const fatia = (t) => { const q = t.longa.quadros, n = t.longa.aquecimento; return Object.fromEntries(Object.entries(q).map(([c, v]) => [c, v.slice(n)])); };
+const portaoLonga = (t) => fatia(t).portao.join(""), portaoCurta = (t) => [...t.curta.frio.portao, ...t.curta.quadros.portao].join("");
+const medidas = {
+  "curta: média dos 4 quadros": [(t) => t.curta.msQuadro, portaoCurta],
+  "curta: 1º quadro": [(t) => t.curta.quadros.total[0], portaoCurta],
+  "curta: montagem": [(t) => media(t.curta.quadros.montagem), portaoCurta],
+  "curta: desenho": [(t) => media(t.curta.quadros.desenho), portaoCurta],
+  "curta: imaPara": [(t) => media(t.curta.quadros.ima), portaoCurta],
+  "longa: mediana de 120": [(t) => med(fatia(t).total), portaoLonga],
+  "longa: média de 120": [(t) => media(fatia(t).total), portaoLonga],
+  "longa: montagem (mediana)": [(t) => med(fatia(t).montagem), portaoLonga],
+  "longa: desenho (mediana)": [(t) => med(fatia(t).desenho), portaoLonga],
+  "longa: imaPara (mediana)": [(t) => med(fatia(t).ima), portaoLonga],
+};
+function sorteador(s) { return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function sinal(contra, n) { let p = 0, c = 1; const k = Math.max(contra, n - contra); for (let i = 0; i <= n; i++) { if (i >= k) p += c; c = (c * (n - i)) / (i + 1); } return Math.min(1, (2 * p) / 2 ** n); }
+
+for (const alvo of alvos) for (const [nome, [valor, portao]] of Object.entries(medidas)) {
+  const usadas = [...rodadas.values()].filter((r) => new Set([...controles, alvo].map((n) => portao(r[n]))).size === 1);
+  if (!usadas.length) { console.log(`\n${nome} [${alvo}]: nenhuma rodada com portão igual`); continue; }
+  const v = usadas.map((r) => [valor(r[alvo]), ...controles.map((c) => valor(r[c]))]);
+  const dif = (linha, i) => { const o = linha.filter((_, j) => j !== i), m = media(o); return (100 * (linha[i] - m)) / m; };
+  const d = v.map((l) => dif(l, 0)), ms = v.map((l) => l[0] - media(l.slice(1)));
+  const aa = controles.map((_, i) => v.map((l) => dif(l.slice(1), i)));
+  const obs = Math.abs(med(d)), rnd = sorteador(7); let iguais = 0; const N = 20000;
+  const todas = v.map((l) => l.map((_, i) => dif(l, i)));
+  for (let k = 0; k < N; k++) if (Math.abs(med(todas.map((l) => l[Math.floor(rnd() * l.length)]))) >= obs - 1e-12) iguais++;
+  const contra = d.filter((x) => x > 0).length;
+  console.log(`\n${nome} [${alvo}]  (${usadas.length} rodadas; ${rodadas.size - usadas.length} fora por portão diferente)`);
+  console.log(`  A ${med(v.flatMap((l) => l.slice(1))).toFixed(3)} ms | ${alvo} ${med(v.map((l) => l[0])).toFixed(3)} ms | diferença mediana ${f(med(d))}% (${f(med(ms), 3)} ms) | contra ${contra}/${d.length} | sinal p=${sinal(contra, d.length).toFixed(3)} | permutação p=${((iguais + 1) / (N + 1)).toFixed(4)}`);
+  console.log(`  A/A: medianas ${aa.map((x) => f(med(x))).join(" / ")}% | |ruído| mediano ${med(aa.flat().map(Math.abs)).toFixed(2)}%`);
+}
+console.log("\nPortão (quadros com encontros abertos / total) e aquecimento, por lado:");
+for (const n of nomes) {
+  const ts = [...rodadas.values()].map((r) => r[n]);
+  const c = ts.flatMap((t) => [...t.curta.frio.portao, ...t.curta.quadros.portao]), l = ts.flatMap((t) => t.longa.quadros.portao);
+  const abertos = ts.flatMap((t) => [...t.curta.frio.msEncontros, ...t.curta.quadros.msEncontros, ...t.longa.quadros.msEncontros]).filter((x) => x > 0);
+  console.log(`  ${n}: curta ${c.filter(Boolean).length}/${c.length}, longa ${l.filter(Boolean).length}/${l.length}; msDosEncontros ${abertos.length ? `mediana ${med(abertos).toFixed(2)}, máx ${Math.max(...abertos).toFixed(2)}` : "-"}; aquecimento ${med(ts.map((t) => t.longa.aquecimento))}; não estáveis ${ts.filter((t) => !t.longa.estavel).length}`);
+}
+const posicoes = nomes.map((_, i) => [...rodadas.values()].flatMap((r) => { const m = media(controles.map((c) => med(fatia(r[c]).total))); return controles.filter((c) => r[c].posicao === i + 1).map((c) => (100 * (med(fatia(r[c]).total) - m)) / m); }));
+console.log(`Efeito de posição nos A (longa, % da média dos A): ${posicoes.map((p, i) => `${i + 1}ª ${p.length ? f(med(p)) : "-"}`).join(", ")}`);
+if (ops.includes("--bruto")) for (const [n, r] of [...rodadas].sort((a, b) => a[0] - b[0])) console.log(`${String(n).padStart(2)} ${Object.values(r).sort((a, b) => a.posicao - b.posicao).map((t) => `${t.lado}: ${t.curta.msQuadro.toFixed(1)}/${med(fatia(t).total).toFixed(2)}`).join("  ")}  CPU ${Object.values(r).map((t) => Math.round(t.cpuTotalPct)).join(",")}`);
