@@ -63,9 +63,9 @@ começo e no fim de cada tomada confere se o `#ed-tela` está acelerado; soltar 
 trocando, ao servir `blocos.js`, a linha que mede o tempo (nas duas versões).
 
 Controles (erro plantado na candidata; `dados/imagem/controles.txt` e `controle-*.png`):
-- sem conferir o ângulo: acusa só em `gira-soltos` (14 de 48 quadros; a caixa e o turbo girados pela alça);
-- sem conferir o x ou o y: os 12 primeiros casos NÃO acusavam o x, porque nenhum arrasto era num eixo só. O caso `um-eixo` foi criado
-  por isso e acusa os dois (3 e 4 de 28 quadros).
+- sem conferir o ângulo: acusa só em `gira-soltos` (14 de 24 quadros; a caixa e o turbo girados pela alça);
+- sem conferir o x ou o y: os 12 primeiros casos NÃO acusavam o x, porque nenhum arrasto era num eixo só (o y só foi testado no caso novo). O caso `um-eixo` foi criado
+  por isso e acusa os dois (3 e 4 de 14 quadros).
 
 Fora: a imagem do Testar e o HTML em volta do canvas (só o `#ed-tela`); toque e celular; peça nova vinda da biblioteca, apagar soltando
 nela e colar. Nos casos do canhão, a seleção "canhão escolhido durante o arrasto de outra peça" é montada pelo roteiro (há também a
