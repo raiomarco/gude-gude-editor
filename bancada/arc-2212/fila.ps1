@@ -172,7 +172,7 @@ try {
    $nome="ensaio-$($s.serie)-$([DateTime]::Now.ToString('HHmmss'))"; $arq=Join-Path $pasta "$nome.jsonl"; $reg=Join-Path $env:TEMP $nome
    while($true){
     if([DateTimeOffset]::Now -ge $limite){throw 'Ensaio: a CPU ficou acima de 75% ou havia jogo por 20 min.'}
-    $q=[ArcFila]::Criar(); $a=[ArcFila]::Cpu($q); Start-Sleep 5; $b=[ArcFila]::Cpu($q); [ArcFila]::Encerrar($q); $cpu=100*($b[2]-$a[2])/($b[1]-$a[1])
+    $q=[ArcFila]::Criar(); $a=[ArcFila]::Cpu($q); Start-Sleep 5; $b=[ArcFila]::Cpu($q); [ArcFila]::Encerrar($q); $cpu=100*($b[1]-$a[1])/($b[0]-$a[0])
     if($cpu -gt 75){Write-Linha "espera: CPU em $([int]$cpu)%"; Start-Sleep 10; continue}
     Write-Linha "ENSAIO $($s.serie), CPU em $([int]$cpu)%"
     $r=Invoke-Filho 'node' @("$dir/bloco.mjs",$s.pr,$arq,'1',$s.base,$s.candidata,$s.pista) $limite $reg

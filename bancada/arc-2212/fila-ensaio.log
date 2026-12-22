@@ -1,0 +1,10 @@
+2026-12-22T11:39:25.2672268-03:00 ENSAIO pr35-ganho, CPU em 0%
+2026-12-22T11:40:38.5347878-03:00   1ª A1 sha=d0b95eca editor.js=18c6dff4 certo=True tempos=24 chrome=159.0.8154.113 canvas=enabled placa=ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) cpu=13.93
+2026-12-22T11:40:38.5725833-03:00   2ª B1 sha=2f7e1a8 editor.js=346ca67e certo=True tempos=24 chrome=159.0.8154.113 canvas=enabled placa=ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) cpu=8.93
+2026-12-22T11:40:38.6064072-03:00   3ª B2 sha=2f7e1a8 editor.js=346ca67e certo=True tempos=24 chrome=159.0.8154.113 canvas=enabled placa=ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) cpu=17.41
+2026-12-22T11:40:38.6424053-03:00   4ª A2 sha=d0b95eca editor.js=18c6dff4 certo=True tempos=24 chrome=159.0.8154.113 canvas=enabled placa=ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) cpu=16.96
+2026-12-22T11:40:43.7155554-03:00 ENSAIO pr34-canhoes-198, CPU em 0%
+2026-12-22T11:41:33.8492156-03:00   1ª A1 sha=d0b95eca codigo.js=34551177 certo=True tempos=1 chrome=159.0.8154.113 canvas=enabled placa=ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) cpu=28.61
+2026-12-22T11:41:33.8898417-03:00   2ª B1 sha=36beffbc codigo.js=4d5f7a83 certo=True tempos=1 chrome=159.0.8154.113 canvas=enabled placa=ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) cpu=22.67
+2026-12-22T11:41:33.9316954-03:00   3ª B2 sha=36beffbc codigo.js=4d5f7a83 certo=True tempos=1 chrome=159.0.8154.113 canvas=enabled placa=ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) cpu=19.12
+2026-12-22T11:41:33.9796407-03:00   4ª A2 sha=d0b95eca codigo.js=34551177 certo=True tempos=1 chrome=159.0.8154.113 canvas=enabled placa=ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) cpu=17.87
