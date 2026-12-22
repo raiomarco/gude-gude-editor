@@ -2,19 +2,21 @@
 
 Os arquivos `ensaio*` são ensaios, feitos com outra carga ativa na máquina: não são resultados da bateria e não servem para concluir ganhos ou regressões. A base é `d0b95eca`. Dados brutos de cada bloco e seus roteiros ficam nas respectivas pastas; sem push.
 
-Use PowerShell 7 na raiz da branch local. Rode um bloco por vez, aguarde o processo e consulte seu arquivo `.FIM` e os logs antes de iniciar outro. O nome da série deve ser novo; nomes que começam com `ensaio` usam o limite de CPU original de 40%, e outros usam os controles definitivos. Exemplos para a bateria definitiva:
+Quando a liderança confirmar a janela, use PowerShell 7 na raiz de uma worktree da branch local `aud/arc-ganhos`:
 
 ```powershell
-pwsh -NoProfile -File bancada/arc-2112/iniciar.ps1 -Bloco m139 -Serie bateria
-pwsh -NoProfile -File bancada/arc-2112/iniciar.ps1 -Bloco pr33 -Serie bateria
-pwsh -NoProfile -File bancada/arc-2112/iniciar.ps1 -Bloco pr31 -Serie bateria
-pwsh -NoProfile -File bancada/arc-2112/iniciar.ps1 -Bloco pr35 -Serie bateria
-pwsh -NoProfile -File bancada/arc-2112/iniciar.ps1 -Bloco pr34 -Serie bateria
+pwsh -NoProfile -File bancada/arc-2112/iniciar-bateria.ps1
 ```
 
-O comando devolve o PID de um processo oculto; aguarde-o por PID, por exemplo `Wait-Process -Id <PID>`, e examine o `.FIM`. O primeiro bloco definitivo grava `bateria-inicio.txt`; os demais compartilham esse início e o limite de cinco horas. Interrupções deixam JSONL parcial; não reutilize o nome de série. `ARC_PULAR_CASOS` existe apenas para retomar o ensaio do PR 33 depois de uma falha, e deve ficar ausente na bateria.
+O comando devolve PID, log e `.FIM` de um processo oculto independente. Por padrão, cada execução dura no máximo 180 minutos (`-Minutos` aceita 1 a 300). A ordem é M139; PR 33 com um bloco; PR 31 Cima4 desfazer/refazer e partida; restante do PR 33; restante do PR 31; PR 35; PR 34. O roteiro de PR 31 mede todas as operações de edição nas mesmas tomadas de Cima4 usadas para desfazer/refazer. Ao concluir cada etapa, o lançador faz commit local dos dados; também registra os dados completos acumulados ao parar. Não faz push.
 
-O controle mede CPU total com `GetSystemTimes`, CPU do `vmmemWSL` com duas leituras dos contadores brutos do Windows e estima a CPU de terceiros subtraindo a CPU de Node e do verificador. Para o limite, usa CPU total, conservadora, de até 15%, e até um núcleo do `vmmemWSL`. Em caso de carga acima do limite durante cinco minutos, a bateria termina com erro; em caso de jogo, espera até uma hora. Durante os ensaios esses limites de duração ainda não contam. Os contadores de GPU são somados por PID, e leitura incompleta bloqueia a próxima tomada. Janela ativa em tela cheia também bloqueia, por precaução. O Roblox é verificado por memória e CPU em cinco segundos.
+Cada trio é uma unidade validada em `bateria-unidades/`, dentro da pasta do respectivo bloco. Execute o mesmo comando na janela seguinte para continuar: unidades prontas são verificadas e puladas; um trio interrompido é preservado em `bateria-incompletos/` no mesmo bloco e refeito inteiro. O arquivo temporário de uma unidade em andamento fica em `%TEMP%\gude-marc-bateria`; não o apague entre uma interrupção abrupta e a retomada. Um lock impede duas baterias simultâneas, e uma verificação recusa reiniciar se sobrar Node desta bancada. O `.FIM` informa `COMPLETO`, `PAUSADO_JANELA` ou `ERRO`; verifique também os logs. Uma espera de carga de cinco minutos ou uma espera de jogo de uma hora termina a execução e permite retomada posterior. Uma nova janela tem seu próprio limite de tempo.
+
+O plano pode ser verificado sem medir: `pwsh -NoProfile -File bancada/arc-2112/bateria.ps1 -IdExec teste -Verificar`. Os lançadores por bloco são úteis para ensaio; séries cujo nome começa com `ensaio` não esperam CPU baixa, por orientação da liderança, mas mantêm o controle de jogo.
+
+Estimativas grosseiras obtidas extrapolando os intervalos dos ensaios sob carga, não previsões para a máquina quieta: M139 ~2h20; PR 33 de um bloco ~4h15; PR 31 prioritário ~1h55; restante do PR 33 ~3h30; restante do PR 31 ~55 min; PR 35 ~10 min; PR 34 ~12 min. O reinício de Node por trio e as esperas definitivas podem alterá-las. Uma janela de três horas pode não alcançar todos os itens; o lançador para e retoma pelos arquivos concluídos.
+
+O controle mede CPU total com `GetSystemTimes`, CPU do `vmmemWSL` com duas leituras dos contadores brutos do Windows e estima a CPU de terceiros subtraindo a CPU de Node e do verificador. Para o limite, usa CPU total, conservadora, de até 15%, e até um núcleo do `vmmemWSL`. Em caso de carga acima do limite durante cinco minutos, a bateria termina com erro; em caso de jogo, espera até uma hora. Durante os ensaios esses limites de duração ainda não contam. Os contadores de GPU são somados por PID, e leitura incompleta de processo ativo bloqueia a próxima tomada. Janela ativa em tela cheia também bloqueia, por precaução. O Roblox é verificado por memória e CPU em cinco segundos.
 
 Cada tomada grava hora, CPU total e, nas versões atuais do controle, CPU estimada de terceiros e núcleos do `vmmemWSL`. As primeiras tomadas de M139 antecedem essa última instrumentação. Na chamada de Chrome, o Job Object impõe prioridade BelowNormal e afinidade de 24 processadores; o verificador confere prioridade e afinidade dos processos existentes, antes e depois do carregamento da página. A primeira tentativa do PR 31 detectou um processo do Chrome com afinidade dos 32 processadores e foi encerrada antes de registrar tomada; o limite de afinidade no Job Object foi acrescentado em seguida. O perfil Chrome fica em `gude-marc-chrome`, dentro de `%TEMP%`, e todas as janelas são ocultas ou headless.
 

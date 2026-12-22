@@ -2,6 +2,7 @@ param([string]$Serie = 'ensaio', [int]$Trios = 1)
 $ErrorActionPreference = 'Stop'
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 trap { [Console]::Error.WriteLine($_.ToString()); [IO.File]::WriteAllText((Join-Path $dir "$Serie.FIM"),"ERRO: $_"); exit 1 }
+if($Serie -notlike 'ensaio*'){throw 'Use iniciar-bateria.ps1 para a série definitiva.'}
 $p = Get-Process -Id $PID; $p.PriorityClass = 'BelowNormal'; $p.ProcessorAffinity = [intptr]0xffffff
 Add-Type @'
 using System;
@@ -29,12 +30,7 @@ Set-Location $raiz
 $env:PLAYWRIGHT_CORE = 'C:\Users\mbenl\AppData\Local\npm-cache\_npx\9833c18b2d85bc59\node_modules\playwright-core\index.mjs'
 $env:CHROMIUM = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 $env:F139_HEADLESS = '1'; $env:F139_PERFIL = 'nativo'; $env:F139_TRIOS = "$Trios"
-$env:ARC_ENSAIO = if ($Serie -like 'ensaio*') { '1' } else { '0' }
-if ($env:ARC_ENSAIO -eq '0') {
- $inicioArquivo=Join-Path (Split-Path $dir -Parent) 'bateria-inicio.txt'
- if (-not (Test-Path -LiteralPath $inicioArquivo)) { [IO.File]::WriteAllText($inicioArquivo,[DateTimeOffset]::Now.ToString('o')) }
- $env:ARC_INICIO_BATERIA=[IO.File]::ReadAllText($inicioArquivo).Trim()
-}
+$env:ARC_ENSAIO = '1'
 $env:TEMP = 'C:\Users\mbenl\AppData\Local\Temp\gude-marc-chrome'
 $env:TMP = $env:TEMP
 New-Item -ItemType Directory -Force $env:TEMP | Out-Null

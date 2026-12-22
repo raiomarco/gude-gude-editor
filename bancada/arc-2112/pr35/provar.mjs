@@ -343,7 +343,8 @@ async function rodarGanho() {
 
   for (const perfil of perfis) {
     const porCaso = new Map();
-    for (let trio = 1; trio <= trios; trio++) {
+    const trioInicial = Number(process.env.ARC_TRIO_INICIO || 1);
+    for (let trio = trioInicial; trio < trioInicial + trios; trio++) {
       const ordem = trio % 2 ? ["A", "B", "Ap"] : ["Ap", "B", "A"];
       const medidas = {};
       for (const tomada of ordem) {

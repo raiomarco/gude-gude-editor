@@ -28,6 +28,7 @@ if (-not $logicos) { throw 'Número de processadores lógicos indisponível.' }
 while ($true) {
   if (-not $ensaio) {
     if (-not $env:ARC_INICIO_BATERIA) { throw 'Início da bateria definitiva não informado.' }
+    if ($env:ARC_FIM_JANELA -and [DateTimeOffset]::Now -ge [DateTimeOffset]::Parse($env:ARC_FIM_JANELA)) { throw 'Janela da bateria encerrada.' }
     if ([DateTimeOffset]::Now - [DateTimeOffset]::Parse($env:ARC_INICIO_BATERIA) -gt [TimeSpan]::FromHours(5)) { throw 'Teto de cinco horas da bateria atingido.' }
   }
   $tempos1 = [ArcJanela]::Cpu(); $cronometro = [Diagnostics.Stopwatch]::StartNew()
@@ -90,7 +91,7 @@ while ($true) {
   }
   $inicioJogo = $null
   # CPU total é limite conservador para CPU de terceiros; a estimativa é registrada.
-  $cargaAlta = if ($ensaio) { $cpu -gt 40 } else { $cpu -gt 15 -or $vmmemNucleos -gt 1 }
+  $cargaAlta = if ($ensaio) { $false } else { $cpu -gt 15 -or $vmmemNucleos -gt 1 }
   if ($cargaAlta) {
     if ($null -eq $inicioCarga) { $inicioCarga = Get-Date }
     if (-not $ensaio -and (Get-Date) - $inicioCarga -gt [TimeSpan]::FromMinutes(5)) { throw 'Carga acima do limite por cinco minutos.' }

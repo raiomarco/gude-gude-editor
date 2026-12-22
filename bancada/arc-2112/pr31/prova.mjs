@@ -74,6 +74,7 @@ async function tomada(id,lado,grupo,trio) {
     console.log(id,lado,grupo,trio,carga,modo==="imagem"?[resultado.length,resultado[0].n]:resultado);
   } finally { await browser.close(); }
 }
-for (const id of pistas) for(let t=1;t<=Number(rodadas || (modo !== 'partida' && id === 'cima4' ? 15 : 7));t++) {
+const trioInicial=Number(process.env.ARC_TRIO_INICIO || 1);
+for (const id of pistas) for(let t=trioInicial;t<trioInicial+Number(rodadas || (modo !== 'partida' && id === 'cima4' ? 15 : 7));t++) {
   for(const lado of (t%2?["A","B","A'"]:["A'","B","A"])) await tomada(id,lado,'PR31',t);
 }

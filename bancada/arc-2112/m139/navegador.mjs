@@ -682,7 +682,8 @@ async function rodarGanho(motorModo) {
   };
   const { server, porta } = await criarServidorGit();
   try {
-    for (let trio = 1; trio <= totalTrios; trio++) {
+    const trioInicial = Number(process.env.ARC_TRIO_INICIO || 1);
+    for (let trio = trioInicial; trio < trioInicial + totalTrios; trio++) {
       const ordem = trio % 2 === 1 ? ["A", "B", "C", "A'"] : ["A'", "C", "B", "A"];
       for (const idPista of pistas) {
         const tomadas = {};

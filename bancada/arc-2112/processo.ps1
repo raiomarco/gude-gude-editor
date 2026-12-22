@@ -2,6 +2,7 @@ param([Parameter(Mandatory)][ValidateSet('pr31','pr33','pr34','pr35')][string]$B
 $ErrorActionPreference='Stop'
 $dir=Join-Path $PSScriptRoot $Bloco
 trap { [Console]::Error.WriteLine($_.ToString()); [IO.File]::WriteAllText((Join-Path $dir "$Serie.FIM"),"ERRO: $_"); exit 1 }
+if($Serie -notlike 'ensaio*'){throw 'Use iniciar-bateria.ps1 para a série definitiva.'}
 $p=Get-Process -Id $PID; $p.PriorityClass='BelowNormal'; $p.ProcessorAffinity=[intptr]0xffffff
 Add-Type @'
 using System;
@@ -23,13 +24,7 @@ Set-Location (Resolve-Path (Join-Path $PSScriptRoot '../..'))
 $env:PLAYWRIGHT_CORE='C:\Users\mbenl\AppData\Local\npm-cache\_npx\9833c18b2d85bc59\node_modules\playwright-core\index.mjs'
 $env:CHROMIUM='C:\Program Files\Google\Chrome\Application\chrome.exe'
 $env:TEMP='C:\Users\mbenl\AppData\Local\Temp\gude-marc-chrome'; $env:TMP=$env:TEMP
-$env:ARC_ENSAIO=if($Serie -like 'ensaio*'){'1'}else{'0'}
-if($env:ARC_ENSAIO -eq '0') {
- Remove-Item Env:ARC_PULAR_CASOS -ErrorAction SilentlyContinue
- $inicioArquivo=Join-Path $PSScriptRoot 'bateria-inicio.txt'
- if(-not (Test-Path -LiteralPath $inicioArquivo)){[IO.File]::WriteAllText($inicioArquivo,[DateTimeOffset]::Now.ToString('o'))}
- $env:ARC_INICIO_BATERIA=[IO.File]::ReadAllText($inicioArquivo).Trim()
-}
+$env:ARC_ENSAIO='1'
 New-Item -ItemType Directory -Force $env:TEMP | Out-Null
 $env:ARC_SAIDA=Join-Path $dir "$Serie.jsonl"
 $fim=Join-Path $dir "$Serie.FIM"

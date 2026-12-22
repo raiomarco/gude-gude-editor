@@ -271,14 +271,16 @@ try {
 
   let indiceCaso = 0;
   for (const caso of casos) {
-    if (indiceCaso++ < Number(process.env.ARC_PULAR_CASOS || 0)) continue;
+    const atual=indiceCaso++;
+    if (atual < Number(process.env.ARC_PULAR_CASOS || 0) || (process.env.ARC_CASO_INDICE !== undefined && atual !== Number(process.env.ARC_CASO_INDICE))) continue;
     // Calibra repetições por tomada para manter precisão alta e tempo total enxuto
     const repsIma = (caso.pista === "canhoes-198" && caso.blocos >= 20) ? 4 : (caso.blocos >= 20 ? 10 : 25);
     const repsQuadro = 4;
 
     const trios = [];
     let ambienteFinal;
-    for (let t = 1; t <= Number(process.env.ARC_TRIOS || (caso.blocos === 1 ? 15 : 7)); t++) {
+    const trioInicial=Number(process.env.ARC_TRIO_INICIO || 1);
+    for (let t = trioInicial; t < trioInicial + Number(process.env.ARC_TRIOS || (caso.blocos === 1 ? 15 : 7)); t++) {
       // Ordem A,B,A' nos ímpares e A',B,A nos pares
       const ordem = t % 2 === 1 ? ["A", "B", "A2"] : ["A2", "B", "A"];
       const med = {};
