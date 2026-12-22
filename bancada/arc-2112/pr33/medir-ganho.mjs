@@ -297,8 +297,10 @@ try {
           execFileSync('pwsh',['-NoProfile','-NonInteractive','-File',fileURLToPath(new URL('../m139/verificar-processos.ps1',import.meta.url)),'-Raiz',String(process.pid)],{windowsHide:true,stdio:'inherit'});
           await medirUmaTomada(page, Math.min(3,repsIma), 2);
           iniciouMedicao=true;
+          const inicioMedida=new Date().toISOString();
           med[lado]=await medirUmaTomada(page,repsIma,repsQuadro); ambienteFinal=amb;
-          gravar({tipo:'tomada',...caso,trio:t,lado,...amb,renderer:gpu.auxAttributes?.glRenderer,canvas:gpu.featureStatus?.['2d_canvas'],...med[lado]});
+          const fimMedida=new Date().toISOString();
+          gravar({tipo:'tomada',...caso,trio:t,lado,...amb,inicioMedida,fimMedida,renderer:gpu.auxAttributes?.glRenderer,canvas:gpu.featureStatus?.['2d_canvas'],...med[lado]});
           break;
         } catch(e) {
           if(iniciouMedicao || tentativa===3)throw e;

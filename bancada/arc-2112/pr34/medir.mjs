@@ -29,6 +29,7 @@ for (const pista of ['tudo-caro','canhoes-198'].filter(p=>!process.env.ARC_PISTA
    });
    await pagina.goto('http://f140.test/index.html');
    execFileSync('pwsh',['-NoProfile','-NonInteractive','-File',verificar,'-Raiz',String(process.pid)],{windowsHide:true,stdio:'inherit'});
+   const inicioMedida=new Date().toISOString();
    const resultado=await pagina.evaluate(({def})=>{
     const inicio=performance.now();
     const erro=window.gerar(def,'Bancada');
@@ -36,8 +37,9 @@ for (const pista of ['tudo-caro','canhoes-198'].filter(p=>!process.env.ARC_PISTA
     if(erro) throw new Error(erro);
     return {ms,codigo:document.getElementById('codigo-texto').value};
    },{def});
+   const fimMedida=new Date().toISOString();
    const hash=createHash('sha256').update(resultado.codigo).digest('hex');
-   appendFileSync(arquivo,JSON.stringify({tipo:'tomada',etapa:'A',pista,trio,lado,sha:refs[lado],operacao:'primeira',ms:resultado.ms,hash,...carga,renderer:gpu.auxAttributes?.glRenderer,canvas:gpu.featureStatus?.['2d_canvas'],chrome:navegador.version()})+'\n');
+   appendFileSync(arquivo,JSON.stringify({tipo:'tomada',etapa:'A',pista,trio,lado,sha:refs[lado],operacao:'primeira',ms:resultado.ms,hash,...carga,inicioMedida,fimMedida,renderer:gpu.auxAttributes?.glRenderer,canvas:gpu.featureStatus?.['2d_canvas'],chrome:navegador.version()})+'\n');
    const chave=`${pista}:${trio}`; if(!hashes.has(chave))hashes.set(chave,[]); hashes.get(chave).push(hash);
    if(hashes.get(chave).length===3 && new Set(hashes.get(chave)).size!==1)throw Error(`Código gerado divergiu em ${chave}`);
   } finally { await navegador.close(); }

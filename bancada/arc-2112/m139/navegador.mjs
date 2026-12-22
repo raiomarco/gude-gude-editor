@@ -620,6 +620,7 @@ async function medirTomadaGanho(porta, lado, usarWorker, idPista, perfilGanho) {
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 
     // 1. Troca de checkpoint (clique real na bandeira do checkpoint 1)
+    const inicioMedida = new Date().toISOString();
     await page.mouse.click(alvoClique.cx, alvoClique.cy);
     const trocar = await page.evaluate(async (usarWorker) => {
       const { teste } = window.__f139Teste;
@@ -655,6 +656,8 @@ async function medirTomadaGanho(porta, lado, usarWorker, idPista, perfilGanho) {
     await ctx.close();
     return {
       hora,
+      inicioMedida,
+      fimMedida: new Date().toISOString(),
       load1: +load1.toFixed(2),
       renderer,
       canvas,

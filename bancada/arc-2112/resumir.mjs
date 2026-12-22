@@ -1,7 +1,7 @@
 // Consolida trios completos; valores positivos significam candidata mais rápida.
 import { readFileSync } from 'node:fs';
 const [bloco,...arquivos]=process.argv.slice(2);
-if(!['m139','pr31','pr33','pr34','pr35'].includes(bloco)||!arquivos.length) throw Error('Uso: node resumir.mjs <m139|pr31|pr33|pr34|pr35> <arquivo.jsonl>...');
+if(!['m139','pr31','pr33','pr34','pr35','f142'].includes(bloco)||!arquivos.length) throw Error('Uso: node resumir.mjs <m139|pr31|pr33|pr34|pr35|f142> <arquivo.jsonl>...');
 const dados=arquivos.flatMap(f=>readFileSync(f,'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse));
 const mapa=new Map();
 function porTrio(caso,trio){ const chave=JSON.stringify([caso,trio]); if(!mapa.has(chave))mapa.set(chave,{caso,trio,cpu:[]}); return mapa.get(chave); }
@@ -17,8 +17,18 @@ if(bloco==='m139') {
  for(const r of dados.filter(x=>x.tipo==='tomada')) for(const [op,v] of [['imaPara',r.msIma],['quadro',r.msQuadro]]) incluir(`${r.pista}|${r.blocos}|${r.encaixe?'com':'sem'}|${op}`,r.trio,r.lado,v,r.cpuTotalPct);
 } else if(bloco==='pr34') {
  for(const r of dados.filter(x=>x.tipo==='tomada')) incluir(`${r.pista}|${r.operacao}`,r.trio,r.lado,r.ms,r.cpuTotalPct);
-} else {
+} else if(bloco==='pr35') {
  for(const r of dados.filter(x=>x.tipo==='tomada')) for(const [caso,v] of Object.entries(r.res)) incluir(caso,r.trio,r.tomada,v,r.cpuTotalPct);
+} else {
+ const grupos=new Map();
+ for(const r of dados.filter(x=>x.caso&&x.partes)) { const chave=JSON.stringify([r.caso,r.raster,r.vista,r.trio]); if(!grupos.has(chave))grupos.set(chave,{}); grupos.get(chave)[r.lado]=r; }
+ for(const [chave,g] of grupos) {
+  if(!g.A||!g.B||!g.A2){console.error(`F142 trio incompleto omitido: ${chave}`);continue}
+  if(![g.A,g.B,g.A2].every(r=>typeof r.comEncontros==='boolean')){console.error(`F142 sem comEncontros; trio omitido: ${chave}`);continue}
+  if(new Set([g.A.comEncontros,g.B.comEncontros,g.A2.comEncontros]).size!==1){console.error(`F142 estados comEncontros diferentes; trio omitido: ${chave}`);continue}
+  const [caso,raster,vista,trio]=JSON.parse(chave);
+  for(const op of Object.keys(g.A.partes)) for(const lado of ['A','B','A2']) incluir(`${caso}|${raster}|${vista}|encontros=${g.A.comEncontros}|${op}`,trio,lado,g[lado].partes[op]?.media,g[lado].cpuTotalPct);
+ }
 }
 const casos=new Map(); let incompletos=0;
 for(const r of mapa.values()) {

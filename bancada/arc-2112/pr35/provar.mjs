@@ -353,6 +353,7 @@ async function rodarGanho() {
         const load1 = loadavg()[0];
         const { browser, page, erros, renderer, canvas } = await abrirPagina(perfil, dpr, lado, false);
         try {
+          const inicioMedida=new Date().toISOString();
           const res = {};
           for (const id of PISTAS) {
             const def = await definicaoPista(page, id);
@@ -375,7 +376,8 @@ async function rodarGanho() {
           }
           assert.deepEqual(erros, []);
           medidas[tomada] = { res, load1, ...ambiente };
-          gravar({tipo:'tomada',perfil,trio,tomada,lado,...ambiente,renderer,canvas,res});
+          const fimMedida=new Date().toISOString();
+          gravar({tipo:'tomada',perfil,trio,tomada,lado,...ambiente,inicioMedida,fimMedida,renderer,canvas,res});
         } finally {
           await browser.close();
         }

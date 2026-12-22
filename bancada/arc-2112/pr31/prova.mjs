@@ -56,21 +56,24 @@ async function tomada(id,lado,grupo,trio) {
     execFileSync('pwsh',['-NoProfile','-NonInteractive','-File',fileURLToPath(new URL('../m139/verificar-processos.ps1',import.meta.url)),'-Raiz',String(process.pid)],{windowsHide:true,stdio:'inherit'});
     const def = id==="cima4" ? null : JSON.parse(ler("../pistas-estresse/"+id+".json"));
     let resultado;
+    let inicioMedida;
     if (modo === 'partida') {
       await page.evaluate(async (def)=>{
         await document.fonts.ready; window.__arcLiberarCampo=true; window.__arcAbrirDefinicao(def);
         window.__arcClique=null; window.__arcPrimeiroQuadro=null;
         document.querySelector('#ed-testar').addEventListener('click',()=>{window.__arcClique=performance.now();},{capture:true,once:true});
       }, def);
+      inicioMedida=new Date().toISOString();
       await page.click('#ed-testar');
       await page.waitForFunction(()=>window.__arcPrimeiroQuadro != null,null,{timeout:120000});
       resultado={primeiroQuadroComBolinhasMs:await page.evaluate(()=>window.__arcPrimeiroQuadro)};
-    } else resultado = await page.evaluate(async ({def,imagem})=>{
+    } else { inicioMedida=new Date().toISOString(); resultado = await page.evaluate(async ({def,imagem})=>{
       const B = await import("./blocos.js");
       await document.fonts.ready;
       return window.f137(def || B.PISTAS_OFICIAIS.cima4,imagem);
-    },{def,imagem:modo==="imagem"});
-    appendFileSync(arquivo,JSON.stringify({id,lado,grupo,trio,...carga,renderer:gpu.auxAttributes?.glRenderer,canvas:gpu.featureStatus?.['2d_canvas'],resultado})+"\n");
+    },{def,imagem:modo==="imagem"}); }
+    const fimMedida=new Date().toISOString();
+    appendFileSync(arquivo,JSON.stringify({id,lado,grupo,trio,...carga,inicioMedida,fimMedida,renderer:gpu.auxAttributes?.glRenderer,canvas:gpu.featureStatus?.['2d_canvas'],resultado})+"\n");
     console.log(id,lado,grupo,trio,carga,modo==="imagem"?[resultado.length,resultado[0].n]:resultado);
   } finally { await browser.close(); }
 }

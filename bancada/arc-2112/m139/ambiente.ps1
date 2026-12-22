@@ -21,6 +21,7 @@ public class ArcJanela {
 '@
 $inicio = Get-Date
 $inicioCarga = $null
+$ultimoAvisoCarga = $null
 $inicioJogo = $null
 $ensaio = $env:ARC_ENSAIO -ne '0'
 $logicos = (Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors
@@ -84,17 +85,15 @@ while ($true) {
   if (-not [ArcJanela]::GetMonitorInfo([ArcJanela]::MonitorFromWindow($h,2),[ref]$monitor)) { throw 'Não foi possível verificar a janela em tela cheia.' }
   if (-not $proprios.Contains([int]$pidJanela) -and $ret.Left -le $monitor.Screen.Left -and $ret.Top -le $monitor.Screen.Top -and $ret.Right -ge $monitor.Screen.Right -and $ret.Bottom -ge $monitor.Screen.Bottom) { $jogo = $true }
   if ($jogo) {
-    [Console]::Error.WriteLine('Jogo ou janela em tela cheia: aguardando.')
-    if ($null -eq $inicioJogo) { $inicioJogo = Get-Date }
-    if (-not $ensaio -and (Get-Date) - $inicioJogo -gt [TimeSpan]::FromHours(1)) { throw 'Jogo permaneceu ativo por mais de uma hora.' }
-    Start-Sleep -Seconds 15; continue
+    if($env:ARC_MOTIVO){[IO.File]::WriteAllText($env:ARC_MOTIVO,'JOGO_DETECTADO')}
+    throw 'JOGO_DETECTADO: jogo, GPU externa ou janela em tela cheia; encerrar a execução.'
   }
   $inicioJogo = $null
   # CPU total é limite conservador para CPU de terceiros; a estimativa é registrada.
   $cargaAlta = if ($ensaio) { $false } else { $cpu -gt 15 -or $vmmemNucleos -gt 1 }
   if ($cargaAlta) {
-    if ($null -eq $inicioCarga) { $inicioCarga = Get-Date }
-    if (-not $ensaio -and (Get-Date) - $inicioCarga -gt [TimeSpan]::FromMinutes(5)) { throw 'Carga acima do limite por cinco minutos.' }
+    if ($null -eq $inicioCarga) { $inicioCarga = Get-Date; $ultimoAvisoCarga = $inicioCarga }
+    if (-not $ensaio -and (Get-Date) - $ultimoAvisoCarga -ge [TimeSpan]::FromMinutes(10)) { [Console]::Error.WriteLine("Carga acima do limite há $([int]((Get-Date)-$inicioCarga).TotalMinutes) min; aguardando. CPU=$cpu; vmmemWSL=$vmmemNucleos"); $ultimoAvisoCarga=Get-Date }
     Start-Sleep -Seconds 10; continue
   }
   @{ hora = (Get-Date).ToString('o'); cpuTotalPct = [Math]::Round($cpu,2); cpuOutrosPct = [Math]::Round($cpuOutros,2); vmmemWSLNucleos = [Math]::Round($vmmemNucleos,3) } | ConvertTo-Json -Compress
