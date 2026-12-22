@@ -4,10 +4,30 @@ $p=Get-Process -Id $PID; $p.PriorityClass='BelowNormal'; $p.ProcessorAffinity=[i
 $dir=$PSScriptRoot; $raiz=(Resolve-Path (Join-Path $dir '../..')).Path; Set-Location $raiz
 $logs=Join-Path $dir 'bateria-logs'; $id=[DateTimeOffset]::Now.ToString('yyyyMMdd-HHmmss-fff'); $fimSupervisor=Join-Path $logs "supervisor-$id.FIM"
 $falhasDir=Join-Path $dir 'bateria-falhas'; $falhas=@(); $status='ERRO'; $detalhe='Espera interrompida'
+function Avisar-ThreadLocal([string]$Texto){
+ $shim=(Get-Command t3 -ErrorAction Stop).Source; $linha=@(Get-Content -LiteralPath $shim | Where-Object {$_ -match '^"([^"]+\.exe)"'}) | Select-Object -First 1
+ if(-not $linha -or $linha -notmatch '^"([^"]+\.exe)"'){throw 'Executável do T3 não encontrado.'}
+ $info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=$Matches[1];$info.UseShellExecute=$false;$info.CreateNoWindow=$true
+ foreach($a in @('thread','send','mcp:launch:270d30639969674694dcb4a6c712b306a0ca8b67abd30425a86614a5db5e6f65',$Texto)){[void]$info.ArgumentList.Add($a)}
+ $aviso=[Diagnostics.Process]::Start($info);if(-not $aviso.WaitForExit(30000)){Stop-Process -Id $aviso.Id -Force;throw 'Aviso local excedeu 30 segundos.'};if($aviso.ExitCode -ne 0){throw "Aviso local falhou: $($aviso.ExitCode)"}
+}
+function Contar([string]$Bloco,[string]$Filtro){$c=Join-Path $dir "$Bloco/bateria-unidades";if(-not (Test-Path -LiteralPath $c)){return 0};return @(Get-ChildItem -LiteralPath $c -Filter $Filtro -File).Count}
 try {
  New-Item -ItemType Directory -Force $falhasDir | Out-Null
- $pidAtual=$ProcessoInicial; $fimAtual=$FimInicial; $logAtual=$LogInicial
+ $pidAtual=$ProcessoInicial; $fimAtual=$FimInicial; $logAtual=$LogInicial; $revisouPrazo=$false
  while($true){
+  if(-not $revisouPrazo){
+   $alvo=[DateTimeOffset]::Parse('2026-12-22T05:20:00-03:00'); $seg=[int][Math]::Max(0,[Math]::Ceiling(($alvo-[DateTimeOffset]::Now).TotalSeconds))
+   if($seg -gt 0){Wait-Process -Id $pidAtual -Timeout $seg -ErrorAction SilentlyContinue}
+   if([DateTimeOffset]::Now -ge $alvo -and (Get-Process -Id $pidAtual -ErrorAction SilentlyContinue)){
+    $revisouPrazo=$true
+    $restantes=@([Math]::Max(0,50-(Contar 'pr33' '01-pr33-*.jsonl')),[Math]::Max(0,29-(Contar 'pr31' '02-pr31-*.jsonl')),[Math]::Max(0,42-(Contar 'f142' '03-f142-*-gpu-*.jsonl')),[Math]::Max(0,20-(Contar 'm139' '04-m139-preparo-*.jsonl')))
+    $segundos=$restantes[0]*50+$restantes[1]*55+$restantes[2]*100+$restantes[3]*85
+    $disponiveis=([DateTimeOffset]::Parse('2026-12-22T05:59:00-03:00')-[DateTimeOffset]::Now).TotalSeconds
+    Write-Output "REVISAO_PRAZO restantes=$($restantes -join ',') estimativa_s=$segundos disponivel_s=$([int]$disponiveis)"
+    if($segundos -gt $disponiveis){try{Avisar-ThreadLocal "Às 05h20 a estimativa indica risco de não caberem os itens prioritários antes do corte. Faltam trios PR33=$($restantes[0]), PR31=$($restantes[1]), F142 GPU=$($restantes[2]), M139 preparado=$($restantes[3]). Informe a liderança agora; não interrompa a bateria."}catch{[Console]::Error.WriteLine("Falha no aviso de prazo: $_")}}
+   }
+  }
   Wait-Process -Id $pidAtual -ErrorAction SilentlyContinue
   if(-not (Test-Path -LiteralPath $fimAtual)){throw "Processo $pidAtual terminou sem FIM: $fimAtual"}
   $linhasFim=@(Get-Content -LiteralPath $fimAtual); $estado=$linhasFim[0]
@@ -44,10 +64,6 @@ try {
 [IO.File]::WriteAllText($fimSupervisor,"$status`n$detalhe`nfalhas=$($falhas -join ',')`n")
 if($status -ne 'PAUSADO_JOGO'){
  try {
-  $shim=(Get-Command t3 -ErrorAction Stop).Source; $linha=@(Get-Content -LiteralPath $shim | Where-Object {$_ -match '^"([^"]+\.exe)"'}) | Select-Object -First 1
-  if(-not $linha -or $linha -notmatch '^"([^"]+\.exe)"'){throw 'Executável do T3 não encontrado.'}
-  $info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=$Matches[1];$info.UseShellExecute=$false;$info.CreateNoWindow=$true
-  foreach($a in @('thread','send','mcp:launch:270d30639969674694dcb4a6c712b306a0ca8b67abd30425a86614a5db5e6f65',"A espera da bateria terminou. Leia $fimSupervisor e os dados, gere os resumos e o bundle solicitados pela liderança; não reinicie a medição.")){[void]$info.ArgumentList.Add($a)}
-  $aviso=[Diagnostics.Process]::Start($info);if(-not $aviso.WaitForExit(30000)){Stop-Process -Id $aviso.Id -Force;throw 'Aviso local excedeu 30 segundos.'};if($aviso.ExitCode -ne 0){throw "Aviso local falhou: $($aviso.ExitCode)"}
+  Avisar-ThreadLocal "A espera da bateria terminou. Leia $fimSupervisor e os dados, gere os resumos e o bundle solicitados pela liderança; não reinicie a medição."
  } catch {[Console]::Error.WriteLine("Falha no aviso: $_");[IO.File]::AppendAllText($fimSupervisor,"aviso_falhou=$_`n")}
 }
