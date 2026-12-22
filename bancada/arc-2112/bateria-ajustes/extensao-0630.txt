@@ -1,0 +1,3 @@
+autorizacao_lideranca=06h30 BRT
+aplicada=2026-12-22T05:24:46.8583706-03:00
+medicao_ate=06h29 BRT
