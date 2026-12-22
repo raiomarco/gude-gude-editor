@@ -1,0 +1,6 @@
+ETAPA 1
+INICIO 01-f142-tudo-caro-1-gpu-01 2026-12-22T01:21:08.8194778-03:00
+tudo-caro:1 perto trio 1 2026-12-22 01:22:45 {"ganhoTotal":20.5,"ruidoAA":19.9,"pesoDaMontagem":35.9,"pesoSemPintura":51.2} | ms A: montagem 20.78→9.64 caminhos 16.11→15.80 choques 0.41→0.33 ima 0.95→0.73 setas 0.01→0.01 mover 0.23→0.21 desenho 2.09→1.84 pintura 17.25→17.41 total 57.82→45.98 semPintura 40.57→28.57
+RESUMO tudo-caro:1 perto {"ganhoTotal":20.5,"ruidoAA":19.9,"pesoDaMontagem":35.9,"pesoSemPintura":51.2}
+FIM 01-f142-tudo-caro-1-gpu-01 2026-12-22T01:22:45.2607729-03:00
+INICIO 01-f142-tudo-caro-1-gpu-02 2026-12-22T01:22:45.2697942-03:00
