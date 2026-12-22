@@ -112,6 +112,15 @@ async function testar(F) {
   await passear(F, 100, [[2800, -1600], [3300, -1100], [4190, -300], [4190, 0]], "depois do Testar", { marcados: [100, 6, 10], tema: true });
 }
 
+// arrasto num eixo só (só x muda, depois só y): pega quem confere uma coordenada e esquece a outra
+async function eixo(F) {
+  F.camera(4000, -700, 0.3);
+  for (const [nome, passos] of [["horizontal", [[-200, 0], [-600, 0], [200, 0], [-300, 0]]], ["vertical", [[0, 300], [0, 900], [0, 1400], [0, 600]]]]) {
+    const [cx, cy] = F.centro(100);
+    await passear(F, 100, passos.map(([dx, dy]) => [cx + dx, cy + dy]), nome, { marcados: [100, 6, 10] });
+  }
+}
+
 const extra = (tipo, x, y, params) => ({ id: 100, tipo, x, y, params: { giro: 0, ...params } });
 const parede = extra("reta", 3900, -1400, { comprimento: 700, corredor: 320 });
 export const CASOS = {
@@ -127,4 +136,5 @@ export const CASOS = {
   "grupo-20": { pista: "tudo-caro", rodar: grupo20 },
   "desfazer": { pista: "canhoes-cruzados", extras: [parede], rodar: desfaz },
   "testar-e-voltar": { pista: "canhoes-cruzados", extras: [parede], rodar: testar },
+  "um-eixo": { pista: "canhoes-cruzados", extras: [parede], rodar: eixo },
 };

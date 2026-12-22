@@ -48,3 +48,26 @@ Repita (i) com a árvore dos 21 e a dos 21 + este.
 
 Cuidado com o relógio: a v2.97 desliga a abertura dos encontros no arrasto quando ela passa de 8 ms, e aí o trabalho do quadro muda.
 `comEncontros`, em cada tomada, diz em que estado ela terminou; compare só tomadas no mesmo estado.
+
+## Imagem no navegador (22/12, surge, Linux, Chromium 159, RTX 4090)
+
+Zero diferença RGBA entre base e candidata nos 8 perfis: v2.97 × `395e7cc6` e 21 PRs (`cf1a48de`) × 21 + candidata; software (SwiftShader)
+e RTX (ANGLE/Vulkan); DPR 1 e 2. Em cada perfil: 13 casos × 2 custos de encontros (2 e 9 ms) × 5 tomadas × 2 lados = 260 tomadas,
+2.840 quadros da candidata. Base contra base: zero. Estado (blocos, câmera, seleção, paredes, choques) igual. Tabela em `dados/imagem/resumo.md`.
+
+Roteiros: `imagem.mjs` (sonda e rodadas), `casos.mjs`, `bateria.sh` (fila em unidade systemd, com retomada), `resumo.mjs` (FALHA se
+faltar cenário), `onde.mjs` (pixels, caixa e PNG das diferenças). Os `.jsonl.gz` têm o hash de cada quadro.
+
+Mudanças no roteiro original: a leitura passa por uma cópia do canvas (`getImageData` direto faz o Chrome largar a aceleração); a sonda no
+começo e no fim de cada tomada confere se o `#ed-tela` está acelerado; soltar é um `pointerup` de verdade; o custo dos encontros é fixado
+trocando, ao servir `blocos.js`, a linha que mede o tempo (nas duas versões).
+
+Controles (erro plantado na candidata; `dados/imagem/controles.txt` e `controle-*.png`):
+- sem conferir o ângulo: acusa só em `gira-soltos` (14 de 48 quadros; a caixa e o turbo girados pela alça);
+- sem conferir o x ou o y: os 12 primeiros casos NÃO acusavam o x, porque nenhum arrasto era num eixo só. O caso `um-eixo` foi criado
+  por isso e acusa os dois (3 e 4 de 28 quadros).
+
+Fora: a imagem do Testar e o HTML em volta do canvas (só o `#ed-tela`); toque e celular; peça nova vinda da biblioteca, apagar soltando
+nela e colar. Nos casos do canhão, a seleção "canhão escolhido durante o arrasto de outra peça" é montada pelo roteiro (há também a
+passada sem isso). Os encontros não recortam as paredes do próprio canhão (ele não entra em `BLOCOS_DO_ENCONTRO`), só as das vizinhas.
+Uma unidade bateu no teto de tempo (07:31) e as tomadas que faltavam foram refeitas pela retomada; os erros ficam registrados nos `.jsonl`.

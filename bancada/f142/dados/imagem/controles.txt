@@ -1,0 +1,4 @@
+mutante-sem-giro casos rodados: 26; acusaram: ['gira-soltos 2ms 14/24', 'gira-soltos 9ms 14/24']
+mutante-sem-x casos rodados: 13; acusaram: ['um-eixo 2ms 3/14']
+mutante-sem-x casos rodados: 2; acusaram: ['um-eixo 2ms 3/14', 'um-eixo 9ms 3/14']
+mutante-sem-y casos rodados: 2; acusaram: ['um-eixo 2ms 4/14', 'um-eixo 9ms 4/14']

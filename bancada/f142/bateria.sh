@@ -42,6 +42,8 @@ rodar() { # <saida> <base> <cand> <rotulo> <raster> <dpr> [extras]
 # fila única: um navegador por vez (com a máquina acima de load1 20 não há paralelo); em ordem de prioridade
 rodar controle-sem-giro.jsonl v297 mut/sem-giro mutante-sem-giro software 1 --tomadas 1
 rodar controle-sem-x.jsonl v297 mut/sem-x mutante-sem-x software 1 --tomadas 1 --custos 2
+rodar controle-eixo-x.jsonl v297 mut/sem-x mutante-sem-x software 1 --tomadas 1 --casos um-eixo
+rodar controle-eixo-y.jsonl v297 mut/sem-y mutante-sem-y software 1 --tomadas 1 --casos um-eixo
 rodar sw1.jsonl v297 cand v2.97 software 1
 rodar gpu2.jsonl v297 cand v2.97 gpu 2
 rodar sw1-21.jsonl i21 i21c 21PRs software 1
