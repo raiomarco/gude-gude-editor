@@ -17,7 +17,7 @@ public static class ArcJob {
  [DllImport("kernel32.dll")] static extern IntPtr GetCurrentProcess();
  public static void Aplicar() {
    var h=CreateJobObject(IntPtr.Zero,null); if(h==IntPtr.Zero) throw new Win32Exception();
-   var info=new Extended(); info.basic.Flags=0x20; info.basic.Priority=0x4000;
+   var info=new Extended(); info.basic.Flags=0x30; info.basic.Priority=0x4000; info.basic.Affinity=(UIntPtr)0xffffff;
    if(!SetInformationJobObject(h,9,ref info,(uint)Marshal.SizeOf<Extended>())) throw new Win32Exception();
    if(!AssignProcessToJobObject(h,GetCurrentProcess())) throw new Win32Exception();
  }
