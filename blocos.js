@@ -798,11 +798,9 @@ export const emSequencia = (blocos) => blocos.length > 0 && blocos.every((b) => 
 // ao soltar, ele monta de novo completo. Física, 3D e corrida: sempre completo.
 // campo: o tamanho máximo da pista (px; o editor e a leitura dos códigos usam
 // TAMANHO_DO_CAMPO — 02/12, pedido do usuário). Sem ele (as oficiais), não confere.
-// reuso: true = as peças de um bloco que não mudou de lugar, de giro nem de geometria
-// são as MESMAS (os mesmos objetos) da última montagem com reuso. Só o editor usa,
-// DURANTE um arrasto, e sempre com lados: false. Ninguém pode escrever nelas: os blocos
-// com estado (Começo, Final, Portal, Botão, Porta) ficam de fora, e a corrida, que guarda
-// contas no canhão (ateAsParedes2), só recebe a montagem completa.
+// reuso: só no arrasto do editor, com lados: false. As peças dos blocos sem estado
+// podem ser as mesmas da montagem anterior, então ninguém pode escrever nelas. A
+// corrida usa a montagem completa, porque grava no canhão (ateAsParedes2).
 const LISTAS_DAS_PECAS = { zonas: null, pisos: "blocoDoPiso", paredes: "blocoDaParede", postes: "blocoDoPoste", obstaculos: "blocoDoObstaculo", turbos: null, bumpers: null, caixas: null, rotores: null, canhoes: null, funis: null };   // (lista: a dos donos)
 const pecasGuardadas = new WeakMap();   // bloco do rascunho -> as peças dele
 const temEstado = (b, g) => BLOCOS[b.tipo].unico || g.portal || [g.saidasDePortal, g.botoes, g.portas].some((l) => l && l.length);
@@ -883,7 +881,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
     const T = transformacao(b), P = T.ponto, D = T.dir;
     const z0 = pista.zonas.length, formas = [];
     const ja = reuso && pecasGuardadas.get(b);
-    // (o g vem do cache: o mesmo objeto = o mesmo tipo, parâmetros e largura que chega)
+    // (o mesmo g = tudo o que entra na geometria do bloco é igual)
     if (ja && ja.g === g && ja.id === b.id && ja.x === T.x && ja.y === T.y && ja.angulo === T.angulo) {
       for (const k in LISTAS_DAS_PECAS) {
         const donos = pista[LISTAS_DAS_PECAS[k]];
