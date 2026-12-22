@@ -5,6 +5,7 @@
 param([switch]$Iniciar,[switch]$Verificar,
  [string]$Abertura='2026-12-23T02:00:00-03:00',[string]$Fim='2026-12-23T04:55:00-03:00',[int]$TetoPr33=90)
 $ErrorActionPreference='Stop'
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $dir=$PSScriptRoot; $antigo=Join-Path $dir '../arc-2112'; $raiz=(Resolve-Path (Join-Path $dir '../..')).Path
 $base=Join-Path $dir $(if($Verificar){'fila-verificacao'}else{'fila'})
 $abre=[DateTimeOffset]::Parse($Abertura); $fecha=[DateTimeOffset]::Parse($Fim)
@@ -85,17 +86,17 @@ function Save-Marco([string]$Texto){
 }
 function Get-Instante($Valor){ return [DateTimeOffset]::new(([datetime]$Valor).ToUniversalTime()).ToUnixTimeMilliseconds() }
 
-# Um trio A/B/A' com o roteiro antigo, sem alterá-lo. Vale se: carga dentro do limite antes de cada tomada, CPU de
+# Uma unidade: bloco de 4 tomadas (bloco.mjs) ou trio A/B/A' com o roteiro antigo, sem alterá-lo. Vale se: carga dentro do limite antes de cada tomada, CPU de
 # terceiros até 20% durante cada tomada, nenhuma espera da régua no meio e régua limpa logo depois.
-function Invoke-Trio($S,[int]$Trio,[DateTimeOffset]$Limite){
- $pasta=Join-Path $dir $S.tipo; $fora=Join-Path $pasta 'descartados'; New-Item -ItemType Directory -Force $pasta,$fora | Out-Null
- $nome='{0}-{1:D2}' -f $S.serie,$Trio; $destino=Join-Path $pasta "$nome.jsonl"
+function Invoke-Unidade($S,[int]$Numero,[DateTimeOffset]$Limite){
+ $pasta=Join-Path $dir $S.pr; $fora=Join-Path $pasta 'descartados'; New-Item -ItemType Directory -Force $pasta,$fora | Out-Null
+ $nome='{0}-{1:D2}' -f $S.serie,$Numero; $destino=Join-Path $pasta "$nome.jsonl"
  if(Test-Path -LiteralPath $destino){Write-Linha "PULOU $nome"; return}
- $erros=0; $env:ARC_TRIO_INICIO="$Trio"; $env:ARC_PISTA="$($S.pista)"
+ $erros=0; $env:ARC_TRIO_INICIO="$Numero"; $env:ARC_PISTA="$($S.pista)"
  while($true){
   if([DateTimeOffset]::Now -ge $Limite){throw 'LIMITE'}
   $marca=[DateTime]::Now.ToString('yyyyMMdd-HHmmss'); $parcial=Join-Path $env:TEMP "$nome-$marca.jsonl"; $reg=Join-Path $env:TEMP $nome
-  $lista=if($S.tipo -eq 'pr34'){@("$antigo/pr34/medir.mjs",$parcial,'1')}else{@("$antigo/pr35/provar.mjs",'ganho',$S.base,$S.candidata,'--perfil=nativo','--trios=1',"--out=$parcial")}
+  $lista=if($S.tipo -eq 'trio'){@("$antigo/pr34/medir.mjs",$parcial,'1')}else{@("$dir/bloco.mjs",$S.pr,$parcial,"$Numero",$S.base,$S.candidata,$S.pista)}
   $r=Invoke-Filho 'node' $lista $Limite $reg
   $motivo=$null; $linhas=@(); $tomadas=@(); $cpu=@()
   if(Test-Path -LiteralPath $parcial){$linhas=@(Get-Content -LiteralPath $parcial | Where-Object {$_} | ForEach-Object {$_|ConvertFrom-Json}); $tomadas=@($linhas | Where-Object tipo -eq 'tomada')}
@@ -103,8 +104,8 @@ function Invoke-Trio($S,[int]$Trio,[DateTimeOffset]$Limite){
   elseif(Test-Path -LiteralPath $env:ARC_MOTIVO){$motivo='JOGO'; Remove-Item -LiteralPath $env:ARC_MOTIVO}
   elseif($r.Codigo -ne 0){$motivo="ERRO: node terminou com código $($r.Codigo)"}
   else {
-   & node "$antigo/validar-unidade.mjs" $S.tipo $parcial "$Trio" --ensaio 2>> "$reg.err.log"
-   if($LASTEXITCODE -ne 0){$motivo='ERRO: validação do trio'}
+   if($S.tipo -eq 'trio'){& node "$antigo/validar-unidade.mjs" pr34 $parcial "$Numero" --ensaio 2>> "$reg.err.log"}else{& node "$dir/unidade.mjs" validar $parcial "$Numero" 2>> "$reg.err.log"}
+   if($LASTEXITCODE -ne 0){$motivo='ERRO: validação da unidade'}
    $cpu=@($tomadas | ForEach-Object { Measure-Terceiros $r.Amostras (Get-Instante $_.hora) (Get-Instante $_.fimMedida) })
    if(-not $motivo){
     for($k=0;$k -lt $tomadas.Count;$k++){
@@ -117,13 +118,14 @@ function Invoke-Trio($S,[int]$Trio,[DateTimeOffset]$Limite){
     $t=[Diagnostics.Stopwatch]::StartNew(); $d=Invoke-Filho 'pwsh' @('-NoProfile','-NonInteractive','-File',"$antigo/m139/ambiente.ps1",'-Raiz',"$PID") $Limite $reg
     if(Test-Path -LiteralPath $env:ARC_MOTIVO){$motivo='JOGO'; Remove-Item -LiteralPath $env:ARC_MOTIVO}
     elseif($d.Codigo -ne 0){$motivo=if([DateTimeOffset]::Now -ge $Limite){'LIMITE'}else{"ERRO: régua terminou com código $($d.Codigo)"}}
-    elseif($t.Elapsed.TotalSeconds -gt 16){$motivo="carga depois do trio: a régua esperou $([int]$t.Elapsed.TotalSeconds) s"}
+    elseif($t.Elapsed.TotalSeconds -gt 16){$motivo="carga depois da unidade: a régua esperou $([int]$t.Elapsed.TotalSeconds) s"}
    }
   }
-  $ficha=@{serie=$S.serie;trio=$Trio;hora=[DateTimeOffset]::Now.ToString('o');util=(-not $motivo);motivo=$motivo;cpuTerceirosDurante=$cpu;amostras=$r.Amostras} | ConvertTo-Json -Compress -Depth 4
+  $ficha=@{serie=$S.serie;unidade=$Numero;hora=[DateTimeOffset]::Now.ToString('o');util=(-not $motivo);motivo=$motivo;cpuTerceirosDurante=$cpu;amostras=$r.Amostras} | ConvertTo-Json -Compress -Depth 4
   $guarda=if($motivo){Join-Path $fora "$nome-$marca"}else{Join-Path $pasta $nome}
   [IO.File]::WriteAllText("$guarda.carga.json",$ficha)
   if(Test-Path -LiteralPath $parcial){Move-Item -LiteralPath $parcial -Destination "$guarda.jsonl"}
+  if(-not $motivo -and $S.tipo -eq 'trio'){& node "$dir/unidade.mjs" marcar "$guarda.jsonl"}   # (outro dia, sem o monitor de pwsh)
   if(-not $motivo){Write-Linha "OK $nome (terceiros durante: $($cpu -join ', ')%)"; return}
   Write-Linha "DESCARTADO $nome`: $motivo"
   if($motivo -eq 'LIMITE'){throw 'LIMITE'}
@@ -132,12 +134,10 @@ function Invoke-Trio($S,[int]$Trio,[DateTimeOffset]$Limite){
  }
 }
 
-$fila=@(Get-Content -LiteralPath (Join-Path $dir 'bateria-plano.json') -Raw | ConvertFrom-Json | ForEach-Object {
- [pscustomobject]@{tipo='pr33';serie=$_.serie;plano=$_}
+$fila=@(Get-Content -LiteralPath (Join-Path $dir 'fila.json') -Raw | ConvertFrom-Json | ForEach-Object {
+ if($_.tipo -ne 'pr33'){return $_}
+ Get-Content -LiteralPath (Join-Path $dir $_.plano) -Raw | ConvertFrom-Json | ForEach-Object {[pscustomobject]@{tipo='pr33';serie=$_.serie;plano=$_}}
 })
-$fila+=[pscustomobject]@{tipo='pr34';serie='pr34-tudo-caro';pista='tudo-caro';trios=@(7);base='d0b95eca';candidata='36beffbc'}
-$fila+=[pscustomobject]@{tipo='pr35';serie='pr35-ganho';pista='';trios=1..7;base='d0b95eca';candidata='2f7e1a8'}
-$fila+=[pscustomobject]@{tipo='pr34';serie='pr34-canhoes-198';pista='canhoes-198';trios=1..7;base='d0b95eca';candidata='36beffbc'}
 $resumo=[Collections.Generic.List[string]]::new(); $falhou=$false
 try {
  Set-Location $raiz
@@ -148,9 +148,9 @@ try {
  $env:ARC_ENSAIO='0'
  if((& git branch --show-current) -ne 'aud/ima-1bloco'){throw 'A branch ativa precisa ser aud/ima-1bloco.'}
  foreach($x in 'd0b95eca','500eea6','36beffbc','2f7e1a8'){& git cat-file -e "$x^{commit}"; if($LASTEXITCODE -ne 0){throw "Commit ausente: $x"}}
- foreach($x in $env:PLAYWRIGHT_CORE,$env:CHROMIUM,"$dir/medir-1bloco.mjs","$antigo/pr34/medir.mjs","$antigo/pr35/provar.mjs","$antigo/validar-unidade.mjs","$antigo/m139/ambiente.ps1"){if(-not (Test-Path -LiteralPath $x)){throw "Arquivo ausente: $x"}}
+ foreach($x in $env:PLAYWRIGHT_CORE,$env:CHROMIUM,"$dir/medir-1bloco.mjs","$dir/bloco.mjs","$dir/unidade.mjs","$antigo/pr34/medir.mjs","$antigo/pr35/pagina.mjs","$antigo/validar-unidade.mjs","$antigo/m139/ambiente.ps1"){if(-not (Test-Path -LiteralPath $x)){throw "Arquivo ausente: $x"}}
  if($Verificar){
-  foreach($s in $fila){Write-Linha "plano: $($s.tipo) $($s.serie) $(if($s.plano){"$($s.plano.rodadas) rodadas de $(@($s.plano.lados).Count) lados"}else{"trios $($s.trios -join ',')"})"}
+  foreach($s in $fila){Write-Linha "plano: $($s.tipo) $($s.serie) $(if($s.plano){"$($s.plano.rodadas) rodadas de $(@($s.plano.lados).Count) lados"}else{"$($s.tipo)s $($s.unidades -join ',')"})"}
   # (filho leve, que abre um neto: confere saída, soma de CPU, retorno e encerramento da árvore)
   $reg=Join-Path $env:TEMP 'verificacao'
   $r=Invoke-Filho 'node' @('-e','console.log("oi");setTimeout(()=>process.exit(3),1500)') ([DateTimeOffset]::Now.AddSeconds(20)) $reg
@@ -180,7 +180,7 @@ try {
        if(Test-Path -LiteralPath "$reg.err.log"){Get-Content -LiteralPath "$reg.err.log" -Tail 8 | ForEach-Object {[Console]::Error.WriteLine($_)}}
        throw "node terminou com código $($r.Codigo)"
       }
-     } else { foreach($t in $s.trios){Invoke-Trio $s $t $limite} }
+     } else { foreach($n in $s.unidades){Invoke-Unidade $s $n $limite} }
     } catch { if("$_" -eq 'LIMITE'){$estado='PARCIAL (tempo esgotado)'}else{$estado="FALHOU: $_";$falhou=$true;[Console]::Error.WriteLine("$($s.serie): $_")} }
    }
    Write-Linha "$($s.serie): $estado"; $resumo.Add("$($s.serie): $estado")

@@ -1,0 +1,4 @@
+[{"tipo":"pr33","plano":"bateria-plano.json"},
+ {"tipo":"trio","pr":"pr34","serie":"pr34-tudo-caro","pista":"tudo-caro","unidades":[7],"base":"d0b95eca","candidata":"36beffbc"},
+ {"tipo":"bloco","pr":"pr35","serie":"pr35-ganho","pista":"todas","unidades":[1,2,3,4,5,6,7,8],"base":"d0b95eca","candidata":"2f7e1a8"},
+ {"tipo":"bloco","pr":"pr34","serie":"pr34-canhoes-198","pista":"canhoes-198","unidades":[1,2,3,4,5,6,7,8],"base":"d0b95eca","candidata":"36beffbc"}]

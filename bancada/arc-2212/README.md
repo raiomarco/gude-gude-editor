@@ -10,13 +10,17 @@ Na raiz da worktree, no PowerShell 7, só depois do aviso da liderança:
 pwsh -NoProfile -File bancada/arc-2212/fila.ps1 -Iniciar
 ```
 
-Roda em ordem, num processo criado pelo WMI (fora da árvore do T3): as três séries do PR 33 (teto de 90 min somadas), o trio 7 do PR 34 na tudo-caro, os 7 trios do PR 35 e, por último, 7 trios do PR 34 na canhoes-198. Se uma série falhar, a próxima continua. A medição para às 04h54 e o minuto final fica para gravar e fazer o commit. Repetir o comando dentro da janela retoma; fora dela, ele recusa. Resultado por série em `fila.FIM`, andamento em `fila.log`.
+Roda em ordem, num processo criado pelo WMI (fora da árvore do T3), o que está em `fila.json`: as três séries do PR 33 (teto de 90 min somadas), o trio 7 do PR 34 na tudo-caro, 8 blocos do PR 35 e 8 blocos do PR 34 na canhoes-198. Se uma série falhar, a próxima continua. A medição para às 04h54 e o minuto final fica para gravar e fazer o commit. Repetir o comando dentro da janela retoma; fora dela, ele recusa. Resultado por série em `fila.FIM`, andamento em `fila.log`.
 
 `fila.ps1 -Verificar` confere o plano, os SHAs e o executor, sem abrir Chrome.
 
-PRs 34 e 35 usam os roteiros de `bancada/arc-2112` sem alteração. O trio só vale com a carga no limite antes de cada tomada, CPU de terceiros até 20% durante cada uma, nenhuma espera no meio e a régua limpa logo depois. Os outros vão para `descartados/`, com o motivo e as amostras de CPU. Diferenças para a bateria de 22/12: não há o monitor de `pwsh` alheio, e o B continua sempre no meio do trio, como no roteiro original.
+- **Blocos** (`bloco.mjs`): 4 tomadas, A/B/B/A nos ímpares e B/A/A/B nos pares. Ganho = 100×(média dos A − média dos B)/média dos A; ruído = 100×|A1−A2|/média dos A; `ruidoB` e `difB` guardam |B1−B2| em % e em ms. O resumo é a mediana dos ganhos por bloco.
+- **Trio 7 do PR 34**: A/B/A′ com o roteiro antigo, para casar com os seis de 22/12. Cada linha leva `outroDia: true` e `monitorPwsh: false`. O resumo mostra com 6 e com 7 e não junta se a versão do Chrome mudou.
+- **Carga**: a unidade só vale com a régua no limite antes de cada tomada, CPU de terceiros até 20% durante cada uma, nenhuma espera no meio e a régua limpa logo depois. Senão vai inteira para `descartados/`, com o motivo e as amostras de CPU, e é refeita.
 
-Análise: `node bancada/arc-2112/resumir.mjs pr35 bancada/arc-2212/pr35/pr35-ganho-*.jsonl` (e `pr34` do mesmo jeito; na tudo-caro, junte as 6 unidades de `bancada/arc-2112/pr34/bateria-unidades`, depois de conferir se a versão do Chrome é a mesma).
+Resumo dos PRs 34 e 35: `node bancada/arc-2212/unidade.mjs resumir`
+
+Teste sem Chrome (régua e navegador falsos, em clones temporários): `pwsh -NoProfile -File bancada/arc-2212/teste/testar.ps1`
 
 Só o PR 33, sem a fila: `pwsh -NoProfile -File bancada/arc-2212/rodar.ps1 -Plano bancada/arc-2212/bateria-plano.json -Iniciar -Minutos 90`. Não rode os dois ao mesmo tempo.
 
