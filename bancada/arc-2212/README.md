@@ -2,23 +2,31 @@
 
 Pergunta: a `pr/ima-grade` deixa mesmo mais lento o quadro de arrasto na tudo-caro, com 1 bloco e sem encaixe?
 
-## Retomar
+## Janela de 23/12/2026, 02h00 às 04h55: a fila inteira
 
-Na raiz da worktree, no PowerShell 7, só dentro da janela avisada pela liderança (`-Minutos` é a duração dela):
+Na raiz da worktree, no PowerShell 7, só depois do aviso da liderança:
 
 ```powershell
-pwsh -NoProfile -File bancada/arc-2212/rodar.ps1 -Plano bancada/arc-2212/bateria-plano.json -Iniciar -Minutos 90
+pwsh -NoProfile -File bancada/arc-2212/fila.ps1 -Iniciar
 ```
 
-Rodada validada é pulada; as outras são refeitas inteiras. O processo é criado pelo WMI, fora da árvore do T3, e termina gravando `bateria-plano.FIM` (`OK`, `PAUSADO_JANELA` ou `ERRO`) e um commit local. Não lance duas vezes ao mesmo tempo: confira antes se não há `medir-1bloco.mjs` vivo.
+Roda em ordem, num processo criado pelo WMI (fora da árvore do T3): as três séries do PR 33 (teto de 90 min somadas), o trio 7 do PR 34 na tudo-caro, os 7 trios do PR 35 e, por último, 7 trios do PR 34 na canhoes-198. Se uma série falhar, a próxima continua. A medição para às 04h54 e o minuto final fica para gravar e fazer o commit. Repetir o comando dentro da janela retoma; fora dela, ele recusa. Resultado por série em `fila.FIM`, andamento em `fila.log`.
 
-Análise: `node bancada/arc-2212/analisar.mjs bancada/arc-2212/<serie>.jsonl --bruto`
+`fila.ps1 -Verificar` confere o plano, os SHAs e o executor, sem abrir Chrome.
+
+PRs 34 e 35 usam os roteiros de `bancada/arc-2112` sem alteração. O trio só vale com a carga no limite antes de cada tomada, CPU de terceiros até 20% durante cada uma, nenhuma espera no meio e a régua limpa logo depois. Os outros vão para `descartados/`, com o motivo e as amostras de CPU. Diferenças para a bateria de 22/12: não há o monitor de `pwsh` alheio, e o B continua sempre no meio do trio, como no roteiro original.
+
+Análise: `node bancada/arc-2112/resumir.mjs pr35 bancada/arc-2212/pr35/pr35-ganho-*.jsonl` (e `pr34` do mesmo jeito; na tudo-caro, junte as 6 unidades de `bancada/arc-2112/pr34/bateria-unidades`, depois de conferir se a versão do Chrome é a mesma).
+
+Só o PR 33, sem a fila: `pwsh -NoProfile -File bancada/arc-2212/rodar.ps1 -Plano bancada/arc-2212/bateria-plano.json -Iniciar -Minutos 90`. Não rode os dois ao mesmo tempo.
+
+Análise do PR 33: `node bancada/arc-2212/analisar.mjs bancada/arc-2212/<serie>.jsonl --bruto`
 
 ## Duração
 
 Uma tomada limpa leva ~17,5 s (10 s são a leitura de carga). Rodada de 4 lados: ~1 min 10 s. Rodada de 5 lados: ~1 min 30 s. A bateria inteira, sem nenhum descarte: ~43 min.
 
-## Séries, nesta ordem
+## Séries do PR 33, nesta ordem
 
 1. `tudo-caro-1-sem`: 16 rodadas, portão livre, A1/A2/A3 = v2.97 e B = 500eea6.
 2. `tudo-caro-1-sem-aberto`: 10 rodadas, portão forçado aberto; o lado F é a v2.97 com o portão fechado, para medir quanto o portão aberto custa.
