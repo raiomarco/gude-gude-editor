@@ -1,0 +1,21 @@
+canhoes-198 A PR31 5 {
+  cpuTotalPct: 13.95,
+  limiteCpuPct: 20,
+  cpuOutrosPct: 13.8,
+  hora: '2026-12-22T04:40:54.7744591-03:00',
+  vmmemWSLNucleos: 0.141
+} { primeiroQuadroComBolinhasMs: 583.9000000059605 }
+canhoes-198 B PR31 5 {
+  cpuOutrosPct: 13.31,
+  limiteCpuPct: 20,
+  vmmemWSLNucleos: 0.288,
+  hora: '2026-12-22T04:41:26.7324727-03:00',
+  cpuTotalPct: 13.41
+} { primeiroQuadroComBolinhasMs: 451.59999999403954 }
+canhoes-198 A' PR31 5 {
+  vmmemWSLNucleos: 0.234,
+  cpuTotalPct: 17.31,
+  limiteCpuPct: 20,
+  cpuOutrosPct: 17.14,
+  hora: '2026-12-22T04:41:39.1577929-03:00'
+} { primeiroQuadroComBolinhasMs: 487.90000000596046 }

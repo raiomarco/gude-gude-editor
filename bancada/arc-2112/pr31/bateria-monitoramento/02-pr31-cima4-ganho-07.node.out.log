@@ -1,0 +1,39 @@
+cima4 A PR31 7 {
+  vmmemWSLNucleos: 0.201,
+  cpuOutrosPct: 14.75,
+  cpuTotalPct: 14.82,
+  limiteCpuPct: 20,
+  hora: '2026-12-22T04:21:18.4654495-03:00'
+} {
+  abrir: 96.09999999403954,
+  girar: 65.59999999403954,
+  apagar: 30.099999994039536,
+  colar: 33.19999998807907,
+  'desfazer+refazer': 55.599999994039536
+}
+cima4 B PR31 7 {
+  cpuOutrosPct: 15.93,
+  hora: '2026-12-22T04:21:31.5321760-03:00',
+  cpuTotalPct: 16.09,
+  vmmemWSLNucleos: 0.155,
+  limiteCpuPct: 20
+} {
+  abrir: 93.10000002384186,
+  girar: 66.09999999403954,
+  apagar: 39.599999994039536,
+  colar: 36.400000005960464,
+  'desfazer+refazer': 55
+}
+cima4 A' PR31 7 {
+  limiteCpuPct: 20,
+  cpuTotalPct: 15.73,
+  cpuOutrosPct: 15.57,
+  hora: '2026-12-22T04:21:43.6394914-03:00',
+  vmmemWSLNucleos: 0.193
+} {
+  abrir: 95.80000001192093,
+  girar: 66.09999999403954,
+  apagar: 34.400000005960464,
+  colar: 34.19999998807907,
+  'desfazer+refazer': 59.30000001192093
+}

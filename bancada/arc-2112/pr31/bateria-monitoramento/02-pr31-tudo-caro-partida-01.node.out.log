@@ -1,0 +1,21 @@
+tudo-caro A PR31 1 {
+  vmmemWSLNucleos: 0.191,
+  cpuTotalPct: 13.14,
+  limiteCpuPct: 20,
+  cpuOutrosPct: 12.99,
+  hora: '2026-12-22T04:31:35.6576678-03:00'
+} { primeiroQuadroComBolinhasMs: 2524.2999999821186 }
+tudo-caro B PR31 1 {
+  vmmemWSLNucleos: 0.203,
+  hora: '2026-12-22T04:31:50.8669111-03:00',
+  limiteCpuPct: 20,
+  cpuTotalPct: 19.7,
+  cpuOutrosPct: 19.54
+} { primeiroQuadroComBolinhasMs: 2418.9000000059605 }
+tudo-caro A' PR31 1 {
+  vmmemWSLNucleos: 0.286,
+  hora: '2026-12-22T04:32:05.2685274-03:00',
+  cpuOutrosPct: 15.76,
+  limiteCpuPct: 20,
+  cpuTotalPct: 15.8
+} { primeiroQuadroComBolinhasMs: 2403.5999999940395 }
