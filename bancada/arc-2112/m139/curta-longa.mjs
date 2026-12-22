@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 const dados=process.argv.slice(2).flatMap(f=>readFileSync(f,'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse));
 const grupos=new Map();
 for(const r of dados.filter(r=>r.tipo==='trio-ganho'&&r.C>0)) {
- const k=`${r.motor}|${r.pista}|${r.acao}`;
+ const k=`preparo=${r.empilharPreparo?'sim':'nao'}|${r.motor}|${r.pista}|${r.acao}`;
  if(!grupos.has(k))grupos.set(k,[]);
  grupos.get(k).push({g:100*(r.C-r.B)/r.C,ruido:100*Math.abs(r.A-r.Ap)/r.C});
 }

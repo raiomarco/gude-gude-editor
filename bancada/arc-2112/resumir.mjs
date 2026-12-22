@@ -8,8 +8,8 @@ function porTrio(caso,trio){ const chave=JSON.stringify([caso,trio]); if(!mapa.h
 function incluir(caso,trio,lado,valor,cpu){ if(typeof valor!=='number'||!Number.isFinite(valor))return; const v=porTrio(caso,trio); v[lado==='A2'||lado==="A'"?'Ap':lado]=valor; if(Number.isFinite(cpu))v.cpu.push(cpu); }
 if(bloco==='m139') {
  for(const r of dados.filter(x=>x.tipo==='trio-ganho')) for(const [nome,cand] of [['curta',r.B],['longa',r.C]]) {
-  const caso=`${r.motor}|${r.pista}|${r.acao}|${nome}`; incluir(caso,r.trio,'A',r.A); incluir(caso,r.trio,'B',cand); incluir(caso,r.trio,'Ap',r.Ap);
-  porTrio(caso,r.trio).cpu.push(...dados.filter(x=>x.tipo==='tomada-ganho'&&x.motor===r.motor&&x.pista===r.pista&&x.trio===r.trio).map(x=>x.cpuTotalPct).filter(Number.isFinite));
+  const caso=`preparo=${r.empilharPreparo?'sim':'nao'}|${r.motor}|${r.pista}|${r.acao}|${nome}`; incluir(caso,r.trio,'A',r.A); incluir(caso,r.trio,'B',cand); incluir(caso,r.trio,'Ap',r.Ap);
+  porTrio(caso,r.trio).cpu.push(...dados.filter(x=>x.tipo==='tomada-ganho'&&Boolean(x.empilharPreparo)===Boolean(r.empilharPreparo)&&x.motor===r.motor&&x.pista===r.pista&&x.trio===r.trio).map(x=>x.cpuTotalPct).filter(Number.isFinite));
  }
 } else if(bloco==='pr31') {
  for(const r of dados.filter(x=>x.id&&x.resultado)) for(const [op,v] of Object.entries(r.resultado)) incluir(`${r.id}|${op}`,r.trio,r.lado,v,r.cpuTotalPct);

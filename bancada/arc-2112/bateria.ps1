@@ -6,23 +6,26 @@ function Acrescentar($Etapa,$Tipo,$Pista,$Modo,$Caso,$Trio) {
  $nome=('{0:D2}-{1}-{2}-{3}-{4:D2}' -f $Etapa,$Tipo,$Pista,$Modo,$Trio) -replace '[^a-zA-Z0-9-]','-'
  if($Tipo -eq 'pr33'){$nome=('{0:D2}-pr33-c{1:D2}-{2:D2}' -f $Etapa,$Caso,$Trio)}
  if($Tipo -eq 'f142'){$nome=('{0:D2}-f142-{1}-{2}-{3}-{4:D2}' -f $Etapa,$Pista,$Caso,$Modo,$Trio)}
- $unidades.Add([pscustomobject]@{Etapa=$Etapa;Tipo=$Tipo;Pista=$Pista;Modo=$Modo;Caso=$Caso;Trio=$Trio;Nome=$nome})
+ $preparo=($Tipo -eq 'm139' -and $Caso -eq 1)
+ if($Tipo -eq 'm139'){$nome=if($preparo){('04-m139-preparo-{0}-{1}-{2:D2}' -f $Pista,$Modo,$Trio)}else{('01-m139-{0}-{1}-{2:D2}' -f $Pista,$Modo,$Trio)}}
+ $unidades.Add([pscustomobject]@{Etapa=$Etapa;Tipo=$Tipo;Pista=$Pista;Modo=$Modo;Caso=$Caso;Trio=$Trio;Nome=$nome;Preparo=$preparo})
 }
-foreach($modo in @('sem-worker','com-worker')){foreach($trio in 1..7){foreach($pista in @('tudo-caro','cima4','canhoes-198')){Acrescentar 1 'm139' $pista $modo -1 $trio}}}
 $casos=[Collections.Generic.List[object]]::new()
 foreach($pista in @('canhoes-198','cima4','tudo-caro')){foreach($blocos in @(1,20,50)){foreach($encaixe in @($true,$false)){$casos.Add([pscustomobject]@{Pista=$pista;Blocos=$blocos;Encaixe=$encaixe})}}}
 foreach($blocos in @(1,5)){foreach($encaixe in @($true,$false)){$casos.Add([pscustomobject]@{Pista='cima1';Blocos=$blocos;Encaixe=$encaixe})}}
-foreach($i in @(6,13,19)){foreach($trio in 1..15){Acrescentar 2 'pr33' $casos[$i].Pista 'suspeito' $i $trio}}
-foreach($trio in 1..15){Acrescentar 3 'pr31' 'cima4' 'ganho' -1 $trio}
-foreach($pista in @('tudo-caro','canhoes-198')){foreach($trio in 1..7){Acrescentar 3 'pr31' $pista 'partida' -1 $trio}}
-foreach($pista in @('tudo-caro','cima4','canhoes-198')){foreach($blocos in @(1,20)){foreach($trio in 1..7){Acrescentar 4 'f142' $pista 'gpu' $blocos $trio}}}
+foreach($i in @(6,13,19)){foreach($trio in 1..15){Acrescentar 1 'pr33' $casos[$i].Pista 'suspeito' $i $trio}}
+foreach($trio in 1..15){Acrescentar 2 'pr31' 'cima4' 'ganho' -1 $trio}
+foreach($pista in @('tudo-caro','canhoes-198')){foreach($trio in 1..7){Acrescentar 2 'pr31' $pista 'partida' -1 $trio}}
+foreach($pista in @('tudo-caro','cima4','canhoes-198')){foreach($blocos in @(1,20)){foreach($trio in 1..7){Acrescentar 3 'f142' $pista 'gpu' $blocos $trio}}}
+foreach($modo in @('sem-worker','com-worker')){foreach($trio in 1..5){foreach($pista in @('tudo-caro','cima4')){Acrescentar 4 'm139' $pista $modo 1 $trio}}}
 foreach($pista in @('tudo-caro','canhoes-198')){foreach($trio in 1..7){Acrescentar 5 'pr34' $pista 'primeira' -1 $trio}}
 foreach($trio in 1..7){Acrescentar 5 'pr35' 'todas' 'ganho' -1 $trio}
 foreach($pista in @('tudo-caro','cima4','canhoes-198')){foreach($blocos in @(1,20)){foreach($trio in 1..7){Acrescentar 6 'f142' $pista 'software' $blocos $trio}}}
 for($i=0;$i -lt $casos.Count;$i++){if($i -notin @(6,13,19)){foreach($trio in 1..7){Acrescentar 6 'pr33' $casos[$i].Pista 'resto' $i $trio}}}
 foreach($pista in @('tudo-caro','canhoes-198')){foreach($trio in 1..7){Acrescentar 6 'pr31' $pista 'ganho' -1 $trio}}
+foreach($modo in @('sem-worker','com-worker')){foreach($trio in 1..7){foreach($pista in @('tudo-caro','cima4','canhoes-198')){Acrescentar 6 'm139' $pista $modo -1 $trio}}}
 if($Verificar){
- $esperados=@(42,45,29,42,21,189)
+ $esperados=@(45,29,42,20,21,231)
  for($e=1;$e -le 6;$e++){ $n=@($unidades | Where-Object Etapa -eq $e).Count; if($n -ne $esperados[$e-1]){throw "Quantidade inválida na etapa $e`: $n"}; [Console]::Out.WriteLine("etapa $e`: $n trios") }
  if($casos[6].Pista -ne 'cima4' -or $casos[6].Blocos -ne 1 -or -not $casos[6].Encaixe -or $casos[13].Pista -ne 'tudo-caro' -or $casos[13].Blocos -ne 1 -or $casos[13].Encaixe -or $casos[19].Pista -ne 'cima1' -or $casos[19].Blocos -ne 1 -or $casos[19].Encaixe){throw 'Matriz dos casos suspeitos divergente.'}
  if(@($unidades.Nome | Select-Object -Unique).Count -ne $unidades.Count){throw 'Nomes de unidades repetidos.'}; exit 0
@@ -121,7 +124,7 @@ public static class ArcJobBateria {
   $pastaMonitor=Join-Path (Join-Path $dirAud $u.Tipo) $(if($EnsaioRetomada){'ensaio-retomada-monitoramento'}else{'bateria-monitoramento'})
   $destino=Join-Path $unidadesDir "$($u.Nome).jsonl"
   if([DateTimeOffset]::Now -ge $fimJanela){$status='PAUSADO_JANELA';$detalhe="Janela encerrada antes de $($u.Nome)"; break}
-  if(Test-Path -LiteralPath $destino){$vargs=@($u.Tipo,$destino,"$($u.Trio)");if($EnsaioRetomada){$vargs+='--ensaio'}; & node (Join-Path $dirAud 'validar-unidade.mjs') @vargs; if($LASTEXITCODE -ne 0){throw "Unidade existente inválida: $destino"}; if(-not $EnsaioRetomada -and -not (Test-Path -LiteralPath (Join-Path $pastaMonitor "$($u.Nome).jsonl"))){throw "Monitoramento ausente para $destino"}; Write-Output "PULOU $($u.Nome)"; continue}
+  if(Test-Path -LiteralPath $destino){$vargs=@($u.Tipo,$destino,"$($u.Trio)");if($EnsaioRetomada){$vargs+='--ensaio'};if($u.Tipo -eq 'm139'){$vargs+=if($u.Preparo){'--preparo=1'}else{'--preparo=0'}}; & node (Join-Path $dirAud 'validar-unidade.mjs') @vargs; if($LASTEXITCODE -ne 0){throw "Unidade existente inválida: $destino"}; if(-not $EnsaioRetomada -and -not (Test-Path -LiteralPath (Join-Path $pastaMonitor "$($u.Nome).jsonl"))){throw "Monitoramento ausente para $destino"}; Write-Output "PULOU $($u.Nome)"; continue}
   if(-not $EnsaioRetomada -and [DateTimeOffset]::Now.AddMinutes(5) -ge $fimJanela){$status='PAUSADO_JANELA';$detalhe="Reserva de cinco minutos insuficiente para iniciar $($u.Nome)"; break}
   New-Item -ItemType Directory -Force $unidadesDir,$incompletos,$pastaMonitor | Out-Null
   foreach($sufixo in @('.jsonl','.node.out.log','.node.err.log')){$antigo=Join-Path $pastaMonitor "$($u.Nome)$sufixo"; if(Test-Path -LiteralPath $antigo){$nomeRecuperado="$($u.Nome)-$([DateTime]::Now.ToString('yyyyMMdd-HHmmss-fff'))$sufixo"; Move-Item -LiteralPath $antigo -Destination (Join-Path $incompletos $nomeRecuperado)}}
@@ -150,7 +153,7 @@ public static class ArcJobBateria {
   $esperaMonitor=[Diagnostics.Stopwatch]::StartNew()
   while(-not (Test-Path -LiteralPath $monitorPronto)){if($monitorProcesso.HasExited -or $esperaMonitor.Elapsed.TotalSeconds -gt 20){throw 'Monitor de PowerShell não iniciou.'}; Start-Sleep -Milliseconds 100}
   switch($u.Tipo){
-   'm139' { $env:F139_PISTAS=$u.Pista; $argumentos=@((Join-Path $dirAud 'm139/navegador.mjs'),'ganho',$parcial,$u.Modo,'57109e54','d0b95eca','7bf25bcb9138860082cd94c5825d9a6ac21dacce','7653e8c2') }
+   'm139' { $env:F139_PISTAS=$u.Pista; $env:F139_EMPILHAR_PREPARO=if($u.Preparo){'1'}else{'0'}; $argumentos=@((Join-Path $dirAud 'm139/navegador.mjs'),'ganho',$parcial,$u.Modo,'57109e54','d0b95eca','7bf25bcb9138860082cd94c5825d9a6ac21dacce','7653e8c2') }
    'pr33' { $env:ARC_CASO_INDICE="$($u.Caso)"; $argumentos=@((Join-Path $dirAud 'pr33/medir-ganho.mjs'),'d0b95eca','500eea6') }
    'pr31' { $argumentos=@((Join-Path $dirAud 'pr31/prova.mjs'),$u.Modo,$parcial,'1',$u.Pista) }
    'pr35' { $argumentos=@((Join-Path $dirAud 'pr35/provar.mjs'),'ganho','d0b95eca','2f7e1a8','--perfil=nativo','--trios=1',"--out=$parcial") }
@@ -178,7 +181,7 @@ public static class ArcJobBateria {
   if($cortouPrazo){throw 'CORTE_JANELA: limite absoluto atingido; encerrado pelo PID.'}
   if($interrompeuJogo){throw "MONITOR_JOGO: $([IO.File]::ReadAllText($motivoAtual).Trim())"}
   if($filho.ExitCode -ne 0){throw "Execução falhou em $($u.Nome), código $($filho.ExitCode); parcial preservada em $parcial"}
-  $vargs=@($u.Tipo,$parcial,"$($u.Trio)");if($EnsaioRetomada){$vargs+='--ensaio'}; & node (Join-Path $dirAud 'validar-unidade.mjs') @vargs
+  $vargs=@($u.Tipo,$parcial,"$($u.Trio)");if($EnsaioRetomada){$vargs+='--ensaio'};if($u.Tipo -eq 'm139'){$vargs+=if($u.Preparo){'--preparo=1'}else{'--preparo=0'}}; & node (Join-Path $dirAud 'validar-unidade.mjs') @vargs
   if($LASTEXITCODE -ne 0){throw "Validação falhou em $($u.Nome); parcial preservada em $parcial"}
   Move-Item -LiteralPath $monitorAtual -Destination (Join-Path $pastaMonitor "$($u.Nome).jsonl")
   Move-Item -LiteralPath $nodeOut -Destination (Join-Path $pastaMonitor "$($u.Nome).node.out.log")

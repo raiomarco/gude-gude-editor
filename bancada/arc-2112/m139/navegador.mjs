@@ -7,6 +7,12 @@ import { extname, join } from "node:path";
 import { setTimeout as esperar } from "node:timers/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+// A liderança pode pedir troca de plano: parar antes da primeira tomada do próximo trio.
+if (process.env.ARC_ENSAIO === "0" && existsSync(new URL("../pausa-bateria.flag", import.meta.url))) {
+  console.error("PAUSA_SOLICITADA: encerrando antes da próxima tomada.");
+  process.exit(75);
+}
+
 // Controle externo à região cronometrada: Windows não fornece loadavg útil.
 function checarAmbiente() {
   const roteiro = fileURLToPath(new URL("./ambiente.ps1", import.meta.url));

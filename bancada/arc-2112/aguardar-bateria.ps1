@@ -23,8 +23,10 @@ try {
   $linhas=@(Get-Content -LiteralPath $logAtual -ErrorAction SilentlyContinue)
   $abertura=@($linhas | Where-Object {$_ -match '^INICIO\s+'} | Select-Object -Last 1)
   $fecho=@($linhas | Where-Object {$_ -match '^FIM\s+'} | Select-Object -Last 1)
-  if(-not $abertura.Count -or $abertura[0] -notmatch '^INICIO\s+(0([1-6])-(m139|pr31|pr33|pr34|pr35|f142)-\S+)'){throw "Falha fora de um bloco identificável: $($linhasFim -join ' | ')"}
-  $nome=$Matches[1]; $etapa=[int]$Matches[2]; $tipo=$Matches[3]
+  if(-not $abertura.Count -or $abertura[0] -notmatch '^INICIO\s+(0[1-6]-(m139|pr31|pr33|pr34|pr35|f142)-\S+)'){throw "Falha fora de um bloco identificável: $($linhasFim -join ' | ')"}
+  $nome=$Matches[1]; $tipo=$Matches[2]
+  $linhaEtapa=@($linhas | Where-Object {$_ -match '^ETAPA\s+[1-6]$'} | Select-Object -Last 1)
+  if(-not $linhaEtapa.Count -or $linhaEtapa[0] -notmatch '^ETAPA\s+([1-6])$'){throw 'Etapa atual não identificada.'}; $etapa=[int]$Matches[1]
   if($fecho.Count -and $fecho[0] -match '^FIM\s+(\S+)' -and $Matches[1] -eq $nome){throw "Falha após a conclusão de $nome; não é seguro ignorar o bloco."}
   $chave="${etapa}:$tipo"; if($chave -in $falhas){throw "Bloco já ignorado voltou a falhar: $chave"}; $falhas+= $chave
   $hora=[DateTimeOffset]::Now.ToString('o'); $registro=Join-Path $falhasDir ("etapa-$etapa-$tipo.txt")
