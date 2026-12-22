@@ -1,0 +1,3023 @@
+{
+  "nome": "Estresse - Tudo caro",
+  "autor": "Bancada",
+  "tema": "classico",
+  "modo": "cima",
+  "blocos": [
+    {
+      "id": 1,
+      "tipo": "comeco",
+      "x": -14000,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "largura": 1400,
+        "corredor": 160,
+        "saida": 0,
+        "comprimento": 1500,
+        "giro": 0
+      }
+    },
+    {
+      "id": 2,
+      "tipo": "turbo",
+      "x": -12420,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 3,
+      "tipo": "salao",
+      "x": -11820,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": 300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": 0
+      }
+    },
+    {
+      "id": 4,
+      "tipo": "canhao",
+      "x": -10010,
+      "y": -12700,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 5,
+      "tipo": "roleta",
+      "x": -8020,
+      "y": -12700,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 6,
+      "tipo": "funil3d",
+      "x": -6400,
+      "y": -12700,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 7,
+      "tipo": "bifurcacao",
+      "x": -4529.583,
+      "y": -13210,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 8,
+      "tipo": "divisao",
+      "x": -1484.642,
+      "y": -13210,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 9,
+      "tipo": "juncao",
+      "x": -384.642,
+      "y": -13118,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 10,
+      "tipo": "roleta",
+      "x": 715.358,
+      "y": -13210,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 11,
+      "tipo": "turbo",
+      "x": 2335.358,
+      "y": -13210,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 12,
+      "tipo": "salao",
+      "x": 2935.358,
+      "y": -13210,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": -300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": 0
+      }
+    },
+    {
+      "id": 13,
+      "tipo": "canhao",
+      "x": 4745.358,
+      "y": -13510,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 14,
+      "tipo": "roleta",
+      "x": 6735.358,
+      "y": -13510,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 15,
+      "tipo": "funil3d",
+      "x": 8355.358,
+      "y": -13510,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 16,
+      "tipo": "bifurcacao",
+      "x": 10225.775,
+      "y": -14020,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 17,
+      "tipo": "divisao",
+      "x": 13270.716,
+      "y": -14020,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 18,
+      "tipo": "juncao",
+      "x": 14370.716,
+      "y": -13928,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 19,
+      "tipo": "curva",
+      "x": 15470.716,
+      "y": -14020,
+      "espelhado": false,
+      "params": {
+        "raio": 1450,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 20,
+      "tipo": "turbo",
+      "x": 15470.716,
+      "y": -11120,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 21,
+      "tipo": "salao",
+      "x": 14870.716,
+      "y": -11120,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": 300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": -180
+      }
+    },
+    {
+      "id": 22,
+      "tipo": "canhao",
+      "x": 13060.716,
+      "y": -11420,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 23,
+      "tipo": "roleta",
+      "x": 11070.716,
+      "y": -11420,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 24,
+      "tipo": "funil3d",
+      "x": 9450.716,
+      "y": -11420,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 25,
+      "tipo": "bifurcacao",
+      "x": 7580.299,
+      "y": -10910,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 26,
+      "tipo": "divisao",
+      "x": 4535.358,
+      "y": -10910,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 27,
+      "tipo": "juncao",
+      "x": 3435.358,
+      "y": -11002,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 28,
+      "tipo": "roleta",
+      "x": 2335.358,
+      "y": -10910,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 29,
+      "tipo": "turbo",
+      "x": 715.358,
+      "y": -10910,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 30,
+      "tipo": "salao",
+      "x": 115.358,
+      "y": -10910,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": -300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": -180
+      }
+    },
+    {
+      "id": 31,
+      "tipo": "canhao",
+      "x": -1694.642,
+      "y": -10610,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 32,
+      "tipo": "roleta",
+      "x": -3684.642,
+      "y": -10610,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 33,
+      "tipo": "funil3d",
+      "x": -5304.642,
+      "y": -10610,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 34,
+      "tipo": "bifurcacao",
+      "x": -7175.059,
+      "y": -10100,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 35,
+      "tipo": "divisao",
+      "x": -10220,
+      "y": -10100,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 36,
+      "tipo": "juncao",
+      "x": -11320,
+      "y": -10192,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 37,
+      "tipo": "curva",
+      "x": -12420,
+      "y": -10100,
+      "espelhado": false,
+      "params": {
+        "raio": 1450,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 38,
+      "tipo": "turbo",
+      "x": -12420,
+      "y": -7200,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 39,
+      "tipo": "salao",
+      "x": -11820,
+      "y": -7200,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": 300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": 0
+      }
+    },
+    {
+      "id": 40,
+      "tipo": "canhao",
+      "x": -10010,
+      "y": -6900,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 41,
+      "tipo": "roleta",
+      "x": -8020,
+      "y": -6900,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 42,
+      "tipo": "funil3d",
+      "x": -6400,
+      "y": -6900,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 43,
+      "tipo": "bifurcacao",
+      "x": -4529.583,
+      "y": -7410,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 44,
+      "tipo": "divisao",
+      "x": -1484.642,
+      "y": -7410,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 45,
+      "tipo": "juncao",
+      "x": -384.642,
+      "y": -7318,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 46,
+      "tipo": "roleta",
+      "x": 715.358,
+      "y": -7410,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 47,
+      "tipo": "turbo",
+      "x": 2335.358,
+      "y": -7410,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 48,
+      "tipo": "salao",
+      "x": 2935.358,
+      "y": -7410,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": -300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": 0
+      }
+    },
+    {
+      "id": 49,
+      "tipo": "canhao",
+      "x": 4745.358,
+      "y": -7710,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 50,
+      "tipo": "roleta",
+      "x": 6735.358,
+      "y": -7710,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 51,
+      "tipo": "funil3d",
+      "x": 8355.358,
+      "y": -7710,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 52,
+      "tipo": "bifurcacao",
+      "x": 10225.775,
+      "y": -8220,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 53,
+      "tipo": "divisao",
+      "x": 13270.716,
+      "y": -8220,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 54,
+      "tipo": "juncao",
+      "x": 14370.716,
+      "y": -8128,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 55,
+      "tipo": "curva",
+      "x": 15470.716,
+      "y": -8220,
+      "espelhado": false,
+      "params": {
+        "raio": 1450,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 56,
+      "tipo": "turbo",
+      "x": 15470.716,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 57,
+      "tipo": "salao",
+      "x": 14870.716,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": 300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": -180
+      }
+    },
+    {
+      "id": 58,
+      "tipo": "canhao",
+      "x": 13060.716,
+      "y": -5620,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 59,
+      "tipo": "roleta",
+      "x": 11070.716,
+      "y": -5620,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 60,
+      "tipo": "funil3d",
+      "x": 9450.716,
+      "y": -5620,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 61,
+      "tipo": "bifurcacao",
+      "x": 7580.299,
+      "y": -5110,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 62,
+      "tipo": "divisao",
+      "x": 4535.358,
+      "y": -5110,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 63,
+      "tipo": "juncao",
+      "x": 3435.358,
+      "y": -5202,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 64,
+      "tipo": "roleta",
+      "x": 2335.358,
+      "y": -5110,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 65,
+      "tipo": "turbo",
+      "x": 715.358,
+      "y": -5110,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 66,
+      "tipo": "salao",
+      "x": 115.358,
+      "y": -5110,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": -300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": -180
+      }
+    },
+    {
+      "id": 67,
+      "tipo": "canhao",
+      "x": -1694.642,
+      "y": -4810,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 68,
+      "tipo": "roleta",
+      "x": -3684.642,
+      "y": -4810,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 69,
+      "tipo": "funil3d",
+      "x": -5304.642,
+      "y": -4810,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 70,
+      "tipo": "bifurcacao",
+      "x": -7175.059,
+      "y": -4300,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 71,
+      "tipo": "divisao",
+      "x": -10220,
+      "y": -4300,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 72,
+      "tipo": "juncao",
+      "x": -11320,
+      "y": -4392,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 73,
+      "tipo": "curva",
+      "x": -12420,
+      "y": -4300,
+      "espelhado": false,
+      "params": {
+        "raio": 1450,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 74,
+      "tipo": "turbo",
+      "x": -12420,
+      "y": -1400,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 75,
+      "tipo": "salao",
+      "x": -11820,
+      "y": -1400,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": 300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": 0
+      }
+    },
+    {
+      "id": 76,
+      "tipo": "canhao",
+      "x": -10010,
+      "y": -1100,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 77,
+      "tipo": "roleta",
+      "x": -8020,
+      "y": -1100,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 78,
+      "tipo": "funil3d",
+      "x": -6400,
+      "y": -1100,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 79,
+      "tipo": "bifurcacao",
+      "x": -4529.583,
+      "y": -1610,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 80,
+      "tipo": "divisao",
+      "x": -1484.642,
+      "y": -1610,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 81,
+      "tipo": "juncao",
+      "x": -384.642,
+      "y": -1518,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 82,
+      "tipo": "roleta",
+      "x": 715.358,
+      "y": -1610,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 83,
+      "tipo": "turbo",
+      "x": 2335.358,
+      "y": -1610,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 84,
+      "tipo": "salao",
+      "x": 2935.358,
+      "y": -1610,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": -300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": 0
+      }
+    },
+    {
+      "id": 85,
+      "tipo": "canhao",
+      "x": 4745.358,
+      "y": -1910,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 86,
+      "tipo": "roleta",
+      "x": 6735.358,
+      "y": -1910,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 87,
+      "tipo": "funil3d",
+      "x": 8355.358,
+      "y": -1910,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 88,
+      "tipo": "bifurcacao",
+      "x": 10225.775,
+      "y": -2420,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 89,
+      "tipo": "divisao",
+      "x": 13270.716,
+      "y": -2420,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 90,
+      "tipo": "juncao",
+      "x": 14370.716,
+      "y": -2328,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 91,
+      "tipo": "curva",
+      "x": 15470.716,
+      "y": -2420,
+      "espelhado": false,
+      "params": {
+        "raio": 1450,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 92,
+      "tipo": "turbo",
+      "x": 15470.716,
+      "y": 480,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 93,
+      "tipo": "salao",
+      "x": 14870.716,
+      "y": 480,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": 300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": -180
+      }
+    },
+    {
+      "id": 94,
+      "tipo": "canhao",
+      "x": 13060.716,
+      "y": 180,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 95,
+      "tipo": "roleta",
+      "x": 11070.716,
+      "y": 180,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 96,
+      "tipo": "funil3d",
+      "x": 9450.716,
+      "y": 180,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 97,
+      "tipo": "bifurcacao",
+      "x": 7580.299,
+      "y": 690,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 98,
+      "tipo": "divisao",
+      "x": 4535.358,
+      "y": 690,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 99,
+      "tipo": "juncao",
+      "x": 3435.358,
+      "y": 598,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 100,
+      "tipo": "roleta",
+      "x": 2335.358,
+      "y": 690,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 101,
+      "tipo": "turbo",
+      "x": 715.358,
+      "y": 690,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 102,
+      "tipo": "salao",
+      "x": 115.358,
+      "y": 690,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": -300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": -180
+      }
+    },
+    {
+      "id": 103,
+      "tipo": "canhao",
+      "x": -1694.642,
+      "y": 990,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 104,
+      "tipo": "roleta",
+      "x": -3684.642,
+      "y": 990,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 105,
+      "tipo": "funil3d",
+      "x": -5304.642,
+      "y": 990,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 106,
+      "tipo": "bifurcacao",
+      "x": -7175.059,
+      "y": 1500,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 107,
+      "tipo": "divisao",
+      "x": -10220,
+      "y": 1500,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 108,
+      "tipo": "juncao",
+      "x": -11320,
+      "y": 1408,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 109,
+      "tipo": "curva",
+      "x": -12420,
+      "y": 1500,
+      "espelhado": false,
+      "params": {
+        "raio": 1450,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 110,
+      "tipo": "turbo",
+      "x": -12420,
+      "y": 4400,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 111,
+      "tipo": "salao",
+      "x": -11820,
+      "y": 4400,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": 300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": 0
+      }
+    },
+    {
+      "id": 112,
+      "tipo": "canhao",
+      "x": -10010,
+      "y": 4700,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 113,
+      "tipo": "roleta",
+      "x": -8020,
+      "y": 4700,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 114,
+      "tipo": "funil3d",
+      "x": -6400,
+      "y": 4700,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 115,
+      "tipo": "bifurcacao",
+      "x": -4529.583,
+      "y": 4190,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 116,
+      "tipo": "divisao",
+      "x": -1484.642,
+      "y": 4190,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 117,
+      "tipo": "juncao",
+      "x": -384.642,
+      "y": 4282,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 118,
+      "tipo": "roleta",
+      "x": 715.358,
+      "y": 4190,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 119,
+      "tipo": "turbo",
+      "x": 2335.358,
+      "y": 4190,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 120,
+      "tipo": "salao",
+      "x": 2935.358,
+      "y": 4190,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": -300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": 0
+      }
+    },
+    {
+      "id": 121,
+      "tipo": "canhao",
+      "x": 4745.358,
+      "y": 3890,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 122,
+      "tipo": "roleta",
+      "x": 6735.358,
+      "y": 3890,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 123,
+      "tipo": "funil3d",
+      "x": 8355.358,
+      "y": 3890,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 124,
+      "tipo": "bifurcacao",
+      "x": 10225.775,
+      "y": 3380,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 125,
+      "tipo": "divisao",
+      "x": 13270.716,
+      "y": 3380,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 126,
+      "tipo": "juncao",
+      "x": 14370.716,
+      "y": 3472,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 127,
+      "tipo": "curva",
+      "x": 15470.716,
+      "y": 3380,
+      "espelhado": false,
+      "params": {
+        "raio": 1450,
+        "angulo": 180,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 128,
+      "tipo": "turbo",
+      "x": 15470.716,
+      "y": 6280,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 129,
+      "tipo": "salao",
+      "x": 14870.716,
+      "y": 6280,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": 300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": -180
+      }
+    },
+    {
+      "id": 130,
+      "tipo": "canhao",
+      "x": 13060.716,
+      "y": 5980,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 131,
+      "tipo": "roleta",
+      "x": 11070.716,
+      "y": 5980,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 132,
+      "tipo": "funil3d",
+      "x": 9450.716,
+      "y": 5980,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 133,
+      "tipo": "bifurcacao",
+      "x": 7580.299,
+      "y": 6490,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 134,
+      "tipo": "divisao",
+      "x": 4535.358,
+      "y": 6490,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 135,
+      "tipo": "juncao",
+      "x": 3435.358,
+      "y": 6398,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 136,
+      "tipo": "roleta",
+      "x": 2335.358,
+      "y": 6490,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 137,
+      "tipo": "turbo",
+      "x": 715.358,
+      "y": 6490,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 138,
+      "tipo": "salao",
+      "x": 115.358,
+      "y": 6490,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": -300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": -180
+      }
+    },
+    {
+      "id": 139,
+      "tipo": "canhao",
+      "x": -1694.642,
+      "y": 6790,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 140,
+      "tipo": "roleta",
+      "x": -3684.642,
+      "y": 6790,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 141,
+      "tipo": "funil3d",
+      "x": -5304.642,
+      "y": 6790,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 142,
+      "tipo": "bifurcacao",
+      "x": -7175.059,
+      "y": 7300,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 143,
+      "tipo": "divisao",
+      "x": -10220,
+      "y": 7300,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 144,
+      "tipo": "juncao",
+      "x": -11320,
+      "y": 7208,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -180
+      }
+    },
+    {
+      "id": 145,
+      "tipo": "curva",
+      "x": -12420,
+      "y": 7300,
+      "espelhado": false,
+      "params": {
+        "raio": 1450,
+        "angulo": 180,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -180
+      }
+    },
+    {
+      "id": 146,
+      "tipo": "turbo",
+      "x": -12420,
+      "y": 10200,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 147,
+      "tipo": "salao",
+      "x": -11820,
+      "y": 10200,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": 300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": 0
+      }
+    },
+    {
+      "id": 148,
+      "tipo": "canhao",
+      "x": -10010,
+      "y": 10500,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 149,
+      "tipo": "roleta",
+      "x": -8020,
+      "y": 10500,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 150,
+      "tipo": "funil3d",
+      "x": -6400,
+      "y": 10500,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 151,
+      "tipo": "bifurcacao",
+      "x": -4529.583,
+      "y": 9990,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 152,
+      "tipo": "divisao",
+      "x": -1484.642,
+      "y": 9990,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 153,
+      "tipo": "juncao",
+      "x": -384.642,
+      "y": 10082,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 154,
+      "tipo": "roleta",
+      "x": 715.358,
+      "y": 9990,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": 1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 155,
+      "tipo": "turbo",
+      "x": 2335.358,
+      "y": 9990,
+      "espelhado": false,
+      "params": {
+        "comprimento": 600,
+        "forca": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 156,
+      "tipo": "salao",
+      "x": 2935.358,
+      "y": 9990,
+      "espelhado": false,
+      "params": {
+        "largura": 1000,
+        "comprimento": 1000,
+        "entrada": 300,
+        "saida": 350,
+        "desvio": -300,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 70,
+        "raio_pino": 24,
+        "pedras": 8,
+        "giro": 0
+      }
+    },
+    {
+      "id": 157,
+      "tipo": "canhao",
+      "x": 4745.358,
+      "y": 9690,
+      "espelhado": false,
+      "params": {
+        "distancia": 950,
+        "velocidade": 40,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 158,
+      "tipo": "roleta",
+      "x": 6735.358,
+      "y": 9690,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 159,
+      "tipo": "funil3d",
+      "x": 8355.358,
+      "y": 9690,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 600,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 160,
+      "tipo": "bifurcacao",
+      "x": 10225.775,
+      "y": 9180,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "ilha": 320,
+        "ramo": 270,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 161,
+      "tipo": "divisao",
+      "x": 13270.716,
+      "y": 9180,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 162,
+      "tipo": "juncao",
+      "x": 14370.716,
+      "y": 9272,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 800,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 163,
+      "tipo": "roleta",
+      "x": 15470.716,
+      "y": 9180,
+      "espelhado": false,
+      "params": {
+        "raio": 590,
+        "saida": 0,
+        "pas": 8,
+        "voltas": 400,
+        "folga": 0.5,
+        "sentido": -1,
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 164,
+      "tipo": "final",
+      "x": 17090.716,
+      "y": 9180,
+      "espelhado": false,
+      "params": {
+        "corredor": 160,
+        "giro": 0
+      }
+    },
+    {
+      "id": 165,
+      "tipo": "caixa",
+      "x": -11360,
+      "y": -13000,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 166,
+      "tipo": "bumper",
+      "x": -11120,
+      "y": -13145,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 167,
+      "tipo": "caixa",
+      "x": 3395.358,
+      "y": -13210,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 168,
+      "tipo": "bumper",
+      "x": 3635.358,
+      "y": -13355,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 169,
+      "tipo": "caixa",
+      "x": 14410.716,
+      "y": -11120,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 170,
+      "tipo": "bumper",
+      "x": 14170.716,
+      "y": -10975,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 171,
+      "tipo": "caixa",
+      "x": -344.642,
+      "y": -10910,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 172,
+      "tipo": "bumper",
+      "x": -584.642,
+      "y": -10765,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 173,
+      "tipo": "caixa",
+      "x": -11360,
+      "y": -7200,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 174,
+      "tipo": "bumper",
+      "x": -11120,
+      "y": -7345,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 175,
+      "tipo": "caixa",
+      "x": 3395.358,
+      "y": -7410,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 176,
+      "tipo": "bumper",
+      "x": 3635.358,
+      "y": -7555,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 177,
+      "tipo": "caixa",
+      "x": 14410.716,
+      "y": -5320,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 178,
+      "tipo": "bumper",
+      "x": 14170.716,
+      "y": -5175,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 179,
+      "tipo": "caixa",
+      "x": -344.642,
+      "y": -5110,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 180,
+      "tipo": "bumper",
+      "x": -584.642,
+      "y": -5255,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 181,
+      "tipo": "caixa",
+      "x": -11360,
+      "y": -1400,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 182,
+      "tipo": "bumper",
+      "x": -11120,
+      "y": -1255,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 183,
+      "tipo": "caixa",
+      "x": 3395.358,
+      "y": -1610,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 184,
+      "tipo": "bumper",
+      "x": 3635.358,
+      "y": -1465,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 185,
+      "tipo": "caixa",
+      "x": 14410.716,
+      "y": 480,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 186,
+      "tipo": "bumper",
+      "x": 14170.716,
+      "y": 625,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 187,
+      "tipo": "caixa",
+      "x": -344.642,
+      "y": 690,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 188,
+      "tipo": "bumper",
+      "x": -584.642,
+      "y": 835,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 189,
+      "tipo": "caixa",
+      "x": -11360,
+      "y": 4400,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 190,
+      "tipo": "bumper",
+      "x": -11120,
+      "y": 4255,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 191,
+      "tipo": "caixa",
+      "x": 3395.358,
+      "y": 4190,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 192,
+      "tipo": "bumper",
+      "x": 3635.358,
+      "y": 4045,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 193,
+      "tipo": "caixa",
+      "x": 14410.716,
+      "y": 6280,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 194,
+      "tipo": "bumper",
+      "x": 14170.716,
+      "y": 6135,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 195,
+      "tipo": "caixa",
+      "x": -344.642,
+      "y": 6490,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 196,
+      "tipo": "bumper",
+      "x": -584.642,
+      "y": 6635,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 197,
+      "tipo": "caixa",
+      "x": -11360,
+      "y": 10200,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 198,
+      "tipo": "bumper",
+      "x": -11120,
+      "y": 10345,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    },
+    {
+      "id": 199,
+      "tipo": "caixa",
+      "x": 3395.358,
+      "y": 9990,
+      "espelhado": false,
+      "params": {
+        "lado": 200,
+        "area_x": 6,
+        "pedacos": 20,
+        "tempo": 20,
+        "giro": 0
+      }
+    },
+    {
+      "id": 200,
+      "tipo": "bumper",
+      "x": 3635.358,
+      "y": 10135,
+      "espelhado": false,
+      "params": {
+        "raio": 120,
+        "forca": 30,
+        "giro": 0
+      }
+    }
+  ]
+}
