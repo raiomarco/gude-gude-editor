@@ -1,0 +1,8 @@
+referencia-d0b95ec-v297 saida=0 0s
+referencia-d0b95ec-v295 saida=0 0s
+referencia-d0b95ec-v296 saida=0 0s
+referencia-d0b95ec saida=0 48s
+referencia-d0b95ec-estresse saida=0 142s
+referencia-d0b95ec-botao-e-porta saida=0 0s
+referencia-d0b95ec-extra saida=0 32s
+referencia-d0b95ec-queda saida=0 21s
