@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const [tipo,arquivo,trioArg,opcao]=process.argv.slice(2), trio=Number(trioArg);
 const rs=readFileSync(arquivo,'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse);
 assert(rs.length>0,'Unidade vazia');
-for(const r of rs){assert(r.hora && Number.isFinite(r.cpuTotalPct) && Number.isFinite(r.vmmemWSLNucleos),'Metadados ausentes');if(opcao!=='--ensaio')assert(r.cpuTotalPct<=15 && r.vmmemWSLNucleos<=1,'Carga acima do limite');}
+for(const r of rs){assert(r.hora && Number.isFinite(r.cpuTotalPct) && Number.isFinite(r.vmmemWSLNucleos),'Metadados ausentes');if(opcao!=='--ensaio')assert(r.cpuTotalPct<=20 && r.vmmemWSLNucleos<=1,'Carga acima do limite');}
 const tom=rs.filter(r=>tipo==='m139'?r.tipo==='tomada-ganho':tipo==='pr31'?r.id:tipo==='f142'?r.caso:r.tipo==='tomada');
 assert.equal(tom.length,tipo==='m139'?4:3,'Quantidade de tomadas');
 if(opcao!=='--ensaio')assert(tom.every(r=>typeof r.pwshAlheioObservado==='boolean' && (r.pwshAlheioDurante===true||r.pwshAlheioDurante===null) && r.pwshAlheioMetodo==='amostragem_100ms' && Number.isFinite(r.pwshAlheioMaiorLacunaMs)),'Monitoramento de pwsh ausente');

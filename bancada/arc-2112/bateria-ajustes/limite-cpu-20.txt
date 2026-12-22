@@ -1,0 +1,3 @@
+Alteração para CPU total <= 20%: 2026-12-22T03:02:26.0283860-03:00
+Motivo: espera maior que o tempo de medição, conforme autorização da liderança. WSL permanece <= 1 núcleo.
+O verificador que já estava em execução pode concluir pelo limite anterior de 15%; as próximas invocações usam 20%.

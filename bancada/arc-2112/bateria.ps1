@@ -28,6 +28,7 @@ if($Verificar){
  if(@($unidades.Nome | Select-Object -Unique).Count -ne $unidades.Count){throw 'Nomes de unidades repetidos.'}; exit 0
 }
 if($EnsaioRetomada){$unidades.Clear();foreach($trio in 1..$TriosEnsaio){Acrescentar 1 'f142' $PistaEnsaio $RasterEnsaio $BlocosEnsaio $trio}}
+$pulos=@(); if(-not $EnsaioRetomada -and $env:ARC_PULAR_BLOCOS){$pulos=@($env:ARC_PULAR_BLOCOS -split ',' | Where-Object {$_ -match '^[1-6]:(m139|pr31|pr33|pr34|pr35|f142)$'})}
 $dirAud=$PSScriptRoot
 $raiz=(Resolve-Path (Join-Path $dirAud '../..')).Path
 $logs=if($EnsaioRetomada){Join-Path $dirAud 'f142/ensaio-retomada-logs'}else{Join-Path $dirAud 'bateria-logs'}; $incompletos=$null
@@ -114,6 +115,7 @@ public static class ArcJobBateria {
  $env:F139_HEADLESS='1'; $env:F139_PERFIL='nativo'; $env:F139_TRIOS='1'; $env:ARC_TRIOS='1'
  $etapaAtual=0
  foreach($u in $unidades){
+  if("$($u.Etapa):$($u.Tipo)" -in $pulos){continue}
   if($u.Etapa -ne $etapaAtual){if($etapaAtual -ne 0){Commit-Dados "Registra etapa $etapaAtual da bateria do arc"}; $etapaAtual=$u.Etapa; Write-Output "ETAPA $etapaAtual"}
   $unidadesDir=Join-Path (Join-Path $dirAud $u.Tipo) $(if($EnsaioRetomada){'ensaio-retomada-unidades'}else{'bateria-unidades'}); $incompletos=Join-Path (Join-Path $dirAud $u.Tipo) $(if($EnsaioRetomada){'ensaio-retomada-incompletos'}else{'bateria-incompletos'})
   $pastaMonitor=Join-Path (Join-Path $dirAud $u.Tipo) $(if($EnsaioRetomada){'ensaio-retomada-monitoramento'}else{'bateria-monitoramento'})

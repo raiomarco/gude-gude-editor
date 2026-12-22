@@ -90,12 +90,12 @@ while ($true) {
   }
   $inicioJogo = $null
   # CPU total é limite conservador para CPU de terceiros; a estimativa é registrada.
-  $cargaAlta = if ($ensaio) { $false } else { $cpu -gt 15 -or $vmmemNucleos -gt 1 }
+  $cargaAlta = if ($ensaio) { $false } else { $cpu -gt 20 -or $vmmemNucleos -gt 1 }
   if ($cargaAlta) {
     if ($null -eq $inicioCarga) { $inicioCarga = Get-Date; $ultimoAvisoCarga = $inicioCarga }
     if (-not $ensaio -and (Get-Date) - $ultimoAvisoCarga -ge [TimeSpan]::FromMinutes(10)) { [Console]::Error.WriteLine("Carga acima do limite há $([int]((Get-Date)-$inicioCarga).TotalMinutes) min; aguardando. CPU=$cpu; vmmemWSL=$vmmemNucleos"); $ultimoAvisoCarga=Get-Date }
     Start-Sleep -Seconds 10; continue
   }
-  @{ hora = (Get-Date).ToString('o'); cpuTotalPct = [Math]::Round($cpu,2); cpuOutrosPct = [Math]::Round($cpuOutros,2); vmmemWSLNucleos = [Math]::Round($vmmemNucleos,3) } | ConvertTo-Json -Compress
+  @{ hora = (Get-Date).ToString('o'); cpuTotalPct = [Math]::Round($cpu,2); cpuOutrosPct = [Math]::Round($cpuOutros,2); vmmemWSLNucleos = [Math]::Round($vmmemNucleos,3); limiteCpuPct = 20 } | ConvertTo-Json -Compress
   break
 }
