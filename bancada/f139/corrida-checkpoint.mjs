@@ -55,18 +55,26 @@ function escolherCheckpoint(pista) {
   return { etiqueta: "largada", ponto: larg[0] };
 }
 
+console.log(["pista", "checkpoint", "pedidas", "lugares", "bolinhas_criadas", "passos", "assinatura", "estado"].join("\t"));
+let totalPedidas = 0, totalCriadas = 0;
+
 for (const nome of nomes) {
   const p0 = montarPistaDaBancada(B, nome);
   const p1 = montarPistaDaBancada(B, nome);
   const cp = escolherCheckpoint(p0);
-  const lugares0 = F0.lugaresNoCheckpoint(p0, cp.ponto, 1000);
-  const lugares1 = F1.lugaresNoCheckpoint(p1, cp.ponto, 1000);
+  const pedidas = 1000;
+  const lugares0 = F0.lugaresNoCheckpoint(p0, cp.ponto, pedidas);
+  const lugares1 = F1.lugaresNoCheckpoint(p1, cp.ponto, pedidas);
   assert.equal(lugares1.length, lugares0.length, `${nome}: quantidade divergente`);
+  assert(lugares0.length <= 560, `${nome}: lugares acima de 560 (${lugares0.length})`);
   for (let i = 0; i < lugares0.length; i++) {
     assert(Object.is(lugares1[i][0], lugares0[i][0]) && Object.is(lugares1[i][1], lugares0[i][1]));
   }
-  const sim0 = F0.criarSimulacao(RAPIER, p0, { quantas: 1000, semente: SEMENTE, lugares: lugares0 });
-  const sim1 = F1.criarSimulacao(RAPIER, p1, { quantas: 1000, semente: SEMENTE, lugares: lugares1 });
+  const sim0 = F0.criarSimulacao(RAPIER, p0, { quantas: pedidas, semente: SEMENTE, lugares: lugares0 });
+  const sim1 = F1.criarSimulacao(RAPIER, p1, { quantas: pedidas, semente: SEMENTE, lugares: lugares1 });
+  assert.equal(sim0.bolinhas.length, lugares0.length, `${nome}: bolinhas criadas != lugares`);
+  assert.equal(sim1.bolinhas.length, sim0.bolinhas.length, `${nome}: bolinhas criadas divergentes`);
+  assert.equal(sim0.faltaram, pedidas - sim0.bolinhas.length, `${nome}: faltaram inconsistente`);
   F0.largar(sim0);
   F1.largar(sim1);
   for (let s = 1; s <= 3600; s++) {
@@ -79,7 +87,10 @@ for (const nome of nomes) {
   }
   const ass0 = F0.assinatura(sim0), ass1 = F1.assinatura(sim1);
   assert.equal(ass1, ass0);
-  console.log([nome, cp.etiqueta, lugares0.length, sim0.passos, ass0, "IGUAL"].join("\t"));
+  totalPedidas += pedidas;
+  totalCriadas += sim0.bolinhas.length;
+  console.log([nome, cp.etiqueta, pedidas, lugares0.length, sim0.bolinhas.length, sim0.passos, ass0, "IGUAL"].join("\t"));
   F0.liberar(sim0);
   F1.liberar(sim1);
 }
+console.log(["TOTAL", `${nomes.length}_pistas`, totalPedidas, totalCriadas, totalCriadas, nomes.length * 3600, "-", "OK"].join("\t"));

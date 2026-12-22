@@ -1,21 +1,21 @@
-Candidata 7653e8c2 (v297/checkpoint-filas) sobre d0b95eca
-INDIVIDUAL_OK codificar 7a0641a3 -> c57e2849bac4
-INDIVIDUAL_OK grade-fina 77b641cd -> 4600740dbc66
-INDIVIDUAL_OK preparar-pista 75e4975b -> fa35d8345276
-INDIVIDUAL_OK montagem-editor 1dad782d -> 55804996ecb6
-INDIVIDUAL_OK desenho-cache 1fe44345 -> d8768e8d9580
-INDIVIDUAL_OK reuso-editor 389067ee -> 362a80afc10b
-INDIVIDUAL_OK worker-testar 7bf25bcb -> 7c23a97ee507
-INDIVIDUAL_OK lados-faixas b1b9fe0d -> 273bb56036eb
-INDIVIDUAL_OK batalha-vetor e55561d4 -> 35fb90801fe1
-INDIVIDUAL_OK canhao-indice a8a634f4 -> b2100fd7c496
-INDIVIDUAL_OK grade-laco bf8bbd76 -> 45b44f859bfa
-INDIVIDUAL_OK setas-caixa f3e4ad08 -> a2abeda43a12
-INDIVIDUAL_OK cores-canhao b4e4a95c -> 7ee93078811f
-INDIVIDUAL_OK passo-js c6b6b34e -> 72e8ad1131a3
-INDIVIDUAL_OK gosma 9665fb2c -> f88f29bf0ae3
-INDIVIDUAL_OK miniatura-cache 0939c4b6 -> 6eca24536aca
-INDIVIDUAL_OK choques-cache 6ab486ac -> 1cbed71a8102
-INDIVIDUAL_OK grade-adiada 48c5c539 -> e04b378e7ff4
-CADEIA_OK todos-com-worker-testar (sem grade-adiada) -> commit f5584587 tree fff221b5
-CADEIA_OK todos-com-grade-adiada (sem worker-testar) -> commit b035f465 tree ebe42361
+Candidata 57109e54 (57109e54) sobre d0b95eca
+INDIVIDUAL_OK codificar 7a0641a3 -> d62966486cc3
+INDIVIDUAL_OK grade-fina 77b641cd -> 2153ad6b44ba
+INDIVIDUAL_OK preparar-pista 75e4975b -> 00707fa5bf1d
+INDIVIDUAL_OK montagem-editor 1dad782d -> 6a6c4f0a096a
+INDIVIDUAL_OK desenho-cache 1fe44345 -> 8c9768229dd6
+INDIVIDUAL_OK reuso-editor 389067ee -> 0c0e6db57b8d
+INDIVIDUAL_OK worker-testar 7bf25bcb -> 60c11f815731
+INDIVIDUAL_OK lados-faixas b1b9fe0d -> 7ba5007d8de7
+INDIVIDUAL_OK batalha-vetor e55561d4 -> ddf9d343eb37
+INDIVIDUAL_OK canhao-indice a8a634f4 -> 4b6a1b10189e
+INDIVIDUAL_OK grade-laco bf8bbd76 -> 337dce8139a7
+INDIVIDUAL_OK setas-caixa f3e4ad08 -> be0debd33bbc
+INDIVIDUAL_OK cores-canhao b4e4a95c -> 6e3c09c980b5
+INDIVIDUAL_OK passo-js c6b6b34e -> bb379fed7557
+INDIVIDUAL_OK gosma 9665fb2c -> 596d64ffdfba
+INDIVIDUAL_OK miniatura-cache 0939c4b6 -> 81b7b2692999
+INDIVIDUAL_OK choques-cache 6ab486ac -> bb6c30204c5a
+INDIVIDUAL_OK grade-adiada 48c5c539 -> eb525e7452bd
+CADEIA_OK todos-com-worker-testar (sem grade-adiada) -> commit 1c0a99d3 tree 1af48e6b
+CADEIA_OK todos-com-grade-adiada (sem worker-testar) -> commit c97b77ac tree 3f76b423

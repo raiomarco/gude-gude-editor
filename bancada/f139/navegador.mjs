@@ -53,19 +53,25 @@ function descobrirChromiumPadrao() {
   return undefined;
 }
 
+function horaBrasilia() {
+  const brt = new Date(Date.now() - 3 * 3600 * 1000);
+  return brt.toISOString().replace("Z", "-03:00");
+}
+
 const { chromium } = await carregarPlaywright();
 
 const [
   modo,
   saida,
   perfilOuMotor = "software",
-  candidataRef = "v297/checkpoint-filas",
-  baseRefArg = "d0b95eca",
-  workerRefArg = "origin/pr/worker-testar",
+  candidataRef = process.env.CURTA_REF || "57109e54",
+  baseRefArg = process.env.BASE_REF || "d0b95eca",
+  workerRefArg = process.env.WORKER_REF || "origin/pr/worker-testar",
+  longaRefArg = process.env.LONGA_REF || "7653e8c2",
 ] = process.argv.slice(2);
 assert(
   ["imagem", "ganho"].includes(modo) && saida,
-  "Uso: node navegador.mjs <imagem|ganho> <saida.jsonl> [software|rtx|sem-worker|com-worker] [candidata] [baseRef] [workerRef]"
+  "Uso: node navegador.mjs <imagem|ganho> <saida.jsonl> [software|rtx|sem-worker|com-worker] [candidata] [baseRef] [workerRef] [longaRef]"
 );
 
 function gitRev(ref) {
@@ -92,20 +98,27 @@ const prsPreparo = ["origin/pr/grade-fina", "origin/pr/preparar-pista", "origin/
 
 const baseCommitPuro = gitRev(baseRefArg);
 const implCommitPuro = gitRev(candidataRef);
+const longaCommitPuro = gitRev(longaRefArg);
 const wbaseCommitPuro = gitRev(workerRefArg);
 
 const baseCommit = empilharPreparo ? empilharPrs(baseCommitPuro, prsPreparo) : baseCommitPuro;
 const implTree = gitMergeTree(baseCommit, implCommitPuro);
+const longaTree = gitMergeTree(baseCommit, longaCommitPuro);
 const wbaseCommit = empilharPreparo ? empilharPrs(wbaseCommitPuro, prsPreparo) : wbaseCommitPuro;
 const wimplTree = gitMergeTree(wbaseCommit, implCommitPuro);
+const wlongaTree = gitMergeTree(wbaseCommit, longaCommitPuro);
 
 const arvores = {
   base: baseCommit,
   ap: baseCommit,
   impl: implTree,
+  curta: implTree,
+  longa: longaTree,
   wbase: wbaseCommit,
   wap: wbaseCommit,
   wimpl: wimplTree,
+  wcurta: wimplTree,
+  wlonga: wlongaTree,
 };
 
 const pistas = (process.env.F139_PISTAS ? process.env.F139_PISTAS.split(",") : ["tudo-caro", "cima4", "canhoes-198"]).filter(Boolean);
@@ -168,7 +181,7 @@ async function recomecar(manterCamera = false) {
 }
 async function __f139RecomecarInterno(manterCamera = false) {`
         ) +
-      "\nwindow.__f139Teste = { teste, desenharQuadroDoTeste, verPistaToda, bandeirasDoTeste, naTelaDoTeste, bandeiraNoTeste };\n"
+      "\nwindow.__f139Teste = { teste, desenharQuadroDoTeste, desenharQuadroDoWorker: typeof desenharQuadroDoWorker === \"function\" ? desenharQuadroDoWorker : null, verPistaToda, bandeirasDoTeste, naTelaDoTeste, bandeiraNoTeste };\n"
     );
   }
   return texto;
@@ -242,6 +255,7 @@ const tetoLoad = Number(process.env.F139_MAX_LOAD1 || 60);
 async function abrirChromium(perfil) {
   while (loadavg()[0] > tetoLoad) await esperar(15000);
   const load1 = loadavg()[0];
+  const hora = horaBrasilia();
   const headless = process.env.F139_HEADLESS === "1";
   const browser = await chromium.launch({
     ...(chromeExec ? { executablePath: chromeExec } : {}),
@@ -259,7 +273,7 @@ async function abrirChromium(perfil) {
   } else {
     assert(canvas === "disabled_software", `Perfil software esperado: ${JSON.stringify({ renderer, canvas })}`);
   }
-  return { browser, load1, renderer, canvas, chrome: browser.version() };
+  return { browser, load1, hora, renderer, canvas, chrome: browser.version() };
 }
 
 function initDeterministico(congelarRaf) {
@@ -276,9 +290,9 @@ function initDeterministico(congelarRaf) {
   }
 }
 
-async function prepararPagina(browser, porta, rota, usarWorker, congelarRaf) {
+async function prepararPagina(browser, porta, rota, usarWorker, congelarRaf, dpr = 1) {
   const origem = `http://127.0.0.1:${porta}`;
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: dpr });
   await ctx.route("**/*", (r) => (r.request().url().startsWith(origem) ? r.continue() : r.abort()));
   await ctx.addInitScript(initDeterministico, congelarRaf);
   const erros = [];
@@ -294,13 +308,13 @@ async function prepararPagina(browser, porta, rota, usarWorker, congelarRaf) {
   return { ctx, page, erros };
 }
 
-async function comPaginaPronta(perfil, porta, rota, usarWorker, congelarRaf, fn) {
+async function comPaginaPronta(perfil, porta, rota, usarWorker, congelarRaf, dpr, fn) {
   let ultimoErro;
   for (let tentativa = 1; tentativa <= 3; tentativa++) {
     const sessao = await abrirChromium(perfil);
     let carregou = false;
     try {
-      const pag = await prepararPagina(sessao.browser, porta, rota, usarWorker, congelarRaf);
+      const pag = await prepararPagina(sessao.browser, porta, rota, usarWorker, congelarRaf, dpr);
       carregou = true;
       return await fn(sessao, pag);
     } catch (e) {
@@ -373,115 +387,171 @@ async function rodarImagem(perfil) {
   const { server, porta } = await criarServidorGit();
   const registros = [];
   const totalTomadas = Number(process.env.F139_TOMADAS || 5);
+  const dprs = (process.env.F139_DPRS ? process.env.F139_DPRS.split(",").map(Number) : [1, 2]).filter((d) => d === 1 || d === 2);
+  const workers = (process.env.F139_WORKERS
+    ? process.env.F139_WORKERS.split(",").map((x) => x === "1" || x === "true" || x === "com-worker")
+    : [false, true]);
+  const modosVisuais = (process.env.F139_MODOS ? process.env.F139_MODOS.split(",") : ["simples", "3d"]).filter(Boolean);
   try {
-    for (let tomada = 1; tomada <= totalTomadas; tomada++) {
-      for (const idPista of pistas) {
-        for (const modoVisual of ["simples", "3d"]) {
-          const ordem = tomada % 2 === 1 ? ["A", "B"] : ["B", "A"];
-          for (const lado of ordem) {
-            const rota = lado === "A" ? "base" : "impl";
-            await comPaginaPronta(perfil, porta, rota, false, true, async ({ load1, renderer, canvas, chrome }, { ctx, page, erros }) => {
-              const cps = await configurarPistaECheckpoints(page, idPista, 1);
-              const captura = await page.evaluate(async (modoVisual) => {
-                const F = await import("./fisica.js");
-                const { teste, desenharQuadroDoTeste } = window.__f139Teste;
-                document.querySelector(`[data-modo="${modoVisual}"]`).click();
-                window.__f139RecomecarLog.length = 0;
-                document.querySelector("#ed-testar").click();
-                const prazo = Date.now() + 60000;
-                while (window.__f139RecomecarLog.length < 1 && !teste.erro && Date.now() < prazo) {
-                  await new Promise((r) => setTimeout(r, 10));
-                }
-                if (teste.erro || !teste.sim || teste.comeco !== 0) {
-                  throw new Error(`Falha ao abrir Testar no checkpoint: erro=${teste.erro} comeco=${teste.comeco}`);
-                }
-                window.__f139LimparRaf();
+    for (const usarWorker of workers) {
+      for (const dpr of dprs) {
+        for (let tomada = 1; tomada <= totalTomadas; tomada++) {
+          for (const idPista of pistas) {
+            for (const modoVisual of modosVisuais) {
+              const ordem = tomada % 2 === 1 ? ["A", "B"] : ["B", "A"];
+              for (const lado of ordem) {
+                const rota = usarWorker ? (lado === "A" ? "wbase" : "wimpl") : (lado === "A" ? "base" : "impl");
+                await comPaginaPronta(perfil, porta, rota, usarWorker, true, dpr, async ({ load1, hora, renderer, canvas, chrome }, { ctx, page, erros }) => {
+                  const cps = await configurarPistaECheckpoints(page, idPista, 1);
+                  const captura = await page.evaluate(async ({ modoVisual, usarWorker }) => {
+                    const F = await import("./fisica.js");
+                    const { teste, desenharQuadroDoTeste, desenharQuadroDoWorker } = window.__f139Teste;
+                    document.querySelector(`[data-modo="${modoVisual}"]`).click();
+                    window.__f139RecomecarLog.length = 0;
+                    document.querySelector("#ed-testar").click();
+                    const prazo = Date.now() + 60000;
+                    while (window.__f139RecomecarLog.length < 1 && !teste.erro && Date.now() < prazo) {
+                      await new Promise((r) => setTimeout(r, 10));
+                    }
+                    if (teste.erro || !teste.sim || teste.comeco !== 0) {
+                      throw new Error(`Falha ao abrir Testar no checkpoint: erro=${teste.erro} comeco=${teste.comeco}`);
+                    }
+                    if (Boolean(teste.motor) !== usarWorker) {
+                      throw new Error(`Worker divergente: esperado=${usarWorker} atual=${Boolean(teste.motor)}`);
+                    }
+                    if (usarWorker && !desenharQuadroDoWorker) {
+                      throw new Error("desenharQuadroDoWorker ausente com worker=1");
+                    }
+                    window.__f139LimparRaf();
 
-                async function sha256Tela() {
-                  const tela = document.getElementById("teste-tela");
-                  const copia = new OffscreenCanvas(tela.width, tela.height);
-                  const g = copia.getContext("2d", { willReadFrequently: true });
-                  g.drawImage(tela, 0, 0);
-                  const rgba = g.getImageData(0, 0, copia.width, copia.height).data;
-                  let algum = false;
-                  for (let i = 0; i < rgba.length; i += 64) {
-                    if (rgba[i] !== 0) { algum = true; break; }
-                  }
-                  if (!algum) throw new Error("Canvas vazio");
-                  const dig = await crypto.subtle.digest("SHA-256", rgba);
-                  return Array.from(new Uint8Array(dig), (b) => b.toString(16).padStart(2, "0")).join("");
-                }
+                    async function sha256Tela() {
+                      const tela = document.getElementById("teste-tela");
+                      const copia = new OffscreenCanvas(tela.width, tela.height);
+                      const g = copia.getContext("2d", { willReadFrequently: true });
+                      g.drawImage(tela, 0, 0);
+                      const rgba = g.getImageData(0, 0, copia.width, copia.height).data;
+                      let algum = false;
+                      for (let i = 0; i < rgba.length; i += 64) {
+                        if (rgba[i] !== 0) { algum = true; break; }
+                      }
+                      if (!algum) throw new Error("Canvas vazio");
+                      const dig = await crypto.subtle.digest("SHA-256", rgba);
+                      return Array.from(new Uint8Array(dig), (b) => b.toString(16).padStart(2, "0")).join("");
+                    }
 
-                let relogio = 1000;
-                Object.defineProperty(performance, "now", { configurable: true, value: () => relogio });
-                teste.ultimo = 1000;
-                teste.acumulado = 0;
-                desenharQuadroDoTeste(1000);
-                if (teste.erro || teste.modo !== modoVisual || teste.sim.passos !== 0) {
-                  throw new Error(`Quadro 0 inválido: modo=${teste.modo} passos=${teste.sim.passos}`);
-                }
-                const hashParado = await sha256Tela();
-                const cam = { x: teste.cam.x, y: teste.cam.y, zoom: teste.cam.zoom };
-                const ass0 = F.assinatura(teste.sim);
+                    async function sha256Estado(sim) {
+                      const dados = new Float64Array(2 + sim.bolinhas.length * 8);
+                      dados[0] = sim.passos;
+                      dados[1] = sim.largou ? 1 : 0;
+                      let k = 2;
+                      for (const b of sim.bolinhas) {
+                        dados[k++] = b.x; dados[k++] = b.y; dados[k++] = b.g;
+                        dados[k++] = b.ax; dados[k++] = b.ay; dados[k++] = b.ag;
+                        dados[k++] = b.viva ? 1 : 0; dados[k++] = b.chegou ? 1 : 0;
+                      }
+                      const dig = await crypto.subtle.digest("SHA-256", dados);
+                      return Array.from(new Uint8Array(dig), (b) => b.toString(16).padStart(2, "0")).join("");
+                    }
 
-                document.querySelector("#teste-largar").click();
-                if (!teste.sim.largou) throw new Error("Não largou no checkpoint");
-                relogio = 1020;
-                desenharQuadroDoTeste(1020);
-                if (teste.erro || teste.modo !== modoVisual || teste.sim.passos !== 1) {
-                  throw new Error(`Quadro 1 largando inválido: modo=${teste.modo} passos=${teste.sim.passos}`);
-                }
-                const hashLargada = await sha256Tela();
-                const ass1 = F.assinatura(teste.sim);
-                return {
-                  bolinhas: teste.sim.bolinhas.length,
-                  cam,
-                  ass0,
-                  ass1,
-                  hashParado,
-                  hashLargada,
-                };
-              }, modoVisual);
+                    let relogio = 1000;
+                    Object.defineProperty(performance, "now", { configurable: true, value: () => relogio });
+                    teste.ultimo = 1000;
+                    teste.acumulado = 0;
+                    if (teste.motor) {
+                      await desenharQuadroDoWorker(1000);
+                    } else {
+                      desenharQuadroDoTeste(1000);
+                    }
+                    if (teste.erro || teste.modo !== modoVisual || teste.sim.passos !== 0) {
+                      throw new Error(`Quadro 0 inválido: modo=${teste.modo} passos=${teste.sim.passos}`);
+                    }
+                    const tela = document.getElementById("teste-tela");
+                    const hashParado = await sha256Tela();
+                    const cam = { x: teste.cam.x, y: teste.cam.y, zoom: teste.cam.zoom };
+                    const estado0 = await sha256Estado(teste.sim);
+                    const ass0 = teste.motor ? null : F.assinatura(teste.sim);
 
-              assert.deepEqual(erros, [], `Erros na página: ${JSON.stringify(erros)}`);
-              const reg = {
-                tipo: "imagem",
-                perfil,
-                dpr: 1,
-                pista: idPista,
-                modo: modoVisual,
-                tomada,
-                lado,
-                load1: +load1.toFixed(2),
-                renderer,
-                canvas,
-                chrome,
-                cp: cps[0],
-                ...captura,
-              };
-              registros.push(reg);
-              appendFileSync(saida, JSON.stringify(reg) + "\n");
-              await ctx.close();
-            });
+                    document.querySelector("#teste-largar").click();
+                    if (!teste.motor && !teste.sim.largou) throw new Error("Não largou no checkpoint");
+                    relogio = 1020;
+                    if (teste.motor) {
+                      await desenharQuadroDoWorker(1020);
+                    } else {
+                      desenharQuadroDoTeste(1020);
+                    }
+                    if (teste.erro || teste.modo !== modoVisual || !teste.sim.largou || teste.sim.passos !== 1) {
+                      throw new Error(`Quadro 1 largando inválido: modo=${teste.modo} largou=${teste.sim.largou} passos=${teste.sim.passos}`);
+                    }
+                    const hashLargada = await sha256Tela();
+                    const estado1 = await sha256Estado(teste.sim);
+                    const ass1 = teste.motor ? null : F.assinatura(teste.sim);
+                    return {
+                      bolinhas: teste.sim.bolinhas.length,
+                      telaLargura: tela.width,
+                      telaAltura: tela.height,
+                      dprEfetivo: Math.min(2, window.devicePixelRatio || 1),
+                      cam,
+                      estado0,
+                      estado1,
+                      ass0,
+                      ass1,
+                      hashParado,
+                      hashLargada,
+                    };
+                  }, { modoVisual, usarWorker });
+
+                  assert.equal(captura.dprEfetivo, dpr, `DPR efetivo divergente: ${captura.dprEfetivo} !== ${dpr}`);
+                  assert.equal(captura.telaLargura, 1280 * dpr, `Largura de tela inesperada: ${captura.telaLargura}`);
+                  assert.equal(captura.telaAltura, 900 * dpr, `Altura de tela inesperada: ${captura.telaAltura}`);
+                  assert.deepEqual(erros, [], `Erros na página: ${JSON.stringify(erros)}`);
+                  const reg = {
+                    tipo: "imagem",
+                    perfil,
+                    worker: usarWorker,
+                    dpr,
+                    pista: idPista,
+                    modo: modoVisual,
+                    tomada,
+                    lado,
+                    hora,
+                    load1: +load1.toFixed(2),
+                    renderer,
+                    canvas,
+                    chrome,
+                    cp: cps[0],
+                    ...captura,
+                  };
+                  registros.push(reg);
+                  appendFileSync(saida, JSON.stringify(reg) + "\n");
+                  await ctx.close();
+                });
+              }
+            }
           }
         }
-      }
-    }
 
-    for (const idPista of pistas) {
-      for (const modoVisual of ["simples", "3d"]) {
-        const deA = registros.filter((r) => r.pista === idPista && r.modo === modoVisual && r.lado === "A");
-        const deB = registros.filter((r) => r.pista === idPista && r.modo === modoVisual && r.lado === "B");
-        assert.equal(deA.length, totalTomadas);
-        assert.equal(deB.length, totalTomadas);
-        const setParadoA = new Set(deA.map((r) => r.hashParado));
-        const setLargadaA = new Set(deA.map((r) => r.hashLargada));
-        for (const r of deB) {
-          assert.deepEqual(r.cam, deA[0].cam, `Câmera divergente em ${idPista}/${modoVisual}`);
-          assert.equal(r.ass0, deA[0].ass0, `Assinatura 0 divergente em ${idPista}/${modoVisual}`);
-          assert.equal(r.ass1, deA[0].ass1, `Assinatura 1 divergente em ${idPista}/${modoVisual}`);
-          assert(setParadoA.has(r.hashParado), `Hash parado exclusivo em B (${perfil} ${idPista} ${modoVisual}): ${r.hashParado}`);
-          assert(setLargadaA.has(r.hashLargada), `Hash largada exclusivo em B (${perfil} ${idPista} ${modoVisual}): ${r.hashLargada}`);
+        for (const idPista of pistas) {
+          for (const modoVisual of modosVisuais) {
+            const deA = registros.filter(
+              (r) => r.worker === usarWorker && r.dpr === dpr && r.pista === idPista && r.modo === modoVisual && r.lado === "A"
+            );
+            const deB = registros.filter(
+              (r) => r.worker === usarWorker && r.dpr === dpr && r.pista === idPista && r.modo === modoVisual && r.lado === "B"
+            );
+            assert.equal(deA.length, totalTomadas);
+            assert.equal(deB.length, totalTomadas);
+            const setParadoA = new Set(deA.map((r) => r.hashParado));
+            const setLargadaA = new Set(deA.map((r) => r.hashLargada));
+            for (const r of deB) {
+              assert.deepEqual(r.cam, deA[0].cam, `Câmera divergente em ${idPista}/${modoVisual}/dpr${dpr}/w${usarWorker}`);
+              assert.equal(r.estado0, deA[0].estado0, `Estado 0 divergente em ${idPista}/${modoVisual}/dpr${dpr}/w${usarWorker}`);
+              assert.equal(r.estado1, deA[0].estado1, `Estado 1 divergente em ${idPista}/${modoVisual}/dpr${dpr}/w${usarWorker}`);
+              assert.equal(r.ass0, deA[0].ass0, `Assinatura 0 divergente em ${idPista}/${modoVisual}/dpr${dpr}/w${usarWorker}`);
+              assert.equal(r.ass1, deA[0].ass1, `Assinatura 1 divergente em ${idPista}/${modoVisual}/dpr${dpr}/w${usarWorker}`);
+              assert(setParadoA.has(r.hashParado), `Hash parado exclusivo em B (${perfil} w${usarWorker ? 1 : 0} dpr${dpr} ${idPista} ${modoVisual}): ${r.hashParado}`);
+              assert(setLargadaA.has(r.hashLargada), `Hash largada exclusivo em B (${perfil} w${usarWorker ? 1 : 0} dpr${dpr} ${idPista} ${modoVisual}): ${r.hashLargada}`);
+            }
+          }
         }
       }
     }
@@ -491,10 +561,12 @@ async function rodarImagem(perfil) {
 }
 
 async function medirTomadaGanho(porta, lado, usarWorker, idPista, perfilGanho) {
-  const rota = usarWorker
-    ? lado === "B" ? "wimpl" : lado === "A" ? "wbase" : "wap"
-    : lado === "B" ? "impl" : lado === "A" ? "base" : "ap";
-  return comPaginaPronta(perfilGanho, porta, rota, usarWorker, false, async ({ load1, renderer, canvas, chrome }, { ctx, page, erros }) => {
+  const mapaRotas = usarWorker
+    ? { A: "wbase", B: "wcurta", C: "wlonga", "A'": "wap" }
+    : { A: "base", B: "curta", C: "longa", "A'": "ap" };
+  const rota = mapaRotas[lado];
+  assert(rota, `Lado inválido: ${lado}`);
+  return comPaginaPronta(perfilGanho, porta, rota, usarWorker, false, 1, async ({ load1, hora, renderer, canvas, chrome }, { ctx, page, erros }) => {
     const cps = await configurarPistaECheckpoints(page, idPista, 2);
 
     await page.evaluate(async (usarWorker) => {
@@ -569,6 +641,7 @@ async function medirTomadaGanho(porta, lado, usarWorker, idPista, perfilGanho) {
     assert.deepEqual(erros, [], `Erros na página durante ganho: ${JSON.stringify(erros)}`);
     await ctx.close();
     return {
+      hora,
       load1: +load1.toFixed(2),
       renderer,
       canvas,
@@ -588,10 +661,16 @@ async function rodarGanho(motorModo) {
   const usarWorker = motorModo === "com-worker";
   const perfilGanho = process.env.F139_PERFIL || (process.platform === "linux" ? "rtx" : "nativo");
   const totalTrios = Number(process.env.F139_TRIOS || 7);
+  const versoesMeta = {
+    A: { versao: "v2.97", sha: baseCommitPuro },
+    B: { versao: "curta", sha: implCommitPuro },
+    C: { versao: "longa", sha: longaCommitPuro },
+    "A'": { versao: "v2.97", sha: baseCommitPuro },
+  };
   const { server, porta } = await criarServidorGit();
   try {
     for (let trio = 1; trio <= totalTrios; trio++) {
-      const ordem = trio % 2 === 1 ? ["A", "B", "A'"] : ["A'", "B", "A"];
+      const ordem = trio % 2 === 1 ? ["A", "B", "C", "A'"] : ["A'", "C", "B", "A"];
       for (const idPista of pistas) {
         const tomadas = {};
         for (const lado of ordem) {
@@ -607,6 +686,7 @@ async function rodarGanho(motorModo) {
               trio,
               ordem,
               lado,
+              ...versoesMeta[lado],
               ...med,
             }) + "\n"
           );
@@ -618,9 +698,11 @@ async function rodarGanho(motorModo) {
           ["recomecar_lugares", "recomecarLugaresMs"],
         ];
         for (const [acao, campo] of paresAcao) {
-          const A = tomadas["A"][campo], B = tomadas["B"][campo], Ap = tomadas["A'"][campo];
+          const A = tomadas["A"][campo], B = tomadas["B"][campo], C = tomadas["C"][campo], Ap = tomadas["A'"][campo];
           const M = (A + Ap) / 2;
-          const ganho = M > 0 ? (100 * (M - B)) / M : 0;
+          const ganhoCurta = M > 0 ? (100 * (M - B)) / M : 0;
+          const ganhoLonga = M > 0 ? (100 * (M - C)) / M : 0;
+          const curtaVsLonga = C > 0 ? (100 * (C - B)) / C : 0;
           const ruido = M > 0 ? (100 * Math.abs(A - Ap)) / M : 0;
           appendFileSync(
             saida,
@@ -635,10 +717,14 @@ async function rodarGanho(motorModo) {
               ordem,
               A: +A.toFixed(3),
               B: +B.toFixed(3),
+              C: +C.toFixed(3),
               Ap: +Ap.toFixed(3),
               M: +M.toFixed(3),
-              ganhoPct: +ganho.toFixed(2),
+              ganhoPct: +ganhoCurta.toFixed(2),
+              ganhoLongaPct: +ganhoLonga.toFixed(2),
+              curtaVsLongaPct: +curtaVsLonga.toFixed(2),
               ruidoPct: +ruido.toFixed(2),
+              horas: ordem.map((l) => tomadas[l].hora),
               loads: ordem.map((l) => tomadas[l].load1),
             }) + "\n"
           );

@@ -4,7 +4,7 @@ arquivo=${CARGA_TSV:-~/liderancas/carga.tsv}
 oque=${1:?informe o identificador curto}
 desc=${2:?informe a descricao}
 shift 2
-id="gude-f139-${oque}-$$"
+id="gude-f139b-${oque}-$$"
 if [ -e /proc/loadavg ]; then
   while awk '$1>60{exit 0} {exit 1}' /proc/loadavg; do sleep 15; done
 fi
@@ -25,4 +25,4 @@ PY
 }
 trap 'registrar fim' EXIT
 registrar inicio
-"$@"
+nice -n 10 "$@"

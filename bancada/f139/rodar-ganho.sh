@@ -5,9 +5,10 @@ cd "$raiz"
 f=bancada/f139
 out="${F139_OUT:-$f/resultados}"
 mkdir -p "$out"
-cand="${CANDIDATA:-v297/checkpoint-filas}"
+curta="${CURTA_REF:-${CANDIDATA:-57109e54}}"
 base="${BASE_REF:-d0b95eca}"
 worker="${WORKER_REF:-origin/pr/worker-testar}"
+longa="${LONGA_REF:-7653e8c2}"
 
 for arq in ganho-sem-worker.jsonl ganho-com-worker.jsonl; do
   test ! -e "$out/$arq" || { echo "Remova $out/$arq antes de rodar uma nova série" >&2; exit 1; }
@@ -21,6 +22,6 @@ rodar_nav() {
   fi
 }
 
-rodar_nav node "$f/navegador.mjs" ganho "$out/ganho-sem-worker.jsonl" sem-worker "$cand" "$base" "$worker"
-rodar_nav node "$f/navegador.mjs" ganho "$out/ganho-com-worker.jsonl" com-worker "$cand" "$base" "$worker"
+rodar_nav node "$f/navegador.mjs" ganho "$out/ganho-sem-worker.jsonl" sem-worker "$curta" "$base" "$worker" "$longa"
+rodar_nav node "$f/navegador.mjs" ganho "$out/ganho-com-worker.jsonl" com-worker "$curta" "$base" "$worker" "$longa"
 node "$f/resumo.mjs" ganho "$out/ganho-sem-worker.jsonl" "$out/ganho-com-worker.jsonl" | tee "$out/resumo-ganho.tsv"

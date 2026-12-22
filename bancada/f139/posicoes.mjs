@@ -12,11 +12,46 @@ const B = await imp(baseDir, "blocos.js");
 const F0 = await imp(baseDir, "fisica.js");
 const F1 = await imp(implDir, "fisica.js");
 
-let totalChamadas = 0, totalCoordenadas = 0;
+let totalChamadas = 0, totalCoordenadas = 0, casosComErro = 0;
 
 function compararChamada(pista, ponto, quantas, etiqueta) {
   const a = F0.lugaresNoCheckpoint(pista, ponto, quantas);
   const b = F1.lugaresNoCheckpoint(pista, ponto, quantas);
+  assert.equal(b.length, a.length, `${etiqueta}: tamanho divergente (${b.length} !== ${a.length})`);
+  for (let i = 0; i < a.length; i++) {
+    assert(
+      Object.is(b[i][0], a[i][0]),
+      `${etiqueta}[${i}].x divergente: ${String(b[i][0])} vs ${String(a[i][0])}`
+    );
+    assert(
+      Object.is(b[i][1], a[i][1]),
+      `${etiqueta}[${i}].y divergente: ${String(b[i][1])} vs ${String(a[i][1])}`
+    );
+    totalCoordenadas += 2;
+  }
+  totalChamadas++;
+  return a.length;
+}
+
+function compararChamadaOuErro(pista, ponto, quantas, etiqueta) {
+  let a, b, errA = null, errB = null;
+  try {
+    a = F0.lugaresNoCheckpoint(pista, ponto, quantas);
+  } catch (e) {
+    errA = e;
+  }
+  try {
+    b = F1.lugaresNoCheckpoint(pista, ponto, quantas);
+  } catch (e) {
+    errB = e;
+  }
+  if (errA || errB) {
+    assert(errA && errB, `${etiqueta}: apenas um lado lançou erro (base=${errA?.message || "ok"}, impl=${errB?.message || "ok"})`);
+    assert.equal(errB.constructor, errA.constructor, `${etiqueta}: tipo de erro divergente (${errB.name} !== ${errA.name})`);
+    totalChamadas++;
+    casosComErro++;
+    return "erro";
+  }
   assert.equal(b.length, a.length, `${etiqueta}: tamanho divergente (${b.length} !== ${a.length})`);
   for (let i = 0; i < a.length; i++) {
     assert(
@@ -117,6 +152,10 @@ let sinteticos = 0;
 function testarSintetico(pista, ponto, quantas, tag) {
   sinteticos++;
   return compararChamada(pista, ponto, quantas, `sintetico:${sinteticos}:${tag}`);
+}
+function testarSinteticoOuErro(pista, ponto, quantas, tag) {
+  sinteticos++;
+  return compararChamadaOuErro(pista, ponto, quantas, `sintetico:${sinteticos}:${tag}`);
 }
 
 const FOLGA = F0.RAIO + F0.ESPESSURA / 2 + 2; // 17.5
@@ -255,7 +294,7 @@ for (const base of [0, -45678.25, 1e7, -1e7]) {
       if (r > 0) achou2PontosTrue = true;
     }
   }
-  console.log("Polígono degenerado de 2 pontos com dentroDoPoligono===true exercitado:", achou2PontosTrue);
+  assert(achou2PontosTrue, "Polígono degenerado de 2 pontos com dentroDoPoligono===true não foi exercitado");
 }
 
 // (E) Checkpoints exatamente na borda de um piso (minY, maxY, ±1..2 ULPs, arestas e BEIRADA da zona)
@@ -438,6 +477,219 @@ for (let c = 0; c < 2000; c++) {
   testarSintetico(pistaSintetica({ pisos, paredes, zonas }), [ox, oy], quantas, `fuzz-${c}`);
 }
 
+// (H) Casos malformados (ordem de leitura e desestruturação) e pontos de atenção de fora() / faixas[i]
+{
+  const q = retangulo(-200, -200, 200, 200);
+  const qCurto = retangulo(-5, -5, 5, 5);
+  const zona0 = [{ poligono: q, tipo: "fixa", dir: [1, 0] }];
+  const zonaCurta = [{ poligono: qCurto, tipo: "fixa", dir: [1, 0] }];
+
+  // 1. [q, null] nos pisos: curto-circuito dentro de q (1 lugar) vs fora de q (ambas lançam TypeError)
+  const rPisoCurto = testarSinteticoOuErro(
+    pistaSintetica({ pisos: [q, null], paredes: [], zonas: zona0 }),
+    [0, 0],
+    1,
+    "malformado-pisos-q-null-curto"
+  );
+  assert.equal(rPisoCurto, 1);
+  const rPisoErro = testarSinteticoOuErro(
+    pistaSintetica({ pisos: [q, null], paredes: [], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-pisos-q-null-erro"
+  );
+  assert.equal(rPisoErro, "erro");
+
+  // 2. [[0,0,0,0], null] nas paredes: curto-circuito quando a única posição bate em [0,0,0,0], vs erro quando avança
+  const rParCurto = testarSinteticoOuErro(
+    pistaSintetica({ pisos: [qCurto], paredes: [[0, 0, 0, 0], null], zonas: zonaCurta }),
+    [0, 0],
+    1,
+    "malformado-paredes-0000-null-curto"
+  );
+  assert.equal(rParCurto, 0);
+  const rParErro = testarSinteticoOuErro(
+    pistaSintetica({ pisos: [q], paredes: [[0, 0, 0, 0], null], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-paredes-0000-null-erro"
+  );
+  assert.equal(rParErro, "erro");
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: [q], paredes: [[0, 0, 0, 0], null], zonas: zona0 }),
+    [100, 0],
+    1,
+    "malformado-paredes-0000-null-longe"
+  );
+
+  // 3. [{}] nas paredes (ordem de desestruturação antes de fora())
+  const rObj = testarSinteticoOuErro(
+    pistaSintetica({ pisos: [q], paredes: [{}], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-paredes-obj"
+  );
+  assert.equal(rObj, "erro");
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: [q], paredes: [[1000, 1000, 2000, 2000], {}], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-paredes-longe-depois-obj"
+  );
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: [qCurto], paredes: [[0, 0, 0, 0], {}], zonas: zonaCurta }),
+    [0, 0],
+    1,
+    "malformado-paredes-0000-obj-curto"
+  );
+
+  // 4. Array(1) esparso nas paredes e nos pisos
+  const espParedes = new Array(1);
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: [q], paredes: espParedes, zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-paredes-array1"
+  );
+  const espParedes2 = new Array(2);
+  espParedes2[1] = [0, -100, 0, 100];
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: [q], paredes: espParedes2, zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-paredes-array2-esparso"
+  );
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: [q], paredes: [new Array(1)], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-paredes-item-array1"
+  );
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: new Array(1), paredes: [], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-pisos-array1"
+  );
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: [new Array(1)], paredes: [], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-pisos-item-array1"
+  );
+
+  // 5. y em texto nos pisos (return antecipado sem guardar faixas[i]) e piso {}
+  const pisoTexto = [[-200, "-200"], [200, "-200"], [200, "200"], [-200, "200"]];
+  const pisoMisto = [[-200, -200], [200, "-200"], [200, 200], [-200, 200]];
+  const pisoTextoParcial = [[-200, -200], [-100, -200], [-100, "-100"], [-200, -100]];
+  const rTexto = testarSinteticoOuErro(
+    pistaSintetica({ pisos: [pisoTexto], paredes: [], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-pisos-y-texto"
+  );
+  assert.equal(rTexto, 30);
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: [pisoMisto], paredes: [], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-pisos-y-misto"
+  );
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: [pisoTextoParcial, q], paredes: [], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-pisos-y-texto-antes-valido"
+  );
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: [[[-10, 0], [10, "0"], null]], paredes: [], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-pisos-y-texto-antes-null"
+  );
+  testarSinteticoOuErro(
+    pistaSintetica({ pisos: [{}], paredes: [], zonas: zona0 }),
+    [0, 0],
+    30,
+    "malformado-pisos-obj"
+  );
+
+  // 6. fora() com NaN, ±Infinity, -0, limite exato ±2^48 e X dentro / Y fora
+  const LIM = 2 ** 48;
+  testarSintetico(
+    pistaSintetica({
+      pisos: [q],
+      paredes: [
+        [NaN, -50, NaN, 50],
+        [-50, NaN, 50, NaN],
+        [-Infinity, 0, Infinity, 0],
+        [0, -Infinity, 0, Infinity],
+        [-Infinity, 0, -Infinity, 0],
+        [Infinity, 0, Infinity, 0],
+        [-0, -50, -0, 50],
+        [-18.5, -50, -18.5, 50],
+        [-18.500000000000004, -50, -18.500000000000004, 50],
+      ],
+      zonas: zona0,
+    }),
+    [-0, -0],
+    30,
+    "fora-nan-inf-menos-zero"
+  );
+
+  // X dentro de [-2^48, 2^48] e Y fora (y = 2^49, 1e20, -Infinity) + bordas de LIM
+  for (const xBase of [0, LIM, -LIM, LIM - 18.5, -LIM + 18.5]) {
+    for (const yFora of [2 ** 49, -1e20, -Infinity]) {
+      const pisoYFora = [
+        [xBase - 200, Math.min(yFora, -1000)],
+        [xBase + 200, Math.min(yFora, -1000)],
+        [xBase + 200, Math.max(yFora, 1000) === Infinity ? 1000 : Math.max(yFora, 1000) + 1000],
+        [xBase - 200, Math.max(yFora, 1000) === Infinity ? 1000 : Math.max(yFora, 1000) + 1000],
+      ];
+      // Zona cobre xBase ± 200 e yFora ± 200 (ou se yFora é -Infinity, zona grande finita até -1e300 não, então usamos zona só quando finito)
+      if (Number.isFinite(yFora)) {
+        const zYFora = [{ poligono: retangulo(xBase - 200, yFora - 200, xBase + 200, yFora + 200), tipo: "fixa", dir: [1, 0] }];
+        testarSintetico(
+          pistaSintetica({
+            pisos: [pisoYFora],
+            paredes: [
+              [xBase + 19, yFora - 100, xBase + 19, yFora + 100],
+              [xBase - 19, yFora - 100, xBase - 19, yFora + 100],
+              [xBase + 17, yFora - 100, xBase + 17, yFora + 100],
+              [xBase, yFora, xBase + 100, yFora],
+            ],
+            zonas: zYFora,
+          }),
+          [xBase, yFora],
+          30,
+          `x-dentro-y-fora-${xBase}-${yFora}`
+        );
+      }
+    }
+  }
+
+  // Testar fora() diretamente no limite LIM e LIM+1 com pisos finitos e y=-0 / x=-0
+  for (const xBase of [LIM, -LIM, LIM + 1, -LIM - 1]) {
+    const pLim = retangulo(xBase - 200, -200, xBase + 200, 200);
+    testarSintetico(
+      pistaSintetica({
+        pisos: [pLim],
+        paredes: [
+          [xBase - 18.5, -50, xBase - 18.5, 50],
+          [xBase + 18.5, -50, xBase + 18.5, 50],
+          [xBase - 19, -50, xBase - 19, 50],
+          [xBase + 19, -50, xBase + 19, 50],
+          [xBase + 17, -50, xBase + 17, 50],
+        ],
+        zonas: [{ poligono: pLim, tipo: "fixa", dir: [1, 0] }],
+      }),
+      [xBase, -0],
+      30,
+      `limite-2p48-${xBase}`
+    );
+  }
+}
+
 assert(sinteticos >= 2000, `Esperava >= 2000 casos sintéticos, rodou ${sinteticos}`);
 console.log(
   JSON.stringify({
@@ -447,6 +699,7 @@ console.log(
     lugaresReais30,
     lugaresReais1000,
     casosSinteticos: sinteticos,
+    casosComErro,
     totalChamadas,
     totalCoordenadasObjectIs: totalCoordenadas,
   })
