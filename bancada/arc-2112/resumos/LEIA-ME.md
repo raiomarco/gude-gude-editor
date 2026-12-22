@@ -1,0 +1,9 @@
+# Resumos da bateria do arc — 22/12/2026
+
+As tabelas TSV registram todos os casos de trios completos e válidos na bateria. Cada linha traz medianas A, B e A′ em milissegundos; ganho mediano e extremos; trios a favor; ruído mediano; faixa de CPU total; e classificação. A é v2.97, B a candidata, A′ a repetição da base. Ganho positivo significa candidata mais rápida: M=(A+A′)/2, ganho=100(M−B)/M, ruído=100|A−A′|/M. Mais lento ou mais rápido indica que a mediana do ganho excede o ruído mediano em módulo; não é teste de significância. `pioras.tsv` reúne as linhas classificadas como mais lentas frente à base.
+
+`m139-curta-longa.tsv` compara diretamente as candidatas; sinal positivo favorece a curta. O ruído A/A′ é normalizado pelo tempo da longa. Os valores de `*_lugares` medem uma parcela curta e podem ter porcentagens grandes em tempos absolutos pequenos; consulte também `m139.tsv`. As séries `preparo=sim` e `preparo=nao` são distintas. A v2.97 pura conta apenas um trio em cada uma de duas pistas; o preparado tem cinco trios por combinação de pista e Worker.
+
+O PR 33 resume os três casos suspeitos com 15 trios limpos cada; cinco trios contaminados foram preservados separados e refeitos. O PR 31 resume Cima4 e a partida nas duas pistas. A F142 GPU inclui apenas trios cujas três tomadas concordam quanto a `comEncontros`. O PR 34 tem apenas seis trios em Tudo Caro; não houve medição do PR 35. Os demais casos solicitados ficaram fora da janela. A comparação do primeiro quadro com bolinhas termina no desenho, não na apresentação física.
+
+O Chrome nativo usou canvas 2D acelerado por GPU (Direct3D11/ANGLE, RTX 5090); o PR 31 usou software. Os controles Windows substituíram os recursos de lançamento Linux, sem alteração da região cronometrada. As condições e as exceções de cada tomada estão nos JSONL e no README da bateria.

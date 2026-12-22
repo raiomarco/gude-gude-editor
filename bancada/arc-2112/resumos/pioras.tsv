@@ -1,0 +1,5 @@
+bloco	caso	A_med_ms	B_med_ms	A_linha_med_ms	ganho_med_%	ganho_min_%	ganho_max_%	favor	ruido_med_%	cpu_total_min_%	cpu_total_max_%	classificacao
+m139	preparo=nao|sem-worker|tudo-caro|trocar|longa	2420.10	2470.60	2334.60	-3.92	-3.92	-3.92	0/1	3.60	14.85	16.88	mais lento
+m139	preparo=nao|sem-worker|tudo-caro|recomecar|longa	2372.80	2539.70	2317.40	-8.30	-8.30	-8.30	0/1	2.36	14.85	16.88	mais lento
+pr33	tudo-caro|1|sem|quadro	29.13	31.52	29.40	-7.50	-28.73	6.16	3/15	3.48	12.57	19.99	mais lento
+f142	canhoes-198:20|gpu|perto|encontros=true|caminhos	5.45	5.49	5.47	-0.33	-1.30	0.16	1/7	0.26	13.21	19.69	mais lento

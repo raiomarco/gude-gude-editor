@@ -1,0 +1,2 @@
+caso	A_med_ms	B_med_ms	A_linha_med_ms	ganho_med_%	ganho_min_%	ganho_max_%	favor	ruido_med_%	cpu_total_min_%	cpu_total_max_%	classificacao
+tudo-caro|primeira	130.25	114.95	132.30	11.94	8.77	14.08	6/6	3.77	12.80	19.96	mais rápido

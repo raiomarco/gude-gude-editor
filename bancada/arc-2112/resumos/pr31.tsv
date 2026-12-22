@@ -1,0 +1,8 @@
+caso	A_med_ms	B_med_ms	A_linha_med_ms	ganho_med_%	ganho_min_%	ganho_max_%	favor	ruido_med_%	cpu_total_min_%	cpu_total_max_%	classificacao
+canhoes-198|primeiroQuadroComBolinhasMs	507.70	449.20	496.50	11.01	9.10	18.12	7/7	4.24	11.75	19.76	mais rápido
+cima4|abrir	96.80	95.70	95.80	2.30	-7.62	11.40	9/15	2.86	12.66	19.80	no ruído
+cima4|girar	69.50	68.50	68.30	-0.38	-6.80	7.49	7/15	2.54	12.66	19.80	no ruído
+cima4|apagar	32.40	34.80	35.30	-3.17	-32.08	26.92	7/15	8.14	12.66	19.80	no ruído
+cima4|colar	33.20	33.90	33.80	-4.31	-20.25	14.29	4/15	7.43	12.66	19.80	no ruído
+cima4|desfazer+refazer	55.10	56.20	56.80	2.06	-16.70	13.09	9/15	5.32	12.66	19.80	no ruído
+tudo-caro|primeiroQuadroComBolinhasMs	2490.20	2418.90	2417.90	1.83	-3.30	4.78	6/7	5.52	11.62	19.83	no ruído

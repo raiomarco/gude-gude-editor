@@ -1,0 +1,7 @@
+caso	A_med_ms	B_med_ms	A_linha_med_ms	ganho_med_%	ganho_min_%	ganho_max_%	favor	ruido_med_%	cpu_total_min_%	cpu_total_max_%	classificacao
+cima4|1|com|imaPara	0.45	0.40	0.47	16.38	-40.86	41.44	14/15	12.66	12.64	19.74	mais rápido
+cima4|1|com|quadro	28.23	27.67	28.70	3.86	-7.05	13.99	10/15	7.56	12.64	19.74	no ruído
+tudo-caro|1|sem|imaPara	0.24	0.23	0.25	2.56	-124.81	32.00	10/15	21.28	12.57	19.99	no ruído
+tudo-caro|1|sem|quadro	29.13	31.52	29.40	-7.50	-28.73	6.16	3/15	3.48	12.57	19.99	mais lento
+cima1|1|sem|imaPara	0.03	0.02	0.03	20.00	-27.27	42.86	12/15	15.38	12.96	19.89	mais rápido
+cima1|1|sem|quadro	0.82	0.88	0.92	3.03	-23.53	31.58	9/15	12.12	12.96	19.89	no ruído
