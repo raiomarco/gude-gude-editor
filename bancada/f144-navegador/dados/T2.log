@@ -3,3 +3,8 @@
 2026-12-23T10:11:22.5972266-03:00 DESCARTADO tempo-cima4-placa-4-01: CPU de terceiros na tomada 1: 25.13%
 2026-12-23T10:18:58.1642516-03:00 DESCARTADO tempo-cima4-placa-4-01: LIMITE
 removido
+2026-12-23T10:35:58.1872023-03:00 INÍCIO lote T2, 3 unidades, teto 10:55
+2026-12-23T10:43:27.4976985-03:00 DESCARTADO tempo-cima4-placa-4-01: CPU de terceiros na tomada 2: 28.94%
+2026-12-23T10:50:33.3206651-03:00 DESCARTADO tempo-cima4-placa-4-01: CPU de terceiros na tomada 1: 42.42%
+2026-12-23T10:55:10.6784801-03:00 DESCARTADO tempo-cima4-placa-4-01: LIMITE
+removido
