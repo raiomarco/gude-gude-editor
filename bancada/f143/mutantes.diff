@@ -1,0 +1,10 @@
+# mut-zona
+419c419
+<           valores[base + deslocamento + i - i0] = ((achada + 1) << 1) | temPiso;
+---
+>           valores[base + deslocamento + i - i0] = ((achada + 1) << 1) | temPiso; if (achada > 0 && (i * 31 + j) % 97 === 0) valores[base + deslocamento + i - i0] -= 2;
+# mut-piso
+419c419
+<           valores[base + deslocamento + i - i0] = ((achada + 1) << 1) | temPiso;
+---
+>           valores[base + deslocamento + i - i0] = ((achada + 1) << 1) | (temPiso || (piso ? 1 : 0));
