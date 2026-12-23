@@ -1,0 +1,14 @@
+F146-igual cima1 CPU 4x rodada 1.1 V INVÁLIDA | reta 117 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 119 mov., 2 mont./mov. | load 0,0 | alheia 28.16% CPU alheia 28.16%
+F146-igual cima1 CPU 4x rodada 1.2 C INVÁLIDA | reta 109 mov., 2 mont./mov.; turbo_solto 112 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 47.84% CPU alheia 47.84%
+F146-igual cima1 CPU 4x rodada 1.3 C INVÁLIDA | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 119 mov., 2 mont./mov. | load 0,0 | alheia 26.48% CPU alheia 26.48%
+F146-igual cima1 CPU 4x rodada 1.4 V | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 22.62% 
+rodada 1: não conta; rode o mesmo comando de novo para refazê-la
+F146-igual cima1 CPU 4x rodada 2.1 C | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 119 mov., 2 mont./mov. | load 0,0 | alheia 23.41% 
+F146-igual cima1 CPU 4x rodada 2.2 V INVÁLIDA | reta 117 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 30.09% CPU alheia 30.09%
+F146-igual cima1 CPU 4x rodada 2.3 V INVÁLIDA | reta 117 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 28.29% CPU alheia 28.29%
+F146-igual cima1 CPU 4x rodada 2.4 C INVÁLIDA | reta 117 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 119 mov., 2 mont./mov. | load 0,0 | alheia 35.75% CPU alheia 35.75%
+rodada 2: não conta; rode o mesmo comando de novo para refazê-la
+o tempo do bloco acabou: rode o mesmo comando de novo
+
+GANHO: nenhum
+PIORA: nenhuma

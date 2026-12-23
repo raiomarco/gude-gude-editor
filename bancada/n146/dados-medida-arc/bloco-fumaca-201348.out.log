@@ -1,0 +1,7 @@
+fumaça: {"chrome":"159.0.8154.113","renderer":"ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664)","canvas":"enabled"}
+F146 V | reta 30 mov., 2 mont./mov.; turbo_solto 30 mov., 2 mont./mov.; canhao 30 mov., 2 mont./mov. | encontros {"reta":"sempre","turbo_solto":"sempre","canhao":"sempre"}
+F146 C | reta 30 mov., 1 mont./mov.; turbo_solto 30 mov., 1 mont./mov.; canhao 30 mov., 1.13 mont./mov. | encontros {"reta":"sempre","turbo_solto":"sempre","canhao":"sempre"}
+F146 estados V = C: true
+F147 V | girar mont. 1; desfazer mont. 11; refazer mont. 1; tema mont. 11 | encontros {}
+F147 C | girar mont. 1; desfazer mont. 00; refazer mont. 0; tema mont. 00 | encontros {}
+F147 estados V = C: true

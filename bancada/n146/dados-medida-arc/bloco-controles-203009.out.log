@@ -1,0 +1,7 @@
+F146-igual cima1 CPU 4x rodada 1.1 V | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 18.72% 
+F146-igual cima1 CPU 4x rodada 1.2 C INVÁLIDA | reta 117 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 26.7% CPU alheia 26.7%
+F146-igual cima1 CPU 4x rodada 1.3 C INVÁLIDA | reta 117 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 117 mov., 2 mont./mov. | load 0,0 | alheia 42.4% CPU alheia 42.4%
+RECUSADA: outros processos em 41.5% da CPU
+
+GANHO: nenhum
+PIORA: nenhuma

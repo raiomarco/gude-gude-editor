@@ -1,0 +1,9 @@
+F146-igual cima1 CPU 4x rodada 1.1 V | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 18.32% 
+F146-igual cima1 CPU 4x rodada 1.2 C | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 23.4% 
+F146-igual cima1 CPU 4x rodada 1.3 C INVÁLIDA | reta 103 mov., 2 mont./mov.; turbo_solto 117 mov., 2 mont./mov.; canhao 113 mov., 2 mont./mov. | load 0,0 | alheia 61.85% CPU alheia 61.85%
+F146-igual cima1 CPU 4x rodada 1.4 V | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 119 mov., 2 mont./mov. | load 0,0 | alheia 19.27% 
+rodada 1: não conta; rode o mesmo comando de novo para refazê-la
+o tempo do bloco acabou: rode o mesmo comando de novo
+
+GANHO: nenhum
+PIORA: nenhuma

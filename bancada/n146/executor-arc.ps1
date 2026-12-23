@@ -65,6 +65,7 @@ function Invoke-Filho([string]$Exe,[string[]]$Lista,[DateTimeOffset]$Limite,[str
   do {
    $amostras.Add(@([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())+[ArcFila]::Cpu($job))
    if([DateTimeOffset]::Now -ge $Limite){$codigo=-1;break}
+   if($Pai -and -not (Get-Process -Id $Pai -ErrorAction SilentlyContinue)){$codigo=-4;break}   # (o lançador sumiu)
    if(Test-Jogo){$codigo=-3;break}   # (jogo aberto: sai da frente na hora)
   } while(-not $f.WaitForExit(1000))
   $amostras.Add(@([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())+[ArcFila]::Cpu($job))
