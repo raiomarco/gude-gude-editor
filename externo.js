@@ -296,7 +296,8 @@ function montarSimulacaoDoTeste(manterCamera) {
   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
   if (sim.completarCelulas) {
     // Só na folga que o navegador oferece, depois do primeiro quadro. A corrida
-    // não espera a grade: num PC sem folga ela não enche, e a corrida anda igual.
+    // não espera a grade: num PC sem folga ela não enche, e cada célula é
+    // confirmada quando uma bolinha chega.
     // (Safari: sem requestIdleCallback, ~2 ms por quadro)
     const naFolga = window.requestIdleCallback || ((f) => requestAnimationFrame(() => setTimeout(() => {
       const ate = performance.now() + 3;

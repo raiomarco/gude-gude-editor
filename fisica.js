@@ -421,7 +421,7 @@ function iniciarCelulas(sim) {
       }
     }
   }
-  const c = { x1, y1, nx, ny, dx, dy, colunas, blocos, valores, atalhos: null, vazio, regrasDosAtalhos: null };
+  const c = { x1, y1, nx, ny, dx, dy, colunas, blocos, valores, atalhos: null, vazio, regrasDosAtalhos: null, feitas: null };
   // A corrida pode andar com a grade pela metade: célula em 0 ainda não foi
   // confirmada e faz a conta exata. Os atalhos só entram quando completos.
   function* etapas() {
@@ -431,6 +431,7 @@ function iniciarCelulas(sim) {
   const fila = etapas();
   function completar(pausar) {   // (true = terminou)
     while (!fila.next().done) if (pausar && pausar()) return false;
+    c.feitas = null;   // (tudo pronto: ninguém mais precisa confirmar)
     return true;
   }
   return { celulas: c, completar };
@@ -690,6 +691,13 @@ function refazerCelula(sim, c, i, j) {
   }
   return ((zona + 1) << 1) | piso;
 }
+// Com a grade adiada, a primeira bolinha que chega numa célula ainda não feita
+// guarda nela a resposta que o preenchimento daria. Perto da borda a resposta é 0
+// (conta exata): c.feitas evita classificar a mesma célula outra vez.
+function confirmarCelula(sim, c, k, x, y) {
+  c.feitas[k] = 1;
+  c.valores[k] = refazerCelula(sim, c, Math.floor((x - c.x1) / LADO), Math.floor((y - c.y1) / LADO));
+}
 // Após a queda, poucas células vizinhas precisam da conta exata. Ler o
 // contorno diretamente evita criar vetores de cortes para cada célula.
 function classeNoPonto(x, y, poligono) {
@@ -783,6 +791,7 @@ function prepararPista(pista, adiarCelulas = false) {
   const entradaDasCelulas = { pista, grade, gradeDosPisos };
   const montagem = adiarCelulas ? iniciarCelulas(entradaDasCelulas) : null;
   const celulas = adiarCelulas ? montagem?.celulas ?? null : montarCelulas(entradaDasCelulas);
+  if (montagem) celulas.feitas = new Uint8Array(celulas.valores.length);
   dados.preparo = {
     grade, gradeDosPisos, gradeDosTurbos, celulas, completarCelulas: montagem?.completar ?? null,
     gradeDasParedes: montarGradeDasParedes(pista.paredes), faixaDaRampa: RAMPA.faixa,
@@ -1649,6 +1658,7 @@ export function passo(sim) {
   sim.tempo += PASSO;
   if (PAS_RAPIDAS.ligado && sim.rotores.length) varrerPasRapidas(sim, leitura);
   if (sim.pedacos && sim.pedacos.length) andarPedacos(sim);
+  let porConfirmar = cel?.feitas ? CELULAS_POR_PASSO : 0;
   const l = pista.limites, bs = sim.bolinhas, pos = sim.posicoesDoPasso === sim.passos ? sim.posicoes : null;
   for (let n = 0; n < bs.length; n++) {
     const b = bs[n];
@@ -1872,6 +1882,10 @@ export function passo(sim) {
         const dx = b.x - c.centro[0], dy = b.y - c.centro[1], co = Math.cos(c.angulo || 0), si = Math.sin(c.angulo || 0), lim = c.lado / 2 + RAIO + CAIXA.folga;
         if (Math.abs(dx * co + dy * si) < lim && Math.abs(-dx * si + dy * co) < lim) quebrarCaixa(sim, c, b);
       }
+    }
+    if (porConfirmar && kcDepois >= 0 && !cel.valores[kcDepois] && !cel.feitas[kcDepois]) {
+      porConfirmar--;
+      confirmarCelula(sim, cel, kcDepois, b.x, b.y);
     }
     // Passou da beirada: cai (sai da corrida). A queda fica anotada para o
     // desenho (de onde caiu e com que velocidade, em px/s)
