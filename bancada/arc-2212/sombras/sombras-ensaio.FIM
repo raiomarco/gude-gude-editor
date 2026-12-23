@@ -1,3 +1,3 @@
 OK
-1-software-1x-cima4: FUNCIONOU; 67 s; processos que sobraram: 0
-3-placa-1x-cima4: FUNCIONOU; 70 s; processos que sobraram: 0
+2-software-1x-tudo-caro: FUNCIONOU; 79 s; processos que sobraram: 0
+6-software-4x-tudo-caro: FUNCIONOU; 158 s; processos que sobraram: 0
