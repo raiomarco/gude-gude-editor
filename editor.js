@@ -630,14 +630,14 @@ function voltarPara(f, segurado = false) {
 }
 function desfazer(segurado = false) {
   if (!podeMexer()) return;
-  if (!historico.length) { concluirMontagem(); ancoraDasOpcoes = null; recado("Nada para desfazer.", "aviso"); return; }
+  if (!historico.length) { if (pendente) { concluirMontagem(); ancoraDasOpcoes = null; } recado("Nada para desfazer.", "aviso"); return; }
   refeitos.push(fotoAtual);
   voltarPara(historico.pop(), segurado);
   recado("Desfeito (Ctrl+Y refaz).", "ok");
 }
 function refazer(segurado = false) {
   if (!podeMexer()) return;
-  if (!refeitos.length) { concluirMontagem(); ancoraDasOpcoes = null; recado("Nada para refazer.", "aviso"); return; }
+  if (!refeitos.length) { if (pendente) { concluirMontagem(); ancoraDasOpcoes = null; } recado("Nada para refazer.", "aviso"); return; }
   historico.push(fotoAtual);
   voltarPara(refeitos.pop(), segurado);
   recado("Refeito.", "ok");
