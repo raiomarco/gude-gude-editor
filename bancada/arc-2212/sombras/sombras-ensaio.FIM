@@ -1,3 +1,3 @@
-COM FALHA
-1-software-1x-cima4: FALHOU, código 1
-3-placa-1x-cima4: FALHOU, código 1
+OK
+1-software-1x-cima4: FUNCIONOU; 67 s; processos que sobraram: 0
+3-placa-1x-cima4: FUNCIONOU; 70 s; processos que sobraram: 0

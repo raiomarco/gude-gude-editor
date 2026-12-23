@@ -26,7 +26,13 @@ const arquivos = new Map(), blobs = {};
 for (const [lado, ref] of Object.entries(refs)) for (const nome of git("ls-tree", "--name-only", ref).toString().split("\n").filter((n) => /\.(html|js)$/.test(n))) {
   let corpo = git("show", `${ref}:${nome}`);
   if (nome === "desenho.js") blobs[lado] = createHash("sha1").update(`blob ${corpo.length}\0`).update(corpo).digest("hex");
-  if (nome === "editor.js") corpo = Buffer.from(corpo.toString("utf8") + "\nwindow.abrir120=abrirDefinicao;");
+  if (nome === "editor.js") {
+    // A cima4 (37.399 x 51.950) passa do campo de 32.000 e o editor recusa o Testar. A sonda dispensa SÓ esse erro, igual nos
+    // dois lados e nas duas pistas (na tudo-caro não há o que dispensar). O resto do clique é o do editor.
+    const de = "  const outroErro = analise.erros.find((e) => !e.semFinal);", s = corpo.toString("utf8");
+    assert.equal(s.split(de).length, 2, "sonda do editor");
+    corpo = Buffer.from(s.replace(de, "  window.dispensados120 = analise.erros.filter((e) => e.campo).length; analise.erros = analise.erros.filter((e) => !e.campo);\n" + de) + "\nwindow.abrir120=abrirDefinicao;");
+  }
   if (nome === "externo.js") {
     let s = corpo.toString("utf8");
     for (const [de, para] of SONDAS) { assert.equal(s.split(de).length, 2, `sonda: "${de}" não é única`); s = s.replace(de, para); }
@@ -74,10 +80,10 @@ async function medir(navegador, lado) {
       ctx.getImageData(0, 0, 1, 1);
       marca120("lido");
       teste.rodando = false;
-      ok({ marcas, cam: { ...teste.cam }, bolinhas: teste.sim.bolinhas.length, pedras: (teste.pista.obstaculos || []).length, tela: [ctx.canvas.width, ctx.canvas.height], isolada: crossOriginIsolated });
+      ok({ marcas, cam: { ...teste.cam }, bolinhas: teste.sim.bolinhas.length, pedras: (teste.pista.obstaculos || []).length, tela: [ctx.canvas.width, ctx.canvas.height], isolada: crossOriginIsolated, foraDoCampo: window.dispensados120 > 0 });
     };
     document.getElementById("ed-testar").click();
-    if (!window.testeDoEditor.rodando) erro(Error("o editor recusou o teste"));
+    if (!window.testeDoEditor.rodando) return erro(Error(`o editor recusou o teste: ${document.body.innerText.match(/Para testar:.*/)?.[0] || "sem motivo"}`));
     setTimeout(() => erro(Error("tempo esgotado")), limite);
   }), { limite: 180000 });
   const fimMedida = new Date().toISOString();

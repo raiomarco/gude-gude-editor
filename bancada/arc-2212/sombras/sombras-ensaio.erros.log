@@ -1,26 +1,2 @@
-page.evaluate: Error: o editor recusou o teste
-    at eval (eval at evaluate (:370:30), <anonymous>:13:45)
-    at new Promise (<anonymous>)
-    at eval (eval at evaluate (:370:30), <anonymous>:1:17)
-    at UtilityScript.evaluate (<anonymous>:372:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at medir (C:\Users\mbenl\.t3\worktrees\gude-gude-editor\t3-857cbe8f-2057cf6ba29e1534\bancada\arc-2212\sombras\bloco.mjs:68:24)
-    at async file:///C:/Users/mbenl/.t3/worktrees/gude-gude-editor/t3-857cbe8f-2057cf6ba29e1534/bancada/arc-2212/sombras/bloco.mjs:99:192 {
-  log: []
-}
-
-Node.js v26.12.1
-page.evaluate: Error: o editor recusou o teste
-    at eval (eval at evaluate (:370:30), <anonymous>:13:45)
-    at new Promise (<anonymous>)
-    at eval (eval at evaluate (:370:30), <anonymous>:1:17)
-    at UtilityScript.evaluate (<anonymous>:372:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at medir (C:\Users\mbenl\.t3\worktrees\gude-gude-editor\t3-857cbe8f-2057cf6ba29e1534\bancada\arc-2212\sombras\bloco.mjs:68:24)
-    at async file:///C:/Users/mbenl/.t3/worktrees/gude-gude-editor/t3-857cbe8f-2057cf6ba29e1534/bancada/arc-2212/sombras/bloco.mjs:99:192 {
-  log: []
-}
-
-Node.js v26.12.1
-warning: in the working copy of 'bancada/arc-2212/sombras/sombras-ensaio.erros.log', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'bancada/arc-2212/sombras/sombras-ensaio.log', CRLF will be replaced by LF the next time Git touches it
 warning: in the working copy of 'bancada/arc-2212/sombras/sombras-ensaio.log', CRLF will be replaced by LF the next time Git touches it
