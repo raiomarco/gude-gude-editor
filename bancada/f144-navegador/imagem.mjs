@@ -2,9 +2,12 @@
 // uso: node imagem.mjs <saida.jsonl> <pista> <placa|software> [--lados P,C,C,P] [--sitios 4] [--controle]
 // Depois de cada edição lê a tela inteira duas vezes (o quadro da edição e outro 1 s depois, com a camada pronta) e o hash da análise.
 // O 2D do editor não desenha os lados das paredes: um lado errado só aparece no hash da análise e na rampa do Testar 3D (lido no fim, menos na Cima4).
+// Em software, a imagem tem de ser idêntica. Com placa a própria P varia de tomada para tomada: aí contam também quantos pixels mudam e quanto
+// (de 0 a 255) em relação à 1ª P, e a C não pode passar do que as outras P mudam.
 //   --controle: P,P,Z,X. Z (vizinhas não refeitas) tem de ser acusado na análise; X (1 pixel) tem de ser acusado na imagem.
 import { appendFileSync } from "node:fs";
 import { parseArgs } from "node:util";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { BASE_DA_SONDA, REFS, abrir, arrastar, navegador, servir, sitio } from "./comum.mjs";
 const { values: o, positionals: [saida, pista, motor] } = parseArgs({ allowPositionals: true, options: { lados: { type: "string" }, sitios: { type: "string", default: "4" }, controle: { type: "boolean", default: false } } });
 if (!motor) throw new Error("uso: node imagem.mjs <saida> <pista> <placa|software> [opções]");
@@ -19,7 +22,7 @@ const SONDA = BASE_DA_SONDA + `(() => {
   const ler = async (tela, onde) => {
     if (window.pixelPlantado) { const g = tela.getContext("2d"); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#010203"; g.fillRect(tela.width >> 1, tela.height >> 1, 1, 1); g.restore(); }
     copia.width = tela.width; copia.height = tela.height; const g = copia.getContext("2d", { willReadFrequently: true }); g.drawImage(tela, 0, 0); const d = g.getImageData(0, 0, copia.width, copia.height).data;
-    const cores = new Set(); for (let i = 0; i < d.length; i += 404) cores.add(d[i] << 16 | d[i + 1] << 8 | d[i + 2]); if (cores.size < 3) throw new Error("tela vazia: " + onde); return hex(d); };
+    const cores = new Set(); for (let i = 0; i < d.length; i += 404) cores.add(d[i] << 16 | d[i + 1] << 8 | d[i + 2]); if (cores.size < 3) throw new Error("tela vazia: " + onde); await fetch("/rgba", { method: "POST", body: d }); return hex(d); };
   const texto = (v) => JSON.stringify(v, (_, x) => x instanceof Set ? [...x] : x instanceof Map ? [...x] : Object.is(x, -0) ? "-0" : typeof x === "number" && !Number.isFinite(x) ? String(x) : x);
   window.fotografar = async (onde) => {
     quadro(); const tela = document.getElementById("ed-tela"), a = bancada.analise, { chaoDosBlocos, ...resto } = a, um = await ler(tela, onde);
@@ -35,7 +38,7 @@ const SONDA = BASE_DA_SONDA + `(() => {
   };
 })();`;
 async function tomada(lado) {
-  const n = await navegador(motor), t0 = Date.now(), fotos = [];
+  const n = await navegador(motor), t0 = Date.now(), fotos = []; difs = []; primeira = !ref.length;
   try {
     const { page, erros } = await abrir(n.b, srv.origem, lado, { pista, modo: "3d" }, (lado === "X" ? "window.pixelPlantado = true;" : "") + SONDA);
     const quadro = () => page.evaluate(() => { umQuadro(); umQuadro(); }), foto = async (onde) => fotos.push(await page.evaluate((x) => fotografar(x), onde)), tecla = async (t, onde) => { await page.keyboard.press(t); await foto(onde); };
@@ -46,11 +49,20 @@ async function tomada(lado) {
       for (const [t, nome] of [["e", "girar"], ["Delete", "apagar"]]) { await marcar([s.id]); await tecla(t, `${nome} ${k}`); await tecla("Control+z", `desfazer ${nome} ${k}`); }
     }
     if (pista !== "cima4") { const c = await page.locator("#ed-testar").boundingBox(); await page.mouse.click(c.x + c.width / 2, c.y + c.height / 2); fotos.push(...await page.evaluate(() => fotografarTeste())); }
+    for (let k = 0; k < fotos.length; k += 1) if (pista !== "cima4" || k) { const f = fotos[k], g = /^(soltar|refazer|girar|apagar)/.test(f.onde), h = fotos[k + 1]; if (g && h && /^desfazer/.test(h.onde) && f.analise === h.analise) throw new Error(f.onde + ": a edição não mudou nada"); }
     if (erros.length) throw new Error(erros.join("; "));
-    return { tipo: "tomada", pista, motor, lado, sha: REFS[lado], hora: new Date().toISOString(), ms: Date.now() - t0, ...n.info, fotos };
+    return { tipo: "tomada", pista, motor, lado, sha: REFS[lado], hora: new Date().toISOString(), ms: Date.now() - t0, ...n.info, fotos, difs };
   } finally { await n.b.close(); }
 }
-const srv = await servir([...new Set(lados)]), todas = [];
+// cada leitura chega aqui na ordem; a 1ª P fica guardada (comprimida) e as outras são comparadas com ela: [pixels diferentes, maior diferença]
+let ref = [], difs = [], primeira = true;
+const receber = (d) => {
+  if (primeira) { ref.push(gzipSync(d, { level: 1 })); difs.push([0, 0]); return; }
+  const a = gunzipSync(ref[difs.length]); let n = 0, max = 0; if (a.length !== d.length) { difs.push([-1, 255]); return; }
+  for (let i = 0; i < d.length; i += 4) { const m = Math.max(Math.abs(a[i] - d[i]), Math.abs(a[i + 1] - d[i + 1]), Math.abs(a[i + 2] - d[i + 2]), Math.abs(a[i + 3] - d[i + 3])); if (m) { n++; if (m > max) max = m; } }
+  difs.push([n, max]);
+};
+const srv = await servir([...new Set(lados)], receber), todas = [];
 try { for (const lado of lados) { const t = await tomada(lado); appendFileSync(saida, JSON.stringify(t) + "\n"); todas.push(t); } } finally { srv.fechar(); }
 // a imagem da candidata tem de estar entre as que a P deu na mesma edição; a análise tem de ser a mesma
 const doP = todas.filter((t) => t.lado === "P"), r = { tipo: "caso", pista, motor, controle: o.controle, tomadas: {}, fotos: doP[0].fotos.length, baseInstavel: [], imagemFora: {}, analiseFora: {} };
@@ -59,7 +71,10 @@ doP[0].fotos.forEach((f, i) => {
   const im = (t) => t.fotos[i].imagem + (t.fotos[i].imagem1s || ""), conj = new Set(doP.map(im)); if (conj.size > 1) r.baseInstavel.push(f.onde);
   for (const t of todas) { if (t.lado !== "P" && !conj.has(im(t))) (r.imagemFora[t.lado] ??= []).push(f.onde); if (t.fotos[i].analise !== f.analise || t.fotos[i].onde !== f.onde) (r.analiseFora[t.lado] ??= []).push(f.onde); }
 });
-r.resultado = o.controle ? (r.analiseFora.Z && r.imagemFora.X && !r.analiseFora.X && !r.analiseFora.P ? "CONTROLES ACUSADOS" : "CONTROLE NÃO ACUSADO") : r.imagemFora.C || r.analiseFora.C || r.analiseFora.P ? "DIFERENTE" : "IGUAL";
+r.leituras = todas[0].difs.length; r.pior = {};   // (por versão: em quantas leituras difere da 1ª P, mais pixels numa leitura, maior diferença)
+for (const l of new Set(lados)) { const x = todas.slice(1).filter((t) => t.lado === l).flatMap((t) => t.difs); r.pior[l] = [x.filter((q) => q[0]).length, Math.max(0, ...x.map((q) => q[0])), Math.max(0, ...x.map((q) => q[1]))]; }
+const cabe = (l) => r.pior[l][1] <= r.pior.P[1] && r.pior[l][2] <= r.pior.P[2], analiseOk = !r.analiseFora.C && !r.analiseFora.P;
+r.resultado = o.controle ? (r.analiseFora.Z && r.imagemFora.X && !cabe("X") && !r.analiseFora.X && !r.analiseFora.P ? "CONTROLES ACUSADOS" : "CONTROLE NÃO ACUSADO") : !analiseOk ? "DIFERENTE" : !r.imagemFora.C ? "IGUAL" : motor === "placa" && cabe("C") ? "DENTRO DA VARIAÇÃO DA P" : "DIFERENTE";
 appendFileSync(saida, JSON.stringify(r) + "\n");
-console.log(`${pista} ${motor}: ${r.resultado}; ${r.fotos} fotos por tomada; ${JSON.stringify(r.tomadas)}; imagem fora ${JSON.stringify(Object.fromEntries(Object.entries(r.imagemFora).map(([k, v]) => [k, v.length])))}; análise fora ${JSON.stringify(Object.fromEntries(Object.entries(r.analiseFora).map(([k, v]) => [k, v.length])))}; base instável em ${r.baseInstavel.length}`);
+console.log(`${pista} ${motor}: ${r.resultado}; ${r.fotos} fotos por tomada; ${JSON.stringify(r.tomadas)}; imagem fora ${JSON.stringify(Object.fromEntries(Object.entries(r.imagemFora).map(([k, v]) => [k, v.length])))}; análise fora ${JSON.stringify(Object.fromEntries(Object.entries(r.analiseFora).map(([k, v]) => [k, v.length])))}; base instável em ${r.baseInstavel.length}; pior contra a 1ª P [leituras, pixels, nível] ${JSON.stringify(r.pior)} de ${r.leituras} leituras`);
 process.exitCode = r.resultado === "CONTROLE NÃO ACUSADO" ? 1 : 0;

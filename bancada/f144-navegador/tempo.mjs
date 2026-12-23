@@ -25,8 +25,8 @@ const SONDA = BASE_DA_SONDA + `(() => {
 const med = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 export function contas(l) { const r = {}; for (const a of ACOES) { const x = l.filter((q) => q.acao === a); if (!x.length) continue; r[`${a}: evento até o quadro (ms)`] = med(x.map((q) => q.total)); r[`${a}: reanalisar (ms)`] = med(x.map((q) => q.reanalisar)); } return r; }
 export async function tomada(page, { pista, sitios, medir = true }) {
-  const l = [], quadro = () => page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))), pausa = () => page.waitForTimeout(250);   // (250 ms: a camada pronta da pista é refeita 150 ms depois da mudança, fora da medida)
-  const acao = async (nome, sit, gesto) => { await pausa(); await page.evaluate((t) => armar(t), nome === "testar"); await gesto(); const r = await page.evaluate(() => medida); if (nome !== "testar" && r.vezes !== 1) throw new Error(`${nome}: ${r.vezes} reanálises`); l.push({ acao: nome, sitio: sit, ...r, estado: await page.evaluate(() => estado()) }); };
+  let antes = null; const l = [], quadro = () => page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))), pausa = () => page.waitForTimeout(250);   // (250 ms: a camada pronta da pista é refeita 150 ms depois da mudança, fora da medida)
+  const acao = async (nome, sit, gesto) => { await pausa(); await page.evaluate((t) => armar(t), nome === "testar"); await gesto(); const r = await page.evaluate(() => medida); if (nome !== "testar" && r.vezes !== 1) throw new Error(`${nome}: ${r.vezes} reanálises`); const novo = await page.evaluate(() => estado()); if (nome !== "testar" && novo === antes) throw new Error(`${nome} ${sit}: a edição não mudou nada`); antes = novo; l.push({ acao: nome, sitio: sit, ...r, estado: novo }); };
   const desfazer = (k) => acao("desfazer", k, () => page.keyboard.press("Control+z"));
   // (um sítio de aquecimento, descartado; depois os medidos)
   for (let k = -1; k < sitios; k++) {

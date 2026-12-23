@@ -1,7 +1,7 @@
 # Um lote da F144 no navegador, no arc: entra na fila carga-arc, roda fora da árvore do T3 (WMI), grava, faz o commit local e sai da fila.
 #   pwsh -NoProfile -File bancada/f144-navegador/lote.ps1 -Lote T1 -Iniciar                 3 blocos por caso
 #   … -Lote T1 -Blocos 3 -DeBloco 4 -Iniciar                                                 mais 3 blocos do mesmo lote
-#   … -Lote ensaio -Iniciar                                                                 funcionamento, até 9 min
+#   … -Lote ensaio -Iniciar                                                                 funcionamento, até 14 min
 # Repetir o comando retoma: unidade já gravada em dados/ não roda de novo. Andamento em dados/<lote>.log; resultado em dados/<lote>.FIM.
 param([Parameter(Mandatory)][string]$Lote,[int]$Blocos=3,[int]$DeBloco=1,[string]$Filtro='',[int]$Esperar=60,[switch]$Iniciar,
  [string]$Thread='mcp:launch:f26e9a501f5add97550a80966370046cad1639f108e52e2681ac83773eff31c2')
@@ -45,8 +45,8 @@ function Save-Marco([string]$Texto){
  if($LASTEXITCODE -ne 0){[Console]::Error.WriteLine("Commit falhou: $Texto")}
 }
 $resumo=[Collections.Generic.List[string]]::new(); $falhou=$false; $inicio=[DateTimeOffset]::Now
-# Teto: 1,6 vez a estimativa (no ensaio, 9 min), e nunca dentro da janela quieta
-$limite=$inicio.AddMinutes($(if($ensaio){9}else{1.6*$plano.minutos})); while(Test-JanelaQuieta ($limite-[DateTimeOffset]::Now).TotalMinutes){$limite=$limite.AddMinutes(-1); if($limite -le $inicio){break}}
+# Teto: 1,6 vez a estimativa (no ensaio, 14 min), e nunca dentro da janela quieta
+$limite=$inicio.AddMinutes($(if($ensaio){14}else{1.6*$plano.minutos})); while(Test-JanelaQuieta ($limite-[DateTimeOffset]::Now).TotalMinutes){$limite=$limite.AddMinutes(-1); if($limite -le $inicio){break}}
 try {
  if((& git -C $raiz branch --show-current) -ne 'aud/f144-navegador'){throw 'A branch ativa precisa ser aud/f144-navegador.'}
  $env:PLAYWRIGHT_CORE='C:\Users\mbenl\AppData\Local\npm-cache\_npx\9833c18b2d85bc59\node_modules\playwright-core\index.mjs'

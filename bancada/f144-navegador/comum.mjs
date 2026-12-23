@@ -18,12 +18,15 @@ const SONDA_DO_EDITOR = `
   const _re = reanalisar, _quadro = quadro;
   reanalisar = function () { const t = S.relogio(); try { return _re(); } finally { S.reanalisou(t, S.relogio()); } };
   quadro = function (agora) { const antes = ultimoDesenho; _quadro(agora); if (ultimoDesenho !== antes) S.pintou(ctx, analise); };
+  const anda = (b) => !/^(comeco|final|arco|portal|botao|porta)/.test(b.tipo) && !BLOCOS[b.tipo].semGiro;   // (o Bumper não gira: a tecla não faria nada)
   window.bancada = {
     abrir: abrirDefinicao, quadro: () => quadro(performance.now()), get analise() { return analise; }, get blocos() { return rascunho.blocos; }, get arraste() { return arraste; },
     marcar(ids) { marcados = new Set(ids); mostrarPainel(); },
-    // ids que andam: n seguidos a partir de i, sem Começo, Final, Portal, Botão nem Porta (os que levam outra peça junto ou não andam livres)
-    escolher(i, n) { const l = rascunho.blocos.filter((b) => !/^(comeco|final|arco|portal|botao|porta)/.test(b.tipo)), de = Math.max(0, Math.min(l.length - n, i)); return l.slice(de, de + n).map((b) => b.id); },
-    quantos() { return rascunho.blocos.filter((b) => !/^(comeco|final|arco|portal|botao|porta)/.test(b.tipo)).length; },
+    // a peça arrastada saiu mesmo do lugar? (perto demais, o ímã devolve ao encaixe de antes: a edição não mudaria nada)
+    saiu() { return [...arraste.origens].some(([id, q]) => { const b = rascunho.blocos.find((x) => x.id === id); return b.x !== q.x || b.y !== q.y; }); },
+    // ids que andam: n seguidos a partir de i, sem Começo, Final, Portal, Botão, Porta nem Bumper (os que levam outra peça junto ou não andam livres)
+    escolher(i, n) { const l = rascunho.blocos.filter((b) => anda(b)), de = Math.max(0, Math.min(l.length - n, i)); return l.slice(de, de + n).map((b) => b.id); },
+    quantos() { return rascunho.blocos.filter((b) => anda(b)).length; },
     // põe a câmera na peça e devolve um ponto da tela em que o clique pega nela, e não num botão, alça, junta ou painel
     mirar(id) {
       const q = analise.pista.blocos.find((b) => b.id === id), r = tela.getBoundingClientRect(); cam.zoom = 0.45;
@@ -52,7 +55,7 @@ function sondar(nome, s, lado) {
   return s;
 }
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".woff": "font/woff", ".svg": "image/svg+xml", ".png": "image/png" };
-export async function servir(lados) {
+export async function servir(lados, receber) {
   const arquivos = new Map();
   for (const lado of lados) for (const nome of git("ls-tree", "-r", "--full-tree", "--name-only", REFS[lado]).toString().split("\n").filter((n) => /\.(html|js|css|woff2?|svg|png)$/.test(n) && !n.startsWith("bancada/"))) {
     const corpo = git("show", `${REFS[lado]}:${nome}`);
@@ -60,6 +63,7 @@ export async function servir(lados) {
   }
   const s = createServer((req, res) => {
     const url = new URL(req.url, "http://x"), corpo = arquivos.get(decodeURIComponent(url.pathname).slice(1));
+    if (req.method === "POST" && receber) { const p = []; req.on("data", (x) => p.push(x)); req.on("end", () => { receber(Buffer.concat(p)); res.writeHead(200).end("ok"); }); return; }
     if (!corpo) { res.writeHead(404).end(); return; }
     // (página isolada: performance.now com 5 µs)
     res.writeHead(200, { "Content-Type": MIME[extname(url.pathname)] || "application/octet-stream", "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp", "Cache-Control": "no-store" }); res.end(corpo);
@@ -115,8 +119,11 @@ export async function arrastar(page, { id, ids }, quadro) {
   if (!(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.id === "ed-tela", p))) throw new Error("tem um painel em cima da peça " + id);
   await page.mouse.move(...p); if (ids.length === 1) await page.keyboard.down("Shift");   // (Shift: só a escolhida, sem as encaixadas depois)
   await page.mouse.down(); if (ids.length === 1) await page.keyboard.up("Shift");
-  for (const [dx, dy] of [[12, 7], [24, 14], [37, 21]]) { await page.mouse.move(p[0] + dx, p[1] + dy); await quadro(); }
-  const a = await page.evaluate(() => ({ tipo: bancada.arraste?.tipo, moveu: bancada.arraste?.moveu, ids: bancada.arraste?.ids?.length }));
-  if (a.tipo !== "mover" || !a.moveu) throw new Error("o arrasto não pegou: " + JSON.stringify(a));
+  for (const [k, [dx, dy]] of [[12, 7], [24, 14], [37, 21], [80, 45], [130, 75], [190, 110], [-150, -90], [150, -120]].entries()) {   // (3 passos; mais, só enquanto o ímã segurar a peça no lugar)
+    await page.mouse.move(p[0] + dx, p[1] + dy); await quadro();
+    if (k >= 2 && await page.evaluate(() => bancada.saiu())) break;
+  }
+  const a = await page.evaluate(() => ({ tipo: bancada.arraste?.tipo, moveu: bancada.arraste?.moveu, ids: bancada.arraste?.ids?.length, saiu: bancada.arraste?.tipo === "mover" && bancada.saiu() }));
+  if (a.tipo !== "mover" || !a.moveu || !a.saiu) throw new Error("o arrasto não pegou: " + JSON.stringify(a));
   return a.ids;
 }
