@@ -612,8 +612,6 @@ window.addEventListener("pointercancel", fimDoGesto, true);
 // na hora; a montagem, o tema e o painel saem uma vez, em concluirMontagem().
 function voltarPara(f, segurado = false) {
   const d = JSON.parse(f);
-  // (botão que vai ganhar porta: alinharPorta lê a análise do passo anterior, então monta tudo na hora)
-  if (segurado && faltaPorta(d.blocos)) { concluirMontagem(); segurado = false; }
   rascunho.tema = d.tema;
   rascunho.blocos = d.blocos;
   fotoAtual = f;
@@ -622,18 +620,13 @@ function voltarPara(f, segurado = false) {
   const eram = marcados.size;
   marcados = new Set([...marcados].filter((id) => existe.has(id)));
   if (segurado && marcados.size === eram) {   // (sumiu uma peça escolhida: monta já, para fechar a opção aberta e tirar os botões dela da frente do mouse)
-    arrumarPortais(); arrumarBotoes(); anotarMudanca();
-    pendente = "desfazer";
+    pendente = "desfazer";   // (a foto já foi gravada arrumada: portais, botões e histórico não mudam)
     return;
   }
   pendente = "";
   reanalisar();
   mostrarTema();
   mostrarPainel();
-}
-function faltaPorta(blocos) {
-  const numeros = (eh) => blocos.filter(eh).map((b) => b.params.numero), botoes = numeros(ehBotao), portas = new Set(numeros(ehPorta));
-  return botoes.some((n, i) => !Number.isInteger(n) || n < 1 || botoes.indexOf(n) !== i || !portas.has(n));
 }
 function desfazer(segurado = false) {
   if (!podeMexer()) return;
