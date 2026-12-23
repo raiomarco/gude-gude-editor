@@ -611,3 +611,4 @@ F109b (codex-hub gpt-6.3-astra até 43/48 séries; fechamento claudeAgent sonnet
     - **Cache de geometria:** zero limpezas em 62 pistas (máximo de 320 chaves para o limite de 400). **Encerrada.**
     - **Giro da F144 no ponto 1: sem explicação.** A comparação à toa custa ~4 ms; o GC não apareceu; a ordem dos pontos não foi separada (6 de 12 pares gravados). A F144 só vira PR depois da medida no navegador com a ordem sorteada, 8 blocos.
     - **Física** com `preparar-pista` + `reuso-editor` + `grade-fina`: 57 de 57.
+223. (23/12 15h38) **P144 em voo, só escrita** (claude-opus-5-6, arc): plano e condutor da janela de 24/12, 02h00 às 04h00, em `aud/janela-2412`: giro da F144 com a ordem sorteada, F143b, T2 da F144 e F132.
