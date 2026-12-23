@@ -17,6 +17,22 @@ pwsh -NoProfile -File bancada/f144-navegador/node.ps1 -Limite 06:30
 - Erros plantados: E1 não refaz as paredes vizinhas; E2 reaproveita a peça de um bloco que andou em x; E3 faz a montagem completa escrever na peça guardada pelo arrasto.
 - `dados/<modo>.jsonl` é o resultado bruto. A fila roda 4 processos por vez, para na hora limite ou com jogo aberto.
 
+### Em macOS ou Linux, sem `node.ps1`
+
+`node.ps1` é só do Windows: pwsh, afinidade de núcleos, janela quieta e a fila `carga-arc`. Fora dele, chame a fila de processos direto; o segundo argumento é a hora limite local. O aviso de jogo usa `tasklist` e, sem ele, não faz nada.
+
+```bash
+B=bancada/f144-navegador; mkdir -p $B/arvores
+for x in V:d0b95eca P:d3f4d27f C:ba4cb599 J:teste/lados-arrasto; do mkdir -p $B/arvores/${x%%:*}; git archive ${x#*:} | tar -x -C $B/arvores/${x%%:*}; done
+node $B/arvores.mjs
+node $B/fila-node.mjs fumaca 23:59
+node $B/fila-node.mjs prova 23:59
+node $B/fila-node.mjs controle 23:59
+node $B/fila-node.mjs editor 23:59
+```
+
+**`juncao.mjs` sai com código 0 mesmo quando acha diferença: quem reprova é `diferentes` > 0 na linha do `.jsonl`.** Cada unidade para em 75 s, então confira a soma de `edicoes`. `editor-node.mjs` sai com 1.
+
 ## Parte 2: o navegador
 
 Um lote por vez, a partir das 05h00 (entre 01h30 e 05h00 ele recusa):
