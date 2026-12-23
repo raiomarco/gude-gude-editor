@@ -1,5 +1,5 @@
----
-+++
+--- a/bancada/conferir.mjs
++++ b/bancada/conferir.mjs
 @@ -295,6 +295,10 @@
    if (ref) {
      const r = extra ? ref.casos[i] : ref.casos[`${id}/${n}`];
@@ -11,8 +11,8 @@
      const primeira = r.resumos.findIndex((h, i) => h !== resumos[i]);
      const contadoresDiferentes = Object.keys(uso).filter((k) => r.uso[k] !== uso[k]);
      const camposDeProva = agenda ? ["blocosCaidos", "cortes", "desenho", "isolamento"] : sonda ? ["observacao"] : [];
----
-+++
+--- a/bancada/queda/estado.mjs
++++ b/bancada/queda/estado.mjs
 @@ -55,9 +55,13 @@
    return base === undefined ? c.vazio : c.valores[base + (iy % lado) * lado + (ix % lado)];
  }
