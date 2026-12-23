@@ -38,7 +38,7 @@ if (D.prepararTexturas) {
   }
   if (!achou || !refez) falhas.push("o sorteio não passou pelos dois casos");
   diz("trocas", { soAchou: achou, soRefez: refez }, falhas.slice(0, 5));
-}
+} else diz("trocas", {});   // (sem o cache não há o que conferir, mas a linha mantém os dois lados alinhados)
 // 3) sem ninguém usando, a textura que saiu da lista vai embora com a coleta de lixo
 for (const [d] of abertos) liberarDesenho(d);
 {

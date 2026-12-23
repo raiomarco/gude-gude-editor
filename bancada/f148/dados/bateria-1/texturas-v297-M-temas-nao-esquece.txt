@@ -1,0 +1,1 @@
+{"roteiro":"texturas.mjs","antes":"v297","depois":"M-temas-nao-esquece","estados":11,"comparacoes":28,"diferentes":0,"falhas":3,"exemplos":["coleta: a textura de um tema que saiu da lista continua presa","restauração: sobrou: 2 temas, 0 pisos, 0 cenários","restauração: reaproveitou a textura de antes da restauração"]}

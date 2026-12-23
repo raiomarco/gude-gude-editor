@@ -1,0 +1,1 @@
+{"roteiro":"texturas.mjs","antes":"v297","depois":"M-temas-fila","estados":11,"comparacoes":28,"diferentes":0,"falhas":5,"exemplos":["trocas: troca 3: gelo,espacial (certo: espacial,gelo)","trocas: troca 4: espacial,neon (certo: gelo,neon)","trocas: troca 20: gelo,natal (certo: natal,gelo)","trocas: troca 21: natal,vulcanico (certo: gelo,vulcanico)"]}

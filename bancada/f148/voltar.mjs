@@ -8,7 +8,7 @@ if (b !== "--lado") doisLados(import.meta.url, a, b);
 const { E, X, PISTAS_OFICIAIS } = await carregar(a);
 const WA = globalThis.WebAssembly;
 const estado = (onde, mais = {}, falhas = []) => console.log(JSON.stringify({ onde, ...mais, editor: ids["editor"].hidden, teste: ids["teste-externo"].hidden, quadros: fila.map((q) => q[1].name).join(), analise: soma([E.analise.erros, E.analise.avisos, E.analise.pista]), rascunho: soma(E.rascunho), falhas }));
-const avisos = () => { const r = ids["ed-recados"].children.map((q) => q.className + "|" + q.textContent).join("\n"); ids["ed-recados"].children = []; return r; };
+const avisos = () => { document.getElementById("ed-recados"); const r = ids["ed-recados"].children.map((q) => q.className + "|" + q.textContent).join("\n"); ids["ed-recados"].children = []; return r; };
 const VOLTAS = {
   botao: () => ids["teste-voltar"].click(),
   esc: () => dispatchEvent({ type: "keydown", key: "Escape", target: document.body, preventDefault() {}, stopPropagation() {} }),

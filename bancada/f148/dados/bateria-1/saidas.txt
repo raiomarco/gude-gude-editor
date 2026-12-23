@@ -1,0 +1,20 @@
+inicio 15:14 load 57
+saida=0 95s voltar v297 reuso-editor :: {"roteiro":"voltar.mjs","antes":"v297","depois":"reuso-editor","estados":40,"comparacoes":280,"diferentes":0,"falhas":0,"exemplos":[]}
+saida=0 87s voltar pr-reuso-editor reuso-editor :: {"roteiro":"voltar.mjs","antes":"pr-reuso-editor","depois":"reuso-editor","estados":40,"comparacoes":280,"diferentes":0,"falhas":0,"exemplos":[]}
+saida=0 14s texturas v297 desenho-cache :: {"roteiro":"texturas.mjs","antes":"v297","depois":"desenho-cache","estados":11,"comparacoes":28,"diferentes":0,"falhas":0,"exemplos":[]}
+saida=124 400s choques v297 choques-cache :: 
+saida=124 400s choques v297 M-choques-nao-zera :: 
+saida=124 400s choques v297 M-choques-zera-antes :: 
+saida=1 88s voltar v297 M-voltar-sem-aviso :: {"roteiro":"voltar.mjs","antes":"v297","depois":"M-voltar-sem-aviso","estados":40,"comparacoes":280,"diferentes":12,"falhas":12,"exemplos":[{"onde":"cima1 botao: voltou","k":"avisos","antes":"ed-recado ok| Voltou do teste.","depois":""},{"onde":"cima1 esc: vol
+saida=124 400s choques v297 M-choques-chave-frouxa :: 
+saida=1 109s voltar v297 M-voltar-sem-quadro :: {"roteiro":"voltar.mjs","antes":"v297","depois":"M-voltar-sem-quadro","estados":40,"comparacoes":280,"diferentes":32,"falhas":12,"exemplos":[{"onde":"cima1 botao: voltou","k":"quadros","antes":"quadro","depois":""},{"onde":"cima1 botao: editor de volta","k":"q
+saida=1 10s texturas v297 M-temas-tres :: {"roteiro":"texturas.mjs","antes":"v297","depois":"M-temas-tres","estados":11,"comparacoes":28,"diferentes":0,"falhas":12,"exemplos":["abrir gelo: guardados: classico,vulcanico,gelo (certo: vulcanico,gelo)","abrir floresta: guardados: vulcanico,gelo,floresta (
+saida=1 12s texturas v297 M-temas-fila :: {"roteiro":"texturas.mjs","antes":"v297","depois":"M-temas-fila","estados":11,"comparacoes":28,"diferentes":0,"falhas":5,"exemplos":["trocas: troca 3: gelo,espacial (certo: espacial,gelo)","trocas: troca 4: espacial,neon (certo: gelo,neon)","trocas: troca 20: 
+saida=1 11s texturas v297 M-temas-zera :: {"roteiro":"texturas.mjs","antes":"v297","depois":"M-temas-zera","estados":11,"comparacoes":28,"diferentes":0,"falhas":21,"exemplos":["abrir gelo: textura de classico estragada com o desenho aberto","abrir floresta: textura de classico estragada com o desenho 
+saida=1 10s texturas v297 M-temas-nao-esquece :: {"roteiro":"texturas.mjs","antes":"v297","depois":"M-temas-nao-esquece","estados":11,"comparacoes":28,"diferentes":0,"falhas":3,"exemplos":["coleta: a textura de um tema que saiu da lista continua presa","restauração: sobrou: 2 temas, 0 pisos, 0 cenários","res
+saida=1 85s voltar v297 M-voltar-sem-montagem :: {"roteiro":"voltar.mjs","antes":"v297","depois":"M-voltar-sem-montagem","estados":40,"comparacoes":280,"diferentes":0,"falhas":12,"exemplos":["cima1 botao: testando: a montagem do editor não foi reaproveitada","cima1 esc: testando: a montagem do editor não foi
+saida=1 2s texturas v297 pr-desenho-cache :: {"roteiro":"texturas.mjs","antes":"v297","depois":"pr-desenho-cache","estados":11,"comparacoes":28,"diferentes":0,"falhas":12,"exemplos":["abrir gelo: guardados: classico,vulcanico,gelo (certo: vulcanico,gelo)","abrir floresta: guardados: classico,vulcanico,ge
+saida=124 400s choques v297 pr-choques-cache :: 
+fim 15:38
+
+[exited with code 0]
