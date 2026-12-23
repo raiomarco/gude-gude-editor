@@ -1,0 +1,2 @@
+{"arvore":"mut-iz","semente":"1","estados":1,"setas":88,"valores":527,"vazias":0,"diferentes":1,"primeira":{"k":0,"op":"andar","erro":"seta 7, campo 5: 0 contra 1"},"ops":{"andar":1}}
+DIFERENTE: 1 de 1 estados

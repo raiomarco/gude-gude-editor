@@ -1,0 +1,2 @@
+{"arvore":"mut-vizinha","semente":"1","estados":1,"setas":88,"valores":527,"vazias":0,"diferentes":1,"primeira":{"k":0,"op":"andar","erro":"seta 7, campo 2: -0.8336523478098347 contra 0.9805806756909201"},"ops":{"andar":1}}
+DIFERENTE: 1 de 1 estados

@@ -1,0 +1,2 @@
+{"arvore":"S","pista":"tudo-caro","semente":"1","edicoes":100,"passos":192,"semMontar":0,"estados":192,"setas":2251549,"valores":13505915,"vazias":1,"diferentes":0,"primeira":null,"segundos":87.539,"ops":{"abrir":1,"encostar":6,"arrastar:quadro":55,"arrastar:soltar":21,"duplicar":9,"desfazer":13,"girar":12,"espelhar":2,"trocar":1,"voltar":1,"refazer":8,"grupo:quadro":34,"grupo:soltar":13,"reordenar":4,"medida":4,"apagar":5,"inverter":1,"desligar":1,"ligar":1}}
+IGUAL: 192 estados, 100 edições

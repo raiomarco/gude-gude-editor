@@ -1,0 +1,2 @@
+{"arvore":"S","pista":"cima4","semente":"1","edicoes":100,"passos":200,"semMontar":0,"estados":200,"setas":1861600,"valores":11168214,"vazias":1,"diferentes":0,"primeira":null,"segundos":80.596,"ops":{"abrir":1,"grupo:quadro":16,"grupo:soltar":6,"refazer":9,"arrastar:quadro":81,"arrastar:soltar":30,"desfazer":11,"encostar":9,"reordenar":3,"girar":9,"medida":5,"duplicar":4,"desligar":1,"ligar":1,"apagar":12,"trocar":1,"voltar":1}}
+IGUAL: 200 estados, 100 edições

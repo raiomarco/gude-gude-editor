@@ -1,5 +1,6 @@
 // F145: monta as árvores que os roteiros comparam. Cada roteiro chama preparar(); a primeira chamada faz, as outras só usam.
 //   V e V2 = v2.97 (duas cópias: a diferença entre elas é o ruído) • A = setas-caixa (a base) • S = 1º commit, sem cache • R = 2º commit, com reuso
+//   B = a S com o conserto da borda (a que fica)
 //   mut-* = cópias da R (ou da S) com UM erro de propósito
 // uso direto: node bancada/f145/arvores.mjs [pasta]
 import { execFileSync } from "node:child_process";
@@ -9,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
-export const COMMITS = { V: "d0b95eca", V2: "d0b95eca", A: "f3e4ad08", S: "32cb1bec", R: "3a6d6563" };
+export const COMMITS = { V: "d0b95eca", V2: "d0b95eca", A: "f3e4ad08", S: "32cb1bec", B: "da24db76", R: "3a6d6563" };
 // nome: [árvore de partida, trecho, troca, o erro]
 export const MUTANTES = {
   "mut-vizinha": ["R", "if (ponto) ponto[2] = z; else pontos.set(", "if (!ponto) pontos.set(", "a zona seguinte não toma a direção do ponto que divide com a primeira"],

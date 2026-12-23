@@ -1,0 +1,2 @@
+{"arvore":"S","semente":"1","estados":20000,"setas":1276460,"valores":7654653,"vazias":91,"diferentes":23,"primeira":{"k":3040,"op":"ulp","erro":"seta 36, campo 2: 1 contra 0.29451371970887064"},"ops":{"andar":1452,"por":1450,"direcao":1387,"sentido":1423,"tirar":1434,"centro":1420,"alvo":1389,"nada":1439,"ulp":1436,"ordem":1392,"tipo":1444,"zero":1490,"vertice":1439,"tudo":1405}}
+DIFERENTE: 23 de 20000 estados

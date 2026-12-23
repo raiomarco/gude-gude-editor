@@ -1,0 +1,6 @@
+IGUAL     tudo-caro/200/60s assinatura 1e89e706 (ref 1e89e706)
+IGUAL     tudo-caro/1000/60s assinatura 351f0163 (ref 351f0163)
+IGUAL     longa/200/60s assinatura f47176f8 (ref f47176f8)
+IGUAL     longa/1000/60s assinatura 86f39c41 (ref 86f39c41)
+OK: tudo idêntico ao original
+PARTE 1: 4 iguais, 0 referência(s) com falha

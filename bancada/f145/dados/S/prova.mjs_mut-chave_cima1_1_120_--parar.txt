@@ -1,0 +1,2 @@
+{"arvore":"mut-chave","pista":"cima1","semente":"1","edicoes":120,"passos":1,"semMontar":0,"estados":1,"setas":292,"valores":1751,"vazias":0,"diferentes":1,"primeira":{"k":1,"op":"abrir","erro":"292 setas na v2.97, 232 na candidata"},"segundos":0.057,"ops":{"abrir":1}}
+DIFERENTE: 1 de 1 estados

@@ -1,0 +1,2 @@
+{"arvore":"mut-zero","semente":"1","estados":288,"setas":20537,"valores":123168,"vazias":1,"diferentes":1,"primeira":{"k":287,"op":"zero","erro":"seta 53, campo 1: 0 contra -0"},"ops":{"andar":26,"por":20,"direcao":22,"sentido":20,"tirar":21,"centro":25,"alvo":19,"nada":20,"ulp":17,"ordem":26,"tipo":18,"zero":20,"vertice":15,"tudo":19}}
+DIFERENTE: 1 de 288 estados

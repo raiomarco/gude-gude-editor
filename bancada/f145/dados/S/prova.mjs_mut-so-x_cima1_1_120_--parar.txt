@@ -1,0 +1,2 @@
+{"arvore":"mut-so-x","pista":"cima1","semente":"1","edicoes":120,"passos":39,"semMontar":0,"estados":39,"setas":11180,"valores":67043,"vazias":0,"diferentes":1,"primeira":{"k":39,"op":"arrastar:quadro","erro":"282 setas na v2.97, 284 na candidata"},"segundos":0.332,"ops":{"abrir":1,"arrastar:quadro":10,"arrastar:soltar":4,"girar":3,"refazer":4,"encostar":2,"medida":1,"desfazer":7,"duplicar":2,"grupo:quadro":1,"grupo:soltar":1,"reordenar":2,"apagar":1}}
+DIFERENTE: 1 de 39 estados

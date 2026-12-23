@@ -1,3 +1,12 @@
+# F145: resultado em Node (23/12/2026, surge)
+
+- **Decisão:** fica sem cache (S, 32cb1bec) com o conserto da borda (B, da24db76). `dados/S` e `dados/B` têm as saídas.
+- **Achado na S:** 29 de 40.000 estados inventados diferentes (ponto 1 ulp fora da caixa da zona). Na B: 60.000 iguais, sementes 1, 2 e 3 (saída só no terminal; repetir com `dirigidos.mjs B <semente> 20000`).
+- **Prova da B, semente 2:** 7.495 estados iguais em `prova.mjs`; editor inteiro com 0 diferenças em quatro rodadas. Física 57 de 57 na S; o `fisica.js` da B tem os mesmos bytes.
+- **Erros plantados:** os sete acusados em `prova.mjs` e `dirigidos.mjs`. No editor inteiro, o `mut-so-x` passou (só afeta o cache, descartado); `mut-chave` e `mut-vizinha` foram acusados, 8 diferenças cada.
+- **Tempo, Tudo Caro:** 75,5 -> 19,3 ms contra o `pr/setas-caixa`, 102,3 contra a v2.97. Surge ocupado: só dimensionamento.
+- **Falta:** o tempo no Chrome, com CPU 4x, como a tabela do PR.
+
 # F145: o que rodar na fase 2
 
 Nada daqui foi rodado com a candidata. Código em `v297/setas-reuso`, dois commits sobre `v297/setas-caixa` (`f3e4ad08`):

@@ -1,0 +1,2 @@
+{"arvore":"mut-direcao-velha","semente":"1","estados":4,"setas":361,"valores":2165,"vazias":0,"diferentes":1,"primeira":{"k":3,"op":"sentido","erro":"seta 36, campo 2: -0.1260402423394764 contra 0.1260402423394764"},"ops":{"andar":1,"por":1,"direcao":1,"sentido":1}}
+DIFERENTE: 1 de 4 estados

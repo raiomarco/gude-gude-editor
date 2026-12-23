@@ -1,0 +1,2 @@
+{"arvore":"mut-iz-velho","pista":"cima1","semente":"1","edicoes":120,"passos":26,"semMontar":0,"estados":26,"setas":7503,"valores":44992,"vazias":0,"diferentes":1,"primeira":{"k":26,"op":"reordenar","erro":"seta 211, campo 5: 11 contra 45"},"segundos":0.306,"ops":{"abrir":1,"arrastar:quadro":5,"arrastar:soltar":3,"girar":3,"refazer":3,"encostar":1,"medida":1,"desfazer":4,"duplicar":2,"grupo:quadro":1,"grupo:soltar":1,"reordenar":1}}
+DIFERENTE: 1 de 26 estados

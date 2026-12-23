@@ -1,0 +1,5 @@
+IGUAL     diagonal/200/60s assinatura bbabc0ec (ref bbabc0ec)
+IGUAL     diagonal/1000/60s assinatura da032c38 (ref da032c38)
+IGUAL     roletas/200/60s assinatura 06bae14c (ref 06bae14c)
+OK: tudo idêntico ao original
+PARTE 2: 3 iguais, 0 referência(s) com falha

@@ -1,0 +1,2 @@
+{"arvore":"B","pista":"cima4","semente":"2","edicoes":100,"passos":168,"semMontar":0,"estados":168,"setas":1597768,"valores":9585474,"vazias":0,"diferentes":0,"primeira":null,"segundos":63.769,"ops":{"abrir":1,"duplicar":7,"arrastar:quadro":58,"arrastar:soltar":22,"medida":10,"refazer":9,"desfazer":13,"apagar":14,"reordenar":5,"encostar":5,"girar":9,"grupo:quadro":9,"grupo:soltar":4,"espelhar":2}}
+IGUAL: 168 estados, 100 edições
