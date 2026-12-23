@@ -4,7 +4,7 @@
 
 **Só houve fumaça, na cima1** (23/12, surge, load1 de 50 a 66). Nada aqui está medido nem provado no acervo. Os números da fumaça não valem para decidir.
 
-- F152: `v297/desfazer-segurado` (7c47a1dc), sobre a F149 (551fbc38), `editor.js` +36/−14.
+- F152: `v297/desfazer-segurado` (9beb5b30), sobre a F149 (551fbc38), `editor.js` +36/−14.
 - F151: `v297/junta-tentativas` (68b951b9), sobre a v2.97 (`d0b95eca`), `editor.js` +2/−2.
 
 Na raiz da worktree, na branch `aud/f151`, com `git fetch origin` antes, Node 22 ou mais novo, sem instalar nada. No surge, só comece com load1 abaixo de 60 e ponha isto antes:

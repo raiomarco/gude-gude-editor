@@ -1,2 +1,2 @@
-{"arvore":"D","roteiro":"simular.mjs","pista":"tudo-caro","args":[4,1],"linhas":147,"diferentes":0,"primeira":null,"montagens":{"V":{"completas":42,"rapidas":4},"D":{"completas":28,"rapidas":4}},"montouMais":false,"outraCobertura":false,"cobertura":{"repeticoes":70,"seguidasSemQuadro":7,"comPortal":0,"comBotao":2,"opcaoLimpa":0,"trocasDeTema":0,"erros":0},"segundos":26.5,"load1":52}
+{"arvore":"D","roteiro":"simular.mjs","pista":"tudo-caro","args":[4,1],"linhas":147,"diferentes":0,"primeira":null,"montagens":{"V":{"completas":42,"rapidas":4},"D":{"completas":28,"rapidas":4}},"montouMais":false,"outraCobertura":false,"cobertura":{"repeticoes":70,"seguidasSemQuadro":7,"comPortal":0,"comBotao":2,"opcaoLimpa":0,"trocasDeTema":0,"erros":0},"segundos":29,"load1":58.5}
 IGUAL
