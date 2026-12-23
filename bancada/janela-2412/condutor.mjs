@@ -140,7 +140,7 @@ export async function conferir(plano, comRegua) {
     solto("git", ["cat-file", "--batch-check"], RAIZ, commits.map((c) => c + "^{commit}\n").join("")), comRegua ? solto(process.execPath, ["sondas.mjs"], F143B) : null, solto(process.execPath, ["teste-decidir.mjs"], F143B),
     solto("ssh", ["-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "surge", "cat ~/liderancas/frota-quieta.json"]), solto("pwsh", ["-NoProfile", "-NonInteractive", "-Command", BUSCA]),
     comRegua ? solto(process.execPath, [fileURLToPath(import.meta.url), "--so-regua"]) : null]);
-  if (ramo.stdout.trim() !== "aud/janela-2412") ruim.push(`a branch ativa é «${ramo.stdout.trim() || "nenhuma"}», e tem de ser aud/janela-2412`);
+  if (!["aud/janela-2412", "janela-local"].includes(ramo.stdout.trim())) ruim.push(`a branch ativa é «${ramo.stdout.trim() || "nenhuma"}», e tem de ser aud/janela-2412 ou janela-local`);
   if (sujo.stdout.trim()) ruim.push("há arquivo modificado sem commit na worktree");
   objetos.stdout.trim().split("\n").forEach((x, k) => { if (!/ commit \d+/.test(x)) ruim.push("falta no git: " + commits[k]); });
   if (sondas?.status) ruim.push("sondas.mjs da F143b falhou: " + ultimas(sondas)); if (decidir.status) ruim.push("teste-decidir.mjs da F143b falhou: " + ultimas(decidir));
@@ -169,5 +169,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   writeFileSync(path.join(DADOS, "RELATORIO.md"), `# Janela de 24/12: o que rodou\n\n| Lote | Situação | De | Até | Resumo |\n|---|---|---|---|---|\n${linhas.join("\n")}\n\n` + [rodar("F144, giro", F144, "decidir-giro.mjs"), rodar("F144, tempo", F144, "resumo.mjs"), rodar("F143b, regras", F143B, "decidir.mjs"), rodar("F143b, tabelas", F143B, "resumo.mjs")].join("\n"));
   const git = (...a) => execFileSync("git", ["-C", RAIZ, ...a], { windowsHide: true, stdio: ["ignore", "ignore", "inherit"] });
   try { git("add", "--", "bancada/janela-2412"); git("commit", "-q", "-m", "Janela de 24/12: relatório do condutor", "-m", "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>", "--", "bancada/janela-2412"); } catch { console.error("o commit do relatório falhou"); }
-  try { git("bundle", "create", "C:/Users/mbenl/gude-janela-dados.bundle", "origin/aud/f144-navegador..aud/janela-2412"); } catch { console.error("o bundle falhou"); }
+  try { git("bundle", "create", "C:/Users/mbenl/gude-janela-dados.bundle", "origin/aud/f144-navegador.." + execFileSync("git", ["-C", RAIZ, "branch", "--show-current"], { encoding: "utf8", windowsHide: true }).trim()); } catch { console.error("o bundle falhou"); }
 }

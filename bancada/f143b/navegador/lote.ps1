@@ -55,7 +55,7 @@ $resumo=[Collections.Generic.List[string]]::new(); $falhou=$false; $parou=$false
 $limite=$inicio.AddMinutes($(if($ensaio){6}else{1.6*$plano.minutos})); while(Test-JanelaQuieta ($limite-[DateTimeOffset]::Now).TotalMinutes){$limite=$limite.AddMinutes(-1); if($limite -le $inicio){break}}
 if($fimDaJanela -and $fimDaJanela -lt $limite){$limite=$fimDaJanela}
 try {
- if((& git -C $raiz branch --show-current) -notin 'aud/f143b','aud/janela-2412'){throw 'A branch ativa precisa ser aud/f143b ou aud/janela-2412.'}
+ if((& git -C $raiz branch --show-current) -notin 'aud/f143b','aud/janela-2412','janela-local'){throw 'A branch ativa precisa ser aud/f143b, aud/janela-2412 ou janela-local.'}
  $env:PLAYWRIGHT_CORE='C:\Users\mbenl\AppData\Local\npm-cache\_npx\9833c18b2d85bc59\node_modules\playwright-core\index.mjs'
  $env:CHROMIUM='C:\Program Files\Google\Chrome\Application\chrome.exe'
  $env:TEMP='C:\Users\mbenl\AppData\Local\Temp\gude-f143b-chrome'; $env:TMP=$env:TEMP; New-Item -ItemType Directory -Force $env:TEMP | Out-Null
