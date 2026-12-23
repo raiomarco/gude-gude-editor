@@ -49,7 +49,8 @@ const El = document.body.constructor;
 const por = (rotulo, tipo, fazer) => { const alvo = new El(); alvo.addEventListener(tipo, fazer); evento(rotulo, tipo, {}, alvo); };
 const tecla = (key, x = {}) => evento(`tecla ${x.ctrlKey ? "ctrl+" : ""}${x.shiftKey ? "shift+" : ""}${key}${x.repeat ? " (repetição)" : ""}`, "keydown", { key, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, repeat: false, ...x });
 const ponteiro = (tipo, x, y, m = {}) => evento(tipo, tipo, { clientX: x, clientY: y, button: 0, buttons: tipo === "pointermove" ? 0 : 1, pointerId: 1, pointerType: "mouse", ctrlKey: false, metaKey: false, shiftKey: false, ...m }, E.tela);
-const pontoDe = (id) => { const q = E.analise.pista.blocos.find((b) => b.id === id), f = q && q.formas[0]; return f ? E.paraTela(f.reduce((t, v) => t + v[0] / f.length, 0), f.reduce((t, v) => t + v[1] / f.length, 0)) : [640, 400]; };
+// (o ponto sai do rascunho, não de E.analise: com a montagem pendente ela é a anterior, e o mouse iria a lugares diferentes em cada lado)
+const pontoDe = (id) => { const q = B.montarPista(structuredClone(E.rascunho), { quantas: 1000, lados: false }).pista.blocos.find((b) => b.id === id), f = q && q.formas[0]; return f ? E.paraTela(f.reduce((t, v) => t + v[0] / f.length, 0), f.reduce((t, v) => t + v[1] / f.length, 0)) : [640, 400]; };
 const SETAS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
 function escolher() {
   const l = E.rascunho.blocos; if (!l.length) return;
