@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-export const REFS = { V: "d0b95eca", D: "7ed89585", J: "68b951b9" };
+export const REFS = { V: "d0b95eca", D: "008f4365", J: "68b951b9" };
 const OUVINTE = "if (repeticao(e) !== pendente) concluirMontagem();";
 export const ERROS = {
   D1: ["D", "outra ação não conclui a montagem pendente", OUVINTE, ""],
