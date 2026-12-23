@@ -48,8 +48,8 @@ E.rascunho.tema = outroTema(); { const p = testar(); caso("Testar logo depois de
 // ---------- o tempo dos encontros é o da montagem que está na tela ----------
 relogio.passo = 1; E.abrirDefinicao(def); const lento = E.msDosEncontros; relogio.passo = 12; girar(0); const pesado = E.msDosEncontros; relogio.passo = 0; E.desfazer();
 caso("os dois tempos são diferentes (o roteiro serve)", lento < 8 && pesado >= 8, true);
-caso("desfazer: o portão dos 8 ms usa o tempo da montagem que voltou", E.msDosEncontros, arvore === "R" || arvore === "L" ? 0 : lento);
-E.refazer(); caso("refazer: idem", E.msDosEncontros, arvore === "R" || arvore === "L" ? 0 : pesado);
+caso("desfazer: montagem que voltou mede os encontros de novo (16e03bc9)", E.msDosEncontros, 0);
+E.refazer(); caso("refazer: idem", E.msDosEncontros, 0);
 // ---------- quando solta ----------
 const cheia = () => { E.abrirDefinicao(def); girar(0); return !!E.guardada.outra; };
 caso("depois de uma edição há duas guardadas", cheia(), true);

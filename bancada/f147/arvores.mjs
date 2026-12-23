@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-export const REFS = { R: "c74bdf8b", C1: "45f331a9", C2: "746fbffd", L: "ba4cb599" };
+export const REFS = { R: "16e03bc9", C1: "5b4bc5d8", C2: "7bf0bd0a", L: "ba4cb599" };
 const raiz = fileURLToPath(new URL("arvores/", import.meta.url)), repo = fileURLToPath(new URL("../../", import.meta.url));
 const git = (...a) => execFileSync("git", a, { cwd: repo, maxBuffer: 1 << 28 });
 const ler = (a, f) => readFileSync(`${raiz}${a}/${f}`, "utf8"), gravar = (a, f, s) => writeFileSync(`${raiz}${a}/${f}`, s);
@@ -36,7 +36,7 @@ plantar("E1", "C2", ["blocos.js", "return pista.nome === nome && pista.tema === 
 plantar("E2", "C2", ["blocos.js", "[jogo ?? null, blocos], (_, v) => {", "[jogo ?? null, blocos], (k, v) => {\n    if (k === \"x\" || k === \"y\") return 0;"]);   // a chave não vê o lugar dos blocos
 plantar("E3", "C2", ["editor.js", "outra?.chave === chave ? outra", "outra ? outra"]);                                                              // usa a penúltima sem conferir
 plantar("E4", "C2", ["editor.js", "avisos: [...montada.avisos] };", "avisos: montada.avisos };"]);                                                  // os avisos de choque vão parar na guardada
-plantar("E5", "C2", ["editor.js", "  montagemCompleta = null;   // (não segura a última pista montada na lista)\n", ""]);                            // voltar à lista não solta nada
+plantar("E5", "C2", ["editor.js", "  montagemCompleta = null;   // (abrir pela lista monta de novo)\n", ""]);                            // voltar à lista não solta nada
 plantar("E6", "C2", ["blocos.js", "{ ...analise, pista: { ...pista, nome, tema } }", "(pista.nome = nome, pista.tema = tema, analise)"]);           // escreve na pista guardada
 plantar("E7", "C2", ["externo.js", "comNomeETema(montada.analise, def)", "comNomeETema(montada.analise, {})"]);                                     // o Testar perde o tema
 plantar("E8", "J", ["blocos.js", "if (lados[i] === undefined || x < c.x1 - m || x > c.x2 + m || y < c.y1 - m || y > c.y2 + m) continue;", "if (true) continue;"]);
