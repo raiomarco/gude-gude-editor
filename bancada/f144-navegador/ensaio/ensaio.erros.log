@@ -1,0 +1,14 @@
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: sem quadro em 60 s:  Pronta
+    at <anonymous>:15:201
+    at acao (C:\Users\mbenl\.t3\worktrees\gude-gude-editor\t3-c29cd0a7-34077df4715832f8\bancada\f144-navegador\tempo.mjs:29:154)
+    at async tomada (C:\Users\mbenl\.t3\worktrees\gude-gude-editor\t3-c29cd0a7-34077df4715832f8\bancada\f144-navegador\tempo.mjs:34:110)
+    at async file:///C:/Users/mbenl/.t3/worktrees/gude-gude-editor/t3-c29cd0a7-34077df4715832f8/bancada/f144-navegador/tempo.mjs:57:46 {
+  log: []
+}
+
+Node.js v26.12.1
+warning: in the working copy of 'bancada/f144-navegador/ensaio/ensaio.erros.log', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'bancada/f144-navegador/ensaio/ensaio.log', CRLF will be replaced by LF the next time Git touches it

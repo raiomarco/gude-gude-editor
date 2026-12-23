@@ -1,0 +1,6 @@
+2026-12-23T07:01:36.4311040-03:00 INÍCIO lote ensaio, 4 unidades, teto 07:10
+2026-12-23T07:03:01.8062266-03:00 DESCARTADO ensaio-tempo-tudo-caro-placa-4: ERRO: node terminou com código 1
+2026-12-23T07:03:47.4559525-03:00 OK ensaio-controle-tudo-caro em 45.5 s
+2026-12-23T07:03:58.8532212-03:00 OK ensaio-imagem-cima4 em 11.3 s
+2026-12-23T07:05:05.7263797-03:00 OK ensaio-tempo-canhoes-198-placa-1 em 66.8 s; terceiros: 32,84, 34,07, 26,53, 55,24, 67,17, 30,07%
+removido
