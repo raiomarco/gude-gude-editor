@@ -345,8 +345,10 @@ function indiceDosBlocos(tamanho, chaves) {
   };
 }
 function montarCelulas(sim) {
-  const completar = iniciarCelulas(sim);
-  return completar ? completar() : null;
+  const montagem = iniciarCelulas(sim);
+  if (!montagem) return null;
+  montagem.completar();
+  return montagem.celulas;
 }
 function iniciarCelulas(sim) {
   const zonas = sim.pista.zonas || [];
@@ -420,21 +422,22 @@ function iniciarCelulas(sim) {
     }
   }
   const c = { x1, y1, nx, ny, dx, dy, colunas, blocos, valores, atalhos: null, vazio, regrasDosAtalhos: null };
-  // No checkpoint a pista fica parada até Largar. Só entrega a grade inteira,
-  // depois de todas as linhas e com os atalhos completos.
+  // A corrida pode andar com a grade pela metade: célula em 0 ainda não foi
+  // confirmada e faz a conta exata. Os atalhos só entram quando completos.
   const fila = linhas.entries();
   let etapasDosAtalhos = null;
-  return (pausar) => {
+  function completar(pausar) {   // (true = terminou)
     for (const [by, linha] of fila) {
       preencherLinha(by, linha);
-      if (pausar && pausar()) return null;
+      if (pausar && pausar()) return false;
     }
     etapasDosAtalhos ??= marcarAtalhosDasCelulas(sim.pista, c);
     while (!etapasDosAtalhos.next().done) {
-      if (pausar && pausar()) return null;
+      if (pausar && pausar()) return false;
     }
-    return c;
-  };
+    return true;
+  }
+  return { celulas: c, completar };
 }
 const FATIA_DOS_ATALHOS = 4096;
 function* marcarAtalhosDasCelulas(pista, c) {
@@ -741,7 +744,7 @@ function prepararPista(pista, adiarCelulas = false) {
       preparo.faixaDaRampa = RAMPA.faixa;
     }
     if (!adiarCelulas && preparo.completarCelulas) {
-      preparo.celulas = preparo.completarCelulas();
+      preparo.completarCelulas();
       preparo.completarCelulas = null;
     }
     return preparo;
@@ -782,10 +785,10 @@ function prepararPista(pista, adiarCelulas = false) {
   }
   const funis = pista.funis || [];
   const entradaDasCelulas = { pista, grade, gradeDosPisos };
-  const completarCelulas = adiarCelulas ? iniciarCelulas(entradaDasCelulas) : null;
-  const celulas = adiarCelulas ? null : montarCelulas(entradaDasCelulas);
+  const montagem = adiarCelulas ? iniciarCelulas(entradaDasCelulas) : null;
+  const celulas = adiarCelulas ? montagem?.celulas ?? null : montarCelulas(entradaDasCelulas);
   dados.preparo = {
-    grade, gradeDosPisos, gradeDosTurbos, celulas, completarCelulas,
+    grade, gradeDosPisos, gradeDosTurbos, celulas, completarCelulas: montagem?.completar ?? null,
     gradeDasParedes: montarGradeDasParedes(pista.paredes), faixaDaRampa: RAMPA.faixa,
     pontasDasParedes: pontasDasParedes(pista.paredes),
     narizes: (pista.zonas || []).filter((z) => z.nariz).map((z) => z.nariz.p),
@@ -798,14 +801,8 @@ function prepararPista(pista, adiarCelulas = false) {
 }
 function vincularCelulasAdiadas(sim, preparo) {
   sim.completarCelulas = (pausar) => {
-    if (preparo.completarCelulas) {
-      const celulas = preparo.completarCelulas(pausar);
-      if (!celulas) return;
-      preparo.celulas = celulas;
-      preparo.completarCelulas = null;
-    }
-    sim.celulas = preparo.celulas;
-    sim.completarCelulas = null;
+    if (preparo.completarCelulas && !preparo.completarCelulas(pausar)) return;
+    preparo.completarCelulas = sim.completarCelulas = null;
   };
 }
 export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO, adiarCelulas = false } = {}) {
@@ -1057,7 +1054,6 @@ export function mudarAjuste(sim, novo) {
 }
 
 export function largar(sim) {
-  sim.completarCelulas?.();
   if (sim.largou) return;
   sim.largou = true;
   sim.tempoDaLargada = sim.tempo;
@@ -1529,7 +1525,6 @@ export function turboEmbaixo(sim, b) {
 function velocidadeEm(corpo, alvo) { return corpo.velocidadeEm?.(alvo) ?? corpo.linvel(); }
 function posicaoEm(corpo, alvo) { return corpo.posicaoEm?.(alvo) ?? corpo.translation(); }
 export function passo(sim) {
-  sim.completarCelulas?.();
   const { mundo, ajuste: a, pista } = sim;
   const leitura = sim.leituraDoPasso ??= { x: 0, y: 0 };
   if (!sim.pecasPertoProntas) prepararPecasPerto(sim);
@@ -2287,7 +2282,7 @@ function tirarDaGrade(grade, forma, indices, folga, C) {
   }
 }
 export function derrubarBlocos(sim, ids) {
-  sim.completarCelulas?.();
+  sim.completarCelulas?.();   // (a queda copia a grade: a cópia não seria mais preenchida)
   const P = sim.pista, cai = (id) => ids.has(id);
   if (!sim.blocosCaidos) {
     sim.blocosCaidos = new Set();
