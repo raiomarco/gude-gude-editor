@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-export const REFS = { V: "d0b95eca", C: "eadb04c5" };
+export const REFS = { V: "d0b95eca", C: "551fbc38" };
 export const ERROS = {
   E1: ["outra ação não conclui a montagem pendente", "=> { if (!(tipo === \"keydown\" && e.repeat && e.key.startsWith(\"Arrow\"))) concluirSeta(); }, true);", "=> {}, true);"],
   E2: ["a repetição não grava o passo do desfazer", "arrumarBotoes(); anotarMudanca(); setaPendente = true;", "arrumarBotoes(); setaPendente = true;"],

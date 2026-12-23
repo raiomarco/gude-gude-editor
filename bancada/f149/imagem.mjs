@@ -19,9 +19,10 @@ try {
         if (lado === "X") await page.evaluate(() => { F.pixel = true; });
         // (parada: 5,5 s para os recados saírem; depois o relógio dos quadros fica fixo, para turbos, roletas e tiros não andarem)
         const foto = async () => { await dormir(5500); await page.evaluate(() => { F.relogioFixo = 1e7; }); await dormir(800); const p = await page.screenshot(); await page.evaluate(() => { F.relogioFixo = null; }); return createHash("sha256").update(p).digest("hex").slice(0, 16); };
-        const f = [], ctrlZ = async () => { for (const type of ["rawKeyDown", "keyUp"]) await cdp.send("Input.dispatchKeyEvent", { type, key: "z", code: "KeyZ", windowsVirtualKeyCode: 90, modifiers: 2 }); };
+        const f = [], ctrlZ = async () => { await Promise.all(["rawKeyDown", "keyUp"].map((type) => cdp.send("Input.dispatchKeyEvent", { type, key: "z", code: "KeyZ", windowsVirtualKeyCode: 90, modifiers: 2 }))); };
         await segurar(cdp, "ArrowRight"); f.push(await foto());
-        await Promise.all([segurar(cdp, "ArrowDown", { duracao: 1000 }), (async () => { await dormir(250); await ctrlZ(); })()]); f.push(await foto());
+        await segurar(cdp, "ArrowDown", { duracao: 1000, aoMandar: (k) => k === 7 ? ctrlZ() : null });   // (Ctrl+Z contado em repetições: por tempo, a v2.97 já diferia dela mesma)
+         f.push(await foto());
         await segurar(cdp, "e", { duracao: 700 }); f.push(await foto());
         if (erros.length) throw new Error(erros.join("; "));
         fotos[lado] = f; appendFileSync(saida, JSON.stringify({ pista, dpr, motor: o.motor, lado, fotos: f, ...info }) + "\n");

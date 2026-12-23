@@ -77,12 +77,12 @@ export async function abrir(b, origem, lado, { pista, quantas = 1, dpr = 1 }) {
 const TECLAS = { ArrowRight: ["ArrowRight", 39], ArrowLeft: ["ArrowLeft", 37], ArrowDown: ["ArrowDown", 40], e: ["KeyE", 69], q: ["KeyQ", 81] };
 // Segura a tecla como o sistema faz: 1 toque, 500 ms de espera, repetições a cada 1000/30 ms por 2 s, e solta.
 // NÃO espera a resposta de cada evento: o Chrome só responde depois que a página o trata, e esperar esconderia a fila.
-export async function segurar(cdp, key, { atraso = 500, duracao = 2000, passo = 1000 / 30 } = {}) {
+export async function segurar(cdp, key, { atraso = 500, duracao = 2000, passo = 1000 / 30, aoMandar } = {}) {
   const [code, vk] = TECLAS[key], base = { key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }, letra = key.length === 1 ? { text: key, unmodifiedText: key } : {};
   const respostas = [], envios = [], t0 = performance.now(), mandar = (x) => { envios.push(performance.now() - t0); respostas.push(cdp.send("Input.dispatchKeyEvent", { ...base, ...x })); };
   const tipo = key.length === 1 ? "keyDown" : "rawKeyDown", n = Math.round(duracao / passo);
   mandar({ type: tipo, ...letra });
-  for (let k = 0; k < n; k++) { await dormir(t0 + atraso + k * passo - performance.now()); mandar({ type: tipo, ...letra, autoRepeat: true }); }
+  for (let k = 0; k < n; k++) { await dormir(t0 + atraso + k * passo - performance.now()); mandar({ type: tipo, ...letra, autoRepeat: true }); if (aoMandar) respostas.push(aoMandar(k)); }
   await dormir(t0 + atraso + n * passo - performance.now()); mandar({ type: "keyUp" });
   await Promise.all(respostas);
   const vaos = envios.slice(2, -1).map((x, i) => x - envios[i + 1]).sort((a, b) => a - b);
