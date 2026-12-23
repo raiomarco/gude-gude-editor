@@ -14,6 +14,9 @@ export const LOTES = {
   "C1": { tipo: "pagina", desc: "página: gestos com a grade pela metade", seg: 45, casos: ["recomecar", "trocar", "sair"].flatMap((g) => [[g, "placa", "1", "tudo-caro", "2d"], [g, "placa", "4", "tudo-caro", "3d"], [g, "software", "4", "longa", "2d"]]) },
 };
 export function unidades(nome, blocos = 4, de = 1, filtro = "") {
+  // P30_<caso>_<placa|software>_<1|2>: tomadas extras só da P, para saber se um hash da C também sai nela (regra do AGENTS.md: 30, ou 300 se for raro)
+  const extra = /^P(\d+)_([\w-]+)_(placa|software)_([12])$/.exec(nome);
+  if (extra && CASOS[extra[2]]) return Array.from({ length: Math.ceil(extra[1] / 10) }, (_, i) => ({ nome: `imagem-${extra.slice(2).join("-")}-extra-${String(i + 1).padStart(2, "0")}`, tipo: "imagem", roteiro: "imagem.mjs", args: [...extra.slice(2), "--lados", Array(10).fill("P").join(",")], tomadas: 0, seg: 150 }));
   const l = LOTES[nome]; if (!l) throw new Error("lote desconhecido: " + nome);
   const casos = l.casos.filter((c) => c.join("-").includes(filtro)), us = [];
   if (l.tipo === "tempo") for (let b = de; b < de + blocos; b++) for (const c of casos) us.push({ nome: `${c.join("-")}-${String(b).padStart(2, "0")}`, tipo: "tempo", roteiro: "tempo.mjs", args: [String(b), ...c], tomadas: 6, seg: SEG_BLOCO });
@@ -22,6 +25,6 @@ export function unidades(nome, blocos = 4, de = 1, filtro = "") {
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [nome, b, de, filtro] = process.argv.slice(2), min = (us) => Math.ceil(us.reduce((s, u) => s + u.seg, 0) / 60 * 1.15) + 1;   // (15% de folga)
-  if (nome) { const us = unidades(nome, Number(b || 4), Number(de || 1), filtro || ""); console.log(JSON.stringify({ lote: nome, desc: LOTES[nome].desc, minutos: min(us), unidades: us })); }
+  if (nome) { const us = unidades(nome, Number(b || 4), Number(de || 1), filtro || ""); console.log(JSON.stringify({ lote: nome, desc: LOTES[nome]?.desc || "tomadas extras da P", minutos: min(us), unidades: us })); }
   else { let s = 0; for (const n of Object.keys(LOTES)) { const us = unidades(n), m = min(us); s += m; console.log([n, m + " min", us.length + " unidades", LOTES[n].desc].join("\t")); } console.log("total\t" + s + " min"); }
 }
