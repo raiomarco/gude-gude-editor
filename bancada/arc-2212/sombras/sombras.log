@@ -28,3 +28,13 @@
 2026-12-23T04:18:32.2631798-03:00 OK 6-software-4x-tudo-caro-05 (terceiros durante: 10,95, 10,88, 11,35, 12,26%)
 2026-12-23T04:21:11.3276587-03:00 OK 6-software-4x-tudo-caro-06 (terceiros durante: 13,06, 13,01, 13,54, 12,29%)
 2026-12-23T04:21:11.3277764-03:00 6-software-4x-tudo-caro: COMPLETO
+2026-12-23T04:21:12.2335327-03:00 INÍCIO 1-software-1x-cima4
+2026-12-23T04:22:26.8569093-03:00 OK 1-software-1x-cima4-01 (terceiros durante: 13,88, 12,06, 16,54, 12,44%)
+2026-12-23T04:23:43.2184075-03:00 OK 1-software-1x-cima4-02 (terceiros durante: 10,69, 13,35, 11,43, 11,48%)
+2026-12-23T04:24:59.0637630-03:00 OK 1-software-1x-cima4-03 (terceiros durante: 12,39, 15,36, 11,19, 11,66%)
+2026-12-23T04:26:04.2819176-03:00 DESCARTADO 1-software-1x-cima4-04: CPU de terceiros durante a tomada 4: 20.86%
+2026-12-23T04:27:37.0883244-03:00 DESCARTADO 1-software-1x-cima4-04: carga depois da unidade: a régua esperou 28 s
+2026-12-23T04:28:51.9307672-03:00 OK 1-software-1x-cima4-04 (terceiros durante: 12,67, 12,51, 16,81, 11,39%)
+2026-12-23T04:30:08.1057487-03:00 OK 1-software-1x-cima4-05 (terceiros durante: 11,22, 11,68, 13,65, 12,11%)
+2026-12-23T04:31:22.5867565-03:00 OK 1-software-1x-cima4-06 (terceiros durante: 11,93, 12,39, 12,98, 12,78%)
+2026-12-23T04:31:22.5868468-03:00 1-software-1x-cima4: COMPLETO
