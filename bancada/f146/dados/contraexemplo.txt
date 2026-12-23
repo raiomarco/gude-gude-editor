@@ -1,0 +1,42 @@
+{
+ "pista": "canhoes-8",
+ "movimentos": 102,
+ "encaixados": 51,
+ "comChoque": 21,
+ "pura": {
+  "lugarDiferente": 0,
+  "choqueDiferente": 9,
+  "outraDiferenca": 0,
+  "telaDiferente": 10,
+  "montagens": 102
+ },
+ "cand": {
+  "lugarDiferente": 0,
+  "choqueDiferente": 0,
+  "outraDiferenca": 0,
+  "telaDiferente": 0,
+  "montagens": 170
+ },
+ "montagensDaBase": 204,
+ "exemplo": {
+  "movimento": 0,
+  "lugar": "-1065,-3.2330675497490125e-13,-180",
+  "base": [
+   [
+    -541,
+    540
+   ]
+  ],
+  "pura": [],
+  "cand": [
+   [
+    -541,
+    540
+   ]
+  ]
+ }
+}
+
+real	0m4,039s
+user	0m4,856s
+sys	0m0,327s
