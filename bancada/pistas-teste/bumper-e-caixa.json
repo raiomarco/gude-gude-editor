@@ -1,0 +1,11 @@
+{
+  "nome": "Teste de bumper e caixa",
+  "modo": "cima",
+  "blocos": [
+    {"id": 1, "tipo": "comeco", "x": 0, "y": 0, "params": {"giro": 0, "largura": 400, "corredor": 160}},
+    {"id": 2, "tipo": "reta", "x": 1580, "y": 0, "params": {"giro": 0, "comprimento": 900, "corredor": 160}},
+    {"id": 3, "tipo": "final", "x": 2480, "y": 0, "params": {"giro": 0, "corredor": 160}},
+    {"id": 4, "tipo": "bumper", "x": 1735, "y": 0, "params": {"giro": 0, "raio": 40, "forca": 14}},
+    {"id": 5, "tipo": "caixa", "x": 2040, "y": -8, "params": {"giro": 15, "lado": 110, "area_x": 5, "pedacos": 12, "tempo": 7}}
+  ]
+}

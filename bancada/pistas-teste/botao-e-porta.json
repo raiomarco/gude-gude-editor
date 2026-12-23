@@ -1,0 +1,15 @@
+{
+  "nome": "Teste de botão e porta",
+  "modo": "cima",
+  "bancada": {
+    "quedas": { "1000": [4, 5] },
+    "exigir": ["botoesApertados", "portasAbertas", "portasCaidas"]
+  },
+  "blocos": [
+    {"id": 1, "tipo": "comeco", "x": 0, "y": 0, "params": {"giro": 0, "largura": 400, "corredor": 160}},
+    {"id": 2, "tipo": "reta", "x": 1580, "y": 0, "params": {"giro": 0, "comprimento": 900, "corredor": 160}},
+    {"id": 3, "tipo": "final", "x": 2480, "y": 0, "params": {"giro": 0, "corredor": 160}},
+    {"id": 4, "tipo": "botao", "x": 1710, "y": 0, "params": {"numero": 1}},
+    {"id": 5, "tipo": "porta", "x": 1850, "y": 0, "params": {"numero": 1, "giro": 0, "comprimento": 180, "espessura": 16, "lado": 1}}
+  ]
+}

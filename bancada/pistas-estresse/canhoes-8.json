@@ -1,0 +1,27 @@
+{
+  "nome": "Canhões cruzados (8)",
+  "autor": "Bancada",
+  "tema": "classico",
+  "modo": "cima",
+  "versao": "1.95",
+  "blocos": [
+    {"id":1,"tipo":"canhao","x":1575,"y":0,"espelhado":false,"params":{"distancia":1600,"velocidade":8,"corredor":160,"giro":-180}},
+    {"id":2,"tipo":"reta","x":2975,"y":0,"espelhado":false,"params":{"comprimento":1400,"corredor":160,"laterais":0,"giro":-180}},
+    {"id":3,"tipo":"comeco","x":4555,"y":0,"espelhado":false,"params":{"largura":1400,"corredor":160,"saida":0,"giro":-180}},
+    {"id":4,"tipo":"canhao","x":0,"y":1575,"espelhado":false,"params":{"distancia":1600,"velocidade":8,"corredor":160,"giro":-90}},
+    {"id":5,"tipo":"reta","x":0,"y":2975,"espelhado":false,"params":{"comprimento":1400,"corredor":160,"laterais":0,"giro":-90}},
+    {"id":6,"tipo":"canhao","x":-1575,"y":0,"espelhado":false,"params":{"distancia":1600,"velocidade":8,"corredor":160,"giro":0}},
+    {"id":7,"tipo":"reta","x":-2975,"y":0,"espelhado":false,"params":{"comprimento":1400,"corredor":160,"laterais":0,"giro":0}},
+    {"id":8,"tipo":"canhao","x":0,"y":-1575,"espelhado":false,"params":{"distancia":1600,"velocidade":8,"corredor":160,"giro":90}},
+    {"id":9,"tipo":"reta","x":0,"y":-2975,"espelhado":false,"params":{"comprimento":1400,"corredor":160,"laterais":0,"giro":90}},
+    {"id":10,"tipo":"canhao","x":1113.693,"y":1113.693,"espelhado":false,"params":{"distancia":1600,"velocidade":8,"corredor":160,"giro":-135}},
+    {"id":11,"tipo":"reta","x":2103.642,"y":2103.642,"espelhado":false,"params":{"comprimento":1400,"corredor":160,"laterais":0,"giro":-135}},
+    {"id":12,"tipo":"canhao","x":-1113.693,"y":1113.693,"espelhado":false,"params":{"distancia":1600,"velocidade":8,"corredor":160,"giro":-45}},
+    {"id":13,"tipo":"reta","x":-2103.642,"y":2103.642,"espelhado":false,"params":{"comprimento":1400,"corredor":160,"laterais":0,"giro":-45}},
+    {"id":14,"tipo":"canhao","x":-1113.693,"y":-1113.693,"espelhado":false,"params":{"distancia":1600,"velocidade":8,"corredor":160,"giro":45}},
+    {"id":15,"tipo":"reta","x":-2103.642,"y":-2103.642,"espelhado":false,"params":{"comprimento":1400,"corredor":160,"laterais":0,"giro":45}},
+    {"id":16,"tipo":"canhao","x":1113.693,"y":-1113.693,"espelhado":false,"params":{"distancia":1600,"velocidade":8,"corredor":160,"giro":135}},
+    {"id":17,"tipo":"reta","x":2103.642,"y":-2103.642,"espelhado":false,"params":{"comprimento":1400,"corredor":160,"laterais":0,"giro":135}},
+    {"id":18,"tipo":"final","x":0,"y":-4000,"espelhado":false,"params":{"corredor":160,"giro":0}}
+  ]
+}

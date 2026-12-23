@@ -1,0 +1,16 @@
+{
+  "nome": "Portal e encontro",
+  "autor": "Bancada",
+  "tema": "natal",
+  "modo": "cima",
+  "bancada": { "exigir": ["portadas", "paredesTiradas", "chegaram"] },
+  "blocos": [
+    {"id":1,"tipo":"comeco_reto","x":0,"y":0,"params":{"giro":0}},
+    {"id":2,"tipo":"reta","x":400,"y":0,"params":{"giro":0,"comprimento":800,"corredor":320}},
+    {"id":3,"tipo":"portal","x":1200,"y":0,"params":{"giro":0,"corredor":320,"numero":2,"canal":2}},
+    {"id":4,"tipo":"portal_saida","x":2700,"y":2000,"params":{"giro":0,"canal":2,"velocidade":100}},
+    {"id":5,"tipo":"reta","x":2100,"y":2000,"params":{"giro":0,"comprimento":2400,"corredor":480}},
+    {"id":6,"tipo":"final","x":4500,"y":2000,"params":{"giro":0,"corredor":480}},
+    {"id":7,"tipo":"reta","x":4000,"y":1600,"params":{"giro":90,"comprimento":800,"corredor":320}}
+  ]
+}
