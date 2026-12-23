@@ -55,10 +55,12 @@ const INTRUSOS = {
   setaSegurada: () => { const s = um(SETAS); for (let k = 1 + ate(3); k > 0; k--) tecla(s, { repeat: true }); }, girarSegurado: () => tecla(um(["q", "e"]), { repeat: true }), soZ: () => tecla("z", { repeat: true }),
   mouse: () => { const l = E.rascunho.blocos, [x, y] = l.length ? pontoDe(um(l).id) : [640, 400]; ponteiro("pointermove", x + ate(60) - 30, y + ate(60) - 30); },
   setas: () => { E.mostrarSetas = r() < 0.4; evento("setas", "change", {}, ids["ed-setas"]); }, nome: () => { ids["ed-nome"].value = um(["", "Pista A", "Outra"]); evento("nome", "input", {}, ids["ed-nome"]); }, salvar: () => tecla("s", { ctrlKey: true }),
+  desfazerNoBotao: () => toque("desfazer"), refazerNoBotao: () => toque("refazer"),
   testar: () => { evento("testar", "click", {}, ids["ed-testar"]); saida.push(`${n++} pista_do_Testar pista=${resumo(T.teste.pista)}`); if (ids.editor.hidden) { T.sairDoTeste(); linha("voltou"); } },
 };
-const PESOS_INTRUSOS = Object.entries({ seta: 2, girar: 2, apagar: 1, escolher: 3, tema: 1, barra: 2, botao: 1, colar: 1, desmarcar: 1, tudo: 1, verTudo: 1, camera: 1, foco: 2, setaSegurada: 5, girarSegurado: 1, soZ: 1, mouse: 5, setas: 1, nome: 1, salvar: 1, testar: 1 });
+const PESOS_INTRUSOS = Object.entries({ seta: 2, girar: 2, apagar: 1, escolher: 3, tema: 1, barra: 2, botao: 1, colar: 1, desmarcar: 1, tudo: 1, verTudo: 1, camera: 1, foco: 2, setaSegurada: 5, girarSegurado: 1, soZ: 1, mouse: 5, setas: 1, nome: 1, salvar: 1, testar: 1, desfazerNoBotao: 2, refazerNoBotao: 2 });
 const sortear = (tabela, pesos) => { let k = r() * pesos.reduce((t, p) => t + p[1], 0); for (const [nome, p] of pesos) if ((k -= p) < 0) return tabela[nome](); };
+const toque = (nome) => evento("toque em " + nome, "click", {}, ids[`ed-${nome}-toque`]);
 const VOLTAR = [{ key: "z" }], IR = [{ key: "y" }, { key: "Z", shiftKey: true }];
 function segurar(comandos, vezes, intrusos = 0.1) {
   const { key, shiftKey = false } = um(comandos), x = { ctrlKey: true, shiftKey };
@@ -88,6 +90,9 @@ function opcao() {
   quadro();
   // (o Ctrl+Z muda o giro, que aparece no painel, e a seta segurada vem antes do quadro)
   por("opção: só a 1ª", "click", () => { E.marcados = new Set([a.id]); E.mostrarPainel(); });
+  // (celular: muda o tamanho pela barra e toca em Refazer sem nada para refazer; os controles ficam onde estavam)
+  const c = parametros(a)[0]; quadro(); por("opção: tamanho", "input", () => E.mudarParametro(a.id, c.id, Math.round((c.min + c.max * 2) / 3), true)); por("opção: solta", "change", () => E.reanalisar());
+  toque("refazer"); quadro();
   for (let k = 0; k < 4; k++) tecla("e");
   quadro(); tecla("z", { ctrlKey: true, repeat: true }); tecla("z", { ctrlKey: true, repeat: true }); tecla("ArrowRight", { repeat: true }); quadro();
 }

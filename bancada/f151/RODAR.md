@@ -4,7 +4,7 @@
 
 **Só houve fumaça, na cima1** (23/12, surge, load1 de 50 a 66). Nada aqui está medido nem provado no acervo. Os números da fumaça não valem para decidir.
 
-- F152: `v297/desfazer-segurado` (2d8e1694), sobre a F149 (551fbc38), `editor.js` +36/−14.
+- F152: `v297/desfazer-segurado` (7c47a1dc), sobre a F149 (551fbc38), `editor.js` +36/−14.
 - F151: `v297/junta-tentativas` (68b951b9), sobre a v2.97 (`d0b95eca`), `editor.js` +2/−2.
 
 Na raiz da worktree, na branch `aud/f151`, com `git fetch origin` antes, Node 22 ou mais novo, sem instalar nada. No surge, só comece com load1 abaixo de 60 e ponha isto antes:
@@ -85,6 +85,7 @@ Um ponto fica fora de propósito: `left` e `top` de elemento **escondido**. A co
 | D6 | a seta logo depois do Ctrl+Z não o conclui | `node bancada/f151/prova.mjs D6 cima1 1 2` |
 | D7 | a repetição pula uma foto da pilha | `node bancada/f151/prova.mjs D7 cima1 1 2` |
 | D8 | com a pilha vazia, a âncora dos botões não é esquecida | `node bancada/f151/prova.mjs D8 cima1 1 2` |
+| D9 | Refazer pelo botão, sem nada para refazer, esquece a âncora | `node bancada/f151/prova.mjs D9 cima1 1 2` |
 | J1 | a montagem que fica sai sem abrir encontros | `node bancada/f151/prova.mjs J1 cima1 1 4` |
 | J2 | a tentativa não olha se bate em outra peça | `node bancada/f151/prova.mjs J2 cima1 1 4` |
 | J3 | o mesmo, na junta em circuito | `node bancada/f151/prova.mjs J3 tudo-caro 15 360` |
