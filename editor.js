@@ -2975,12 +2975,21 @@ window.addEventListener("keydown", (e) => {
     const passo = e.shiftKey ? 50 : 10;
     const dx = t === "arrowleft" ? -passo : t === "arrowright" ? passo : 0, dy = t === "arrowup" ? -passo : t === "arrowdown" ? passo : 0;
     for (const id of marcados) { const b = blocoPorId(id); b.x += dx; b.y += dy; }
-    reanalisar();
+    if (e.repeat) { arrumarPortais(); arrumarBotoes(); anotarMudanca(); setaPendente = true; }   // (o histórico na hora; a montagem, no quadro)
+    else reanalisar();
   }
   else if (t === "home" || t === "v") verTudo();
   else if (t === "+" || t === "=") zoom(1.25);
   else if (t === "-" || t === "_") zoom(1 / 1.25);
 });
+// SETA SEGURADA: as repetições de um mesmo quadro viram UMA montagem, a completa,
+// no começo dele. Antes era uma por repetição, e numa pista grande elas faziam fila:
+// a peça continuava andando depois de soltar a tecla. Qualquer outra ação
+// conclui antes: ninguém lê a análise velha.
+let setaPendente = false;
+function concluirSeta() { if (!setaPendente) return; setaPendente = false; if (rascunho) reanalisar(); }
+for (const tipo of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "input", "change", "keydown"])
+  window.addEventListener(tipo, (e) => { if (!(tipo === "keydown" && e.repeat && e.key.startsWith("Arrow"))) concluirSeta(); }, true);
 window.addEventListener("keyup", (e) => { if (e.key === " ") espacoApertado = false; teclasDaCamera.delete(e.key.toLowerCase()); });
 window.addEventListener("blur", () => teclasDaCamera.clear());
 // WASD: a câmera anda enquanto a tecla está apertada
@@ -3187,6 +3196,7 @@ function quadro(agora = performance.now()) {
   if (!aberto || !rascunho || $("ed-construcao").hidden || $("editor").hidden) return;
   andarComAsTeclas(agora);
   andarZoomSuave(agora);
+  concluirSeta();
   if (montagemPendente) { montagemPendente = false; reanalisarRapido(); prepararSetas(); }
   if (!precisaDesenhar(agora)) { requestAnimationFrame(quadro); return; }
   posicionarOpcoesAoLado();
