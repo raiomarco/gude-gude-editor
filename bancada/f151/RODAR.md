@@ -1,8 +1,10 @@
+> **23/12: a F151 foi ARQUIVADA** pela regra do passo 2 (dados em `dados-medida/junta.jsonl`, load1 de 34 a 70). Pule os passos 7 e 9.
+
 # F151 (X da junta) e F152 (Ctrl+Z e Ctrl+Y segurados): o que rodar na fase 2
 
 **Só houve fumaça, na cima1** (23/12, surge, load1 de 50 a 66). Nada aqui está medido nem provado no acervo. Os números da fumaça não valem para decidir.
 
-- F152: `v297/desfazer-segurado` (008f4365), sobre a F149 (551fbc38), `editor.js` +36/−14.
+- F152: `v297/desfazer-segurado` (15e11c52), sobre a F149 (551fbc38), `editor.js` +36/−14.
 - F151: `v297/junta-tentativas` (68b951b9), sobre a v2.97 (`d0b95eca`), `editor.js` +2/−2.
 
 Na raiz da worktree, na branch `aud/f151`, com `git fetch origin` antes, Node 22 ou mais novo, sem instalar nada. No surge, só comece com load1 abaixo de 60 e ponha isto antes:
@@ -77,12 +79,13 @@ Um ponto fica fora de propósito: `left` e `top` de elemento **escondido**. A co
 | Erro | O que faz | Comando |
 |---|---|---|
 | D1 | outra ação não conclui a montagem pendente | `node bancada/f151/prova.mjs D1 cima1 1 2` |
-| D2 | o passo do meio não limpa a opção aberta | `node bancada/f151/prova.mjs D2 cima1 1 2` |
+| D2 | o passo que apaga uma peça escolhida não monta na hora | `node bancada/f151/prova.mjs D2 cima1 1 2` |
 | D3 | o quadro não conclui | `node bancada/f151/prova.mjs D3 cima1 1 2` |
 | D4 | a foto que ganha porta não conclui o passo anterior | `node bancada/f151/prova.mjs D4 cima1 1 2` |
 | D5 | o painel não é refeito no fim | `node bancada/f151/prova.mjs D5 cima1 1 2` |
 | D6 | a seta logo depois do Ctrl+Z não o conclui | `node bancada/f151/prova.mjs D6 cima1 1 2` |
 | D7 | a repetição pula uma foto da pilha | `node bancada/f151/prova.mjs D7 cima1 1 2` |
+| D8 | com a pilha vazia, a âncora dos botões não é esquecida | `node bancada/f151/prova.mjs D8 cima1 1 2` |
 | J1 | a montagem que fica sai sem abrir encontros | `node bancada/f151/prova.mjs J1 cima1 1 4` |
 | J2 | a tentativa não olha se bate em outra peça | `node bancada/f151/prova.mjs J2 cima1 1 4` |
 | J3 | o mesmo, na junta em circuito | `node bancada/f151/prova.mjs J3 tudo-caro 15 360` |

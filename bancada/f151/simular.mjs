@@ -9,7 +9,7 @@ const [arvore, pista, semente, quantas] = process.argv.slice(2);
 if (!quantas) { console.error("uso: node simular.mjs <árvore> <pista> <semente> <sequências>"); process.exit(2); }
 const { E, T, B, temas } = await carregar(arvore), def = structuredClone(definicaoDaPista(B, pista));
 const r = sorteio(semente, pista), ate = (k) => Math.floor(r() * k), um = (l) => l[ate(l.length)];
-const cobertura = { repeticoes: 0, seguidasSemQuadro: 0, comPortal: 0, comBotao: 0, reparos: 0, opcaoLimpa: 0, trocasDeTema: 0 };
+const cobertura = { repeticoes: 0, seguidasSemQuadro: 0, comPortal: 0, comBotao: 0, reparos: 0, opcaoLimpa: 0, trocasDeTema: 0, erros: 0 };
 const saida = []; let n = 0, seguidas = 0;
 const texto = (e) => (e.t ?? "") + (e.children || []).map(texto).join("|");
 // (os recados do evento, na ordem; a caixa é esvaziada porque o remove() de mentira não tira ninguém)
@@ -20,9 +20,10 @@ const linha = (rotulo, extra = "") => saida.push(`${n++} ${rotulo.replaceAll(" "
 // Os eventos que concluem a montagem deixam tudo em dia nos dois lados: aí a análise e a página também são comparadas.
 const CONCLUEM = new Set(["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "input", "change", "keydown"]);
 function evento(rotulo, tipo, dados = {}, alvo) {
-  const antes = E.opcaoAberta; relogio.agora += 3; despachar(tipo, dados, alvo);
+  const antes = E.opcaoAberta; relogio.agora += 3; let erro = "";
+  try { despachar(tipo, dados, alvo); } catch (e) { erro = " erro=" + resumo(e.message); cobertura.erros++; }   // (a v2.97 também lança: o Ctrl+Z apagou a peça que está sendo arrastada)
   if (dados.repeat) { cobertura.repeticoes++; cobertura.seguidasSemQuadro = Math.max(cobertura.seguidasSemQuadro, ++seguidas); if (antes && !E.opcaoAberta) cobertura.opcaoLimpa++; } else seguidas = 0;
-  linha(rotulo, CONCLUEM.has(tipo) && !dados.repeat ? emDia() : "");
+  linha(rotulo, erro + (CONCLUEM.has(tipo) && !dados.repeat ? emDia() : ""));
 }
 function quadro() { seguidas = 0; relogio.agora += 17; comecarQuadro(); E.quadro(relogio.agora); const tela = fimDoQuadro(); linha("quadro", `${emDia()} tela=${tela}`); }
 const talvezQuadros = () => { const x = r(); if (x > 0.65) quadro(); if (x > 0.92) quadro(); };
@@ -97,9 +98,15 @@ function opcao() {
   tecla("z", { ctrlKey: true }); for (let k = 0; k < 2; k++) tecla("z", { ctrlKey: true, repeat: true });
   for (let k = 0; k < 2; k++) tecla("ArrowRight", { repeat: true });
   quadro();
+  // (o Ctrl+Z muda o giro, que aparece no painel, e a seta segurada vem antes do quadro)
+  por("opção: só a 1ª", "click", () => { E.marcados = new Set([a.id]); E.mostrarPainel(); });
+  for (let k = 0; k < 4; k++) tecla("e");
+  quadro(); tecla("z", { ctrlKey: true, repeat: true }); tecla("z", { ctrlKey: true, repeat: true }); tecla("ArrowRight", { repeat: true }); quadro();
 }
 for (let k = 0; k < Number(quantas); k++) {
   por("abrir", "click", () => { E.mostrarSetas = r() < 0.3; E.abrirDefinicao(def); }); quadro();
+  // (pilha vazia: o Ctrl+Z que não desfaz nada também esquece a âncora dos botões)
+  escolher(1); tecla("ArrowRight"); quadro(); for (let j = 0; j < 3; j++) tecla("z", { ctrlKey: true, repeat: true }); evento("setas", "change", {}, ids["ed-setas"]); quadro();
   if ((k + Number(semente)) % 2 === 0) reparo(); else opcao();   // (com 1 sequência: semente ímpar faz a opção, par faz o reparo)
   for (let j = 14 + ate(10); j > 0; j--) { sortear(EDICOES, PESOS_EDICOES); if (r() < 0.1) quadro(); }
   segurar(VOLTAR, 6 + ate(10), 0); segurar(IR, 4 + ate(10), 0);   // (limpos: só as repetições e os quadros)
