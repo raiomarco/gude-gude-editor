@@ -1,0 +1,16 @@
+{
+ "qual": "soltar",
+ "inicio": "2026-12-23T18:22:52.820Z",
+ "segundos": 20.8,
+ "processos": 6,
+ "erros": 0,
+ "parou": null,
+ "cpuAntesPct": 73.4,
+ "cpuDurantePct": {
+  "mediana": 97.7,
+  "maxima": 99.9
+ },
+ "ramLivreGB": 11.2,
+ "node": "v26.12.1",
+ "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor"
+}

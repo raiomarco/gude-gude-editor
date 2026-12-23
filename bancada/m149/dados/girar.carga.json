@@ -1,0 +1,9 @@
+{
+ "qual": "girar",
+ "inicio": "2026-12-23, cerca de 15h15 (Brasília)",
+ "parou": "limite de 300 s do próprio comando; o arquivo de carga automático não chegou a ser gravado",
+ "processosGravados": 112,
+ "processosPlanejados": 124,
+ "faltou": "6 dos 12 pares com os sítios em outra ordem",
+ "cpuDurantePct": "NÃO MEDIDA. Logo depois da parada: 24%. Nas outras rodadas, com 4 processos: mediana de 59% a 70%"
+}

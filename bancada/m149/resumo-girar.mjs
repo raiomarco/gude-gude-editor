@@ -1,0 +1,18 @@
+// Tabelas da conta 3. uso: node resumo-girar.mjs
+import { readFileSync } from "node:fs";
+const l = readFileSync(new URL("dados/girar.jsonl", import.meta.url), "utf8").split("\n").filter(Boolean).map((x) => JSON.parse(x)), f = (x, c = 1) => (x > 0 ? "+" : "") + x.toFixed(c);
+const med = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+// intervalo de 95% da mediana das diferenças, por reamostragem com semente fixa
+const ic = (d) => { let s = 149; const u = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 2 ** 32, m = Array.from({ length: 2000 }, () => med(d.map(() => d[Math.floor(u() * d.length)]))).sort((a, b) => a - b); return `${f(med(d))} [${f(m[50])}..${f(m[1949])}]`; };
+console.log("processos:", l.length, "estados finais diferentes:", new Set(l.map((x) => x.estado)).size);
+const acha = (lado, ordem, rodada) => l.find((x) => x.lado === lado && x.ordem === ordem && x.rodada === rodada)?.r;
+const pares = (de, para, ordem, cond, campo) => { const d = []; for (let r = 0; r < 40; r++) { const a = acha(de, ordem, r), b = acha(para, ordem, r); if (a && b) { const i = a.findIndex(cond); d.push((b[i][campo] || 0) - (a[i][campo] || 0)); } } return d; };
+const C = ["ms", "lados", "comparar", "grade", "gc"];
+for (const acao of ["girar", "soltar", "desfazer girar"]) { console.log(`\n### ${acao}: P → C, ordem do navegador (mediana das diferenças em pares [IC 95%], ms)\n\n| Sítio | pares | P (ms) | ${C.join(" | ")} | reanalisar sem GC | pares com C mais lenta |\n|${"---|".repeat(5 + C.length)}`);
+  for (let k = 0; k < 4; k++) { const cond = (x) => x.acao === acao && x.posicao === k, ms = pares("P", "C", "0123", cond, "ms"), g = pares("P", "C", "0123", cond, "gc"); console.log(`| ${k} | ${ms.length} | ${med(l.filter((x) => x.lado === "P" && x.ordem === "0123").map((x) => x.r.find(cond).ms)).toFixed(1)} | ${C.map((c) => ic(pares("P", "C", "0123", cond, c))).join(" | ")} | ${ic(ms.map((x, i) => x - g[i]))} | ${ms.filter((x) => x > 0).length} |`); } }
+console.log("\n### girar, passo a passo (reanalisar / lados / GC, ms)\n\n| Sítio | P→N: código novo | N→S: guardar o chão | S→C: comparar |\n|---|---|---|---|");
+for (let k = 0; k < 4; k++) { const cond = (x) => x.acao === "girar" && x.posicao === k; console.log(`| ${k} | ${[["P", "N"], ["N", "S"], ["S", "C"]].map(([a, b]) => ["ms", "lados", "gc"].map((c) => ic(pares(a, b, "0123", cond, c))).join(" / ")).join(" | ")} |`); }
+console.log("\n### girar com os sítios em outra ordem (P → C, reanalisar, ms)\n\n| Ordem | posição 0 | 1 | 2 | 3 |\n|---|---|---|---|---|");
+for (const o of ["0123", "1032", "3210"]) console.log(`| ${o} | ${[0, 1, 2, 3].map((p) => { const d = pares("P", "C", o, (x) => x.acao === "girar" && x.posicao === p, "ms"); return `sítio ${o[p]}: ${ic(d)} (${d.length})`; }).join(" | ")} |`);
+console.log("\n### girar: contagens (mediana)\n\n| Sítio | Versão | paredes comparadas que mudaram (novas + antigas) | desistiu | lados refeitos | alocado na edição (MB) | nos lados (MB) | na comparação (MB) | coletas | GC (ms) | coletas grandes, processos |\n|" + "---|".repeat(11));
+for (let k = 0; k < 4; k++) for (const v of ["P", "N", "S", "C"]) { const x = l.filter((q) => q.lado === v && q.ordem === "0123").map((q) => q.r.find((y) => y.acao === "girar" && y.posicao === k)), m = (c) => med(x.map((q) => q[c] || 0)); console.log(`| ${k} | ${v} | ${m("mexeram")} | ${m("desistiu")} | ${m("refeitos")} | ${(m("kB") / 1024).toFixed(0)} | ${(m("ladosBytes") / 2 ** 20).toFixed(1)} | ${(m("compararBytes") / 2 ** 20).toFixed(1)} | ${m("gcs")} | ${m("gc").toFixed(1)} | ${x.filter((q) => q.gcMaior > 0).length} de ${x.length} |`); }

@@ -1,0 +1,16 @@
+{
+ "qual": "geometria",
+ "inicio": "2026-12-23T18:13:20.733Z",
+ "segundos": 82.3,
+ "processos": 5,
+ "erros": 0,
+ "parou": null,
+ "cpuAntesPct": 21.9,
+ "cpuDurantePct": {
+  "mediana": 69.8,
+  "maxima": 99.9
+ },
+ "ramLivreGB": 13,
+ "node": "v26.12.1",
+ "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor"
+}
