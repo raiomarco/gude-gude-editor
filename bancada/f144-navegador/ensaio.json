@@ -1,0 +1,6 @@
+{"lote":"ensaio","desc":"funcionamento","minutos":9,"unidades":[
+{"nome":"ensaio-tempo-tudo-caro-placa-4","tipo":"tempo","roteiro":"tempo.mjs","args":["1","tudo-caro","placa","4","2"]},
+{"nome":"ensaio-controle-tudo-caro","tipo":"controle","roteiro":"imagem.mjs","args":["tudo-caro","placa","--controle","--sitios","1"]},
+{"nome":"ensaio-imagem-cima4","tipo":"imagem","roteiro":"imagem.mjs","args":["cima4","placa","--lados","P,C","--sitios","1"]},
+{"nome":"ensaio-tempo-canhoes-198-placa-1","tipo":"tempo","roteiro":"tempo.mjs","args":["2","canhoes-198","placa","1","1"]}
+]}
