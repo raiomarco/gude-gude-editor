@@ -29,7 +29,7 @@ import { BLOCOS, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, 
          TAMANHO_DO_CAMPO, contornoDaPorta, contornoDaSaidaDePortal, geometriaDoBloco, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
 import { COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
 import { TEMAS } from "./temas.js";
-import { ELEVACAO_DO_CANHAO, RAIO, direcoesDaPista } from "./fisica.js";
+import { ELEVACAO_DO_CANHAO, RAIO, direcaoDaZona } from "./fisica.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { MAXIMO_DE_BLOCOS } from "./codigo.js";
 
@@ -3023,20 +3023,24 @@ function prepararSetas() {
   // (30/11: a direção vem da MESMA regra da física — antes a roleta, o funil
   // 3D e a saída do salão mostravam uma direção fixa errada, e onde duas zonas
   // se cruzavam saíam duas setas no mesmo ponto)
-  const e = 110, direcao = direcoesDaPista(analise.pista), vistos = new Set();
+  // (onde zonas se cruzam: a seta é da PRIMEIRA da lista, que dá a ordem e o iz, e
+  // aponta para onde manda a ÚLTIMA, como na física. Uma passada só já acha as duas)
+  const e = 110, pontos = new Map();
   analise.pista.zonas.forEach((z, iz) => {
     // (a caixa do polígono, uma vez por zona: antes o mínimo e o máximo eram refeitos a cada passo dos laços)
     let x1 = Infinity, x2 = -Infinity, y1 = Infinity, y2 = -Infinity;
     for (const q of z.poligono) { x1 = Math.min(x1, q[0]); x2 = Math.max(x2, q[0]); y1 = Math.min(y1, q[1]); y2 = Math.max(y2, q[1]); }
     const yInicial = Math.ceil(y1 / e) * e;
     for (let x = Math.ceil(x1 / e) * e; x <= x2; x += e) for (let y = yInicial; y <= y2; y += e) {
-      const chave = x + "," + y;
-      if (vistos.has(chave) || !dentroDoPoligono(x, y, z.poligono)) continue;
-      vistos.add(chave);
-      const d = direcao(x, y);
-      if (d && Number.isFinite(d.ux) && Number.isFinite(d.uy)) setas.push([x, y, d.ux, d.uy, false, iz]);
+      if (!dentroDoPoligono(x, y, z.poligono)) continue;
+      const chave = (x / e) * 65536 + y / e, ponto = pontos.get(chave);
+      if (ponto) ponto[2] = z; else pontos.set(chave, [x, y, z, iz]);
     }
   });
+  for (const [x, y, z, iz] of pontos.values()) {
+    const d = direcaoDaZona(z, x, y);
+    if (Number.isFinite(d.ux) && Number.isFinite(d.uy)) setas.push([x, y, d.ux, d.uy, false, iz]);
+  }
   for (const t of analise.pista.turbos) {
     const c = t.poligono.reduce((s, v) => [s[0] + v[0] / 4, s[1] + v[1] / 4], [0, 0]);
     setas.push([c[0], c[1], t.dir[0], t.dir[1], true]);   // (a do turbo aparece sempre, em qualquer zoom)
