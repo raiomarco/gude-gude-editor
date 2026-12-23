@@ -1,0 +1,8 @@
+16:57:46 cpu=48% nodes_de_bancada=0 jogo=0 antes de: tempo base cand tudo-caro
+17:02:57 cpu=95% nodes_de_bancada=0 jogo=0 antes de: tempo base cand cima4
+17:05:28 cpu=65% nodes_de_bancada=0 jogo=0 antes de: tempo base cand canhoes-198
+17:09:56 cpu=55% nodes_de_bancada=0 jogo=0 antes de: tempo reuso reuso-cand tudo-caro
+17:11:52 cpu=32% nodes_de_bancada=0 jogo=0 antes de: tempo reuso reuso-cand cima4
+17:13:01 cpu=16% nodes_de_bancada=0 jogo=0 antes de: tempo reuso reuso-cand canhoes-198
+17:16:50 cpu=87% nodes_de_bancada=0 jogo=0 antes de: tempo sem encontros
+17:19:36 cpu=44% nodes_de_bancada=0 jogo=0 antes de: fim
