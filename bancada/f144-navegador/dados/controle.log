@@ -1,0 +1,16 @@
+05:45:11 E1 cima1 1: 20 edições/estados, 0 diferentes, código 0, 0.688s
+05:45:13 E1 pecas-v25 1: 20 edições/estados, 19 diferentes, código 0, 1.103s
+05:45:31 E1 canhoes-198 1: 20 edições/estados, 26 diferentes, código 0, 20.332s
+05:45:31 E1 cima4 1: 20 edições/estados, 28 diferentes, código 0, 20.414s
+05:45:32 E1 tudo-caro 1: 20 edições/estados, 21 diferentes, código 0, 20.997s
+05:45:32 E2 cima1 1: 20 edições/estados, 51 diferentes, código 0, 0.412s
+05:45:33 E2 tudo-caro 1: 20 edições/estados, 0 diferentes, código 0, 19.705s
+05:45:33 E2 pecas-v25 1: 20 edições/estados, 86 diferentes, código 0, 0.596s
+05:45:46 E3 tudo-caro 1: 20 edições/estados, 17 diferentes, código 0, 13.368s
+05:45:48 E2 cima4 1: 20 edições/estados, 31 diferentes, código 0, 16.245s
+05:45:48 E3 cima4 1: 20 edições/estados, 11 diferentes, código 0, 14.909s
+05:45:48 E2 canhoes-198 1: 20 edições/estados, 81 diferentes, código 0, 17.029s
+05:45:48 E3 cima1 1: 20 edições/estados, 20 diferentes, código 0, 0.667s
+05:45:49 E3 pecas-v25 1: 20 edições/estados, 13 diferentes, código 0, 0.61s
+05:45:59 E3 canhoes-198 1: 20 edições/estados, 14 diferentes, código 0, 13.193s
+FIM; 0 unidades com código de erro; 0 não rodaram; 49 s

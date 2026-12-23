@@ -71,10 +71,11 @@ const novoId = () => Math.max(0, ...def.blocos.map((b) => Number(b.id) || 0)) + 
 const grupo = (k = 20) => { const i = ate(Math.max(1, def.blocos.length - k + 1)); return def.blocos.slice(i, i + k); };
 const girar = (bs, g) => { const cx = bs.reduce((t, b) => t + b.x, 0) / bs.length, cy = bs.reduce((t, b) => t + b.y, 0) / bs.length, a = g * Math.PI / 180, co = Math.cos(a), si = Math.sin(a); for (const b of bs) { const dx = b.x - cx, dy = b.y - cy; b.x = Math.round((cx + dx * co - dy * si) * 1000) / 1000; b.y = Math.round((cy + dx * si + dy * co) * 1000) / 1000; b.params.giro = V.normalizarGiro((b.params.giro || 0) + g); } };
 function arrastar(bs, op) {
-  const encontros = sorte() < 0.6, passos = 2 + ate(5), longe = sorte() < 0.2 ? 1500 : 90, origem = bs.map((b) => [b.x, b.y]); R.gestos++;
+  const encontros = sorte() < 0.6, passos = 2 + ate(5), longe = sorte() < 0.2 ? 1500 : 90, origem = bs.map((b) => [b.x, b.y]), eixo = sorte(); R.gestos++;
   const alvo = sorte() < 0.35 ? um(def.blocos) : null;   // (uma parte dos gestos vai para cima de outra peça: encontros abrindo e fechando)
   for (let k = 1; k <= passos; k++) {
-    const dx = alvo ? (alvo.x - bs[0].x) * 0.6 + (sorte() - 0.5) * 40 : (sorte() - 0.5) * longe, dy = alvo ? (alvo.y - bs[0].y) * 0.6 + (sorte() - 0.5) * 40 : (sorte() - 0.5) * longe;
+    let dx = alvo ? (alvo.x - bs[0].x) * 0.6 + (sorte() - 0.5) * 40 : (sorte() - 0.5) * longe, dy = alvo ? (alvo.y - bs[0].y) * 0.6 + (sorte() - 0.5) * 40 : (sorte() - 0.5) * longe;
+    if (eixo < 0.25) dy = 0; else if (eixo < 0.5) dx = 0;   // (metade dos gestos anda num eixo só: sem isso, a mudança no outro escondia o erro plantado E2)
     for (const b of bs) { b.x += dx; b.y += dy; }
     rapida(op, encontros);
     if (sorte() < 0.03) { desfazer(); completa(op + ":desfazer no meio"); bs = bs.map((b) => def.blocos.find((q) => q.id === b.id)).filter(Boolean); if (!bs.length) return; }   // (Ctrl+Z com o botão apertado)

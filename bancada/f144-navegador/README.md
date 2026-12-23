@@ -55,4 +55,9 @@ As de `lotes.mjs` são palpite até o ensaio (`lote.ps1 -Lote ensaio -Iniciar`) 
 
 ## O que já rodou
 
-Nada.
+**Parte 1, em Node, no surge, 23/12/2026, 05h30 às 05h46: passou.** Junção J = 3a05dd55 contra a v2.97 (d0b95eca).
+
+- `prova`: 31 unidades em 16 pistas, 3.664 edições, 7.245 montagens rápidas, 842 milhões de valores comparados por `Object.is`, 0 diferentes. As três pistas grandes pararam nos 75 s (17 das 18 unidades): Tudo Caro 286 edições, Cima4 394, 198 canhões 384.
+- `editor`: 20 unidades, 4.500 estados do `editor.js` real, 0 diferentes.
+- `controle`: E1 acusado em 4 de 5 pistas, E2 em 4 de 5 (não na Tudo Caro), E3 em 5 de 5. São 20 edições por unidade.
+- **Roteiro corrigido antes da prova:** na primeira rodada do controle, o E2 não foi acusado em nenhuma pista, porque cada passo de arrasto sorteava x e y juntos. Agora metade dos gestos anda num eixo só. A prova, o editor e o controle acima usam a versão corrigida.
