@@ -604,3 +604,5 @@ F109b (codex-hub gpt-6.3-astra até 43/48 séries; fechamento claudeAgent sonnet
     - **Regra do Início corrigida:** o maior intervalo conta desde o clique, porque a trava da `pr/grade-adiada` vem antes de Largar.
     - **Arc, 24/12:** a janela acaba às **04h00**. Usar `-Exclusiva -Ate 04:00`; o `05:00` do `RODAR.md` é só exemplo. F143b pede 61 min; na falta de tempo, cortar o T4.
     - **Fase 2 em Node** (F143b, F147, F146): brief em `~/liderancas/gude/briefs/fase2-node.md`, à espera de vaga longa.
+221. (23/12 15h28) **Fase 2 em Node em voo** (claude-opus-5-6, arc): provas da F143b, da F147 e da F146, nesta ordem.
+    - **F148, bateria parcial no surge:** `voltar` (280 comparações, contra a v2.97 e contra o PR atual) e `texturas` (28) deram 0 diferenças e 0 falhas. A prova dos choques estourou 400 s nas três primeiras rodadas, sem resultado: foi dividida por pista, com o tempo de cada passo anotado.
