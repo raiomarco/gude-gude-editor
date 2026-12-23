@@ -7,3 +7,15 @@
 2026-12-23T03:19:35.5018288-03:00 INÍCIO pr34-tudo-caro
 2026-12-23T03:20:21.9555313-03:00 OK pr34-tudo-caro-07 (terceiros durante: 10,99, 13,86, 12,54%)
 2026-12-23T03:20:21.9557108-03:00 pr34-tudo-caro: COMPLETA
+2026-12-23T03:20:22.2964724-03:00 INÍCIO pr35-ganho
+2026-12-23T03:21:43.2989821-03:00 OK pr35-ganho-01 (terceiros durante: 10,99, 13,26, 11,94, 11,25%)
+2026-12-23T03:23:05.5797899-03:00 OK pr35-ganho-02 (terceiros durante: 10,94, 14,89, 11,62, 17,35%)
+2026-12-23T03:24:26.4501002-03:00 OK pr35-ganho-03 (terceiros durante: 15,84, 11,49, 15,52, 11,1%)
+2026-12-23T03:25:48.7215319-03:00 OK pr35-ganho-04 (terceiros durante: 10,94, 10,83, 12,08, 12,84%)
+2026-12-23T03:27:11.6917542-03:00 OK pr35-ganho-05 (terceiros durante: 11,94, 14,26, 11,49, 13,55%)
+2026-12-23T03:28:33.1758134-03:00 OK pr35-ganho-06 (terceiros durante: 16,55, 13,65, 17,97, 11,64%)
+2026-12-23T03:30:03.5467810-03:00 DESCARTADO pr35-ganho-07: carga entre as tomadas 2 e 3: 28 s de vão (normal ~10)
+2026-12-23T03:31:25.8223371-03:00 OK pr35-ganho-07 (terceiros durante: 15,52, 11,86, 19,28, 14,15%)
+2026-12-23T03:32:56.9197746-03:00 DESCARTADO pr35-ganho-08: carga entre as tomadas 2 e 3: 28 s de vão (normal ~10)
+2026-12-23T03:34:18.5444385-03:00 OK pr35-ganho-08 (terceiros durante: 12,4, 13,2, 14,67, 11,7%)
+2026-12-23T03:34:18.5445101-03:00 pr35-ganho: COMPLETA
