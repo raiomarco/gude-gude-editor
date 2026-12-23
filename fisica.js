@@ -389,9 +389,9 @@ function iniciarCelulas(sim) {
   const indicesDosPisos = pisos?.map((p, i) => indiceDoPoligono.get(p) ?? zonas.length + i);
   // (12/12) Esta classificação e a de refazerCelula (depois da queda)
   // têm que mudar juntas pra dar a mesma resposta.
-  function preencherLinha(by, linha) {
+  function preencherLinha(by, linha, n) {   // (n: qual das 8 linhas de células do bloco)
     const j0 = by * LADO_DO_BLOCO - dy;
-    for (let j = Math.max(0, j0); j < Math.min(ny, j0 + LADO_DO_BLOCO); j++) {
+    for (let j = Math.max(0, j0 + n); j < Math.min(ny, j0 + n + 1); j++) {
       const cy = y1 + (j + 0.5) * LADO, deslocamento = (j - j0) * LADO_DO_BLOCO;
       const contornos = [];
       for (const { bx, base, zona, piso } of linha) {
@@ -424,17 +424,13 @@ function iniciarCelulas(sim) {
   const c = { x1, y1, nx, ny, dx, dy, colunas, blocos, valores, atalhos: null, vazio, regrasDosAtalhos: null };
   // A corrida pode andar com a grade pela metade: célula em 0 ainda não foi
   // confirmada e faz a conta exata. Os atalhos só entram quando completos.
-  const fila = linhas.entries();
-  let etapasDosAtalhos = null;
+  function* etapas() {
+    for (const [by, linha] of linhas) for (let n = 0; n < LADO_DO_BLOCO; n++) { preencherLinha(by, linha, n); yield; }
+    yield* marcarAtalhosDasCelulas(sim.pista, c);
+  }
+  const fila = etapas();
   function completar(pausar) {   // (true = terminou)
-    for (const [by, linha] of fila) {
-      preencherLinha(by, linha);
-      if (pausar && pausar()) return false;
-    }
-    etapasDosAtalhos ??= marcarAtalhosDasCelulas(sim.pista, c);
-    while (!etapasDosAtalhos.next().done) {
-      if (pausar && pausar()) return false;
-    }
+    while (!fila.next().done) if (pausar && pausar()) return false;
     return true;
   }
   return { celulas: c, completar };

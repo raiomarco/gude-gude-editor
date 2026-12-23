@@ -295,16 +295,19 @@ function montarSimulacaoDoTeste(manterCamera) {
   sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
   if (sim.completarCelulas) {
-    // Uma fatia curta depois de cada quadro. A corrida não espera a grade:
-    // com ela pela metade, anda igual.
-    const depoisDoQuadro = () => requestAnimationFrame(() => setTimeout(adiantar, 0));
-    function adiantar() {
+    // Só na folga que o navegador oferece, depois do primeiro quadro. A corrida
+    // não espera a grade: num PC sem folga ela não enche, e a corrida anda igual.
+    // (Safari: sem requestIdleCallback, ~2 ms por quadro)
+    const naFolga = window.requestIdleCallback || ((f) => requestAnimationFrame(() => setTimeout(() => {
+      const ate = performance.now() + 3;
+      f({ timeRemaining: () => ate - performance.now() });
+    }, 0)));
+    const adiantar = (prazo) => {
       if (teste.sim !== sim || !sim.completarCelulas) return;
-      const ate = performance.now() + 4;
-      sim.completarCelulas(() => performance.now() >= ate);
-      if (sim.completarCelulas) depoisDoQuadro();
-    }
-    depoisDoQuadro();
+      if (prazo.timeRemaining() > 2) sim.completarCelulas(() => prazo.timeRemaining() < 1);
+      if (sim.completarCelulas) naFolga(adiantar);
+    };
+    requestAnimationFrame(() => naFolga(adiantar));
   }
   $("teste-largar").disabled = false;
 }
