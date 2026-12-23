@@ -1,0 +1,10 @@
+2026-12-23T05:38:22-03:00 1 A direita ok 21.6 40.4 estado igual [] 0
+2026-12-23T05:38:56-03:00 2 B direita ok 33.6 38.0 estado igual [] 0
+2026-12-23T05:39:21-03:00 3 C direita ok 25.2 36.7 estado igual [] 0
+2026-12-23T05:39:56-03:00 4 A curto1 ok 34.9 41.3 estado igual [('curto1', 1, '3c79032d'), ('curto1', 2, 'b303cba3'), ('curto1', 3, '37fe53ad')] 3
+2026-12-23T05:40:40-03:00 5 B curto1 ok 43.2 41.4 estado igual [('curto1', 1, '89c221d6'), ('curto1', 2, '4d99757a'), ('curto1', 3, '85a3a803'), ('curto1', 19, 'a6bb4abf'), ('curto1', 20, 'cced1f30'), ('curto1', 21, 'c0e27cc5'), ('curto1', 22, '66df08bd'), ('curto1', 23, '33b8cf90')] 25
+2026-12-23T05:41:08-03:00 6 C curto1 ok 28.1 44.3 estado igual [('curto1', 1, '9e2df950'), ('curto1', 2, '45b078fe'), ('curto1', 3, 'a8fda4dd')] 3
+2026-12-23T05:41:42-03:00 7 A curto2 ok 34.1 38.5 estado igual [('curto2', 1, 'a127dcc7'), ('curto2', 2, '1d8ed142'), ('curto2', 3, '64a3f3ec'), ('curto2', 20, '8d1bc718'), ('curto2', 21, '3dfaf710'), ('curto2', 22, 'c1e697de'), ('curto2', 23, 'fbc4138b'), ('curto2', 24, '7161e3a6')] 12
+2026-12-23T05:42:18-03:00 8 B curto2 ok 35.8 35.5 estado igual [('curto2', 1, 'fe511eeb'), ('curto2', 2, '17bc2bdb'), ('curto2', 3, '5050ec30'), ('curto2', 16, '9a1b7259'), ('curto2', 17, 'f37909d6'), ('curto2', 18, 'db9a5a1e'), ('curto2', 19, '3f73cb21'), ('curto2', 20, '5983ade2')] 34
+2026-12-23T05:42:36-03:00 9 C curto2 ok 18.8 33.4 estado igual [('curto2', 1, '511dfde4'), ('curto2', 2, 'da9d96fc'), ('curto2', 3, '0ea0ae85')] 3
+2026-12-23T05:42:36-03:00 plano completo

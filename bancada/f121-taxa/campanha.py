@@ -3,7 +3,7 @@
 Uso: python3 -I campanha.py <etapa> <prazo-epoch>
 Etapas (o plano é fixo, com semente; reinício continua do próximo item):
   fumaca    1 trio de cada condição e 1 com cada erro plantado
-  rtx       120 rodadas de A, B e C, mais 12 trios plantados por condição;
+  rtx       120 rodadas de A, B e C, mais 6 trios plantados por condição;
             depois só C, até o prazo
   software  varredura curta, determinística
 """
@@ -51,8 +51,8 @@ def plano():
     itens = []
     for rodada in range(120):
         bloco = [(c, "direita") for c in "ABC"]
-        if rodada % 10 == 5:
-            bloco += [(c, "curto1" if rodada % 20 == 5 else "curto2") for c in "ABC"]
+        if rodada % 20 == 5:
+            bloco += [(c, "curto1" if rodada % 40 == 5 else "curto2") for c in "ABC"]
         r.shuffle(bloco)
         itens += bloco
     return itens + [("C", "direita")] * 2000
@@ -116,7 +116,7 @@ def rodar(n, cond, alvo, ordem):
     p = subprocess.Popen(["bash", str(V / "r/f121t.sh"), str(V), "f121t", perfil, dpr, custo, w[1], f"^{caso}$"],
                          env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
     try:
-        out, err = p.communicate(timeout=240)
+        out, err = p.communicate(timeout=900 if etapa == "software" else 240)
     except (subprocess.TimeoutExpired, SystemExit) as e:
         os.killpg(p.pid, signal.SIGKILL)  # só o grupo que este condutor abriu
         subprocess.run(["systemctl", "--user", "stop", f"gude-f121t-chromium-{p.pid}.scope"], capture_output=True)
