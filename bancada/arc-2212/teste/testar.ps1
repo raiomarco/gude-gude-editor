@@ -18,6 +18,12 @@ $casos=[ordered]@{
  'erro-sempre'    =@{fila="[$bl35,$bl34]";cenario='{"tomada":{"1":{"erro":true},"2":{"erro":true},"3":{"erro":true}}}'}
  'chrome-mudou'   =@{fila="[$trio]";cenario='{"tomada":{"1":{"chrome":"160.0.0.1"},"2":{"chrome":"160.0.0.1"},"3":{"chrome":"160.0.0.1"}}}'}
  'corte-retomada' =@{fila="[$bl34]";cenario='{"tomada":{"6":{"trava":true}}}';segundos=30}
+ 'linha-truncada' =@{fila="[$bl34]";cenario='{"tomada":{"4":{"truncaNoFim":true}}}'}
+ 'truncada-corte' =@{fila="[$bl34]";cenario='{"tomada":{"3":{"truncaJa":true,"trava":true}}}';segundos=22}
+ 'hora-invalida'  =@{fila="[$bl34]";cenario='{"regua":{"2":{"hora":"xx"}}}'}
+ 'motivo-sobrando'=@{fila="[{`"tipo`":`"pr33`",`"plano`":`"p33.json`"},$bl34]";cenario='{"tomada":{"4":{"sobraMotivo":true}}}'}
+ 'morte-do-pwsh'  =@{fila="[$bl34]";cenario='{"tomada":{"6":{"trava":true}}}'}
+ 'pr33-falha'     =@{fila='[{"tipo":"pr33","plano":"p33.json"}]';cenario='{"tomada":{"2":{"erro":true},"3":{"erro":true},"8":{"erro":true}},"regua":{"3":{"espera":17}}}'}
  'pr33'           =@{fila='[{"tipo":"pr33","plano":"p33.json"}]';cenario='{"regua":{"3":{"espera":17}}}'}
 }
 if(-not $Caso){
@@ -31,7 +37,7 @@ if(-not $Caso){
 $clone=Join-Path $Area $Caso; $estado=Join-Path $Area "$Caso-estado"; New-Item -ItemType Directory $estado | Out-Null
 & git clone -q --shared --branch aud/ima-1bloco $repo $clone 2>&1 | Out-Null; if($LASTEXITCODE -ne 0){throw 'clone falhou'}
 $b="$clone/bancada/arc-2212"
-foreach($x in 'fila.ps1','bloco.mjs','unidade.mjs','medir-1bloco.mjs','caso.mjs','analisar.mjs'){Copy-Item "$repo/bancada/arc-2212/$x" $b -Force}
+foreach($x in 'fila.ps1','bloco.mjs','unidade.mjs','medir-1bloco.mjs','caso.mjs','analisar.mjs','serie.mjs'){Copy-Item "$repo/bancada/arc-2212/$x" $b -Force}
 Copy-Item "$PSScriptRoot/m139/*" "$clone/bancada/arc-2112/m139" -Force
 function Edit-Copia([string]$Arq,[string]$De,[string]$Para){ $s=[IO.File]::ReadAllText($Arq); if($s.Split($De).Count -ne 2){throw "Âncora do teste não é única: $De"}; [IO.File]::WriteAllText($Arq,$s.Replace($De,$Para)) }
 $k=$casos[$Caso]; [IO.File]::WriteAllText("$b/fila.json",$k.fila); [IO.File]::WriteAllText("$estado/cenario.json",$k.cenario)
@@ -48,7 +54,17 @@ Edit-Copia "$b/fila.ps1" ' return [pscustomobject]@{Codigo=$codigo;Amostras=$amo
 Edit-Copia "$b/medir-1bloco.mjs" 'const lerCpu = () => cpus()' 'let tique = 0; const lerCpu = () => (tique++, { uso: 5 * tique, tudo: 100 * tique }); const lerCpuReal = () => cpus()'
 $env:ARC_TESTE_DIR=$estado
 function Invoke-FilaTeste([int]$Segundos){ $agora=[DateTimeOffset]::Now; & pwsh -NoProfile -NonInteractive -File "$b/fila.ps1" -Abertura $agora.AddMinutes(-1).ToString('o') -Fim $agora.AddSeconds(60+$Segundos).ToString('o') *>> "$estado/fila.txt" }
-$seg=if($k.segundos){$k.segundos}else{300}; Invoke-FilaTeste $seg
+if($Caso -eq 'morte-do-pwsh'){
+ # Mata, pelo PID, o pwsh que este teste abriu, no meio do bloco 2; tudo o que ele abriu tem de morrer junto
+ $agora=[DateTimeOffset]::Now
+ $vitima=Start-Process pwsh -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile','-NonInteractive','-File',"`"$b/fila.ps1`"",'-Abertura',$agora.AddMinutes(-1).ToString('o'),'-Fim',$agora.AddMinutes(6).ToString('o') -RedirectStandardOutput "$estado/fila.txt" -RedirectStandardError "$estado/fila.err.txt"
+ $n=0; while([int](Get-Content "$estado/tomada.n" -ErrorAction SilentlyContinue) -lt 6 -and $n++ -lt 100){Start-Sleep -Milliseconds 500}; Start-Sleep 2
+ $todos=Get-CimInstance Win32_Process; $ids=@($vitima.Id); do{$q=$ids.Count; $ids=@($ids+@($todos|Where-Object{$_.ParentProcessId -in $ids}).ProcessId|Where-Object{$_}|Select-Object -Unique)}while($ids.Count -gt $q)
+ $filhos=@($ids|Where-Object{$_ -ne $vitima.Id}); $nodes=@($todos|Where-Object{$_.ProcessId -in $filhos -and $_.Name -eq 'node.exe'}).Count
+ Stop-Process -Id $vitima.Id -Force; Start-Sleep 2
+ $daFila=@($todos|Where-Object{$_.ProcessId -in $filhos -and $_.Name -ne 'conhost.exe'}); $vivos=@($daFila|Where-Object{$x=$_; Get-CimInstance Win32_Process -Filter "ProcessId=$($x.ProcessId)"|Where-Object CreationDate -eq $x.CreationDate})
+ [IO.File]::WriteAllText("$b/fila.FIM","morto com $nodes node; vivos depois: $($vivos.Count)")
+} else { $seg=if($k.segundos){$k.segundos}else{300}; Invoke-FilaTeste $seg }
 $fim1=[IO.File]::ReadAllText("$b/fila.FIM").Trim()
 function Get-Uteis{ @(Get-ChildItem "$b/pr34","$b/pr35" -Filter *.jsonl -File -ErrorAction SilentlyContinue | ForEach-Object BaseName) }
 function Get-Fora{ @(Get-ChildItem "$b/pr34/descartados","$b/pr35/descartados" -Filter *.carga.json -ErrorAction SilentlyContinue | ForEach-Object { (Get-Content $_ -Raw | ConvertFrom-Json).motivo }) }
@@ -70,9 +86,25 @@ switch($Caso){
  'corte-retomada'{ Confirm-Que ($u1.Count -eq 1 -and $f1.Count -eq 1 -and $f1[0] -eq 'LIMITE' -and $fim1 -match 'PARCIAL') 'corte no meio do bloco 2'
    $h=(Get-FileHash "$b/pr34/pr34-canhoes-198-01.jsonl").Hash; Invoke-FilaTeste 300; $u2=@(Get-Uteis)
    Confirm-Que ($u2.Count -eq 2 -and [IO.File]::ReadAllText("$b/fila.FIM") -like 'OK*' -and (Get-FileHash "$b/pr34/pr34-canhoes-198-01.jsonl").Hash -eq $h) 'a retomada pula o bloco 1 e refaz o 2' }
+ 'linha-truncada' { Confirm-Que ($u1.Count -eq 2 -and $f1.Count -eq 1 -and $f1[0] -match 'linha 5 do jsonl truncada' -and $fim1 -like 'OK*' -and @(Get-ChildItem "$b/pr34/descartados" -Filter *.jsonl).Count -eq 1) 'descartado com motivo, parcial arquivado e refeito' }
+ 'truncada-corte' { Confirm-Que ($u1.Count -eq 0 -and $f1.Count -eq 1 -and $f1[0] -eq 'LIMITE' -and $fim1 -match 'PARCIAL' -and @(Get-ChildItem "$b/pr34/descartados" -Filter *.jsonl).Count -eq 1) 'corte com linha truncada vira LIMITE'
+   Invoke-FilaTeste 300; Confirm-Que (@(Get-Uteis).Count -eq 2 -and [IO.File]::ReadAllText("$b/fila.FIM") -like 'OK*') 'retomada depois do corte' }
+ 'hora-invalida' { Confirm-Que ($u1.Count -eq 2 -and $f1.Count -eq 1 -and $f1[0] -like 'ERRO: hora ou fimMedida inválida*' -and $fim1 -like 'OK*') 'hora inválida vira descarte e é refeita' }
+ 'motivo-sobrando' { Confirm-Que ($u1.Count -eq 2 -and $f1.Count -eq 0 -and $fim1 -like 'OK*' -and @(Get-Content "$b/t33.jsonl"|ConvertFrom-Json|Where-Object tipo -eq rodada).Count -eq 2) 'o motivo velho não pode descartar o bloco 1' }
+ 'morte-do-pwsh' { Confirm-Que ($fim1 -match '^morto com [1-9]\d* node; vivos depois: 0$' -and $u1.Count -eq 1) 'nada vivo depois da morte'
+   Invoke-FilaTeste 300; Confirm-Que (@(Get-Uteis).Count -eq 2 -and [IO.File]::ReadAllText("$b/fila.FIM") -like 'OK*') 'retomada depois da morte' }
+ 'pr33-falha' { $l=@(Get-Content "$b/t33.jsonl"|ConvertFrom-Json); $q=@($l|Where-Object tipo -eq falha); $dd=@($l|Where-Object tipo -eq descartada)
+   Confirm-Que ($q.Count -eq 3 -and @($l|Where-Object tipo -eq rodada).Count -eq 2) '3 falhas e 2 rodadas úteis'
+   Confirm-Que ($dd.Count -eq 1 -and $dd[0].motivo -like 'carga acima do limite ao repetir a tomada 2*') 'carga na repetição descarta a rodada'
+   for($n=0;$n -lt $l.Count;$n++){ if($l[$n].tipo -eq 'falha'){ $prox=$l[($n+1)..($l.Count-1)]|Where-Object tipo -eq tomada|Select-Object -First 1; Confirm-Que ($prox.hora.ToUniversalTime() -gt $l[$n].hora.ToUniversalTime()) 'a carga da repetição é lida depois da falha' } } }
  'pr33' { $l=@(Get-Content "$b/t33.jsonl" | ConvertFrom-Json); Confirm-Que (@($l|Where-Object tipo -eq rodada).Count -eq 2 -and @($l|Where-Object tipo -eq descartada).Count -eq 1) 'PR 33: 1 descarte e 2 rodadas úteis'
    $n=$l.Count; Invoke-FilaTeste 300; Confirm-Que (@(Get-Content "$b/t33.jsonl").Count -eq $n) 'PR 33: retomada não repete rodada útil'
-   $a=(& node "$b/analisar.mjs" "$b/t33.jsonl" 2>&1) -join "`n"; Confirm-Que ($LASTEXITCODE -eq 0 -and $a -match '2 rodadas úteis') 'PR 33: análise' }
+   $a=(& node "$b/analisar.mjs" "$b/t33.jsonl" 2>&1) -join "`n"; Confirm-Que ($LASTEXITCODE -eq 0 -and $a -match '2 rodadas úteis') 'PR 33: análise'
+   # Linha final truncada: corta o registro da rodada 2 no meio; a retomada avisa, refaz só a rodada 2 e não mexe no que já estava lá
+   $txt=[IO.File]::ReadAllText("$b/t33.jsonl").TrimEnd(); $txt=$txt.Substring(0,$txt.Length-12); [IO.File]::WriteAllText("$b/t33.jsonl",$txt); Remove-Item "$estado/cenario.json"; [IO.File]::WriteAllText("$estado/cenario.json",'{}')
+   Invoke-FilaTeste 300; $novo=[IO.File]::ReadAllText("$b/t33.jsonl"); Confirm-Que ([IO.File]::ReadAllText("$b/fila.FIM") -like 'OK*' -and $novo.StartsWith($txt+"`n{`"tipo`":`"truncada`"")) 'PR 33: retomada com linha truncada'
+   $a=(& node "$b/analisar.mjs" "$b/t33.jsonl" 2>&1) -join "`n"; Confirm-Que ($LASTEXITCODE -eq 0 -and $a -match 'truncada, ignorada' -and $a -match '2 rodadas úteis') 'PR 33: análise com linha truncada'
+   $antes=$novo; Invoke-FilaTeste 300; Confirm-Que ([IO.File]::ReadAllText("$b/t33.jsonl") -eq $antes) 'PR 33: segunda retomada não muda nada' }
 }
 $commits=[int](& git -C $clone rev-list --count 'origin/aud/ima-1bloco..HEAD'); Confirm-Que ($commits -ge 1) 'commit por série'
 "$(if($falhas){'FALHOU'}else{'PASSOU'}) $Caso | úteis: $($u1.Count) | descartes: $($f1 -join ' ; ') | commits no clone: $commits$(if($falhas){" | falta: $($falhas -join ' ; ')"})"

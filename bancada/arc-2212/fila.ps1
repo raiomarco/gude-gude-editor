@@ -23,7 +23,8 @@ if($Iniciar){
  "PID=$($r.ProcessId)"; exit
 }
 $p=Get-Process -Id $PID; $p.PriorityClass='BelowNormal'; $p.ProcessorAffinity=[intptr]0xffffff
-# Cada filho roda num Job Object próprio: prioridade baixa, 24 dos 32 processadores, CPU somada e encerramento da árvore inteira
+# Cada filho roda num Job Object próprio: prioridade baixa, 24 dos 32 processadores, CPU somada e encerramento da árvore
+# inteira, inclusive se este pwsh morrer (KILL_ON_JOB_CLOSE: só ele tem o handle)
 Add-Type @'
 using System;
 using System.ComponentModel;
@@ -40,7 +41,7 @@ public static class ArcFila {
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool TerminateJobObject(IntPtr h,uint c);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool CloseHandle(IntPtr h);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool GetSystemTimes(out long idle,out long kernel,out long user);
- public static IntPtr Criar(){ var h=CreateJobObject(IntPtr.Zero,null); if(h==IntPtr.Zero) throw new Win32Exception(); var i=new Extended(); i.basic.Flags=0x30; i.basic.Priority=0x4000; i.basic.Affinity=(UIntPtr)0xffffff; if(!SetInformationJobObject(h,9,ref i,(uint)Marshal.SizeOf<Extended>())) throw new Win32Exception(); return h; }
+ public static IntPtr Criar(){ var h=CreateJobObject(IntPtr.Zero,null); if(h==IntPtr.Zero) throw new Win32Exception(); var i=new Extended(); i.basic.Flags=0x2030; i.basic.Priority=0x4000; i.basic.Affinity=(UIntPtr)0xffffff; if(!SetInformationJobObject(h,9,ref i,(uint)Marshal.SizeOf<Extended>())) throw new Win32Exception(); return h; }
  public static void Por(IntPtr h,IntPtr p){ if(!AssignProcessToJobObject(h,p)) throw new Win32Exception(); }
  // {tudo, uso, uso deste job}, em unidades de 100 ns
  public static long[] Cpu(IntPtr h){ long i,k,u; Conta c; if(!GetSystemTimes(out i,out k,out u)) throw new Win32Exception(); if(!QueryInformationJobObject(h,1,out c,(uint)Marshal.SizeOf<Conta>(),IntPtr.Zero)) throw new Win32Exception(); return new long[]{k+u,k+u-i,c.User+c.Kernel}; }
@@ -51,6 +52,7 @@ public static class ArcFila {
 function Write-Linha([string]$Texto){ [Console]::Out.WriteLine("$([DateTimeOffset]::Now.ToString('o')) $Texto") }
 # Roda um filho até acabar ou até o limite; devolve código (-1 = cortado pelo limite) e as amostras de CPU, uma por segundo
 function Invoke-Filho([string]$Exe,[string[]]$Lista,[DateTimeOffset]$Limite,[string]$Registro){
+ if($env:ARC_MOTIVO -and (Test-Path -LiteralPath $env:ARC_MOTIVO)){Remove-Item -LiteralPath $env:ARC_MOTIVO}   # (sobra de outro filho)
  $i=[Diagnostics.ProcessStartInfo]::new((Get-Command $Exe).Source); $i.UseShellExecute=$false; $i.CreateNoWindow=$true; $i.WorkingDirectory=$raiz
  $i.RedirectStandardOutput=$true; $i.RedirectStandardError=$true
  foreach($x in $Lista){[void]$i.ArgumentList.Add($x)}
@@ -89,7 +91,7 @@ function Save-Marco([string]$Texto){
  & git commit -q -m $Texto -m 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>' -- bancada/arc-2212
  if($LASTEXITCODE -ne 0){[Console]::Error.WriteLine("Commit falhou: $Texto")}
 }
-function Get-Instante($Valor){ return [DateTimeOffset]::new(([datetime]$Valor).ToUniversalTime()).ToUnixTimeMilliseconds() }
+function Get-Instante($Valor){ if($Valor -isnot [datetime]){throw "instante inválido: $Valor"}; return [DateTimeOffset]::new(([datetime]$Valor).ToUniversalTime()).ToUnixTimeMilliseconds() }
 
 # Uma unidade: bloco de 4 tomadas (bloco.mjs) ou trio A/B/A' com o roteiro antigo, sem alterá-lo. Vale se: carga dentro do limite antes de cada tomada, CPU de
 # terceiros até 20% durante cada tomada, nenhuma espera da régua no meio e régua limpa logo depois.
@@ -103,15 +105,19 @@ function Invoke-Unidade($S,[int]$Numero,[DateTimeOffset]$Limite){
   $marca=[DateTime]::Now.ToString('yyyyMMdd-HHmmss'); $parcial=Join-Path $env:TEMP "$nome-$marca.jsonl"; $reg=Join-Path $env:TEMP $nome
   $lista=if($S.tipo -eq 'trio'){@("$antigo/pr34/medir.mjs",$parcial,'1')}else{@("$dir/bloco.mjs",$S.pr,$parcial,"$Numero",$S.base,$S.candidata,$S.pista)}
   $r=Invoke-Filho 'node' $lista $Limite $reg
-  $motivo=$null; $linhas=@(); $tomadas=@(); $cpu=@()
-  if(Test-Path -LiteralPath $parcial){$linhas=@(Get-Content -LiteralPath $parcial | Where-Object {$_} | ForEach-Object {$_|ConvertFrom-Json}); $tomadas=@($linhas | Where-Object tipo -eq 'tomada')}
+  $motivo=$null; $tomadas=@(); $cpu=@(); $invalida=0
+  if(Test-Path -LiteralPath $parcial){$n=0; $tomadas=@(foreach($l in Get-Content -LiteralPath $parcial){$n++; if($l){try{$x=$l|ConvertFrom-Json -ErrorAction Stop; if($x.tipo -eq 'tomada'){$x}}catch{if(-not $invalida){$invalida=$n}}}})}
   if($r.Codigo -eq -1){$motivo='LIMITE'}
   elseif(Test-Path -LiteralPath $env:ARC_MOTIVO){$motivo='JOGO'; Remove-Item -LiteralPath $env:ARC_MOTIVO}
   elseif($r.Codigo -ne 0){$motivo="ERRO: node terminou com código $($r.Codigo)"}
+  elseif($invalida){$motivo="ERRO: linha $invalida do jsonl truncada ou inválida"}
   else {
    if($S.tipo -eq 'trio'){& node "$antigo/validar-unidade.mjs" pr34 $parcial "$Numero" --ensaio 2>> "$reg.err.log"}else{& node "$dir/unidade.mjs" validar $parcial "$Numero" 2>> "$reg.err.log"}
    if($LASTEXITCODE -ne 0){$motivo='ERRO: validação da unidade'}
-   $cpu=@($tomadas | ForEach-Object { Measure-Terceiros $r.Amostras (Get-Instante $_.hora) (Get-Instante $_.fimMedida) })
+   if(-not $motivo){
+    try{ $cpu=@(foreach($x in $tomadas){ $de=Get-Instante $x.hora; $ate=Get-Instante $x.fimMedida; if($ate -lt $de){throw 'fimMedida antes de hora'}; Measure-Terceiros $r.Amostras $de $ate }) }
+    catch{ $motivo="ERRO: hora ou fimMedida inválida ($_)" }
+   }
    if(-not $motivo){
     for($k=0;$k -lt $tomadas.Count;$k++){
      if($tomadas[$k].cpuTotalPct -gt 20 -or $tomadas[$k].vmmemWSLNucleos -gt 1){$motivo="carga antes da tomada $($k+1)";break}
@@ -153,7 +159,7 @@ try {
  $env:ARC_ENSAIO='0'
  if((& git branch --show-current) -ne 'aud/ima-1bloco'){throw 'A branch ativa precisa ser aud/ima-1bloco.'}
  foreach($x in 'd0b95eca','500eea6','36beffbc','2f7e1a8'){& git cat-file -e "$x^{commit}"; if($LASTEXITCODE -ne 0){throw "Commit ausente: $x"}}
- foreach($x in $env:PLAYWRIGHT_CORE,$env:CHROMIUM,"$dir/medir-1bloco.mjs","$dir/bloco.mjs","$dir/unidade.mjs","$antigo/pr34/medir.mjs","$antigo/pr35/pagina.mjs","$antigo/validar-unidade.mjs","$antigo/m139/ambiente.ps1"){if(-not (Test-Path -LiteralPath $x)){throw "Arquivo ausente: $x"}}
+ foreach($x in $env:PLAYWRIGHT_CORE,$env:CHROMIUM,"$dir/medir-1bloco.mjs","$dir/serie.mjs","$dir/bloco.mjs","$dir/unidade.mjs","$antigo/pr34/medir.mjs","$antigo/pr35/pagina.mjs","$antigo/validar-unidade.mjs","$antigo/m139/ambiente.ps1"){if(-not (Test-Path -LiteralPath $x)){throw "Arquivo ausente: $x"}}
  if($Verificar){
   foreach($s in $fila){Write-Linha "plano: $($s.tipo) $($s.serie) $(if($s.plano){"$($s.plano.rodadas) rodadas de $(@($s.plano.lados).Count) lados"}else{"$($s.tipo)s $($s.unidades -join ',')"})"}
   # (filho leve, que abre um neto: confere saída, soma de CPU, retorno e encerramento da árvore)

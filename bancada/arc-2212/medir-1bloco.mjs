@@ -14,6 +14,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { prepararCaso, tomadaCurta } from "./caso.mjs";
+import { abrirParaContinuar } from "./serie.mjs";
 
 const [saida, sementeArg, rodadasArg, casoArg, ...ladosArg] = process.argv.slice(2);
 if (ladosArg.length < 2) { console.error("Uso: node medir-1bloco.mjs <saida> <semente> <rodadas> <pista:blocos:encaixe> <lado=ref>..."); process.exit(2); }
@@ -40,8 +41,9 @@ while (ordens.length < rodadas) {
 
 // ---------- O que já foi medido ----------
 const feitas = new Map();
-if (existsSync(saida)) for (const l of readFileSync(saida, "utf8").split("\n").filter(Boolean)) {
-  const r = JSON.parse(l);
+let temPlano = false;
+for (const r of abrirParaContinuar(saida)) {
+  if (r.tipo === "plano") temPlano = true;
   if (r.tipo === "plano" && (r.semente !== semente || r.caso !== casoArg || (r.portao || "natural") !== portaoForcado || JSON.stringify(r.lados) !== JSON.stringify(lados))) throw new Error("O arquivo é de outro plano.");
   if (r.tipo === "tomada") feitas.set(r.rodada, { ...feitas.get(r.rodada), ultima: r.tentativa });
   if (r.tipo === "rodada") feitas.set(r.rodada, { ...feitas.get(r.rodada), ok: true });
@@ -157,7 +159,9 @@ const lerCpu = () => cpus().reduce((s, c) => { const t = c.times; return { uso: 
 const cpuDoChrome = async (cdp) => (await cdp.send("SystemInfo.getProcessInfo")).processInfo.reduce((s, p) => s + p.cpuTime * 1000, 0);
 
 async function tomada(lado, amb) {
+  let esperaRepeticao = 0;   // (a maior espera entre repetições: uma releitura limpa não apaga a carga que passou antes dela)
   for (let falha = 1; ; falha++) {
+    if (falha > 1) { amb = await ambiente(); esperaRepeticao = Math.max(esperaRepeticao, amb.esperaMs); }   // (a leitura de antes da falha já não vale)
     const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM, args: ["--disable-background-timer-throttling", "--disable-renderer-backgrounding"] });
     try {
       const cdp = await browser.newBrowserCDPSession(), { gpu } = await cdp.send("SystemInfo.getInfo");
@@ -177,7 +181,7 @@ async function tomada(lado, amb) {
       const inicio = new Date().toISOString(), c0 = lerCpu(), b0 = await cpuDoChrome(cdp);
       const frio = await tomadaCurta(page, 3, 2), curta = await tomadaCurta(page, 25, 4), longa = await faseLonga(page);
       const c1 = lerCpu(), b1 = await cpuDoChrome(cdp), cpuOutrosDurante = +((100 * (c1.uso - c0.uso - (b1 - b0))) / (c1.tudo - c0.tudo)).toFixed(2);
-      return { ...amb, cpuOutrosDurante, inicio, fim: new Date().toISOString(), renderer: gpu.auxAttributes?.glRenderer, canvas: gpu.featureStatus?.["2d_canvas"], versao: browser.version(),
+      return { ...amb, esperaRepeticao, cpuOutrosDurante, inicio, fim: new Date().toISOString(), renderer: gpu.auxAttributes?.glRenderer, canvas: gpu.featureStatus?.["2d_canvas"], versao: browser.version(),
         curta: { msIma: curta.msIma, msQuadro: curta.msQuadro, frio: compacto(frio.quadros), quadros: compacto(curta.quadros) },
         longa: { aquecimento: longa.aquecimento, estavel: longa.estavel, isolada: longa.isolada, quadros: compacto(longa.quadros) } };
     } catch (e) {
@@ -188,7 +192,7 @@ async function tomada(lado, amb) {
 }
 
 try {
-  if (!existsSync(saida)) gravar({ tipo: "plano", semente, rodadas, caso: casoArg, portao: portaoForcado, lados, ordens, longa: LONGA, hora: new Date().toISOString() });
+  if (!temPlano) gravar({ tipo: "plano", semente, rodadas, caso: casoArg, portao: portaoForcado, lados, ordens, longa: LONGA, hora: new Date().toISOString() });
   let amb = null;
   for (let r = 1; r <= rodadas; r++) {
     if (feitas.get(r)?.ok) continue;
@@ -202,6 +206,7 @@ try {
         // (a leitura depois da tomada vale como a de antes da próxima)
         amb = await ambiente();
         if (m.cpuOutrosDurante > 20) motivo = `CPU de terceiros durante a tomada: ${m.cpuOutrosDurante}%`;
+        else if (pos > 0 && passou({ esperaMs: m.esperaRepeticao })) motivo = `carga acima do limite ao repetir a tomada ${pos + 1} (a régua esperou ${Math.round(m.esperaRepeticao / 1000)} s)`;
         else if (passou(amb)) motivo = `carga acima do limite depois da tomada (a régua esperou ${Math.round(amb.esperaMs / 1000)} s; o normal é 10)`;
       }
       const hora = new Date().toISOString();

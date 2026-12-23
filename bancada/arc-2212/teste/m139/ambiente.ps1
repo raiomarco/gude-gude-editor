@@ -6,4 +6,4 @@ if([DateTimeOffset]::Now -ge [DateTimeOffset]::Parse($env:ARC_FIM_JANELA)){throw
 $x=$c.regua."$n"
 if($x.jogo){[IO.File]::WriteAllText($env:ARC_MOTIVO,'JOGO_DETECTADO'); throw 'JOGO_DETECTADO'}
 if($x.espera){Start-Sleep $x.espera}
-@{hora=(Get-Date).ToString('o');cpuTotalPct=14.5;cpuOutrosPct=14;vmmemWSLNucleos=0.2;limiteCpuPct=20} | ConvertTo-Json -Compress
+@{hora=$(if($x.hora){$x.hora}else{(Get-Date).ToString('o')});cpuTotalPct=14.5;cpuOutrosPct=14;vmmemWSLNucleos=0.2;limiteCpuPct=20} | ConvertTo-Json -Compress

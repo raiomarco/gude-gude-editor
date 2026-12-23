@@ -1,5 +1,5 @@
 // Chrome falso para o teste da fila: não abre nada; responde a cada evaluate pelo formato do argumento e segue o cenário.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, truncateSync, writeFileSync } from "node:fs";
 const dir = process.env.ARC_TESTE_DIR, dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 function acao() {
   const arq = `${dir}/tomada.n`, n = 1 + (existsSync(arq) ? Number(readFileSync(arq, "utf8")) : 0);
@@ -9,16 +9,20 @@ function acao() {
 const quadro = () => ({ total: 30 + Math.random(), evento: 1, ima: 0.2, montagem: 20, setas: 1, desenho: 8, reanalises: 1, portao: true, msAntes: 3, msEncontros: 3 });
 export const chromium = { async launch() {
   const a = acao(); let feito = false;
+  const cortar = () => { const arq = process.argv[3]; truncateSync(arq, statSync(arq).size - 25); };   // (saída do bloco.mjs)
+  if (a.truncaNoFim) process.on("exit", cortar);
+  if (a.sobraMotivo) process.on("exit", () => writeFileSync(process.env.ARC_MOTIVO, "JOGO_DETECTADO"));
   const agir = async () => {
     if (feito) return; feito = true;
     if (a.erro) throw new Error("tomada simulada com erro");
+    if (a.truncaJa) cortar();
     if (a.trava) await dormir(120000);
     if (a.carga) { const de = Date.now(); await dormir(2500); writeFileSync(`${dir}/carga.json`, JSON.stringify({ de, ate: Date.now() })); }
   };
   let rota = null;
   // (busca de verdade o que a página pediria: confere que cada versão é servida, com a sonda no fim)
   const pegar = async (url) => {
-    if (!rota) { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} em ${url}`); return r.text(); }
+    if (!rota) { const r = await fetch(url, { headers: { connection: "close" } }); if (!r.ok) throw new Error(`${r.status} em ${url}`); return r.text(); }
     let corpo = null; await rota({ request: () => ({ url: () => url }), abort() {}, fulfill: (x) => { corpo = x.body; } });
     if (!corpo) throw new Error(`rota recusou ${url}`); return corpo;
   };

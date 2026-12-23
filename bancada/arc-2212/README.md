@@ -21,10 +21,20 @@ Roda em ordem, num processo criado pelo WMI (fora da árvore do T3), o que está
 Resumo dos PRs 34 e 35: `node bancada/arc-2212/unidade.mjs resumir`
 
 Teste sem Chrome (régua e navegador falsos, em clones temporários): `pwsh -NoProfile -File bancada/arc-2212/teste/testar.ps1`
+Teste da análise, com a conta feita à mão: `node bancada/arc-2212/teste/analise.mjs`
+
+Se o `pwsh` da fila morrer, o que ele abriu morre junto e basta repetir o comando. O parcial da unidade em curso fica em `%TEMP%\gude-ima1-chrome`, fora de `descartados/`.
 
 Só o PR 33, sem a fila: `pwsh -NoProfile -File bancada/arc-2212/rodar.ps1 -Plano bancada/arc-2212/bateria-plano.json -Iniciar -Minutos 90`. Não rode os dois ao mesmo tempo.
 
 Análise do PR 33: `node bancada/arc-2212/analisar.mjs bancada/arc-2212/<serie>.jsonl --bruto`
+
+Regras da análise do PR 33, fixadas em 22/12/2026, antes de haver dado:
+
+- **Resultado principal:** a média dos 4 quadros da curta, na `tudo-caro-1-sem`, no recorte (a), com todas as rodadas úteis e sem filtrar o portão. Com menos de 10 rodadas, sem veredito.
+- **Para explicar:** (b) só rodadas com o portão fechado em todos os quadros medidos de todos os lados e (c) só com ele aberto. Rodada mista só entra em (a).
+- Os 2 quadros de aquecimento não filtram nada; o estado deles sai à parte.
+- Só o `ensaio.jsonl` é aceito sem registro de rodada validada.
 
 ## Duração
 
