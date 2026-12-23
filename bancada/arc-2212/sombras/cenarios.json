@@ -1,6 +1,6 @@
-[{"serie":"1-software-1x-cima4","motor":"software","cpu":1,"pista":"cima4","blocos":6},
- {"serie":"2-software-1x-tudo-caro","motor":"software","cpu":1,"pista":"tudo-caro","blocos":6},
- {"serie":"3-placa-1x-cima4","motor":"placa","cpu":1,"pista":"cima4","blocos":6},
+[{"serie":"2-software-1x-tudo-caro","motor":"software","cpu":1,"pista":"tudo-caro","blocos":6},
  {"serie":"4-placa-1x-tudo-caro","motor":"placa","cpu":1,"pista":"tudo-caro","blocos":6},
- {"serie":"5-software-4x-cima4","motor":"software","cpu":4,"pista":"cima4","blocos":6},
- {"serie":"6-software-4x-tudo-caro","motor":"software","cpu":4,"pista":"tudo-caro","blocos":6}]
+ {"serie":"6-software-4x-tudo-caro","motor":"software","cpu":4,"pista":"tudo-caro","blocos":6},
+ {"serie":"1-software-1x-cima4","motor":"software","cpu":1,"pista":"cima4","blocos":6},
+ {"serie":"3-placa-1x-cima4","motor":"placa","cpu":1,"pista":"cima4","blocos":6},
+ {"serie":"5-software-4x-cima4","motor":"software","cpu":4,"pista":"cima4","blocos":6}]

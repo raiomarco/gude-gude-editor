@@ -32,7 +32,7 @@ function resumir(dir) {
   for (const c of JSON.parse(readFileSync(path.join(dir, "cenarios.json"), "utf8"))) {
     const pasta = path.join(dir, "blocos"), arqs = existsSync(pasta) ? readdirSync(pasta).filter((a) => a.startsWith(`${c.serie}-`) && /-\d\d\.jsonl$/.test(a)) : [];
     const blocos = arqs.map((a) => { const l = ler(path.join(pasta, a)); validar(l, l.at(-1).bloco); return l; }), t = blocos.flat().filter((l) => l.tipo === "tomada");
-    console.log(`\n${c.serie}: ${blocos.length} de ${c.blocos} blocos úteis${t.length ? `; ${[...new Set(t.map((x) => x.renderer))].join(" + ")}; Chrome ${[...new Set(t.map((x) => x.chrome))].join(" + ")}; ${t[0].pedras} pedras` : ""}`);
+    console.log(`\n${c.serie}${c.pista === "cima4" ? " [só teste do desenho: não cabe no campo do editor]" : " [decide a F121]"}: ${blocos.length} de ${c.blocos} blocos úteis${t.length ? `; ${[...new Set(t.map((x) => x.renderer))].join(" + ")}; Chrome ${[...new Set(t.map((x) => x.chrome))].join(" + ")}; ${t[0].pedras} pedras` : ""}`);
     if (!blocos.length) continue;
     console.log(["medida", "A_ms", "B_ms", "ganho_med_%", "min", "max", "favor", "ruido_A_med_%", "ruido_B_med_%"].join("\t"));
     const contas = blocos.map((l) => l.at(-1).contas);
