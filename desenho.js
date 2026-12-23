@@ -573,6 +573,7 @@ function texturaDoCenario(tipo) {
 // (02/12) A textura não muda quando troca a pista ou abre o Teste de novo.
 // Só os padrões pertencem ao canvas da tela.
 const TEXTURAS_DO_PISO = new Map(), TEXTURAS_DO_TEMA = new Map(), TEXTURAS_DO_CENARIO = new Map();
+const LIMITE_DE_TEMAS = 2;
 function prepararTexturas(d, v) {
   if (!TEXTURAS_DO_PISO.has(v.chao)) TEXTURAS_DO_PISO.set(v.chao, textura(v.chao));
   d.texturaDoChao = TEXTURAS_DO_PISO.get(v.chao);
@@ -581,10 +582,12 @@ function prepararTexturas(d, v) {
     d.manchasDoChao = null;
     return;
   }
-  if (!TEXTURAS_DO_TEMA.has(v.tema)) TEXTURAS_DO_TEMA.set(v.tema, {
-    base: texturaDoChaoDoTema(v.tema), manchas: manchasDoChaoDoTema(v.tema),
-  });
-  const { base, manchas } = TEXTURAS_DO_TEMA.get(v.tema);
+  const doTema = TEXTURAS_DO_TEMA.get(v.tema) || { base: texturaDoChaoDoTema(v.tema), manchas: manchasDoChaoDoTema(v.tema) };
+  // Ficam só os dois últimos temas usados. O que sai não é zerado: um desenho
+  // aberto ainda pode usar a textura, e ela vai embora junto com ele.
+  TEXTURAS_DO_TEMA.delete(v.tema); TEXTURAS_DO_TEMA.set(v.tema, doTema);
+  if (TEXTURAS_DO_TEMA.size > LIMITE_DE_TEMAS) TEXTURAS_DO_TEMA.delete(TEXTURAS_DO_TEMA.keys().next().value);
+  const { base, manchas } = doTema;
   if (!base && !TEXTURAS_DO_CENARIO.has(v.cenario)) TEXTURAS_DO_CENARIO.set(v.cenario, texturaDoCenario(v.cenario));
   d.texturaDoCenario = base || TEXTURAS_DO_CENARIO.get(v.cenario);
   d.manchasDoChao = manchas;
