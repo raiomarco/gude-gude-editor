@@ -93,7 +93,9 @@ node bancada/f148/imagem-temas.mjs $A/pr-desenho-cache $A/desenho-cache gpu 2
 node bancada/f148/imagem-temas.mjs $A/pr-desenho-cache $A/M-temas-zera software 1    # tem de sair diferente de 0
 ```
 
-33 imagens por lado, `diferentes:0` e `distintas` de pelo menos 16. Estimativa, sem medida: 1 a 2 min cada (2 lados × 33 fotos × 60 quadros). Precisa de `PLAYWRIGHT_CORE` e do Chrome, como na F142.
+**Refeita em 23/12, 15h55:** com 33 fotos, o `M-temas-zera` passava (o padrão copia a textura no primeiro uso). A 34ª foto usa outro canvas; nela o `M-temas-zera` lança InvalidStateError, e o `M-temas-trocado` (textura do tema mais antigo) muda 26 fotos. A candidata: 34 iguais.
+
+34 imagens por lado, `diferentes:0` e `distintas` de pelo menos 16. Estimativa, sem medida: 1 a 2 min cada (2 lados × 33 fotos × 60 quadros). Precisa de `PLAYWRIGHT_CORE` e do Chrome, como na F142.
 À mão, falta ver a perda do canvas com o 3D aberto: a tela tem de voltar igual.
 
 **Duração total:** uns 20 min com 4 vagas, sem o navegador. É conta minha a partir dos tempos da F142, não medida.

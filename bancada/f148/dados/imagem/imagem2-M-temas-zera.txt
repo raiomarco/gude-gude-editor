@@ -1,0 +1,14 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: InvalidStateError: Failed to execute 'createPattern' on 'CanvasRenderingContext2D': The image argument is a canvas element with a width or height of 0.
+    at Module.desenharQuadro (http://127.0.0.1:37739/depois/desenho.js:863:99)
+    at foto (eval at evaluate (:370:30), <anonymous>:9:40)
+    at eval (eval at evaluate (:370:30), <anonymous>:22:58)
+    at async <anonymous>:381:23
+    at /tmp/gude-f148-wt/bancada/f148/imagem-temas.mjs:9:24 {
+  log: []
+}
+
+Node.js v26.15.0
