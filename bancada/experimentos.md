@@ -600,3 +600,7 @@ F109b (codex-hub gpt-6.3-astra até 43/48 séries; fechamento claudeAgent sonnet
     - **F147** (`v297/montagem-guardada`: 45f331a9 penúltima montagem, 746fbffd nome e tema fora da chave; `aud/f147` 310b0e74). Um conflito de uma linha com a F144, resolução escrita.
     - **F148** (`aud/f148-*`, seis commits; roteiros em `aud/f148` 64367b75, consertados pela liderança). Limite de dois temas nas texturas.
     - **Fato:** a Maratona (37.399 × 51.950 px) não passa pelo Testar do editor público (limite 32.000); medida de Testar nela só vale fora dele.
+220. (23/12 15h20) **F143b escrita; nada provado** (claude-opus-5-6). `v297/grade-folga`: 7f104c5c (E, a grade só enche na folga do navegador) e 8cb63297 (D, confirma a célula quando a primeira bolinha chega), +36/−22 sobre 3d067854. Provas e quatro erros plantados em `aud/f143b` 34b482d7. Liderança leu o diff: sem achado.
+    - **Regra do Início corrigida:** o maior intervalo conta desde o clique, porque a trava da `pr/grade-adiada` vem antes de Largar.
+    - **Arc, 24/12:** a janela acaba às **04h00**. Usar `-Exclusiva -Ate 04:00`; o `05:00` do `RODAR.md` é só exemplo. F143b pede 61 min; na falta de tempo, cortar o T4.
+    - **Fase 2 em Node** (F143b, F147, F146): brief em `~/liderancas/gude/briefs/fase2-node.md`, à espera de vaga longa.
