@@ -59,14 +59,14 @@ node bancada/f148/texturas.mjs $A/v297 $A/pr-desenho-cache        # idem: guarda
 
 Um que saia 0 é defeito da prova.
 
-## 3. Memória (um processo por vez, 4 árvores × 2 pistas × 3 repetições)
+## 3. Memória (4 processos por vez, 4 árvores × 2 pistas × 3 repetições)
 
 ```bash
-for k in 1 2 3; do for a in v297 mem-preparar mem-preparar-reuso mem-preparar-reuso-fina; do node --expose-gc bancada/f148/memoria.mjs $A/$a tudo-caro; done; done | tee $S/memoria-tudo-caro.jsonl
-for k in 1 2 3; do for a in v297 mem-preparar mem-preparar-reuso mem-preparar-reuso-fina; do node --expose-gc bancada/f148/memoria.mjs $A/$a cima4; done; done | tee $S/memoria-maratona.jsonl
+for k in 1 2 3; do printf '%s\n' v297 mem-preparar mem-preparar-reuso mem-preparar-reuso-fina; done | xargs -P4 -I{} node --expose-gc bancada/f148/memoria.mjs $A/{} tudo-caro | tee $S/memoria-tudo-caro.jsonl
+for k in 1 2 3; do printf '%s\n' v297 mem-preparar mem-preparar-reuso mem-preparar-reuso-fina; done | xargs -P4 -I{} node --expose-gc bancada/f148/memoria.mjs $A/{} cima4 | tee $S/memoria-maratona.jsonl
 ```
 
-Cada linha: MiB a mais que o editor aquecido, em `aberta`, `testando`, `voltou`, `editou`, `saiu` e `abriuOutra`. `reaproveitou` tem de ser `true` nas árvores com `reuso` e `false` nas outras. Estimativa: 10 s por processo, 2 min por pista; se passar disso, separe por `k`.
+Cada linha: MiB a mais que o editor aquecido, em `aberta`, `testando`, `voltou`, `editou`, `saiu` e `abriuOutra`. `reaproveitou` tem de ser `true` nas árvores com `reuso` e `false` nas outras. Estimativa: 10 s por processo, uns 30 s por pista. É heap depois do GC, não tempo: rodar em paralelo não muda o número. Confira que saíram 12 linhas por pista.
 Não há reprovação: é medida. **Decisão da liderança:** o que `voltou` e `saiu` têm a mais em `mem-preparar-reuso` é o que o corpo do `reuso-editor` precisa dizer.
 
 - **A Maratona não passa pelo Testar do editor público**: tem 37.399 × 51.950 px, e o limite é 32.000. A medida dela usa um campo ampliado só na cópia temporária e não descreve um caso real. A Tudo Caro (200 peças) passa.
