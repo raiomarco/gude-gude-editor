@@ -1,0 +1,49 @@
+--- a/bancada/conferir.mjs
++++ b/bancada/conferir.mjs
+@@ -295,6 +295,10 @@
+   if (ref) {
+     const r = extra ? ref.casos[i] : ref.casos[`${id}/${n}`];
+     if (!r) throw new Error(`Caso ausente na referência: ${caso}`);
++    if (agenda && process.env.F143_SEM_CELULAS) {   // (F143: ver queda/estado.mjs)
++      if (r.isolamento) for (const e of Object.values(r.isolamento)) delete e.celulas;
++      if (process.env.F143_SEM_CELULAS === "tudo") for (const c of r.cortes) delete c.grades.celulas;
++    }
+     const primeira = r.resumos.findIndex((h, i) => h !== resumos[i]);
+     const contadoresDiferentes = Object.keys(uso).filter((k) => r.uso[k] !== uso[k]);
+     const camposDeProva = agenda ? ["blocosCaidos", "cortes", "desenho", "isolamento"] : sonda ? ["observacao"] : [];
+--- a/bancada/queda/estado.mjs
++++ b/bancada/queda/estado.mjs
+@@ -55,9 +55,13 @@
+   return base === undefined ? c.vazio : c.valores[base + (iy % lado) * lado + (ix % lado)];
+ }
+ 
+-export function estadoDasGrades(sim, sondas) {
++// F143: com a grade parcial, o conteúdo de `celulas` é diferente de propósito.
++// F143_SEM_CELULAS = "isolamento" ou "tudo" tira só esse campo da comparação.
++const SEM = process.env.F143_SEM_CELULAS;
++export function estadoDasGrades(sim, sondas, isolamento = false) {
+   const estado = {};
+   for (const [campo, pontos] of Object.entries(sondas)) {
++    if (campo === "celulas" && (SEM === "tudo" || (SEM === "isolamento" && isolamento))) continue;
+     estado[campo] = hash(pontos.map(([k, [x, y]]) => campo === "celulas"
+       ? valorDaCelula(sim.celulas, x, y) : sim[campo]?.get(k) ?? null));
+   }
+@@ -85,14 +89,14 @@
+   const sondas = prepararSondas(pista, F)(primeira);
+   const a = F.criarMundo(R, pista), b = F.criarMundo(R, pista);
+   try {
+-    const intacto = estadoDasGrades(a, sondas);
++    const intacto = estadoDasGrades(a, sondas, true);
+     derrubar(a, new Set([primeira]));
+-    const caido = estadoDasGrades(a, sondas);
++    const caido = estadoDasGrades(a, sondas, true);
+     assert.notEqual(caido.gradeDosPisos, intacto.gradeDosPisos, "O primeiro corte precisa tirar piso");
+-    assert.deepEqual(estadoDasGrades(b, sondas), intacto, "A queda vazou para uma simulação já aberta");
++    assert.deepEqual(estadoDasGrades(b, sondas, true), intacto, "A queda vazou para uma simulação já aberta");
+     const c = F.criarMundo(R, pista);
+     try {
+-      assert.deepEqual(estadoDasGrades(c, sondas), intacto, "A queda contaminou o preparo de uma simulação nova");
++      assert.deepEqual(estadoDasGrades(c, sondas, true), intacto, "A queda contaminou o preparo de uma simulação nova");
+     } finally {
+       F.liberar(c);
+     }

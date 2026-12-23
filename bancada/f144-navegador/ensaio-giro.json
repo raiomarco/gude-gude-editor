@@ -1,0 +1,3 @@
+{"lote":"ensaio-giro","desc":"funcionamento do lote do giro","minutos":2,"unidades":[
+{"nome":"ensaio-giro-1","tipo":"tempo","roteiro":"giro.mjs","tomadas":4,"args":["1","--ensaio"]}
+]}

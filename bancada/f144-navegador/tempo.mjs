@@ -9,7 +9,7 @@ import { BASE_DA_SONDA, REFS, abrir, arrastar, navegador, ps1, servir, sitio } f
 export const GIROS = ["VPC", "CPV", "PCV", "VCP", "CVP", "PVC"];
 export const ordemDoBloco = (n) => { const g = [...GIROS[(n - 1) % 6]]; return [...g.map((l) => l + 1), ...g.toReversed().map((l) => l + 2)]; };
 export const ACOES = ["soltar", "girar", "desfazer", "soltar grupo", "testar"];
-const SONDA = BASE_DA_SONDA + `(() => {
+export const SONDA = BASE_DA_SONDA + `(() => {
   const agora = S.relogio; let m = null, fim = null, lida = null;
   // (1 pixel por uma cópia: getImageData direto na tela pode fazer o Chrome largar o canvas acelerado)
   const lerPixel = (tela) => { lida ??= Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true }); lida.drawImage(tela, 0, 0, 1, 1, 0, 0, 1, 1); return lida.getImageData(0, 0, 1, 1).data[3]; };

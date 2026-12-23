@@ -11,7 +11,7 @@ export const REFS = { V: "d0b95eca", P: "d3f4d27f", C: "ba4cb599", Z: "ba4cb599"
 const git = (...a) => execFileSync("git", a, { maxBuffer: 64 * 1024 * 1024, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
 export const pistaDeEstresse = (id) => (id.startsWith("cima") ? null : JSON.parse(git("show", `42702a83:bancada/pistas-estresse/${id}.json`)));
 export const ps1 = (nome) => execFileSync("pwsh", ["-NoProfile", "-NonInteractive", "-File", fileURLToPath(new URL(`regua/${nome}`, import.meta.url)), "-Raiz", String(process.pid)], { encoding: "utf8", windowsHide: true, stdio: ["ignore", "pipe", "inherit"] });
-function trocar(s, de, para) { assert.equal(s.split(de).length - 1, 1, `sonda: "${de}" deveria aparecer 1x`); return s.replace(de, () => para); }
+export function trocar(s, de, para) { assert.equal(s.split(de).length - 1, 1, `sonda: "${de}" deveria aparecer 1x`); return s.replace(de, () => para); }
 // (as mesmas em todas as versões; S é o objeto que cada roteiro põe na página antes de tudo)
 const SONDA_DO_EDITOR = `
 {
@@ -55,11 +55,12 @@ function sondar(nome, s, lado) {
   return s;
 }
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".woff": "font/woff", ".svg": "image/svg+xml", ".png": "image/png" };
-export async function servir(lados, receber) {
+// (mais: outra sonda por cima, só do roteiro que pedir)
+export async function servir(lados, receber, mais = (nome, s) => s) {
   const arquivos = new Map();
   for (const lado of lados) for (const nome of git("ls-tree", "-r", "--full-tree", "--name-only", REFS[lado]).toString().split("\n").filter((n) => /\.(html|js|css|woff2?|svg|png)$/.test(n) && !n.startsWith("bancada/"))) {
     const corpo = git("show", `${REFS[lado]}:${nome}`);
-    arquivos.set(`${lado}/${nome}`, /^(editor|externo|blocos)\.js$/.test(nome) ? Buffer.from(sondar(nome, corpo.toString("utf8"), lado)) : corpo);
+    arquivos.set(`${lado}/${nome}`, /^(editor|externo|blocos)\.js$/.test(nome) ? Buffer.from(mais(nome, sondar(nome, corpo.toString("utf8"), lado), lado)) : corpo);
   }
   const s = createServer((req, res) => {
     const url = new URL(req.url, "http://x"), corpo = arquivos.get(decodeURIComponent(url.pathname).slice(1));

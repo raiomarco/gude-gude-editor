@@ -1,0 +1,19 @@
+{
+  "de": "2026-12-24T02:00:00-03:00",
+  "ate": "2026-12-24T04:00:00-03:00",
+  "margemMin": 1,
+  "frentes": { "F144": true, "F143b": true },
+  "lotes": [
+    { "id": "F144 ensaio-giro", "frente": "F144", "dir": "f144-navegador", "lote": "ensaio-giro", "exige": [], "insistir": true },
+    { "id": "F144 G1", "frente": "F144", "dir": "f144-navegador", "lote": "G1", "exige": ["F144 ensaio-giro"], "insistir": true },
+    { "id": "F143b ensaio", "frente": "F143b", "dir": "f143b/navegador", "lote": "ensaio", "exige": [], "insistir": true },
+    { "id": "F143b T1", "frente": "F143b", "dir": "f143b/navegador", "lote": "T1", "exige": ["F143b ensaio"], "insistir": true, "decide": "inicio" },
+    { "id": "F143b B0", "frente": "F143b", "dir": "f143b/navegador", "lote": "B0", "exige": ["F143b ensaio"], "depoisDe": ["F143b T1"] },
+    { "id": "F143b B1", "frente": "F143b", "dir": "f143b/navegador", "lote": "B1", "exige": ["F143b ensaio", "F143b B0"], "depoisDe": ["F143b T1"] },
+    { "id": "F143b T2", "frente": "F143b", "dir": "f143b/navegador", "lote": "T2", "exige": ["F143b ensaio"], "depoisDe": ["F143b T1"] },
+    { "id": "F143b T3", "frente": "F143b", "dir": "f143b/navegador", "lote": "T3", "exige": ["F143b ensaio"], "depoisDe": ["F143b T1"] },
+    { "id": "F144 T2", "frente": "F144", "dir": "f144-navegador", "lote": "T2", "exige": [] },
+    { "id": "F143b T4", "frente": "F143b", "dir": "f143b/navegador", "lote": "T4", "exige": ["F143b ensaio"], "depoisDe": ["F143b T1"] },
+    { "id": "F144 G2", "frente": "F144", "dir": "f144-navegador", "lote": "G2", "exige": ["F144 G1"], "seGiro": "INCONCLUSIVO" }
+  ]
+}

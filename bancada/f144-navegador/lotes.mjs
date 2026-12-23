@@ -6,7 +6,11 @@ import { pathToFileURL } from "node:url";
 // imagem com 4 sítios (40 s por 3 tomadas de 1 sítio) e controle com 2 (82 s em placa e 112 s em software com 1).
 const SEG = { tempo: { "tudo-caro-4": 267, "cima4-4": 175, "canhoes-198-4": 175, "tudo-caro-1": 150, "cima4-1": 120, "canhoes-198-1": 120 }, imagem: 270, controle: 180 };
 const tempo = (pista, cpu) => ({ tipo: "tempo", desc: `tempo ${pista} placa ${cpu}x`, casos: [[pista, "placa", String(cpu)]] });
+// (giro: estimativa, nunca rodou: 7 s de régua + 4 tomadas de 3,4 s de Chrome, 12,6 s de gestos (10 ações, a 39 s por 31 ações no T1) e 2 s de trace)
+const SEG_DO_GIRO = 79;
 export const LOTES = {   // (na ordem em que decidem)
+  // G1: a piora do giro segue o sítio ou a posição? G2: mais 8 blocos, só se o G1 der INCONCLUSIVO (decidir-giro.mjs)
+  "G1": { tipo: "giro", desc: "giro tudo-caro placa 4x, ordem dos sítios sorteada", de: 1 }, "G2": { tipo: "giro", desc: "giro, blocos 9 a 16", de: 9 },
   "T1": tempo("tudo-caro", 4), "T2": tempo("cima4", 4),
   "I0": { tipo: "controle", desc: "imagem: erros plantados", casos: [["tudo-caro", "software"], ["cima4", "software"]] },
   "I1": { tipo: "imagem", desc: "imagem P contra C depois de cada edição", casos: ["tudo-caro", "cima4", "canhoes-198"].map((p) => [p, "software"]) },
@@ -15,6 +19,7 @@ export const LOTES = {   // (na ordem em que decidem)
 };
 export function unidades(nome, blocos = 3, de = 1, filtro = "") {
   const l = LOTES[nome]; if (!l) throw new Error("lote desconhecido: " + nome);
+  if (l.tipo === "giro") return Array.from({ length: 8 }, (_, i) => String(l.de + i)).map((b) => ({ nome: `giro-tudo-caro-placa-4-${b.padStart(2, "0")}`, tipo: "tempo", roteiro: "giro.mjs", args: [b], tomadas: 4, seg: SEG_DO_GIRO }));   // (sempre 8: a regra foi escrita para 8 e 16)
   const casos = l.casos.filter((c) => c.join("-").includes(filtro)), us = [];
   if (l.tipo === "tempo") for (let b = de; b < de + blocos; b++) for (const c of casos) us.push({ nome: `tempo-${c.join("-")}-${String(b).padStart(2, "0")}`, tipo: "tempo", roteiro: "tempo.mjs", args: [String(b), ...c], tomadas: 6, seg: SEG.tempo[`${c[0]}-${c[2]}`] });
   else for (const c of casos) us.push({ nome: `${l.tipo}-${c.join("-")}`, tipo: l.tipo, roteiro: "imagem.mjs", args: [...c, ...(l.tipo === "controle" ? ["--controle"] : [])], tomadas: 0, seg: SEG[l.tipo] });

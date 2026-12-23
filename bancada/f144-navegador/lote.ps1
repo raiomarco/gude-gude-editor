@@ -1,24 +1,30 @@
 # Um lote da F144 no navegador, no arc: entra na fila carga-arc, roda fora da árvore do T3 (WMI), grava, faz o commit local e sai da fila.
 #   pwsh -NoProfile -File bancada/f144-navegador/lote.ps1 -Lote T1 -Iniciar                 3 blocos por caso
 #   … -Lote T1 -Blocos 3 -DeBloco 4 -Iniciar                                                 mais 3 blocos do mesmo lote
-#   … -Lote ensaio -Iniciar                                                                 funcionamento, até 14 min
+#   … -Lote ensaio -Iniciar                                                                 funcionamento, até 14 min (ensaio-giro: só o lote do giro)
+# -Exclusiva: só dentro da janela exclusiva combinada com a liderança; libera o horário entre 01h30 e 05h00. -Ate HH:mm é a hora de parar.
 # Repetir o comando retoma: unidade já gravada em dados/ não roda de novo. Andamento em dados/<lote>.log; resultado em dados/<lote>.FIM.
-param([Parameter(Mandatory)][string]$Lote,[int]$Blocos=3,[int]$DeBloco=1,[string]$Filtro='',[int]$Esperar=60,[switch]$Iniciar,
+param([Parameter(Mandatory)][string]$Lote,[int]$Blocos=3,[int]$DeBloco=1,[string]$Filtro='',[int]$Esperar=60,[switch]$Iniciar,[switch]$Exclusiva,[string]$Ate='',
  [string]$Thread='mcp:launch:f26e9a501f5add97550a80966370046cad1639f108e52e2681ac83773eff31c2')
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
-$dir=$PSScriptRoot; $raiz=(Resolve-Path (Join-Path $dir '../..')).Path; $ensaio=$Lote -eq 'ensaio'
+$dir=$PSScriptRoot; $raiz=(Resolve-Path (Join-Path $dir '../..')).Path; $ensaio=$Lote -like 'ensaio*'
 $dados=Join-Path $dir $(if($ensaio){'ensaio'}else{'dados'}); $base=Join-Path $dados $Lote; $fora=Join-Path $dados 'descartados'
 New-Item -ItemType Directory -Force $dados,$fora | Out-Null
-if($ensaio){$plano=Get-Content -LiteralPath (Join-Path $dir 'ensaio.json') -Raw | ConvertFrom-Json}
+if($ensaio){$plano=Get-Content -LiteralPath (Join-Path $dir "$Lote.json") -Raw | ConvertFrom-Json}
 else{ $txt=& node (Join-Path $dir 'lotes.mjs') $Lote $Blocos $DeBloco $Filtro; if($LASTEXITCODE -ne 0){throw "Lote inválido: $Lote"}; $plano=$txt | ConvertFrom-Json }
 if(-not @($plano.unidades).Count){throw 'Nenhuma unidade com esse filtro.'}
 # Entre 01h30 e 05h00 (Brasília) nada roda; e nada começa se puder entrar nessa janela
 function Test-JanelaQuieta([double]$Minutos){
+ if($Exclusiva){return $false}
  $h=[DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(-3)); $d=$h.TimeOfDay.TotalMinutes
  return ($d -ge 90 -and $d -lt 300) -or ($d -lt 90 -and $d+$Minutos -ge 90) -or ($d+$Minutos -ge 1530)
 }
+if($Exclusiva -and $Ate -notmatch '^\d{2}:\d{2}$'){throw 'Com -Exclusiva, diga a hora de parar: -Ate HH:mm'}
+$fimDaJanela=$null
+if($Ate){ $fimDaJanela=[DateTimeOffset]::ParseExact($Ate,'HH:mm',[Globalization.CultureInfo]::InvariantCulture); if($fimDaJanela -le [DateTimeOffset]::Now){$fimDaJanela=$fimDaJanela.AddDays(1)} }
 if($Iniciar){
+ if($fimDaJanela -and ($fimDaJanela-[DateTimeOffset]::Now).TotalHours -gt 12){throw "-Ate $Ate já passou."}
  if(Test-JanelaQuieta $plano.minutos){throw 'Janela quieta (01h30 às 05h00): este lote não cabe agora.'}
  $vivos=@(Get-CimInstance Win32_Process -Filter "Name='pwsh.exe'" | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match 'f144-navegador[\\/]lote\.ps1' -and $_.CommandLine -notmatch '-Iniciar' })
  if($vivos.Count){throw "Já há um lote da F144 vivo: $($vivos.ProcessId -join ', ')"}
@@ -28,7 +34,7 @@ if($Iniciar){
  try {
   if(Test-JanelaQuieta $plano.minutos){throw 'A vez chegou perto demais da janela quieta: nada rodou.'}
   if(Test-Path -LiteralPath "$base.FIM"){Remove-Item -LiteralPath "$base.FIM"}
-  $linha="cmd.exe /d /s /c `"pwsh -NoProfile -NonInteractive -File `"$PSCommandPath`" -Lote $Lote -Blocos $Blocos -DeBloco $DeBloco$(if($Filtro){" -Filtro $Filtro"}) -Thread $Thread >> `"$base.log`" 2>> `"$base.erros.log`"`""
+  $linha="cmd.exe /d /s /c `"pwsh -NoProfile -NonInteractive -File `"$PSCommandPath`" -Lote $Lote -Blocos $Blocos -DeBloco $DeBloco$(if($Filtro){" -Filtro $Filtro"})$(if($Exclusiva){' -Exclusiva'})$(if($Ate){" -Ate $Ate"}) -Thread $Thread >> `"$base.log`" 2>> `"$base.erros.log`"`""
   $oculto=New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{ShowWindow=[uint16]0}
   $r=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=$linha;CurrentDirectory=$dir;ProcessStartupInformation=$oculto}
   if($r.ReturnValue -ne 0){throw "WMI não criou o processo: $($r.ReturnValue)"}
@@ -45,10 +51,11 @@ function Save-Marco([string]$Texto){
  if($LASTEXITCODE -ne 0){[Console]::Error.WriteLine("Commit falhou: $Texto")}
 }
 $resumo=[Collections.Generic.List[string]]::new(); $falhou=$false; $inicio=[DateTimeOffset]::Now
-# Teto: 1,6 vez a estimativa (no ensaio, 14 min), e nunca dentro da janela quieta
-$limite=$inicio.AddMinutes($(if($ensaio){14}else{1.6*$plano.minutos})); while(Test-JanelaQuieta ($limite-[DateTimeOffset]::Now).TotalMinutes){$limite=$limite.AddMinutes(-1); if($limite -le $inicio){break}}
+# Teto: 1,6 vez a estimativa (no ensaio, 14 min; no do giro, 6), e nunca dentro da janela quieta
+$limite=$inicio.AddMinutes($(if($Lote -eq 'ensaio'){14}elseif($ensaio){6}else{1.6*$plano.minutos})); while(Test-JanelaQuieta ($limite-[DateTimeOffset]::Now).TotalMinutes){$limite=$limite.AddMinutes(-1); if($limite -le $inicio){break}}
+if($fimDaJanela -and $fimDaJanela -lt $limite){$limite=$fimDaJanela}
 try {
- if((& git -C $raiz branch --show-current) -ne 'aud/f144-navegador'){throw 'A branch ativa precisa ser aud/f144-navegador.'}
+ if((& git -C $raiz branch --show-current) -notin 'aud/f144-navegador','aud/janela-2412'){throw 'A branch ativa precisa ser aud/f144-navegador ou aud/janela-2412.'}
  $env:PLAYWRIGHT_CORE='C:\Users\mbenl\AppData\Local\npm-cache\_npx\9833c18b2d85bc59\node_modules\playwright-core\index.mjs'
  $env:CHROMIUM='C:\Program Files\Google\Chrome\Application\chrome.exe'
  $env:TEMP='C:\Users\mbenl\AppData\Local\Temp\gude-f144-chrome'; $env:TMP=$env:TEMP; New-Item -ItemType Directory -Force $env:TEMP | Out-Null
@@ -67,10 +74,10 @@ try {
    $tomadas=@(if(Test-Path -LiteralPath $parcial){Get-Content -LiteralPath $parcial | ForEach-Object {$_ | ConvertFrom-Json} | Where-Object tipo -eq 'tomada'})
    if($r.Codigo -eq -1){$motivo='LIMITE'} elseif($r.Codigo -eq -3 -or $jogo){$motivo='JOGO'} elseif($r.Codigo -ne 0){$motivo="ERRO: node terminou com código $($r.Codigo)"}
    elseif($u.tipo -eq 'tempo'){
-    if($tomadas.Count -ne 6){$motivo="ERRO: $($tomadas.Count) tomadas em vez de 6"}
+    if($tomadas.Count -ne $u.tomadas){$motivo="ERRO: $($tomadas.Count) tomadas em vez de $($u.tomadas)"}
     else {
      $cpu=@(foreach($x in $tomadas){Measure-Terceiros $r.Amostras $x.inicioMedida $x.fimMedida})
-     if(-not $ensaio){for($k=0;$k -lt 6;$k++){if($cpu[$k] -gt 25){$motivo="CPU de terceiros na tomada $($k+1): $($cpu[$k])%";break}}}
+     if(-not $ensaio){for($k=0;$k -lt $u.tomadas;$k++){if($cpu[$k] -gt 25){$motivo="CPU de terceiros na tomada $($k+1): $($cpu[$k])%";break}}}
     }
    }
    $guarda=if($motivo){Join-Path $fora "$($u.nome)-$marca"}else{Join-Path $dados $u.nome}

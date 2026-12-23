@@ -46,6 +46,9 @@ Entra na fila, roda fora da árvore do T3, grava, faz o commit local e sai da fi
 - **Tempo** (`tempo.mjs`, T1 a T6): blocos de 6 tomadas espelhadas (V P C C P V), Chrome novo em cada, ordem girando. Mouse e teclado são os do Chrome. Vai do `timeStamp` do evento à leitura de 1 pixel do primeiro quadro pintado depois de `reanalisar`. Quatro sítios por tomada, depois de um de aquecimento. No fim, o clique em Testar depois de girar, soltar e desfazer (menos na Cima4). O hash dos blocos, das paredes, dos lados e dos erros tem de ser igual nas três versões, senão a tomada para com erro.
 - **Imagem** (`imagem.mjs`, I0 e I1): relógio na mão do roteiro. Depois de cada edição, a tela inteira no quadro da edição e 1 s depois, e o hash da análise. **O 2D do editor não desenha os lados das paredes**: um lado errado só aparece no hash da análise e, talvez, na rampa do Testar 3D, lido no fim (a Cima4 não entra no Testar).
 
+- **Giro** (`giro.mjs`, G1 e G2, 23/12/2026, ainda sem rodar): só girar e desfazer, P contra C, ordem dos sítios sorteada. Regra em `decidir-giro.mjs`; plano em `bancada/janela-2412/JANELA.md`.
+- Entre 01h30 e 05h00, só com `-Exclusiva -Ate HH:mm`, dentro da janela combinada com a liderança.
+
 ### Critério da imagem (escrito em 23/12/2026, antes de rodar I0 e I1)
 
 Decide **só em software**, com três tomadas: P, C, P.
