@@ -23,7 +23,7 @@ function montarPista(d, o) { F.montagens++; return montarDeVerdade(d, o); }
     const ini = performance.now(), antes = ultimoDesenho; _quadro(agora);
     const pintou = ultimoDesenho !== antes; F.quadros.push([agora, performance.now() - ini, pintou]);
     if (!pintou) return;
-    if (F.pixel) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#ff00ff"; ctx.fillRect(tela.width >> 1, tela.height >> 1, 1, 1); ctx.restore(); }
+    if (F.pixel) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#ff00ff"; ctx.fillRect(tela.width >> 3, tela.height >> 1, 1, 1); ctx.restore(); }
     F.pintou(tela);
   };
   const livres = () => rascunho.blocos.filter((b) => !/^(comeco|final|arco|portal|botao|porta)/.test(b.tipo) && !BLOCOS[b.tipo].semGiro);
