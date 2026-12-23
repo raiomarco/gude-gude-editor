@@ -2,12 +2,16 @@
 // uso (quem chama é o prova.mjs): node bancada/f149/simular.mjs <árvore> <pista> <semente> <sequências>
 // Entre dois eventos cabem de 0 a 2 quadros: 0 é a fila (várias repetições antes do mesmo quadro). O sorteio não olha o relógio nem as montagens.
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { definicaoDaPista } from "../pista.mjs";
 const cont = { completas: 0, rapidas: 0 };
 globalThis.montou = (o) => { if (o?.lados === false) cont.rapidas++; else cont.completas++; };
-const { carregar, comecarQuadro, despachar, fimDoQuadro, ids, relogio } = await import("./dom.mjs");
+const { carregar, comecarQuadro, despachar, fimDoQuadro, relogio } = await import("./dom.mjs");
+const ids = new Proxy({}, { get: (_, id) => document.getElementById(id) });   // (o elemento nasce quando alguém o pede, como no editor)
 const [arvore, pista, semente, quantas] = process.argv.slice(2);
 if (!quantas) { console.error("uso: node simular.mjs <árvore> <pista> <semente> <sequências>"); process.exit(2); }
+// (o que o index.html da v2.97 já traz escondido)
+for (const [, id] of execFileSync("git", ["show", "d0b95eca:index.html"], { cwd: import.meta.dirname, encoding: "utf8" }).matchAll(/<\w+(?=[^>]*\shidden\b)[^>]*\sid="([^"]+)"/g)) ids[id].hidden = id !== "editor";   // (o editor já está aberto)
 const { E, T, B } = await carregar(arvore), def = structuredClone(definicaoDaPista(B, pista));
 ids["ed-biblioteca"].hidden = true;   // (no DOM de mentira ela cobre a tela inteira: todo arrasto acabaria em apagar)
 

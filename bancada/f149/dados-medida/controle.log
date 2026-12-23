@@ -1,0 +1,3 @@
+cima1 CPU 1x V: evento 103.2 ms, montagem 3.1 ms (61), entre quadros null ms, atraso 331.6 → 3864.5 ms, atrasadas 59/60, pendentes ao soltar 41, andou depois 560 px por 4255.3 ms, load 49.6,49.2
+cima1 CPU 1x V: evento 0 ms, montagem null ms (0), entre quadros 266.7 ms, atraso 0.4 → 0.4 ms, atrasadas 0/60, pendentes ao soltar 0, andou depois 0 px por 0 ms, load 49.2,48.1
+CONTROLE OK: o roteiro vê a fila e não inventa fila
