@@ -1,4 +1,5 @@
 COM FALHA
-de 07:01:36 a 07:05:06
-ensaio-tempo-tudo-caro-placa-4: ERRO: node terminou com código 1
+de 07:42:20 a 07:53:36
+ensaio2-controle-tudo-caro-software: ERRO: node terminou com código 1
+ensaio2-controle-tudo-caro-placa: ERRO: node terminou com código 1
 fila do arc: sair devolveu 0
