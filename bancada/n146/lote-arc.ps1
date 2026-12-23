@@ -17,7 +17,7 @@ $comandos=@(switch($Passo){
  'F147'      { foreach($x in @('cima1','4'),@('cima1','1'),@('tudo-caro','4'),@('canhoes-198','4')){ ,(@($t,$tempo,'--frentes','F147','--pistas',$x[0],'--cpu',$x[1])+$trava) } }
  'F146'      { foreach($x in 'cima1','tudo-caro','canhoes-198'){ ,(@($t,$tempo,'--frentes','F146','--pistas',$x)+$trava) } }
  'F145'      { foreach($x in 'maratona','tudo-caro','longa'){ ,(@((Join-Path $dir 'f145-arc.mjs'),(Join-Path $dados "f145$Sufixo.jsonl"),'--pistas',$x)+$trava) } }
-}
+})
 $ocupadaDesde=$null; $n=0
 foreach($c in $comandos){
  Write-Linha "COMANDO $($c -join ' ')"
