@@ -1897,7 +1897,7 @@ function soltarJunta(junta) {
   let escolhida = tentativas[0];
   for (const tt of tentativas) {
     blocos.forEach((b, k) => { b.x = naGrade(origens[k][0] + tt[0] * passo * tt[2]); b.y = naGrade(origens[k][1] + tt[1] * passo * tt[2]); });
-    const an = montarPista(rascunho, { quantas: 1000, lados: false });
+    const an = montarPista(rascunho, { quantas: 1000, lados: false, encontros: false });
     const solta = !(an.ligacoes || []).some(([a, b]) => (a === junta.id && b === junta.outro) || (b === junta.id && a === junta.outro));
     const livre = ![...lado, junta.outro].some((id) => an.cruzados && an.cruzados.has(id));
     if (solta && livre) { escolhida = tt; break; }
@@ -1918,7 +1918,7 @@ function desconectar(id, junta = null) {
   let escolhida = tentativas[0];
   for (const tt of tentativas) {
     b.x = naGrade(x0 + tt[0] * passo * tt[2]); b.y = naGrade(y0 + tt[1] * passo * tt[2]);
-    const an = montarPista(rascunho, { quantas: 1000, lados: false });
+    const an = montarPista(rascunho, { quantas: 1000, lados: false, encontros: false });
     const solta = !(an.ligacoes || []).some(([x, y]) => x === id || y === id), livre = !(an.cruzados && an.cruzados.has(id));
     if (solta && livre) { escolhida = tt; break; }
   }
