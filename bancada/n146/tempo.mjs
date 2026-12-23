@@ -2,14 +2,16 @@
 // uso: node bancada/n146/tempo.mjs <saida.jsonl> [--frentes F146,F147] [--pistas cima1,tudo-caro,canhoes-198] [--cpu 4] [--rodadas 8] [--carga-max 10] [--esperar 0] [--minutos 0]
 //      --resumo            só as contas          --controle igual|atraso   a base contra ela mesma (com 5 ms plantados por análise no lado C)
 //      --esperar N         espera até N min a carga baixar, em vez de sair       --minutos N   não começa rodada nova depois de N min
+//      no Windows, --carga-max não vale: a trava é --alheia-max 25 (% de CPU dos outros processos durante cada tomada; acima disso a rodada não conta)
 //      --fumaca            um Chrome só, gestos curtos, os quatro lados: prova que o roteiro anda. O número dela não vale
 // saída 0 = terminou; 1 = PIORA acima do ruído (no resumo); 2 = erro ou estado diferente entre V e C; 3 = recusou pela carga; 4 = o tempo do bloco acabou, falta rodada
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
 import { med, montagensErradas, ordem, p95, resumir, rodadas } from "./contas.mjs";
+import { WINDOWS, alheiaAgora, medidor } from "./cpu-alheia.mjs";
 import { PECAS, abrir, botaoDoTema, chrome, clicar, dormir, hash, load1, mexer, mouse, pegar, servir, tecla, temas } from "./comum.mjs";
-const { values: o, positionals: [saida] } = parseArgs({ allowPositionals: true, options: { frentes: { type: "string", default: "F146,F147" }, pistas: { type: "string", default: "cima1,tudo-caro,canhoes-198" }, cpu: { type: "string", default: "4" }, rodadas: { type: "string", default: "8" }, "carga-max": { type: "string", default: "10" }, esperar: { type: "string", default: "0" }, minutos: { type: "string", default: "0" }, segundos: { type: "string", default: "2" }, controle: { type: "string", default: "" }, resumo: { type: "boolean", default: false }, fumaca: { type: "boolean", default: false } } });
+const { values: o, positionals: [saida] } = parseArgs({ allowPositionals: true, options: { frentes: { type: "string", default: "F146,F147" }, pistas: { type: "string", default: "cima1,tudo-caro,canhoes-198" }, cpu: { type: "string", default: "4" }, rodadas: { type: "string", default: "8" }, "carga-max": { type: "string", default: "10" }, "alheia-max": { type: "string", default: "25" }, esperar: { type: "string", default: "0" }, minutos: { type: "string", default: "0" }, segundos: { type: "string", default: "2" }, controle: { type: "string", default: "" }, resumo: { type: "boolean", default: false }, fumaca: { type: "boolean", default: false } } });
 if (!saida || !["", "igual", "atraso"].includes(o.controle)) throw new Error("uso: node tempo.mjs <saida.jsonl> [opções]");
 const inicio = Date.now(), QUADRO = 1000 / 60, frentes = o.frentes.split(","), lerLinhas = () => (existsSync(saida) ? readFileSync(saida, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
 // F146: puxar cada peça por 2 s e soltar no vão; o Ctrl+Z devolve a pista
@@ -50,7 +52,7 @@ async function editar({ page, cdp }, lugares) {
   for (const nome of ["girar", "desfazer", "refazer", "tema"]) { const x = l.filter((a) => a.nome === nome); res[`${nome}: até o quadro (ms)`] = med(x.map((a) => a.total)); res[`${nome}: análise (ms)`] = med(x.map((a) => a.analise)); cru[nome] = { montagens: x.map((a) => a.montagens), totais: x.map((a) => +a.total.toFixed(2)) }; }
   return { res, regime: {}, estados, cru, valida: true };
 }
-async function tomada(b, srv, frente, lado, pista, cpu, curta = false) {
+async function tomada(b, srv, frente, lado, pista, cpu, curta = false, antesDeFechar = null) {
   const p = await abrir(b, srv.origem, frente, o.controle ? "V" : lado, { pista });
   try {
     await p.cdp.send("Emulation.setCPUThrottlingRate", { rate: cpu });
@@ -59,11 +61,12 @@ async function tomada(b, srv, frente, lado, pista, cpu, curta = false) {
     if (p.erros.length) throw new Error("erro na página: " + p.erros.join("; "));
     const m = montagensErradas(frente, o.controle ? "V" : lado, r.cru); if (m.length) throw new Error(`${frente} ${lado}: montagens inesperadas em ${m.join(", ")}: ${curto(r.cru)}`);
     return r;
-  } finally { await p.ctx.close(); }
+  } finally { await antesDeFechar?.(); await p.ctx.close(); }
 }
 const curto = (cru) => Object.entries(cru).map(([k, c]) => `${k} ${c.movimentos ? `${c.movimentos} mov., ${c.montagensPorMovimento} mont./mov.` : `mont. ${c.montagens.join("")}`}`).join("; ");
 async function calma() {
   const ate = Date.now() + Number(o.esperar) * 60000;
+  if (WINDOWS) { for (let x; (x = await alheiaAgora()) > Number(o["alheia-max"]);) { if (Date.now() >= ate) { console.log(`RECUSADA: outros processos em ${x}% da CPU`); return false; } await dormir(5000); } return true; }
   while (load1() >= Number(o["carga-max"])) { if (Date.now() >= ate) { console.log(`RECUSADA: load1 ${load1()} ≥ ${o["carga-max"]}. O que já foi gravado vale; rode de novo com folga.`); return false; } await dormir(10000); }
   return true;
 }
@@ -87,7 +90,11 @@ else {
       for (const [i, lado] of ordem(rodada).entries()) {
         if (!(await calma())) { process.exitCode = 3; break laco; }
         const antes = load1(), { b, info } = await chrome("placa");
-        try { const r = await tomada(b, srv, frente, lado, pista, cpu), linha = { celula, rodada, tentativa, posicao: i + 1, lado, ...r, load1: [antes, load1()], hora: new Date().toISOString(), ...info }; l.push(linha); appendFileSync(saida, JSON.stringify(linha) + "\n"); console.log(celula, `rodada ${rodada}.${i + 1} ${lado}${r.valida ? "" : " INVÁLIDA"} | ${curto(r.cru)} | load ${linha.load1}`); } finally { await b.close(); }
+        if (WINDOWS && !/RTX/.test(info.renderer)) { await b.close(); throw new Error("placa errada: " + info.renderer); }
+        const medir = WINDOWS ? await medidor(b) : null;
+        try { let cpuDosOutros = null; const r = await tomada(b, srv, frente, lado, pista, cpu, false, async () => { cpuDosOutros = medir && await medir(); });
+          if (!r.valida) r.motivo = "envio irregular do mouse"; if (cpuDosOutros?.cpuAlheia > Number(o["alheia-max"])) { r.valida = false; r.motivo = `CPU alheia ${cpuDosOutros.cpuAlheia}%`; }
+          const linha = { celula, rodada, tentativa, posicao: i + 1, lado, ...r, load1: [antes, load1()], ...cpuDosOutros, hora: new Date().toISOString(), ...info }; l.push(linha); appendFileSync(saida, JSON.stringify(linha) + "\n"); console.log(celula, `rodada ${rodada}.${i + 1} ${lado}${r.valida ? "" : " INVÁLIDA"} | ${curto(r.cru)} | load ${linha.load1} | alheia ${linha.cpuAlheia}% ${linha.motivo ?? ""}`); } finally { await b.close(); }
       }
       if (new Set(l.map((r) => r.estados.join())).size > 1) { console.log("ESTADO DIFERENTE entre V e C: pare e avise a liderança"); process.exitCode = 2; break laco; }
       if (!l.every((r) => r.valida)) console.log(`rodada ${rodada}: não conta; rode o mesmo comando de novo para refazê-la`);

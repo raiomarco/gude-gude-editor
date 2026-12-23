@@ -15,7 +15,7 @@ export function montagensErradas(frente, lado, cru) {
   return Object.entries(cru).filter(([k, c]) => !certo(k, c)).map(([k]) => k);
 }
 // Só estas podem dar ganho; as outras só podem dar piora.
-export const PRINCIPAIS = [/evento \(ms\)$/, /até o quadro \(ms\)$/];
+export const PRINCIPAIS = [/evento \(ms\)$/, /até o quadro \(ms\)$/, /setas, quente \(ms\)$/];   // (a última é a da F145, só no f145-arc.mjs)
 export function resumir(linhas, esperadas = 8) {
   const celulas = new Map(); for (const [k, l] of rodadas(linhas)) { const c = k.split("|")[0]; (celulas.get(c) || celulas.set(c, []).get(c)).push(l); }
   const saida = [];
