@@ -1,0 +1,27 @@
+// Os lotes da F143 e as unidades de cada um. uso: node lotes.mjs                      lista com o tempo estimado
+//                                               node lotes.mjs <lote> [blocos] [de] [filtro]   as unidades, em JSON (para o lote.ps1)
+import { pathToFileURL } from "node:url";
+import { CASOS } from "./casos-imagem.mjs";
+const SEG_BLOCO = Number(process.env.F143_SEG_BLOCO || 75);   // (um bloco de 6 tomadas; acertar com o ensaio)
+const tempo = (pista, motor, cpu) => ({ tipo: "tempo", desc: `tempo ${pista} ${motor} ${cpu}x`, casos: ["2d", "3d"].flatMap((m) => ["inicio", "checkpoint"].map((l) => [pista, m, l, motor, String(cpu)])) });
+const imagem = (motor, dpr, nomes, seg) => ({ tipo: "imagem", desc: `imagem ${motor} DPR ${dpr}`, seg, casos: nomes.map((c) => [c, motor, String(dpr)]) });
+const todos = Object.keys(CASOS);
+export const LOTES = {
+  "A1": tempo("tudo-caro", "placa", 4), "A2": tempo("cima4", "placa", 4), "A3": tempo("longa", "placa", 4), "A4": tempo("tudo-caro", "software", 4),
+  "A5": tempo("tudo-caro", "placa", 1), "A6": tempo("cima4", "placa", 1), "A7": tempo("longa", "placa", 1),
+  "B0": { tipo: "controle", desc: "imagem: erros plantados", seg: 120, casos: [["tc-2d-inicio", "software", "1"], ["tc-3d-inicio", "software", "1"], ["tc-2d-inicio", "placa", "1"], ["tc-3d-inicio", "placa", "1"]] },
+  "B1": imagem("placa", 1, todos, 90), "B2": imagem("software", 1, todos, 120), "B3": imagem("placa", 2, todos, 130), "B4": imagem("software", 2, todos, 240),
+  "C1": { tipo: "pagina", desc: "página: gestos com a grade pela metade", seg: 45, casos: ["recomecar", "trocar", "sair"].flatMap((g) => [[g, "placa", "1", "tudo-caro", "2d"], [g, "placa", "4", "tudo-caro", "3d"], [g, "software", "4", "longa", "2d"]]) },
+};
+export function unidades(nome, blocos = 4, de = 1, filtro = "") {
+  const l = LOTES[nome]; if (!l) throw new Error("lote desconhecido: " + nome);
+  const casos = l.casos.filter((c) => c.join("-").includes(filtro)), us = [];
+  if (l.tipo === "tempo") for (let b = de; b < de + blocos; b++) for (const c of casos) us.push({ nome: `${c.join("-")}-${String(b).padStart(2, "0")}`, tipo: "tempo", roteiro: "tempo.mjs", args: [String(b), ...c], tomadas: 6, seg: SEG_BLOCO });
+  else for (const c of casos) us.push({ nome: `${l.tipo}-${c.join("-")}`, tipo: l.tipo, roteiro: l.tipo === "pagina" ? "pagina.mjs" : "imagem.mjs", args: [...c, ...(l.tipo === "controle" ? ["--controle"] : [])], tomadas: 0, seg: l.seg });
+  return us;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [nome, b, de, filtro] = process.argv.slice(2), min = (us) => Math.ceil(us.reduce((s, u) => s + u.seg, 0) / 60 * 1.15) + 1;   // (15% de folga)
+  if (nome) { const us = unidades(nome, Number(b || 4), Number(de || 1), filtro || ""); console.log(JSON.stringify({ lote: nome, desc: LOTES[nome].desc, minutos: min(us), unidades: us })); }
+  else { let s = 0; for (const n of Object.keys(LOTES)) { const us = unidades(n), m = min(us); s += m; console.log([n, m + " min", us.length + " unidades", LOTES[n].desc].join("\t")); } console.log("total\t" + s + " min"); }
+}

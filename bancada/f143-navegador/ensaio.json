@@ -1,0 +1,6 @@
+{"lote":"ensaio","desc":"funcionamento","minutos":5,"unidades":[
+{"nome":"ensaio-tempo-tudo-caro-3d-checkpoint-placa-4","tipo":"tempo","roteiro":"tempo.mjs","args":["1","tudo-caro","3d","checkpoint","placa","4"]},
+{"nome":"ensaio-pagina-recomecar","tipo":"pagina","roteiro":"pagina.mjs","args":["recomecar","placa","1"]},
+{"nome":"ensaio-imagem-tc-3d-queda","tipo":"imagem","roteiro":"imagem.mjs","args":["tc-3d-queda","placa","1","--lados","P,C","--quadros","120","--ensaio"]},
+{"nome":"ensaio-controle-tc-2d","tipo":"controle","roteiro":"imagem.mjs","args":["tc-2d-inicio","software","1","--controle","--quadros","90","--ensaio"]}
+]}
