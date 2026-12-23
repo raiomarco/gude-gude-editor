@@ -1,0 +1,12 @@
+17:20:13 cpu=59% nodes_de_bancada=0 jogo=0 antes de: tempo R R cima1 15
+17:20:17 cpu=53% nodes_de_bancada=0 jogo=0 antes de: tempo R R tudo-caro 8
+17:21:00 cpu=91% nodes_de_bancada=0 jogo=0 antes de: tempo R R cima4 8
+17:21:24 cpu=22% nodes_de_bancada=0 jogo=0 antes de: tempo R C2 cima1 15
+17:21:26 cpu=28% nodes_de_bancada=0 jogo=0 antes de: tempo R C1 cima1 15
+17:21:28 cpu=23% nodes_de_bancada=0 jogo=0 antes de: tempo R C2 tudo-caro 8
+17:21:47 cpu=21% nodes_de_bancada=0 jogo=0 antes de: tempo R C1 tudo-caro 8
+17:22:11 cpu=41% nodes_de_bancada=0 jogo=0 antes de: tempo R C2 cima4 8
+17:22:30 cpu=29% nodes_de_bancada=0 jogo=0 antes de: tempo R C1 cima4 8
+17:22:49 cpu=25% nodes_de_bancada=0 jogo=0 antes de: tempo R C2 canhoes-198 8
+17:23:18 cpu=14% nodes_de_bancada=0 jogo=0 antes de: tempo R C1 canhoes-198 8
+17:23:51 cpu=84% nodes_de_bancada=0 jogo=0 antes de: fim
