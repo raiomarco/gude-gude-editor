@@ -1,10 +1,10 @@
-# Um lote da F143 no navegador, no arc: entra na fila carga-arc, roda fora da árvore do T3 (WMI), grava, faz o commit local e sai da fila.
-#   pwsh -NoProfile -File bancada/f143-navegador/lote.ps1 -Lote A1 -Iniciar                 4 blocos por caso
-#   … -Lote A1 -Blocos 4 -DeBloco 5 -Filtro 3d-checkpoint -Iniciar                          completa 8 blocos só nesse caso
-#   … -Lote ensaio -Iniciar                                                                 funcionamento, menos de 3 min
+# Um lote da F144 no navegador, no arc: entra na fila carga-arc, roda fora da árvore do T3 (WMI), grava, faz o commit local e sai da fila.
+#   pwsh -NoProfile -File bancada/f144-navegador/lote.ps1 -Lote T1 -Iniciar                 3 blocos por caso
+#   … -Lote T1 -Blocos 3 -DeBloco 4 -Iniciar                                                 mais 3 blocos do mesmo lote
+#   … -Lote ensaio -Iniciar                                                                 funcionamento, até 9 min
 # Repetir o comando retoma: unidade já gravada em dados/ não roda de novo. Andamento em dados/<lote>.log; resultado em dados/<lote>.FIM.
-param([Parameter(Mandatory)][string]$Lote,[int]$Blocos=4,[int]$DeBloco=1,[string]$Filtro='',[int]$Esperar=60,[switch]$Iniciar,
- [string]$Thread='mcp:launch:b86271646af6bcd1341fcd40aea1176dc973a5df6f8c0b5e858bb5019bfa8a1a')
+param([Parameter(Mandatory)][string]$Lote,[int]$Blocos=3,[int]$DeBloco=1,[string]$Filtro='',[int]$Esperar=60,[switch]$Iniciar,
+ [string]$Thread='mcp:launch:f26e9a501f5add97550a80966370046cad1639f108e52e2681ac83773eff31c2')
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $dir=$PSScriptRoot; $raiz=(Resolve-Path (Join-Path $dir '../..')).Path; $ensaio=$Lote -eq 'ensaio'
@@ -20,9 +20,9 @@ function Test-JanelaQuieta([double]$Minutos){
 }
 if($Iniciar){
  if(Test-JanelaQuieta $plano.minutos){throw 'Janela quieta (01h30 às 05h00): este lote não cabe agora.'}
- $vivos=@(Get-CimInstance Win32_Process -Filter "Name='pwsh.exe'" | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match 'f143-navegador[\\/]lote\.ps1' -and $_.CommandLine -notmatch '-Iniciar' })
- if($vivos.Count){throw "Já há um lote da F143 vivo: $($vivos.ProcessId -join ', ')"}
- ssh surge "~/busbar/bin/carga-arc entrar --lideranca GUDE --thread $Thread --min $($plano.minutos) --esperar $Esperar --descricao 'F143 navegador, lote $Lote'"
+ $vivos=@(Get-CimInstance Win32_Process -Filter "Name='pwsh.exe'" | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match 'f144-navegador[\\/]lote\.ps1' -and $_.CommandLine -notmatch '-Iniciar' })
+ if($vivos.Count){throw "Já há um lote da F144 vivo: $($vivos.ProcessId -join ', ')"}
+ ssh surge "~/busbar/bin/carga-arc entrar --lideranca GUDE --thread $Thread --min $($plano.minutos) --esperar $Esperar --descricao 'F144 navegador, lote $Lote'"
  if($LASTEXITCODE -ne 0){"Fila do arc: não entrou (código $LASTEXITCODE). Nada rodou."; exit $LASTEXITCODE}
  $criou=$false
  try {
@@ -39,19 +39,19 @@ if($Iniciar){
 $p=Get-Process -Id $PID; $p.PriorityClass='BelowNormal'; $p.ProcessorAffinity=[intptr]0xffffff   # (24 dos 32 processadores)
 . (Join-Path $dir 'executor.ps1')
 function Save-Marco([string]$Texto){
- & git -C $raiz -c core.safecrlf=false add -- bancada/f143-navegador
- & git -C $raiz diff --cached --quiet -- bancada/f143-navegador; if($LASTEXITCODE -eq 0){return}
- & git -C $raiz commit -q -m $Texto -m 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>' -- bancada/f143-navegador
+ & git -C $raiz -c core.safecrlf=false add -- bancada/f144-navegador
+ & git -C $raiz diff --cached --quiet -- bancada/f144-navegador; if($LASTEXITCODE -eq 0){return}
+ & git -C $raiz commit -q -m $Texto -m 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>' -- bancada/f144-navegador
  if($LASTEXITCODE -ne 0){[Console]::Error.WriteLine("Commit falhou: $Texto")}
 }
 $resumo=[Collections.Generic.List[string]]::new(); $falhou=$false; $inicio=[DateTimeOffset]::Now
-# Teto: 1,6 vez a estimativa (no ensaio, 2,9 min), e nunca dentro da janela quieta
-$limite=$inicio.AddMinutes($(if($ensaio){2.9}else{1.6*$plano.minutos})); while(Test-JanelaQuieta ($limite-[DateTimeOffset]::Now).TotalMinutes){$limite=$limite.AddMinutes(-1); if($limite -le $inicio){break}}
+# Teto: 1,6 vez a estimativa (no ensaio, 9 min), e nunca dentro da janela quieta
+$limite=$inicio.AddMinutes($(if($ensaio){9}else{1.6*$plano.minutos})); while(Test-JanelaQuieta ($limite-[DateTimeOffset]::Now).TotalMinutes){$limite=$limite.AddMinutes(-1); if($limite -le $inicio){break}}
 try {
- if((& git -C $raiz branch --show-current) -ne 'aud/f143-navegador'){throw 'A branch ativa precisa ser aud/f143-navegador.'}
+ if((& git -C $raiz branch --show-current) -ne 'aud/f144-navegador'){throw 'A branch ativa precisa ser aud/f144-navegador.'}
  $env:PLAYWRIGHT_CORE='C:\Users\mbenl\AppData\Local\npm-cache\_npx\9833c18b2d85bc59\node_modules\playwright-core\index.mjs'
  $env:CHROMIUM='C:\Program Files\Google\Chrome\Application\chrome.exe'
- $env:TEMP='C:\Users\mbenl\AppData\Local\Temp\gude-f143-chrome'; $env:TMP=$env:TEMP; New-Item -ItemType Directory -Force $env:TEMP | Out-Null
+ $env:TEMP='C:\Users\mbenl\AppData\Local\Temp\gude-f144-chrome'; $env:TMP=$env:TEMP; New-Item -ItemType Directory -Force $env:TEMP | Out-Null
  $env:ARC_MOTIVO=Join-Path $env:TEMP 'motivo.txt'; $env:ARC_ENSAIO=if($ensaio){'1'}else{'0'}
  $env:ARC_INICIO_BATERIA=$inicio.ToString('o'); $env:ARC_FIM_JANELA=$limite.ToString('o')
  Write-Linha "INÍCIO lote $Lote, $(@($plano.unidades).Count) unidades, teto $($limite.ToString('HH:mm'))"
@@ -61,7 +61,7 @@ try {
   while($true){
    if([DateTimeOffset]::Now -ge $limite){throw 'LIMITE'}
    $marca=[DateTime]::Now.ToString('yyyyMMdd-HHmmss'); $parcial=Join-Path $env:TEMP "$($u.nome)-$marca.jsonl"; $reg=Join-Path $env:TEMP $u.nome
-   $extra=if($u.tipo -in 'imagem','controle'){@('--rgba',(Join-Path $dados 'rgba'))}else{@()}
+   $extra=@()
    $r=Invoke-Filho 'node' (@((Join-Path $dir $u.roteiro),$parcial)+@($u.args)+$extra) $limite $reg
    $motivo=$null; $cpu=@(); $jogo=Test-Path -LiteralPath $env:ARC_MOTIVO; if($jogo){Remove-Item -LiteralPath $env:ARC_MOTIVO}
    $tomadas=@(if(Test-Path -LiteralPath $parcial){Get-Content -LiteralPath $parcial | ForEach-Object {$_ | ConvertFrom-Json} | Where-Object tipo -eq 'tomada'})
@@ -92,5 +92,5 @@ finally {
  ssh surge "~/busbar/bin/carga-arc sair --thread $Thread"
  $resumo.Add("fila do arc: sair devolveu $LASTEXITCODE")
  [IO.File]::WriteAllText("$base.FIM","$(if($falhou){'COM FALHA'}else{'OK'})`nde $($inicio.ToString('HH:mm:ss')) a $([DateTimeOffset]::Now.ToString('HH:mm:ss'))`n$($resumo -join "`n")`n")
- Save-Marco "F143 no navegador: $(if($ensaio){'ensaio de funcionamento'}else{"lote $Lote ($($plano.desc))"})"
+ Save-Marco "F144 no navegador: $(if($ensaio){'ensaio de funcionamento'}else{"lote $Lote ($($plano.desc))"})"
 }
