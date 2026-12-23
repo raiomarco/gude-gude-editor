@@ -38,3 +38,12 @@
 2026-12-23T04:30:08.1057487-03:00 OK 1-software-1x-cima4-05 (terceiros durante: 11,22, 11,68, 13,65, 12,11%)
 2026-12-23T04:31:22.5867565-03:00 OK 1-software-1x-cima4-06 (terceiros durante: 11,93, 12,39, 12,98, 12,78%)
 2026-12-23T04:31:22.5868468-03:00 1-software-1x-cima4: COMPLETO
+2026-12-23T04:31:23.7125612-03:00 INÍCIO 3-placa-1x-cima4
+2026-12-23T04:32:29.5952721-03:00 DESCARTADO 3-placa-1x-cima4-01: CPU de terceiros durante a tomada 2: 20.01%
+2026-12-23T04:33:46.1775342-03:00 OK 3-placa-1x-cima4-01 (terceiros durante: 12,55, 18,21, 14,51, 11,42%)
+2026-12-23T04:35:03.8232665-03:00 OK 3-placa-1x-cima4-02 (terceiros durante: 12,73, 18,83, 11,66, 17,7%)
+2026-12-23T04:36:21.3790645-03:00 OK 3-placa-1x-cima4-03 (terceiros durante: 12,26, 13,55, 11,8, 16,54%)
+2026-12-23T04:37:38.6067778-03:00 OK 3-placa-1x-cima4-04 (terceiros durante: 18,23, 15,66, 18,65, 12,88%)
+2026-12-23T04:38:55.3585512-03:00 OK 3-placa-1x-cima4-05 (terceiros durante: 13,06, 15,1, 15,85, 11,8%)
+2026-12-23T04:40:13.0587659-03:00 OK 3-placa-1x-cima4-06 (terceiros durante: 12,91, 15,83, 13,28, 12,96%)
+2026-12-23T04:40:13.0588692-03:00 3-placa-1x-cima4: COMPLETO
