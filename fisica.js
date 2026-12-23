@@ -1034,8 +1034,7 @@ function prepararLargada(lg) {
 }
 // Quantas bolinhas cabem na largada desta pista
 export function cabemNaLargada(pista) {
-  const dados = dadosDaPista(pista);
-  return (dados.largada ??= prepararLargada(pista.largada)).lugares.length;
+  return gradeDaLargada(pista.largada).length;
 }
 function formaDaParede(x1, y1, x2, y2) {
   const comprimento = Math.hypot(x2 - x1, y2 - y1);
@@ -2290,7 +2289,6 @@ export function derrubarBlocos(sim, ids) {
   sim.completarCelulas?.();
   const P = sim.pista, cai = (id) => ids.has(id);
   if (!sim.blocosCaidos) {
-    sim.blocosCaidos = new Set();
     // A preparação serve a várias corridas. Só esta simulação perde os blocos.
     sim.grade = clonarGrade(sim.grade);
     if (sim.gradeDosPisos) sim.gradeDosPisos = clonarGrade(sim.gradeDosPisos);
@@ -2304,6 +2302,7 @@ export function derrubarBlocos(sim, ids) {
       }
       sim.celulas = celulas;
     }
+    sim.blocosCaidos = new Set();   // (por último: se uma cópia falhar, a próxima queda copia de novo)
   }
   for (const id of ids) sim.blocosCaidos.add(id);
   const indices = (lista, de) => { const r = []; lista.forEach((x, i) => { if (cai(de(x, i))) r.push(i); }); return r; };
