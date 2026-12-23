@@ -1,0 +1,178 @@
+tudo-caro-1-sem-aberto.jsonl
+tudo-caro:1:sem, semente 2214, portão aberto: 10 rodadas úteis de 10; 8 tentativas descartadas por carga
+
+curta: média dos 4 quadros [B]
+  (a) todas: 10 rodadas | A 31.358 ms | B 30.819 ms | diferença mediana -2.81% (-0.892 ms) | contra 4/10 | sinal p=0.754 | permutação p=0.0259
+      A/A: medianas +0.88 / +0.37 / -2.01% | |ruído| mediano 2.21%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 10 rodadas | A 31.358 ms | B 30.819 ms | diferença mediana -2.81% (-0.892 ms) | contra 4/10 | sinal p=0.754 | permutação p=0.0259
+      A/A: medianas +0.88 / +0.37 / -2.01% | |ruído| mediano 2.21%
+
+curta: 1º quadro [B]
+  (a) todas: 10 rodadas | A 33.750 ms | B 33.005 ms | diferença mediana -3.91% (-1.324 ms) | contra 4/10 | sinal p=0.754 | permutação p=0.2293
+      A/A: medianas +5.33 / +2.44 / -2.75% | |ruído| mediano 6.77%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 10 rodadas | A 33.750 ms | B 33.005 ms | diferença mediana -3.91% (-1.324 ms) | contra 4/10 | sinal p=0.754 | permutação p=0.2293
+      A/A: medianas +5.33 / +2.44 / -2.75% | |ruído| mediano 6.77%
+
+curta: montagem [B]
+  (a) todas: 10 rodadas | A 17.025 ms | B 16.517 ms | diferença mediana -4.49% (-0.756 ms) | contra 4/10 | sinal p=0.754 | permutação p=0.0129
+      A/A: medianas +1.32 / +1.03 / -3.39% | |ruído| mediano 3.39%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 10 rodadas | A 17.025 ms | B 16.517 ms | diferença mediana -4.49% (-0.756 ms) | contra 4/10 | sinal p=0.754 | permutação p=0.0129
+      A/A: medianas +1.32 / +1.03 / -3.39% | |ruído| mediano 3.39%
+
+curta: desenho [B]
+  (a) todas: 10 rodadas | A 14.009 ms | B 13.949 ms | diferença mediana -0.56% (-0.080 ms) | contra 4/10 | sinal p=0.754 | permutação p=0.5503
+      A/A: medianas +1.01 / -1.72 / +0.19% | |ruído| mediano 1.72%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 10 rodadas | A 14.009 ms | B 13.949 ms | diferença mediana -0.56% (-0.080 ms) | contra 4/10 | sinal p=0.754 | permutação p=0.5503
+      A/A: medianas +1.01 / -1.72 / +0.19% | |ruído| mediano 1.72%
+
+curta: imaPara [B]
+  (a) todas: 10 rodadas | A 0.306 ms | B 0.275 ms | diferença mediana -9.76% (-0.030 ms) | contra 0/10 | sinal p=0.002 | permutação p=0.0008
+      A/A: medianas -0.92 / +3.24 / -0.60% | |ruído| mediano 5.51%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 10 rodadas | A 0.306 ms | B 0.275 ms | diferença mediana -9.76% (-0.030 ms) | contra 0/10 | sinal p=0.002 | permutação p=0.0008
+      A/A: medianas -0.92 / +3.24 / -0.60% | |ruído| mediano 5.51%
+
+longa: mediana de 120 [B]
+  (a) todas: 10 rodadas | A 32.358 ms | B 32.188 ms | diferença mediana -0.55% (-0.179 ms) | contra 3/10 | sinal p=0.344 | permutação p=0.1719
+      A/A: medianas +1.07 / -0.08 / -0.71% | |ruído| mediano 1.11%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 10 rodadas | A 32.358 ms | B 32.188 ms | diferença mediana -0.55% (-0.179 ms) | contra 3/10 | sinal p=0.344 | permutação p=0.1719
+      A/A: medianas +1.07 / -0.08 / -0.71% | |ruído| mediano 1.11%
+
+longa: média de 120 [B]
+  (a) todas: 10 rodadas | A 33.042 ms | B 32.987 ms | diferença mediana -0.18% (-0.059 ms) | contra 5/10 | sinal p=1.000 | permutação p=0.5977
+      A/A: medianas +0.44 / +0.28 / -0.86% | |ruído| mediano 0.82%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 10 rodadas | A 33.042 ms | B 32.987 ms | diferença mediana -0.18% (-0.059 ms) | contra 5/10 | sinal p=1.000 | permutação p=0.5977
+      A/A: medianas +0.44 / +0.28 / -0.86% | |ruído| mediano 0.82%
+
+longa: montagem (mediana) [B]
+  (a) todas: 10 rodadas | A 17.574 ms | B 17.411 ms | diferença mediana -0.76% (-0.133 ms) | contra 3/10 | sinal p=0.344 | permutação p=0.2278
+      A/A: medianas +1.25 / +0.17 / -0.88% | |ruído| mediano 1.76%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 10 rodadas | A 17.574 ms | B 17.411 ms | diferença mediana -0.76% (-0.133 ms) | contra 3/10 | sinal p=0.344 | permutação p=0.2278
+      A/A: medianas +1.25 / +0.17 / -0.88% | |ruído| mediano 1.76%
+
+longa: desenho (mediana) [B]
+  (a) todas: 10 rodadas | A 14.096 ms | B 14.100 ms | diferença mediana -0.14% (-0.020 ms) | contra 4/10 | sinal p=0.754 | permutação p=0.7109
+      A/A: medianas +0.56 / -0.05 / -0.83% | |ruído| mediano 0.96%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 10 rodadas | A 14.096 ms | B 14.100 ms | diferença mediana -0.14% (-0.020 ms) | contra 4/10 | sinal p=0.754 | permutação p=0.7109
+      A/A: medianas +0.56 / -0.05 / -0.83% | |ruído| mediano 0.96%
+
+longa: imaPara (mediana) [B]
+  (a) todas: 10 rodadas | A 0.355 ms | B 0.343 ms | diferença mediana -3.73% (-0.013 ms) | contra 1/10 | sinal p=0.021 | permutação p=0.0147
+      A/A: medianas +0.89 / +0.69 / -1.58% | |ruído| mediano 1.76%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 10 rodadas | A 0.355 ms | B 0.343 ms | diferença mediana -3.73% (-0.013 ms) | contra 1/10 | sinal p=0.021 | permutação p=0.0147
+      A/A: medianas +0.89 / +0.69 / -1.58% | |ruído| mediano 1.76%
+
+longa, só os quadros com portão fechado (mediana) [B]
+  rodadas com esses quadros em todos os lados: 0 rodadas
+
+longa, só os quadros com portão aberto (mediana) [B]
+  rodadas com esses quadros em todos os lados: 10 rodadas | A 32.358 ms | B 32.188 ms | diferença mediana -0.55% (-0.179 ms) | contra 3/10 | sinal p=0.344 | permutação p=0.1719
+      A/A: medianas +1.07 / -0.08 / -0.71% | |ruído| mediano 1.11%
+
+curta: média dos 4 quadros [F]
+  (a) todas: 10 rodadas | A 31.358 ms | F 30.267 ms | diferença mediana -3.94% (-1.249 ms) | contra 0/10 | sinal p=0.002 | permutação p=0.0120
+      A/A: medianas +0.88 / +0.37 / -2.01% | |ruído| mediano 2.21%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 0 rodadas
+
+curta: 1º quadro [F]
+  (a) todas: 10 rodadas | A 33.750 ms | F 34.880 ms | diferença mediana +1.79% (+0.599 ms) | contra 6/10 | sinal p=0.754 | permutação p=0.7189
+      A/A: medianas +5.33 / +2.44 / -2.75% | |ruído| mediano 6.77%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 0 rodadas
+
+curta: montagem [F]
+  (a) todas: 10 rodadas | A 17.025 ms | F 15.262 ms | diferença mediana -10.42% (-1.796 ms) | contra 0/10 | sinal p=0.002 | permutação p=0.0003
+      A/A: medianas +1.32 / +1.03 / -3.39% | |ruído| mediano 3.39%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 0 rodadas
+
+curta: desenho [F]
+  (a) todas: 10 rodadas | A 14.009 ms | F 14.558 ms | diferença mediana +3.73% (+0.524 ms) | contra 9/10 | sinal p=0.021 | permutação p=0.0005
+      A/A: medianas +1.01 / -1.72 / +0.19% | |ruído| mediano 1.72%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 0 rodadas
+
+curta: imaPara [F]
+  (a) todas: 10 rodadas | A 0.306 ms | F 0.321 ms | diferença mediana +1.48% (+0.005 ms) | contra 5/10 | sinal p=1.000 | permutação p=0.6448
+      A/A: medianas -0.92 / +3.24 / -0.60% | |ruído| mediano 5.51%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 0 rodadas
+
+longa: mediana de 120 [F]
+  (a) todas: 10 rodadas | A 32.358 ms | F 29.085 ms | diferença mediana -9.73% (-3.146 ms) | contra 0/10 | sinal p=0.002 | permutação p=0.0002
+      A/A: medianas +1.07 / -0.08 / -0.71% | |ruído| mediano 1.11%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 0 rodadas
+
+longa: média de 120 [F]
+  (a) todas: 10 rodadas | A 33.042 ms | F 29.721 ms | diferença mediana -10.08% (-3.331 ms) | contra 0/10 | sinal p=0.002 | permutação p=0.0003
+      A/A: medianas +0.44 / +0.28 / -0.86% | |ruído| mediano 0.82%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 0 rodadas
+
+longa: montagem (mediana) [F]
+  (a) todas: 10 rodadas | A 17.574 ms | F 14.030 ms | diferença mediana -19.94% (-3.502 ms) | contra 0/10 | sinal p=0.002 | permutação p=0.0002
+      A/A: medianas +1.25 / +0.17 / -0.88% | |ruído| mediano 1.76%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 0 rodadas
+
+longa: desenho (mediana) [F]
+  (a) todas: 10 rodadas | A 14.096 ms | F 14.188 ms | diferença mediana +0.63% (+0.089 ms) | contra 7/10 | sinal p=0.344 | permutação p=0.2157
+      A/A: medianas +0.56 / -0.05 / -0.83% | |ruído| mediano 0.96%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 0 rodadas
+
+longa: imaPara (mediana) [F]
+  (a) todas: 10 rodadas | A 0.355 ms | F 0.365 ms | diferença mediana +3.94% (+0.014 ms) | contra 9/10 | sinal p=0.021 | permutação p=0.0008
+      A/A: medianas +0.89 / +0.69 / -1.58% | |ruído| mediano 1.76%
+  (b) portão fechado: 0 rodadas
+  (c) portão aberto: 0 rodadas
+
+longa, só os quadros com portão fechado (mediana) [F]
+  rodadas com esses quadros em todos os lados: 0 rodadas
+
+longa, só os quadros com portão aberto (mediana) [F]
+  rodadas com esses quadros em todos os lados: 0 rodadas
+
+Portão (quadros com encontros abertos / total) e aquecimento, por lado:
+  A1: curta 40/40 (nos 2 de aquecimento, só informação: 20/20), longa 1919/1919; msDosEncontros mediana 3.44, máx 13.22; aquecimento 69.5; não estáveis 0
+  A2: curta 40/40 (nos 2 de aquecimento, só informação: 20/20), longa 1852/1852; msDosEncontros mediana 3.36, máx 12.23; aquecimento 60.5; não estáveis 0
+  A3: curta 40/40 (nos 2 de aquecimento, só informação: 20/20), longa 1898/1898; msDosEncontros mediana 3.40, máx 12.30; aquecimento 60.5; não estáveis 0
+  B: curta 40/40 (nos 2 de aquecimento, só informação: 20/20), longa 1866/1866; msDosEncontros mediana 3.40, máx 15.78; aquecimento 61; não estáveis 0
+  F: curta 0/40 (nos 2 de aquecimento, só informação: 0/20), longa 0/1822; msDosEncontros -; aquecimento 60; não estáveis 0
+
+Portão por tomada (aberto / misto / fechado):
+  A1: 4 quadros curtos 10 / 0 / 0 | 120 longos 10 / 0 / 0
+  A2: 4 quadros curtos 10 / 0 / 0 | 120 longos 10 / 0 / 0
+  A3: 4 quadros curtos 10 / 0 / 0 | 120 longos 10 / 0 / 0
+  B: 4 quadros curtos 10 / 0 / 0 | 120 longos 10 / 0 / 0
+  F: 4 quadros curtos 0 / 0 / 10 | 120 longos 0 / 0 / 10
+  curta [B] contra os A de mesmo portão, fechado: 0 rodadas
+  curta [B] contra os A de mesmo portão, aberto: 10 rodadas, mediana -2.81%, contra 4/10
+  longa [B] contra os A de mesmo portão, fechado: 0 rodadas
+  longa [B] contra os A de mesmo portão, aberto: 10 rodadas, mediana -0.55%, contra 3/10
+  curta [F] contra os A de mesmo portão, fechado: 0 rodadas
+  curta [F] contra os A de mesmo portão, aberto: 0 rodadas
+  longa [F] contra os A de mesmo portão, fechado: 0 rodadas
+  longa [F] contra os A de mesmo portão, aberto: 0 rodadas
+Efeito de posição nos A (longa, % da média dos A): 1ª +0.19, 2ª +0.96, 3ª -0.36, 4ª -0.16, 5ª -0.41
+ 1 A1: 33.6/32.59  A3: 30.8/32.36  B: 30.9/32.31  F: 31.3/29.20  A2: 31.0/32.20  CPU 10,10,11,10,12
+ 2 A3: 30.5/32.21  B: 31.2/31.75  A2: 31.2/32.11  A1: 30.9/32.75  F: 30.3/29.33  CPU 10,19,11,16,10
+ 3 B: 29.8/31.58  A2: 30.9/32.86  F: 30.2/29.24  A3: 32.4/32.02  A1: 31.9/32.17  CPU 13,11,11,11,11
+ 4 A2: 31.5/33.11  F: 28.7/28.98  A1: 31.0/32.55  B: 32.6/32.75  A3: 30.7/32.70  CPU 10,11,13,10,11
+ 5 F: 30.7/28.48  A1: 32.1/32.36  A3: 31.0/32.39  A2: 31.9/32.61  B: 32.0/32.52  CPU 12,10,11,11,14
+ 6 A2: 32.3/32.31  F: 30.7/29.04  A1: 31.7/32.65  A3: 30.8/32.09  B: 30.7/32.06  CPU 17,15,20,11,15
+ 7 B: 31.3/31.64  A2: 31.2/32.48  F: 29.2/29.03  A1: 31.8/32.57  A3: 30.8/31.29  CPU 16,10,10,15,10
+ 8 F: 28.3/29.13  A1: 32.4/32.44  A3: 31.6/32.03  B: 29.7/31.76  A2: 32.6/32.11  CPU 15,13,17,13,17
+ 9 A1: 33.2/32.36  A3: 32.8/32.58  B: 30.7/32.62  A2: 31.2/31.68  F: 28.0/29.03  CPU 11,15,11,11,11
+10 A3: 32.2/31.58  B: 30.1/32.56  A2: 31.0/31.94  F: 30.4/29.21  A1: 30.5/32.28  CPU 11,11,14,12,11

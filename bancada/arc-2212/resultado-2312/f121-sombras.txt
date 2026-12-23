@@ -1,0 +1,42 @@
+
+2-software-1x-tudo-caro [decide a F121]: 6 de 6 blocos úteis; ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0); Chrome 159.0.8154.113; 162 pedras
+medida	A_ms	B_ms	ganho_med_%	min	max	favor	ruido_A_med_%	ruido_B_med_%
+PRINCIPAL início do 3D até lido	3086.3	2096.9	+32.47	+28.27	+33.90	6/6	5.96	2.88
+clique até lido	5432.4	4401.1	+18.71	+16.56	+20.48	6/6	4.40	1.78
+criarDesenho	42.8	44.1	-2.53	-7.00	+0.61	1/6	7.50	6.98
+desenho e pintura	3043.3	2052.9	+32.99	+28.70	+34.36	6/6	5.97	2.84
+
+4-placa-1x-tudo-caro [decide a F121]: 6 de 6 blocos úteis; ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664); Chrome 159.0.8154.113; 162 pedras
+medida	A_ms	B_ms	ganho_med_%	min	max	favor	ruido_A_med_%	ruido_B_med_%
+PRINCIPAL início do 3D até lido	1219.9	1150.6	+6.56	-0.52	+9.76	5/6	3.95	3.31
+clique até lido	3436.3	3405.6	+1.58	+0.17	+2.85	6/6	2.44	2.41
+criarDesenho	46.1	46.0	-0.30	-3.90	+1.40	3/6	7.45	2.73
+desenho e pintura	1173.7	1104.4	+6.86	-0.52	+10.11	5/6	4.16	3.50
+
+6-software-4x-tudo-caro [decide a F121]: 6 de 6 blocos úteis; ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0); Chrome 159.0.8154.113; 162 pedras
+medida	A_ms	B_ms	ganho_med_%	min	max	favor	ruido_A_med_%	ruido_B_med_%
+PRINCIPAL início do 3D até lido	12789.8	9692.3	+24.26	+23.44	+24.69	6/6	1.90	0.28
+clique até lido	26200.1	23234.0	+11.47	+10.64	+11.75	6/6	2.03	0.86
+criarDesenho	200.9	203.3	-0.92	-10.88	+1.92	2/6	2.52	2.59
+desenho e pintura	12586.7	9492.9	+24.70	+23.85	+25.09	6/6	1.94	0.25
+
+1-software-1x-cima4 [só teste do desenho: não cabe no campo do editor]: 6 de 6 blocos úteis; ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0); Chrome 159.0.8154.113; 91 pedras
+medida	A_ms	B_ms	ganho_med_%	min	max	favor	ruido_A_med_%	ruido_B_med_%
+PRINCIPAL início do 3D até lido	1906.8	1286.0	+33.58	+30.25	+34.09	6/6	2.58	2.48
+clique até lido	4131.2	3479.0	+15.39	+14.50	+17.40	6/6	0.99	1.67
+criarDesenho	28.1	28.8	-1.08	-12.45	+4.84	2/6	8.72	5.16
+desenho e pintura	1877.9	1257.7	+34.12	+30.70	+34.66	6/6	2.52	2.60
+
+3-placa-1x-cima4 [só teste do desenho: não cabe no campo do editor]: 6 de 6 blocos úteis; ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664); Chrome 159.0.8154.113; 91 pedras
+medida	A_ms	B_ms	ganho_med_%	min	max	favor	ruido_A_med_%	ruido_B_med_%
+PRINCIPAL início do 3D até lido	1522.6	1507.3	+1.00	-3.56	+4.44	4/6	2.48	2.01
+clique até lido	3685.9	3700.6	+0.16	-3.36	+3.06	3/6	0.57	1.28
+criarDesenho	30.1	29.8	-0.69	-6.20	+4.69	3/6	6.01	6.25
+desenho e pintura	1494.3	1477.4	+1.13	-3.69	+4.48	4/6	2.37	1.97
+
+5-software-4x-cima4 [só teste do desenho: não cabe no campo do editor]: 3 de 6 blocos úteis; ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0); Chrome 159.0.8154.113; 91 pedras
+medida	A_ms	B_ms	ganho_med_%	min	max	favor	ruido_A_med_%	ruido_B_med_%
+PRINCIPAL início do 3D até lido	8361.2	6248.3	+25.00	+24.55	+25.28	3/3	2.60	1.53
+clique até lido	21439.6	19346.2	+9.48	+8.47	+10.12	3/3	1.46	1.71
+criarDesenho	132.1	138.3	-6.47	-7.02	-1.63	0/3	3.99	10.33
+desenho e pintura	8227.8	6111.7	+25.51	+25.04	+25.72	3/3	2.58	1.61

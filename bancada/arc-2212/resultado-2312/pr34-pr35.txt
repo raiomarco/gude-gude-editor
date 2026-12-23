@@ -1,0 +1,35 @@
+
+pr35-ganho: 8 de 8 blocos úteis; Chrome 159.0.8154.113
+caso	A_ms	B_ms	ganho_med_%	ganho_min	ganho_max	favor	ruido_A_med_%	ruido_B_med_%
+tudo-caro|perto|sem	0.571	0.383	+32.98	+29.13	+34.49	8/8	3.18	2.10
+tudo-caro|perto|todos	1.575	0.759	+51.57	+49.42	+53.14	8/8	2.44	1.99
+tudo-caro|medio|sem	0.436	0.297	+32.44	+22.43	+34.96	8/8	1.92	3.08
+tudo-caro|medio|todos	1.414	0.543	+60.99	+58.77	+69.35	8/8	13.92	1.76
+tudo-caro|longe|sem	0.716	0.651	+9.71	-0.93	+19.79	7/8	11.31	15.80
+tudo-caro|longe|todos	1.625	0.866	+45.87	+40.13	+49.71	8/8	10.27	6.50
+cima4|perto|sem	0.550	0.308	+47.44	+38.46	+52.13	8/8	16.62	11.43
+cima4|perto|todos	1.211	0.438	+65.40	+61.14	+68.96	8/8	11.08	7.12
+cima4|medio|sem	0.537	0.267	+51.01	+42.25	+58.79	8/8	27.06	12.15
+cima4|medio|todos	1.174	0.446	+61.29	+57.55	+69.04	8/8	22.56	6.95
+cima4|longe|sem	0.664	0.423	+35.66	+23.71	+45.99	8/8	10.67	10.55
+cima4|longe|todos	1.331	0.638	+52.58	+32.43	+55.57	8/8	20.13	10.38
+canhoes-198|perto|sem	1.534	0.120	+92.35	+89.77	+92.98	8/8	15.31	1.31
+canhoes-198|perto|todos	5.007	0.387	+92.28	+91.29	+94.21	8/8	19.33	0.58
+canhoes-198|medio|sem	1.632	0.130	+91.93	+91.00	+93.14	8/8	17.02	1.06
+canhoes-198|medio|todos	4.522	0.566	+87.45	+85.85	+88.39	8/8	10.61	0.47
+canhoes-198|longe|sem	2.072	1.984	-0.08	-10.93	+20.72	3/8	8.54	8.03
+canhoes-198|longe|todos	13.640	11.999	+11.12	-2.81	+20.73	6/8	15.12	5.62
+cima1|perto|sem	0.041	0.028	+35.32	+13.79	+48.10	8/8	10.79	16.33
+cima1|perto|todos	0.081	0.060	+23.60	+14.84	+31.54	8/8	23.27	15.67
+cima1|medio|sem	0.031	0.027	+8.93	-43.75	+35.48	5/8	21.34	7.03
+cima1|medio|todos	0.076	0.059	+21.21	-1.75	+30.15	7/8	11.49	27.13
+cima1|longe|sem	0.050	0.055	-10.38	-37.33	+29.13	2/8	15.76	29.17
+cima1|longe|todos	0.097	0.087	+6.35	-4.61	+24.85	7/8	11.54	10.97
+
+pr34-canhoes-198: 8 de 8 blocos úteis; Chrome 159.0.8154.113
+caso	A_ms	B_ms	ganho_med_%	ganho_min	ganho_max	favor	ruido_A_med_%	ruido_B_med_%
+canhoes-198|primeira	120.850	39.875	+66.28	+64.14	+68.41	8/8	0.75	1.82
+
+pr34-tudo-caro (trios A/B/A'); Chrome 159.0.8154.113
+  com 6 trios: 129.9 -> 115.0 ms, ganho mediano +11.94%, a favor 6/6, ruído A/A mediano 3.77%
+  com 7 trios (o 7º é de outro dia e sem o monitor de pwsh): 129.3 -> 114.3 ms, ganho mediano +11.99%, a favor 7/7, ruído A/A mediano 2.72%
