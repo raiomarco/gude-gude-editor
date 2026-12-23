@@ -20,6 +20,8 @@ const falhou = (parte, onde) => { R.diferentes++; if (R.primeiras.length < 5) R.
 const comparar = (parte, certa, nova) => { R.comparacoes++; const d = diferenca(certa, nova); if (d) falhou(parte, d); };
 // (o chão dos blocos só existe na F144, para a montagem seguinte: não é resultado)
 const semChao = ({ chaoDosBlocos, ...a }) => a;
+// (ao abrir, o editor põe `choques` antes de `foraDoCampo`, porque o campo só ganha centro depois: a ordem dessas chaves não é resultado; chave a mais ou a menos continua acusada)
+const naOrdemDe = (certa, a) => Object.fromEntries([...Object.keys(certa).filter((k) => k in a), ...Object.keys(a).filter((k) => !(k in certa))].map((k) => [k, a[k]]));
 const quadros = (an, comImagem) => {
   E.analise = an; E.prepararSetas(); E.zerarQuadro(); comecarQuadro(); E.quadro(relogio.agora); const l = [fimDoQuadro()];
   if (comImagem) { comecarQuadro(); E.quadro(relogio.agora + 300); l.push(fimDoQuadro()); }
@@ -38,7 +40,7 @@ function conferir() {
   const esperada = { ...nova, avisos: [...nova.avisos] };
   E.conferirCampo(esperada); esperada.choques = E.choquesDosCanhoes(esperada.pista);
   for (const q of esperada.choques) esperada.avisos.push({ texto: "Choque no ar", bloco: q.a.bloco, blocos: [q.a.bloco, q.b.bloco], ir: q.centro, choque: true });
-  comparar("análise do editor", esperada, semChao(an));
+  comparar("análise do editor", esperada, naOrdemDe(esperada, semChao(an)));
   if (!an.ok) R.comErros++; if (an.choques.length) R.comChoques++;
   const imagem = R.passos % 4 === 0;
   comparar("quadro", quadros(esperada, imagem), quadros(an, imagem));

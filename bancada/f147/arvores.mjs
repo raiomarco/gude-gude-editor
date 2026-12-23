@@ -15,7 +15,7 @@ function trocar(a, f, de, para) { const s = ler(a, f); assert.equal(s.split(de).
 rmSync(raiz, { recursive: true, force: true });
 for (const [a, ref] of Object.entries(REFS)) {
   mkdirSync(raiz + a, { recursive: true });
-  execFileSync("tar", ["-x", "-C", raiz + a], { input: git("archive", ref, "--", ":(glob)*.js"), maxBuffer: 1 << 28 });
+  execFileSync("tar", ["-xf", "-"], { cwd: raiz + a, input: git("archive", ref, "--", ":(glob)*.js"), maxBuffer: 1 << 28 });
   gravar(a, "package.json", '{"type":"module"}\n');
 }
 // ---------- a junção ----------
