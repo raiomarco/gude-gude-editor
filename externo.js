@@ -286,8 +286,7 @@ function montarSimulacaoDoTeste(manterCamera) {
   else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
   const semente = 100000000 + Math.floor(Math.random() * 4194967295);
   const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
-  const adiarCelulas = noCheckpoint();
-  const sim = criarSimulacao(RAPIER, teste.pista, { quantas, semente, lugares, adiarCelulas });
+  const sim = criarSimulacao(RAPIER, teste.pista, { quantas, semente, lugares, adiarCelulas: true });
   if (lugares && lugares.length && !manterCamera) {   // (a câmera nas bolinhas do checkpoint)
     const xs = lugares.map((q) => q[0]), ys = lugares.map((q) => q[1]), topo = $("teste-barra").getBoundingClientRect().bottom + 10;
     teste.cam.zoom = Math.min(innerWidth / (Math.max(...xs) - Math.min(...xs) + 1200), (innerHeight - topo) / (Math.max(...ys) - Math.min(...ys) + 1200));
@@ -296,14 +295,16 @@ function montarSimulacaoDoTeste(manterCamera) {
   sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
   if (sim.completarCelulas) {
-    // Aproveita as folgas entre quadros. Se clicar antes, largar termina a conta.
+    // Uma fatia curta depois de cada quadro. A corrida não espera a grade:
+    // com ela pela metade, anda igual.
+    const depoisDoQuadro = () => requestAnimationFrame(() => setTimeout(adiantar, 0));
     function adiantar() {
       if (teste.sim !== sim || !sim.completarCelulas) return;
-      const ate = performance.now() + 10;
+      const ate = performance.now() + 4;
       sim.completarCelulas(() => performance.now() >= ate);
-      if (sim.completarCelulas) setTimeout(adiantar, 0);
+      if (sim.completarCelulas) depoisDoQuadro();
     }
-    requestAnimationFrame(() => setTimeout(adiantar, 0));
+    depoisDoQuadro();
   }
   $("teste-largar").disabled = false;
 }
