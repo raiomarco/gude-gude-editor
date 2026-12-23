@@ -142,6 +142,7 @@ function definirPodeEditar(valor, forcar = false) {
   if (valor === podeEditar && !forcar && $("ed-bloqueio").dataset.pronto) return;
   podeEditar = valor;
   $("ed-bloqueio").dataset.pronto = "1";
+  concluirSeta();   // (o painel abaixo lê a análise)
   const texto = erroDoArquivo ? erroDoArquivo : podeEditar ? "" : "Corrida aberta: o editor fica travado até voltar à seleção de pistas.";
   for (const id of ["ed-bloqueio", "ed-bloqueio-construcao"]) { $(id).hidden = !texto; $(id).textContent = texto; }
   if (aberto) { if (!$("ed-lista").hidden) mostrarLista(); else { mostrarPainel(); mostrarSituacao(); } }
