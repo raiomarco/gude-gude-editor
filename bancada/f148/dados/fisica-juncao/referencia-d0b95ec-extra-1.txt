@@ -1,0 +1,6 @@
+IGUAL     portal-e-encontro/200/25s assinatura b5b4a3d5 (ref b5b4a3d5)
+IGUAL     bumper-e-caixa/100/35s assinatura f98b7ff1 (ref f98b7ff1)
+IGUAL     canhoes-cruzados/200/60s assinatura 4e0517b3 (ref 4e0517b3)
+IGUAL     cima4/200/180s assinatura 05a6e1d3 (ref 05a6e1d3)
+IGUAL     pecas-v25/200/90s assinatura fde18936 (ref fde18936)
+OK: tudo idêntico ao original

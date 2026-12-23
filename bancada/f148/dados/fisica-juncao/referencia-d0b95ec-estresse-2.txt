@@ -1,0 +1,3 @@
+IGUAL     tudo-caro/1000/60s assinatura 351f0163 (ref 351f0163)
+IGUAL     roletas/200/60s assinatura 06bae14c (ref 06bae14c)
+OK: tudo idêntico ao original

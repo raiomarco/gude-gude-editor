@@ -1,0 +1,3 @@
+IGUAL     longa/200/60s assinatura f47176f8 (ref f47176f8)
+IGUAL     roletas/1000/60s assinatura d46de63c (ref d46de63c)
+OK: tudo idêntico ao original

@@ -1,0 +1,1 @@
+{"arvore":"v297","pista":"tudo-caro","campoAmpliado":false,"aberta":12.46,"abertaVetores":0,"reaproveitou":false,"testando":72.61,"testandoVetores":18.17,"voltou":22.61,"voltouVetores":0,"editou":22.67,"editouVetores":0,"saiu":22.78,"saiuVetores":0,"abriuOutra":11.3,"abriuOutraVetores":0}

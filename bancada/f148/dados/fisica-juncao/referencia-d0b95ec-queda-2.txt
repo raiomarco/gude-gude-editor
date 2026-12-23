@@ -1,0 +1,9 @@
+IGUAL     cima1/1000 com queda assinatura fa50816f (ref fa50816f)
+IGUAL     cima2/1000 com queda assinatura 2b188566 (ref 2b188566)
+IGUAL     cima3/1000 com queda assinatura c5f6edef (ref c5f6edef)
+IGUAL     cima4/1000 com queda assinatura 6d0c09c6 (ref 6d0c09c6)
+IGUAL     portal-e-encontro/1000 com queda assinatura a979aa7d (ref a979aa7d)
+IGUAL     canhoes-cruzados/1000 com queda assinatura f2b9eec3 (ref f2b9eec3)
+IGUAL     funil-com-pinos/1000 com queda assinatura 4964936b (ref 4964936b)
+IGUAL     apocalipse/1000 com queda assinatura 02648ea6 (ref 02648ea6)
+OK: tudo idêntico ao original

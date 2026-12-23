@@ -1,0 +1,1 @@
+{"arvore":"mem-preparar-reuso-fina","pista":"tudo-caro","campoAmpliado":false,"aberta":12.14,"abertaVetores":-0.03,"reaproveitou":true,"testando":55.34,"testandoVetores":5.56,"voltou":48.1,"voltouVetores":5.55,"editou":12.5,"editouVetores":-0.03,"saiu":48.22,"saiuVetores":5.55,"abriuOutra":1.02,"abriuOutraVetores":-0.03}

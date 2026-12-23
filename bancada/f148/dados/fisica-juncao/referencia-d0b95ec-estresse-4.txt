@@ -1,0 +1,3 @@
+IGUAL     longa/1000/60s assinatura 86f39c41 (ref 86f39c41)
+IGUAL     funis/200/60s assinatura db615544 (ref db615544)
+OK: tudo idêntico ao original

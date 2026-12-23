@@ -10,8 +10,8 @@ const [arvore, id] = process.argv.slice(2);
 const campo = id === "cima4" ? 128000 : 0;
 const { E, X, PISTAS_OFICIAIS } = await carregar(arvore, undefined, campo);
 const ler = async () => { fila.length = 0; for (let k = 0; k < 8; k++) { await umaVolta(); globalThis.gc(); } const u = process.memoryUsage(); return [u.heapUsed, u.arrayBuffers]; };
-const testar = async () => { ids["ed-recados"].children = []; E.testar(); if (!X.teste.pista) return false; await esperarAte(() => X.teste.sim, "simulação"); umQuadro(); return true; };
-const voltar = () => { ids["teste-voltar"].click(); ids["ed-recados"].children = []; };
+const testar = async () => { ids["ed-recados"]?.replaceChildren(); E.testar(); if (!X.teste.pista) return false; await esperarAte(() => X.teste.sim, "simulação"); umQuadro(); return true; };
+const voltar = () => { ids["teste-voltar"].click(); ids["ed-recados"]?.replaceChildren(); };
 const pequena = definicao(PISTAS_OFICIAIS, "bumper-e-caixa"), grande = definicao(PISTAS_OFICIAIS, id);
 for (let k = 0; k < 2; k++) { E.abrirDefinicao(pequena); await testar(); voltar(); }
 const zero = await ler(), r = {};

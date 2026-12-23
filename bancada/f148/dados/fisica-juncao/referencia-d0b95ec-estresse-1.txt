@@ -1,0 +1,3 @@
+IGUAL     tudo-caro/200/60s assinatura 1e89e706 (ref 1e89e706)
+IGUAL     diagonal/1000/60s assinatura da032c38 (ref da032c38)
+OK: tudo idêntico ao original
