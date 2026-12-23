@@ -83,7 +83,7 @@ let rascunho = null;            // {id, nome, tema, blocos} (+ comunidade, autor
 let travada = false;
 let salvoComo = "";
 let analise = null;             // montarPista(rascunho)
-let montagemCompleta = null;    // {chave, analise}, sem os avisos de choque do editor
+let montagemCompleta = null;    // {chave, analise, outra}, sem os avisos de choque do editor (outra: a penúltima)
 let marcados = new Set();       // ids dos blocos escolhidos
 let copiados = null;
 let proximoId = 1;
@@ -330,6 +330,7 @@ function sairDaConstrucao() {
   fecharTemas();
   if (mudou() && !confirmar($("ed-sair"), EXTERNO ? "Sair sem gerar o código?" : "Sair sem salvar?")) return;
   rascunho = null;
+  montagemCompleta = null;   // (não segura a última pista montada na lista)
   mostrarLista();
   buscarLista();
 }
@@ -646,7 +647,13 @@ function reanalisar() {
   // (03/12) Sem mudanças, Testar evita duas remontagens.
   // Os avisos do editor continuam sendo refeitos aqui.
   const chave = chaveDaMontagem(rascunho);
-  if (chave === null || montagemCompleta?.chave !== chave) montagemCompleta = { chave, analise: montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO }) };
+  if (chave === null || montagemCompleta?.chave !== chave) {
+    // (a penúltima também fica: desfazer e refazer logo depois de uma edição só trocam as duas)
+    const ultima = montagemCompleta, outra = ultima?.outra;
+    montagemCompleta = chave !== null && outra?.chave === chave ? outra : { chave, analise: montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO }) };
+    if (ultima) ultima.outra = null;
+    montagemCompleta.outra = ultima;
+  }
   const montada = montagemCompleta.analise;
   // (a lista na pista lida e no Testar é a original, sem os avisos do editor)
   analise = { ...montada, avisos: [...montada.avisos] };
