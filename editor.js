@@ -3032,7 +3032,7 @@ function prepararSetas() {
     for (const q of z.poligono) { x1 = Math.min(x1, q[0]); x2 = Math.max(x2, q[0]); y1 = Math.min(y1, q[1]); y2 = Math.max(y2, q[1]); }
     const yInicial = Math.ceil(y1 / e) * e;
     let x = Math.ceil(x1 / e) * e;
-    if (x - e > x1 - 1e-6) naBeirada.add(x - e);   // (coluna colada na caixa, do lado de fora: o arredondamento pode pôr o ponto dentro)
+    if (x - e > x1 - 1e-6) naBeirada.add(x - e);   // (coluna colada na caixa, por fora: dentroDoPoligono faz conta no x, e o arredondamento pode pôr o ponto dentro)
     for (; x <= x2; x += e) for (let y = yInicial; y <= y2; y += e) {
       if (!dentroDoPoligono(x, y, z.poligono)) continue;
       const chave = (x / e) * 65536 + y / e, ponto = pontos.get(chave);
