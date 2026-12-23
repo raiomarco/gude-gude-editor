@@ -5,14 +5,14 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-export const REFS = { V: "d0b95eca", C: "551fbc38" };
+export const REFS = { V: "d0b95eca", C: "7c47a1dc" };
 export const ERROS = {
-  E1: ["outra ação não conclui a montagem pendente", "=> { if (!(tipo === \"keydown\" && e.repeat && e.key.startsWith(\"Arrow\"))) concluirSeta(); }, true);", "=> {}, true);"],
-  E2: ["a repetição não grava o passo do desfazer", "arrumarBotoes(); anotarMudanca(); setaPendente = true;", "arrumarBotoes(); setaPendente = true;"],
-  E3: ["o quadro não conclui: a tela fica velha até outra ação", "  concluirSeta();\n  if (montagemPendente)", "  if (montagemPendente)"],
-  E4: ["o quadro faz a montagem rápida no lugar da completa", "  concluirSeta();\n  if (montagemPendente)", "  if (setaPendente) { setaPendente = false; montagemPendente = true; }\n  if (montagemPendente)"],
+  E1: ["outra ação não conclui a montagem pendente", "if (repeticao(e) !== pendente) concluirMontagem();", ""],
+  E2: ["a repetição não grava o passo do desfazer", "arrumarBotoes(); anotarMudanca(); pendente = \"seta\";", "arrumarBotoes(); pendente = \"seta\";"],
+  E3: ["o quadro não conclui: a tela fica velha até outra ação", "  concluirMontagem();\n  if (montagemPendente)", "  if (montagemPendente)"],
+  E4: ["o quadro faz a montagem rápida no lugar da completa", "  concluirMontagem();\n  if (montagemPendente)", "  if (pendente) { pendente = \"\"; montagemPendente = true; }\n  if (montagemPendente)"],
   E5: ["o mouse andando não conclui: ímã e clareado leem a análise velha", "\"pointerdown\", \"pointermove\", \"pointerup\", \"pointercancel\", \"click\", \"input\"", "\"pointerdown\", \"pointerup\", \"pointercancel\", \"click\", \"input\""],
-  E6: ["a ordem trocada: a rápida do arrasto antes da completa da seta", "  concluirSeta();\n  if (montagemPendente) { montagemPendente = false; reanalisarRapido(); prepararSetas(); }", "  if (montagemPendente) { montagemPendente = false; reanalisarRapido(); prepararSetas(); }\n  concluirSeta();"],
+  E6: ["a ordem trocada: a rápida do arrasto antes da completa da seta", "  concluirMontagem();\n  if (montagemPendente) { montagemPendente = false; reanalisarRapido(); prepararSetas(); }", "  if (montagemPendente) { montagemPendente = false; reanalisarRapido(); prepararSetas(); }\n  concluirMontagem();"],
 };
 export const NOMES = [...Object.keys(REFS), ...Object.keys(ERROS)];
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

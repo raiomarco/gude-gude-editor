@@ -1,0 +1,1 @@
+Botões ao lado (botoes.mjs, DPR 1, 23/12 19h17): escondidos ou redesenhados, V e C dão a mesma imagem. tudo-caro: sem botões 77741ae2f213 nos dois, redesenhados d1c74141cc0c nos dois. canhoes-198: sem botões c1c69f6632e4 nos dois, redesenhados fb369cab9eb0 nos dois.
