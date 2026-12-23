@@ -1,0 +1,51 @@
+origin/pr/arrasto-reuso	candidata=0	grade-adiada=0	
+origin/pr/avisos-indice	candidata=0	grade-adiada=0	
+origin/pr/batalha-vetor	candidata=0	grade-adiada=0	
+origin/pr/camera-ladrilhos	candidata=1	grade-adiada=1	desenho.js externo.js 
+origin/pr/caminhos-simples-queda	candidata=1	grade-adiada=1	externo.js 
+origin/pr/canhao-indice	candidata=0	grade-adiada=0	
+origin/pr/canhoes-fora	candidata=0	grade-adiada=0	
+origin/pr/checkpoint-lugares	candidata=0	grade-adiada=0	
+origin/pr/choques-cache	candidata=0	grade-adiada=0	
+origin/pr/codificar	candidata=0	grade-adiada=0	
+origin/pr/codificar-rapido	candidata=0	grade-adiada=0	
+origin/pr/cores-canhao	candidata=0	grade-adiada=0	
+origin/pr/desenho-cache	candidata=0	grade-adiada=0	
+origin/pr/diagnostico-testar	candidata=1	grade-adiada=1	editor.js externo.js 
+origin/pr/editor-cache-arrasto	candidata=1	grade-adiada=1	blocos.js 
+origin/pr/editor-conexoes-visiveis	candidata=0	grade-adiada=0	
+origin/pr/editor-setas	candidata=1	grade-adiada=1	blocos.js fisica.js 
+origin/pr/fases-dos-turbos	candidata=1	grade-adiada=1	desenho.js 
+origin/pr/funis	candidata=1	grade-adiada=1	rapier2d-compat-0.14.0.es.js 
+origin/pr/funis-js	candidata=1	grade-adiada=1	fisica.js 
+origin/pr/funis-rapier	candidata=1	grade-adiada=1	rapier2d-compat-0.14.0.es.js 
+origin/pr/gosma	candidata=0	grade-adiada=0	
+origin/pr/grade-adiada	candidata=0	grade-adiada=0	
+origin/pr/grade-fina	candidata=0	grade-adiada=0	
+origin/pr/grade-laco	candidata=0	grade-adiada=0	
+origin/pr/hover-paredes	candidata=0	grade-adiada=0	
+origin/pr/ima-editor	candidata=0	grade-adiada=0	
+origin/pr/ima-grade	candidata=0	grade-adiada=0	
+origin/pr/indice-selecao-editor	candidata=0	grade-adiada=0	
+origin/pr/lados-faixas	candidata=0	grade-adiada=0	
+origin/pr/leituras-rapier	candidata=1	grade-adiada=1	fisica.js 
+origin/pr/miniatura-cache	candidata=0	grade-adiada=0	
+origin/pr/montagem-editor	candidata=0	grade-adiada=0	
+origin/pr/pas-rapidas	candidata=1	grade-adiada=1	fisica.js 
+origin/pr/passo-js	candidata=0	grade-adiada=0	
+origin/pr/portais	candidata=1	grade-adiada=1	fisica.js 
+origin/pr/preparar-pista	candidata=0	grade-adiada=0	
+origin/pr/quadro-recorte	candidata=0	grade-adiada=0	
+origin/pr/queda-ladrilhos	candidata=1	grade-adiada=1	desenho.js 
+origin/pr/queda-piso	candidata=1	grade-adiada=1	desenho.js 
+origin/pr/queda-rampa	candidata=1	grade-adiada=1	desenho.js 
+origin/pr/queda-sombra	candidata=0	grade-adiada=0	
+origin/pr/rapier-otimizado	candidata=1	grade-adiada=1	rapier2d-compat-0.14.0.es.js 
+origin/pr/reuso-editor	candidata=0	grade-adiada=0	
+origin/pr/setas-caixa	candidata=0	grade-adiada=0	
+origin/pr/testar-ciclo	candidata=1	grade-adiada=1	externo.js 
+origin/pr/testar-memoria	candidata=1	grade-adiada=1	externo.js 
+origin/pr/turbos-simples	candidata=0	grade-adiada=0	
+origin/pr/turbos-simples-2	candidata=1	grade-adiada=1	externo.js 
+origin/pr/worker-testar	candidata=1	grade-adiada=1	externo.js 
+origin/pr/zoom-caixa	candidata=0	grade-adiada=0	
