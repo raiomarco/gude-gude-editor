@@ -1,6 +1,6 @@
 # F144: a junção com o reuso no arrasto (Node) e o editor no navegador
 
-**Estado em 23/12/2026: ver «O que já rodou», no fim.**
+**Estado em 23/12/2026: dois ensaios, nenhum lote. Ver «O que já rodou», no fim.**
 
 V = d0b95eca (v2.97), P = d3f4d27f (`pr/lados-faixas` + `pr/reuso-editor`), C = ba4cb599 (F144), J = 3a05dd55 (C + `pr/arrasto-reuso` 08c9b2a, branch local `teste/lados-arrasto`).
 
@@ -51,8 +51,13 @@ Entra na fila, roda fora da árvore do T3, grava, faz o commit local e sai da fi
 
 ### Estimativas
 
-As de `lotes.mjs` são palpite até o ensaio (`lote.ps1 -Lote ensaio -Iniciar`) rodar.
+Só os tempos da Tudo Caro e da Cima4 em 4x foram medidos; os outros são extrapolação (ver `lotes.mjs`).
 
-## O que já rodou
+## O que já rodou (23/12/2026)
 
-Nada.
+**Nenhum lote. Só dois ensaios, e os dois falharam.** Os dados estão em `ensaio/`; os tempos de lá são de 1 bloco e não valem como medida.
+
+1. 07h01: o ímã devolvia a peça ao encaixe, então soltar não mudava nada e o Ctrl+Z ficava sem histórico. Corrigido em 1c0782f5. A imagem com placa varia entre tomadas da própria P, por isso entrou a comparação em software.
+2. 07h42: tempo e imagem funcionaram, mas os dois controles da Tudo Caro não foram acusados. O pixel plantado foi (17 de 17 fotos). O erro nos lados (Z) não: com 1 sítio, a análise da Z saiu igual à da P em todas as 17 fotos, ou seja, essas edições não mudam o lado de nenhuma parede vizinha. No 1º ensaio, noutro sítio, a mesma Z foi acusada ao girar.
+
+**Pendente antes do I0:** escolher, em Node, um sítio em que a Z muda o lado de alguma parede, e exigir isso no roteiro. **O critério da placa em `imagem.mjs` também não serve ainda:** a Z, com a análise igual, passou da variação da P (44 pixels contra 24), então uma C certa pode ser dada como DIFERENTE. Em software a P foi idêntica nas 30 leituras.
