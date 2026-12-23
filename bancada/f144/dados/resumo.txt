@@ -1,0 +1,64 @@
+prova lotes 56 pistas 35 lotes com diferença 0 {"edicoes":13400,"valores":48067262,"diferentes":0,"edicoesDiferentes":0,"atalho":11964,"completa":1436,"copiados":45849485,"refeitos":657600,"comIdRepetido":4639,"comParedesTiradas":9414,"tiradasMudaram":3322,"comMiolos":5621,"comPoligonoPequeno":13161,"comPoligonoGrande":12367,"rapidas":698,"erroNaMontagem":0,"segundos":1591.6010000000006} {"duplicar":868,"apagar":1017,"desfazer":1664,"mover":2345,"medida":554,"encostar":1000,"girar":1557,"grupo":392,"repetirId":143,"novo":663,"refazer":872,"reordenar":504,"encaixar":778,"mudarId":125,"quantas":128,"espelhar":385,"trocar":56,"voltar":56,"campo":153,"inverter":70,"nada":70}
+   tudo-caro 600 edições 14609665 lados 0 diferentes
+   cima4 600 edições 8154516 lados 0 diferentes
+   canhoes-198 600 edições 5309303 lados 0 diferentes
+   funis 200 edições 6872198 lados 0 diferentes
+   longa 200 edições 4134065 lados 0 diferentes
+   diagonal 200 edições 101891 lados 0 diferentes
+   diagonal-200 200 edições 119724 lados 0 diferentes
+   roletas 200 edições 5017838 lados 0 diferentes
+   cima1 400 edições 143095 lados 0 diferentes
+   cima2 400 edições 270473 lados 0 diferentes
+   canhoes-4 400 edições 157037 lados 0 diferentes
+   cima3 400 edições 593316 lados 0 diferentes
+   canhoes-8 400 edições 217702 lados 0 diferentes
+   apocalipse 400 edições 126208 lados 0 diferentes
+   botao-e-porta 400 edições 64284 lados 0 diferentes
+   bumper-e-caixa 400 edições 102281 lados 0 diferentes
+   canhoes-16 400 edições 439168 lados 0 diferentes
+   funil-com-pinos 400 edições 44745 lados 0 diferentes
+   canhoes-cruzados 400 edições 205425 lados 0 diferentes
+   portal-e-encontro 400 edições 90958 lados 0 diferentes
+   pecas-v25 400 edições 186100 lados 0 diferentes
+   bumper-espelho 400 edições 21561 lados 0 diferentes
+   bumper-lado 400 edições 58037 lados 0 diferentes
+   portal-s 400 edições 66695 lados 0 diferentes
+   parede-em-pedacos 400 edições 50212 lados 0 diferentes
+   ccd-rapidas 400 edições 25841 lados 0 diferentes
+   portal-legado 400 edições 135083 lados 0 diferentes
+   arena-tamanho 400 edições 33729 lados 0 diferentes
+   leitura-copia 400 edições 79557 lados 0 diferentes
+   diagonal-602 200 edições 289993 lados 0 diferentes
+   arena-turbo 400 edições 64914 lados 0 diferentes
+   arena-fixa 400 edições 64458 lados 0 diferentes
+   arena-quique-zero 400 edições 39664 lados 0 diferentes
+   leitura-portal 400 edições 72585 lados 0 diferentes
+   arena-quebra 400 edições 104941 lados 0 diferentes
+controle lotes 35 pistas 35 lotes com diferença 30 {"edicoes":2825,"valores":3917661,"diferentes":11641,"edicoesDiferentes":1072,"atalho":2467,"completa":358,"copiados":3652019,"refeitos":65268,"comIdRepetido":548,"comParedesTiradas":2012,"tiradasMudaram":712,"comMiolos":818,"comPoligonoPequeno":2815,"comPoligonoGrande":2546,"rapidas":142,"erroNaMontagem":0,"segundos":141.26099999999997} {"mover":509,"refazer":197,"medida":123,"encostar":203,"girar":341,"apagar":195,"desfazer":324,"grupo":71,"duplicar":194,"encaixar":178,"espelhar":91,"repetirId":22,"novo":136,"reordenar":92,"mudarId":28,"quantas":34,"campo":30,"nada":13,"trocar":13,"voltar":13,"inverter":18}
+   sem acusar: diagonal diagonal-200 longa arena-fixa diagonal-602
+| pista | caso | lados A | lados B | A/B | ruído lados % | montagem A | montagem B | ganho % | ruído % | load1 |
+|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| tudo-caro | abrir-fria (9) | 68.41 | 56.31 | 1.3× | 11.6 | 229.1 | 203.9 | 12.1 | 16.0 | 29.32–48.1 |
+| tudo-caro | abrir (9) | 57.32 | 48.34 | 1.2× | 11.1 | 148.1 | 127.6 | 14.5 | 17.6 | 29.32–48.1 |
+| tudo-caro | girar (9) | 67.47 | 10.43 | 5.7× | 22.9 | 159.7 | 100.2 | 33.7 | 20.9 | 29.32–48.1 |
+| tudo-caro | desfazer (9) | 67.42 | 13.76 | 4.6× | 20.7 | 168.5 | 100.0 | 34.3 | 15.2 | 29.32–48.1 |
+| tudo-caro | soltar (9) | 61.06 | 13.03 | 4.9× | 17.0 | 174.2 | 114.2 | 31.0 | 21.1 | 29.32–48.1 |
+| tudo-caro | grupo (9) | 69.83 | 22.37 | 3.1× | 20.0 | 187.6 | 107.5 | 30.1 | 22.6 | 29.32–48.1 |
+| cima4 | abrir-fria (9) | 63.04 | 55.97 | 1.1× | 31.3 | 201.7 | 222.3 | -12.8 | 22.0 | 29.32–46.65 |
+| cima4 | abrir (9) | 61.81 | 43.95 | 1.3× | 18.0 | 180.9 | 155.2 | 7.9 | 12.6 | 29.32–46.65 |
+| cima4 | girar (9) | 51.92 | 4.54 | 11.6× | 21.3 | 168.5 | 102.8 | 29.1 | 27.3 | 29.32–46.65 |
+| cima4 | desfazer (9) | 59.15 | 5.42 | 9.5× | 26.8 | 172.0 | 105.0 | 30.0 | 24.5 | 29.32–46.65 |
+| cima4 | soltar (9) | 65.52 | 4.19 | 14.0× | 17.0 | 167.6 | 105.3 | 32.2 | 17.2 | 29.32–46.65 |
+| cima4 | grupo (9) | 59.46 | 12.92 | 4.3× | 15.0 | 171.8 | 110.0 | 26.8 | 14.2 | 29.32–46.65 |
+| canhoes-198 | abrir-fria (9) | 32.15 | 27.79 | 1.4× | 20.1 | 243.2 | 237.0 | 2.6 | 33.1 | 28.27–42.02 |
+| canhoes-198 | abrir (9) | 34.57 | 22.07 | 1.4× | 19.7 | 194.4 | 166.7 | 11.5 | 28.2 | 28.27–42.02 |
+| canhoes-198 | girar (9) | 32.81 | 3.94 | 8.3× | 4.5 | 170.0 | 157.6 | 20.5 | 8.3 | 28.27–42.02 |
+| canhoes-198 | desfazer (9) | 29.66 | 4.15 | 7.8× | 11.7 | 183.8 | 159.0 | 12.7 | 13.3 | 28.27–42.02 |
+| canhoes-198 | soltar (9) | 29.40 | 3.84 | 7.6× | 7.1 | 173.2 | 154.6 | 19.9 | 13.7 | 28.27–42.02 |
+| canhoes-198 | grupo (9) | 32.96 | 8.70 | 3.8× | 11.4 | 181.8 | 163.8 | 17.3 | 9.8 | 28.27–42.02 |
+| cima1 | abrir-fria (9) | 6.12 | 6.21 | 1.3× | 24.4 | 15.9 | 21.4 | 10.1 | 28.8 | 34.9–41.85 |
+| cima1 | abrir (9) | 3.79 | 3.46 | 1.3× | 16.6 | 7.4 | 9.0 | -3.3 | 19.6 | 34.9–41.85 |
+| cima1 | girar (9) | 3.38 | 0.45 | 7.0× | 19.4 | 8.6 | 6.8 | 26.5 | 20.6 | 34.9–41.85 |
+| cima1 | desfazer (9) | 2.96 | 0.47 | 6.3× | 15.1 | 7.3 | 5.2 | 31.6 | 25.7 | 34.9–41.85 |
+| cima1 | soltar (9) | 3.29 | 0.43 | 7.8× | 13.8 | 7.9 | 5.3 | 23.5 | 23.0 | 34.9–41.85 |
+| cima1 | grupo (9) | 3.34 | 2.48 | 1.3× | 15.2 | 7.7 | 7.3 | 15.3 | 26.1 | 34.9–41.85 |

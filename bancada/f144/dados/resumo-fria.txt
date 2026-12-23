@@ -1,0 +1,16 @@
+fria-canhoes-198.jsonl B lados A 49.2 B 41.1 variação pareada -16.3% ruído 37.9% piores 9/30 load1 41.81 50.69
+fria-canhoes-198.jsonl B montagem A 331.7 B 303.0 variação pareada -9.3% ruído 16.2% piores 10/30 load1 41.81 50.69
+fria-canhoes-198.jsonl D lados A 49.2 D 38.9 variação pareada -20.5% ruído 37.9% piores 11/30 load1 41.81 50.69
+fria-canhoes-198.jsonl D montagem A 331.7 D 303.6 variação pareada -9.2% ruído 16.2% piores 7/30 load1 41.81 50.69
+fria-cima1.jsonl B lados A 7.9 B 10.2 variação pareada -6.8% ruído 30.9% piores 14/30 load1 45.56 50.69
+fria-cima1.jsonl B montagem A 56.6 B 65.6 variação pareada 14.5% ruído 44.5% piores 20/30 load1 45.56 50.69
+fria-cima1.jsonl D lados A 7.9 D 9.3 variação pareada -21.4% ruído 30.9% piores 9/30 load1 45.56 50.69
+fria-cima1.jsonl D montagem A 56.6 D 59.3 variação pareada -15.0% ruído 44.5% piores 11/30 load1 45.56 50.69
+fria-cima4.jsonl B lados A 89.9 B 78.2 variação pareada -14.4% ruído 19.2% piores 9/30 load1 41.81 50.69
+fria-cima4.jsonl B montagem A 357.3 B 358.8 variação pareada -5.3% ruído 16.3% piores 10/30 load1 41.81 50.69
+fria-cima4.jsonl D lados A 89.9 D 85.6 variação pareada -7.0% ruído 19.2% piores 11/30 load1 41.81 50.69
+fria-cima4.jsonl D montagem A 357.3 D 354.5 variação pareada -0.6% ruído 16.3% piores 15/30 load1 41.81 50.69
+fria-tudo-caro.jsonl B lados A 107.7 B 100.1 variação pareada -6.1% ruído 22.1% piores 10/30 load1 41.81 50.69
+fria-tudo-caro.jsonl B montagem A 342.3 B 342.5 variação pareada -10.0% ruído 22.8% piores 12/30 load1 41.81 50.69
+fria-tudo-caro.jsonl D lados A 107.7 D 92.7 variação pareada -6.6% ruído 22.1% piores 12/30 load1 41.81 50.69
+fria-tudo-caro.jsonl D montagem A 342.3 D 340.5 variação pareada -10.4% ruído 22.8% piores 8/30 load1 41.81 50.69
