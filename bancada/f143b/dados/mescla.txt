@@ -1,0 +1,102 @@
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 conflito origin/pr/camera-ladrilhos desenho.js externo.js  
+8cb63297 conflito origin/pr/camera-ladrilhos desenho.js externo.js  
+3d067854 conflito origin/pr/caminhos-simples-queda externo.js  
+8cb63297 conflito origin/pr/caminhos-simples-queda externo.js  
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 conflito origin/pr/diagnostico-testar editor.js externo.js  
+8cb63297 conflito origin/pr/diagnostico-testar editor.js externo.js  
+3d067854 conflito origin/pr/editor-cache-arrasto blocos.js  
+8cb63297 conflito origin/pr/editor-cache-arrasto blocos.js  
+3d067854 limpo
+8cb63297 limpo
+3d067854 conflito origin/pr/editor-setas blocos.js fisica.js  
+8cb63297 conflito origin/pr/editor-setas blocos.js fisica.js  
+3d067854 conflito origin/pr/fases-dos-turbos desenho.js  
+8cb63297 conflito origin/pr/fases-dos-turbos desenho.js  
+3d067854 conflito origin/pr/funis rapier2d-compat-0.14.0.es.js  
+8cb63297 conflito origin/pr/funis fisica.js rapier2d-compat-0.14.0.es.js  
+3d067854 conflito origin/pr/funis-js fisica.js  
+8cb63297 conflito origin/pr/funis-js fisica.js  
+3d067854 conflito origin/pr/funis-rapier rapier2d-compat-0.14.0.es.js  
+8cb63297 conflito origin/pr/funis-rapier rapier2d-compat-0.14.0.es.js  
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 conflito origin/pr/leituras-rapier fisica.js  
+8cb63297 conflito origin/pr/leituras-rapier fisica.js  
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 conflito origin/pr/pas-rapidas fisica.js  
+8cb63297 conflito origin/pr/pas-rapidas fisica.js  
+3d067854 limpo
+8cb63297 limpo
+3d067854 conflito origin/pr/portais fisica.js  
+8cb63297 conflito origin/pr/portais fisica.js  
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 conflito origin/pr/queda-ladrilhos desenho.js  
+8cb63297 conflito origin/pr/queda-ladrilhos desenho.js  
+3d067854 conflito origin/pr/queda-piso desenho.js  
+8cb63297 conflito origin/pr/queda-piso desenho.js  
+3d067854 conflito origin/pr/queda-rampa desenho.js  
+8cb63297 conflito origin/pr/queda-rampa desenho.js  
+3d067854 limpo
+8cb63297 limpo
+3d067854 conflito origin/pr/rapier-otimizado rapier2d-compat-0.14.0.es.js  
+8cb63297 conflito origin/pr/rapier-otimizado rapier2d-compat-0.14.0.es.js  
+3d067854 limpo
+8cb63297 limpo
+3d067854 limpo
+8cb63297 limpo
+3d067854 conflito origin/pr/testar-ciclo externo.js  
+8cb63297 conflito origin/pr/testar-ciclo externo.js  
+3d067854 conflito origin/pr/testar-memoria externo.js  
+8cb63297 conflito origin/pr/testar-memoria externo.js  
+3d067854 limpo
+8cb63297 limpo
+3d067854 conflito origin/pr/turbos-simples-2 externo.js  
+8cb63297 conflito origin/pr/turbos-simples-2 externo.js  
+3d067854 conflito origin/pr/worker-testar externo.js  
+8cb63297 conflito origin/pr/worker-testar externo.js  
+3d067854 limpo
+8cb63297 limpo

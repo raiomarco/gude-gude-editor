@@ -1,0 +1,6 @@
+{"lote":"ensaio","desc":"funcionamento","minutos":5,"unidades":[
+{"nome":"ensaio-tempo","tipo":"tempo","roteiro":"tempo.mjs","tomadas":8,"args":["1","PCDE","tudo-caro","2d","inicio","placa","4","200","0","3"]},
+{"nome":"ensaio-pagina-recomecar","tipo":"pagina","roteiro":"pagina.mjs","tomadas":0,"args":["recomecar","placa","1","tudo-caro","2d","D"]},
+{"nome":"ensaio-pagina-safari","tipo":"pagina","roteiro":"pagina.mjs","tomadas":0,"args":["recomecar","placa","1","tudo-caro","2d","S"]},
+{"nome":"ensaio-imagem-tc-2d-queda","tipo":"imagem","roteiro":"imagem.mjs","tomadas":0,"args":["tc-2d-queda","software","1","--lados","P,D,N","--quadros","90","--ensaio"]}
+]}
