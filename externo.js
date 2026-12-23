@@ -19,7 +19,7 @@
 // junta ele, o editor e o resto numa pasta pronta para o GitHub.
 
 import "./marca.js";   // (TEM de ser o primeiro: liga o modo externo do editor)
-import { abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas, temMudancaSemCodigo } from "./editor.js";
+import { abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas, soltarImagens, temMudancaSemCodigo } from "./editor.js";
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
@@ -308,6 +308,7 @@ function sairDoTeste() {
   // A próxima abertura monta outra pista e outro desenho. O editor já pode
   // devolver os anteriores ao coletor, inclusive as sombras do 3D.
   teste.desenho = teste.pista = teste.def = teste.checkpoints = null;
+  soltarImagens(camadasDoTeste, tela);
   const voltar = teste.voltar; teste.voltar = null;
   if (voltar) voltar();
 }

@@ -329,6 +329,7 @@ function sairDaConstrucao() {
   rascunho = null;
   mostrarLista();
   buscarLista();
+  soltarImagens(camadasDoEditor, tela);
 }
 $("ed-sair").addEventListener("click", sairDaConstrucao);
 $("ed-nome").addEventListener("input", () => { if (rascunho && !rascunho.comunidade) { rascunho.nome = $("ed-nome").value; mostrarSituacao(); } });
@@ -493,6 +494,7 @@ function testar() {
   });
   // (recusou na hora: o próximo quadro do editor já estava marcado — pedir outro deixava dois ciclos)
   if (erro) { $("editor").hidden = false; recado(`Para testar: ${erro}`, "erro"); }
+  else soltarImagens(camadasDoEditor, tela);
 }
 async function salvar() {
   if (!rascunho) return;
@@ -3155,6 +3157,7 @@ export function fazerCamadas() {
   return (p, paleta, tema, zoom, dpr, agora) => {
     if (vista.p !== p) vista = { p, desde: agora };
     const cx = p.caixa;
+    if (p === SEM_PISTA && feita) { feita.chao.width = feita.paredes.width = 0; feita = null; }   // (ver soltarImagens)
     if (!cx || !p.blocos || !p.blocos.length) return null;
     const escala = Math.pow(2, Math.ceil(Math.log2(zoom * dpr)));
     const margem = 60, x = cx.x1 - margem, y = cx.y1 - margem, w = cx.x2 - cx.x1 + margem * 2, h = cx.y2 - cx.y1 + margem * 2;
@@ -3173,6 +3176,16 @@ export function fazerCamadas() {
     feita = { p, tema, escala, chao, paredes, x, y, w, h };
     return feita;
   };
+}
+// SOLTAR (23/12): a tela saiu e as imagens prontas não servem mais — a volta
+// (do Testar ou da lista) traz outra análise e faz outras. Zera na hora, sem
+// esperar a próxima pista, e a fábrica esquece as duas: não entrega imagem vazia.
+// A tela escondida volta ao tamanho de fábrica do canvas (300 × 150); quem abre
+// de novo chama ajustarTela() antes de desenhar.
+const SEM_PISTA = {};
+export function soltarImagens(camadas, tela) {
+  camadas(SEM_PISTA);
+  tela.width = 300; tela.height = 150;
 }
 let camadasDoEditor = fazerCamadas();
 // A PLACA DE VÍDEO CAIU (14/12): o navegador devolve as telas vazias — as
