@@ -1,1 +1,17 @@
 2026-12-23T05:42:06-03:00 1 S-cima4-1-w0 direita ok 35.3 37.4 estado igual [] 0
+2026-12-23T05:42:52-03:00 2 Q-cima4-1-w0 direita ok 45.4 46.1 estado igual [] 0
+2026-12-23T05:43:51-03:00 3 S-tudo-caro-1-w0 direita ok 58.8 48.7 estado igual [] 0
+2026-12-23T05:44:52-03:00 4 Q-tudo-caro-1-w0 direita ok 61.4 48.6 estado igual [] 0
+2026-12-23T05:45:29-03:00 5 S-cima4-1-w1 direita ok 37.3 40.6 estado igual [] 0
+2026-12-23T05:46:19-03:00 6 Q-cima4-1-w1 direita ok 49.6 40.5 estado igual [] 0
+2026-12-23T05:47:09-03:00 7 S-tudo-caro-1-w1 direita ok 50.1 41.4 estado igual [] 0
+2026-12-23T05:48:01-03:00 8 Q-tudo-caro-1-w1 direita ok 51.8 33.9 estado igual [] 0
+2026-12-23T05:48:42-03:00 9 S-cima4-2-w0 direita ok 41.1 29.9 estado igual [] 0
+2026-12-23T05:49:30-03:00 10 Q-cima4-2-w0 direita ok 47.8 27.3 estado igual [] 0
+2026-12-23T05:50:36-03:00 11 S-tudo-caro-2-w0 direita ok 65.7 42.0 estado igual [] 0
+2026-12-23T05:51:47-03:00 12 Q-tudo-caro-2-w0 direita ok 71.2 46.7 estado igual [] 0
+2026-12-23T05:52:27-03:00 13 S-cima4-2-w1 direita ok 39.9 35.0 estado igual [] 0
+2026-12-23T05:53:20-03:00 14 Q-cima4-2-w1 direita ok 52.5 33.4 estado igual [] 0
+2026-12-23T05:54:08-03:00 15 S-tudo-caro-2-w1 direita ok 47.2 29.9 estado igual [] 0
+2026-12-23T05:55:12-03:00 16 Q-tudo-caro-2-w1 direita ok 64.4 26.6 estado igual [] 0
+2026-12-23T05:55:47-03:00 17 S-cima4-1-w0 curto2 ok 34.1 25.8 estado igual [('curto2', 1, '9715f431'), ('curto2', 64, 'b59e5106'), ('curto2', 65, 'aa95b4dd'), ('curto2', 69, '19c52026'), ('curto2', 73, '7c0af8dd')] 5
