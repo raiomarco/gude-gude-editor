@@ -41,6 +41,7 @@ plantar("E6", "C2", ["blocos.js", "{ ...analise, pista: { ...pista, nome, tema }
 plantar("E7", "C2", ["externo.js", "comNomeETema(montada.analise, def)", "comNomeETema(montada.analise, {})"]);                                     // o Testar perde o tema
 plantar("E8", "J", ["blocos.js", "if (lados[i] === undefined || x < c.x1 - m || x > c.x2 + m || y < c.y1 - m || y > c.y2 + m) continue;", "if (true) continue;"]);
 // ---------- a sonda (a mesma em todas) ----------
+// (listrasDoChoque é criada uma vez por processo: sem zerar, só o primeiro dos dois quadros comparados teria os comandos dela)
 const NOMES = [...Object.keys(REFS), "J", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"];
 for (const a of NOMES) {
   for (const f of ["editor.js", "externo.js"]) {
@@ -49,7 +50,7 @@ for (const a of NOMES) {
     gravar(a, f, t + `\nfunction montarPista(d, o) { globalThis.sonda?.montou("${f}", o); return montarDeVerdade(d, o); }\n`);
   }
   gravar(a, "editor.js", ler(a, "editor.js") + `export const E = { get analise() { return analise; }, set analise(v) { analise = v; }, get rascunho() { return rascunho; }, get marcados() { return marcados; }, set marcados(v) { marcados = v; }, get guardada() { return montagemCompleta; }, set guardada(v) { montagemCompleta = v; },
-  get msDosEncontros() { return msDosEncontros; }, set encontros(v) { msDosEncontros = v; }, get historico() { return historico.length; }, get refeitos() { return refeitos.length; }, zerarQuadro() { ultimoDesenho = { chave: "", quando: 0, analise: null }; },
+  get msDosEncontros() { return msDosEncontros; }, set encontros(v) { msDosEncontros = v; }, get historico() { return historico.length; }, get refeitos() { return refeitos.length; }, zerarQuadro() { ultimoDesenho = { chave: "", quando: 0, analise: null }; listrasDoChoque = null; },
   cam, quadro, abrirDefinicao, novaPista, desfazer, refazer, girarSelecao, copiar, colar, apagar, reanalisar, reanalisarRapido, mudarParametro, testar, gerarCodigo, sairDaConstrucao, fecharEditor, conferirCampo, choquesDosCanhoes, prepararSetas, conferirMarcados: mostrarPainel };\n`);
   // (a física não entra aqui: o Testar para depois de escolher a pista; fisica.mjs roda a física com ela congelada)
   trocar(a, "externo.js", "  recomecar();\n  return null;\n}\n// O QUE O TESTE", "  return null;\n}\n// O QUE O TESTE");

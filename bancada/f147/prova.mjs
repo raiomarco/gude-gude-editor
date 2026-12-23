@@ -22,10 +22,12 @@ const comparar = (parte, certa, nova) => { R.comparacoes++; const d = diferenca(
 const semChao = ({ chaoDosBlocos, ...a }) => a;
 // (ao abrir, o editor põe `choques` antes de `foraDoCampo`, porque o campo só ganha centro depois: a ordem dessas chaves não é resultado; chave a mais ou a menos continua acusada)
 const naOrdemDe = (certa, a) => Object.fromEntries([...Object.keys(certa).filter((k) => k in a), ...Object.keys(a).filter((k) => !(k in certa))].map((k) => [k, a[k]]));
+// (a imagem pronta é guardada por análise: sem nada para desfazer, a do editor já teria a dela, feita pelo passo anterior da prova, e a esperada não.
+//  As duas são desenhadas numa cópia rasa nova, para partirem iguais)
 const quadros = (an, comImagem) => {
-  E.analise = an; E.prepararSetas(); E.zerarQuadro(); comecarQuadro(); E.quadro(relogio.agora); const l = [fimDoQuadro()];
+  E.analise = { ...an }; E.prepararSetas(); E.zerarQuadro(); comecarQuadro(); E.quadro(relogio.agora); const l = [fimDoQuadro()];
   if (comImagem) { comecarQuadro(); E.quadro(relogio.agora + 300); l.push(fimDoQuadro()); }
-  R.quadros += l.length; return l;
+  E.analise = an; R.quadros += l.length; return l;
 };
 function conferir() {
   relogio.agora += 1000; R.passos++;
