@@ -51,7 +51,7 @@ function sondar(nome, s, lado) {
     return s + SONDA_DO_EDITOR;
   }
   if (nome === "externo.js") return trocar(trocar(s, "teste.sim = sim; teste.largou = false;", "teste.sim = sim; S.montou(sim); teste.largou = false;"), "desenharQuadroDoTeste(agora); }", "desenharQuadroDoTeste(agora); S.testou(teste, ctx); }");
-  if (nome === "blocos.js" && lado === "Z") return trocar(s, VIZINHAS, "if (true) continue;");
+  if (nome === "blocos.js" && lado === "Z") return trocar(s, VIZINHAS, "if (!globalThis.vizinhasCertas) continue; " + VIZINHAS);   // (o roteiro desliga o erro no refazer: ver gestos.mjs)
   return s;
 }
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".woff": "font/woff", ".svg": "image/svg+xml", ".png": "image/png" };

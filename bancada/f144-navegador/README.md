@@ -44,7 +44,24 @@ pwsh -NoProfile -File bancada/f144-navegador/lote.ps1 -Lote T1 -Iniciar
 Entra na fila, roda fora da árvore do T3, grava, faz o commit local e sai da fila. Repetir retoma. Resultado em `dados/<lote>.FIM`. Lista: `node bancada/f144-navegador/lotes.mjs`. Tabelas: `node bancada/f144-navegador/resumo.mjs`.
 
 - **Tempo** (`tempo.mjs`, T1 a T6): blocos de 6 tomadas espelhadas (V P C C P V), Chrome novo em cada, ordem girando. Mouse e teclado são os do Chrome. Vai do `timeStamp` do evento à leitura de 1 pixel do primeiro quadro pintado depois de `reanalisar`. Quatro sítios por tomada, depois de um de aquecimento. No fim, o clique em Testar depois de girar, soltar e desfazer (menos na Cima4). O hash dos blocos, das paredes, dos lados e dos erros tem de ser igual nas três versões, senão a tomada para com erro.
-- **Imagem** (`imagem.mjs`, I0 e I1): relógio na mão do roteiro. Depois de cada edição, a tela inteira no quadro da edição e 1 s depois, e o hash da análise. **O 2D do editor não desenha os lados das paredes**: um lado errado só aparece no hash da análise e, talvez, na rampa do Testar 3D, lido no fim. Por isso o controle planta dois erros: lados (tem de ser acusado na análise) e 1 pixel (na imagem).
+- **Imagem** (`imagem.mjs`, I0 e I1): relógio na mão do roteiro. Depois de cada edição, a tela inteira no quadro da edição e 1 s depois, e o hash da análise. **O 2D do editor não desenha os lados das paredes**: um lado errado só aparece no hash da análise e, talvez, na rampa do Testar 3D, lido no fim (a Cima4 não entra no Testar).
+
+### Critério da imagem (escrito em 23/12/2026, antes de rodar I0 e I1)
+
+Decide **só em software**, com três tomadas: P, C, P.
+
+1. As duas P têm de sair idênticas em todas as leituras. Se não saírem, o caso fica sem veredito.
+2. A C tem de sair idêntica à P em todas as leituras: zero pixel diferente.
+3. A análise tem de sair idêntica em todas as edições.
+
+Com placa não há veredito, porque a própria P varia de tomada para tomada: o R1 é só registro. O critério antigo, que comparava a contagem de pixels da C com a da P, foi retirado: ele reprovou uma versão com a análise igual (44 pixels contra 24).
+
+### Controle (I0): P, P, Z, X, em software
+
+- **Z** (não refaz as paredes vizinhas) tem de ser acusada na análise ao soltar, ao girar e ao desfazer cada um, em cada peça de `alvos.json`. **X** (1 pixel) tem de ser acusada em todas as fotos.
+- As peças foram achadas em Node, uma por vez e com a pista recém-aberta (`alvos.mjs procurar`), e a sequência inteira foi confirmada (`alvos.mjs confirmar`): Tudo Caro 122 e 131; Cima4 222, 250, 254 e 290.
+- O desfazer logo depois da edição nunca acusaria a Z: as vizinhas ficam com o lado de antes, que volta a ser o certo. Por isso o erro é desligado no refazer e ligado no desfazer seguinte (`gestos.mjs`).
+- As mesmas peças entram no I1, completadas até 4 por pista.
 - **Descarte**: bloco com mais de 25% de CPU de terceiros em qualquer tomada, ou jogo aberto. O motivo fica em `dados/descartados/`.
 
 `executor.ps1`, `lote.ps1` e `regua/` vêm de `aud/f143-navegador`.
@@ -60,4 +77,4 @@ Só os tempos da Tudo Caro e da Cima4 em 4x foram medidos; os outros são extrap
 1. 07h01: o ímã devolvia a peça ao encaixe, então soltar não mudava nada e o Ctrl+Z ficava sem histórico. Corrigido em 1c0782f5. A imagem com placa varia entre tomadas da própria P, por isso entrou a comparação em software.
 2. 07h42: tempo e imagem funcionaram, mas os dois controles da Tudo Caro não foram acusados. O pixel plantado foi (17 de 17 fotos). O erro nos lados (Z) não: com 1 sítio, a análise da Z saiu igual à da P em todas as 17 fotos, ou seja, essas edições não mudam o lado de nenhuma parede vizinha. No 1º ensaio, noutro sítio, a mesma Z foi acusada ao girar.
 
-**Pendente antes do I0:** escolher, em Node, um sítio em que a Z muda o lado de alguma parede, e exigir isso no roteiro. **O critério da placa em `imagem.mjs` também não serve ainda:** a Z, com a análise igual, passou da variação da P (44 pixels contra 24), então uma C certa pode ser dada como DIFERENTE. Em software a P foi idêntica nas 30 leituras.
+As peças do controle e o critério da imagem foram refeitos depois disso (acima).

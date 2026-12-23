@@ -1,7 +1,4 @@
-{"lote":"ensaio","desc":"funcionamento","minutos":12,"unidades":[
-{"nome":"ensaio2-tempo-tudo-caro-placa-4","tipo":"tempo","roteiro":"tempo.mjs","args":["1","tudo-caro","placa","4"]},
-{"nome":"ensaio2-controle-tudo-caro-software","tipo":"controle","roteiro":"imagem.mjs","args":["tudo-caro","software","--controle","--sitios","1"]},
-{"nome":"ensaio2-controle-tudo-caro-placa","tipo":"controle","roteiro":"imagem.mjs","args":["tudo-caro","placa","--controle","--sitios","1"]},
-{"nome":"ensaio2-imagem-cima4-placa","tipo":"imagem","roteiro":"imagem.mjs","args":["cima4","placa","--lados","P,P,C","--sitios","1"]},
-{"nome":"ensaio2-tempo-cima4-placa-4","tipo":"tempo","roteiro":"tempo.mjs","args":["2","cima4","placa","4"]}
+{"lote":"ensaio","desc":"funcionamento do controle","minutos":6,"unidades":[
+{"nome":"ensaio3-controle-tudo-caro-software","tipo":"controle","roteiro":"imagem.mjs","args":["tudo-caro","software","--controle","--sitios","1"]},
+{"nome":"ensaio3-controle-cima4-software","tipo":"controle","roteiro":"imagem.mjs","args":["cima4","software","--controle","--sitios","1"]}
 ]}

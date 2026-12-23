@@ -8,15 +8,16 @@ const SEG = { tempo: { "tudo-caro-4": 267, "cima4-4": 175, "canhoes-198-4": 175,
 const tempo = (pista, cpu) => ({ tipo: "tempo", desc: `tempo ${pista} placa ${cpu}x`, casos: [[pista, "placa", String(cpu)]] });
 export const LOTES = {   // (na ordem em que decidem)
   "T1": tempo("tudo-caro", 4), "T2": tempo("cima4", 4),
-  "I0": { tipo: "controle", desc: "imagem: erros plantados", casos: [["tudo-caro", "software"], ["tudo-caro", "placa"], ["cima4", "software"]] },
-  "I1": { tipo: "imagem", desc: "imagem P contra C depois de cada edição", casos: ["software", "placa"].flatMap((m) => ["tudo-caro", "cima4", "canhoes-198"].map((p) => [p, m])) },
+  "I0": { tipo: "controle", desc: "imagem: erros plantados", casos: [["tudo-caro", "software"], ["cima4", "software"]] },
+  "I1": { tipo: "imagem", desc: "imagem P contra C depois de cada edição", casos: ["tudo-caro", "cima4", "canhoes-198"].map((p) => [p, "software"]) },
+  "R1": { tipo: "imagem", desc: "registro com placa, sem veredito", casos: [["tudo-caro", "placa"]] },
   "T3": tempo("canhoes-198", 4), "T4": tempo("tudo-caro", 1), "T5": tempo("cima4", 1), "T6": tempo("canhoes-198", 1),
 };
 export function unidades(nome, blocos = 3, de = 1, filtro = "") {
   const l = LOTES[nome]; if (!l) throw new Error("lote desconhecido: " + nome);
   const casos = l.casos.filter((c) => c.join("-").includes(filtro)), us = [];
   if (l.tipo === "tempo") for (let b = de; b < de + blocos; b++) for (const c of casos) us.push({ nome: `tempo-${c.join("-")}-${String(b).padStart(2, "0")}`, tipo: "tempo", roteiro: "tempo.mjs", args: [String(b), ...c], tomadas: 6, seg: SEG.tempo[`${c[0]}-${c[2]}`] });
-  else for (const c of casos) us.push({ nome: `${l.tipo}-${c.join("-")}`, tipo: l.tipo, roteiro: "imagem.mjs", args: [...c, ...(l.tipo === "controle" ? ["--controle", "--sitios", "2"] : [])], tomadas: 0, seg: SEG[l.tipo] });
+  else for (const c of casos) us.push({ nome: `${l.tipo}-${c.join("-")}`, tipo: l.tipo, roteiro: "imagem.mjs", args: [...c, ...(l.tipo === "controle" ? ["--controle"] : [])], tomadas: 0, seg: SEG[l.tipo] });
   return us;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
