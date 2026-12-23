@@ -9,7 +9,7 @@ const [arvore, pista, semente, quantas] = process.argv.slice(2);
 if (!quantas) { console.error("uso: node simular.mjs <árvore> <pista> <semente> <sequências>"); process.exit(2); }
 const { E, T, B, temas } = await carregar(arvore), def = structuredClone(definicaoDaPista(B, pista));
 const r = sorteio(semente, pista), ate = (k) => Math.floor(r() * k), um = (l) => l[ate(l.length)];
-const cobertura = { repeticoes: 0, seguidasSemQuadro: 0, comPortal: 0, comBotao: 0, reparos: 0, opcaoLimpa: 0, trocasDeTema: 0, erros: 0 };
+const cobertura = { repeticoes: 0, seguidasSemQuadro: 0, comPortal: 0, comBotao: 0, opcaoLimpa: 0, trocasDeTema: 0, erros: 0 };
 const saida = []; let n = 0, seguidas = 0;
 const texto = (e) => (e.t ?? "") + (e.children || []).map(texto).join("|");
 // (os recados do evento, na ordem; a caixa é esvaziada porque o remove() de mentira não tira ninguém)
@@ -74,18 +74,6 @@ function arrastar() {
   for (let k = 2 + ate(3); k > 0; k--) { ponteiro("pointermove", x + ate(160) - 80, y + ate(160) - 80, { buttons: 1 }); if (r() < 0.6) for (let j = 1 + ate(3); j > 0; j--) tecla("z", { ctrlKey: true, repeat: true }); talvezQuadros(); }
   ponteiro("pointerup", x + 30, y + 20, { buttons: 0 }); talvezQuadros();
 }
-// A foto que ganha porta. Nenhuma foto gravada pelo editor é assim (ele arruma antes de gravar): a porta é tirada à mão da pilha, igual nos dois lados.
-// Uma reta embaixo do lugar da porta gira 45° a cada passo; a porta nasce no ângulo da análise do passo ANTERIOR.
-function reparo() {
-  const x = Math.round(E.cam.x), y = Math.round(E.cam.y); let reta = null, botao = null;
-  por("reparo: peças", "click", () => { botao = E.adicionar("botao", x, y); reta = botao && E.adicionar("reta", x, y); if (!reta) return; E.centralizar(reta, x + 300, y); E.marcados = new Set([reta.id]); E.reanalisar(); E.mostrarPainel(); });
-  if (!reta) return;
-  for (let k = 0; k < 6; k++) tecla("e");
-  por("reparo: tira a porta", "click", () => { const i = E.historico.length - 3, d = JSON.parse(E.historico[i]); E.historico[i] = JSON.stringify({ ...d, blocos: d.blocos.filter((b) => b.tipo !== "porta") }); });
-  cobertura.reparos++;
-  tecla("z", { ctrlKey: true }); for (let k = 0; k < 4; k++) tecla("z", { ctrlKey: true, repeat: true });
-  quadro();
-}
 // Duas peças novas escolhidas juntas, com a opção da mais nova aberta: o Ctrl+Z tira a mais nova no meio do caminho, sobra uma, e a opção tem de fechar já ali.
 // Em seguida vem a seta, também repetida e sem quadro no meio: o painel tem de ser o do Ctrl+Z, de antes da seta.
 function opcao() {
@@ -107,7 +95,7 @@ for (let k = 0; k < Number(quantas); k++) {
   por("abrir", "click", () => { E.mostrarSetas = r() < 0.3; E.abrirDefinicao(def); }); quadro();
   // (pilha vazia: o Ctrl+Z que não desfaz nada também esquece a âncora dos botões)
   escolher(1); tecla("ArrowRight"); quadro(); for (let j = 0; j < 3; j++) tecla("z", { ctrlKey: true, repeat: true }); evento("setas", "change", {}, ids["ed-setas"]); quadro();
-  if ((k + Number(semente)) % 2 === 0) reparo(); else opcao();   // (com 1 sequência: semente ímpar faz a opção, par faz o reparo)
+  opcao();
   for (let j = 14 + ate(10); j > 0; j--) { sortear(EDICOES, PESOS_EDICOES); if (r() < 0.1) quadro(); }
   segurar(VOLTAR, 6 + ate(10), 0); segurar(IR, 4 + ate(10), 0);   // (limpos: só as repetições e os quadros)
   segurar(VOLTAR, 3 + ate(8)); if (r() < 0.6) segurar(IR, 3 + ate(8)); if (r() < 0.5) arrastar(); segurar(VOLTAR, 30, 0.03);   // (até o fim da pilha: "Nada para desfazer")

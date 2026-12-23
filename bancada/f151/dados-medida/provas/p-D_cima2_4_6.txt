@@ -1,0 +1,2 @@
+{"arvore":"D","roteiro":"simular.mjs","pista":"cima2","args":[4,6],"linhas":977,"diferentes":0,"primeira":null,"montagens":{"V":{"completas":439,"rapidas":10},"D":{"completas":298,"rapidas":10}},"montouMais":false,"outraCobertura":false,"cobertura":{"repeticoes":435,"seguidasSemQuadro":12,"comPortal":13,"comBotao":11,"opcaoLimpa":6,"trocasDeTema":3,"erros":0},"segundos":8.8,"load1":52.5}
+IGUAL

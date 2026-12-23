@@ -1,0 +1,2 @@
+{"arvore":"D","roteiro":"simular.mjs","pista":"botao-e-porta","args":[4,6],"linhas":917,"diferentes":0,"primeira":null,"montagens":{"V":{"completas":438,"rapidas":7},"D":{"completas":297,"rapidas":7}},"montouMais":false,"outraCobertura":false,"cobertura":{"repeticoes":423,"seguidasSemQuadro":10,"comPortal":6,"comBotao":13,"opcaoLimpa":6,"trocasDeTema":6,"erros":3},"segundos":4,"load1":51.1}
+IGUAL

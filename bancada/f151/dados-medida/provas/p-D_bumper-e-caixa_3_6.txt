@@ -1,0 +1,2 @@
+{"arvore":"D","roteiro":"simular.mjs","pista":"bumper-e-caixa","args":[3,6],"linhas":951,"diferentes":0,"primeira":null,"montagens":{"V":{"completas":453,"rapidas":9},"D":{"completas":310,"rapidas":9}},"montouMais":false,"outraCobertura":false,"cobertura":{"repeticoes":437,"seguidasSemQuadro":13,"comPortal":2,"comBotao":9,"opcaoLimpa":6,"trocasDeTema":7,"erros":0},"segundos":2.6,"load1":45.8}
+IGUAL

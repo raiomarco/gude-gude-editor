@@ -1,0 +1,2 @@
+{"arvore":"D6","roteiro":"simular.mjs","pista":"cima1","args":[1,2],"linhas":327,"diferentes":3,"primeira":{"linha":"31 quadro","antes":["27 quadro","28 tecla_ctrl+z_(repetição)","29 tecla_ctrl+z_(repetição)","30 tecla_ArrowRight_(repetição)"],"campos":["emcima"]},"montagens":{"V":{"completas":146,"rapidas":1},"D6":{"completas":97,"rapidas":1}},"montouMais":false,"outraCobertura":false,"cobertura":{"repeticoes":151,"seguidasSemQuadro":11,"comPortal":4,"comBotao":2,"opcaoLimpa":2,"trocasDeTema":2,"erros":0},"segundos":1.8,"load1":37.6}
+DIFERENTE em 1 pista(s)

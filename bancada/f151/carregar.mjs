@@ -25,8 +25,8 @@ export function resumo(v) {
   anda(v); h.update(new Uint8Array(new Float64Array(nums).buffer)); return h.digest("base64").slice(0, 12);
 }
 // um elemento inteiro: texto, classe, valor, limites, escondido, lugar e os filhos
-// (escondido, o lugar não conta: a coluna das opções guarda o left/top do último passo em que apareceu, e ele é refeito sempre que ela volta)
-export const pagina = (e) => [e.tagName, e.t ?? "", e.className, e.hidden, e.value, e.min, e.max, e.step, e.disabled, ...(e.hidden ? [] : [e.style.left, e.style.top]), e.style.visibility, e.style.background, (e.children || []).map(pagina)];
+// (escondido, o lugar não conta: a coluna das opções guarda o left/top, o visibility e o "abaixo" do último passo em que apareceu, e ele é refeito sempre que ela volta)
+export const pagina = (e) => [e.tagName, e.t ?? "", e.hidden ? e.className.replace(" abaixo", "") : e.className, e.hidden, e.value, e.min, e.max, e.step, e.disabled, ...(e.hidden ? [] : [e.style.left, e.style.top, e.style.visibility]), e.style.background, (e.children || []).map(pagina)];
 // O que está em cima da pista: a coluna das opções, o painel, o tema e a situação
 export const emCima = () => resumo(["ed-painel", "ed-opcoes-lado", "ed-tema-nome", "ed-tema-amostra", "ed-situacao", "ed-nao-salvo", "ed-salvar", "ed-lista-situacao"].map((id) => pagina(ids[id])));
 export function sorteio(semente, pista) {

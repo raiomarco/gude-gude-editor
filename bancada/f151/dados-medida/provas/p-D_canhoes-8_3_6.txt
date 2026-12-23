@@ -1,0 +1,2 @@
+{"arvore":"D","roteiro":"simular.mjs","pista":"canhoes-8","args":[3,6],"linhas":1018,"diferentes":0,"primeira":null,"montagens":{"V":{"completas":501,"rapidas":12},"D":{"completas":327,"rapidas":12}},"montouMais":false,"outraCobertura":false,"cobertura":{"repeticoes":465,"seguidasSemQuadro":13,"comPortal":6,"comBotao":8,"opcaoLimpa":6,"trocasDeTema":10,"erros":0},"segundos":22.6,"load1":56.3}
+IGUAL

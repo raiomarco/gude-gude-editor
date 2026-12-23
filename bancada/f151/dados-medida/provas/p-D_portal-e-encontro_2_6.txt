@@ -1,0 +1,2 @@
+{"arvore":"D","roteiro":"simular.mjs","pista":"portal-e-encontro","args":[2,6],"linhas":968,"diferentes":0,"primeira":null,"montagens":{"V":{"completas":462,"rapidas":9},"D":{"completas":318,"rapidas":9}},"montouMais":false,"outraCobertura":false,"cobertura":{"repeticoes":427,"seguidasSemQuadro":10,"comPortal":7,"comBotao":8,"opcaoLimpa":6,"trocasDeTema":9,"erros":0},"segundos":2.6,"load1":36.1}
+IGUAL
