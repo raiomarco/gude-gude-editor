@@ -1,0 +1,153 @@
+trios 93, válidos 92; 2026-12-23T05:42:37-03:00 a 2026-12-23T06:28:51-03:00; load1 19.5 a 52.0
+falhou 86 B direita page.evaluate: Error: Modo, número de bolinhas ou DPR inesperado
+    at abrir (eval at evaluate (:311:30), <anonymous>:47:11)
+    at async <anonymous>:337:30
+    at emPagina (/home/raiomarco/.cache/gu
+estados distintos por condição: {'B': 1, 'C': 1, 'A': 1}
+
+| cond. | lado | páginas | com variante | taxa | variantes distintas |
+|---|---|---:|---:|---:|---:|
+| A | v2.97 | 29 | 0 | 0.0% | 0 |
+| A | v2.97 (trio plantado) | 2 | 0 | 0.0% | 0 |
+| A | plantado 1 px | 1 | 1 | 100.0% | 3 |
+| A | plantado 2 px | 1 | 1 | 100.0% | 12 |
+| A | 2º controle (trio plantado) | 2 | 0 | 0.0% | 0 |
+| A | candidata | 29 | 0 | 0.0% | 0 |
+| A | v2.97 (2º controle) | 29 | 1 | 3.4% | 2 |
+| B | v2.97 | 28 | 2 | 7.1% | 2 |
+| B | v2.97 (trio plantado) | 2 | 0 | 0.0% | 0 |
+| B | plantado 1 px | 1 | 1 | 100.0% | 25 |
+| B | plantado 2 px | 1 | 1 | 100.0% | 34 |
+| B | 2º controle (trio plantado) | 2 | 0 | 0.0% | 0 |
+| B | candidata | 28 | 3 | 10.7% | 5 |
+| B | v2.97 (2º controle) | 28 | 4 | 14.3% | 5 |
+| C | v2.97 | 29 | 0 | 0.0% | 0 |
+| C | v2.97 (trio plantado) | 2 | 0 | 0.0% | 0 |
+| C | plantado 1 px | 1 | 1 | 100.0% | 3 |
+| C | plantado 2 px | 1 | 1 | 100.0% | 3 |
+| C | 2º controle (trio plantado) | 2 | 0 | 0.0% | 0 |
+| C | candidata | 29 | 3 | 10.3% | 3 |
+| C | v2.97 (2º controle) | 29 | 0 | 0.0% | 0 |
+
+A: candidata 0/29 x v2.97 1/58, p = 1.000; só 2º controle 1/29, p = 1.000; alcance (corte, taxa com 80%): (4, 0.183)
+   plantado 1 px: 1/1, p = 3.39e-02
+   plantado 2 px: 1/1, p = 3.39e-02
+B: candidata 3/28 x v2.97 6/56, p = 0.633; só 2º controle 4/28, p = 0.789; alcance (corte, taxa com 80%): (8, 0.345)
+   plantado 1 px: 1/1, p = 1.23e-01
+   plantado 2 px: 1/1, p = 1.23e-01
+C: candidata 3/29 x v2.97 0/58, p = 0.034; só 2º controle 0/29, p = 0.118; alcance (corte, taxa com 80%): (3, 0.142)
+   plantado 1 px: 1/1, p = 1.69e-02
+   plantado 2 px: 1/1, p = 1.69e-02
+ABC: candidata 6/86 x v2.97 7/172, p = 0.236; só 2º controle 5/86, p = 0.500; alcance (corte, taxa com 80%): (9, 0.13)
+   plantado 1 px: 3/3, p = 1.37e-04
+   plantado 2 px: 3/3, p = 1.37e-04
+
+hashes da F121:
+  A fea009ef não voltou
+  B 608ffeef não voltou
+  B d01e8ee7 não voltou
+  C 1d6af7db {'direita': 3}
+  C bcd6f21d {'direita': 3}
+  C 2540bd95 {'direita': 3}
+repetidos só na candidata: [(('C', 1, '1d6af7dbb45b7ec0eaac327c530c4ac8945241d47d7984fd000ef8036ae2c807'), {'direita': 3}), (('C', 2, 'bcd6f21d2357e2099bd7bb821b50fdda995bba1da159be2f04eaadc050121ad7'), {'direita': 3}), (('C', 3, '2540bd95817d9c74725a79824a4ecd8dd88e2c5c04ec3e63b9de99eb09436421'), {'direita': 3})]
+
+| cond. | índice | hash | lados | pixels | máximo | média | acima de 3 | caixa |
+|---|---:|---|---|---:|---:|---:|---:|---|
+| A | 1 | 3c79032d | plantado 1 px 1 | 25 | 1 | 1.00 | 0 | 1160,344 a 1425,1102 |
+| A | 1 | a127dcc7 | plantado 2 px 1 | 374 | 2 | 1.01 | 0 | 647,221 a 1932,1403 |
+| A | 1 | b8d5f53b | v2.97 (2º controle) 1 | 3977 | 13 | 2.34 | 780 | 870,189 a 965,699 |
+| A | 2 | 1d8ed142 | plantado 2 px 1 | 350 | 2 | 1.01 | 0 | 647,221 a 1932,1393 |
+| A | 2 | b303cba3 | plantado 1 px 1 | 27 | 1 | 1.00 | 0 | 653,344 a 1425,1380 |
+| A | 2 | e33eb03f | v2.97 (2º controle) 1 | 3977 | 13 | 2.34 | 780 | 870,189 a 965,699 |
+| A | 3 | 37fe53ad | plantado 1 px 1 | 21 | 1 | 1.00 | 0 | 653,326 a 1425,1380 |
+| A | 3 | 64a3f3ec | plantado 2 px 1 | 295 | 2 | 1.01 | 0 | 647,221 a 1932,1393 |
+| A | 20 | 8d1bc718 | plantado 2 px 1 | 358 | 1 | 1.00 | 0 | 1955,781 a 2478,1205 |
+| A | 21 | 3dfaf710 | plantado 2 px 1 | 325 | 1 | 1.00 | 0 | 1949,781 a 2468,1199 |
+| A | 22 | c1e697de | plantado 2 px 1 | 351 | 1 | 1.00 | 0 | 1945,780 a 2559,1195 |
+| A | 23 | fbc4138b | plantado 2 px 1 | 414 | 1 | 1.00 | 0 | 1939,780 a 2552,1191 |
+| A | 24 | 7161e3a6 | plantado 2 px 1 | 453 | 1 | 1.00 | 0 | 1934,779 a 2541,1188 |
+| A | 25 | 00704d8f | plantado 2 px 1 | 461 | 1 | 1.00 | 0 | 1928,779 a 2531,1184 |
+| A | 26 | 9a322656 | plantado 2 px 1 | 458 | 1 | 1.00 | 0 | 1923,778 a 2520,1179 |
+| A | 27 | 00d57bf8 | plantado 2 px 1 | 437 | 1 | 1.00 | 0 | 1919,778 a 2510,1175 |
+| A | 28 | 276a31a9 | plantado 2 px 1 | 417 | 1 | 1.00 | 0 | 1913,778 a 2500,1172 |
+| B | 1 | 7468d790 | candidata 1 | 63 | 3 | 1.30 | 0 | 836,778 a 965,1031 |
+| B | 1 | 89c221d6 | plantado 1 px 1 | 28 | 2 | 1.04 | 0 | 1095,405 a 1212,606 |
+| B | 1 | fe511eeb | plantado 2 px 1 | 144 | 3 | 1.09 | 0 | 671,124 a 1254,895 |
+| B | 2 | 17bc2bdb | plantado 2 px 1 | 116 | 2 | 1.07 | 0 | 672,124 a 1254,888 |
+| B | 2 | 4d99757a | plantado 1 px 1 | 29 | 2 | 1.03 | 0 | 679,405 a 1212,880 |
+| B | 2 | c6a83ae2 | candidata 1 | 63 | 3 | 1.30 | 0 | 836,778 a 965,1031 |
+| B | 3 | 43c1cc13 | candidata 1 | 63 | 3 | 1.30 | 0 | 836,778 a 965,1031 |
+| B | 3 | 5050ec30 | plantado 2 px 1 | 116 | 2 | 1.07 | 0 | 672,124 a 1254,888 |
+| B | 3 | 85a3a803 | plantado 1 px 1 | 29 | 2 | 1.03 | 0 | 679,405 a 1212,880 |
+| B | 16 | 9a1b7259 | plantado 2 px 1 | 19 | 1 | 1.00 | 0 | 129,11 a 135,16 |
+| B | 17 | f37909d6 | plantado 2 px 1 | 65 | 1 | 1.00 | 0 | 99,47 a 236,133 |
+| B | 18 | db9a5a1e | plantado 2 px 1 | 55 | 2 | 1.02 | 0 | 109,52 a 243,137 |
+| B | 19 | 3f73cb21 | plantado 2 px 1 | 80 | 2 | 1.02 | 0 | 112,0 a 262,146 |
+| B | 19 | a6bb4abf | plantado 1 px 1 | 12 | 1 | 1.00 | 0 | 119,0 a 122,7 |
+| B | 20 | 5983ade2 | plantado 2 px 1 | 105 | 2 | 1.02 | 0 | 0,0 a 266,149 |
+| B | 20 | cced1f30 | plantado 1 px 1 | 39 | 1 | 1.00 | 0 | 0,0 a 126,60 |
+| B | 21 | 3724a7ec | plantado 2 px 1 | 130 | 2 | 1.02 | 0 | 18,0 a 284,160 |
+| B | 21 | c0e27cc5 | plantado 1 px 1 | 51 | 1 | 1.00 | 0 | 25,11 a 149,73 |
+| B | 22 | 66df08bd | plantado 1 px 1 | 41 | 1 | 1.00 | 0 | 68,36 a 186,94 |
+| B | 22 | c498d696 | plantado 2 px 1 | 113 | 2 | 1.01 | 0 | 61,24 a 315,177 |
+| B | 23 | 33b8cf90 | plantado 1 px 1 | 28 | 1 | 1.00 | 0 | 83,45 a 199,101 |
+| B | 23 | 6247ddb0 | plantado 2 px 1 | 100 | 2 | 1.01 | 0 | 75,32 a 326,182 |
+| B | 24 | 0e5dc6c3 | plantado 2 px 1 | 111 | 2 | 1.01 | 0 | 95,43 a 340,190 |
+| B | 24 | 30cbf320 | plantado 1 px 1 | 39 | 1 | 1.00 | 0 | 102,54 a 216,110 |
+| B | 25 | f6f63e9b | plantado 1 px 1 | 48 | 1 | 1.00 | 0 | 122,1 a 249,128 |
+| B | 25 | fa2fd797 | plantado 2 px 1 | 107 | 2 | 1.01 | 0 | 122,1 a 368,204 |
+| B | 26 | 3ee8ea60 | plantado 2 px 1 | 111 | 2 | 1.02 | 0 | 122,3 a 368,204 |
+| B | 26 | a37022c2 | plantado 1 px 1 | 47 | 1 | 1.00 | 0 | 122,3 a 250,128 |
+| B | 27 | 910a1cd7 | plantado 1 px 1 | 49 | 1 | 1.00 | 0 | 124,1 a 251,129 |
+| B | 27 | b8b2b725 | plantado 2 px 1 | 108 | 2 | 1.01 | 0 | 124,1 a 369,204 |
+| B | 28 | bcb8249a | plantado 1 px 1 | 52 | 1 | 1.00 | 0 | 124,2 a 251,129 |
+| B | 28 | f86ab1b9 | plantado 2 px 1 | 114 | 1 | 1.00 | 0 | 124,2 a 370,205 |
+| B | 29 | 55c0d069 | plantado 2 px 1 | 111 | 2 | 1.01 | 0 | 122,0 a 368,203 |
+| B | 29 | b2dff9bf | plantado 1 px 1 | 51 | 1 | 1.00 | 0 | 122,0 a 249,127 |
+| B | 30 | b973c872 | plantado 2 px 1 | 110 | 2 | 1.01 | 0 | 109,3 a 359,198 |
+| B | 30 | e98fc1ec | plantado 1 px 1 | 45 | 1 | 1.00 | 0 | 109,3 a 239,121 |
+| B | 31 | 82832239 | plantado 1 px 1 | 43 | 1 | 1.00 | 0 | 103,0 a 232,116 |
+| B | 31 | d812a0ca | plantado 2 px 1 | 111 | 2 | 1.02 | 0 | 103,0 a 354,194 |
+| B | 32 | 5813a565 | plantado 2 px 1 | 104 | 2 | 1.01 | 0 | 99,42 a 344,188 |
+| B | 32 | 69a420cb | plantado 1 px 1 | 34 | 1 | 1.00 | 0 | 106,53 a 220,109 |
+| B | 33 | 011f6354 | plantado 1 px 1 | 42 | 1 | 1.00 | 0 | 26,6 a 150,67 |
+| B | 33 | f37b86e2 | plantado 2 px 1 | 117 | 2 | 1.02 | 0 | 18,6 a 286,153 |
+| B | 34 | 19868695 | plantado 1 px 1 | 48 | 1 | 1.00 | 0 | 18,1 a 142,62 |
+| B | 34 | f6239847 | plantado 2 px 1 | 122 | 1 | 1.00 | 0 | 9,1 a 279,150 |
+| B | 35 | fcc8b548 | plantado 2 px 1 | 59 | 2 | 1.03 | 0 | 111,2 a 262,139 |
+| B | 36 | 97cfb252 | plantado 2 px 1 | 61 | 2 | 1.02 | 0 | 107,0 a 258,137 |
+| B | 37 | 7033ea38 | plantado 2 px 1 | 59 | 2 | 1.02 | 0 | 100,39 a 236,125 |
+| B | 38 | 688f1d2c | plantado 2 px 1 | 76 | 2 | 1.01 | 0 | 48,8 a 192,99 |
+| B | 39 | 3d3e4718 | plantado 2 px 1 | 63 | 2 | 1.03 | 0 | 25,0 a 174,87 |
+| B | 40 | 778b65fe | plantado 2 px 1 | 16 | 1 | 1.00 | 0 | 138,3 a 143,8 |
+| B | 64 | a5579868 | plantado 1 px 1 | 35 | 1 | 1.00 | 0 | 556,394 a 1100,1009 |
+| B | 64 | d29d7210 | plantado 2 px 1 | 117 | 2 | 1.01 | 0 | 540,394 a 1134,1059 |
+| B | 65 | 9090f9c2 | plantado 2 px 1 | 80 | 1 | 1.00 | 0 | 534,65 a 816,736 |
+| B | 65 | e5ffc5e3 | plantado 1 px 1 | 23 | 1 | 1.00 | 0 | 534,65 a 691,736 |
+| B | 68 | 48c754da | v2.97 1, candidata 1 | 8 | 1 | 1.00 | 0 | 840,1 a 987,86 |
+| B | 68 | aa9780bf | plantado 2 px 1 | 122 | 1 | 1.00 | 0 | 231,22 a 1381,1078 |
+| B | 68 | c588fdba | v2.97 (2º controle) 2 | 4 | 1 | 1.00 | 0 | 952,64 a 972,86 |
+| B | 68 | f036b8eb | plantado 1 px 1 | 32 | 1 | 1.00 | 0 | 247,22 a 1364,1071 |
+| B | 69 | 0e0edf19 | plantado 2 px 1 | 121 | 1 | 1.00 | 0 | 62,64 a 1570,953 |
+| B | 69 | 1a0e1ac8 | v2.97 1 | 132 | 1 | 1.00 | 0 | 802,61 a 965,133 |
+| B | 69 | 3fd7119a | plantado 1 px 1 | 54 | 1 | 1.00 | 0 | 62,64 a 1570,787 |
+| B | 69 | 8226afc6 | v2.97 (2º controle) 1 | 426 | 1 | 1.00 | 0 | 33,221 a 1074,1066 |
+| B | 69 | 95d3ca62 | candidata 1 | 152 | 2 | 1.02 | 0 | 802,61 a 965,133 |
+| B | 69 | a204bdbb | v2.97 (2º controle) 1 | 22 | 1 | 1.00 | 0 | 36,365 a 449,807 |
+| B | 72 | 423b0beb | plantado 1 px 1 | 20 | 1 | 1.00 | 0 | 843,101 a 1451,499 |
+| B | 72 | 6e6a5b04 | plantado 2 px 1 | 73 | 1 | 1.00 | 0 | 828,1 a 1674,788 |
+| B | 72 | 77b24b58 | v2.97 (2º controle) 1 | 1 | 1 | 1.00 | 0 | 1391,16 a 1391,16 |
+| B | 72 | a231315c | v2.97 (2º controle) 1 | 23 | 1 | 1.00 | 0 | 1274,1 a 1532,134 |
+| B | 73 | 2c021fe8 | plantado 1 px 1 | 73 | 1 | 1.00 | 0 | 536,68 a 818,350 |
+| B | 73 | c594ad41 | plantado 2 px 1 | 145 | 1 | 1.00 | 0 | 534,64 a 818,732 |
+| C | 1 | 1d6af7db | candidata 3 | 55327 | 26 | 3.09 | 18210 | 2087,177 a 2645,1445 |
+| C | 1 | 511dfde4 | plantado 2 px 1 | 313 | 2 | 1.01 | 0 | 1362,247 a 2473,1804 |
+| C | 1 | 9e2df950 | plantado 1 px 1 | 116 | 1 | 1.00 | 0 | 1362,247 a 2442,1778 |
+| C | 2 | 45b078fe | plantado 1 px 1 | 116 | 1 | 1.00 | 0 | 1362,247 a 2442,1778 |
+| C | 2 | bcd6f21d | candidata 3 | 55327 | 26 | 3.09 | 18211 | 2087,177 a 2645,1445 |
+| C | 2 | da9d96fc | plantado 2 px 1 | 312 | 2 | 1.01 | 0 | 1362,247 a 2473,1804 |
+| C | 3 | 0ea0ae85 | plantado 2 px 1 | 312 | 2 | 1.01 | 0 | 1359,247 a 2473,1804 |
+| C | 3 | 2540bd95 | candidata 3 | 55326 | 26 | 3.09 | 18211 | 2087,177 a 2645,1445 |
+| C | 3 | a8fda4dd | plantado 1 px 1 | 120 | 1 | 1.00 | 0 | 1360,247 a 2442,1778 |
+
+máximo por lado: {('A', 'plantado 1 px'): 1, ('A', 'plantado 2 px'): 2, ('A', 'v2.97 (2º controle)'): 13, ('B', 'candidata'): 3, ('B', 'plantado 1 px'): 2, ('B', 'plantado 2 px'): 3, ('B', 'v2.97'): 1, ('B', 'v2.97 (2º controle)'): 1, ('C', 'candidata'): 26, ('C', 'plantado 2 px'): 2, ('C', 'plantado 1 px'): 1}

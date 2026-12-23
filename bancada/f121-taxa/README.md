@@ -44,3 +44,46 @@ Reprova se qualquer um ocorrer:
 **Controle positivo.** O recorte plantado 1 e 2 px da camada curto demais (`plantar.py`, `corte.mjs`) tem de ser acusado pelo critério 1 em pelo menos uma condição. Um px a menos já muda 195 px da camada na Cima4 e 86 na Tudo Caro; a candidata intacta muda zero. Sem isso o resultado é INCONCLUSIVO.
 
 **Teto.** Parar às 08h45. Menos de 120 trios numa condição: INCONCLUSIVA nela. Desvio repetido e claro cedo: parar e reprovar.
+
+# Resultado (23/12, coleta das 05h38 às 06h29)
+
+**REPROVADA.** Na Cima4, DPR 2, sem Worker, os três hashes de 20/12 (`1d6af7db`, `bcd6f21d`, `2540bd95`) voltaram idênticos em 3 de 29 páginas da candidata e em nenhuma das 58 da v2.97. Cumpre o critério 4 (hash exclusivo repetido 3 vezes). A coleta parou ali, como previsto.
+
+| cond. | candidata | v2.97 pura | 2º controle | p, contra os dois | p, só o 2º | taxa que seria vista em 80% das vezes |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 0/29 | 0/29 | 1/29 | 1,00 | 1,00 | 18% |
+| B | 3/28 | 2/28 | 4/28 | 0,63 | 0,79 | 35% |
+| C | **3/29** | 0/29 | 0/29 | **0,034** | 0,118 | 14% |
+| total | 6/86 | 2/86 | 5/86 | 0,24 | 0,50 | 13% |
+
+- O p de C é nominal: a parada foi decidida olhando os dados, o que o deixa otimista. Só contra o 2º controle ele não passa de 0,05. O que sustenta a reprovação é a repetição exata. Somando as 305 tomadas da base no acervo, são 3/29 contra 0/363 para esses hashes e 1/363 para qualquer variante nesses quadros.
+- As 3 páginas estavam na terceira posição do trio: 3/10 da candidata ali, contra 0/19 da v2.97 na mesma posição (p = 0,033). Nas outras posições, 0/19 e 0/39. A tomada de 20/12 também era a terceira página.
+- `fea009ef` (A), `608ffeef` e `d01e8ee7` (B) não voltaram em nenhum lado.
+- Estado, física e câmera iguais nos trios válidos. Um trio de B falhou na abertura da página (n 86) e ficou fora.
+
+## Amplitude e lugar
+
+| cond. | candidata | v2.97 na campanha | v2.97 no acervo |
+|---|---|---|---|
+| A | sem variante | 13 (3.977 px) | 3 |
+| B | 3 (até 152 px) | 1 (até 426 px) | 4 |
+| C | 26 (55.327 px) | sem variante | 40 (41.994 px) |
+
+Em C a diferença é um ladrilho inteiro: só as bordas da pista mudam, em x de 2087 a 2645, sem relação com as pedras ([mapa](dados/mapas/C1-candidata-diferenca.png)). A variante da base no acervo é do mesmo tipo, no ladrilho vizinho da esquerda ([mapa](dados/mapas/C1-v297-acervo-diferenca.png)). O critério 2 não reprova.
+
+## Controles
+
+- Erro plantado de 1 e 2 px: acusado em todas as 12 páginas da RTX (6 na fumaça, 6 na campanha) e nas 2 por software. Na campanha, cada um deu 3/3, p = 1,4e-4 no total. Por condição há só uma página de cada, então o p isolado vai de 0,017 a 0,12.
+- Software: 16 casos (Tudo Caro e Cima4, DPR 1 e 2, com e sem Worker, corrida e seis cortes), um trio cada, zero diferença na candidata.
+
+## Leitura
+
+O recorte não erra a sombra: a camada é idêntica e o software também. A hipótese é que ele muda o ritmo ou a ordem dos comandos e, com isso, a chance de a placa rasterizar aquele ladrilho do outro jeito. **Não foi testada.**
+
+## Sem prova
+
+- As 120 repetições por condição: a coleta parou em 28 a 29. A e B, sozinhas, ficam inconclusivas.
+- A taxa real em C e o efeito da posição na página.
+- Se a v2.97 consegue produzir exatamente esses três hashes. Em 363 tomadas, não produziu.
+
+Refazer: `bancada/f121/preparar.sh`, `plantar.sh`, `adaptar.py`, `comum.py`, `unidade.sh`. Reanálise só com o acervo: `python3 analisar.py rtx --pixels`.

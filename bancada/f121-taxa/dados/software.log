@@ -15,3 +15,5 @@
 2026-12-23T05:54:08-03:00 15 S-tudo-caro-2-w1 direita ok 47.2 29.9 estado igual [] 0
 2026-12-23T05:55:12-03:00 16 Q-tudo-caro-2-w1 direita ok 64.4 26.6 estado igual [] 0
 2026-12-23T05:55:47-03:00 17 S-cima4-1-w0 curto2 ok 34.1 25.8 estado igual [('curto2', 1, '9715f431'), ('curto2', 64, 'b59e5106'), ('curto2', 65, 'aa95b4dd'), ('curto2', 69, '19c52026'), ('curto2', 73, '7c0af8dd')] 5
+2026-12-23T05:56:34-03:00 18 S-tudo-caro-1-w0 curto2 ok 47.2 26.6 estado igual [('curto2', 1, 'd88d3936'), ('curto2', 2, '613f6915'), ('curto2', 3, 'c9719b08'), ('curto2', 22, 'a714f622'), ('curto2', 23, 'c2cfe959'), ('curto2', 24, 'efc25990'), ('curto2', 25, '860d417c'), ('curto2', 26, 'b5d60dac')] 22
+2026-12-23T05:56:34-03:00 plano completo

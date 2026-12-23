@@ -28,3 +28,66 @@
 2026-12-23T05:54:50-03:00 28 A direita ok 23.6 25.4 estado igual [] 0
 2026-12-23T05:55:08-03:00 29 C direita ok 17.8 27.5 estado igual [] 0
 2026-12-23T05:55:38-03:00 30 B direita ok 30.1 25.8 estado igual [('v297w', 68, 'c588fdba'), ('direita', 68, '48c754da')] 2
+2026-12-23T05:56:09-03:00 31 B direita ok 30.7 27.5 estado igual [] 0
+2026-12-23T05:56:35-03:00 32 A direita ok 26.2 26.6 estado igual [] 0
+2026-12-23T05:57:06-03:00 33 C direita ok 30.9 24.2 estado igual [] 0
+2026-12-23T05:57:25-03:00 34 C direita ok 18.6 23.1 estado igual [('direita', 1, '1d6af7db'), ('direita', 2, 'bcd6f21d'), ('direita', 3, '2540bd95')] 3
+2026-12-23T05:57:54-03:00 35 B direita ok 28.8 20.0 estado igual [] 0
+2026-12-23T05:58:16-03:00 36 A direita ok 22.3 19.5 estado igual [] 0
+2026-12-23T05:58:32-03:00 37 C direita ok 16.1 20.1 estado igual [] 0
+2026-12-23T05:59:12-03:00 38 B direita ok 39.7 36.2 estado igual [] 0
+2026-12-23T05:59:36-03:00 39 A direita ok 24.0 30.2 estado igual [] 0
+2026-12-23T05:59:55-03:00 40 C direita ok 19.2 26.9 estado igual [] 0
+2026-12-23T06:00:25-03:00 41 B direita ok 29.4 25.4 estado igual [] 0
+2026-12-23T06:00:52-03:00 42 A direita ok 27.3 25.2 estado igual [] 0
+2026-12-23T06:01:10-03:00 43 C direita ok 18.3 26.0 estado igual [] 0
+2026-12-23T06:01:55-03:00 44 B direita ok 45.3 39.4 estado igual [] 0
+2026-12-23T06:02:29-03:00 45 A direita ok 34.0 36.3 estado igual [] 0
+2026-12-23T06:03:03-03:00 46 A direita ok 33.8 40.4 estado igual [] 0
+2026-12-23T06:03:47-03:00 47 B direita ok 43.9 52.0 estado igual [] 0
+2026-12-23T06:04:08-03:00 48 C direita ok 20.9 44.6 estado igual [] 0
+2026-12-23T06:04:29-03:00 49 C direita ok 20.7 36.5 estado igual [] 0
+2026-12-23T06:05:02-03:00 50 B direita ok 33.6 36.8 estado igual [] 0
+2026-12-23T06:05:30-03:00 51 A direita ok 27.3 36.0 estado igual [] 0
+2026-12-23T06:05:48-03:00 52 C direita ok 17.8 33.4 estado igual [] 0
+2026-12-23T06:06:17-03:00 53 B direita ok 29.5 26.2 estado igual [] 0
+2026-12-23T06:06:45-03:00 54 A direita ok 27.6 26.6 estado igual [] 0
+2026-12-23T06:07:16-03:00 55 B direita ok 31.3 27.6 estado igual [] 0
+2026-12-23T06:07:37-03:00 56 C direita ok 20.5 32.6 estado igual [] 0
+2026-12-23T06:08:01-03:00 57 A direita ok 24.6 30.3 estado igual [] 0
+2026-12-23T06:08:52-03:00 58 A direita ok 50.4 40.3 estado igual [] 0
+2026-12-23T06:09:13-03:00 59 C direita ok 21.4 36.5 estado igual [] 0
+2026-12-23T06:09:49-03:00 60 B direita ok 36.0 34.4 estado igual [('v297w', 69, '8226afc6'), ('v297w', 72, 'a231315c'), ('direita', 69, '95d3ca62')] 3
+2026-12-23T06:10:24-03:00 61 A direita ok 35.1 36.1 estado igual [] 0
+2026-12-23T06:10:43-03:00 62 C direita ok 19.0 32.5 estado igual [] 0
+2026-12-23T06:11:13-03:00 63 B direita ok 29.4 30.4 estado igual [] 0
+2026-12-23T06:11:45-03:00 64 B direita ok 32.1 33.8 estado igual [('base', 69, '1a0e1ac8'), ('v297w', 69, 'a204bdbb'), ('v297w', 72, '77b24b58')] 3
+2026-12-23T06:12:13-03:00 65 A direita ok 28.4 33.0 estado igual [] 0
+2026-12-23T06:12:35-03:00 66 C direita ok 22.1 31.8 estado igual [] 0
+2026-12-23T06:13:13-03:00 67 B direita ok 38.0 33.0 estado igual [] 0
+2026-12-23T06:13:39-03:00 68 A direita ok 25.2 27.5 estado igual [] 0
+2026-12-23T06:13:57-03:00 69 C direita ok 18.4 29.5 estado igual [] 0
+2026-12-23T06:14:16-03:00 70 C direita ok 18.5 27.1 estado igual [] 0
+2026-12-23T06:14:42-03:00 71 B direita ok 26.1 23.6 estado igual [] 0
+2026-12-23T06:15:10-03:00 72 A direita ok 28.6 27.7 estado igual [] 0
+2026-12-23T06:15:28-03:00 73 C direita ok 17.4 25.7 estado igual [] 0
+2026-12-23T06:15:54-03:00 74 A direita ok 26.6 29.3 estado igual [] 0
+2026-12-23T06:16:23-03:00 75 B direita ok 28.7 25.7 estado igual [] 0
+2026-12-23T06:17:07-03:00 76 B direita ok 43.6 37.5 estado igual [] 0
+2026-12-23T06:17:46-03:00 77 A direita ok 38.9 43.6 estado igual [] 0
+2026-12-23T06:18:10-03:00 78 C direita ok 24.0 40.9 estado igual [('direita', 1, '1d6af7db'), ('direita', 2, 'bcd6f21d'), ('direita', 3, '2540bd95')] 3
+2026-12-23T06:18:33-03:00 79 C direita ok 22.9 41.5 estado igual [] 0
+2026-12-23T06:19:23-03:00 80 B curto2 ok 50.1 44.6 estado igual [('curto2', 1, 'fe511eeb'), ('curto2', 2, '17bc2bdb'), ('curto2', 3, '5050ec30'), ('curto2', 16, '9a1b7259'), ('curto2', 17, 'f37909d6'), ('curto2', 18, 'db9a5a1e'), ('curto2', 19, '3f73cb21'), ('curto2', 20, '5983ade2')] 34
+2026-12-23T06:20:07-03:00 81 A curto2 ok 44.4 50.0 estado igual [('curto2', 1, 'a127dcc7'), ('curto2', 2, '1d8ed142'), ('curto2', 3, '64a3f3ec'), ('curto2', 20, '8d1bc718'), ('curto2', 21, '3dfaf710'), ('curto2', 22, 'c1e697de'), ('curto2', 23, 'fbc4138b'), ('curto2', 24, '7161e3a6')] 12
+2026-12-23T06:20:38-03:00 82 A direita ok 31.0 46.4 estado igual [] 0
+2026-12-23T06:21:01-03:00 83 C curto2 ok 22.3 40.9 estado igual [('curto2', 1, '511dfde4'), ('curto2', 2, 'da9d96fc'), ('curto2', 3, '0ea0ae85')] 3
+2026-12-23T06:21:37-03:00 84 B direita ok 36.7 38.1 estado igual [] 0
+2026-12-23T06:22:05-03:00 85 C direita ok 28.1 38.5 estado igual [] 0
+2026-12-23T06:25:48-03:00 86 B direita FALHA 222.7 37.7 ESTADO DIFERE [] 0
+2026-12-23T06:26:13-03:00 87 A direita ok 25.2 34.4 estado igual [] 0
+2026-12-23T06:26:44-03:00 88 B direita ok 30.4 31.9 estado igual [] 0
+2026-12-23T06:27:21-03:00 89 A direita ok 37.0 40.2 estado igual [] 0
+2026-12-23T06:27:41-03:00 90 C direita ok 20.3 44.2 estado igual [] 0
+2026-12-23T06:28:26-03:00 91 B direita ok 45.3 46.1 estado igual [('direita', 1, '7468d790'), ('direita', 2, 'c6a83ae2'), ('direita', 3, '43c1cc13')] 3
+2026-12-23T06:28:51-03:00 92 C direita ok 24.3 42.1 estado igual [('direita', 1, '1d6af7db'), ('direita', 2, 'bcd6f21d'), ('direita', 3, '2540bd95')] 3
+2026-12-23T06:29:23-03:00 93 A direita ok 31.4 39.4 estado igual [] 0

@@ -1,6 +1,6 @@
 """Tabelas, Fisher (uma cauda), alcance da amostra e pixels. Uso: python3 -I analisar.py [etapa] [--pixels]"""
 import collections, gzip, json, math, pathlib, sys
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 D = pathlib.Path(__file__).resolve().parent / "dados"
 etapa = next((a for a in sys.argv[1:] if a[0] != "-"), "rtx")
 ALVOS = {"A": ["fea009ef"], "B": ["608ffeef", "d01e8ee7"], "C": ["1d6af7db", "bcd6f21d", "2540bd95"]}
@@ -87,12 +87,12 @@ def par(t):
 
 
 if "--pixels" in sys.argv:
-    COMUM = json.loads((pathlib.Path.home() / ".cache/gude-f121t/comum.json").read_text())
+    COMUM = json.loads((D / "comum.json").read_text())
     S = {"A": ("cortes-rtx-2-2-w1/tudo-caro-queda-2-1280x720", "2560x1440"), "B": ("f73-rtx-1-2-w1/cima4-normal-1-1920x1080", "1920x1080"), "C": ("f73-rtx-2-2-w0/cima4-normal-2-1920x1080", "3840x2160")}
     ts = [(k, dict(q), COMUM[S[k[0]][0]][k[1]], S[k[0]][1]) for k, q in sorted(var.items()) if k[0] in S]
     print("\n| cond. | índice | hash | lados | pixels | máximo | média | acima de 3 | caixa |\n|---|---:|---|---|---:|---:|---:|---:|---|")
     maior = collections.defaultdict(int)
-    with ProcessPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(4) as ex:
         for l, c, q, m in ex.map(par, ts):
             print(l)
             for lado in q:
