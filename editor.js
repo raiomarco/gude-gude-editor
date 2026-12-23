@@ -619,14 +619,16 @@ function voltarPara(f, segurado = false) {
   fotoAtual = f;
   proximoId = Math.max(proximoId, ...rascunho.blocos.map((b) => b.id + 1));
   const existe = new Set(rascunho.blocos.map((b) => b.id));
+  const eram = marcados.size;
   marcados = new Set([...marcados].filter((id) => existe.has(id)));
-  if (segurado) {
+  if (segurado && marcados.size === eram) {   // (sumiu uma peça escolhida: monta já, para os botões dela saírem da frente do mouse)
     arrumarPortais(); arrumarBotoes(); anotarMudanca();
     const id = selecionado();
     if (id !== null && opcaoAberta && opcaoAberta.bloco !== id) opcaoAberta = null;   // (o que o painel deste passo faria)
     pendente = "desfazer";
     return;
   }
+  pendente = "";
   reanalisar();
   mostrarTema();
   mostrarPainel();
