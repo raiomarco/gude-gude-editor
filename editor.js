@@ -3017,6 +3017,22 @@ function setasDoPulo(pulo) {
   setasGuardadas = { de: setas, pulo, lista };
   return lista;
 }
+// NO ARRASTO, SÓ A ZONA QUE MUDOU: os pontos da grade dentro de uma zona só
+// dependem do polígono dela, então ficam guardados por posição na lista e valem
+// enquanto os números forem os mesmos (-0 conta como outro: vai para a seta). De
+// quem é cada ponto, a direção e a ordem são refeitos sempre, com as zonas de agora.
+const PASSO_DAS_SETAS = 110;
+let pontosDasZonas = [];   // [{ poligono, pontos }], da última vez
+const mesmoPoligono = (a, b) => a.length === b.length && a.every((q, i) => Object.is(q[0], b[i][0]) && Object.is(q[1], b[i][1]));
+function pontosNaZona(poligono) {
+  // (a caixa do polígono, uma vez por zona: antes o mínimo e o máximo eram refeitos a cada passo dos laços)
+  const e = PASSO_DAS_SETAS, pontos = [];
+  let x1 = Infinity, x2 = -Infinity, y1 = Infinity, y2 = -Infinity;
+  for (const q of poligono) { x1 = Math.min(x1, q[0]); x2 = Math.max(x2, q[0]); y1 = Math.min(y1, q[1]); y2 = Math.max(y2, q[1]); }
+  const yInicial = Math.ceil(y1 / e) * e;
+  for (let x = Math.ceil(x1 / e) * e; x <= x2; x += e) for (let y = yInicial; y <= y2; y += e) if (dentroDoPoligono(x, y, poligono)) pontos.push([x, y]);
+  return pontos;
+}
 function prepararSetas() {
   setas = [];
   if (!$("ed-setas").checked || !analise || !analise.pista) return;
@@ -3025,14 +3041,10 @@ function prepararSetas() {
   // se cruzavam saíam duas setas no mesmo ponto)
   // (onde zonas se cruzam: a seta é da PRIMEIRA da lista, que dá a ordem e o iz, e
   // aponta para onde manda a ÚLTIMA, como na física. Uma passada só já acha as duas)
-  const e = 110, pontos = new Map();
+  const e = PASSO_DAS_SETAS, pontos = new Map(), antes = pontosDasZonas;
+  pontosDasZonas = analise.pista.zonas.map(({ poligono }, iz) => (antes[iz] && mesmoPoligono(antes[iz].poligono, poligono) ? antes[iz] : { poligono, pontos: pontosNaZona(poligono) }));
   analise.pista.zonas.forEach((z, iz) => {
-    // (a caixa do polígono, uma vez por zona: antes o mínimo e o máximo eram refeitos a cada passo dos laços)
-    let x1 = Infinity, x2 = -Infinity, y1 = Infinity, y2 = -Infinity;
-    for (const q of z.poligono) { x1 = Math.min(x1, q[0]); x2 = Math.max(x2, q[0]); y1 = Math.min(y1, q[1]); y2 = Math.max(y2, q[1]); }
-    const yInicial = Math.ceil(y1 / e) * e;
-    for (let x = Math.ceil(x1 / e) * e; x <= x2; x += e) for (let y = yInicial; y <= y2; y += e) {
-      if (!dentroDoPoligono(x, y, z.poligono)) continue;
+    for (const [x, y] of pontosDasZonas[iz].pontos) {
       const chave = (x / e) * 65536 + y / e, ponto = pontos.get(chave);
       if (ponto) ponto[2] = z; else pontos.set(chave, [x, y, z, iz]);
     }
