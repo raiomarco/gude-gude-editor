@@ -19,3 +19,16 @@
 2026-12-23T03:32:56.9197746-03:00 DESCARTADO pr35-ganho-08: carga entre as tomadas 2 e 3: 28 s de vão (normal ~10)
 2026-12-23T03:34:18.5444385-03:00 OK pr35-ganho-08 (terceiros durante: 12,4, 13,2, 14,67, 11,7%)
 2026-12-23T03:34:18.5445101-03:00 pr35-ganho: COMPLETA
+2026-12-23T03:34:18.8141521-03:00 INÍCIO pr34-canhoes-198
+2026-12-23T03:35:17.9273387-03:00 OK pr34-canhoes-198-01 (terceiros durante: 18,82, 14,63, 17,35, 14,94%)
+2026-12-23T03:36:18.4995253-03:00 OK pr34-canhoes-198-02 (terceiros durante: 14,48, 12,33, 13,44, 13,41%)
+2026-12-23T03:37:23.2158118-03:00 DESCARTADO pr34-canhoes-198-03: carga entre as tomadas 2 e 3: 23 s de vão (normal ~10)
+2026-12-23T03:38:22.3999012-03:00 OK pr34-canhoes-198-03 (terceiros durante: 11,87, 13,76, 17,64, 12,89%)
+2026-12-23T03:39:22.2787712-03:00 OK pr34-canhoes-198-04 (terceiros durante: 19,96, 13,09, 13,18, 19,01%)
+2026-12-23T03:40:11.6785921-03:00 DESCARTADO pr34-canhoes-198-05: CPU de terceiros durante a tomada 2: 20.45%
+2026-12-23T03:41:11.1054091-03:00 OK pr34-canhoes-198-05 (terceiros durante: 17,07, 13,72, 12,71, 14,23%)
+2026-12-23T03:42:12.3887008-03:00 OK pr34-canhoes-198-06 (terceiros durante: 12,81, 12,18, 15,07, 12,44%)
+2026-12-23T03:43:13.0245528-03:00 OK pr34-canhoes-198-07 (terceiros durante: 12,2, 11,08, 12,39, 12,7%)
+2026-12-23T03:44:03.6414992-03:00 DESCARTADO pr34-canhoes-198-08: CPU de terceiros durante a tomada 3: 20.7%
+2026-12-23T03:45:03.9549446-03:00 OK pr34-canhoes-198-08 (terceiros durante: 13,2, 16,94, 13,02, 15,1%)
+2026-12-23T03:45:03.9550073-03:00 pr34-canhoes-198: COMPLETA
