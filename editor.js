@@ -142,7 +142,7 @@ function definirPodeEditar(valor, forcar = false) {
   if (valor === podeEditar && !forcar && $("ed-bloqueio").dataset.pronto) return;
   podeEditar = valor;
   $("ed-bloqueio").dataset.pronto = "1";
-  concluirSeta();   // (o painel abaixo lê a análise)
+  concluirMontagem();   // (o painel abaixo lê a análise)
   const texto = erroDoArquivo ? erroDoArquivo : podeEditar ? "" : "Corrida aberta: o editor fica travado até voltar à seleção de pistas.";
   for (const id of ["ed-bloqueio", "ed-bloqueio-construcao"]) { $(id).hidden = !texto; $(id).textContent = texto; }
   if (aberto) { if (!$("ed-lista").hidden) mostrarLista(); else { mostrarPainel(); mostrarSituacao(); } }
@@ -608,30 +608,45 @@ window.addEventListener("pointerdown", () => { emGesto = true; gestoGravado = fa
 const fimDoGesto = () => { emGesto = false; gestoDosVoos = null; if (gestoGravado && historico.at(-1) === fotoAtual) historico.pop(); gestoGravado = false; };
 window.addEventListener("pointerup", fimDoGesto, true);
 window.addEventListener("pointercancel", fimDoGesto, true);
-function voltarPara(f) {
+// Ctrl+Z e Ctrl+Y SEGURADOS (`segurado`): cada repetição troca a foto e as pilhas
+// na hora; a montagem, o tema e o painel saem uma vez, em concluirMontagem().
+function voltarPara(f, segurado = false) {
   const d = JSON.parse(f);
+  // (botão que vai ganhar porta: alinharPorta lê a análise do passo anterior, então monta tudo na hora)
+  if (segurado && faltaPorta(d.blocos)) { concluirMontagem(); segurado = false; }
   rascunho.tema = d.tema;
   rascunho.blocos = d.blocos;
   fotoAtual = f;
   proximoId = Math.max(proximoId, ...rascunho.blocos.map((b) => b.id + 1));
   const existe = new Set(rascunho.blocos.map((b) => b.id));
   marcados = new Set([...marcados].filter((id) => existe.has(id)));
+  if (segurado) {
+    arrumarPortais(); arrumarBotoes(); anotarMudanca();
+    const id = selecionado();
+    if (id !== null && opcaoAberta && opcaoAberta.bloco !== id) opcaoAberta = null;   // (o que o painel deste passo faria)
+    pendente = "desfazer";
+    return;
+  }
   reanalisar();
   mostrarTema();
   mostrarPainel();
 }
-function desfazer() {
+function faltaPorta(blocos) {
+  const numeros = (eh) => blocos.filter(eh).map((b) => b.params.numero), botoes = numeros(ehBotao), portas = new Set(numeros(ehPorta));
+  return botoes.some((n, i) => !Number.isInteger(n) || n < 1 || botoes.indexOf(n) !== i || !portas.has(n));
+}
+function desfazer(segurado = false) {
   if (!podeMexer()) return;
   if (!historico.length) { recado("Nada para desfazer.", "aviso"); return; }
   refeitos.push(fotoAtual);
-  voltarPara(historico.pop());
+  voltarPara(historico.pop(), segurado);
   recado("Desfeito (Ctrl+Y refaz).", "ok");
 }
-function refazer() {
+function refazer(segurado = false) {
   if (!podeMexer()) return;
   if (!refeitos.length) { recado("Nada para refazer.", "aviso"); return; }
   historico.push(fotoAtual);
-  voltarPara(refeitos.pop());
+  voltarPara(refeitos.pop(), segurado);
   recado("Refeito.", "ok");
 }
 
@@ -2961,8 +2976,8 @@ window.addEventListener("keydown", (e) => {
   const t = e.key.toLowerCase(), ctrl = e.ctrlKey || e.metaKey;
   if (!ctrl && !e.altKey && e.key.length === 1 && "wasd".includes(t)) { e.preventDefault(); teclasDaCamera.add(t); return; }
   if (ctrl && t === "s") { e.preventDefault(); salvar(); }
-  else if (ctrl && t === "z" && !e.shiftKey) { e.preventDefault(); desfazer(); }
-  else if (ctrl && (t === "y" || (t === "z" && e.shiftKey))) { e.preventDefault(); refazer(); }
+  else if (ctrl && t === "z" && !e.shiftKey) { e.preventDefault(); desfazer(e.repeat); }
+  else if (ctrl && (t === "y" || (t === "z" && e.shiftKey))) { e.preventDefault(); refazer(e.repeat); }
   else if (ctrl && t === "c") { e.preventDefault(); copiar(); }
   else if (ctrl && t === "x") { e.preventDefault(); recortar(); }
   else if (ctrl && t === "v") { e.preventDefault(); colar(); }
@@ -2976,21 +2991,28 @@ window.addEventListener("keydown", (e) => {
     const passo = e.shiftKey ? 50 : 10;
     const dx = t === "arrowleft" ? -passo : t === "arrowright" ? passo : 0, dy = t === "arrowup" ? -passo : t === "arrowdown" ? passo : 0;
     for (const id of marcados) { const b = blocoPorId(id); b.x += dx; b.y += dy; }
-    if (e.repeat) { arrumarPortais(); arrumarBotoes(); anotarMudanca(); setaPendente = true; }   // (o histórico na hora; a montagem, no quadro)
+    if (e.repeat) { arrumarPortais(); arrumarBotoes(); anotarMudanca(); pendente = "seta"; }   // (o histórico na hora; a montagem, no quadro)
     else reanalisar();
   }
   else if (t === "home" || t === "v") verTudo();
   else if (t === "+" || t === "=") zoom(1.25);
   else if (t === "-" || t === "_") zoom(1 / 1.25);
 });
-// SETA SEGURADA: as repetições de um mesmo quadro viram UMA montagem, a completa,
+// TECLA SEGURADA (seta, Ctrl+Z, Ctrl+Y): as repetições de um mesmo quadro viram UMA montagem, a completa,
 // no começo dele. Antes era uma por repetição, e numa pista grande elas faziam fila:
 // a peça continuava andando depois de soltar a tecla. Qualquer outra ação
 // conclui antes: ninguém lê a análise velha.
-let setaPendente = false;
-function concluirSeta() { if (!setaPendente) return; setaPendente = false; if (rascunho) reanalisar(); }
+let pendente = "";   // "seta" ou "desfazer"
+function concluirMontagem() {
+  const qual = pendente;
+  pendente = "";
+  if (!qual || !rascunho) return;
+  reanalisar();
+  if (qual === "desfazer") { mostrarTema(); mostrarPainel(); }
+}
+const repeticao = (e) => (e.type !== "keydown" || !e.repeat ? "" : e.key.startsWith("Arrow") ? "seta" : (e.ctrlKey || e.metaKey) && /^[zy]$/i.test(e.key) ? "desfazer" : "");
 for (const tipo of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "input", "change", "keydown"])
-  window.addEventListener(tipo, (e) => { if (!(tipo === "keydown" && e.repeat && e.key.startsWith("Arrow"))) concluirSeta(); }, true);
+  window.addEventListener(tipo, (e) => { if (repeticao(e) !== pendente) concluirMontagem(); }, true);
 window.addEventListener("keyup", (e) => { if (e.key === " ") espacoApertado = false; teclasDaCamera.delete(e.key.toLowerCase()); });
 window.addEventListener("blur", () => teclasDaCamera.clear());
 // WASD: a câmera anda enquanto a tecla está apertada
@@ -3197,7 +3219,7 @@ function quadro(agora = performance.now()) {
   if (!aberto || !rascunho || $("ed-construcao").hidden || $("editor").hidden) return;
   andarComAsTeclas(agora);
   andarZoomSuave(agora);
-  concluirSeta();
+  concluirMontagem();
   if (montagemPendente) { montagemPendente = false; reanalisarRapido(); prepararSetas(); }
   if (!precisaDesenhar(agora)) { requestAnimationFrame(quadro); return; }
   posicionarOpcoesAoLado();
