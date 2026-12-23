@@ -612,3 +612,8 @@ F109b (codex-hub gpt-6.3-astra até 43/48 séries; fechamento claudeAgent sonnet
     - **Giro da F144 no ponto 1: sem explicação.** A comparação à toa custa ~4 ms; o GC não apareceu; a ordem dos pontos não foi separada (6 de 12 pares gravados). A F144 só vira PR depois da medida no navegador com a ordem sorteada, 8 blocos.
     - **Física** com `preparar-pista` + `reuso-editor` + `grade-fina`: 57 de 57.
 223. (23/12 15h30) **P144 em voo, só escrita** (claude-opus-5-6, arc): plano e condutor da janela de 24/12, 02h00 às 04h00, em `aud/janela-2412`: giro da F144 com a ordem sorteada, F143b, T2 da F144 e F132.
+224. (23/12 15h42) **F148: quatro PRs atualizados; dois esperam prova.**
+    - **Empurrados:** `pr/miniatura-cache` cb59bd45, `pr/montagem-editor` 829461a5 e `pr/preparar-pista` 5b8cba50 (só comentários, código igual provado por `comentarios.sh`); `pr/reuso-editor` c71d1c69 (tira o aviso sem uso: 280 comparações sem diferença, três erros plantados acusados; corrige o comentário da lista).
+    - **Texturas (`pr/desenho-cache`):** 0 diferenças, quatro erros plantados e o PR atual acusados. Falta a imagem no navegador.
+    - **Choques (`pr/choques-cache`):** sem resultado ainda; roda por pista. Depois, a física da junção (57 casos).
+    - Dados da primeira bateria e roteiros consertados em `aud/f148` f7430e0a.
