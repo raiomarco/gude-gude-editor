@@ -28,7 +28,8 @@ const SONDA = BASE_DA_SONDA + `(() => {
       setTimeout(() => { S.marca("largar"); document.getElementById("teste-largar").click(); S.marca("largou"); if (!teste.sim.completarCelulas) S.marca("gradeCheia"); fimEm = D.marcas.largar + 3000; }, 0);
     }
     D.quadros.push([ini, rafAgora, S.passos - passosAntes, S.fisica, t - ini]);
-    if (ini >= fimEm) {
+    // (3 s de corrida; depois segue até a grade encher, por até 30 s, só para saber quanto ela leva)
+    if (ini >= fimEm && (!teste.sim.completarCelulas || ini >= fimEm + 30000)) {
       const cor = teste.modo, sim = teste.sim; teste.rodando = false;
       setTimeout(() => { guardar(olho.takeRecords()); window.aoFim({ ...D, modo: cor, bolinhas: sim.bolinhas.length, largou: sim.largou, parcialNoFim: !!sim.completarCelulas, pausado: !!teste.pausado, erro: !!teste.erro, passosTotais: sim.passos, tela: [ctx.canvas.width, ctx.canvas.height], isolada: crossOriginIsolated }); }, 200);
     }
@@ -36,10 +37,10 @@ const SONDA = BASE_DA_SONDA + `(() => {
 })();`;
 const med = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 export function contas(r) {
-  const m = r.marcas, t0 = m.clique, corrida = r.quadros.filter((q) => q[0] > m.largar), ate = m.largar + 3000;
+  const m = r.marcas, t0 = m.clique, ate = m.largar + 3000, corrida = r.quadros.filter((q) => q[0] > m.largar && q[0] <= ate);
   // 1º intervalo: do clique em Largar ao quadro seguinte; depois, de início a início de quadro
   const iv = corrida.map((q, i) => q[0] - (i ? corrida[i - 1][0] : m.largar)), o = [...iv].sort((a, b) => a - b);
-  const maior = (l) => Math.max(0, ...l.map((x) => x[1])), fat = r.fatias.filter((f) => f[0] >= m.largar);
+  const maior = (l) => Math.max(0, ...l.map((x) => x[1])), fat = r.fatias.filter((f) => f[0] >= m.largar && f[0] <= ate);
   return {
     "clique até o 1º quadro (ms)": m.lido - t0, "montagem da simulação (ms)": m.montada - m.montagem,
     "maior bloqueio até o 1º quadro (ms)": maior(r.longas.filter((l) => l[0] + l[1] >= t0 && l[0] < m.lido)),

@@ -39,7 +39,7 @@ if($Iniciar){
 $p=Get-Process -Id $PID; $p.PriorityClass='BelowNormal'; $p.ProcessorAffinity=[intptr]0xffffff   # (24 dos 32 processadores)
 . (Join-Path $dir 'executor.ps1')
 function Save-Marco([string]$Texto){
- & git -C $raiz add -- bancada/f143-navegador
+ & git -C $raiz -c core.safecrlf=false add -- bancada/f143-navegador
  & git -C $raiz diff --cached --quiet -- bancada/f143-navegador; if($LASTEXITCODE -eq 0){return}
  & git -C $raiz commit -q -m $Texto -m 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>' -- bancada/f143-navegador
  if($LASTEXITCODE -ne 0){[Console]::Error.WriteLine("Commit falhou: $Texto")}

@@ -25,7 +25,8 @@ function principal(pasta) {
     console.log(`\n### ${caso}: ${blocos.length} blocos${t[0].ensaio ? " (ENSAIO)" : ""}\n\n| Medida | P → C | V → C |\n|---|---|---|`);
     for (const k of Object.keys(t[0].res)) console.log(`| ${k} | ${celula(comparar(blocos, k, "P", "C"))} | ${celula(comparar(blocos, k, "V", "C"))} |`);
     const clique = comparar(blocos, "clique até o 1º quadro (ms)", "P", "C"), pior = ["intervalo p95 (ms)", "maior intervalo (ms)"].filter((k) => { const c = comparar(blocos, k, "P", "C"); return c.real && c.dif > 0; });
-    console.log(`\nClique P → C: ${clique.real ? (clique.dif < 0 ? "cai acima do ruído" : "SOBE") : "dentro do ruído"}. Começo da corrida: ${pior.length ? "PIORA em " + pior.join(" e ") : "sem piora acima do ruído"}.`);
+    const junto = ["intervalo mediano (ms)", "quadros acima de 33 ms", "quadros acima de 50 ms"].filter((k) => { const c = comparar(blocos, k, "P", "C"); return c.real && c.dif > 0; });
+    console.log(`\nClique P → C: ${clique.real ? (clique.dif < 0 ? "cai acima do ruído" : "SOBE") : "dentro do ruído"}. Começo da corrida: ${pior.length ? "PIORA em " + pior.join(" e ") : "p95 e maior intervalo sem piora acima do ruído"}.${junto.length ? " ATENÇÃO, sobe também: " + junto.join(", ") + "." : ""}`);
   }
   const img = Map.groupBy(linhas.filter((l) => l.tipo === "tomada" && l.caso && !l.arq.startsWith("controle") && !l.arq.includes("controle")), (l) => [l.caso, l.motor, "DPR " + l.dpr].join(" "));
   if (img.size) console.log("\n### Imagem\n\n| Caso | Quadros | Tomadas P / C | Base instável em | Hash da C que a P não deu | Física ou câmera diferente |\n|---|---|---|---|---|---|");

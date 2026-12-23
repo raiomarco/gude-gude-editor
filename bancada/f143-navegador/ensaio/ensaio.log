@@ -1,0 +1,6 @@
+2026-12-22T23:46:54.3522234-03:00 INÍCIO lote ensaio, 4 unidades, teto 23:49
+2026-12-22T23:48:19.4819506-03:00 OK ensaio-tempo-tudo-caro-3d-checkpoint-placa-4 em 84.9 s; terceiros: 15,16, 15,05, 21,95, 14,63, 15,89, 18,89%
+2026-12-22T23:48:31.6139186-03:00 OK ensaio-pagina-recomecar em 12.1 s
+2026-12-22T23:49:15.8071184-03:00 OK ensaio-imagem-tc-3d-queda em 44.2 s
+2026-12-22T23:49:40.2856219-03:00 DESCARTADO ensaio-controle-tc-2d: ERRO: node terminou com código 1
+removido

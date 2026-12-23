@@ -1,19 +1,21 @@
 // F143, parte B: hash SHA-256 do RGBA, quadro a quadro, P contra C, com o relógio na mão do roteiro (1 quadro = 1/60 s). Chrome novo por tomada.
 // uso: node imagem.mjs <saida.jsonl> <caso> <software|placa> <1|2> [--lados P,C,C,P] [--quadros 600] [--rgba pasta] [--controle]
-//   --controle: P,P,Z,X. Z (zona vizinha em 1 de 97 células) e X (1 pixel) têm de ser acusados.
+// Ordem: P,C,C,P em software e P,P,C,P,P,C,P,P com placa, onde a própria P pode variar de tomada para tomada.
+//   --controle: P,P,Z,X, sempre com os 600 quadros (na Tudo Caro, o erro de zona só muda a física no passo 262). Z (zona vizinha em 1 de 97 células) e X (1 pixel) têm de ser acusados.
 //   hash da C que a P não deu: repetir com --lados P,P,P,… (≥30; hash raro, ≥300) no mesmo arquivo. Regras em bancada/AGENTS.md.
 // Quadros lidos: os 80 primeiros e depois 1 a cada 30, até o fim (600 = 10 s). Larga no quadro 4. A fatia para depois de um número fixo de consultas
 // ao relógio (pausas/35), então a grade da C enche em ~35 quadros, com a corrida andando.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { gzipSync } from "node:zlib";
+import { promisify } from "node:util";
+import { gzip } from "node:zlib";
 import { BASE_DA_SONDA, PONTOS, REFS, abrir, navegador, servir } from "./comum.mjs";
 import { CASOS } from "./casos-imagem.mjs";
 const { values: o, positionals: [saida, caso, motor, dprArg] } = parseArgs({ allowPositionals: true, options: { lados: { type: "string" }, quadros: { type: "string", default: "600" }, rgba: { type: "string" }, controle: { type: "boolean", default: false }, ensaio: { type: "boolean", default: false } } });
 const def = CASOS[caso], dpr = Number(dprArg), total = Number(o.quadros), pasta = o.rgba || saida + ".rgba";
 if (!def || !dpr) throw new Error("uso: node imagem.mjs <saida> <caso> <software|placa> <1|2> [opções]");
-const lados = (o.lados || (o.controle ? "P,P,Z,X" : "P,C,C,P")).split(","), linhas = Math.ceil(PONTOS[def.pista].pausas / 35);
+const lados = (o.lados || (o.controle ? "P,P,Z,X" : motor === "placa" ? "P,P,C,P,P,C,P,P" : "P,C,C,P")).split(","), linhas = Math.ceil(PONTOS[def.pista].pausas / 35);
 
 const SONDA = BASE_DA_SONDA + `(() => {
   const real = { depois: window.setTimeout.bind(window) };
@@ -67,7 +69,8 @@ const SONDA = BASE_DA_SONDA + `(() => {
     return { quadros, cheiaEm, fatias: S.fatias, evento: evento || null, parcialNoEvento, bolinhas: teste.sim.bolinhas.length, modo: teste.modo, erro: !!teste.erro, tela: [tela.width, tela.height] };
   };
 })();`;
-const receber = (url, corpo) => { mkdirSync(pasta, { recursive: true }); const g = (k) => url.searchParams.get(k), arq = join(pasta, `${caso}-${motor}-${dpr}-q${g("q")}-${g("h").slice(0, 24)}-${g("t")}.rgba.gz`); if (!existsSync(arq)) writeFileSync(arq, gzipSync(corpo, { level: 1 })); };
+const comprimir = promisify(gzip), gravando = new Map();
+const receber = (url, corpo) => { mkdirSync(pasta, { recursive: true }); const g = (k) => url.searchParams.get(k), arq = join(pasta, `${caso}-${motor}-${dpr}-q${g("q")}-${g("h").slice(0, 24)}-${g("t")}.rgba.gz`); if (!existsSync(arq) && !gravando.has(arq)) gravando.set(arq, comprimir(corpo, { level: 1 }).then((z) => writeFileSync(arq, z))); };
 const srv = await servir([...new Set(lados)], receber);
 // (o conjunto da P vale para o arquivo inteiro: tomadas extras do mesmo caso somam)
 const antigas = existsSync(saida) ? readFileSync(saida, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((x) => x.tipo === "tomada" && x.caso === caso && x.motor === motor && x.dpr === dpr && x.quadros.at(-1).q === total) : [];
@@ -108,6 +111,7 @@ try {
   // os quadros diferentes da candidata já foram gravados; falta o par da P
   const pares = [...new Set([...(resumo.fora.C || []), ...(o.controle ? [resumo.fora.Z?.[0], resumo.fora.X?.[0]].filter(Boolean) : [])])];
   if (pares.length) await tomada("P", { guardar: pares });
+  await Promise.all(gravando.values());
   const limpo = !resumo.fora.C && !resumo.fisicaOuCamera.C && !resumo.fisicaOuCamera.P;
   resumo.resultado = o.controle ? (resumo.fora.Z && resumo.fora.X ? "CONTROLES ACUSADOS" : "CONTROLE NÃO ACUSADO") : limpo ? "IGUAL" : "DIFERENTE";
   falhou = resumo.resultado === "CONTROLE NÃO ACUSADO";
