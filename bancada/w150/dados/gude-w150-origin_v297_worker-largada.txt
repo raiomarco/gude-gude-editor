@@ -1,0 +1,14 @@
+passou    corrida: largar: a tela some no quadro em andamento e volta sozinha
+passou    corrida: largar: o desenho falha uma vez e a pessoa troca o visual
+passou    corrida: Espaço enquanto o Recomeçar espera o Worker não pausa a corrida seguinte
+passou    corrida: bandeira clicada enquanto a troca anterior espera o Worker
+passou    controle: largar no meio de um quadro que dá certo
+passou    controle: largar com a tela já perdida, fora de um quadro
+passou    controle: Recomeçar com a largada esperando: a corrida nova não larga sozinha
+passou    controle: fechar o Testar com a largada esperando, e abrir de novo
+passou    controle: Recomeçar duas vezes: a resposta velha é ignorada
+passou    controle: Worker morre antes de ficar pronto: volta sozinho, com aviso só no console
+passou    controle: Worker morre com a largada esperando: aviso, e Recomeçar usa o modo normal
+passou    controle: Espaço depois da largada continua pausando
+passou    controle: sem o Worker, na primeira carga: Espaço e bandeira como na v2.97
+{"commit":"origin/v297/worker-largada","mutante":null,"casos":13,"falhas":0,"quebrou":0}
