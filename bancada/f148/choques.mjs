@@ -24,6 +24,7 @@ const diz = (onde, falhas = []) => {
 const cache = (certo, oque) => (E.voos && !certo(E.voos.size) ? [`${oque}: ${E.voos.size} voos no cache`] : []);
 const sair = () => ids["ed-sair"].click();
 for (const id of PISTAS) {
+  ids["ed-recados"]?.replaceChildren();   // (remove() aqui não faz nada: no 5º aviso, o while de recado() não acabava mais)
   const def = definicao(PISTAS_OFICIAIS, id);
   E.abrirDefinicao(def); diz(`${id} abrir`, cache((n) => n === E.analise.pista.canhoes.length, "aberta"));
   const tiros = E.rascunho.blocos.filter((q) => q.tipo === "canhao");

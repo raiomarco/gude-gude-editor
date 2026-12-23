@@ -1,0 +1,1 @@
+{"roteiro":"choques.mjs","antes":"v297","depois":"choques-cache","estados":45,"comparacoes":160,"diferentes":0,"falhas":0,"exemplos":[]}

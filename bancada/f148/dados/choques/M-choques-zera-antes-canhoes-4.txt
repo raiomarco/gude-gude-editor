@@ -1,0 +1,1 @@
+{"roteiro":"choques.mjs","antes":"v297","depois":"M-choques-zera-antes","estados":9,"comparacoes":32,"diferentes":0,"falhas":1,"exemplos":["canhoes-4 sair, 1º clique: pediu para sair e não confirmou: 0 voos no cache"]}

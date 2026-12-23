@@ -1,0 +1,1 @@
+{"roteiro":"choques.mjs","antes":"v297","depois":"pr-choques-cache","estados":9,"comparacoes":32,"diferentes":0,"falhas":2,"exemplos":["canhoes-16 sair, 2º clique: saiu: 16 voos no cache","canhoes-16 sair depois de reabrir: saiu depois de reabrir: 16 voos no cache"]}

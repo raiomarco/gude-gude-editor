@@ -1,0 +1,1 @@
+{"roteiro":"choques.mjs","antes":"v297","depois":"M-choques-nao-zera","estados":9,"comparacoes":32,"diferentes":0,"falhas":2,"exemplos":["tudo-caro sair, 2º clique: saiu: 18 voos no cache","tudo-caro sair depois de reabrir: saiu depois de reabrir: 18 voos no cache"]}
