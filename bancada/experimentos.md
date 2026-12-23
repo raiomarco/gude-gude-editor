@@ -606,3 +606,8 @@ F109b (codex-hub gpt-6.3-astra até 43/48 séries; fechamento claudeAgent sonnet
     - **Fase 2 em Node** (F143b, F147, F146): brief em `~/liderancas/gude/briefs/fase2-node.md`, à espera de vaga longa.
 221. (23/12 15h28) **Fase 2 em Node em voo** (claude-opus-5-6, arc): provas da F143b, da F147 e da F146, nesta ordem.
     - **F148, bateria parcial no surge:** `voltar` (280 comparações, contra a v2.97 e contra o PR atual) e `texturas` (28) deram 0 diferenças e 0 falhas. A prova dos choques estourou 400 s nas três primeiras rodadas, sem resultado: foi dividida por pista, com o tempo de cada passo anotado.
+222. (23/12 15h32) **M149 entregue** (claude-opus-5-6, arc; `aud/m149` 3bd6e608; tempos só como dimensionamento, PC em uso).
+    - **Memória:** `preparar-pista` + `reuso-editor` prendem 48,3 MiB na Tudo Caro depois de voltar do Testar (35,7 com `grade-fina`). Cada um sozinho, quase nada. Testar de novo não soma; editar solta; **voltar à lista não solta**, porque cinco variáveis seguram a pista. **Decisão:** não aumentar o código; dizer no texto do `pr/reuso-editor` (já corrigido na fonte, a publicar com os da F148, depois da conferência). O comentário «não segura a última pista montada na lista» do PR está errado: tirar junto com o commit da F148.
+    - **Cache de geometria:** zero limpezas em 62 pistas (máximo de 320 chaves para o limite de 400). **Encerrada.**
+    - **Giro da F144 no ponto 1: sem explicação.** A comparação à toa custa ~4 ms; o GC não apareceu; a ordem dos pontos não foi separada (6 de 12 pares gravados). A F144 só vira PR depois da medida no navegador com a ordem sorteada, 8 blocos.
+    - **Física** com `preparar-pista` + `reuso-editor` + `grade-fina`: 57 de 57.
