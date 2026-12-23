@@ -1,5 +1,5 @@
 // Onde vai a reanálise em cada sítio do roteiro de tempo (Tudo Caro): peças e paredes que mudaram, lados refeitos e tempo por parte. P e C, em Node.
-// uso: node girar.mjs            (um processo por versão, um de cada vez)
+// uso: node girar.mjs            (Tudo Caro; um processo por versão, um de cada vez)      node girar.mjs - cima4
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";

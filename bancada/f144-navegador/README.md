@@ -1,6 +1,6 @@
 # F144: a junção com o reuso no arrasto (Node) e o editor no navegador
 
-**Estado em 23/12/2026: dois ensaios, nenhum lote. Ver «O que já rodou», no fim.**
+**Estado em 23/12/2026, 13h40: T1, I0 e I1 completos; T2 (Cima4) sem nenhum bloco válido. Ver «O que já rodou», no fim.**
 
 V = d0b95eca (v2.97), P = d3f4d27f (`pr/lados-faixas` + `pr/reuso-editor`), C = ba4cb599 (F144), J = 3a05dd55 (C + `pr/arrasto-reuso` 08c9b2a, branch local `teste/lados-arrasto`).
 
@@ -72,9 +72,27 @@ Só os tempos da Tudo Caro e da Cima4 em 4x foram medidos; os outros são extrap
 
 ## O que já rodou (23/12/2026)
 
-**Nenhum lote. Só dois ensaios, e os dois falharam.** Os dados estão em `ensaio/`; os tempos de lá são de 1 bloco e não valem como medida.
+- **T1** (tempo, Tudo Caro, placa, CPU 4x): 3 blocos válidos. P → C, do evento ao quadro: soltar −70,0 ms, desfazer −51,6, soltar grupo −53,7, girar +2,0 (dentro do ruído de 12,3), Testar dentro do ruído. Tabelas: `node bancada/f144-navegador/resumo.mjs`.
+- **T2** (tempo, Cima4): **nenhum bloco válido** em 4 rodadas. 7 descartes por CPU de terceiros (25,13% a 42,42%) e 4 por tempo esgotado. Os descartados estão em `dados/descartados/` e não valem como medida.
+- **I0** (controle, software): Z e X acusadas na Tudo Caro e na Cima4, sem faltar nenhuma obrigatória; P contra P idêntica.
+- **I1** (imagem, software): C idêntica à P na Tudo Caro, na Cima4 e nos 198 canhões; zero pixel diferente e análise igual. Os 198 canhões não têm controle próprio.
+- **R1, T3 a T6**: não rodaram.
 
-1. 07h01: o ímã devolvia a peça ao encaixe, então soltar não mudava nada e o Ctrl+Z ficava sem histórico. Corrigido em 1c0782f5. A imagem com placa varia entre tomadas da própria P, por isso entrou a comparação em software.
-2. 07h42: tempo e imagem funcionaram, mas os dois controles da Tudo Caro não foram acusados. O pixel plantado foi (17 de 17 fotos). O erro nos lados (Z) não: com 1 sítio, a análise da Z saiu igual à da P em todas as 17 fotos, ou seja, essas edições não mudam o lado de nenhuma parede vizinha. No 1º ensaio, noutro sítio, a mesma Z foi acusada ao girar.
+### Por que girar não ganha
 
-As peças do controle e o critério da imagem foram refeitos depois disso (acima).
+Girar uma peça leva junto as encaixadas depois dela. `girar.mjs` (Node) conta, nos sítios do roteiro de tempo, quantas peças e paredes mudam: `node bancada/f144-navegador/girar.mjs` (Tudo Caro) ou `… girar.mjs - cima4`. Usar só as contagens: os tempos dele são de Node e variam com a carga do PC.
+
+| Sítio | Peças que mudam, Tudo Caro (de 200) | Lados refeitos na C | Peças que mudam, Cima4 (de 276) | Lados refeitos na C |
+|---|---|---|---|---|
+| 0 | 141 | todos | 241 | todos |
+| 1 | 96 | todos | 173 | todos |
+| 2 | 51 | 8.321 | 104 | 5.350 |
+| 3 | 6 | 827 | 36 | 1.957 |
+
+Quando muda mais da metade das paredes, a C refaz a conta inteira. No T1, o sítio 3 ganha nos três blocos (−77,4, −72,3 e −69,3 ms) e o **sítio 1 piora nos três** (+35,8, +17,2 e +52,8 ms; ruído 13,7). A causa da piora não foi provada: o sítio 0 segue o mesmo caminho e não piorou.
+
+### Ensaios (em `ensaio/`; os tempos são de 1 bloco e não valem como medida)
+
+1. 07h01, falhou: o ímã devolvia a peça ao encaixe, então soltar não mudava nada. Corrigido em 1c0782f5.
+2. 07h42, falhou: na peça usada, o erro Z não muda o lado de nenhuma vizinha. As peças do controle e o critério da imagem foram refeitos em 46b4d350, antes do I0 e do I1.
+3. 11h14, passou: os dois erros acusados nas duas pistas.
