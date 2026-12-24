@@ -13,7 +13,7 @@ export const REFS = {
 export const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".woff": "font/woff", ".svg": "image/svg+xml", ".png": "image/png" };
 // A mesma sonda em todas as versões, no fim do editor.js: conta montagens, cronometra a análise e o quadro e abre as variáveis do módulo.
 const SONDA = `
-function montarPista(d, o) { F.montagens++; return montarDeVerdade(d, o); }
+function montarPista(d, o) { F.montagens++; const t = performance.now(); try { return montarDeVerdade(d, o); } finally { F.msMontar = performance.now() - t; } }
 {
   const _re = reanalisar, _rapido = reanalisarRapido, _quadro = quadro;
   const queimar = () => { if (F.atraso) { const a = performance.now(); while (performance.now() - a < F.atraso); } };
@@ -39,6 +39,8 @@ function montarPista(d, o) { F.montagens++; return montarDeVerdade(d, o); }
     meio() { const r = tela.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; },
     estado() { return JSON.stringify([rascunho.nome, rascunho.tema, rascunho.blocos, historico.length, refeitos.length, analise.erros.map((e) => e.texto), analise.avisos.map((e) => e.texto), document.getElementById("ed-situacao").textContent]); },
     blocos() { return JSON.stringify(rascunho.blocos); },
+    montarAToa() { montarDeVerdade(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO }); },   // (Q161: aquece sem mexer em nada nem contar)
+    esquecer(guardar) { if (guardar && montagemCompleta) F.presas = [montagemCompleta.analise, F.presas?.[0]]; montagemCompleta = null; },   // (Q161: a próxima análise monta, mesmo na candidata)
     get arrastando() { return document.body.classList.contains("ed-soltando"); },
   };
 }
