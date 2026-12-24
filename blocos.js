@@ -885,13 +885,15 @@ function largurasDasLigacoes(conexoes, ligacoes) {
 // ao soltar, ele monta de novo completo. Física, 3D e corrida: sempre completo.
 // campo: o tamanho máximo da pista (px; o editor e a leitura dos códigos usam
 // TAMANHO_DO_CAMPO — 02/12, pedido do usuário). Sem ele (as oficiais), não confere.
+// anterior: uma montagem completa já feita (o que esta função devolveu). Os lados
+// das paredes que não mudaram vêm dela; o resultado é o mesmo sem ela.
 // reuso: só no arrasto do editor, com lados: false. As peças dos blocos sem estado
 // podem ser as mesmas da montagem anterior, então ninguém pode escrever nelas. A
 // corrida usa a montagem completa, porque grava no canhão (ateAsParedes2).
 const LISTAS_DAS_PECAS = { zonas: null, pisos: "blocoDoPiso", paredes: "blocoDaParede", postes: "blocoDoPoste", obstaculos: "blocoDoObstaculo", turbos: null, bumpers: null, caixas: null, rotores: null, canhoes: null, funis: null };   // (lista: a dos donos)
 const pecasGuardadas = new WeakMap();   // bloco do rascunho -> as peças dele
 const temEstado = (b, g) => BLOCOS[b.tipo].unico || g.portal || [g.saidasDePortal, g.botoes, g.portas].some((l) => l && l.length);
-export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true, reuso = false, ate = null } = {}) {
+export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true, reuso = false, ate = null, anterior = null } = {}) {
   const erros = [], avisos = [];
   let blocos = Array.isArray(definicao && definicao.blocos) ? definicao.blocos.filter((b) => b && typeof b === "object") : [];
   for (const b of blocos) if (!BLOCOS[b.tipo]) erros.push({ texto: `Bloco desconhecido: ${b.tipo}.`, bloco: b.id });
@@ -1135,8 +1137,8 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
       }
     }
   }
-  pista.ladoDasParedes = lados ? ladosDasParedes(pista.paredes, pista.blocoDaParede, chaoDosBlocos) : null;
-  return { ok: erros.length === 0, pista, erros, avisos, ligacoes, cruzados: pista.cruzados || new Set() };
+  pista.ladoDasParedes = lados ? ladosDasParedes(pista.paredes, pista.blocoDaParede, chaoDosBlocos, anterior) : null;
+  return { ok: erros.length === 0, pista, chaoDosBlocos, erros, avisos, ligacoes, cruzados: pista.cruzados || new Set() };
 }
 
 // Uma caixa por lote de paredes, já depois dos cortes dos encontros.
@@ -1335,18 +1337,79 @@ function dentroDaFaixa(x, y, { c, altura, faixas, finita }) {
   return d;
 }
 const CELULA_DOS_LADOS = 64;
-function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
-  // (uma grade das paredes, para olhar só as perto)
-  const grade = new Map(), chave = (cx, cy) => cx * 100003 + cy;
-  paredes.forEach(([x1, y1, x2, y2], i) => {
-    const m = CABE_UMA_BOLINHA;
-    for (let cx = Math.floor((Math.min(x1, x2) - m) / CELULA_DOS_LADOS); cx <= Math.floor((Math.max(x1, x2) + m) / CELULA_DOS_LADOS); cx++)
-      for (let cy = Math.floor((Math.min(y1, y2) - m) / CELULA_DOS_LADOS); cy <= Math.floor((Math.max(y1, y2) + m) / CELULA_DOS_LADOS); cy++) {
-        const k = chave(cx, cy);
-        if (!grade.has(k)) grade.set(k, []);
-        grade.get(k).push(i);
+const celulaDoLado = (x, y) => Math.floor(x / CELULA_DOS_LADOS) * 100003 + Math.floor(y / CELULA_DOS_LADOS);
+// (os dois pontos testados, um de cada lado do meio: [xe, ye, xd, yd]; null = parede sem tamanho)
+function pontosDosLados([x1, y1, x2, y2]) {
+  const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
+  if (l < 1e-6) return null;
+  const nx = -dy / l, ny = dx / l, mx = (x1 + x2) / 2, my = (y1 + y2) / 2, k = CABE_UMA_BOLINHA + 1;
+  return [mx + nx * k, my + ny * k, mx - nx * k, my - ny * k];
+}
+// (listas de pontos ou de paredes com os mesmos valores)
+function mesmosPontos(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    const p = a[i], q = b[i];
+    if (p[0] !== q[0] || p[1] !== q[1] || p[2] !== q[2] || p[3] !== q[3]) return false;
+  }
+  return true;
+}
+const mesmosPoligonos = (a, b) => a.length === b.length && a.every((q, i) => mesmosPontos(q, b[i]));
+function indicesPorBloco(donos) {
+  const m = new Map();
+  for (let i = 0; i < donos.length; i++) { const l = m.get(donos[i]); if (l) l.push(i); else m.set(donos[i], [i]); }
+  return m;
+}
+// O lado de uma parede só depende dela, do chão do bloco dela e das paredes perto
+// dos dois pontos. Se nada disso mudou desde a montagem anterior (pelos VALORES:
+// desfazer cria objetos novos), o lado é o mesmo. undefined = refazer; null = refazer todos.
+function ladosQueFicaram(paredes, blocoDaParede, chaoDosBlocos, { pista: antes, chaoDosBlocos: chaoAntes }) {
+  const agora = indicesPorBloco(blocoDaParede), eram = indicesPorBloco(antes.blocoDaParede), lados = new Array(paredes.length).fill(undefined);
+  const mexeram = [];   // (paredes, no lugar novo e no antigo)
+  for (const id of new Set([...agora.keys(), ...eram.keys()])) {
+    const l = agora.get(id) || [], a = eram.get(id) || [], chao = chaoDosBlocos.get(id), chaoA = chaoAntes.get(id);
+    const minhas = l.map((i) => paredes[i]), delas = a.map((i) => antes.paredes[i]);
+    if (chao && chaoA && mesmosPontos(minhas, delas) && mesmosPoligonos(chao.pisos, chaoA.pisos) && mesmosPoligonos(chao.miolos, chaoA.miolos)) {
+      for (let k = 0; k < l.length; k++) lados[l[k]] = antes.ladoDasParedes[a[k]];
+    } else for (const ws of [minhas, delas]) for (const w of ws) mexeram.push(w);
+  }
+  if (mexeram.length > paredes.length) return null;   // (mudou metade da pista: a conta inteira sai mais barata)
+  // as vizinhas do que mudou também são refeitas
+  const pontas = [], mexidas = new Set(), perto = CABE_UMA_BOLINHA;
+  for (const [x1, y1, x2, y2] of mexeram) {
+    pontas.push([x1, y1], [x2, y2]);
+    for (let cx = Math.floor((Math.min(x1, x2) - perto) / CELULA_DOS_LADOS); cx <= Math.floor((Math.max(x1, x2) + perto) / CELULA_DOS_LADOS); cx++)
+      for (let cy = Math.floor((Math.min(y1, y2) - perto) / CELULA_DOS_LADOS); cy <= Math.floor((Math.max(y1, y2) + perto) / CELULA_DOS_LADOS); cy++) mexidas.add(cx * 100003 + cy);
+  }
+  const c = caixaDe(pontas), m = 2 * CABE_UMA_BOLINHA + 2;
+  for (let i = 0; i < paredes.length; i++) {
+    const w = paredes[i], x = (w[0] + w[2]) / 2, y = (w[1] + w[3]) / 2;
+    if (lados[i] === undefined || x < c.x1 - m || x > c.x2 + m || y < c.y1 - m || y > c.y2 + m) continue;
+    const p = pontosDosLados(w);
+    if (p && (mexidas.has(celulaDoLado(p[0], p[1])) || mexidas.has(celulaDoLado(p[2], p[3])))) lados[i] = undefined;
+  }
+  return lados;
+}
+function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos, anterior) {
+  const prontos = anterior && anterior.pista.ladoDasParedes ? ladosQueFicaram(paredes, blocoDaParede, chaoDosBlocos, anterior) : null;
+  // (uma grade das paredes, para olhar só as perto; com lados prontos, só as
+  // paredes que chegam perto de quem falta)
+  const grade = new Map(), faltam = [], m = CABE_UMA_BOLINHA;
+  if (prontos) for (let i = 0; i < paredes.length; i++) if (prontos[i] === undefined) {
+    const p = pontosDosLados(paredes[i]);
+    if (p) faltam.push([p[0], p[1]], [p[2], p[3]]);
+  }
+  const c = prontos && caixaDe(faltam);
+  for (let i = 0; i < paredes.length; i++) {
+    const w = paredes[i];
+    if (c && (Math.max(w[0], w[2]) < c.x1 - m || Math.min(w[0], w[2]) > c.x2 + m || Math.max(w[1], w[3]) < c.y1 - m || Math.min(w[1], w[3]) > c.y2 + m)) continue;
+    const cx2 = Math.floor((Math.max(w[0], w[2]) + m) / CELULA_DOS_LADOS), cy1 = Math.floor((Math.min(w[1], w[3]) - m) / CELULA_DOS_LADOS), cy2 = Math.floor((Math.max(w[1], w[3]) + m) / CELULA_DOS_LADOS);
+    for (let cx = Math.floor((Math.min(w[0], w[2]) - m) / CELULA_DOS_LADOS); cx <= cx2; cx++)
+      for (let cy = cy1; cy <= cy2; cy++) {
+        const k = cx * 100003 + cy, l = grade.get(k);
+        if (l) l.push(i); else grade.set(k, [i]);
       }
-  });
+  }
   const preparados = new Map();
   const dentro = (x, y, q) => {
     if (q.length < 16) return dentroDoPoligono(x, y, q);
@@ -1355,7 +1418,7 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
     return dentroDaFaixa(x, y, poligono) ?? dentroDoPoligono(x, y, q);
   };
   const cabe = (x, y, eu) => {
-    const l = grade.get(chave(Math.floor(x / CELULA_DOS_LADOS), Math.floor(y / CELULA_DOS_LADOS))) || [];
+    const l = grade.get(celulaDoLado(x, y)) || [];
     const m = CABE_UMA_BOLINHA;  // um pixel de sobra em relação ao teste exato
     for (const i of l) {
       if (i === eu) continue;
@@ -1367,13 +1430,11 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
     return true;
   };
   return paredes.map((w, i) => {
-    const chao = chaoDosBlocos.get(blocoDaParede[i]);
-    if (!chao) return 0;
-    const [x1, y1, x2, y2] = w, dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
-    if (l < 1e-6) return 0;
-    const nx = -dy / l, ny = dx / l, mx = (x1 + x2) / 2, my = (y1 + y2) / 2, k = CABE_UMA_BOLINHA + 1;
+    if (prontos && prontos[i] !== undefined) return prontos[i];
+    const chao = chaoDosBlocos.get(blocoDaParede[i]), p = chao && pontosDosLados(w);
+    if (!p) return 0;
     const noChao = (x, y) => chao.pisos.some((q) => dentro(x, y, q)) && !chao.miolos.some((q) => dentro(x, y, q)) && cabe(x, y, i);
-    const esquerda = noChao(mx + nx * k, my + ny * k), direita = noChao(mx - nx * k, my - ny * k);
+    const esquerda = noChao(p[0], p[1]), direita = noChao(p[2], p[3]);
     return esquerda && direita ? 0 : esquerda ? 1 : direita ? -1 : 2;
   });
 }

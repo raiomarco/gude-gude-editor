@@ -661,7 +661,7 @@ function reanalisar() {
   const ultima = montagemCompleta, outra = ultima?.outra;
   const pronta = chave === null ? null : ultima?.chave === chave ? ultima : outra?.chave === chave ? outra : null;
   if (!pronta || pronta !== ultima) {
-    montagemCompleta = pronta ?? { chave, analise: montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO }) };
+    montagemCompleta = pronta ?? { chave, analise: montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO, anterior: ultima?.analise }) };
     if (ultima) ultima.outra = null;
     montagemCompleta.outra = ultima;
   }
