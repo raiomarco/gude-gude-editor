@@ -43,6 +43,19 @@ DESENHO.BMP=s=>bmpBrilho(bmpAtlas(bmpSombra(importaCor(s))));
 DESENHO.ALFA=s=>trocar(trocar(trocar(s,'    ctx.globalAlpha = volta;\n    let a = 0;','    if (alfaAtual !== volta) ctx.globalAlpha = alfaAtual = volta;\n    let a = 0;'),
   '  for (const [b, x0, y0, esc, hq] of vivas) {','  let alfaAtual = ctx.globalAlpha;\n  for (const [b, x0, y0, esc, hq] of vivas) {'),
   '      ctx.globalAlpha = pulso * volta;\n'+DESENHAR_BRILHO+'\n      ctx.globalAlpha = 1;','      if (alfaAtual !== pulso * volta) ctx.globalAlpha = alfaAtual = pulso * volta;\n'+DESENHAR_BRILHO);
+// BMPS: como BMP, mas o bitmap mora na memória comum (canvas willReadFrequently), não na placa
+DESENHO.BMPS=s=>trocar(DESENHO.BMP(s),'o.getContext("2d").drawImage(c, 0, 0)','o.getContext("2d", { willReadFrequently: true }).drawImage(c, 0, 0)');
+// ENXUTO: ALFA + o laço sem listas novas nem consultas repetidas (mesmas contas, na mesma ordem)
+DESENHO.ENXUTO=s=>{
+  s=DESENHO.ALFA(s);
+  s=trocar(s,'  for (const [bs, x, y, e0] of vivas) {\n    const esc = e0 * cresce;\n    if (d.voltando.has(bs.id)) continue;','  const temVolta = d.voltando.size > 0, sombra = sc.canvas, sX = sc.x0, sY = sc.y0, sW = sc.w, sH = sc.h;\n  for (let i = 0; i < vivas.length; i++) {\n    const viva = vivas[i], x = viva[1], y = viva[2], esc = viva[3] * cresce;\n    if (temVolta && d.voltando.has(viva[0].id)) continue;');
+  s=trocar(s,SOMBRA1,'if (esc === 1) ctx.drawImage(sombra, x + sX, y + sY, sW, sH);\n    else ctx.drawImage(sombra, x + sX * esc, y + sY * esc, sW * esc, sH * esc);');
+  s=trocar(s,'  for (const [b, x0, y0, esc, hq] of vivas) {\n    if (portas.length','  const NADA_ALTO = [0, 0], motor = v.giro === "motor";\n  for (let i = 0; i < vivas.length; i++) {\n    const viva = vivas[i], b = viva[0], x0 = viva[1], y0 = viva[2], esc = viva[3], hq = viva[4];\n    if (portas.length');
+  s=trocar(s,'const [qx, qy] = hq ? alto(hq) : [0, 0];\n    const x = x0 + bx * esc + qx','const q = hq ? alto(hq) : NADA_ALTO, qx = q[0], qy = q[1];\n    const x = x0 + bx * esc + qx');
+  s=trocar(s,'    if (d.voltando.has(b.id)) { volta','    if (temVolta && d.voltando.has(b.id)) { volta');
+  return trocar(s,'    let a = 0;\n    if (v.giro === "motor") {','    let a = 0;\n    if (motor) {');
+};
+DESENHO.TUDO=s=>bmpBrilho(bmpAtlas(bmpSombra(importaCor(DESENHO.ENXUTO(s)))));
 // DUAS: todos os brilhos antes de todas as cópias do atlas (muda a ordem de pintura: só vale se a imagem não mudar)
 DESENHO.DUAS=s=>trocar(trocar(s,'  for (const [b, x0, y0, esc, hq] of vivas) {',`  for (const [b, x0, y0, esc, hq] of vivas) {
     if (b.skin !== 5 || d.voltando.has(b.id) || (portas.length && entrandoNoCanhao(x0, y0))) continue;
@@ -55,6 +68,6 @@ export const REFS={};
 export function braco(lado,nome,texto){
   if(REFS[lado]) return execFileSync('git',['show',REFS[lado]+':'+nome],{maxBuffer:1<<26}).toString();
   assert(DESENHO[lado],lado);
-  if(nome==='bolinhas.js'&&lado==='BMP') return trocar(texto,'let corDoBrilhoDeSub = null;','export let corDoBrilhoDeSub = null;');
+  if(nome==='bolinhas.js'&&['BMP','BMPS','TUDO'].includes(lado)) return trocar(texto,'let corDoBrilhoDeSub = null;','export let corDoBrilhoDeSub = null;');
   return nome==='desenho.js'?DESENHO[lado](texto):texto;
 }
