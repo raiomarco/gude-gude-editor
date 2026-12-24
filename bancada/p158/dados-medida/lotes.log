@@ -1,0 +1,23 @@
+tecla-erros.jsonl: 19 de 19; código 0 em 2; outro em 17; maior 1.2 s; COMPLETO
+   f149 E2 cima1 1 6 1 meira":{"linha":"6 tecla ArrowDown (repetição)","antes":["2 escolher","3 quadro","4 tecla ArrowDown","5 quadro"],"campos":["passos","historico"]},"montagens":{"V":{"completas":281,"rapidas":22},"E2":{"completas":154,"rapidas":22}},"montouMais":false,"segundos":0.9,"load1":47}
+DIFERENTE em 1 pista(s)
+   f149 E1 cima1 1 6 1 :["45 tecla ArrowRight (repetição)","46 tecla ArrowRight (repetição)","47 tecla ArrowRight (repetição)","48 pointermove"],"campos":["historico"]},"montagens":{"V":{"completas":281,"rapidas":22},"E1":{"completas":127,"rapidas":22}},"montouMais":false,"segundos":0.9,"load1":47}
+DIFERENTE em 1 pista(s)
+   f149 E3 cima1 1 6 1 4,"primeira":{"linha":"7 quadro","antes":["3 quadro","4 tecla ArrowDown","5 quadro","6 tecla ArrowDown (repetição)"],"campos":["analise","tela"]},"montagens":{"V":{"completas":281,"rapidas":22},"E3":{"completas":115,"rapidas":22}},"montouMais":false,"segundos":0.8,"load1":47}
+DIFERENTE em 1 pista(s)
+   f149 E4 cima1 1 6 1 rentes":67,"primeira":{"linha":"7 quadro","antes":["3 quadro","4 tecla ArrowDown","5 quadro","6 tecla ArrowDown (repetição)"],"campos":["analise"]},"montagens":{"V":{"completas":281,"rapidas":22},"E4":{"completas":99,"rapidas":76}},"montouMais":true,"segundos":0.8,"load1":47}
+DIFERENTE em 1 pista(s)
+   f149 E5 cima1 1 6 1 :["45 tecla ArrowRight (repetição)","46 tecla ArrowRight (repetição)","47 tecla ArrowRight (repetição)","48 pointermove"],"campos":["historico"]},"montagens":{"V":{"completas":281,"rapidas":22},"E5":{"completas":151,"rapidas":22}},"montouMais":false,"segundos":0.8,"load1":47}
+DIFERENTE em 1 pista(s)
+codigos-R.jsonl: 22 de 22; código 0 em 22; outro em 0; maior 7.1 s; COMPLETO
+codigos-erros.jsonl: 14 de 14; código 0 em 12; outro em 2; maior 6 s; COMPLETO
+   codigos K2 portal-e-encontro 1 a":"portal-e-encontro","contas":27,"codigos":9,"leituras":18,"recusas":[],"letras":83,"diferentes":15,"primeira":["código = JCZQK3dOWcWRA5vP-pUSSZ4wX1DEEnR2AAPmFLqtOxBy2tti8l9HGe3uD50TyD29XTTy.X.vTWZKIiAA63R","código = GJJ0aj0lATABQBTgzzlEjxYBTEE3cwAACxKmHTwAwAgbBoZ9ADOqoYfqFywAGAGgDKKFY-TEqYAeJd"]}
+   codigos K2 tudo-caro 1 Ir9hFmS-sUz2XaSu2KN2KqKcpOc79iYWhzrJnqR3s5kbcmc2X7-zg8ki.ofQvgHFchyGMvtAjvFaHTB9rBB0Qi9udZ5DOpqG2bFwpiTudvgS4R67XC1gmSZY7715kCKjpEarX4","código = JCZIWDHDaMkNcOw-SIr9hFmS-sUz2XaSu2KN2KqKcpOc79iYWhzrJnqR3s5kbcmc2X7-zg8ki.ofQvgHFchyGMvtAjvFaHTB9rBB0Qi9udZ5DOpqG2bFwpiTudvgS4R67XC1gmSZY7715kCKjpEarX4"]}
+tecla-R.jsonl: 79 de 81; código 0 em 79; outro em 0; maior 11 s; FALTAM 2
+tecla-R.jsonl: 81 de 81; código 0 em 81; outro em 0; maior 11 s; COMPLETO
+memoria.jsonl: 15 de 15; código 0 em 15; outro em 0; maior 18.1 s; COMPLETO
+fisica-T.jsonl: 17 de 17; código 0 em 17; outro em 0; maior 43.6 s; COMPLETO
+codigos-T.jsonl: 22 de 22; código 0 em 22; outro em 0; maior 5.8 s; COMPLETO
+tecla-T.jsonl: 75 de 81; código 0 em 75; outro em 0; maior 13.7 s; FALTAM 6
+tecla-T.jsonl: 81 de 81; código 0 em 81; outro em 0; maior 13.7 s; COMPLETO
+FIM

@@ -36,6 +36,17 @@ node --expose-gc bancada/p158/memoria/memoria.mjs <V|R|S> tudo-caro 1
 
   O gravador compara, na ordem, cada pintura com caminho, transformação, recorte e estilos. Descarta só o que cai inteiro fora do canvas. X1 a X3 são erros de desenho plantados para provar que ele enxerga.
 
+## Memória presa, Tudo Caro (MiB absolutos, mediana de 5; variação de até 0,2)
+
+| | editor aberto | 1º Testar | 1ª volta | 2º Testar | 2ª volta | 3ª volta |
+|---|---|---|---|---|---|---|
+| V (v2.97) | 26,0 | 96,5 | 36,0 | 96,7 | 36,1 | 36,1 |
+| R | 27,4 | 66,5 | 58,5 | 107,4 | 99,4 | 99,4 |
+| R soltando `outra` ao Testar | 27,4 | 66,5 | 58,5 | 66,6 | 58,6 | 58,6 |
+
+Processo com o editor numa pista pequena: 14,5 (V) e 15,3 (R). Entre as voltas, uma peça anda. As pistas com preparo vivas depois da 2ª volta são 2 em R e 1 nas outras duas.
+Em 3 das 15 rodadas (R 1, R 2 e S 3) a pista do aquecimento ainda estava presa na foto «base» (56,4). Por isso a tabela usa o valor absoluto, e não a diferença para a base. O «editor aberto» dessas três sai 41 a mais; as fotos seguintes são iguais às das outras.
+
 ## Extras, fora do brief
 
 - `f147-v297/corrida.mjs`: a pista que sai do editor de R (ou T), na física da própria árvore, contra a v2.97 montada do zero. Larga do Início e de um checkpoint com a grade adiada, com e sem queda, com o preparo guardado e depois de editar. Compara posição e velocidade exatas a cada meio segundo.

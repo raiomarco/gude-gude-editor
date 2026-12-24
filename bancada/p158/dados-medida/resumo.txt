@@ -1,0 +1,24 @@
+codigos-R-aparadas.jsonl 3 de 3 com código 0 {"contas":47,"codigos":13,"leituras":0,"diferentes":0} 
+codigos-R.jsonl 22 de 22 com código 0 {"contas":527,"codigos":160,"leituras":326,"diferentes":0} 
+codigos-T-aparadas.jsonl 3 de 3 com código 0 {"contas":47,"codigos":13,"leituras":0,"diferentes":0} 
+codigos-T.jsonl 22 de 22 com código 0 {"contas":527,"codigos":160,"leituras":326,"diferentes":0} 
+codigos-erros.jsonl 12 de 14 com código 0 {"contas":350,"codigos":104,"leituras":216,"diferentes":31} 
+corridas.jsonl 20 de 20 com código 0 {"corridas":480,"diferentes":0} 
+f147-reuso-controle.jsonl 0 de 16 com código 0 {"quadros":4088,"sequencias":126,"passos":1534,"diferentes":783} 
+f147-reuso-fisica.jsonl 8 de 8 com código 0 {"diferentes":0} 
+f147-reuso-fumaca.jsonl 4 de 4 com código 0 {"quadros":408,"sequencias":12,"passos":156,"diferentes":0} 
+f147-reuso-juncao.jsonl 85 de 85 com código 0 {"quadros":33936,"sequencias":1002,"passos":13026,"diferentes":0} 
+f147-reuso-prova.jsonl 85 de 85 com código 0 {"quadros":33936,"sequencias":1002,"passos":13026,"diferentes":0} 
+f147-v297-controle.jsonl 0 de 16 com código 0 {"quadros":4088,"sequencias":126,"passos":1534,"diferentes":783} 
+f147-v297-fisica.jsonl 8 de 8 com código 0 {"diferentes":0} 
+f147-v297-fumaca.jsonl 3 de 3 com código 0 {"quadros":306,"sequencias":9,"passos":117,"diferentes":0} 
+f147-v297-juncao.jsonl 85 de 85 com código 0 {"quadros":33936,"sequencias":1002,"passos":13026,"diferentes":0} 
+f147-v297-prova.jsonl 85 de 85 com código 0 {"quadros":33936,"sequencias":1002,"passos":13026,"diferentes":0} 
+fisica-R.jsonl 17 de 17 com código 0 {"iguais":57,"diferentes":0} 
+fisica-T.jsonl 17 de 17 com código 0 {"iguais":57,"diferentes":0} 
+memória absoluta (MiB) V 5 rodadas: editor aberto 26.0 [26.0–26.1] pistas 0 | 1º Testar 96.5 [96.5–96.6] pistas 1 | 1ª volta 36.0 [35.9–36.0] pistas 1 | moveu 36.0 [36.0–36.0] pistas 1 | 2º Testar 96.7 [96.6–96.7] pistas 1 | 2ª volta 36.1 [36.0–36.1] pistas 1 | 3º Testar 96.7 [96.6–96.8] pistas 1 | 3ª volta 36.1 [36.1–36.1] pistas 1
+memória absoluta (MiB) R 5 rodadas: editor aberto 27.4 [27.3–68.5] pistas 0 | 1º Testar 66.5 [66.5–66.5] pistas 1 | 1ª volta 58.5 [58.5–58.5] pistas 1 | moveu 68.5 [68.5–68.5] pistas 1 | 2º Testar 107.4 [107.4–107.5] pistas 2 | 2ª volta 99.4 [99.4–99.5] pistas 2 | 3º Testar 107.4 [107.3–107.4] pistas 2 | 3ª volta 99.4 [99.4–99.4] pistas 2
+memória absoluta (MiB) S 5 rodadas: editor aberto 27.4 [27.3–68.5] pistas 0 | 1º Testar 66.5 [66.5–66.5] pistas 1 | 1ª volta 58.5 [58.5–58.5] pistas 1 | moveu 68.5 [68.5–68.5] pistas 1 | 2º Testar 66.6 [66.5–66.7] pistas 1 | 2ª volta 58.6 [58.5–58.7] pistas 1 | 3º Testar 66.5 [66.5–66.5] pistas 1 | 3ª volta 58.6 [58.5–58.6] pistas 1
+tecla-R.jsonl 81 de 81 com código 0 {"eventos":15465,"quadros":6365,"sequencias":248,"diferentes":0,"linhas":41068,"passos":61} 
+tecla-T.jsonl 81 de 81 com código 0 {"eventos":15465,"quadros":6365,"sequencias":248,"diferentes":0,"linhas":41068,"passos":61} 
+tecla-erros.jsonl 2 de 19 com código 0 {"eventos":3036,"quadros":1115,"sequencias":45,"diferentes":1238,"linhas":3033} 
