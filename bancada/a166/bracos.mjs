@@ -26,10 +26,35 @@ export const DESENHO={
   SBK:s=>semAtlas(semBrilho(semSombra(s))),
   T:semPintura,
 };
+// PROTÓTIPOS EM MEMÓRIA, um por hipótese (só o que passar vira commit em v297/bolinhas-iguais)
+// congelar: cópia 1:1 num ImageBitmap (síncrona); parado: cópia 1:1 num canvas que nunca mais é escrito
+const CONGELAR=`
+const congelar = (c) => { const o = new OffscreenCanvas(c.width, c.height); o.getContext("2d").drawImage(c, 0, 0); return o.transferToImageBitmap(); };
+let brilhoCongelado = null, corDoCongelado = null;
+const brilhoParado = () => { if (corDoCongelado !== corDoBrilhoDeSub) { corDoCongelado = corDoBrilhoDeSub; brilhoCongelado = congelar(brilhoDeSub); } return brilhoCongelado; };
+`;
+const importaCor=s=>trocar(s,'import { adesivoDaSkin, adesivosDeImagem, brilhoDeSub, luzDaBolinha } from "./bolinhas.js";','import { adesivoDaSkin, adesivosDeImagem, brilhoDeSub, corDoBrilhoDeSub, luzDaBolinha } from "./bolinhas.js";'+CONGELAR);
+const DESENHAR_BRILHO='      ctx.drawImage(brilhoDeSub, x - r, y - r, r * 2, r * 2);';
+const bmpSombra=s=>trocar(s,'d.sombraDeContato = { canvas: sc,','d.sombraDeContato = { canvas: congelar(sc),');
+const bmpAtlas=s=>trocar(s,'d.atlas = { chave, canvas: c,','d.atlas = { chave, canvas: congelar(c),');
+const bmpBrilho=s=>trocar(s,DESENHAR_BRILHO,'      ctx.drawImage(brilhoParado(), x - r, y - r, r * 2, r * 2);');
+DESENHO.BMP=s=>bmpBrilho(bmpAtlas(bmpSombra(importaCor(s))));
+// ALFA: só escreve globalAlpha quando muda
+DESENHO.ALFA=s=>trocar(trocar(trocar(s,'    ctx.globalAlpha = volta;\n    let a = 0;','    if (alfaAtual !== volta) ctx.globalAlpha = alfaAtual = volta;\n    let a = 0;'),
+  '  for (const [b, x0, y0, esc, hq] of vivas) {','  let alfaAtual = ctx.globalAlpha;\n  for (const [b, x0, y0, esc, hq] of vivas) {'),
+  '      ctx.globalAlpha = pulso * volta;\n'+DESENHAR_BRILHO+'\n      ctx.globalAlpha = 1;','      if (alfaAtual !== pulso * volta) ctx.globalAlpha = alfaAtual = pulso * volta;\n'+DESENHAR_BRILHO);
+// DUAS: todos os brilhos antes de todas as cópias do atlas (muda a ordem de pintura: só vale se a imagem não mudar)
+DESENHO.DUAS=s=>trocar(trocar(s,'  for (const [b, x0, y0, esc, hq] of vivas) {',`  for (const [b, x0, y0, esc, hq] of vivas) {
+    if (b.skin !== 5 || d.voltando.has(b.id) || (portas.length && entrandoNoCanhao(x0, y0))) continue;
+    const [qx, qy] = hq ? alto(hq) : [0, 0], x = x0 + bx * esc + qx, y = y0 + by * esc + qy, r = RAIO * esc * cresce * RAIO_DO_BRILHO;
+    ctx.globalAlpha = pulso; ctx.drawImage(brilhoDeSub, x - r, y - r, r * 2, r * 2);
+  }
+  for (const [b, x0, y0, esc, hq] of vivas) {`),BRILHO,'if (b.skin === 5 && volta < 1) {   // (o brilho');
 // PROTÓTIPOS: arquivos inteiros de um commit (P:<ref> em REFS)
 export const REFS={};
 export function braco(lado,nome,texto){
   if(REFS[lado]) return execFileSync('git',['show',REFS[lado]+':'+nome],{maxBuffer:1<<26}).toString();
   assert(DESENHO[lado],lado);
+  if(nome==='bolinhas.js'&&lado==='BMP') return trocar(texto,'let corDoBrilhoDeSub = null;','export let corDoBrilhoDeSub = null;');
   return nome==='desenho.js'?DESENHO[lado](texto):texto;
 }
