@@ -1,0 +1,40 @@
+== fumaca 1
+fumaca: 4 de 4 unidades; código 0 em 4, outro em 0; 12 sequências, 156 passos, 408 quadros, 12 vezes no Testar, 276700 valores, 0 diferentes
+COMPLETO
+== controle 1
+controle: 16 de 16 unidades; código 0 em 0, outro em 16; 126 sequências, 1538 passos, 4098 quadros, 133 vezes no Testar, 21304197 valores, 726 diferentes
+  E1: acusado em 2 de 2
+  E2: acusado em 2 de 2
+  E3: acusado em 2 de 2
+  E4: acusado em 2 de 2
+  E5: acusado em 0 de 1
+  E6: acusado em 2 de 2
+  E7: acusado em 2 de 2
+  E8: acusado em 3 de 3
+COMPLETO
+== prova 1
+prova: 27 de 85 unidades; código 0 em 27, outro em 0; 54 sequências, 702 passos, 1784 quadros, 28 vezes no Testar, 338327130 valores, 0 diferentes
+FALTAM 58: repita o mesmo comando
+== prova 2
+prova: 85 de 85 unidades; código 0 em 85, outro em 0; 1002 sequências, 13026 passos, 33936 quadros, 728 vezes no Testar, 575615490 valores, 0 diferentes
+COMPLETO
+== c1 1
+c1: 26 de 26 unidades; código 0 em 26, outro em 0; 208 sequências, 2704 passos, 7114 quadros, 177 vezes no Testar, 36527939 valores, 0 diferentes
+COMPLETO
+== fisica 1
+fisica: 8 de 8 unidades; código 0 em 8, outro em 0; 0 sequências, 0 passos, 0 quadros, 0 vezes no Testar, 0 valores, 0 diferentes
+COMPLETO
+== contagem 1
+colar              45     36     36     36     36
+desfazer          317    217     65     46     46
+girar             131    131    131    131    131
+menosZero          18     18     18     18     18
+mover             121    121    121    121    121
+parametro          62     53     53     53     53
+refazer           188     33      2      2      2
+renomear           90     85     85      1      1
+tema              140    123    122      2      2
+testar            121     19     19     12     12
+voltarAoLugar      32      1      1      1      1
+COMPLETO
+FIM

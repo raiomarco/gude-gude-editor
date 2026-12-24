@@ -1,0 +1,1 @@
+Prova de `v297/montagem-guardada-3` 6381b853 (C2) e do 1º commit cd790b8a (C1), 24/12/2026, 02h25 às 02h28, buck. `lotes.log` tem os totais; `e5.txt`, o erro E5 acusado em «voltar à lista solta as duas» (o resumo do `fila.mjs` não soma esse).
