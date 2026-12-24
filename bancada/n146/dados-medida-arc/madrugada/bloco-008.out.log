@@ -1,0 +1,31 @@
+F147-igual cima1 CPU 4x rodada 4.1 C | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 11.1% 
+F147-igual cima1 CPU 4x rodada 4.2 V | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 8.35% 
+F147-igual cima1 CPU 4x rodada 4.3 V | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 9.66% 
+F147-igual cima1 CPU 4x rodada 4.4 C | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 7.58% 
+
+F146-igual cima1 CPU 4x (4 rodadas)
+  reta: evento (ms): 5.10 → 4.74, ganho 0.23, ruído 0.72, favoráveis 3/4, acima do ruído 1/4 · sem ganho
+  reta: entre quadros (ms): 9.66 → 9.60, ganho 0.03, ruído 0.12, favoráveis 3/4, acima do ruído 0/4 · sem ganho
+  reta: entre quadros P95 (ms): 10.16 → 10.15, ganho 0.04, ruído 0.13, favoráveis 2/4, acima do ruído 0/4 · sem ganho
+  reta: quadros perdidos: 1.50 → 2.00, ganho -0.50, ruído 1.00, favoráveis 1/4, acima do ruído 0/4 · sem ganho
+  turbo_solto: evento (ms): 4.00 → 3.91, ganho 0.18, ruído 0.21, favoráveis 3/4, acima do ruído 1/4 · sem ganho
+  turbo_solto: entre quadros (ms): 9.57 → 9.61, ganho -0.05, ruído 0.09, favoráveis 1/4, acima do ruído 0/4 · sem ganho
+  >>> PIORA <<< turbo_solto: entre quadros P95 (ms): 10.10 → 10.19, ganho -0.05, ruído 0.04, favoráveis 2/4, acima do ruído 0/4
+  turbo_solto: quadros perdidos: 0.00 → 0.00, ganho 0.00, ruído 0.00, favoráveis 0/4, acima do ruído 0/4 · sem ganho
+  canhao: evento (ms): 5.05 → 4.86, ganho 0.21, ruído 0.24, favoráveis 3/4, acima do ruído 1/4, ENCONTROS DIFERENTES em 1 (não compare) · sem ganho
+  canhao: entre quadros (ms): 9.58 → 9.61, ganho -0.02, ruído 0.04, favoráveis 2/4, acima do ruído 0/4, ENCONTROS DIFERENTES em 1 (não compare) · sem ganho
+  canhao: entre quadros P95 (ms): 10.19 → 10.08, ganho 0.09, ruído 0.21, favoráveis 2/4, acima do ruído 0/4, ENCONTROS DIFERENTES em 1 (não compare) · sem ganho
+  canhao: quadros perdidos: 0.00 → 0.00, ganho 0.00, ruído 0.00, favoráveis 1/4, acima do ruído 0/4, ENCONTROS DIFERENTES em 1 (não compare) · sem ganho
+
+F147-igual cima1 CPU 4x (4 rodadas)
+  girar: até o quadro (ms): 19.44 → 18.81, ganho 0.63, ruído 1.78, favoráveis 3/4, acima do ruído 0/4 · sem ganho
+  girar: análise (ms): 7.38 → 7.35, ganho 0.01, ruído 0.23, favoráveis 2/4, acima do ruído 0/4 · sem ganho
+  desfazer: até o quadro (ms): 18.19 → 18.01, ganho 0.10, ruído 0.51, favoráveis 3/4, acima do ruído 1/4 · sem ganho
+  desfazer: análise (ms): 6.24 → 6.28, ganho 0.05, ruído 0.46, favoráveis 3/4, acima do ruído 0/4 · sem ganho
+  refazer: até o quadro (ms): 19.52 → 18.58, ganho 0.98, ruído 1.89, favoráveis 4/4, acima do ruído 0/4 · sem ganho
+  refazer: análise (ms): 6.93 → 6.55, ganho 0.30, ruído 0.50, favoráveis 3/4, acima do ruído 0/4 · sem ganho
+  tema: até o quadro (ms): 15.31 → 15.53, ganho -0.09, ruído 1.12, favoráveis 2/4, acima do ruído 0/4 · sem ganho
+  tema: análise (ms): 5.78 → 5.94, ganho -0.04, ruído 0.42, favoráveis 2/4, acima do ruído 0/4 · sem ganho
+
+GANHO: nenhum
+PIORA: F146-igual cima1 CPU 4x turbo_solto: entre quadros P95 (ms)

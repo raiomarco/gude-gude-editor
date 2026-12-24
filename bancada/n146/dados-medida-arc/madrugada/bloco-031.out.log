@@ -1,0 +1,60 @@
+F146 tudo-caro CPU 4x rodada 3.1 V | reta 14 mov., 2 mont./mov.; turbo_solto 13 mov., 2 mont./mov.; canhao 12 mov., 2 mont./mov. | load 0,0 | alheia 22.55% 
+F146 tudo-caro CPU 4x rodada 3.2 C | reta 25 mov., 1 mont./mov.; turbo_solto 24 mov., 1 mont./mov.; canhao 24 mov., 1.08 mont./mov. | load 0,0 | alheia 11.38% 
+F146 tudo-caro CPU 4x rodada 3.3 C | reta 24 mov., 1 mont./mov.; turbo_solto 27 mov., 1 mont./mov.; canhao 19 mov., 1.21 mont./mov. | load 0,0 | alheia 14.26% 
+F146 tudo-caro CPU 4x rodada 3.4 V | reta 14 mov., 2 mont./mov.; turbo_solto 13 mov., 2 mont./mov.; canhao 14 mov., 2 mont./mov. | load 0,0 | alheia 11.16% 
+F146 tudo-caro CPU 4x rodada 4.1 C | reta 26 mov., 1 mont./mov.; turbo_solto 25 mov., 1 mont./mov.; canhao 21 mov., 1.19 mont./mov. | load 0,0 | alheia 12.05% 
+F146 tudo-caro CPU 4x rodada 4.2 V | reta 14 mov., 2 mont./mov.; turbo_solto 15 mov., 2 mont./mov.; canhao 13 mov., 2 mont./mov. | load 0,0 | alheia 11.45% 
+F146 tudo-caro CPU 4x rodada 4.3 V | reta 14 mov., 2 mont./mov.; turbo_solto 13 mov., 2 mont./mov.; canhao 12 mov., 2 mont./mov. | load 0,0 | alheia 12.11% 
+F146 tudo-caro CPU 4x rodada 4.4 C | reta 24 mov., 1 mont./mov.; turbo_solto 24 mov., 1 mont./mov.; canhao 20 mov., 1.25 mont./mov. | load 0,0 | alheia 13.55% 
+o tempo do bloco acabou: rode o mesmo comando de novo
+
+F147 cima1 CPU 4x (8 rodadas)
+  >>> PIORA <<< girar: até o quadro (ms): 19.71 → 22.06, ganho -2.37, ruído 1.09, favoráveis 1/8, acima do ruído 0/8
+  >>> PIORA <<< girar: análise (ms): 7.46 → 10.00, ganho -2.45, ruído 0.40, favoráveis 0/8, acima do ruído 0/8
+  desfazer: até o quadro (ms): 18.87 → 14.39, ganho 4.50, ruído 1.10, favoráveis 8/8, acima do ruído 8/8 · GANHO
+  desfazer: análise (ms): 6.41 → 0.70, ganho 5.69, ruído 0.77, favoráveis 8/8, acima do ruído 8/8 · sem ganho
+  refazer: até o quadro (ms): 20.16 → 14.36, ganho 5.58, ruído 1.46, favoráveis 8/8, acima do ruído 8/8 · GANHO
+  refazer: análise (ms): 7.16 → 0.75, ganho 6.40, ruído 0.28, favoráveis 8/8, acima do ruído 8/8 · sem ganho
+  tema: até o quadro (ms): 16.29 → 11.06, ganho 5.43, ruído 1.09, favoráveis 8/8, acima do ruído 8/8 · GANHO
+  tema: análise (ms): 6.13 → 0.68, ganho 5.46, ruído 0.46, favoráveis 8/8, acima do ruído 8/8 · sem ganho
+
+F147 cima1 CPU 1x (8 rodadas)
+  girar: até o quadro (ms): 11.52 → 11.69, ganho -0.07, ruído 0.30, favoráveis 4/8, acima do ruído 1/8 · sem ganho
+  >>> PIORA <<< girar: análise (ms): 1.39 → 2.10, ganho -0.67, ruído 0.09, favoráveis 0/8, acima do ruído 0/8
+  desfazer: até o quadro (ms): 11.94 → 11.91, ganho -0.10, ruído 0.33, favoráveis 3/8, acima do ruído 1/8 · sem ganho
+  desfazer: análise (ms): 1.32 → 0.15, ganho 1.17, ruído 0.08, favoráveis 8/8, acima do ruído 8/8 · sem ganho
+  refazer: até o quadro (ms): 11.91 → 11.76, ganho 0.11, ruído 0.24, favoráveis 4/8, acima do ruído 3/8 · sem ganho
+  refazer: análise (ms): 1.29 → 0.16, ganho 1.14, ruído 0.07, favoráveis 8/8, acima do ruído 8/8 · sem ganho
+  tema: até o quadro (ms): 10.99 → 10.98, ganho -0.11, ruído 0.31, favoráveis 3/8, acima do ruído 1/8 · sem ganho
+  tema: análise (ms): 1.16 → 0.15, ganho 1.01, ruído 0.11, favoráveis 8/8, acima do ruído 8/8 · sem ganho
+
+F146 cima1 CPU 4x (8 rodadas)
+  reta: evento (ms): 5.29 → 3.31, ganho 1.89, ruído 0.68, favoráveis 8/8, acima do ruído 8/8 · GANHO
+  reta: entre quadros (ms): 9.60 → 9.59, ganho 0.00, ruído 0.05, favoráveis 5/8, acima do ruído 1/8 · sem ganho
+  reta: entre quadros P95 (ms): 10.08 → 10.13, ganho -0.01, ruído 0.05, favoráveis 4/8, acima do ruído 1/8 · sem ganho
+  reta: quadros perdidos: 2.00 → 1.00, ganho 1.00, ruído 0.00, favoráveis 7/8, acima do ruído 6/8 · sem ganho
+  turbo_solto: evento (ms): 4.01 → 2.62, ganho 1.43, ruído 0.24, favoráveis 8/8, acima do ruído 8/8 · GANHO
+  turbo_solto: entre quadros (ms): 9.63 → 9.60, ganho 0.01, ruído 0.07, favoráveis 6/8, acima do ruído 1/8 · sem ganho
+  turbo_solto: entre quadros P95 (ms): 10.10 → 10.12, ganho -0.00, ruído 0.02, favoráveis 4/8, acima do ruído 0/8 · sem ganho
+  turbo_solto: quadros perdidos: 0.00 → 0.00, ganho 0.00, ruído 0.00, favoráveis 0/8, acima do ruído 0/8 · sem ganho
+  canhao: evento (ms): 5.00 → 3.48, ganho 1.61, ruído 0.22, favoráveis 8/8, acima do ruído 8/8 · GANHO
+  canhao: entre quadros (ms): 9.62 → 9.61, ganho -0.01, ruído 0.06, favoráveis 4/8, acima do ruído 2/8 · sem ganho
+  canhao: entre quadros P95 (ms): 10.14 → 10.09, ganho 0.06, ruído 0.12, favoráveis 6/8, acima do ruído 1/8 · sem ganho
+  canhao: quadros perdidos: 0.00 → 0.00, ganho 0.00, ruído 0.00, favoráveis 1/8, acima do ruído 0/8 · sem ganho
+
+F146 tudo-caro CPU 4x (4 rodadas)
+  reta: evento (ms): 123.12 → 63.87, ganho 58.73, ruído 7.25, favoráveis 4/4, acima do ruído 4/4 · incompleta
+  reta: entre quadros (ms): 310.06 → 185.67, ganho 126.02, ruído 5.17, favoráveis 4/4, acima do ruído 4/4 · incompleta
+  >>> PIORA <<< reta: entre quadros P95 (ms): 522.40 → 1049.32, ganho -531.01, ruído 150.19, favoráveis 0/4, acima do ruído 0/4
+  reta: quadros perdidos: 127.50 → 121.75, ganho 5.75, ruído 3.00, favoráveis 4/4, acima do ruído 2/4 · incompleta
+  turbo_solto: evento (ms): 128.18 → 65.96, ganho 62.13, ruído 5.24, favoráveis 4/4, acima do ruído 4/4 · incompleta
+  turbo_solto: entre quadros (ms): 320.00 → 201.76, ganho 118.25, ruído 4.88, favoráveis 4/4, acima do ruído 4/4 · incompleta
+  >>> PIORA <<< turbo_solto: entre quadros P95 (ms): 403.19 → 1029.09, ganho -625.90, ruído 33.60, favoráveis 0/4, acima do ruído 0/4
+  turbo_solto: quadros perdidos: 125.75 → 122.75, ganho 3.75, ruído 4.50, favoráveis 4/4, acima do ruído 2/4 · incompleta
+  canhao: evento (ms): 143.93 → 73.77, ganho 70.15, ruído 4.35, favoráveis 4/4, acima do ruído 4/4 · incompleta
+  canhao: entre quadros (ms): 268.29 → 237.84, ganho 26.99, ruído 71.37, favoráveis 3/4, acima do ruído 1/4 · incompleta
+  canhao: entre quadros P95 (ms): 1258.97 → 978.20, ganho 267.57, ruído 1123.33, favoráveis 3/4, acima do ruído 0/4 · incompleta
+  canhao: quadros perdidos: 128.50 → 123.25, ganho 5.75, ruído 4.50, favoráveis 4/4, acima do ruído 2/4 · incompleta
+
+GANHO: F147 cima1 CPU 4x desfazer: até o quadro (ms) | F147 cima1 CPU 4x refazer: até o quadro (ms) | F147 cima1 CPU 4x tema: até o quadro (ms) | F146 cima1 CPU 4x reta: evento (ms) | F146 cima1 CPU 4x turbo_solto: evento (ms) | F146 cima1 CPU 4x canhao: evento (ms)
+PIORA: F147 cima1 CPU 4x girar: até o quadro (ms) | F147 cima1 CPU 4x girar: análise (ms) | F147 cima1 CPU 1x girar: análise (ms) | F146 tudo-caro CPU 4x reta: entre quadros P95 (ms) | F146 tudo-caro CPU 4x turbo_solto: entre quadros P95 (ms)

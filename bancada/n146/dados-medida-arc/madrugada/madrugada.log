@@ -1,0 +1,69 @@
+20:58:51 lançador PID 125588
+20:58:51 esperando até 04:05:00
+21:14:42 lançador PID 164640
+21:14:42 esperando até 04:05:00
+04:05:02 condutor da janela terminado
+04:05:03 ENTROU na fila do arc
+04:06:59 controle igual: bloco com saída 4, 1+0 rodadas válidas
+04:09:24 controle igual: bloco com saída 4, 4+0 rodadas válidas
+04:11:38 controle igual: bloco com saída 4, 4+2 rodadas válidas
+04:13:51 controle igual: bloco com saída 1, 4+4 rodadas válidas
+04:13:51 controle igual: COMPLETA
+04:13:51 controle igual: REPROVADO: o controle igual acusou PIORA em refazer: até o quadro (ms)
+04:16:54 controle igual 2: bloco com saída 4, 2+0 rodadas válidas
+04:19:39 controle igual 2: bloco com saída 4, 4+1 rodadas válidas
+04:21:52 controle igual 2: bloco com saída 4, 4+3 rodadas válidas
+04:23:06 controle igual 2: bloco com saída 1, 4+4 rodadas válidas
+04:23:06 controle igual 2: COMPLETA
+04:23:06 controle igual 2: passou
+04:25:45 controle atraso: bloco com saída 4, 2+1 rodadas válidas
+04:26:56 controle atraso: bloco com saída 1, 2+2 rodadas válidas
+04:26:56 controle atraso: COMPLETA
+04:26:56 controle atraso: passou
+04:29:06 F147 cima1 CPU 4x: bloco com saída 4, 2 rodadas válidas
+04:31:29 F147 cima1 CPU 4x: bloco com saída 4, 4 rodadas válidas
+04:33:38 F147 cima1 CPU 4x: bloco com saída 4, 6 rodadas válidas
+04:35:48 F147 cima1 CPU 4x: bloco com saída 1, 8 rodadas válidas
+04:35:48 F147 cima1 CPU 4x: COMPLETA
+04:38:26 F147 cima1 CPU 1x: bloco com saída 4, 2 rodadas válidas
+04:40:27 F147 cima1 CPU 1x: bloco com saída 4, 4 rodadas válidas
+04:42:37 F147 cima1 CPU 1x: bloco com saída 4, 5 rodadas válidas
+04:45:13 F147 cima1 CPU 1x: bloco com saída 4, 5 rodadas válidas
+04:48:08 F147 cima1 CPU 1x: bloco com saída 4, 5 rodadas válidas
+04:50:10 F147 cima1 CPU 1x: bloco com saída 4, 6 rodadas válidas
+04:52:32 F147 cima1 CPU 1x: bloco com saída 1, 6 rodadas válidas
+04:54:44 F147 cima1 CPU 1x: bloco com saída 1, 7 rodadas válidas
+04:55:55 F147 cima1 CPU 1x: bloco com saída 1, 7 rodadas válidas
+04:57:00 F147 cima1 CPU 1x: bloco com saída 1, 8 rodadas válidas
+04:57:00 F147 cima1 CPU 1x: COMPLETA
+04:59:17 F146 cima1 CPU 4x: bloco com saída 4, 3 rodadas válidas
+05:02:23 F146 cima1 CPU 4x: bloco com saída 4, 4 rodadas válidas
+05:04:41 F146 cima1 CPU 4x: bloco com saída 4, 7 rodadas válidas
+05:05:28 F146 cima1 CPU 4x: bloco com saída 1, 8 rodadas válidas
+05:05:28 F146 cima1 CPU 4x: COMPLETA
+05:07:50 F146 tudo-caro CPU 4x: bloco com saída 4, 2 rodadas válidas
+05:10:31 F146 tudo-caro CPU 4x: bloco com saída 4, 2 rodadas válidas
+05:12:53 F146 tudo-caro CPU 4x: bloco com saída 4, 4 rodadas válidas
+05:15:12 F146 tudo-caro CPU 4x: bloco com saída 4, 6 rodadas válidas
+05:17:30 F146 tudo-caro CPU 4x: bloco com saída 1, 8 rodadas válidas
+05:17:30 F146 tudo-caro CPU 4x: COMPLETA
+05:20:49 F146 canhoes-198 CPU 4x: bloco com saída 4, 1 rodadas válidas
+05:24:25 F146 canhoes-198 CPU 4x: bloco com saída 4, 1 rodadas válidas
+05:27:44 F146 canhoes-198 CPU 4x: bloco com saída 4, 3 rodadas válidas
+05:31:08 F146 canhoes-198 CPU 4x: bloco com saída 4, 5 rodadas válidas
+05:33:03 F146 canhoes-198 CPU 4x: bloco com saída 4, 6 rodadas válidas
+05:36:15 F146 canhoes-198 CPU 4x: bloco com saída 1, 8 rodadas válidas
+05:36:15 F146 canhoes-198 CPU 4x: COMPLETA
+05:38:21 F147 tudo-caro CPU 4x: bloco com saída 4, 2 rodadas válidas
+05:40:22 F147 tudo-caro CPU 4x: bloco com saída 4, 4 rodadas válidas
+05:42:23 F147 tudo-caro CPU 4x: bloco com saída 4, 6 rodadas válidas
+05:44:31 F147 tudo-caro CPU 4x: bloco com saída 1, 7 rodadas válidas
+05:45:35 F147 tudo-caro CPU 4x: bloco com saída 1, 8 rodadas válidas
+05:45:35 F147 tudo-caro CPU 4x: COMPLETA
+05:48:18 F147 canhoes-198 CPU 4x: bloco com saída 4, 2 rodadas válidas
+05:50:58 F147 canhoes-198 CPU 4x: bloco com saída 4, 4 rodadas válidas
+05:53:55 F147 canhoes-198 CPU 4x: bloco com saída 4, 5 rodadas válidas
+05:56:50 F147 canhoes-198 CPU 4x: bloco com saída 4, 6 rodadas válidas
+05:58:00 F147 canhoes-198 CPU 4x: bloco com saída -1, 6 rodadas válidas
+05:58:04 saiu da fila: saída 0 removido
+05:58:04 FIM: PRAZO: chegou a hora de parar

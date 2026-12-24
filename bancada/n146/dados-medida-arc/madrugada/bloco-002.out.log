@@ -1,0 +1,30 @@
+F146-igual cima1 CPU 4x rodada 2.1 C | reta 119 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 13.8% 
+F146-igual cima1 CPU 4x rodada 2.2 V | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 9.61% 
+F146-igual cima1 CPU 4x rodada 2.3 V | reta 119 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 9.28% 
+F146-igual cima1 CPU 4x rodada 2.4 C | reta 119 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 10.24% 
+F146-igual cima1 CPU 4x rodada 3.1 V | reta 119 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 8.47% 
+F146-igual cima1 CPU 4x rodada 3.2 C | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 9.26% 
+F146-igual cima1 CPU 4x rodada 3.3 C | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 9.75% 
+F146-igual cima1 CPU 4x rodada 3.4 V | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 10.43% 
+F146-igual cima1 CPU 4x rodada 4.1 C | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 8.9% 
+F146-igual cima1 CPU 4x rodada 4.2 V | reta 119 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 11.15% 
+F146-igual cima1 CPU 4x rodada 4.3 V | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 12.38% 
+F146-igual cima1 CPU 4x rodada 4.4 C | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 8.81% 
+o tempo do bloco acabou: rode o mesmo comando de novo
+
+F146-igual cima1 CPU 4x (4 rodadas)
+  reta: evento (ms): 4.87 → 4.83, ganho -0.14, ruído 0.45, favoráveis 2/4, acima do ruído 0/4 · sem ganho
+  reta: entre quadros (ms): 9.58 → 9.64, ganho -0.06, ruído 0.07, favoráveis 1/4, acima do ruído 0/4 · sem ganho
+  reta: entre quadros P95 (ms): 10.11 → 10.13, ganho -0.05, ruído 0.09, favoráveis 2/4, acima do ruído 0/4 · sem ganho
+  reta: quadros perdidos: 1.25 → 1.50, ganho 0.00, ruído 0.50, favoráveis 0/4, acima do ruído 0/4 · sem ganho
+  turbo_solto: evento (ms): 3.83 → 3.79, ganho 0.14, ruído 0.28, favoráveis 3/4, acima do ruído 0/4 · sem ganho
+  turbo_solto: entre quadros (ms): 9.66 → 9.61, ganho 0.05, ruído 0.14, favoráveis 3/4, acima do ruído 1/4 · sem ganho
+  >>> PIORA <<< turbo_solto: entre quadros P95 (ms): 10.04 → 10.08, ganho -0.04, ruído 0.01, favoráveis 0/4, acima do ruído 0/4
+  turbo_solto: quadros perdidos: 0.00 → 0.00, ganho 0.00, ruído 0.00, favoráveis 0/4, acima do ruído 0/4 · sem ganho
+  canhao: evento (ms): 5.00 → 4.87, ganho 0.07, ruído 0.14, favoráveis 2/4, acima do ruído 2/4 · sem ganho
+  canhao: entre quadros (ms): 9.65 → 9.60, ganho 0.05, ruído 0.11, favoráveis 4/4, acima do ruído 0/4 · sem ganho
+  canhao: entre quadros P95 (ms): 10.09 → 10.07, ganho 0.04, ruído 0.02, favoráveis 3/4, acima do ruído 1/4 · sem ganho
+  canhao: quadros perdidos: 0.00 → 0.00, ganho 0.00, ruído 0.00, favoráveis 0/4, acima do ruído 0/4 · sem ganho
+
+GANHO: nenhum
+PIORA: F146-igual cima1 CPU 4x turbo_solto: entre quadros P95 (ms)

@@ -1,0 +1,40 @@
+F146-igual cima1 CPU 4x rodada 3.1 V | reta 119 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 10.93% 
+F146-igual cima1 CPU 4x rodada 3.2 C | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 8.86% 
+F146-igual cima1 CPU 4x rodada 3.3 C | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 8.92% 
+F146-igual cima1 CPU 4x rodada 3.4 V | reta 119 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 12.77% 
+F146-igual cima1 CPU 4x rodada 4.1 C | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 9.52% 
+F146-igual cima1 CPU 4x rodada 4.2 V | reta 118 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 13.37% 
+F146-igual cima1 CPU 4x rodada 4.3 V | reta 119 mov., 2 mont./mov.; turbo_solto 120 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 14.39% 
+F146-igual cima1 CPU 4x rodada 4.4 C | reta 119 mov., 2 mont./mov.; turbo_solto 107 mov., 2 mont./mov.; canhao 120 mov., 2 mont./mov. | load 0,0 | alheia 11.69% 
+F147-igual cima1 CPU 4x rodada 1.1 V | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 8.52% 
+F147-igual cima1 CPU 4x rodada 1.2 C | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 10.37% 
+F147-igual cima1 CPU 4x rodada 1.3 C | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 10.26% 
+F147-igual cima1 CPU 4x rodada 1.4 V | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 12.42% 
+o tempo do bloco acabou: rode o mesmo comando de novo
+
+F146-igual cima1 CPU 4x (4 rodadas)
+  reta: evento (ms): 5.10 → 4.74, ganho 0.23, ruído 0.72, favoráveis 3/4, acima do ruído 1/4 · sem ganho
+  reta: entre quadros (ms): 9.66 → 9.60, ganho 0.03, ruído 0.12, favoráveis 3/4, acima do ruído 0/4 · sem ganho
+  reta: entre quadros P95 (ms): 10.16 → 10.15, ganho 0.04, ruído 0.13, favoráveis 2/4, acima do ruído 0/4 · sem ganho
+  reta: quadros perdidos: 1.50 → 2.00, ganho -0.50, ruído 1.00, favoráveis 1/4, acima do ruído 0/4 · sem ganho
+  turbo_solto: evento (ms): 4.00 → 3.91, ganho 0.18, ruído 0.21, favoráveis 3/4, acima do ruído 1/4 · sem ganho
+  turbo_solto: entre quadros (ms): 9.57 → 9.61, ganho -0.05, ruído 0.09, favoráveis 1/4, acima do ruído 0/4 · sem ganho
+  >>> PIORA <<< turbo_solto: entre quadros P95 (ms): 10.10 → 10.19, ganho -0.05, ruído 0.04, favoráveis 2/4, acima do ruído 0/4
+  turbo_solto: quadros perdidos: 0.00 → 0.00, ganho 0.00, ruído 0.00, favoráveis 0/4, acima do ruído 0/4 · sem ganho
+  canhao: evento (ms): 5.05 → 4.86, ganho 0.21, ruído 0.24, favoráveis 3/4, acima do ruído 1/4, ENCONTROS DIFERENTES em 1 (não compare) · sem ganho
+  canhao: entre quadros (ms): 9.58 → 9.61, ganho -0.02, ruído 0.04, favoráveis 2/4, acima do ruído 0/4, ENCONTROS DIFERENTES em 1 (não compare) · sem ganho
+  canhao: entre quadros P95 (ms): 10.19 → 10.08, ganho 0.09, ruído 0.21, favoráveis 2/4, acima do ruído 0/4, ENCONTROS DIFERENTES em 1 (não compare) · sem ganho
+  canhao: quadros perdidos: 0.00 → 0.00, ganho 0.00, ruído 0.00, favoráveis 1/4, acima do ruído 0/4, ENCONTROS DIFERENTES em 1 (não compare) · sem ganho
+
+F147-igual cima1 CPU 4x (1 rodadas)
+  girar: até o quadro (ms): 19.19 → 18.28, ganho 0.92, ruído 4.07, favoráveis 1/1, acima do ruído 0/1 · incompleta
+  >>> PIORA <<< girar: análise (ms): 6.82 → 7.18, ganho -0.36, ruído 0.17, favoráveis 0/1, acima do ruído 0/1
+  desfazer: até o quadro (ms): 18.79 → 18.03, ganho 0.75, ruído 0.62, favoráveis 1/1, acima do ruído 1/1 · incompleta
+  desfazer: análise (ms): 6.17 → 6.16, ganho 0.01, ruído 0.66, favoráveis 1/1, acima do ruído 0/1 · incompleta
+  refazer: até o quadro (ms): 19.73 → 18.73, ganho 1.00, ruído 3.76, favoráveis 1/1, acima do ruído 0/1 · incompleta
+  refazer: análise (ms): 6.97 → 7.15, ganho -0.18, ruído 0.76, favoráveis 0/1, acima do ruído 0/1 · incompleta
+  tema: até o quadro (ms): 15.34 → 14.28, ganho 1.06, ruído 0.09, favoráveis 1/1, acima do ruído 1/1 · incompleta
+  tema: análise (ms): 6.24 → 5.88, ganho 0.36, ruído 0.52, favoráveis 1/1, acima do ruído 0/1 · incompleta
+
+GANHO: nenhum
+PIORA: F146-igual cima1 CPU 4x turbo_solto: entre quadros P95 (ms) | F147-igual cima1 CPU 4x girar: análise (ms)

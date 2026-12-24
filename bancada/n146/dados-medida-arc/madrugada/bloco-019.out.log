@@ -1,0 +1,34 @@
+F147 cima1 CPU 1x rodada 6.1 C | girar mont. 111111; desfazer mont. 000000000000; refazer mont. 000000; tema mont. 000000000000 | load 0,0 | alheia 13.68% 
+F147 cima1 CPU 1x rodada 6.2 V INVÁLIDA | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 39.83% CPU alheia 39.83%
+F147 cima1 CPU 1x rodada 6.3 V | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 11.12% 
+F147 cima1 CPU 1x rodada 6.4 C | girar mont. 111111; desfazer mont. 000000000000; refazer mont. 000000; tema mont. 000000000000 | load 0,0 | alheia 13.12% 
+rodada 6: não conta; rode o mesmo comando de novo para refazê-la
+F147 cima1 CPU 1x rodada 7.1 V INVÁLIDA | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 42.64% CPU alheia 42.64%
+F147 cima1 CPU 1x rodada 7.2 C INVÁLIDA | girar mont. 111111; desfazer mont. 000000000000; refazer mont. 000000; tema mont. 000000000000 | load 0,0 | alheia 47% CPU alheia 47%
+F147 cima1 CPU 1x rodada 7.3 C | girar mont. 111111; desfazer mont. 000000000000; refazer mont. 000000; tema mont. 000000000000 | load 0,0 | alheia 13.18% 
+F147 cima1 CPU 1x rodada 7.4 V | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 8.06% 
+rodada 7: não conta; rode o mesmo comando de novo para refazê-la
+o tempo do bloco acabou: rode o mesmo comando de novo
+
+F147 cima1 CPU 4x (8 rodadas)
+  >>> PIORA <<< girar: até o quadro (ms): 19.71 → 22.06, ganho -2.37, ruído 1.09, favoráveis 1/8, acima do ruído 0/8
+  >>> PIORA <<< girar: análise (ms): 7.46 → 10.00, ganho -2.45, ruído 0.40, favoráveis 0/8, acima do ruído 0/8
+  desfazer: até o quadro (ms): 18.87 → 14.39, ganho 4.50, ruído 1.10, favoráveis 8/8, acima do ruído 8/8 · GANHO
+  desfazer: análise (ms): 6.41 → 0.70, ganho 5.69, ruído 0.77, favoráveis 8/8, acima do ruído 8/8 · sem ganho
+  refazer: até o quadro (ms): 20.16 → 14.36, ganho 5.58, ruído 1.46, favoráveis 8/8, acima do ruído 8/8 · GANHO
+  refazer: análise (ms): 7.16 → 0.75, ganho 6.40, ruído 0.28, favoráveis 8/8, acima do ruído 8/8 · sem ganho
+  tema: até o quadro (ms): 16.29 → 11.06, ganho 5.43, ruído 1.09, favoráveis 8/8, acima do ruído 8/8 · GANHO
+  tema: análise (ms): 6.13 → 0.68, ganho 5.46, ruído 0.46, favoráveis 8/8, acima do ruído 8/8 · sem ganho
+
+F147 cima1 CPU 1x (5 rodadas)
+  girar: até o quadro (ms): 11.55 → 11.59, ganho 0.02, ruído 0.36, favoráveis 3/5, acima do ruído 0/5 · incompleta
+  >>> PIORA <<< girar: análise (ms): 1.39 → 2.09, ganho -0.69, ruído 0.03, favoráveis 0/5, acima do ruído 0/5
+  desfazer: até o quadro (ms): 11.79 → 11.96, ganho -0.11, ruído 0.41, favoráveis 1/5, acima do ruído 0/5 · incompleta
+  desfazer: análise (ms): 1.31 → 0.15, ganho 1.16, ruído 0.08, favoráveis 5/5, acima do ruído 5/5 · incompleta
+  refazer: até o quadro (ms): 11.80 → 11.77, ganho -0.03, ruído 0.18, favoráveis 2/5, acima do ruído 1/5 · incompleta
+  refazer: análise (ms): 1.34 → 0.16, ganho 1.18, ruído 0.05, favoráveis 5/5, acima do ruído 5/5 · incompleta
+  tema: até o quadro (ms): 10.89 → 10.94, ganho -0.14, ruído 0.37, favoráveis 1/5, acima do ruído 1/5 · incompleta
+  tema: análise (ms): 1.18 → 0.14, ganho 1.03, ruído 0.09, favoráveis 5/5, acima do ruído 5/5 · incompleta
+
+GANHO: F147 cima1 CPU 4x desfazer: até o quadro (ms) | F147 cima1 CPU 4x refazer: até o quadro (ms) | F147 cima1 CPU 4x tema: até o quadro (ms)
+PIORA: F147 cima1 CPU 4x girar: até o quadro (ms) | F147 cima1 CPU 4x girar: análise (ms) | F147 cima1 CPU 1x girar: análise (ms)

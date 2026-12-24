@@ -1,0 +1,31 @@
+F147-atraso cima1 CPU 4x rodada 2.1 C | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 8.63% 
+F147-atraso cima1 CPU 4x rodada 2.2 V | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 18.21% 
+F147-atraso cima1 CPU 4x rodada 2.3 V | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 8.45% 
+F147-atraso cima1 CPU 4x rodada 2.4 C | girar mont. 111111; desfazer mont. 111111111111; refazer mont. 111111; tema mont. 111111111111 | load 0,0 | alheia 15.89% 
+
+F146-atraso cima1 CPU 4x (2 rodadas)
+  >>> PIORA <<< reta: evento (ms): 4.91 → 14.80, ganho -9.90, ruído 0.52, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< reta: entre quadros (ms): 9.54 → 19.32, ganho -9.78, ruído 0.03, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< reta: entre quadros P95 (ms): 10.06 → 33.99, ganho -23.93, ruído 0.01, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< reta: quadros perdidos: 2.25 → 9.75, ganho -7.50, ruído 0.50, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< turbo_solto: evento (ms): 3.88 → 14.06, ganho -10.18, ruído 0.43, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< turbo_solto: entre quadros (ms): 9.76 → 19.18, ganho -9.42, ruído 0.26, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< turbo_solto: entre quadros P95 (ms): 10.08 → 20.39, ganho -10.31, ruído 0.04, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< turbo_solto: quadros perdidos: 0.00 → 4.50, ganho -4.50, ruído 0.00, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< canhao: evento (ms): 5.06 → 15.34, ganho -10.28, ruído 0.08, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< canhao: entre quadros (ms): 9.66 → 19.48, ganho -9.82, ruído 0.05, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< canhao: entre quadros P95 (ms): 10.09 → 38.91, ganho -28.82, ruído 0.05, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< canhao: quadros perdidos: 0.00 → 16.75, ganho -16.75, ruído 0.00, favoráveis 0/2, acima do ruído 0/2
+
+F147-atraso cima1 CPU 4x (2 rodadas)
+  >>> PIORA <<< girar: até o quadro (ms): 19.70 → 24.00, ganho -4.30, ruído 4.01, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< girar: análise (ms): 7.77 → 12.34, ganho -4.58, ruído 0.98, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< desfazer: até o quadro (ms): 19.35 → 24.31, ganho -4.96, ruído 1.09, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< desfazer: análise (ms): 6.40 → 11.26, ganho -4.87, ruído 0.54, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< refazer: até o quadro (ms): 19.30 → 24.51, ganho -5.21, ruído 1.68, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< refazer: análise (ms): 7.18 → 11.66, ganho -4.48, ruído 0.69, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< tema: até o quadro (ms): 15.14 → 21.54, ganho -6.41, ruído 1.48, favoráveis 0/2, acima do ruído 0/2
+  >>> PIORA <<< tema: análise (ms): 5.71 → 11.15, ganho -5.44, ruído 0.27, favoráveis 0/2, acima do ruído 0/2
+
+GANHO: nenhum
+PIORA: F146-atraso cima1 CPU 4x reta: evento (ms) | F146-atraso cima1 CPU 4x reta: entre quadros (ms) | F146-atraso cima1 CPU 4x reta: entre quadros P95 (ms) | F146-atraso cima1 CPU 4x reta: quadros perdidos | F146-atraso cima1 CPU 4x turbo_solto: evento (ms) | F146-atraso cima1 CPU 4x turbo_solto: entre quadros (ms) | F146-atraso cima1 CPU 4x turbo_solto: entre quadros P95 (ms) | F146-atraso cima1 CPU 4x turbo_solto: quadros perdidos | F146-atraso cima1 CPU 4x canhao: evento (ms) | F146-atraso cima1 CPU 4x canhao: entre quadros (ms) | F146-atraso cima1 CPU 4x canhao: entre quadros P95 (ms) | F146-atraso cima1 CPU 4x canhao: quadros perdidos | F147-atraso cima1 CPU 4x girar: até o quadro (ms) | F147-atraso cima1 CPU 4x girar: análise (ms) | F147-atraso cima1 CPU 4x desfazer: até o quadro (ms) | F147-atraso cima1 CPU 4x desfazer: análise (ms) | F147-atraso cima1 CPU 4x refazer: até o quadro (ms) | F147-atraso cima1 CPU 4x refazer: análise (ms) | F147-atraso cima1 CPU 4x tema: até o quadro (ms) | F147-atraso cima1 CPU 4x tema: análise (ms)
