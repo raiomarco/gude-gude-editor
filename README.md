@@ -10,7 +10,7 @@ A tabela informa FPS, tempo de trabalho no callback de cada quadro (média e p95
 
 ## Rodar localmente
 
-No checkout de `pages-2.97-b`, rode o servidor local.
+No checkout de `pages-2.97-c`, rode o servidor local.
 
 ```sh
 python3 -m http.server 48726 --bind 127.0.0.1
@@ -23,6 +23,9 @@ Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_
 A estrutura e os ganchos vêm de `pages-2.95` em `1086e21a885a7173e617aee5289fc479e23aef57`.
 
 - `original/` usa a v2.97 em `d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b` com o [gancho do Testar](bancada/gancho-original-v2.97.diff).
-- `otimizado/` usa `96a7ae80355789431e8aa210461080595112f09d` com os [ganchos do Testar e do Worker](bancada/gancho-otimizado-v2.97.diff).
+- `otimizado/` usa `36c9993cbae0613ca2e72bab7fc85b1cf2d0547b` (`aud/integracao-28`: todos os PRs abertos e quatro melhorias que ainda vão virar PR) com os [ganchos do Testar e do Worker](bancada/gancho-otimizado-v2.97.diff).
 
-A [auditoria da v2.97](https://github.com/raiomarco/gude-gude-editor/tree/aud/f113/bancada/f113) compara a física, o Recomeçar, a câmera e as imagens. As duas versões preservam a leitura compartilhada da velocidade no empurrão da batalha.
+Duas provas comparam `36c9993c` com a v2.97:
+
+- [Física e sequências de edição](https://github.com/raiomarco/gude-gude-editor/tree/aud/p158/bancada/p158), em Node: 57 de 57 casos de física e 1.002 sequências iguais.
+- [Imagem e uso no Chrome](https://github.com/raiomarco/gude-gude-editor/tree/aud/i160/bancada/i160): 451 de 451 cenas do editor e do Testar iguais, com o canvas desenhado por software.

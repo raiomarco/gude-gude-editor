@@ -14,7 +14,7 @@
 // As cores vêm dos temas atuais (temas.js). Só desenho: a física não muda.
 // Tudo que é experimento fica em VISUAL (o laboratório deixa mexer).
 
-import { BEIRADA, DURACAO_DO_CLARAO_DO_CHOQUE, ELEVACAO_DO_CANHAO, ESPESSURA, ESCALA, PASSO, RAIO, alturaDoQuique, alturaNoAr, emCimaDoPiso, sorteador } from "./fisica.js";
+import { BEIRADA, ELEVACAO_DO_CANHAO, ESPESSURA, ESCALA, PASSO, RAIO, alturaDoQuique, alturaNoAr, emCimaDoPiso, sorteador } from "./fisica.js";
 import { PORTAL } from "./tartaruga.js";
 const TUNEL_DO_PORTAL = PORTAL.tunel;
 // CHOQUE NO AR, PARA VER (02/12, pedido do usuário: com 1000 bolinhas e 2
@@ -29,7 +29,6 @@ const TUNEL_DO_PORTAL = PORTAL.tunel;
 export const PUXAO_DA_BOCA = 0.25;
 const CHOQUE_DESTAQUES = 8, CHOQUE_ALFA_COMUNS = 0.7, CHOQUE_ADIANTE = 8;
 import { TEMAS, TEMA_PADRAO } from "./temas.js";
-import { esquecerRasterDeCobertura, usaRasterDeCobertura } from "./raster.js";
 import { adesivoDaSkin, adesivosDeImagem, brilhoDeSub, luzDaBolinha } from "./bolinhas.js";
 // ARTE EXTERNA (04/12, Test-Branch): imagens opcionais do artista no lugar do
 // desenho de código (ver cima/arte.js; sem imagem = o desenho de sempre)
@@ -184,31 +183,7 @@ function pontasSoltas(todas) {
 // cortava reto a sombra na divisa entre dois blocos.)
 const ALCANCE_DA_SOMBRA = 48;
 let camadaDasPontas = null;
-function lotearPontas(linhasComPontas, escala) {
-  const folga = 4 / escala, margemDaRampa = ALCANCE_DA_SOMBRA * 2 + folga, margemDaPonta = FADE_ANTES + 20 + folga;
-  const lotes = [];
-  for (const linhaComPontas of linhasComPontas) {
-    const [grupos, pontas] = linhaComPontas;
-    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
-    const incluir = (x, y, margem) => {
-      x1 = Math.min(x1, x - margem); y1 = Math.min(y1, y - margem);
-      x2 = Math.max(x2, x + margem); y2 = Math.max(y2, y + margem);
-    };
-    for (const [, linhas] of grupos) for (const linha of linhas) for (const [x, y] of linha) incluir(x, y, margemDaRampa);
-    for (const [[x, y]] of pontas) incluir(x, y, margemDaPonta);
-    let lote = lotes.find(({ limites }) => !limites.some(o => x1 <= o.x2 && x2 >= o.x1 && y1 <= o.y2 && y2 >= o.y1));
-    if (!lote) {
-      lote = { linhas: [], limites: [] };
-      lotes.push(lote);
-    }
-    lote.linhas.push(linhaComPontas);
-    lote.limites.push({ x1, y1, x2, y2 });
-  }
-  return lotes.map(({ linhas }) => linhas);
-}
-// Os caminhos correntes e a ordem da composição da v2.7 preservam o RGBA
-// da rampa quando o Chromium amplia os ladrilhos auxiliares na RTX.
-function desenharRampa(ctx, pista, indices, pisos, podeLotear) {
+function desenharRampa(ctx, pista, indices, pisos) {
   if (!indices.length) return;
   // PONTA DA PAREDE (28/11, o usuário viu uma "sombra estranha" na entrada
   // das pontes): com a ponta redonda inteira, onde a parede ACABA (o chão
@@ -374,21 +349,16 @@ function desenharRampa(ctx, pista, indices, pisos, podeLotear) {
     g.restore();
   };
   for (const [lado, linhas, fechada] of emPedacos(grupos)) desenharPedaco(g, lado, linhas, fechada);
-  // Em software, linhas com rampas e degradês separados
-  // compartilham a camada. Na GPU, mantém uma composição por linha.
-  const lotes = podeLotear ? lotearPontas(queEsmaecem, T.a) : queEsmaecem.map(linha => [linha]);
-  for (const lote of lotes) {
+  for (const [gruposDaLinha, soltas] of queEsmaecem) {
     const h = camadaLimpa();
-    for (const [gruposDaLinha, soltas] of lote) {
-      for (const [lado, linhas, fechada] of emPedacos(gruposDaLinha)) desenharPedaco(h, lado, linhas, fechada);
-      // o degradê: branco (sem sombra) chegando aos poucos até a ponta
-      h.globalCompositeOperation = "source-over";
-      for (const [[x, y], [ux, uy]] of soltas) {
-        const grad = h.createLinearGradient(x - ux * FADE_ANTES, y - uy * FADE_ANTES, x + ux * FADE_DEPOIS, y + uy * FADE_DEPOIS);
-        grad.addColorStop(0, "rgba(255, 255, 255, 0)"); grad.addColorStop(0.55, "rgba(255, 255, 255, 0.45)"); grad.addColorStop(1, "rgba(255, 255, 255, 1)");
-        h.fillStyle = grad;
-        h.beginPath(); h.arc(x, y, FADE_ANTES + 20, 0, Math.PI * 2); h.fill();
-      }
+    for (const [lado, linhas, fechada] of emPedacos(gruposDaLinha)) desenharPedaco(h, lado, linhas, fechada);
+    // o degradê: branco (sem sombra) chegando aos poucos até a ponta
+    h.globalCompositeOperation = "source-over";
+    for (const [[x, y], [ux, uy]] of soltas) {
+      const grad = h.createLinearGradient(x - ux * FADE_ANTES, y - uy * FADE_ANTES, x + ux * FADE_DEPOIS, y + uy * FADE_DEPOIS);
+      grad.addColorStop(0, "rgba(255, 255, 255, 0)"); grad.addColorStop(0.55, "rgba(255, 255, 255, 0.45)"); grad.addColorStop(1, "rgba(255, 255, 255, 1)");
+      h.fillStyle = grad;
+      h.beginPath(); h.arc(x, y, FADE_ANTES + 20, 0, Math.PI * 2); h.fill();
     }
     g.save();
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "darken";
@@ -459,10 +429,12 @@ function corMediaDoCenario(chave, base, manchas) {
 }
 
 // ---------- Texturas (feitas uma vez; o sorteio tem semente: sempre igual) ----------
+// São fontes de desenho. Mantém a aceleração quando alguém lê os pixels de
+// uma textura compartilhada, como no cálculo da cor média do cenário.
 function textura(tipo) {
   const T = 256, c = document.createElement("canvas");
   c.width = c.height = T;
-  const g = c.getContext("2d"), sorte = sorteador(tipo === "placas" ? 7 : tipo === "granulado" ? 11 : 3);
+  const g = c.getContext("2d", { willReadFrequently: false }), sorte = sorteador(tipo === "placas" ? 7 : tipo === "granulado" ? 11 : 3);
   g.clearRect(0, 0, T, T);
   if (tipo === "placas") {
     // 4 placas por textura, cada uma num tom levemente diferente, com a junta
@@ -495,7 +467,7 @@ function texturaDoChaoDoTema(id) {
   if (!t || !t.terreno) return null;
   const T = id === "espacial" || id === "neon" ? 1024 : 512, c = document.createElement("canvas");
   c.width = c.height = T;
-  const g = c.getContext("2d"), r = sorteador(1234 + id.length * 17);
+  const g = c.getContext("2d", { willReadFrequently: false }), r = sorteador(1234 + id.length * 17);
   // (o que passa da borda é desenhado também do outro lado: emenda sem costura)
   const dosDoisLados = (f) => { for (const dx of [-T, 0, T]) for (const dy of [-T, 0, T]) { g.save(); g.translate(dx, dy); f(); g.restore(); } };
   const graos = (n, cor, tam) => { for (let i = 0; i < n; i++) { const x = r() * T, y = r() * T, s = tam(); g.fillStyle = cor(); g.fillRect(x, y, s, s); } };
@@ -547,7 +519,7 @@ function manchasDoChaoDoTema(id) {
   if (id !== "vulcanico" && id !== "gelo" && id !== "natal" && id !== "floresta") return null;
   const T = 1536, c = document.createElement("canvas");
   c.width = c.height = T;
-  const g = c.getContext("2d"), rr = sorteador(4321 + id.length * 31);
+  const g = c.getContext("2d", { willReadFrequently: false }), rr = sorteador(4321 + id.length * 31);
   const dosDoisLados = (f) => { for (const dx of [-T, 0, T]) for (const dy of [-T, 0, T]) { g.save(); g.translate(dx, dy); f(); g.restore(); } };
   const mancha = (x, y, s, cor, a) => {
     const gr = g.createRadialGradient(x, y, 0, x, y, s);
@@ -581,7 +553,7 @@ function manchasDoChaoDoTema(id) {
 function texturaDoCenario(tipo) {
   const T = 512, c = document.createElement("canvas");
   c.width = c.height = T;
-  const g = c.getContext("2d"), sorte = sorteador(tipo === "grade" ? 5 : 9);
+  const g = c.getContext("2d", { willReadFrequently: false }), sorte = sorteador(tipo === "grade" ? 5 : 9);
   if (tipo === "grade") {
     g.strokeStyle = css(BRANCO, 0.035); g.lineWidth = 2;
     for (let i = 0; i <= T; i += 128) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, T); g.moveTo(0, i); g.lineTo(T, i); g.stroke(); }
@@ -601,6 +573,7 @@ function texturaDoCenario(tipo) {
 // (02/12) A textura não muda quando troca a pista ou abre o Teste de novo.
 // Só os padrões pertencem ao canvas da tela.
 const TEXTURAS_DO_PISO = new Map(), TEXTURAS_DO_TEMA = new Map(), TEXTURAS_DO_CENARIO = new Map();
+const LIMITE_DE_TEMAS = 2;
 function prepararTexturas(d, v) {
   if (!TEXTURAS_DO_PISO.has(v.chao)) TEXTURAS_DO_PISO.set(v.chao, textura(v.chao));
   d.texturaDoChao = TEXTURAS_DO_PISO.get(v.chao);
@@ -609,10 +582,12 @@ function prepararTexturas(d, v) {
     d.manchasDoChao = null;
     return;
   }
-  if (!TEXTURAS_DO_TEMA.has(v.tema)) TEXTURAS_DO_TEMA.set(v.tema, {
-    base: texturaDoChaoDoTema(v.tema), manchas: manchasDoChaoDoTema(v.tema),
-  });
-  const { base, manchas } = TEXTURAS_DO_TEMA.get(v.tema);
+  const doTema = TEXTURAS_DO_TEMA.get(v.tema) || { base: texturaDoChaoDoTema(v.tema), manchas: manchasDoChaoDoTema(v.tema) };
+  // Ficam só os dois últimos temas usados. O que sai não é zerado: um desenho
+  // aberto ainda pode usar a textura, e ela vai embora junto com ele.
+  TEXTURAS_DO_TEMA.delete(v.tema); TEXTURAS_DO_TEMA.set(v.tema, doTema);
+  if (TEXTURAS_DO_TEMA.size > LIMITE_DE_TEMAS) TEXTURAS_DO_TEMA.delete(TEXTURAS_DO_TEMA.keys().next().value);
+  const { base, manchas } = doTema;
   if (!base && !TEXTURAS_DO_CENARIO.has(v.cenario)) TEXTURAS_DO_CENARIO.set(v.cenario, texturaDoCenario(v.cenario));
   d.texturaDoCenario = base || TEXTURAS_DO_CENARIO.get(v.cenario);
   d.manchasDoChao = manchas;
@@ -621,9 +596,6 @@ function prepararTexturas(d, v) {
 // ---------- Caminhos ----------
 function caminhoDosPisos(g, pisos) {
   g.beginPath();
-  porPisos(g, pisos);
-}
-function porPisos(g, pisos) {
   for (const p of pisos) { g.moveTo(...p[0]); for (let i = 1; i < p.length; i++) g.lineTo(...p[i]); g.closePath(); }
 }
 function caminhoDasParedes(g, paredes, dx = 0, dy = 0) {
@@ -631,12 +603,10 @@ function caminhoDasParedes(g, paredes, dx = 0, dy = 0) {
   for (const [x1, y1, x2, y2] of paredes) { g.moveTo(x1 + dx, y1 + dy); g.lineTo(x2 + dx, y2 + dy); }
 }
 // O piso "aumentado" (passa BEIRADA além do polígono): enche e contorna grosso
-function encherPiso(g, pisos, cor, caminho) {
-  if (!caminho) caminhoDosPisos(g, pisos);
-  g.fillStyle = cor;
-  if (caminho) g.fill(caminho); else g.fill();
-  g.strokeStyle = cor; g.lineWidth = BEIRADA * 2; g.lineJoin = "round"; g.lineCap = "round";
-  if (caminho) g.stroke(caminho); else g.stroke();
+function encherPiso(g, pisos, cor) {
+  caminhoDosPisos(g, pisos);
+  g.fillStyle = cor; g.fill();
+  g.strokeStyle = cor; g.lineWidth = BEIRADA * 2; g.lineJoin = "round"; g.lineCap = "round"; g.stroke();
 }
 
 // ---------- Criar o desenho de uma pista ----------
@@ -666,10 +636,6 @@ function camada(caixa, escala, desenhar) {
 }
 // As camadas paradas (feitas uma vez por pista/ajuste): sombras borradas
 function preparar(d) {
-  // Uma nova preparação substitui a sombra e todos os atlas da pista.
-  const mascara = d.sombraDaPlataforma?.mascara;
-  if (mascara) mascara.width = mascara.height = 0;
-  if (d.atlasPorZoom) for (const zoom of d.atlasPorZoom.keys()) descartarAtlas(d.atlasPorZoom, zoom);
   const { pista, visual: v } = d, p = paletaDoTema(v.tema), k = v.camera;
   const L = [Math.cos((v.luz * Math.PI) / 180), Math.sin((v.luz * Math.PI) / 180)];
   d.paleta = p; d.L = L;
@@ -689,7 +655,7 @@ function preparar(d) {
   // 1) A sombra da plataforma no cenário (o cenário está "plataforma" px
   //    abaixo: aparece deslocado para baixo na tela, e a sombra vai pela luz)
   d.sombraDaPlataforma = camada(pista.caixa, 0.35, (g, s) => {
-    if ("filter" in g) g.filter = `blur(${((8 + v.plataforma * 0.35) * s).toFixed(2)}px)`;  // (px da camada = px da pista × escala)
+    g.filter = `blur(${((8 + v.plataforma * 0.35) * s).toFixed(2)}px)`;  // (px da camada = px da pista × escala)
     const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * k;
     g.translate(ox, oy);
     encherPiso(g, pisos, css(PRETO, 0.6 * v.sombra + 0.25));
@@ -701,12 +667,12 @@ function preparar(d) {
     caminhoDosPisos(g, pisos);
     g.lineWidth = BEIRADA * 2; g.lineJoin = "round";
     g.clip();  // (o contorno grosso não entra no recorte: a beirada fica sem sombra, tudo bem)
-    if ("filter" in g) g.filter = `blur(${(6 * s).toFixed(2)}px)`;
+    g.filter = `blur(${(6 * s).toFixed(2)}px)`;
     g.lineCap = "round"; g.lineJoin = "round";
     caminhoDasParedes(g, pista.paredes);
     g.strokeStyle = css(PRETO, 0.28 * v.sombra + 0.06); g.lineWidth = ESPESSURA + 14; g.stroke();
     const sx = L[0] * v.parede * 0.9 * v.comprimento, sy = L[1] * v.parede * 0.9 * v.comprimento;
-    if ("filter" in g) g.filter = `blur(${(3 * s).toFixed(2)}px)`;
+    g.filter = `blur(${(3 * s).toFixed(2)}px)`;
     caminhoDasParedes(g, pista.paredes, sx * 0.5, sy * 0.5);
     g.strokeStyle = css(PRETO, 0.5 * v.sombra); g.lineWidth = ESPESSURA + v.parede * 0.6 * v.comprimento; g.stroke();
     g.fillStyle = css(PRETO, 0.5 * v.sombra);
@@ -745,16 +711,13 @@ function preparar(d) {
   const caixaDe = (pts) => { let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity; for (const [x, y] of pts) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); } return { x1, y1, x2, y2 }; };
   d.caixasDosPisos = pisos.map(caixaDe);
   d.caixasDosObstaculos = (pista.obstaculos || []).map(caixaDe);
-  d.indiceDaPlataforma = null;
   // onde há plataforma (com a lateral e a beirada): fora disso, ladrilho vazio
   const folga = v.plataforma * (1 + v.lateral + v.camera) + BEIRADA + ESPESSURA + 60;
   d.caixaDaPlataforma = { x1: pista.caixa.x1 - folga, y1: pista.caixa.y1 - folga, x2: pista.caixa.x2 + folga, y2: pista.caixa.y2 + folga };
   d.ladrilhos = new Map();
-  d.pisosDosLadrilhos = new Map();
   d.atlas = null;
   d.atlasPorZoom = new Map();
   d.skinsDoAtlas = null;
-  d.rasterDeCobertura = usaRasterDeCobertura(document);
   // O topo de um pino (feito uma vez por tamanho)
   d.topos = new Map();
 }
@@ -794,28 +757,19 @@ const NADA = new Set();
 // (com MARGEM_DO_RECORTE de folga, mais que a altura e a espessura de tudo):
 // o que fica de fora não aparece na tela, então o quadro sai igual.
 const RECORTE = 1024, MARGEM_DO_RECORTE = 500;
-// No raster acelerado, os canhões seguem a sequência de comandos da v2.7.
-const PINTA = new Set(["fill", "stroke", "fillRect", "strokeRect", "clearRect", "drawImage", "fillText", "strokeText", "putImageData", "clip",
-                       "beginPath", "moveTo", "lineTo", "arc", "arcTo", "closePath", "rect", "roundRect", "ellipse", "bezierCurveTo", "quadraticCurveTo"]);
-const pinceisCegos = new WeakMap();
+// Roleta e canhão deixam o pincel configurado (ponta, espessura, cor...) para
+// o que vem depois, então o que fica fora da tela passa pelo MESMO código num
+// "pincel cego": as configurações valem, mas nada é pintado — assim o
+// desenho seguinte sai exatamente como antes do recorte.
+const SO_PINTA = new Set(["fill", "stroke", "fillRect", "strokeRect", "clearRect", "drawImage", "fillText", "strokeText", "putImageData", "clip",
+                          "beginPath", "moveTo", "lineTo", "arc", "arcTo", "closePath", "rect", "roundRect", "ellipse", "bezierCurveTo", "quadraticCurveTo"]);
+const cegos = new WeakMap();
 function pincelCego(ctx) {
-  if (!pinceisCegos.has(ctx)) {
-    const nada = () => {}, salvo = {
-      canvas: ctx.canvas,
-      save: () => ctx.save(), restore: () => ctx.restore(), translate: (x, y) => ctx.translate(x, y),
-      rotate: (a) => ctx.rotate(a), scale: (x, y) => ctx.scale(x, y), transform: (a, b, c, d, e, f) => ctx.transform(a, b, c, d, e, f),
-      getTransform: () => ctx.getTransform(),
-      createRadialGradient: (...args) => ctx.createRadialGradient(...args),
-      createLinearGradient: (...args) => ctx.createLinearGradient(...args),
-      createPattern: (...args) => ctx.createPattern(...args),
-    };
-    for (const m of PINTA) salvo[m] = nada;
-    for (const k of ["fillStyle", "strokeStyle", "lineWidth", "lineCap", "lineJoin", "globalAlpha"]) {
-      Object.defineProperty(salvo, k, { get: () => ctx[k], set: (v) => { ctx[k] = v; } });
-    }
-    pinceisCegos.set(ctx, salvo);
-  }
-  return pinceisCegos.get(ctx);
+  if (!cegos.has(ctx)) cegos.set(ctx, new Proxy(ctx, {
+    get: (alvo, nome) => { const v = alvo[nome]; return typeof v === "function" ? (SO_PINTA.has(nome) ? () => {} : v.bind(alvo)) : v; },
+    set: (alvo, nome, valor) => { alvo[nome] = valor; return true; },
+  }));
+  return cegos.get(ctx);
 }
 function recorteDaTela(d, vis) {
   const q = (n) => Math.floor(n / RECORTE) * RECORTE;
@@ -861,15 +815,11 @@ export function liberarDesenho(d) {
   if (!d || d.liberado) return;
   d.liberado = true;
   const zerar = (c) => { if (c && c.width !== undefined) { c.width = 0; c.height = 0; } };
-  for (const m of [d.ladrilhos, d.ladrilhosFixos, d.atlasPorZoom, d.pisosDosLadrilhos]) if (m) { for (const t of m.values()) zerar(t.canvas); m.clear(); }
+  for (const m of [d.ladrilhos, d.ladrilhosFixos, d.atlasPorZoom]) if (m) { for (const t of m.values()) zerar(t.canvas); m.clear(); }
   for (const l of [d.telasLivres, d.telasSaindo]) if (l) { for (const c of l) zerar(c); l.length = 0; }
   for (const camada of [d.sombraDaPlataforma, d.sombrasDoPiso, d.sombraDeContato, d.atlas]) if (camada) zerar(camada.canvas);
-  if (d.sombraDaPlataforma?.mascara) zerar(d.sombraDaPlataforma.mascara);
   if (d.fotos) { for (const f of d.fotos.values()) zerar(f && f.canvas); d.fotos.clear(); }
-  if (d.topos) {
-    for (const topo of d.topos.values()) { if (topo.close) topo.close(); else zerar(topo); }
-    d.topos.clear();
-  }
+  if (d.topos) { for (const c of d.topos.values()) zerar(c); d.topos.clear(); }
 }
 // o raio DESENHADO neste quadro e a altura do centro da bolinha (nas corridas, RAIO;
 // no BATTLE ROYALE a bolinha é maior — pista.tamanhoDaBolinha — e tem um mínimo de longe)
@@ -889,9 +839,9 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   }
   // O cenário (o chão da sala, lá embaixo)
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  // A composição acelerada depende dos quadros anteriores. Com o Worker,
-  // limpe a superfície ao iniciar a cena. Depois, inclusive durante a queda
-  // de blocos, o fundo opaco cobre o quadro anterior como no desenho da página.
+  // No 3D com Worker, começar a cena com a superfície limpa evita diferenças
+  // de tom em pixels do canhão e da parede durante a queda de blocos na RTX.
+  // A composição acelerada desses quadros depende dos anteriores.
   if (d.limparSuperficie && sim.passos === 0) ctx.clearRect(0, 0, w, h);
   // (a cor média da textura: perto a textura cobre tudo; de longe é o chão liso)
   ctx.fillStyle = css(d.corDoCenario || p.terreno); ctx.fillRect(0, 0, w, h);
@@ -916,13 +866,11 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       if (manchas) manchas.setTransform(new DOMMatrix().rotateSelf(0, 0, GIRO_DAS_MANCHAS));
       d.padroesDoChao = { ctx, base: d.arte && d.arte.chao ? padraoDaArte(ctx, d.arte.chao) : ctx.createPattern(d.texturaDoCenario, "repeat"), manchas };
     }
-    const m = d.rasterDeCobertura ? 2 : 600, ox = d.rasterDeCobertura ? cx : 0, oy = d.rasterDeCobertura ? cy : 0;
-    const cw = vis.x2 - vis.x1 + m * 2, ch = vis.y2 - vis.y1 + m * 2;
     ctx.fillStyle = d.arte && d.arte.chao ? padraoDaArte(ctx, d.arte.chao) : d.padroesDoChao.base;
-    ctx.fillRect(vis.x1 - ox - m, vis.y1 - oy - m, cw, ch);
+    ctx.fillRect(vis.x1 - 600, vis.y1 - 600, vis.x2 - vis.x1 + 1200, vis.y2 - vis.y1 + 1200);
     if (d.padroesDoChao.manchas) {
       ctx.fillStyle = d.padroesDoChao.manchas;
-      ctx.fillRect(vis.x1 - ox - m, vis.y1 - oy - m, cw, ch);
+      ctx.fillRect(vis.x1 - 600, vis.y1 - 600, vis.x2 - vis.x1 + 1200, vis.y2 - vis.y1 + 1200);
     }
     ctx.restore();
   }
@@ -958,11 +906,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     if (tremorDoQuadro) for (const t of pista.turbos) if (tremorDoQuadro.has(t.bloco) && !(caidos && caidos.has(t.bloco))) comTremor(ctx, t.bloco, () => desenharTurbos(ctx, [t], agora, vis, d));
   }
   for (const c of pista.canhoes || []) {
-    if (caidos?.has(c.bloco)) continue;
-    const L = c.velocidade * 30 * c.duracao;
-    if (rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400)) desenharPouso(d, ctx, c);
-    else if (!d.rasterDeCobertura) desenharPouso(d, pincelCego(ctx), c);
-  }
+    if (caidos && caidos.has(c.bloco)) continue; const L = c.velocidade * 30 * c.duracao; desenharPouso(d, rec.perto(c.de[0] + c.dir[0] * L, c.de[1] + c.dir[1] * L, 400) ? ctx : pincelCego(ctx), c); }
   // PORTAL: o lado de trás do portão azul e a sombra do rosa (embaixo das bolinhas)
   if (pista.portais && pista.portais.length) desenharPortais(ctx, d, alto, agora, vis, "atras", caidos, queda, cam.zoom);
   if (antesDasBolinhas) { ctx.save(); antesDasBolinhas(ctx); ctx.restore(); }
@@ -1058,7 +1002,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     else ctx.drawImage(sc.canvas, x + sc.x0 * esc, y + sc.y0 * esc, sc.w * esc, sc.h * esc);
   }
   const pulso = 0.6 + 0.4 * Math.sin(agora / 250), [bx, by] = alto(alturaDoQuadro);
-  const atlas = d.direto ? null : atlasDasBolinhas(d, z * cresce, vivas, fracao, v.giro);
+  const atlas = d.direto ? null : atlasDasBolinhas(d, z * cresce);
   // FUNIL 3D: quem acabou de chegar no buraco afunda nele e some
   for (const b of caindoNoBuraco) {
     const f = b.tubo.funil, t = Math.min(1, (sim.passos + fracao - b.tubo.inicio) / 16), [hx, hy] = alto(-14 * t);
@@ -1094,10 +1038,15 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
       ctx.globalAlpha = 1;
     }
     ctx.globalAlpha = volta;
-    const a = anguloDaBolinha(b, fracao, v.giro);
+    let a = 0;
+    if (v.giro === "motor") {
+      let dg = b.g - b.ag;
+      if (dg > Math.PI) dg -= 2 * Math.PI; else if (dg < -Math.PI) dg += 2 * Math.PI;
+      a = b.ag + dg * fracao;
+    }
     if (atlas) {
       // a skin já girada com a luz por cima (a mesma composição de antes)
-      const f = quadroDaBolinha(a), skin = atlas.linha[b.skin] ?? 0;
+      const f = ((Math.round((a / (2 * Math.PI)) * GIROS) % GIROS) + GIROS) % GIROS, skin = atlas.linha[b.skin] ?? 0;
       ctx.drawImage(atlas.canvas, (f % atlas.colunas) * atlas.s, (skin * atlas.linhas + Math.floor(f / atlas.colunas)) * atlas.s, atlas.s, atlas.s,
                     x - atlas.meio * tam, y - atlas.meio * tam, atlas.lado * tam, atlas.lado * tam);
       continue;
@@ -1118,24 +1067,22 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   if (!pula.has("bolinhas") && sim.mortes && sim.mortes.length) desenharMortes(ctx, sim, bx, by, v.giro === "motor", vis, fracao);
   // (o topo das paredes e das pedras não é mais desenhado aqui: vai nos
   // ladrilhos, ver desenharTopoDasParedes; o topo dos pinos continua aqui)
-  const [qx, qy] = alto(v.poste), folgaDoPoste = 2 / z;
-  if ((caidos || tremorDoQuadro) && !d.blocoDoPino) {
-    d.blocoDoPino = new Map((pista.postes || []).map((q, i) => [q, pista.blocoDoPoste?.[i]]));
-  }
-  for (const q of rec.postes) {
-    const [x, y, r] = q, bl = d.blocoDoPino?.get(q);
-    let alfa = 1;
-    if (caidos?.has(bl)) {
-      alfa = 1 - (queda.agora - (queda.hora.get(bl) ?? -99)) / FADE_DO_BLOCO;
-      if (alfa <= 0) continue;
+  const [qx, qy] = alto(v.poste);
+  if (caidos || tremorDoQuadro) {   // (QUEDA DE BLOCOS: os pinos tremem, somem no fade e saem com o bloco)
+    if (!d.blocoDoPino) d.blocoDoPino = new Map((pista.postes || []).map((q, i) => [q, pista.blocoDoPoste ? pista.blocoDoPoste[i] : undefined]));
+    for (const q of rec.postes) {
+      const [x, y, r] = q, bl = d.blocoDoPino.get(q), t = topoDoPoste(d, r);
+      let alfa = 1, dx = 0, dy = 0;
+      if (caidos && caidos.has(bl)) { alfa = 1 - (queda.agora - (queda.hora.get(bl) ?? -99)) / FADE_DO_BLOCO; if (alfa <= 0) continue; }
+      const tr = tremorDoQuadro && tremorDoQuadro.get(bl);
+      if (tr) [dx, dy] = tr;
+      if (alfa < 1) ctx.globalAlpha = alfa;
+      ctx.drawImage(t, x + qx + dx - r - 1, y + qy + dy - r - 1, (r + 1) * 2, (r + 1) * 2);
+      ctx.globalAlpha = 1;
     }
-    const tr = tremorDoQuadro?.get(bl);
-    const cx = x + qx + (tr?.[0] ?? 0), cy = y + qy + (tr?.[1] ?? 0), f = r + 1 + folgaDoPoste;
-    if (cx + f < vis.x1 || cx - f > vis.x2 || cy + f < vis.y1 || cy - f > vis.y2) continue;
-    const xp = cx - r - 1, yp = cy - r - 1, lado = (r + 1) * 2;
-    if (alfa < 1) ctx.globalAlpha = alfa;
-    ctx.drawImage(topoDoPoste(d, r), xp, yp, lado, lado);
-    if (caidos || tremorDoQuadro) ctx.globalAlpha = 1;
+  } else for (const [x, y, r] of rec.postes) {
+    const t = topoDoPoste(d, r);
+    ctx.drawImage(t, x + qx - r - 1, y + qy - r - 1, (r + 1) * 2, (r + 1) * 2);
   }
   rotores.forEach((r, i) => { if (!r.caiu) comTremor(ctxDoRotor[i], r.bloco, () => desenharRotor(ctxDoRotor[i], r, d, fracao, alto, "topo")); });
   desenharBumpers(ctx, pista, sim, d, alto, agoraNaFisica, vis, "topo");
@@ -1165,8 +1112,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     let disparo = Infinity;
     // (o clarão é só do canhão que atirou: antes todos piscavam juntos — visto pelo usuário, 30/11)
     for (const [b] of voando) if (b.voo.canhao === c) disparo = Math.min(disparo, sim.passos + fracao - b.voo.inicio);
-    const naTela = rec.perto(c.de[0], c.de[1], 500);
-    const pincel = !naTela && !d.rasterDeCobertura ? pincelCego(ctx) : ctx;
+    const pincel = rec.perto(c.de[0], c.de[1], 500) ? ctx : pincelCego(ctx);
     // (QUEDA DE BLOCOS: treme com o bloco; caído, some em FADE_DO_CANHAO s)
     let sumindo = 1;
     if (caidos && caidos.has(c.bloco)) {
@@ -1180,14 +1126,10 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     // (a bolinha dele que ainda não saiu para o lado da câmera fica atrás do
     // corpo: de costas = todas, pois vão para longe; de frente = só as que
     // ainda estão dentro do cano, antes da boca)
-    const orientacao = c.dir[0] * lx + c.dir[1] * ly;
-    const deCostas = orientacao < 0;
+    const deCostas = c.dir[0] * lx + c.dir[1] * ly < 0;
     const boca = c.de[0] * lx + c.de[1] * ly, fundo = (c.de[0] - c.dir[0] * 200) * lx + (c.de[1] - c.dir[1] * 200) * ly;
     const limite = Math.max(boca, fundo);
     for (const v of voando) if (v[0].voo.canhao === c && v[1] * lx + v[2] * ly <= limite) { desenharVoando(...v); jaDesenhadas.add(v[0]); }
-    // As bolinhas ainda usam a transformação do canhão. O corpo fora
-    // da tela não precisa ajustar o pincel, pois o restore já encerra o grupo.
-    if (!naTela) { pincel.restore(); continue; }
     // (as bolinhas da esteira que estão ENTRANDO: o canhão as desenha de novo
     // dentro da abertura — pedido do usuário, 30/11: pareciam passar por baixo)
     const dentro = (g, ok) => {
@@ -1245,8 +1187,8 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
   // CHOQUE NO AR: um clarão rápido onde as duas bateram
   if (sim.choques) for (let k = sim.choques.length - 1; k >= 0; k--) {
     const q = sim.choques[k], t = (sim.passos + fracao - q.passo) / 60;
-    if (t > DURACAO_DO_CLARAO_DO_CHOQUE) break;
-    const [ox, oy] = alto(RAIO + q.h), a = 1 - t / DURACAO_DO_CLARAO_DO_CHOQUE;
+    if (t > 0.35) break;
+    const [ox, oy] = alto(RAIO + q.h), a = 1 - t / 0.35;
     // (menor e bem mais fraco — pedido do usuário, 30/11)
     ctx.globalAlpha = 0.3 * a; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(q.x + ox, q.y + oy, RAIO * (0.9 + t * 2.5), 0, Math.PI * 2); ctx.stroke();
@@ -1571,58 +1513,7 @@ function desenharCanosDosFunis(ctx, d, janela, alto) {
     }
   }
 }
-// (03/12, QUEDA DE BLOCOS: cada ladrilho refeito procurava as peças na
-// pista inteira. As caixas de trechos pulam o que está longe e devolvem os
-// índices na ordem da pista, que também é a ordem das emendas da rampa.)
-function indiceDeCaixas(caixas) {
-  function montar(de, ate) {
-    if (de === ate) return null;
-    const meio = (de + ate) >>> 1;
-    const esquerda = ate - de > 16 ? montar(de, meio) : null;
-    const direita = esquerda ? montar(meio, ate) : null;
-    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
-    const juntar = (q) => {
-      x1 = Math.min(x1, q.x1); y1 = Math.min(y1, q.y1);
-      x2 = Math.max(x2, q.x2); y2 = Math.max(y2, q.y2);
-    };
-    if (esquerda) { juntar(esquerda); juntar(direita); }
-    else for (let i = de; i < ate; i++) juntar(caixas[i]);
-    return { x1, y1, x2, y2, de, ate, esquerda, direita };
-  }
-  const raiz = montar(0, caixas.length);
-  return (janela, folga, fica, blocos) => {
-    const indices = [];
-    const toca = (q) => perto(janela, q.x1, q.y1, q.x2, q.y2, folga);
-    function visitar(no) {
-      if (!no || !toca(no)) return;
-      if (no.esquerda) { visitar(no.esquerda); visitar(no.direita); }
-      else for (let i = no.de; i < no.ate; i++) if (toca(caixas[i]) && fica(blocos, i)) indices.push(i);
-    }
-    visitar(raiz);
-    return indices;
-  };
-}
-function indiceDaPlataforma(d) {
-  const P = d.pista;
-  return d.indiceDaPlataforma ||= {
-    pisos: indiceDeCaixas(d.caixasDosPisos),
-    paredes: indiceDeCaixas(P.paredes.map(([a, b, c, e]) =>
-      ({ x1: Math.min(a, c), y1: Math.min(b, e), x2: Math.max(a, c), y2: Math.max(b, e) }))),
-    obstaculos: indiceDeCaixas(d.caixasDosObstaculos),
-    postes: indiceDeCaixas((P.postes || []).map(([x, y, r]) => ({ x1: x - r, y1: y - r, x2: x + r, y2: y + r }))),
-  };
-}
-const mesmasPecas = (a, b) => a.length === b.length && a.every((p, i) => p === b[i]);
-function caminhoDoPisoDoLadrilho(cache, pisos) {
-  if (!cache) return null;
-  if (!cache.piso || !mesmasPecas(cache.piso.pisos, pisos)) {
-    const caminho = new Path2D();
-    porPisos(caminho, pisos);
-    cache.piso = { pisos, caminho };
-  }
-  return cache.piso.caminho;
-}
-function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDoPiso) {
+function desenharPlataforma(d, ctx, zoom, pula, janela) {
   const { pista, visual: v, paleta: p } = d;
   const vx = -v.lateral, vy = -v.camera, alto = (h2) => [vx * h2, vy * h2];
   const [cx, cy] = alto(-v.plataforma);
@@ -1632,54 +1523,43 @@ function desenharPlataforma(d, ctx, zoom, pula, janela, cacheDoPiso) {
   // (QUEDA DE BLOCOS: o que caiu não entra — sem chão, lateral, paredes, sombra)
   const fora = d.semBlocos && d.semBlocos.size ? d.semBlocos : null, so = d.soBloco;
   const fica = so !== undefined ? (lista, i) => !!lista && lista[i] === so : (lista, i) => !fora || !lista || !fora.has(lista[i]);
-  const filtra = fora || so !== undefined;
-  const indice = janela && indiceDaPlataforma(d);
-  const selecionar = (pecas, blocos, buscar) => indice ? buscar(janela, f, fica, blocos).map(i => pecas[i])
-    : filtra ? pecas.filter((_, i) => fica(blocos, i)) : pecas;
-  const indicesDasParedes = indice ? indice.paredes(janela, f, fica, pista.blocoDaParede) : [];
-  if (!indice) pista.paredes.forEach((_, i) => { if (fica(pista.blocoDaParede, i)) indicesDasParedes.push(i); });
-  const pisos = pista.contornos ? (so !== undefined ? chaoDoBloco(d, so) : chaoDaArena(d, fora)) : selecionar(d.pisos, pista.blocoDoPiso, indice?.pisos);
-  const paredes = indice || filtra ? indicesDasParedes.map(i => pista.paredes[i]) : pista.paredes;
-  const obstaculos = selecionar(pista.obstaculos || [], pista.blocoDoObstaculo, indice?.obstaculos);
-  const postes = selecionar(pista.postes || [], pista.blocoDoPoste, indice?.postes);
-  const caminho = caminhoDoPisoDoLadrilho(cacheDoPiso, pisos);
+  const filtra = janela || fora || so !== undefined;
+  const pisos = pista.contornos ? (so !== undefined ? chaoDoBloco(d, so) : chaoDaArena(d, fora)) : filtra ? d.pisos.filter((_, i) => fica(pista.blocoDoPiso, i) && (!janela || perto(janela, d.caixasDosPisos[i].x1, d.caixasDosPisos[i].y1, d.caixasDosPisos[i].x2, d.caixasDosPisos[i].y2, f))) : d.pisos;
+  const indicesDasParedes = [];
+  pista.paredes.forEach((q, i) => { if (fica(pista.blocoDaParede, i) && (!janela || perto(janela, q[0], q[1], q[2], q[3], f))) indicesDasParedes.push(i); });
+  const paredes = filtra ? indicesDasParedes.map((i) => pista.paredes[i]) : pista.paredes;
+  const obstaculos = filtra ? (pista.obstaculos || []).filter((_, i) => fica(pista.blocoDoObstaculo, i) && (!janela || perto(janela, d.caixasDosObstaculos[i].x1, d.caixasDosObstaculos[i].y1, d.caixasDosObstaculos[i].x2, d.caixasDosObstaculos[i].y2, f))) : pista.obstaculos;
+  const postes = filtra ? (pista.postes || []).filter(([x, y, r], i) => fica(pista.blocoDoPoste, i) && (!janela || perto(janela, x - r, y - r, x + r, y + r, f))) : pista.postes || [];
   // A lateral da plataforma (a espessura, em degradê: mais escura embaixo),
   // um fio de luz na borda e o piso por cima
   if (!pula.has("lateral")) for (let i = 4; i >= 1; i--) {
     ctx.save(); ctx.translate((cx * i) / 4, (cy * i) / 4);
-    encherPiso(ctx, pisos, d.arte.lateral ? padraoDaArte(ctx, arteEscura(d.arte.lateral, 0.12 + i * 0.08)) : css(misturar(p.lateral, p.chao, (4 - i) * 0.07)), caminho);
+    encherPiso(ctx, pisos, d.arte.lateral ? padraoDaArte(ctx, arteEscura(d.arte.lateral, 0.12 + i * 0.08)) : css(misturar(p.lateral, p.chao, (4 - i) * 0.07)));
     ctx.restore();
   }
   if (!pula.has("piso")) {
-    if (!caminho) caminhoDosPisos(ctx, pisos);
-    ctx.strokeStyle = css(misturar(p.chao, BRANCO, 0.22)); ctx.lineWidth = BEIRADA * 2 + 2.5; ctx.lineJoin = "round";
-    if (caminho) ctx.stroke(caminho); else ctx.stroke();
-    encherPiso(ctx, pisos, css(p.chao), caminho);
+    caminhoDosPisos(ctx, pisos);
+    ctx.strokeStyle = css(misturar(p.chao, BRANCO, 0.22)); ctx.lineWidth = BEIRADA * 2 + 2.5; ctx.lineJoin = "round"; ctx.stroke();
+    encherPiso(ctx, pisos, css(p.chao));
   }
   // O material do piso (por cima, no mesmo contorno)
   if (!pula.has("textura")) {
   ctx.save();
-  if (!caminho) caminhoDosPisos(ctx, pisos);
-  ctx.fillStyle = padraoDoPiso(ctx, d);
-  if (caminho) ctx.fill(caminho); else ctx.fill();
-  ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = BEIRADA * 2;
-  if (caminho) ctx.stroke(caminho); else ctx.stroke();
+  caminhoDosPisos(ctx, pisos);
+  ctx.fillStyle = padraoDoPiso(ctx, d); ctx.fill();
+  ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = BEIRADA * 2; ctx.stroke();
   ctx.restore();
   }
   // As sombras no piso
   const sb = d.sombrasDoPiso;
   if (!pula.has("sombras")) {
-    if (fora || so !== undefined) {
-      ctx.save();
-      if (caminho) ctx.clip(caminho);
-      else { caminhoDosPisos(ctx, pisos); ctx.clip(); }
-    }
+    if (fora || so !== undefined) { ctx.save(); caminhoDosPisos(ctx, pisos); ctx.clip(); }
     ctx.drawImage(sb.canvas, sb.x0, sb.y0, sb.w, sb.h);
     if (fora || so !== undefined) ctx.restore();
   }
   if (pista.riscos) desenharRiscos(ctx, pista, p, zoom, pisos, janela);
   // A rampa junto das paredes (o chão escurecendo até a parede)
-  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos, !!cacheDoPiso && d.rasterDeCobertura);
+  if (!pula.has("rampa")) desenharRampa(ctx, pista, indicesDasParedes, pisos);
   // FUNIL 3D: a bacia afundando, o buraco e a boca da saída
   if (pista.funis && pista.funis.length && !pula.has("piso")) desenharFunis(ctx, d, janela, alto);
   // A chegada (no piso)
@@ -1750,25 +1630,6 @@ const LADRILHO = 512, BORDA = 4, MAXIMO_DE_LADRILHOS = 96, NOVOS_POR_QUADRO = 2,
 // zoom mudando menos que isto (log2: 0,02 ≈ 1,4%) a cada ESPERA_DO_ZOOM ms = "parado" (ex.: a pista toda do modo visual)
 const ZOOM_DEVAGAR = 0.02;
 const TELAS_LIVRES = 8;   // (telas de ladrilho guardadas para reaproveitar; ver ladrilho)
-function coberturaDoLadrilho(d, janela, escala) {
-  const { pista, visual: v } = d;
-  if (!d.indiceDaCobertura) {
-    const cx = ([a, b, c, e]) => ({ x1: Math.min(a, c), y1: Math.min(b, e), x2: Math.max(a, c), y2: Math.max(b, e) });
-    const cc = ([x, y, r]) => ({ x1: x - r, y1: y - r, x2: x + r, y2: y + r });
-    const caixas = [...d.caixasDosPisos, ...d.caixasDosObstaculos, ...pista.paredes.map(cx), ...(pista.postes || []).map(cc)];
-    for (const f of pista.funis || []) caixas.push(cc([...f.centro, f.raio]), cc([...f.boca, tamanhoDaBoca(f)]), cx([...f.centro, ...f.boca]));
-    if (pista.chegada) caixas.push(cx(pista.chegada));
-    d.indiceDaCobertura = { caixas, buscar: indiceDeCaixas(caixas) };
-  }
-  const alt = Math.max(Math.abs(v.plataforma) + 10, Math.abs(v.poste), Math.abs(v.parede)), sb = d.sombrasDoPiso;
-  const m = alt * (Math.abs(v.lateral) + Math.abs(v.camera)) + BEIRADA * 2 +
-    Math.max(v.larguraParede || ESPESSURA, RAMPA_VISUAL.faixa, 80) + 4 * Math.max(1 / escala, sb.w / sb.canvas.width, sb.h / sb.canvas.height);
-  const perto = d.indiceDaCobertura.buscar(janela, m, () => true);
-  if (!perto.length) return null;
-  let x2 = -Infinity, y2 = -Infinity;
-  for (const i of perto) { const c = d.indiceDaCobertura.caixas[i]; x2 = Math.max(x2, c.x2); y2 = Math.max(y2, c.y2); }
-  return { x2: x2 + m, y2: y2 + m };
-}
 function ladrilho(d, k, i, j, dpr, fazer) {
   const chave = `${k}|${i}|${j}`, m = d.ladrilhos, fixos = d.ladrilhosFixos;
   // (os GUARDADOS da pista toda — ver guardarPistaToda — nunca saem pelo limite)
@@ -1799,16 +1660,8 @@ function pintarLadrilho(d, k, i, j, dpr) {
   else { c = document.createElement("canvas"); c.width = c.height = LADRILHO + 2 * BORDA; g = c.getContext("2d"); }
   g.setTransform(S, 0, 0, S, BORDA - i * LADRILHO, BORDA - j * LADRILHO);
   const b = BORDA / S;
-  const chave = `${k}|${i}|${j}`;
-  const pisos = d.pisosDosLadrilhos;
-  const cacheDoPiso = pisos.get(chave) || {};
-  pisos.delete(chave); pisos.set(chave, cacheDoPiso);
-  // Guarda o caminho do piso de até 12 ladrilhos por pista.
-  if (pisos.size > 12) pisos.delete(pisos.keys().next().value);
-  const janela = { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b };
-  const cobertura = d.rasterDeCobertura && !d.pista.contornos ? coberturaDoLadrilho(d, janela, S) : undefined;
-  desenharPlataforma(d, g, S / dpr, NADA, janela, cacheDoPiso);
-  return { canvas: c, S, W, i, j, cobertura };
+  desenharPlataforma(d, g, S / dpr, NADA, { x1: i * W - b, y1: j * W - b, x2: (i + 1) * W + b, y2: (j + 1) * W + b });
+  return { canvas: c, S, W, i, j };
 }
 // O CHÃO SEM O ANEL, ADIANTADO (14/12, só na arena): nos segundos em que o anel treme,
 // um pedaço do chão de cada vez já é pintado SEM ele; quando cai, é só trocar (pintar
@@ -1875,10 +1728,8 @@ function pintarCenario(d, ctx, alto, vis) {
   ctx.fillRect(vis.x1 - 100, vis.y1 - 100, vis.x2 - vis.x1 + 200, vis.y2 - vis.y1 + 200);
   if (d.padroesDoChao && d.padroesDoChao.ctx === ctx) {
     ctx.translate(cx, cy);
-    const m = d.rasterDeCobertura ? 2 : 700, ox = d.rasterDeCobertura ? cx : 0, oy = d.rasterDeCobertura ? cy : 0;
-    const cw = vis.x2 - vis.x1 + m * 2, ch = vis.y2 - vis.y1 + m * 2;
-    ctx.fillStyle = d.padroesDoChao.base; ctx.fillRect(vis.x1 - ox - m, vis.y1 - oy - m, cw, ch);
-    if (d.padroesDoChao.manchas) { ctx.fillStyle = d.padroesDoChao.manchas; ctx.fillRect(vis.x1 - ox - m, vis.y1 - oy - m, cw, ch); }
+    ctx.fillStyle = d.padroesDoChao.base; ctx.fillRect(vis.x1 - 700, vis.y1 - 700, vis.x2 - vis.x1 + 1400, vis.y2 - vis.y1 + 1400);
+    if (d.padroesDoChao.manchas) { ctx.fillStyle = d.padroesDoChao.manchas; ctx.fillRect(vis.x1 - 700, vis.y1 - 700, vis.x2 - vis.x1 + 1400, vis.y2 - vis.y1 + 1400); }
   }
   ctx.restore();
 }
@@ -1967,75 +1818,17 @@ function tirarBlocoDoDesenho(d, id, z, dpr, vis, comFoto) {
   else if (sp && P.blocoDoPiso) {
     const g = sp.canvas.getContext("2d"), s = sp.canvas.width / sp.w, L = d.L;
     const ox = L[0] * v.plataforma * 1.1 * v.comprimento + v.lateral * v.plataforma, oy = L[1] * v.plataforma * 1.1 * v.comprimento + v.plataforma * v.camera;
-    const raio = 8 + v.plataforma * 0.35;
-    const desvio = (raio * s).toFixed(2);
-    const filtro = `blur(${desvio}px)`;
-    const doBloco = d.pisos.filter((_, i) => P.blocoDoPiso[i] === id);
     g.save();
-    if (usaRasterDeCobertura(sp.canvas.ownerDocument)) {
-      const margem = Math.ceil((Math.max(BEIRADA, raio * 1.5) + raio * 6) * s) + 2;
-      const x2 = Math.ceil((c.x2 - Math.min(0, v.plataforma * v.lateral) + ox - sp.x0) * s) + margem;
-      const y2 = Math.ceil((c.y2 - Math.min(0, v.plataforma * v.camera) + oy - sp.y0) * s) + margem;
-      // A máscara foi validada até o desvio de 1,53 px na camada.
-      const desvioEmPixels = Number(desvio);
-      const { width, height } = sp.canvas;
-      const larguraOriginal = Math.max(0, x2), alturaOriginal = Math.max(0, y2);
-      const areaOriginal = Math.min(width, larguraOriginal) * Math.min(height, alturaOriginal);
-      // O caminho original é mais barato quando o recorte já é pequeno.
-      if (desvioEmPixels >= 0 && desvioEmPixels <= 1.53 && areaOriginal >= width * height / 10) {
-        const x1 = Math.max(0, Math.floor((c.x1 + ox - sp.x0) * s) - margem);
-        const y1 = Math.max(0, Math.floor((c.y1 + oy - sp.y0) * s) - margem);
-        apagarSombraComMascara(sp, g, doBloco, { x1, y1, x2, y2, s, ox, oy, raio, filtro });
-        g.restore();
-        return;
-      }
-      const recorte = new Path2D();
-      recorte.rect(0, 0, larguraOriginal, alturaOriginal);
-      g.resetTransform();
-      g.clip(recorte);
-    }
     g.setTransform(s, 0, 0, s, -sp.x0 * s, -sp.y0 * s);
     g.globalCompositeOperation = "destination-out";
-    g.filter = filtro;
+    g.filter = `blur(${((8 + v.plataforma * 0.35) * s).toFixed(2)}px)`;
     g.translate(ox, oy);
-    // A borda grossa apaga também o borrado que passa da beirada do chão.
+    // (com uma borda grossa: o borrado da sombra vai além do chão, e apagar só o
+    // chão borrado deixava um resto na beirada)
+    const doBloco = chaoDoBloco(d, id);
     encherPiso(g, doBloco, "#000");
-    caminhoDosPisos(g, doBloco); g.lineJoin = "round"; g.lineWidth = raio * 3; g.strokeStyle = "#000"; g.stroke();
+    caminhoDosPisos(g, doBloco); g.lineJoin = "round"; g.lineWidth = (8 + v.plataforma * 0.35) * 3; g.strokeStyle = "#000"; g.stroke();
     g.restore();
-  }
-}
-
-function apagarSombraComMascara(sp, g, pisos, { x1, y1, x2, y2, s, ox, oy, raio, filtro }) {
-  const { width, height } = sp.canvas;
-  const largura = Math.min(x2, width) - x1, altura = Math.min(y2, height) - y1;
-  if (largura <= 0 || altura <= 0) return;
-  const mascara = sp.mascara ??= camadaBranca(null, width, height);
-  const m = mascara.getContext("2d");
-  // A máscara rasteriza a geometria com a origem do canvas inteiro.
-  // O recorte pequeno entra depois, no borrado da cópia em pixels inteiros.
-  const recorteOriginal = new Path2D();
-  recorteOriginal.rect(0, 0, x2, y2);
-  const recorteLocal = new Path2D();
-  recorteLocal.rect(x1, y1, largura, altura);
-  g.resetTransform();
-  g.clip(recorteLocal);
-  g.globalCompositeOperation = "destination-out";
-  g.filter = filtro;
-  g.imageSmoothingEnabled = false;
-  for (const larguraDoTraco of [0, BEIRADA * 2, raio * 3]) {
-    m.save();
-    m.clearRect(0, 0, width, height);
-    m.clip(recorteOriginal);
-    m.setTransform(s, 0, 0, s, -sp.x0 * s, -sp.y0 * s);
-    m.translate(ox, oy);
-    caminhoDosPisos(m, pisos);
-    if (larguraDoTraco) {
-      m.lineJoin = m.lineCap = "round";
-      m.lineWidth = larguraDoTraco;
-      m.stroke();
-    } else m.fill();
-    m.restore();
-    g.drawImage(mascara, x1, y1, largura, altura, x1, y1, largura, altura);
   }
 }
 // a bolinha caiu porque o chão dela sumiu (QUEDA DE BLOCOS)? então cai por baixo de tudo
@@ -2203,23 +1996,10 @@ function desenharQuedaDosBlocos(d, ctx, z, dpr, vis, sim, alto, fracao, queda, z
     ctx.restore();
   }
 }
-function copiarLadrilho(ctx, t, z, dpr) {
-  const c = t.cobertura;
-  if (c === null) return;
+function copiarLadrilho(ctx, t, z) {
   // passa 1 px da tela de cada lado (a borda tem o desenho de verdade): sem fresta entre ladrilhos
   const e = Math.min(BORDA, t.S / z), u = e / t.S;
-  let recortou = false;
-  if (c && dpr === 1 && (c.x2 < (t.i + 1) * t.W || c.y2 < (t.j + 1) * t.W)) {
-    const M = ctx.getTransform();
-    if (M.a > 0 && M.d > 0 && M.b === 0 && M.c === 0) {
-      const path = new Path2D();
-      path.rect(0, 0, Math.max(0, Math.ceil(c.x2 * M.a + M.e) + 2), Math.max(0, Math.ceil(c.y2 * M.d + M.f) + 2));
-      ctx.save(); ctx.resetTransform(); ctx.clip(path); ctx.setTransform(M);
-      recortou = true;
-    }
-  }
   ctx.drawImage(t.canvas, BORDA - e, BORDA - e, LADRILHO + 2 * e, LADRILHO + 2 * e, t.i * t.W - u, t.j * t.W - u, t.W + 2 * u, t.W + 2 * u);
-  if (recortou) ctx.restore();
 }
 // A PISTA TODA GUARDADA (03/12, pedido do usuário: no modo M, a troca para a
 // cena da pista toda travava 100–220 ms a cada ~17 s numa pista de 199 blocos —
@@ -2344,10 +2124,10 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
     // tudo, mas o novo é TRANSPARENTE onde o bloco caiu — com o zoom mexendo, o
     // bloco caído aparecia pelo buraco até o ladrilho ser refeito. O que falta já
     // está sempre coberto pelos novos, então os velhos não aparecem mais)
-    for (const t of [...porBaixo.values()].sort((a, b) => a.S - b.S)) copiarLadrilho(ctx, t, z, dpr);
-    for (const t of porCima.values()) copiarLadrilho(ctx, t, z, dpr);
+    for (const t of [...porBaixo.values()].sort((a, b) => a.S - b.S)) copiarLadrilho(ctx, t, z);
+    for (const t of porCima.values()) copiarLadrilho(ctx, t, z);
   }
-  for (const t of prontos) copiarLadrilho(ctx, t, z, dpr);
+  for (const t of prontos) copiarLadrilho(ctx, t, z);
   // adianta os vizinhos
   if (novos > 0 && !faltou && !mexendo) {
     const [r1, r2, s1, s2] = faixa(k, 1);
@@ -2379,76 +2159,6 @@ function desenharLadrilhos(d, ctx, z, dpr, vis) {
 // Refeito quando o tamanho na tela muda ou uma imagem de skin chega. Muito
 // de perto (bolinha com mais de 48 px), volta ao jeito direto.
 const GIROS = 128, SKINS_DO_ATLAS = [1, 2, 3, 4, 5], LIMITE_DE_ATLAS = 2;
-const COLUNAS_DO_ATLAS = 16, LINHAS_DA_SKIN = GIROS / COLUNAS_DO_ATLAS;
-const LINHAS_DO_ATLAS = LINHAS_DA_SKIN * SKINS_DO_ATLAS.length;
-function anguloDaBolinha(b, fracao, giro) {
-  if (giro !== "motor") return 0;
-  let dg = b.g - b.ag;
-  if (dg > Math.PI) dg -= 2 * Math.PI; else if (dg < -Math.PI) dg += 2 * Math.PI;
-  return b.ag + dg * fracao;
-}
-const quadroDaBolinha = a => ((Math.round((a / (2 * Math.PI)) * GIROS) % GIROS) + GIROS) % GIROS;
-function registrarCelulasDoAtlas(atlas, vivas, fracao, giro) {
-  const parcial = atlas.parcial;
-  let novas = 0;
-  for (const [b] of vivas) {
-    const n = atlas.linha[b.skin] ?? 0;
-    const i = n * GIROS + quadroDaBolinha(anguloDaBolinha(b, fracao, giro));
-    if (parcial.pedidas[i]) continue;
-    parcial.pedidas[i] = 1;
-    novas++;
-  }
-  parcial.total += novas;
-  return novas;
-}
-function celulasParaRasterizar(atlas) {
-  const { s, raio, parcial } = atlas;
-  const { pedidas, total, rasterizadas } = parcial;
-  // O quadrado girado alcança até r√2 do centro. A folga de quatro
-  // pixels cobre as bordas do raster e a amostragem na cópia para a tela.
-  const vizinhas = Math.floor((raio * Math.SQRT2 + 4 + s / 2) / s);
-  const lado = 2 * vizinhas + 1;
-  if (total * lado * lado >= pedidas.length / 2) return null;
-  const pintar = new Uint8Array(pedidas.length);
-  for (let i = 0; i < pedidas.length; i++) {
-    if (!pedidas[i]) continue;
-    const x = i % COLUNAS_DO_ATLAS, y = Math.floor(i / COLUNAS_DO_ATLAS);
-    const esquerda = Math.max(0, x - vizinhas), direita = Math.min(COLUNAS_DO_ATLAS, x + vizinhas + 1);
-    for (let j = Math.max(0, y - vizinhas); j <= Math.min(LINHAS_DO_ATLAS - 1, y + vizinhas); j++) {
-      pintar.fill(1, j * COLUNAS_DO_ATLAS + esquerda, j * COLUNAS_DO_ATLAS + direita);
-    }
-  }
-  // Limita o trabalho duplicado se muitas células novas chegarem no mesmo zoom.
-  const quantidade = pintar.reduce((soma, celula) => soma + celula, 0);
-  if (rasterizadas + quantidade > pedidas.length / 4) return null;
-  parcial.rasterizadas += quantidade;
-  return pintar;
-}
-function pintarAtlas(atlas, adesivos) {
-  const { canvas: c, s, colunas, linhas, raio: r } = atlas;
-  const g = c.getContext("2d");
-  const celulas = atlas.parcial && celulasParaRasterizar(atlas);
-  if (!celulas) atlas.parcial = null;
-  g.imageSmoothingQuality = "high";
-  adesivos.forEach((adesivo, n) => {
-    for (let f = 0; f < GIROS; f++) {
-      if (celulas && !celulas[n * GIROS + f]) continue;
-      const cx = (f % colunas) * s + s / 2, cy = (n * linhas + Math.floor(f / colunas)) * s + s / 2;
-      g.setTransform(1, 0, 0, 1, cx, cy); g.rotate((f / GIROS) * Math.PI * 2);
-      g.drawImage(adesivo, -r, -r, r * 2, r * 2);
-      g.setTransform(1, 0, 0, 1, cx, cy);
-      g.drawImage(luzDaBolinha, -r, -r, r * 2, r * 2);
-    }
-  });
-}
-function completarAtlas(atlas, vivas, fracao, giro) {
-  if (atlas.parcial && registrarCelulasDoAtlas(atlas, vivas, fracao, giro)) {
-    // Cada reconstrução parte da tela vazia, com a mesma ordem de composição.
-    atlas.canvas.width = atlas.canvas.width;
-    pintarAtlas(atlas, atlas.parcial.adesivos);
-  }
-  return atlas;
-}
 function descartarAtlas(guardados, z) {
   const { canvas } = guardados.get(z);
   guardados.delete(z);
@@ -2458,7 +2168,7 @@ function descartarAtlas(guardados, z) {
 // Uma geração invalida os atlas sem prender os desenhos aos adesivos.
 let geracaoDosAtlas = 0;
 function esquecerAtlas() { geracaoDosAtlas++; }
-function atlasDasBolinhas(d, z, vivas, fracao, giro) {
+function atlasDasBolinhas(d, z) {
   const s = Math.ceil(RAIO * 2 * z) + 2;
   if (s > 48) return null;
   const chave = `${s}|${Object.keys(adesivosDeImagem).sort().join(",")}`;
@@ -2467,7 +2177,7 @@ function atlasDasBolinhas(d, z, vivas, fracao, giro) {
     d.atlas = null;
     d.geracaoDoAtlas = geracaoDosAtlas;
   }
-  if (d.atlas && d.atlas.chave === chave) return completarAtlas(d.atlas, vivas, fracao, giro);
+  if (d.atlas && d.atlas.chave === chave) return d.atlas;
   // (02/12) Se volta ao zoom anterior, usa o mesmo atlas. O tamanho
   // arredondado só vale para o atlas ativo: a imagem e a posição usam o z exato.
   const adesivos = SKINS_DO_ATLAS.map(adesivoDaSkin), guardados = d.atlasPorZoom;
@@ -2478,19 +2188,26 @@ function atlasDasBolinhas(d, z, vivas, fracao, giro) {
   const pronto = guardados.get(z);
   if (pronto && pronto.chave === chave) {
     guardados.delete(z); guardados.set(z, pronto);
-    return d.atlas = completarAtlas(pronto, vivas, fracao, giro);
+    return d.atlas = pronto;
   }
-  const colunas = COLUNAS_DO_ATLAS, linhas = LINHAS_DA_SKIN, raio = RAIO * z;
+  const colunas = 16, linhas = GIROS / colunas, r = RAIO * z;
   const c = document.createElement("canvas");
   for (const fonte of [...adesivos, luzDaBolinha, c]) fonte.addEventListener("contextrestored", esquecerAtlas);
   c.width = colunas * s; c.height = linhas * s * adesivos.length;
-  const linha = Object.fromEntries(SKINS_DO_ATLAS.map((skin, n) => [skin, n]));
-  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, raio, lado: s / z, meio: s / z / 2, parcial: null };
-  if (usaRasterDeCobertura(c.ownerDocument)) {
-    d.atlas.parcial = { adesivos, pedidas: new Uint8Array(GIROS * SKINS_DO_ATLAS.length), total: 0, rasterizadas: 0 };
-    registrarCelulasDoAtlas(d.atlas, vivas, fracao, giro);
-  }
-  pintarAtlas(d.atlas, adesivos);
+  const g = c.getContext("2d");
+  g.imageSmoothingQuality = "high";
+  const linha = {};
+  adesivos.forEach((adesivo, n) => {
+    linha[SKINS_DO_ATLAS[n]] = n;
+    for (let f = 0; f < GIROS; f++) {
+      const cx = (f % colunas) * s + s / 2, cy = (n * linhas + Math.floor(f / colunas)) * s + s / 2;
+      g.setTransform(1, 0, 0, 1, cx, cy); g.rotate((f / GIROS) * Math.PI * 2);
+      g.drawImage(adesivo, -r, -r, r * 2, r * 2);
+      g.setTransform(1, 0, 0, 1, cx, cy);
+      g.drawImage(luzDaBolinha, -r, -r, r * 2, r * 2);
+    }
+  });
+  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, lado: s / z, meio: s / z / 2 };
   if (pronto) descartarAtlas(guardados, z);
   guardados.set(z, d.atlas);
   if (guardados.size > LIMITE_DE_ATLAS) descartarAtlas(guardados, guardados.keys().next().value);
@@ -2535,33 +2252,17 @@ const PIXELS_DOS_TURBOS = 16e6;
 // fica o desenho que já tem, esticado; parado, no máximo TURBOS_POR_QUADRO refeitos
 // por quadro; e cada fase da luz só é feita quando aparece)
 const TURBOS_POR_QUADRO = 3;
-function geometriaDoTurbo(d, t) {
-  const geometrias = d.geometriasDosTurbos ||= new WeakMap();
-  let g = geometrias.get(t);
-  if (g) return g;
-  const [x, y] = t.origem, co = Math.cos(t.angulo), si = Math.sin(t.angulo);
-  const L = t.comprimento, W = t.largura, m = L + W;
-  let bx = Infinity, by = Infinity, ex = -Infinity, ey = -Infinity;
-  for (const [u, v] of [[0, -W / 2], [L, -W / 2], [L, W / 2], [0, W / 2]]) {
-    const px = x + co * u - si * v, py = y + si * u + co * v;
-    bx = Math.min(bx, px); by = Math.min(by, py);
-    ex = Math.max(ex, px); ey = Math.max(ey, py);
-  }
-  const caixa = { x1: x - m - 60, y1: y - m - 60, x2: x + m + 60, y2: y + m + 60 };
-  g = { bx: bx - 4, by: by - 4, ex: ex + 4, ey: ey + 4,
-    pisos: d.pisos.filter((_, i) => {
-      const p = d.caixasDosPisos[i];
-      return perto(caixa, p.x1, p.y1, p.x2, p.y2);
-    }),
-    paredes: (d.pista.paredes || []).filter(([x1, y1, x2, y2]) => perto(caixa, x1, y1, x2, y2)) };
-  geometrias.set(t, g);
-  return g;
-}
 function turboNoChao(ctx, t, agora, d) {
   const T = ctx.getTransform();
   if (Math.abs(T.b) > 1e-6 || Math.abs(T.c) > 1e-6 || !(T.a > 0)) return false;   // (a câmera não gira; se girar, o desenho antigo)
   // a caixa do turbo (o retângulo girado), com uma folga para a sombra da rampa
-  const { bx, by, ex, ey, pisos, paredes } = geometriaDoTurbo(d, t);
+  const [x, y] = t.origem, co = Math.cos(t.angulo), si = Math.sin(t.angulo), L = t.comprimento, Wt = t.largura, F = 4;
+  let bx = Infinity, by = Infinity, ex = -Infinity, ey = -Infinity;
+  for (const [u, v] of [[0, -Wt / 2], [L, -Wt / 2], [L, Wt / 2], [0, Wt / 2]]) {
+    const px = x + co * u - si * v, py = y + si * u + co * v;
+    bx = Math.min(bx, px); by = Math.min(by, py); ex = Math.max(ex, px); ey = Math.max(ey, py);
+  }
+  bx -= F; by -= F; ex += F; ey += F;
   const kz = Math.round(Math.log(T.a) / Math.log(DEGRAU_DO_ZOOM_DO_TURBO));
   const esc = Math.min(Math.pow(DEGRAU_DO_ZOOM_DO_TURBO, kz), MAIOR_TELA_DO_TURBO / Math.max(ex - bx, ey - by));
   const Wc = Math.max(1, Math.ceil((ex - bx) * esc)), Hc = Math.max(1, Math.ceil((ey - by) * esc));
@@ -2588,33 +2289,35 @@ function turboNoChao(ctx, t, agora, d) {
     const c = document.createElement("canvas"); c.width = e.Wc; c.height = e.Hc;
     const g = c.getContext("2d");
     g.setTransform(e.esc, 0, 0, e.esc, -e.bx * e.esc, -e.by * e.esc);
-    pintarTurboNoChao(g, t, d, f, pisos, paredes);
+    pintarTurboNoChao(g, t, d, f);
     e.fases[f] = c;
   }
   ctx.drawImage(e.fases[f], e.bx, e.by, e.Wc / e.esc, e.Hc / e.esc);
   return true;
 }
 // (o desenho do turbo no chão, numa tela já com a transformação do mundo)
-function pintarTurboNoChao(g, t, d, fase, pisos, paredes) {
+function pintarTurboNoChao(g, t, d, fase) {
+  const [x, y] = t.origem, m = t.comprimento + t.largura;
+  const caixa = { x1: x - m - 60, y1: y - m - 60, x2: x + m + 60, y2: y + m + 60 };
   // 1) o turbo, recortado pelo chão
   g.save();
-  caminhoDosPisos(g, pisos);
+  caminhoDosPisos(g, d.pisos.filter((_, i) => perto(caixa, d.caixasDosPisos[i].x1, d.caixasDosPisos[i].y1, d.caixasDosPisos[i].x2, d.caixasDosPisos[i].y2)));
   g.clip();
   desenharUmTurbo(g, t, 0, fase, d.arte);
   g.restore();
+  const paredes = (d.pista.paredes || []).filter(([a1, b1, a2, b2]) => perto(caixa, a1, b1, a2, b2));
   if (paredes.length) {
     g.lineCap = "round"; g.lineJoin = "round";
-    caminhoDasParedes(g, paredes);
     // 2) a sombra da rampa por cima (só onde já tem turbo: "source-atop")
     g.globalCompositeOperation = "source-atop";
     for (const tr of TRACOS_DA_RAMPA) {
       const escuro = 1 - (tr.cor[0] + tr.cor[1] + tr.cor[2]) / 765;
       if (escuro <= 0.002) continue;
-      g.lineWidth = tr.largura; g.strokeStyle = `rgba(0, 0, 0, ${escuro.toFixed(3)})`; g.stroke();
+      caminhoDasParedes(g, paredes); g.lineWidth = tr.largura; g.strokeStyle = `rgba(0, 0, 0, ${escuro.toFixed(3)})`; g.stroke();
     }
     // 3) as paredes apagadas (o turbo não sobe nelas)
     g.globalCompositeOperation = "destination-out";
-    g.lineWidth = (d.visual.larguraParede || 18) + 1; g.strokeStyle = "#000"; g.stroke();
+    caminhoDasParedes(g, paredes); g.lineWidth = (d.visual.larguraParede || 18) + 1; g.strokeStyle = "#000"; g.stroke();
     g.globalCompositeOperation = "source-over";
   }
 }
@@ -2916,7 +2619,7 @@ function desenharPedacos(ctx, sim, fracao, agora, alto, vis, d) {
 // ROLETA: o rotor no giro da física (interpolado entre os passos). "lado":
 // a espessura das pás (embaixo das bolinhas); "topo": a face de cima
 function desenharRotor(ctx, r, d, fracao, alto, parte) {
-  const p = d.paleta, a0 = (r.anterior ?? 0) + ((r.angulo ?? 0) - (r.anterior ?? 0)) * fracao;
+  const p = d.paleta, v = d.visual, a0 = (r.anterior ?? 0) + ((r.angulo ?? 0) - (r.anterior ?? 0)) * fracao;
   const pecas = (ox, oy) => {
     ctx.beginPath();
     for (let j = 0; j < r.pas; j++) {
@@ -3168,8 +2871,7 @@ function desenharChegadas(ctx, sim, bx, by, gira, fracao) {
 // desenharam algo com os blocos, e o meio não aparecia). Até 02/12, pista longa
 // mostrava só o COMEÇO, uma barra "/" e o FINAL (28/11); saiu: a inteira é até
 // mais leve (desenha uma vez, a cortada desenhava duas).
-const MINIATURAS = new Map();
-let idsDasMiniaturas = new WeakMap();
+const MINIATURAS = new Map(), IDS_DAS_MINIATURAS = new WeakMap();
 const LIMITE_DE_MINIATURAS = 64, LIMITE_DE_PIXELS_DAS_MINIATURAS = 4_000_000;
 const MINIMO_DE_SEGMENTOS_PARA_CACHE = 1_000;
 let proximaMiniatura = 0, pixelsDasMiniaturas = 0;
@@ -3183,14 +2885,12 @@ export function desenharPistaPequena(g, p, w, h, margem, definicao = null) {
   }
   let id = definicao;
   if (typeof definicao === "object") {
-    if (!idsDasMiniaturas.has(definicao)) idsDasMiniaturas.set(definicao, ++proximaMiniatura);
-    id = idsDasMiniaturas.get(definicao);
+    if (!IDS_DAS_MINIATURAS.has(definicao)) IDS_DAS_MINIATURAS.set(definicao, ++proximaMiniatura);
+    id = IDS_DAS_MINIATURAS.get(definicao);
   }
   // A mesma definição pode ter outra caixa conforme o número de bolinhas na largada.
   const { x1, y1, x2, y2 } = p.caixa;
-  // A definição dos cartões já é JSON. O comprimento separa seu conteúdo da chave curta.
-  const prefixo = typeof id === "string" ? `s${id.length}:${id}` : `i${id}`;
-  const chave = prefixo + JSON.stringify([p.jogo, p.tema || "classico", x1, y1, x2, y2, w, h, margem]);
+  const chave = JSON.stringify([id, p.jogo, p.tema || "classico", x1, y1, x2, y2, w, h, margem]);
   const pronta = MINIATURAS.get(chave);
   if (pronta) {
     MINIATURAS.delete(chave); MINIATURAS.set(chave, pronta);
@@ -3228,10 +2928,9 @@ function pintarPistaPequena(g, p, w, h, margem) {
 // corredor, com as ondas (segundos: elas andam; sem: paradas) e a borda.
 // acesa = o rosa que vai receber outro (arrastando um rosa por cima dele)
 export function desenharPortaisSimples(g, p, z, segundos = null, acesa = null, comSeta = true) {
-  if (p.portais) for (const o of p.portais) portal(o, COR_DO_PORTAL.azul, false);
-  else if (p.portal) portal(p.portal, COR_DO_PORTAL.azul, false);   // (miniatura da biblioteca)
-  if (p.saidasDePortal) for (const o of p.saidasDePortal) portal(o, COR_DO_PORTAL.rosa, true);
-  function portal(o, cor, sai) {
+  const lista = [...(p.portais || (p.portal ? [p.portal] : [])).map((o) => [o, COR_DO_PORTAL.azul, false]),   // (p.portal: a miniatura da biblioteca, um bloco só)
+                  ...(p.saidasDePortal || []).map((o) => [o, COR_DO_PORTAL.rosa, true])];
+  for (const [o, cor, sai] of lista) {
     // (02/12, pedido do usuário: o azul é um MEIO-CÍRCULO — virado para quem
     // chega, a reta dele no portão — e o rosa um CÍRCULO inteiro)
     const [ux, uy] = o.dir, b = o.W / 2, a = sai ? b : Math.min(b, PORTAL.antes - 4), t = segundos === null ? 0.3 : segundos;
@@ -3297,24 +2996,34 @@ function areaDoPiso(q) {
   for (let i = 0, j = q.length - 1; i < q.length; j = i++) a += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]);
   return a;
 }
-// o desenho da miniatura com a escala z já posta em g
-function desenharMiniatura(g, p, paleta, z) {
-  g.fillStyle = css(paleta.chao); g.strokeStyle = css(paleta.chao); g.lineWidth = 24; g.lineJoin = "round";
-  g.beginPath();
+const caminhosDasMiniaturas = new WeakMap();
+function caminhosDaMiniatura(p) {
+  const pisos = p.pisos;
+  let c = caminhosDasMiniaturas.get(pisos);
+  if (c && c.paredes === p.paredes) return c;
+  const chao = new Path2D();
   // (09/12: todos os pisos no MESMO sentido, como no desenho grande — pistas
   // POR DENTRO de outras: dois pisos de sentidos opostos se anulavam no
   // preenchimento e a thumbnail ficava com buracos/faixas sem chão)
-  for (const piso of p.pisos) {
+  for (const piso of pisos) {
     const q = areaDoPiso(piso) < 0 ? [...piso].reverse() : piso;
-    g.moveTo(...q[0]); for (let i = 1; i < q.length; i++) g.lineTo(...q[i]); g.closePath();
+    chao.moveTo(...q[0]); for (let i = 1; i < q.length; i++) chao.lineTo(...q[i]); chao.closePath();
   }
-  g.fill(); g.stroke();
+  const tracos = new Path2D();
+  for (const [x1, y1, x2, y2] of p.paredes) { tracos.moveTo(x1, y1); tracos.lineTo(x2, y2); }
+  c = { paredes: p.paredes, chao, tracos };
+  caminhosDasMiniaturas.set(pisos, c);
+  return c;
+}
+// o desenho da miniatura com a escala z já posta em g
+function desenharMiniatura(g, p, paleta, z) {
+  const { chao, tracos } = caminhosDaMiniatura(p);
+  g.fillStyle = css(paleta.chao); g.strokeStyle = css(paleta.chao); g.lineWidth = 24; g.lineJoin = "round";
+  g.fill(chao); g.stroke(chao);
   g.fillStyle = "rgba(245, 158, 11, 0.6)";
   for (const t of p.turbos || []) { g.beginPath(); t.poligono.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); g.closePath(); g.fill(); }
   g.strokeStyle = css(paleta.paredeTopo); g.lineWidth = Math.max(10, 2 / z); g.lineCap = "round";
-  g.beginPath();
-  for (const [x1, y1, x2, y2] of p.paredes) { g.moveTo(x1, y1); g.lineTo(x2, y2); }
-  g.stroke();
+  g.stroke(tracos);
   g.fillStyle = css(paleta.posteTopo);
   g.beginPath();
   for (const [x, y, r] of p.postes || []) { g.moveTo(x + r, y); g.arc(x, y, Math.max(r, 1.2 / z), 0, Math.PI * 2); }
@@ -3374,12 +3083,9 @@ let TELA_DO_CANHAO = null;
 // (14/12: a placa de vídeo caiu e o navegador devolveu as telas VAZIAS: os
 // desenhos guardados aqui são refeitos na próxima vez que forem usados)
 export function esquecerDesenhosProntos() {
-  esquecerRasterDeCobertura();
   PADROES_DAS_LISTRAS.clear();
   TELA_DO_CANHAO = camadaDaRampa = camadaDoChao = camadaDasPontas = null;
   TEXTURAS_DO_PISO.clear(); TEXTURAS_DO_TEMA.clear(); TEXTURAS_DO_CENARIO.clear();
-  for (const tela of MINIATURAS.values()) tela.width = tela.height = 0;
-  idsDasMiniaturas = new WeakMap(); proximaMiniatura = 0;
   MINIATURAS.clear(); pixelsDasMiniaturas = 0;
   esquecerAtlas();
 }
@@ -3387,6 +3093,8 @@ let canhoesNaTela = 0;   // (quantos canhões estão perto da tela neste quadro;
 // (01/12: o usuário não viu diferença nenhuma — o 2× desligou SEMPRE; para religar
 // com poucos canhões, ponha aqui a partir de quantos canhões ele desliga, ex.: 2)
 export const CANHAO_SEM_2X = 0;
+// as cores das fatias do canhão por paleta e altura (as mesmas strings, feitas uma vez só)
+const CORES_DO_CANHAO = new WeakMap();
 // onde fica a traseira (a porta) do canhão, ao longo da direção dele (o mesmo XT de desenharCanhao)
 const traseiraDoCanhao = (c) => -200 - ((c.cano || 46) / 2 + 13 + 14) * 0.62;
 function superAmostrar(ctx, c, desenhar) {
@@ -3417,6 +3125,45 @@ function superAmostrar(ctx, c, desenhar) {
   ctx.drawImage(tela, 0, 0, w * F, h * F, x0, y0, w, h); ctx.restore();
   return true;
 }
+// Índice de caixas por trechos da plataforma, só para as paredes.
+// As folhas conservam a ordem da pista, inclusive nas emendas.
+function indiceDaPlataforma(d) {
+  // (refeito se a pista ou a lista de paredes mudar no mesmo desenho)
+  const paredes = d.pista.paredes, feito = d.indiceDaPlataforma;
+  if (feito && feito.paredes === paredes && feito.quantas === paredes.length) return feito;
+  function montar(de, ate) {
+    if (ate - de > 16) {
+      const meio = (de + ate) >>> 1, a = montar(de, meio), b = montar(meio, ate);
+      return { a, b, x1: Math.min(a.x1, b.x1), y1: Math.min(a.y1, b.y1),
+                     x2: Math.max(a.x2, b.x2), y2: Math.max(a.y2, b.y2) };
+    }
+    let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity, folga = 1;
+    for (let i = de; i < ate; i++) {
+      const [x, y, u, v] = paredes[i];
+      x1 = Math.min(x1, x, u); y1 = Math.min(y1, y, v);
+      x2 = Math.max(x2, x, u); y2 = Math.max(y2, y, v);
+      folga = Math.max(folga, Math.abs(u - x), Math.abs(v - y));
+    }
+    // Até em raios quase paralelos (|den| >= 1e-9), com coordenadas até
+    // 65536, o erro na interseção fica abaixo de uma extensão da parede.
+    // Fora desse domínio não descartamos o trecho.
+    if (!(Math.max(-x1, -y1, x2, y2) <= 65536)) folga = Infinity;
+    return { de, ate, x1: x1 - folga, y1: y1 - folga, x2: x2 + folga, y2: y2 + folga };
+  }
+  const raiz = montar(0, paredes.length);
+  const consultar = (x, y, alcance) => {
+    const lista = [];
+    function visitar(no) {
+      if (no.x2 < x - alcance || no.x1 > x + alcance || no.y2 < y - alcance || no.y1 > y + alcance) return;
+      if (no.a) { visitar(no.a); visitar(no.b); }
+      else for (let i = no.de; i < no.ate; i++) lista.push(paredes[i]);
+    }
+    visitar(raiz);
+    return lista;
+  };
+  consultar.paredes = paredes; consultar.quantas = paredes.length;
+  return d.indiceDaPlataforma = consultar;
+}
 function desenharCanhao(ctx, c, d, alto, disparo, parte = null, jaAmostrado = false, dentro = null) {
   if (parte !== "clarao" && !jaAmostrado && superAmostrar(ctx, c, (g) => desenharCanhao(g, c, d, alto, disparo, "corpo", true, dentro))) {
     if (parte !== "corpo") desenharCanhao(ctx, c, d, alto, disparo, "clarao");
@@ -3434,10 +3181,16 @@ function desenharCanhao(ctx, c, d, alto, disparo, parte = null, jaAmostrado = fa
 
   // até as paredes da pista dos dois lados (medido uma vez por canhão)
   if (!c.ateAsParedes2) {
+    // As três origens ficam a até max(|XT|, |XB|, 4) de c.de por eixo.
+    // Cada raio só aceita distâncias abaixo de 400. Um pixel cobre a soma arredondada.
+    const alcance = Math.max(Math.abs(XT), Math.abs(XB), 4) + 401;
+    const paredes = Math.max(Math.abs(nx), Math.abs(ny)) <= 1 &&
+      Math.max(Math.abs(c.de[0]), Math.abs(c.de[1])) + alcance <= 65536
+      ? indiceDaPlataforma(d)(c.de[0], c.de[1], alcance) : d.pista.paredes;
     const ate = (x) => [1, -1].map((s) => {
       const px = c.de[0] + c.dir[0] * x, py = c.de[1] + c.dir[1] * x, rx = nx * s, ry = ny * s;
       let melhor = 400;
-      for (const [x1, y1, x2, y2] of d.pista.paredes) {
+      for (const [x1, y1, x2, y2] of paredes) {
         const ex = x2 - x1, ey = y2 - y1, den = rx * ey - ry * ex;
         if (Math.abs(den) < 1e-9) continue;
         const tt = ((x1 - px) * ey - (y1 - py) * ex) / den, u2 = ((x1 - px) * ry - (y1 - py) * rx) / den;
@@ -3494,12 +3247,16 @@ function desenharCanhao(ctx, c, d, alto, disparo, parte = null, jaAmostrado = fa
   const alturas = new Set([Hb, HL - CL, HL]);
   for (let h = 0; h <= HL; h += passoH) alturas.add(h);
   if (deFrente) encaixes();
+  let cores = CORES_DO_CANHAO.get(p);
+  if (!cores) CORES_DO_CANHAO.set(p, cores = new Map());
   for (const h of [...alturas].sort((x, y) => x - y)) {
     const [ox, oy] = alto(h);
+    let k = cores.get(h);
+    if (!k) cores.set(h, k = [escuro(0.35 + (h / Hc) * 0.4), metal(h / Hb), css(misturar(misturar(ferroBaixo, ferroAlto, 0.2 + 0.8 * (h / HL)), BRANCO, 0.04))]);
     em(ox, oy, () => {
-      if (h <= Hc) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, 0.3 * h / Hc, 0.6) : escuro(0.35 + (h / Hc) * 0.4); carreta(ctx); ctx.fill(); }
-      if (h <= Hb) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, h / Hb) : metal(h / Hb); traseira(ctx, h); ctx.fill(); }
-      ctx.fillStyle = arteTorre ? arteNaAltura(ctx, arteTorre, h / HL) : css(misturar(misturar(ferroBaixo, ferroAlto, 0.2 + 0.8 * (h / HL)), BRANCO, 0.04)); torre(ctx, h); ctx.fill();
+      if (h <= Hc) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, 0.3 * h / Hc, 0.6) : k[0]; carreta(ctx); ctx.fill(); }
+      if (h <= Hb) { ctx.fillStyle = arteBase ? arteNaAltura(ctx, arteBase, h / Hb) : k[1]; traseira(ctx, h); ctx.fill(); }
+      ctx.fillStyle = arteTorre ? arteNaAltura(ctx, arteTorre, h / HL) : k[2]; torre(ctx, h); ctx.fill();
       if (h === HL - CL) { ctx.strokeStyle = fio(0.25); ctx.lineWidth = 1.6; ctx.stroke(); }
       if (h === HL) { ctx.strokeStyle = fio(0.45); ctx.lineWidth = 1.4; ctx.stroke(); }
     });

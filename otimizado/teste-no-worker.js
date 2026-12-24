@@ -1,24 +1,15 @@
 // TESTE no worker (03/12): remontar a parte da simulação que o desenho lê.
 // O Worker transfere os buffers sem copiar. Cada bolinha continua sendo o mesmo
 // objeto aqui, inclusive a que já cruzou a linha de chegada.
-import { usaRasterDeCobertura } from "./raster.js";
-
-const JANELA_DE_PASSOS = 8, JANELA_ACELERADA = 4;
+const JANELA_DE_PASSOS = 8;
 const PRAZO_DA_RESPOSTA = 20_000;
-const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "saltos", "toquesNoPino"];
+const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "choques"];
 
 function aplicarRetrato(sim, m) {
   if (m.assinaturaDemo) (sim.assinaturasDemo ??= []).push(m.assinaturaDemo);
-  for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos", "totalDeChoques"]) sim[k] = m[k];
-  sim.choques = m.choques;
+  for (const k of ["passos", "tempo", "tempoDaLargada", "largou", "porteira", "pedacos"]) sim[k] = m[k];
   const { numeros, extras, eventos } = m;
   if ("gradeDosPisos" in m) sim.gradeDosPisos = m.gradeDosPisos;
-  if (m.blocosCaidos) {
-    sim.blocosCaidos = m.blocosCaidos;
-    for (const k of ["rotores", "caixas", "bumpers", "botoes", "portas"]) {
-      sim[k].forEach((peca, i) => { peca.caiu = m.pecasCaidas[k][i]; });
-    }
-  }
   if (m.acao === "pronto") {
     const quantas = (numeros.length - 2 * sim.rotores.length - sim.caixas.length - sim.bumpers.length -
       sim.botoes.length - 4 * sim.portas.length) / 7;
@@ -71,10 +62,11 @@ function aplicarRetrato(sim, m) {
   }
 }
 
+// Ao sair do Testar, liberamos o mundo. O Worker fica vivo para reutilizar o Rapier.
 let sessao;
 function abrirSessao() {
   const worker = new Worker(new URL("./teste-worker.js", import.meta.url), { type: "module" });
-  const estado = { worker, rodada: 0, atual: null, pista: null, grade: undefined };
+  const estado = { worker, rodada: 0, atual: null, abertura: null, grade: undefined };
   function falhou(mensagem) {
     worker.terminate();
     if (sessao === estado) sessao = null;
@@ -95,23 +87,7 @@ function abrirSessao() {
   return estado;
 }
 
-export function encerrarPreparoDoTeste() {
-  if (!sessao || sessao.atual) return;
-  sessao.worker.terminate();
-  sessao = null;
-}
-
-export function prepararPistaNoWorker(pista) {
-  const estado = sessao ??= abrirSessao();
-  if (estado.atual || estado.pista === pista) return;
-  try {
-    estado.worker.postMessage({ acao: "preparar", pista });
-    estado.pista = pista;
-    estado.grade = undefined;
-  } catch (erro) { estado.falhou(String(erro)); }
-}
-
-export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) {
+export function abrirMotorDoTeste(pista, opcoes, aoFalhar, abertura = Symbol(), intervaloAssinatura) {
   const estado = sessao ??= abrirSessao();
   const { worker } = estado, rodada = ++estado.rodada;
   const sim = {
@@ -123,7 +99,6 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
     portas: (pista.portas || []).map(() => ({ inicio: null, deslize: 0, anterior: 0 })),
   };
   const fila = new Map();
-  let janela = JANELA_DE_PASSOS;
   let revisao = 0, pedidoAte = 0, abriu = false, fechou = false;
   let faltaPasso, pendente, temporizador;
   let resolver, rejeitar;
@@ -131,7 +106,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
   const motor = {
     sim, pronto, opcoes,
     adiantar() {
-      if (sim.largou) pedir(sim.passos + janela);
+      if (sim.largou) pedir(sim.passos + JANELA_DE_PASSOS);
     },
     avancar() {
       const alvo = sim.passos + 1;
@@ -147,10 +122,7 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
       return new Promise(ok => { faltaPasso = { alvo, ok }; });
     },
     largar() {
-      if (!sim.largou) return mudar("largar");
-    },
-    derrubarBlocos(ids) {
-      if (ids.size) return mudar("corte", [...ids]);
+      if (!sim.largou) return pedirLargada();
     },
     esperarAcao() {
       return pendente?.pronto;
@@ -160,8 +132,8 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
       estado.atual = null;
       encerrar();
       resolver();
-      if (sair) encerrarPreparoDoTeste();
-      else worker.postMessage({ acao: "liberar", rodada });
+      if (sair) { estado.abertura = null; estado.grade = undefined; }
+      worker.postMessage({ acao: "liberar", rodada, sair });
     },
   };
   function limitarEspera(mensagem, prazo = PRAZO_DA_RESPOSTA) {
@@ -182,23 +154,16 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
     pedidoAte = ate;
     worker.postMessage({ acao: "produzir", rodada, revisao, ate });
   }
-  function mudar(acao, ids) {
+  function pedirLargada() {
     if (fechou) return Promise.resolve(false);
-    if (pendente) return pendente.pronto.then(ok => ok && mudar(acao, ids));
+    if (pendente) return pendente.pronto;
     if (faltaPasso) throw new Error("A ação deve ficar entre dois quadros do Testar.");
-    if (acao === "largar") {
-      const emSoftware = typeof document !== "object" || usaRasterDeCobertura(document);
-      janela = emSoftware ? JANELA_DE_PASSOS : JANELA_ACELERADA;
-    }
     fila.clear();
     pedidoAte = sim.passos;
-    const enviados = Object.fromEntries(LISTAS.map(k => [k, sim[k].length]));
     pendente = {};
     pendente.pronto = new Promise(ok => { pendente.ok = ok; });
-    // O Testar não agenda cortes. O Worker passa a salvar marcos no primeiro recuo.
-    worker.postMessage({ acao, rodada, revisao: ++revisao, passo: sim.passos, ids, enviados });
-    limitarEspera(acao === "largar" ? "A física em segundo plano não confirmou a largada."
-      : "A física em segundo plano não confirmou o corte.");
+    worker.postMessage({ acao: "largar", rodada, revisao: ++revisao });
+    limitarEspera("A física em segundo plano não confirmou a largada.");
     return pendente.pronto;
   }
   function receber(m) {
@@ -239,14 +204,15 @@ export function abrirMotorDoTeste(pista, opcoes, aoFalhar, intervaloAssinatura) 
       else rejeitar(new Error(mensagem));
     },
   };
-  // A grade da pista montada é imutável na página. Uma queda recebe outra
-  // grade no retrato da ação e não altera a grade de uma rodada nova.
-  const mudou = estado.pista !== pista;
+  // Só Recomeçar e as trocas de checkpoint na mesma abertura podem reutilizar
+  // a pista e a grade. Ao voltar do editor, até o mesmo objeto pode ter mudado.
+  const mudou = estado.abertura !== abertura;
   try {
+    // Prazo separado para um Worker que nem acusa a chegada de "criar".
     limitarEspera("A física em segundo plano não iniciou a rodada.", 60_000);
     worker.postMessage({ acao: "criar", rodada, ...(mudou && { pista }), opcoes, intervaloAssinatura, enviarGrade: mudou || estado.grade === undefined });
     if (mudou) estado.grade = undefined;
-    estado.pista = pista;
+    estado.abertura = abertura;
   } catch (erro) { estado.falhou(String(erro)); }
   return motor;
 }
