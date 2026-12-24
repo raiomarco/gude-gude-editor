@@ -1,8 +1,8 @@
 # A166 · as mesmas bolinhas em 3D por menos
 
-**Não achei como baixar o custo com a imagem idêntica. Os dois protótipos que mantêm todos os pixels não mostraram ganho; os outros dois mudam a imagem. A recomendação é não mesclar nada e procurar o tempo no passo da física.**
+**Não achei ganho que valha com a imagem idêntica. Os protótipos que mantêm todos os pixels poupam no máximo ~0,1 ms por quadro em CPU 1× e não passam do ruído em 4×; os outros dois mudam a imagem. A recomendação é não mesclar nada e procurar o tempo no passo da física.**
 
-A parte de tempo ficou incompleta: a máquina esteve ocupada por outros agentes. Pela regra do README (seis rodadas) não há decisão formal; o que sustenta a conclusão é a medida pareada, com 2 das 4 repetições previstas em cada velocidade.
+A parte de tempo ficou incompleta: a máquina esteve ocupada por outros agentes. Pela regra do README (seis rodadas) não há decisão formal; o que sustenta a conclusão é a medida pareada, com as 4 repetições previstas em CPU 4× e 3 das 4 em 1×.
 
 ## Onde estão os ms (CPU 4×, 1.000 bolinhas, DPR 1)
 
@@ -53,27 +53,27 @@ Coordenada fracionária: não prototipei. Arredondar desloca a bolinha, então m
 
 Os braços se alternam quadro a quadro na mesma página. SBK é o controle positivo e foi acusado.
 
-CPU 4×: 2 repetições válidas de 7; CPU alheia 15.3 24.7; quadros por braço 26 ou mais
+CPU 4×: 4 repetições válidas de 9; CPU alheia 15.3 24.7 13.4 23.6; quadros por braço 26 ou mais
 | Braço | JS | Raster | Commit | Total | V − braço, por repetição | |V − V2| | Acima do ruído |
 |---|---:|---:|---:|---:|---|---|---:|
-| V | 9,56 | 6,47 | 1,60 | 17,15 | — | 0,82 0,10 |  |
-| V2 | 9,25 | 6,60 | 1,70 | 16,69 | 0,82 0,10 |  |  |
-| BMP | 8,83 | 6,46 | 1,83 | 16,47 | 0,65 0,71 |  | 1/2 |
-| ENXUTO | 9,33 | 6,35 | 1,62 | 16,35 | 1,00 0,61 |  | 2/2 |
-| TUDO | 9,58 | 6,35 | 1,74 | 16,94 | 0,38 0,04 |  | 0/2 |
-| SBK | 7,26 | 2,96 | 0,93 | 11,08 | 6,73 5,42 |  | 2/2 |
+| V | 8,93 | 6,49 | 1,72 | 16,82 | — | 0,82 0,10 0,43 0,04 |  |
+| V2 | 9,01 | 6,57 | 1,66 | 16,58 | 0,82 0,10 0,43 0,04 |  |  |
+| BMP | 8,50 | 6,46 | 1,81 | 16,57 | 0,65 0,71 -0,06 0,55 |  | 2/4 |
+| ENXUTO | 9,36 | 6,35 | 1,68 | 16,64 | 1,00 0,61 0,39 -0,07 |  | 2/4 |
+| TUDO | 8,82 | 6,51 | 1,71 | 16,94 | 0,38 0,04 0,54 -0,63 |  | 1/4 |
+| SBK | 6,71 | 2,94 | 0,93 | 10,35 | 6,73 5,42 6,69 6,23 |  | 4/4 |
 
-CPU 1×: 2 repetições válidas de 6; CPU alheia 20.7 17.4; quadros por braço 90 ou mais
+CPU 1×: 3 repetições válidas de 8; CPU alheia 20.7 17.4 17.5; quadros por braço 90 ou mais
 | Braço | JS | Raster | Commit | Total | V − braço, por repetição | |V − V2| | Acima do ruído |
 |---|---:|---:|---:|---:|---|---|---:|
-| V | 1,88 | 1,52 | 0,34 | 3,76 | — | 0,05 0,01 |  |
-| V2 | 1,86 | 1,52 | 0,34 | 3,73 | 0,05 0,01 |  |  |
-| BMP | 1,86 | 1,52 | 0,34 | 3,76 | 0,04 -0,03 |  | 0/2 |
-| ENXUTO | 1,85 | 1,52 | 0,33 | 3,72 | 0,07 0,01 |  | 2/2 |
-| TUDO | 1,83 | 1,51 | 0,33 | 3,70 | 0,11 0,02 |  | 2/2 |
-| SBK | 1,39 | 0,68 | 0,19 | 2,29 | 1,49 1,45 |  | 2/2 |
+| V | 1,84 | 1,50 | 0,33 | 3,69 | — | 0,05 0,01 0,00 |  |
+| V2 | 1,84 | 1,50 | 0,33 | 3,68 | 0,05 0,01 -0,00 |  |  |
+| BMP | 1,84 | 1,52 | 0,33 | 3,72 | 0,04 -0,03 -0,03 |  | 0/3 |
+| ENXUTO | 1,83 | 1,51 | 0,33 | 3,68 | 0,07 0,01 0,03 |  | 3/3 |
+| TUDO | 1,83 | 1,50 | 0,33 | 3,67 | 0,11 0,02 0,07 |  | 3/3 |
+| SBK | 1,36 | 0,67 | 0,19 | 2,24 | 1,49 1,45 1,43 |  | 3/3 |
 
-Em CPU 1×, com ruído de 0,01 a 0,05 ms, nenhum protótipo poupa mais de 0,11 ms; as cópias inteiras custam ~1,5 ms. Em 4× o ruído (0,10 e 0,82) cobre as diferenças. TUDO contém ENXUTO e BMP e mesmo assim ficou pior que os dois em 4×: sinal de ruído, não de ganho.
+Pelo critério registrado antes (acima do ruído nas quatro repetições), nenhum protótipo passa em 4×: BMP 2/4, ENXUTO 2/4, TUDO 1/4. Em 1×, ENXUTO e TUDO ficam acima do ruído em 3/3, mas a economia é de 0,01 a 0,11 ms num custo de 3,7 ms; as cópias inteiras custam ~1,45 ms. BMP não muda nada em 1×.
 
 ## Tempo: lote da regra (CPU 4×, 2 de 6 rodadas, só descrição)
 
@@ -101,7 +101,7 @@ Em CPU 1×, com ruído de 0,01 a 0,05 ms, nenhum protótipo poupa mais de 0,11 m
 ## Sem medida
 
 - As seis rodadas da regra em CPU 4×, e o lote da regra em CPU 1× (nenhuma rodada).
-- Duas das quatro repetições pareadas em cada velocidade. ALFA sozinho não teve tempo medido.
+- A quarta repetição pareada em CPU 1×. ALFA sozinho não teve tempo medido.
 - DPR 2, skins com imagem, perda de contexto da placa com os `ImageBitmap`, outros navegadores e hardware fraco de verdade.
 - Tempo com a câmera de perto; ali só a imagem foi provada.
 
