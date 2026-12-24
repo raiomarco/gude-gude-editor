@@ -277,7 +277,28 @@ async function recomecar(manterCamera = false) {
   catch (e) { mostrarErroDoTeste(e, "montar a pista"); }
   teste.enquadrar = false;
 }
+// Preenche a grade fina só na folga que o navegador oferece, depois do primeiro
+// quadro. A corrida não espera a grade: num PC sem folga ela não enche, e a
+// corrida anda igual.
+let pararDePreencher = null;   // (o pedido de folga segura a simulação: sair ou trocar cancela)
+function preencherNaFolga(sim) {
+  let quadro = 0, espera = 0, folga = 0;
+  const adiantar = (prazo) => {
+    if (teste.sim !== sim || !sim.completarCelulas) return;
+    if (prazo.timeRemaining() > 2) sim.completarCelulas(() => prazo.timeRemaining() < 1);
+    if (sim.completarCelulas) pedir();
+  };
+  // (Safari: sem requestIdleCallback, ~2 ms por quadro)
+  const semFolga = () => { const ate = performance.now() + 3; adiantar({ timeRemaining: () => ate - performance.now() }); };
+  const pedir = () => {
+    if (window.requestIdleCallback) folga = requestIdleCallback(adiantar);
+    else quadro = requestAnimationFrame(() => { espera = setTimeout(semFolga, 0); });
+  };
+  quadro = requestAnimationFrame(pedir);
+  pararDePreencher = () => { cancelAnimationFrame(quadro); clearTimeout(espera); if (folga) cancelIdleCallback(folga); pararDePreencher = null; };
+}
 function montarSimulacaoDoTeste(manterCamera) {
+  pararDePreencher?.();
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   if (!noCheckpoint() && $("teste-quantas").disabled) { $("teste-quantas").disabled = false; $("teste-quantas").value = $("teste-quantas").dataset.antes || 200; }   // (voltou para o Início: o número de antes)
   const quantas = noCheckpoint() ? BOLINHAS_NO_CHECKPOINT : Math.max(10, Math.min(1000, Math.round(Number($("teste-quantas").value) || 200)));
@@ -294,27 +315,14 @@ function montarSimulacaoDoTeste(manterCamera) {
   }
   sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
-  if (sim.completarCelulas) {
-    // Só na folga que o navegador oferece, depois do primeiro quadro. A corrida
-    // não espera a grade: num PC sem folga ela não enche, e a corrida anda igual.
-    // (Safari: sem requestIdleCallback, ~2 ms por quadro)
-    const naFolga = window.requestIdleCallback || ((f) => requestAnimationFrame(() => setTimeout(() => {
-      const ate = performance.now() + 3;
-      f({ timeRemaining: () => ate - performance.now() });
-    }, 0)));
-    const adiantar = (prazo) => {
-      if (teste.sim !== sim || !sim.completarCelulas) return;
-      if (prazo.timeRemaining() > 2) sim.completarCelulas(() => prazo.timeRemaining() < 1);
-      if (sim.completarCelulas) naFolga(adiantar);
-    };
-    requestAnimationFrame(() => naFolga(adiantar));
-  }
+  if (sim.completarCelulas) preencherNaFolga(sim);
   $("teste-largar").disabled = false;
 }
 function sairDoTeste() {
   teste.rodando = false;
   teste.vez++;
   cancelAnimationFrame(teste.quadro);
+  pararDePreencher?.();
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   situacaoDoTeste("");
