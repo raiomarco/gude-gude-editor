@@ -13,3 +13,10 @@ RGBA da tela inteira, quadro a quadro, relógio e semente fixos: protótipo cont
 ## Regra da ablação
 
 Três rodadas por braço em CPU 4×: S sem sombras de contato, B sem brilho da skin 5, K sem as cópias do atlas, SBK sem os três, T como na W164 (também sem quedas, mortes, chegadas e bolinhas no ar), V e V2. Parte que custa menos que o ruído (mediana de |V − V2|) fica de fora.
+
+## Mudança registrada às 20h36 de 24/12, antes do primeiro número da medida pareada
+
+A máquina ficou ocupada por outros agentes: 30 min deram 13 tomadas válidas. O lote de cinco braços parou de propósito. Duas trocas:
+
+1. **Medida pareada (complementar, não substitui a regra de tempo).** `pareado.mjs`: numa página só, os braços V, BMP, ENXUTO, TUDO e V2 se alternam quadro a quadro, cada um com o seu módulo e o seu desenho. Custo de um quadro = CPU da thread principal (`tdur` do rastro) no desenho em JavaScript, mais `RasterCHROMIUM`, mais `Commit`. Um protótipo só baixa o custo se a mediana de V − P for maior que |V − V2| nas quatro repetições.
+2. **Regra de tempo**: o lote segue só com V, TUDO e V2. Com menos de seis rodadas não há decisão por ela, só descrição.
