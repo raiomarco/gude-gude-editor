@@ -1,0 +1,2 @@
+DIFERENTE botao-e-porta/30/20s assinatura 679f234b (ref ddf801cf) — primeiro resumo diferente no passo 1
+FALHOU: 1 caso(s) diferente(s)

@@ -1,0 +1,47 @@
+## f147-reuso controle
+controle: 16 de 16 unidades; código 0 em 0, outro em 16; 126 sequências, 1534 passos, 4088 quadros, 133 vezes no Testar, 21123192 valores, 783 diferentes
+  E1: acusado em 2 de 2
+  E2: acusado em 2 de 2
+  E3: acusado em 2 de 2
+  E4: acusado em 2 de 2
+  E5: acusado em 0 de 1
+  E6: acusado em 2 de 2
+  E7: acusado em 2 de 2
+  E8: acusado em 3 de 3
+COMPLETO
+## f147-v297 fumaca
+fumaca: 3 de 3 unidades; código 0 em 3, outro em 0; 9 sequências, 117 passos, 306 quadros, 9 vezes no Testar, 207525 valores, 0 diferentes
+COMPLETO
+## f147-v297 controle
+controle: 16 de 16 unidades; código 0 em 0, outro em 16; 126 sequências, 1534 passos, 4088 quadros, 133 vezes no Testar, 21123192 valores, 783 diferentes
+  E1: acusado em 2 de 2
+  E2: acusado em 2 de 2
+  E3: acusado em 2 de 2
+  E4: acusado em 2 de 2
+  E5: acusado em 0 de 1
+  E6: acusado em 2 de 2
+  E7: acusado em 2 de 2
+  E8: acusado em 3 de 3
+COMPLETO
+## f147-v297 prova
+prova: 85 de 85 unidades; código 0 em 85, outro em 0; 1002 sequências, 13026 passos, 33936 quadros, 728 vezes no Testar, 598831769 valores, 0 diferentes
+COMPLETO
+## f147-v297 fisica
+fisica: 8 de 8 unidades; código 0 em 8, outro em 0; 0 sequências, 0 passos, 0 quadros, 0 vezes no Testar, 0 valores, 0 diferentes
+COMPLETO
+## f147-reuso prova
+prova: 85 de 85 unidades; código 0 em 85, outro em 0; 1002 sequências, 13026 passos, 33936 quadros, 728 vezes no Testar, 598831769 valores, 0 diferentes
+COMPLETO
+## f147-reuso fisica
+fisica: 8 de 8 unidades; código 0 em 8, outro em 0; 0 sequências, 0 passos, 0 quadros, 0 vezes no Testar, 0 valores, 0 diferentes
+COMPLETO
+## f147-v297 juncao
+juncao: 85 de 85 unidades; código 0 em 85, outro em 0; 1002 sequências, 13026 passos, 33936 quadros, 728 vezes no Testar, 598831769 valores, 0 diferentes
+COMPLETO
+## f147-reuso juncao
+juncao: 73 de 85 unidades; código 0 em 73, outro em 0; 786 sequências, 10218 passos, 26618 quadros, 573 vezes no Testar, 559723300 valores, 0 diferentes
+FALTAM 12: repita o mesmo comando
+## f147-reuso juncao
+juncao: 85 de 85 unidades; código 0 em 85, outro em 0; 1002 sequências, 13026 passos, 33936 quadros, 728 vezes no Testar, 598831769 valores, 0 diferentes
+COMPLETO
+FIM

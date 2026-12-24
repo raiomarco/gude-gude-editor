@@ -1,0 +1,7 @@
+{
+ "arvore": "J",
+ "pista": "cima1",
+ "casos": 42,
+ "reprovados": 0,
+ "ruins": []
+}

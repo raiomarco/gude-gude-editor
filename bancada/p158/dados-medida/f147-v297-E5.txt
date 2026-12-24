@@ -1,0 +1,14 @@
+{
+ "arvore": "E5",
+ "pista": "cima1",
+ "casos": 37,
+ "reprovados": 1,
+ "ruins": [
+  {
+   "nome": "voltar à lista solta as duas",
+   "ok": false,
+   "obtido": "(objeto)",
+   "esperado": null
+  }
+ ]
+}
