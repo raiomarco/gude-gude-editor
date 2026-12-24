@@ -70,7 +70,7 @@ export const luzDaBolinha = (() => {
 // painel — a página da corrida chama pintarBrilhoDeSub; o editor fica no rosa)
 export const brilhoDeSub = document.createElement("canvas");
 brilhoDeSub.width = brilhoDeSub.height = 128;
-let corDoBrilhoDeSub = null;
+export let corDoBrilhoDeSub = null;
 export function pintarBrilhoDeSub(cor) {
   if (!/^#[0-9a-f]{6}$/i.test(cor) || cor === corDoBrilhoDeSub) return;
   corDoBrilhoDeSub = cor;

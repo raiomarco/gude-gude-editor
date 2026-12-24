@@ -29,7 +29,11 @@ const TUNEL_DO_PORTAL = PORTAL.tunel;
 export const PUXAO_DA_BOCA = 0.25;
 const CHOQUE_DESTAQUES = 8, CHOQUE_ALFA_COMUNS = 0.7, CHOQUE_ADIANTE = 8;
 import { TEMAS, TEMA_PADRAO } from "./temas.js";
-import { adesivoDaSkin, adesivosDeImagem, brilhoDeSub, luzDaBolinha } from "./bolinhas.js";
+import { adesivoDaSkin, adesivosDeImagem, brilhoDeSub, corDoBrilhoDeSub, luzDaBolinha } from "./bolinhas.js";
+const congelar = (c) => { const o = new OffscreenCanvas(c.width, c.height); o.getContext("2d").drawImage(c, 0, 0); return o.transferToImageBitmap(); };
+let brilhoCongelado = null, corDoCongelado = null;
+const brilhoParado = () => { if (corDoCongelado !== corDoBrilhoDeSub) { corDoCongelado = corDoBrilhoDeSub; brilhoCongelado = congelar(brilhoDeSub); } return brilhoCongelado; };
+
 // ARTE EXTERNA (04/12, Test-Branch): imagens opcionais do artista no lugar do
 // desenho de código (ver cima/arte.js; sem imagem = o desenho de sempre)
 import { ARTE, arteDe, arteEscura, arteNoTamanho, padraoDaArte, versaoDaArte } from "./arte.js";
@@ -683,7 +687,7 @@ function preparar(d) {
   sc.width = Math.ceil((sx1 - sx0) * Q); sc.height = Math.ceil((sy1 - sy0) * Q);
   const gs = sc.getContext("2d");
   for (const [x, y, t, alfa] of partes) { gs.globalAlpha = alfa; gs.drawImage(c, (x - sx0) * Q, (y - sy0) * Q, t * Q, t * Q); }
-  d.sombraDeContato = { canvas: sc, x0: sx0, y0: sy0, w: sc.width / Q, h: sc.height / Q };
+  d.sombraDeContato = { canvas: congelar(sc), x0: sx0, y0: sy0, w: sc.width / Q, h: sc.height / Q };
   // As caixas de cada pedaço (para cada ladrilho desenhar só o que cai nele)
   const caixaDe = (pts) => { let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity; for (const [x, y] of pts) { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); } return { x1, y1, x2, y2 }; };
   d.caixasDosPisos = pisos.map(caixaDe);
@@ -1005,7 +1009,7 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     if (b.skin === 5) {   // (o brilho da skin 5, piscando; na cor do dono — ver pintarBrilhoDeSub)
       const r = R * RAIO_DO_BRILHO;
       ctx.globalAlpha = pulso * volta;
-      ctx.drawImage(brilhoDeSub, x - r, y - r, r * 2, r * 2);
+      ctx.drawImage(brilhoParado(), x - r, y - r, r * 2, r * 2);
       ctx.globalAlpha = 1;
     }
     ctx.globalAlpha = volta;
@@ -2152,7 +2156,7 @@ function atlasDasBolinhas(d, z) {
       g.drawImage(luzDaBolinha, -r, -r, r * 2, r * 2);
     }
   });
-  d.atlas = { chave, canvas: c, s, colunas, linhas, linha, lado: s / z, meio: s / z / 2 };
+  d.atlas = { chave, canvas: congelar(c), s, colunas, linhas, linha, lado: s / z, meio: s / z / 2 };
   return d.atlas;
 }
 // TURBO: o mesmo visual do turbo da corrida original (desenharTurbos de
