@@ -1,0 +1,14 @@
+2026-12-24T02:28:18.3072778-03:00 INÍCIO lote T2, 8 unidades, teto 02:45
+2026-12-24T02:29:40.1569407-03:00 DESCARTADO PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-01: CPU de terceiros na tomada 1: 26.44%
+2026-12-24T02:31:02.5816542-03:00 DESCARTADO PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-01: CPU de terceiros na tomada 2: 43.29%
+2026-12-24T02:32:27.7270496-03:00 OK PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-01 em 85 s; terceiros: 20,06, 20,56, 18,69, 22,97, 22,33, 17,27, 21,27, 16,69%
+2026-12-24T02:33:38.3106028-03:00 OK PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-02 em 70.6 s; terceiros: 14,98, 11,63, 14,24, 13,74, 15,24, 9,52, 12,24, 8,67%
+2026-12-24T02:34:48.1057035-03:00 OK PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-03 em 69.8 s; terceiros: 11,42, 10,52, 8,22, 9,07, 18,03, 12,91, 22,73, 8,18%
+2026-12-24T02:36:17.1385071-03:00 OK PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-04 em 89 s; terceiros: 10,66, 13,76, 16,12, 14,5, 9,78, 9,03, 10,85, 8,98%
+2026-12-24T02:37:25.7959855-03:00 OK PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-05 em 68.5 s; terceiros: 10,27, 11,67, 17,34, 16,75, 16,03, 9,65, 10,09, 9,62%
+2026-12-24T02:38:38.7483302-03:00 OK PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-06 em 72.9 s; terceiros: 16,51, 8,59, 11,68, 10,53, 14,93, 11,12, 11,77, 7,25%
+2026-12-24T02:39:54.7927143-03:00 DESCARTADO PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-07: CPU de terceiros na tomada 3: 33.46%
+2026-12-24T02:41:08.6321516-03:00 OK PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-07 em 73.7 s; terceiros: 11,55, 16,59, 16,25, 17,81, 11,2, 13,59, 15,07, 11,89%
+2026-12-24T02:42:22.6817060-03:00 DESCARTADO PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-08: CPU de terceiros na tomada 2: 51.45%
+2026-12-24T02:43:34.0580748-03:00 OK PCDE-tudo-caro-3d-checkpoint-placa-4-30-0-3-08 em 71.4 s; terceiros: 8,28, 10,98, 11,7, 11,22, 14,06, 16,54, 11,96, 8,87%
+removido
