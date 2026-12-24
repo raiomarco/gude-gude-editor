@@ -1,0 +1,37 @@
+  DIFERENTE cima3/1000/60s assinatura 7a1f1179 (ref c81aca9c) — primeiro resumo diferente no passo 240
+  DIFERENTE cima2/200/60s assinatura 5a62795a (ref a96c9cc6) — primeiro resumo diferente no passo 300 — contadores: quedas, chegaram
+  DIFERENTE apocalipse/200 com queda assinatura 39b4d776 (ref 39b4d776) — primeiro resumo diferente no passo 180 — queda: desenho no passo 180
+  DIFERENTE portal-e-encontro/1000 com queda assinatura a979aa7d (ref a979aa7d) — primeiro resumo diferente no passo 120 — queda: desenho no passo 120
+  DIFERENTE tudo-caro/1000/60s assinatura 48bc689d (ref 351f0163) — primeiro resumo diferente no passo 240 — contadores: saltos, toquesNoPino, quedas, sairamDoCano, esperaramNaBoca, batidasRaras, batidasFortes
+  DIFERENTE roletas/200/60s assinatura 06bae14c (ref 06bae14c) — primeiro resumo diferente no passo 300 — contadores: batidasRaras, batidasFortes
+  DIFERENTE diagonal/1000/60s assinatura fde98117 (ref da032c38) — primeiro resumo diferente no passo 300
+  DIFERENTE longa/200/60s assinatura 7034fb60 (ref f47176f8) — primeiro resumo diferente no passo 300
+  DIFERENTE pecas-v25/200/90s assinatura c4aea590 (ref fde18936) — primeiro resumo diferente no passo 72 — contadores: quedas, batidasRaras
+  DIFERENTE portal-e-encontro/200/25s assinatura 8296da44 (ref b5b4a3d5) — primeiro resumo diferente no passo 132 — contadores: quedas, chegaram, batidasRaras
+m-zona nunca: iguais=9 diferentes=10 erros=0 de 19 | {"sims":25,"passos":33564,"passosVazia":33564,"passosParcial":0,"passosCheia":0,"fatias":0,"linhas":0,"quedasParcial":350,"confirmadas":179354}
+  DIFERENTE m-zona-nunca-1-diagonal-602: célula da bolinha 45: 3 na candidata, 5 na inteira
+  DIFERENTE m-zona-nunca-1-cima4: célula da bolinha 156: 3 na candidata, 5 na inteira
+  DIFERENTE m-zona-nunca-1-cima3: célula da bolinha 94: 3 na candidata, 5 na inteira
+  DIFERENTE m-zona-nunca-1-canhoes-8: célula da bolinha 23: 13 na candidata, 15 na inteira
+  DIFERENTE m-zona-nunca-1-botao-e-porta: célula da bolinha 169: 3 na candidata, 5 na inteira
+  DIFERENTE m-zona-nunca-1-pecas-v25: célula da bolinha 106: 3 na candidata, 5 na inteira
+  PROVA VAZIA: nenhuma célula foi confirmada
+m-zona nunca: iguais=0 diferentes=6 erros=0 de 6 | {"corridas":6,"passos":337,"passosParcial":337,"voos":0,"tubos":0,"quedasDeBloco":0,"quedasComGradeParcial":0,"recomecosComGradeParcial":0,"celulasConferidas":28000,"celulasDeBolinha":66793,"celulasDeBolinhaProntas":65921,"confirmadas":0,"comparacoes":337}
+D cheia: iguais=19 diferentes=0 erros=0 de 19 | {"sims":25,"passos":33564,"passosVazia":0,"passosParcial":0,"passosCheia":33564,"fatias":0,"linhas":0,"quedasParcial":0,"confirmadas":0}
+D cheia: iguais=19 diferentes=0 erros=0 de 19 | {"sims":28,"passos":40776,"passosVazia":0,"passosParcial":0,"passosCheia":40776,"fatias":0,"linhas":0,"quedasParcial":0,"confirmadas":0}
+D cheia: iguais=19 diferentes=0 erros=0 de 19 | {"sims":28,"passos":44308,"passosVazia":0,"passosParcial":0,"passosCheia":44308,"fatias":0,"linhas":0,"quedasParcial":0,"confirmadas":0}
+D nunca: iguais=19 diferentes=0 erros=0 de 19 | {"sims":25,"passos":33564,"passosVazia":33564,"passosParcial":0,"passosCheia":0,"fatias":0,"linhas":0,"quedasParcial":350,"confirmadas":175431}
+D nunca: iguais=19 diferentes=0 erros=0 de 19 | {"sims":28,"passos":40776,"passosVazia":40776,"passosParcial":0,"passosCheia":0,"fatias":0,"linhas":0,"quedasParcial":317,"confirmadas":190499}
+D nunca: iguais=19 diferentes=0 erros=0 de 19 | {"sims":28,"passos":44308,"passosVazia":44308,"passosParcial":0,"passosCheia":0,"fatias":0,"linhas":0,"quedasParcial":65,"confirmadas":168355}
+D sorteio: iguais=19 diferentes=0 erros=0 de 19 | {"sims":25,"passos":33564,"passosVazia":1872,"passosParcial":27308,"passosCheia":4384,"fatias":150,"linhas":909,"quedasParcial":9,"confirmadas":147165}
+D sorteio: iguais=19 diferentes=0 erros=0 de 19 | {"sims":28,"passos":40776,"passosVazia":1881,"passosParcial":35471,"passosCheia":3424,"fatias":189,"linhas":1129,"quedasParcial":5,"confirmadas":168251}
+D sorteio: iguais=19 diferentes=0 erros=0 de 19 | {"sims":28,"passos":44308,"passosVazia":1831,"passosParcial":38022,"passosCheia":4455,"fatias":202,"linhas":1196,"quedasParcial":8,"confirmadas":150009}
+D sorteio: iguais=6 diferentes=0 erros=0 de 6 | {"corridas":53,"passos":22260,"passosParcial":10571,"voos":253,"tubos":5,"quedasDeBloco":17,"quedasComGradeParcial":8,"recomecosComGradeParcial":11,"celulasConferidas":1268000,"celulasDeBolinha":1358892,"celulasDeBolinhaProntas":1282530,"confirmadas":46484,"comparacoes":22260}
+D sorteio: iguais=6 diferentes=0 erros=0 de 6 | {"corridas":54,"passos":22680,"passosParcial":10288,"voos":690,"tubos":2,"quedasDeBloco":18,"quedasComGradeParcial":11,"recomecosComGradeParcial":11,"celulasConferidas":1240000,"celulasDeBolinha":1399048,"celulasDeBolinhaProntas":1309208,"confirmadas":48605,"comparacoes":22680}
+D sorteio: iguais=5 diferentes=0 erros=0 de 5 | {"corridas":45,"passos":18900,"passosParcial":9196,"voos":612,"tubos":0,"quedasDeBloco":15,"quedasComGradeParcial":8,"recomecosComGradeParcial":10,"celulasConferidas":1060000,"celulasDeBolinha":1057579,"celulasDeBolinhaProntas":948963,"confirmadas":46079,"comparacoes":18900}
+D sorteio: iguais=5 diferentes=0 erros=0 de 5 | {"corridas":45,"passos":18900,"passosParcial":8812,"voos":265,"tubos":118,"quedasDeBloco":15,"quedasComGradeParcial":8,"recomecosComGradeParcial":10,"celulasConferidas":1036000,"celulasDeBolinha":1108469,"celulasDeBolinhaProntas":1045076,"confirmadas":38282,"comparacoes":18900}
+D nunca: iguais=6 diferentes=0 erros=0 de 6 | {"corridas":53,"passos":22260,"passosParcial":17603,"voos":226,"tubos":5,"quedasDeBloco":18,"quedasComGradeParcial":8,"recomecosComGradeParcial":12,"celulasConferidas":1264000,"celulasDeBolinha":1341232,"celulasDeBolinhaProntas":1267096,"confirmadas":61021,"comparacoes":22260}
+D nunca: iguais=6 diferentes=0 erros=0 de 6 | {"corridas":54,"passos":22680,"passosParcial":17164,"voos":686,"tubos":2,"quedasDeBloco":20,"quedasComGradeParcial":10,"recomecosComGradeParcial":12,"celulasConferidas":1232000,"celulasDeBolinha":1343105,"celulasDeBolinhaProntas":1255689,"confirmadas":51874,"comparacoes":22680}
+D nunca: iguais=5 diferentes=0 erros=0 de 5 | {"corridas":45,"passos":18900,"passosParcial":14134,"voos":611,"tubos":0,"quedasDeBloco":19,"quedasComGradeParcial":9,"recomecosComGradeParcial":10,"celulasConferidas":1012000,"celulasDeBolinha":1020625,"celulasDeBolinhaProntas":913975,"confirmadas":49691,"comparacoes":18900}
+D nunca: iguais=5 diferentes=0 erros=0 de 5 | {"corridas":45,"passos":18900,"passosParcial":13908,"voos":237,"tubos":120,"quedasDeBloco":19,"quedasComGradeParcial":10,"recomecosComGradeParcial":10,"celulasConferidas":1012000,"celulasDeBolinha":1059788,"celulasDeBolinhaProntas":998372,"confirmadas":43698,"comparacoes":18900}
+FIM
