@@ -11,3 +11,15 @@ Código (v2.97, `d0b95eca`): o `pointerdown` chama `comecarAMover` (`editor.js:2
 - 20 toques por peça, em trios intercalados: `a`, `b` (iguais) e `plantado` (+5 ms na `mostrarPainel`). Ruído = mediana de |a − b|.
 - `segunda` = duração da chamada feita no `pointerup`. `pintura` = do `pointerup` até logo depois do quadro seguinte; anda em degraus de um quadro (~16,7 ms), então 5 ms podem não aparecer nela.
 - Regra: mediana da `segunda` abaixo de 4 ms, ou dentro do ruído, arquiva.
+
+## Resultado: arquivar
+
+| Pista | Peça (barras) | 2ª `mostrarPainel` | Ruído | p90 | `pointerup` → pintura | Ruído | +5 ms plantados |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `cima1` | Curva (4) | 0,85 | 0,40 | 1,20 | 17,9 | 0,9 | +4,90 |
+| `cima1` | Salão (4) | 0,80 | 0,30 | 1,00 | 17,9 | 0,5 | +5,00 |
+| `tudo-caro` | Curva (4) | 0,80 | 0,30 | 1,30 | 19,2 | 1,2 | +4,90 |
+| `tudo-caro` | Roleta (5) | 0,90 | 0,30 | 1,30 | 18,7 | 0,9 | +4,90 |
+| `tudo-caro` | Salão (4) | 0,80 | 0,30 | 1,10 | 18,4 | 1,3 | +5,05 |
+
+Medianas em ms, 20 toques por linha. O freio de CPU foi conferido: a mesma conta levou 3,84× e 4,17× mais tempo. Os 5 ms plantados aparecem inteiros na chamada e somem na pintura (−0,5 a +0,65 ms), porque ela espera o quadro. Carga de 1 min: 10,1 a 13,1 em 18 núcleos.

@@ -1,0 +1,16 @@
+pista	peça	controles	n	métrica	a	b	ruído	p90 de a	plantado − a	carga 1 min
+cima1	curva	4	20	primeira	2.00	2.05	0.40	2.40	5.00	11.54–13.09
+cima1	curva	4	20	segunda	0.85	0.85	0.40	1.20	4.90	11.54–13.09
+cima1	curva	4	20	pintura	17.90	18.45	0.90	18.70	0.20	11.54–13.09
+cima1	salao	4	20	primeira	2.00	1.90	0.35	2.40	4.80	11.26–12.2
+cima1	salao	4	20	segunda	0.80	0.90	0.30	1.00	5.00	11.26–12.2
+cima1	salao	4	20	pintura	17.90	18.25	0.50	18.80	0.05	11.26–12.2
+tudo-caro	curva	4	20	primeira	1.90	1.95	0.30	2.00	5.25	10.8–11.94
+tudo-caro	curva	4	20	segunda	0.80	0.95	0.30	1.30	4.90	10.8–11.94
+tudo-caro	curva	4	20	pintura	19.20	19.35	1.20	20.50	0.30	10.8–11.94
+tudo-caro	roleta	5	20	primeira	1.75	1.90	0.30	2.30	5.05	10.79–11.93
+tudo-caro	roleta	5	20	segunda	0.90	0.75	0.30	1.30	4.90	10.79–11.93
+tudo-caro	roleta	5	20	pintura	18.70	18.50	0.90	20.00	-0.50	10.79–11.93
+tudo-caro	salao	4	20	primeira	1.70	1.60	0.40	2.20	5.20	10.07–10.78
+tudo-caro	salao	4	20	segunda	0.80	0.80	0.30	1.10	5.05	10.07–10.78
+tudo-caro	salao	4	20	pintura	18.35	19.20	1.30	19.90	0.65	10.07–10.78
