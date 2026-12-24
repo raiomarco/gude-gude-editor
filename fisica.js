@@ -347,8 +347,10 @@ function indiceDosBlocos(tamanho, chaves) {
   };
 }
 function montarCelulas(sim) {
-  const completar = iniciarCelulas(sim);
-  return completar ? completar() : null;
+  const montagem = iniciarCelulas(sim);
+  if (!montagem) return null;
+  montagem.completar();
+  return montagem.celulas;
 }
 function iniciarCelulas(sim) {
   const zonas = sim.pista.zonas || [];
@@ -389,9 +391,9 @@ function iniciarCelulas(sim) {
   const indicesDosPisos = pisos?.map((p, i) => indiceDoPoligono.get(p) ?? zonas.length + i);
   // (12/12) Esta classificação e a de refazerCelula (depois da queda)
   // têm que mudar juntas pra dar a mesma resposta.
-  function preencherLinha(by, linha) {
+  function preencherLinha(by, linha, n) {   // (n: qual das 8 linhas de células do bloco)
     const j0 = by * LADO_DO_BLOCO - dy;
-    for (let j = Math.max(0, j0); j < Math.min(ny, j0 + LADO_DO_BLOCO); j++) {
+    for (let j = Math.max(0, j0 + n); j < Math.min(ny, j0 + n + 1); j++) {
       const cy = y1 + (j + 0.5) * LADO, deslocamento = (j - j0) * LADO_DO_BLOCO;
       const contornos = [];
       for (const { bx, base, zona, piso } of linha) {
@@ -421,22 +423,20 @@ function iniciarCelulas(sim) {
       }
     }
   }
-  const c = { x1, y1, nx, ny, dx, dy, colunas, blocos, valores, atalhos: null, vazio, regrasDosAtalhos: null };
-  // No checkpoint a pista fica parada até Largar. Só entrega a grade inteira,
-  // depois de todas as linhas e com os atalhos completos.
-  const fila = linhas.entries();
-  let etapasDosAtalhos = null;
-  return (pausar) => {
-    for (const [by, linha] of fila) {
-      preencherLinha(by, linha);
-      if (pausar && pausar()) return null;
-    }
-    etapasDosAtalhos ??= marcarAtalhosDasCelulas(sim.pista, c);
-    while (!etapasDosAtalhos.next().done) {
-      if (pausar && pausar()) return null;
-    }
-    return c;
-  };
+  const c = { x1, y1, nx, ny, dx, dy, colunas, blocos, valores, atalhos: null, vazio, regrasDosAtalhos: null, feitas: null };
+  // A corrida pode andar com a grade pela metade: célula em 0 ainda não foi
+  // confirmada e faz a conta exata. Os atalhos só entram quando completos.
+  function* etapas() {
+    for (const [by, linha] of linhas) for (let n = 0; n < LADO_DO_BLOCO; n++) { preencherLinha(by, linha, n); yield; }
+    yield* marcarAtalhosDasCelulas(sim.pista, c);
+  }
+  const fila = etapas();
+  function completar(pausar) {   // (true = terminou)
+    while (!fila.next().done) if (pausar && pausar()) return false;
+    c.feitas = null;   // (tudo pronto: ninguém mais precisa confirmar)
+    return true;
+  }
+  return { celulas: c, completar };
 }
 const FATIA_DOS_ATALHOS = 4096;
 function* marcarAtalhosDasCelulas(pista, c) {
@@ -693,6 +693,13 @@ function refazerCelula(sim, c, i, j) {
   }
   return ((zona + 1) << 1) | piso;
 }
+// Com a grade adiada, a primeira bolinha que chega numa célula ainda não feita
+// guarda nela a resposta que o preenchimento daria. Perto da borda a resposta é 0
+// (conta exata): c.feitas evita classificar a mesma célula outra vez.
+function confirmarCelula(sim, c, k, x, y) {
+  c.feitas[k] = 1;
+  c.valores[k] = refazerCelula(sim, c, Math.floor((x - c.x1) / LADO), Math.floor((y - c.y1) / LADO));
+}
 // Após a queda, poucas células vizinhas precisam da conta exata. Ler o
 // contorno diretamente evita criar vetores de cortes para cada célula.
 function classeNoPonto(x, y, poligono) {
@@ -743,7 +750,7 @@ function prepararPista(pista, adiarCelulas = false) {
       preparo.faixaDaRampa = RAMPA.faixa;
     }
     if (!adiarCelulas && preparo.completarCelulas) {
-      preparo.celulas = preparo.completarCelulas();
+      preparo.completarCelulas();
       preparo.completarCelulas = null;
     }
     return preparo;
@@ -784,10 +791,11 @@ function prepararPista(pista, adiarCelulas = false) {
   }
   const funis = pista.funis || [];
   const entradaDasCelulas = { pista, grade, gradeDosPisos };
-  const completarCelulas = adiarCelulas ? iniciarCelulas(entradaDasCelulas) : null;
-  const celulas = adiarCelulas ? null : montarCelulas(entradaDasCelulas);
+  const montagem = adiarCelulas ? iniciarCelulas(entradaDasCelulas) : null;
+  const celulas = adiarCelulas ? montagem?.celulas ?? null : montarCelulas(entradaDasCelulas);
+  if (montagem) celulas.feitas = new Uint8Array(celulas.valores.length);
   dados.preparo = {
-    grade, gradeDosPisos, gradeDosTurbos, celulas, completarCelulas,
+    grade, gradeDosPisos, gradeDosTurbos, celulas, completarCelulas: montagem?.completar ?? null,
     gradeDasParedes: montarGradeDasParedes(pista.paredes), faixaDaRampa: RAMPA.faixa,
     pontasDasParedes: pontasDasParedes(pista.paredes),
     narizes: (pista.zonas || []).filter((z) => z.nariz).map((z) => z.nariz.p),   // (as pontas dos narizes das Divisões: sem pulo nelas)
@@ -800,14 +808,8 @@ function prepararPista(pista, adiarCelulas = false) {
 }
 function vincularCelulasAdiadas(sim, preparo) {
   sim.completarCelulas = (pausar) => {
-    if (preparo.completarCelulas) {
-      const celulas = preparo.completarCelulas(pausar);
-      if (!celulas) return;
-      preparo.celulas = celulas;
-      preparo.completarCelulas = null;
-    }
-    sim.celulas = preparo.celulas;
-    sim.completarCelulas = null;
+    if (preparo.completarCelulas && !preparo.completarCelulas(pausar)) return;
+    preparo.completarCelulas = sim.completarCelulas = null;
   };
 }
 export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO, adiarCelulas = false } = {}) {
@@ -1079,7 +1081,6 @@ export function mudarAjuste(sim, novo) {
 }
 
 export function largar(sim) {
-  sim.completarCelulas?.();
   if (sim.largou) return;
   sim.largou = true;
   sim.tempoDaLargada = sim.tempo;
@@ -1551,7 +1552,6 @@ export function turboEmbaixo(sim, b) {
 function velocidadeEm(corpo, alvo) { return corpo.velocidadeEm?.(alvo) ?? corpo.linvel(); }
 function posicaoEm(corpo, alvo) { return corpo.posicaoEm?.(alvo) ?? corpo.translation(); }
 export function passo(sim) {
-  sim.completarCelulas?.();
   const { mundo, ajuste: a, pista } = sim;
   const leitura = sim.leituraDoPasso ??= { x: 0, y: 0 };
   if (!sim.pecasPertoProntas) prepararPecasPerto(sim);
@@ -1681,6 +1681,7 @@ export function passo(sim) {
   sim.tempo += PASSO;
   if (PAS_RAPIDAS.ligado && sim.rotores.length) varrerPasRapidas(sim, leitura);
   if (sim.pedacos && sim.pedacos.length) andarPedacos(sim);
+  let porConfirmar = cel?.feitas ? CELULAS_POR_PASSO : 0;
   const l = pista.limites, bs = sim.bolinhas, pos = sim.posicoesDoPasso === sim.passos ? sim.posicoes : null;
   for (let n = 0; n < bs.length; n++) {
     const b = bs[n];
@@ -1904,6 +1905,10 @@ export function passo(sim) {
         const dx = b.x - c.centro[0], dy = b.y - c.centro[1], co = Math.cos(c.angulo || 0), si = Math.sin(c.angulo || 0), lim = c.lado / 2 + RAIO + CAIXA.folga;
         if (Math.abs(dx * co + dy * si) < lim && Math.abs(-dx * si + dy * co) < lim) quebrarCaixa(sim, c, b);
       }
+    }
+    if (porConfirmar && kcDepois >= 0 && !cel.valores[kcDepois] && !cel.feitas[kcDepois]) {
+      porConfirmar--;
+      confirmarCelula(sim, cel, kcDepois, b.x, b.y);
     }
     // Passou da beirada: cai (sai da corrida). A queda fica anotada para o
     // desenho (de onde caiu e com que velocidade, em px/s)
@@ -2310,7 +2315,7 @@ function tirarDaGrade(grade, forma, indices, folga, C) {
   }
 }
 export function derrubarBlocos(sim, ids) {
-  sim.completarCelulas?.();
+  sim.completarCelulas?.();   // (a queda copia a grade: a cópia não seria mais preenchida)
   const P = sim.pista, cai = (id) => ids.has(id);
   if (!sim.blocosCaidos) {
     // A preparação serve a várias corridas. Só esta simulação perde os blocos.

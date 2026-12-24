@@ -340,7 +340,7 @@ function opcoesDaSimulacaoDoTeste() {
 function montarSimulacaoDoTeste(manterCamera, opcoes) {
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   opcoes ??= opcoesDaSimulacaoDoTeste();
-  const sim = criarSimulacao(RAPIER, teste.pista, { ...opcoes, adiarCelulas: noCheckpoint() });
+  const sim = criarSimulacao(RAPIER, teste.pista, { ...opcoes, adiarCelulas: true });
   mostrarSimulacaoDoTeste(sim, opcoes.lugares, manterCamera);
 }
 function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
@@ -352,14 +352,20 @@ function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
   sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
   if (sim.completarCelulas) {
-    // Aproveita as folgas entre quadros. Se clicar antes, largar termina a conta.
-    function adiantar() {
+    // Só na folga que o navegador oferece, depois do primeiro quadro. A corrida
+    // não espera a grade: num PC sem folga ela não enche, e cada célula é
+    // confirmada quando uma bolinha chega.
+    // (Safari: sem requestIdleCallback, ~2 ms por quadro)
+    const naFolga = window.requestIdleCallback || ((f) => requestAnimationFrame(() => setTimeout(() => {
+      const ate = performance.now() + 3;
+      f({ timeRemaining: () => ate - performance.now() });
+    }, 0)));
+    const adiantar = (prazo) => {
       if (teste.sim !== sim || !sim.completarCelulas) return;
-      const ate = performance.now() + 10;
-      sim.completarCelulas(() => performance.now() >= ate);
-      if (sim.completarCelulas) setTimeout(adiantar, 0);
-    }
-    requestAnimationFrame(() => setTimeout(adiantar, 0));
+      if (prazo.timeRemaining() > 2) sim.completarCelulas(() => prazo.timeRemaining() < 1);
+      if (sim.completarCelulas) naFolga(adiantar);
+    };
+    requestAnimationFrame(() => naFolga(adiantar));
   }
   $("teste-largar").disabled = false;
 }
