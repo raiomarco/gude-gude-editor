@@ -1,0 +1,11 @@
+2026-12-24T02:00:16.4181758-03:00 INÍCIO lote G1, 8 unidades, teto 02:22
+2026-12-24T02:01:04.7673626-03:00 DESCARTADO giro-tudo-caro-placa-4-01: CPU de terceiros na tomada 2: 41.16%
+2026-12-24T02:01:55.7115337-03:00 OK giro-tudo-caro-placa-4-01 em 50.9 s; terceiros: 12,85, 12,52, 14,83, 17,77%
+2026-12-24T02:02:41.4220468-03:00 OK giro-tudo-caro-placa-4-02 em 45.7 s; terceiros: 13,83, 8,89, 13,78, 21,83%
+2026-12-24T02:03:23.1829309-03:00 OK giro-tudo-caro-placa-4-03 em 41.7 s; terceiros: 16,36, 13,91, 18,17, 12,71%
+2026-12-24T02:04:07.8917318-03:00 OK giro-tudo-caro-placa-4-04 em 44.7 s; terceiros: 9,72, 15,24, 9,28, 16,42%
+2026-12-24T02:04:56.5394551-03:00 OK giro-tudo-caro-placa-4-05 em 48.6 s; terceiros: 21,48, 22,22, 17,19, 13,05%
+2026-12-24T02:05:43.7525332-03:00 OK giro-tudo-caro-placa-4-06 em 47.2 s; terceiros: 15,26, 20,35, 16,34, 20,34%
+2026-12-24T02:06:26.4700607-03:00 OK giro-tudo-caro-placa-4-07 em 42.7 s; terceiros: 9,28, 12,47, 15,14, 18,51%
+2026-12-24T02:07:15.3777289-03:00 OK giro-tudo-caro-placa-4-08 em 48.8 s; terceiros: 19,41, 21,52, 19,73, 13,93%
+removido
