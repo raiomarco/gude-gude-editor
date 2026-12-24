@@ -11,8 +11,10 @@ Escrito em 24/12/2026, antes de qualquer número. O código do editor não muda.
 - **Ordem:** 8 rodadas de 4 tomadas (V C C V, depois C V V C), um Chrome novo por tomada e um por vez.
 - **CPU alheia:** medida antes, durante e depois de cada tomada, sobre os 18 processadores. Acima de 25% em qualquer uma, a tomada é descartada e refeita na mesma posição. As descartadas ficam nos dados.
 - **Prioridade:** o Chrome nasce na normal; o node de cada tomada baixa a dele logo depois.
-- **Controles:** `igual` (base contra base, 8 rodadas) e `atraso` (base contra base com 5 ms plantados por montagem, ou em `prepararSetas`, no lado C; 2 rodadas). O de puxar é na cima1; o das setas, nas três pistas.
+- **Controles:** `igual` (base contra base, 8 rodadas) e `atraso` (base contra base com 5 ms plantados por montagem, ou em `prepararSetas`, no lado C; 2 rodadas). O de puxar é na cima1; o das setas, na tudo-caro.
 - **Jogo ou tela cheia:** o lote para.
+
+- **Mudança às 07h52, depois do controle `igual` de puxar e antes de qualquer número de candidata ou das setas:** 24 de 56 tomadas caíram pela carga alheia, e o plano não cabia no prazo. O controle das setas passou de três pistas para uma, e a ordem virou: puxar na tudo-caro a 4×, setas (tudo-caro, maratona, longa), puxar na cima1, na canhoes-198 e na tudo-caro a 1×. As contas passaram a arredondar em 3 casas, para um resto de ponto flutuante não contar como diferença. A regra não mudou.
 
 ## Regra
 

@@ -18,9 +18,9 @@ const MAX = 25, TENTATIVAS = 3, inicio = Date.now(), fim = Math.min(inicio + Num
 const git = (...a) => execFileSync("git", a, { cwd: repo, maxBuffer: 1 << 28 });
 const PLANO = [   // [arquivo, medida, pistas, CPUs, rodadas, controle]
   ["puxar-igual", "puxar", ["cima1"], [4], 8, "igual"], ["puxar-atraso", "puxar", ["cima1"], [4], 2, "atraso"],
-  ["setas-igual", "setas", ["maratona", "tudo-caro", "longa"], [4], 8, "igual"], ["setas-atraso", "setas", ["maratona", "tudo-caro", "longa"], [4], 2, "atraso"],
-  ["setas", "setas", ["maratona", "tudo-caro", "longa"], [4], 8, ""],
-  ["puxar", "puxar", ["tudo-caro"], [4], 8, ""], ["puxar", "puxar", ["cima1"], [4], 8, ""], ["puxar", "puxar", ["canhoes-198"], [4], 8, ""], ["puxar", "puxar", ["tudo-caro"], [1], 8, ""],
+  ["setas-igual", "setas", ["tudo-caro"], [4], 8, "igual"], ["setas-atraso", "setas", ["tudo-caro"], [4], 2, "atraso"],
+  ["puxar", "puxar", ["tudo-caro"], [4], 8, ""], ["setas", "setas", ["tudo-caro", "maratona", "longa"], [4], 8, ""],
+  ["puxar", "puxar", ["cima1"], [4], 8, ""], ["puxar", "puxar", ["canhoes-198"], [4], 8, ""], ["puxar", "puxar", ["tudo-caro"], [1], 8, ""],
 ];
 async function servirSetas() {
   const arquivos = new Map(), ponto = "function prepararSetas() {";
