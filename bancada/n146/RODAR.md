@@ -86,6 +86,14 @@ Placa, CPU 4×, um Chrome novo por tomada, 8 rodadas de 4 tomadas espelhadas (V 
 - **Encontros diferentes:** a v2.97 deixa de abrir os encontros no arrasto quando a última conta passou de 8 ms. Se V e C caírem em lados diferentes dessa regra, a rodada não conta a favor. Se acontecer em 2 ou mais, a célula vai à liderança sem conclusão.
 - Imagem ou estado diferente reprova, com qualquer tempo.
 
+### Leitura da madrugada de 24/12 (escrita em 23/12, antes de qualquer número)
+
+O `igual` tem até duas tentativas (`madrugada.ps1 -Armar -IgualVezes 2`), porque a regra o reprova por acaso em cerca de 40% das vezes; com duas, em 15% a 21%.
+
+- **`igual` reprovado por `PIORA` na 1ª e aprovado na 2ª:** a noite vale, e as duas tentativas aparecem no resumo.
+- **`igual` reprovado por `GANHO` em qualquer tentativa:** a noite inteira é só indício.
+- **`ESTADO DIFERENTE` no log:** descarta a frente inteira, mesmo que a tabela diga `GANHO`.
+
 ## Quanto demora (estimativa, por contagem de gestos; nunca medido)
 
 | Bloco | Tempo |
