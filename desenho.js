@@ -970,11 +970,12 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     for (const b of destaques) d.soltas.get(b).mostrado = true;
   }
   for (const v of voando) if (vaoCair.has(v[0])) desenharVoando(v[0], v[1], v[2], true);
-  for (const [bs, x, y, e0] of vivas) {
-    const esc = e0 * cresce;
-    if (d.voltando.has(bs.id)) continue;   // (reaparecendo: sem a sombra até voltar)
-    if (esc === 1) ctx.drawImage(sc.canvas, x + sc.x0, y + sc.y0, sc.w, sc.h);
-    else ctx.drawImage(sc.canvas, x + sc.x0 * esc, y + sc.y0 * esc, sc.w * esc, sc.h * esc);
+  const temVolta = d.voltando.size > 0, sombra = sc.canvas, sX = sc.x0, sY = sc.y0, sW = sc.w, sH = sc.h;
+  for (let i = 0; i < vivas.length; i++) {
+    const viva = vivas[i], x = viva[1], y = viva[2], esc = viva[3] * cresce;
+    if (temVolta && d.voltando.has(viva[0].id)) continue;   // (reaparecendo: sem a sombra até voltar)
+    if (esc === 1) ctx.drawImage(sombra, x + sX, y + sY, sW, sH);
+    else ctx.drawImage(sombra, x + sX * esc, y + sY * esc, sW * esc, sH * esc);
   }
   const pulso = 0.6 + 0.4 * Math.sin(agora / 250), [bx, by] = alto(alturaDoQuadro);
   const atlas = d.direto ? null : atlasDasBolinhas(d, z * cresce);
@@ -999,22 +1000,24 @@ export function desenharQuadro(d, ctx, cam, w, h, dpr, sim, fracao, agora, antes
     }
     return false;
   };
-  for (const [b, x0, y0, esc, hq] of vivas) {
+  let alfaAtual = ctx.globalAlpha;
+  const NADA_ALTO = [0, 0], motor = v.giro === "motor";
+  for (let i = 0; i < vivas.length; i++) {
+    const viva = vivas[i], b = viva[0], x0 = viva[1], y0 = viva[2], esc = viva[3], hq = viva[4];
     if (portas.length && entrandoNoCanhao(x0, y0)) continue;
     // (hq: o pulinho de quem bateu forte e a parede segurou; a sombra fica no chão)
-    const [qx, qy] = hq ? alto(hq) : [0, 0];
+    const q = hq ? alto(hq) : NADA_ALTO, qx = q[0], qy = q[1];
     const x = x0 + bx * esc + qx, y = y0 + by * esc + qy, tam = esc * cresce, R = RAIO * tam;
     let volta = 1;   // (CHOQUE NO AR: previu cair e ficou — reaparece aos poucos)
-    if (d.voltando.has(b.id)) { volta = Math.max(0, (agoraF - d.voltando.get(b.id) - 10) / 18); if (volta >= 1) { d.voltando.delete(b.id); volta = 1; } else if (volta <= 0) continue; }
+    if (temVolta && d.voltando.has(b.id)) { volta = Math.max(0, (agoraF - d.voltando.get(b.id) - 10) / 18); if (volta >= 1) { d.voltando.delete(b.id); volta = 1; } else if (volta <= 0) continue; }
     if (b.skin === 5) {   // (o brilho da skin 5, piscando; na cor do dono — ver pintarBrilhoDeSub)
       const r = R * RAIO_DO_BRILHO;
-      ctx.globalAlpha = pulso * volta;
+      if (alfaAtual !== pulso * volta) ctx.globalAlpha = alfaAtual = pulso * volta;
       ctx.drawImage(brilhoParado(), x - r, y - r, r * 2, r * 2);
-      ctx.globalAlpha = 1;
     }
-    ctx.globalAlpha = volta;
+    if (alfaAtual !== volta) ctx.globalAlpha = alfaAtual = volta;
     let a = 0;
-    if (v.giro === "motor") {
+    if (motor) {
       let dg = b.g - b.ag;
       if (dg > Math.PI) dg -= 2 * Math.PI; else if (dg < -Math.PI) dg += 2 * Math.PI;
       a = b.ag + dg * fracao;
