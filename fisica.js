@@ -428,9 +428,12 @@ function iniciarCelulas(sim) {
     for (const [by, linha] of linhas) for (let n = 0; n < LADO_DO_BLOCO; n++) { preencherLinha(by, linha, n); yield; }
     yield* marcarAtalhosDasCelulas(sim.pista, c);
   }
-  const fila = etapas();
+  let fila = null;
   function completar(pausar) {   // (true = terminou)
-    while (!fila.next().done) if (pausar && pausar()) return false;
+    fila ??= etapas();
+    // (se der erro no meio, a próxima tentativa refaz do começo: a fila de um gerador que falhou parece pronta)
+    try { while (!fila.next().done) if (pausar && pausar()) return false; }
+    catch (e) { fila = null; throw e; }
     c.feitas = null;   // (tudo pronto: ninguém mais precisa confirmar)
     return true;
   }
