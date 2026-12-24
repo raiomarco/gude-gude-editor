@@ -1,0 +1,24 @@
+18:49:25 esperando até 02:00:00
+02:00:15 F144 G1: COMEÇOU, ~14 min
+02:07:21 F144 G1: FEITO (OK)
+02:07:35 F143b T1: COMEÇOU, ~18 min
+02:23:05 F143b T1: FEITO (OK)
+02:23:19 F143b B0: COMEÇOU, ~3 min
+02:24:26 F143b B0: FEITO (OK)
+02:24:43 F143b B1: COMEÇOU, ~7 min
+02:26:50 F143b B1: FEITO (OK)
+02:27:04 esperando: CPU em uso acima do limite (25% do total, ou 1 núcleo no WSL). Quem mais usa: wallpaperui (19132), pwsh (133420), Spotify (47144), StreamDeck (5196)
+02:28:17 F143b T2: COMEÇOU, ~11 min
+02:43:41 F143b T2: FEITO (OK)
+02:43:55 F143b T3: COMEÇOU, ~8 min
+02:55:58 F143b T3: FEITO (OK)
+02:56:14 F144 T2: COMEÇOU, ~12 min
+03:14:14 F144 T2: FEITO (OK)
+03:14:26 F143b T4: COMEÇOU, ~9 min
+03:28:59 F143b T4: PARCIAL (PARCIAL: tempo esgotado; repetir o comando retoma)
+03:29:12 F144 G2: COMEÇOU, ~14 min
+03:35:27 F144 G2: FEITO (OK)
+03:35:42 F143b T4: COMEÇOU, ~9 min
+03:50:09 F143b T4: PARCIAL (PARCIAL: tempo esgotado; repetir o comando retoma)
+03:50:09 FICOU DE FORA F143b T4: duas tentativas sem completar
+03:50:09 FIM do condutor

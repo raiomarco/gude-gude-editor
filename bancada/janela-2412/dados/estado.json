@@ -1,0 +1,90 @@
+{
+ "lotes": {
+  "F144 ensaio-giro": {
+   "situacao": "feito",
+   "tentativas": 0,
+   "resumo": "ensaio OK"
+  },
+  "F143b ensaio": {
+   "situacao": "feito",
+   "tentativas": 0,
+   "resumo": "ensaio OK"
+  },
+  "F144 G1": {
+   "situacao": "feito",
+   "tentativas": 0,
+   "desde": 1798088413709,
+   "resumo": "OK",
+   "ate": 1798088841288
+  },
+  "F143b T1": {
+   "situacao": "feito",
+   "tentativas": 0,
+   "desde": 1798088853243,
+   "resumo": "OK",
+   "ate": 1798089785624
+  },
+  "F143b B0": {
+   "situacao": "feito",
+   "tentativas": 0,
+   "desde": 1798089798279,
+   "resumo": "OK",
+   "ate": 1798089866405
+  },
+  "F143b B1": {
+   "situacao": "feito",
+   "tentativas": 0,
+   "desde": 1798089878639,
+   "resumo": "OK",
+   "ate": 1798090010431
+  },
+  "F143b T2": {
+   "situacao": "feito",
+   "tentativas": 0,
+   "desde": 1798090095927,
+   "resumo": "OK",
+   "ate": 1798091021886
+  },
+  "F143b T3": {
+   "situacao": "feito",
+   "tentativas": 0,
+   "desde": 1798091033109,
+   "resumo": "OK",
+   "ate": 1798091758241
+  },
+  "F144 T2": {
+   "situacao": "feito",
+   "tentativas": 0,
+   "desde": 1798091770243,
+   "resumo": "OK",
+   "ate": 1798092854258
+  },
+  "F143b T4": {
+   "situacao": "parcial",
+   "tentativas": 2,
+   "desde": 1798094140853,
+   "resumo": "PARCIAL: tempo esgotado; repetir o comando retoma",
+   "ate": 1798095009845
+  },
+  "F144 G2": {
+   "situacao": "feito",
+   "tentativas": 0,
+   "desde": 1798093750194,
+   "resumo": "OK",
+   "ate": 1798094127888
+  }
+ },
+ "fora": {
+  "F144 ensaio-giro": "feito",
+  "F144 G1": "feito",
+  "F143b ensaio": "feito",
+  "F143b T1": "feito",
+  "F143b B0": "feito",
+  "F143b B1": "feito",
+  "F143b T2": "feito",
+  "F143b T3": "feito",
+  "F144 T2": "feito",
+  "F143b T4": "duas tentativas sem completar",
+  "F144 G2": "feito"
+ }
+}
