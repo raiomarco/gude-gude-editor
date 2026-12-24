@@ -1,0 +1,17 @@
+2026-12-24T02:43:56.8392374-03:00 INÍCIO lote T3, 8 unidades, teto 02:56
+2026-12-24T02:44:55.0916533-03:00 DESCARTADO PDE-tudo-caro-2d-inicio-placa-1-200-0-3-01: CPU de terceiros na tomada 2: 25.07%
+2026-12-24T02:45:44.6537795-03:00 DESCARTADO PDE-tudo-caro-2d-inicio-placa-1-200-0-3-01: CPU de terceiros na tomada 2: 28.33%
+2026-12-24T02:46:32.9082737-03:00 DESCARTADO PDE-tudo-caro-2d-inicio-placa-1-200-0-3-01: CPU de terceiros na tomada 1: 31.75%
+2026-12-24T02:47:17.1643810-03:00 OK PDE-tudo-caro-2d-inicio-placa-1-200-0-3-01 em 44.2 s; terceiros: 11,73, 9,95, 13,11, 10,78, 10,9, 11,15%
+2026-12-24T02:48:03.1748751-03:00 OK PDE-tudo-caro-2d-inicio-placa-1-200-0-3-02 em 46 s; terceiros: 10,77, 22,49, 14,47, 15,54, 16,92, 16,15%
+2026-12-24T02:48:48.0710395-03:00 OK PDE-tudo-caro-2d-inicio-placa-1-200-0-3-03 em 44.9 s; terceiros: 16,14, 12,85, 10,45, 19,39, 17,52, 12,42%
+2026-12-24T02:49:33.4845350-03:00 OK PDE-tudo-caro-2d-inicio-placa-1-200-0-3-04 em 45.4 s; terceiros: 12,82, 12,87, 18,65, 15,05, 10,26, 15,54%
+2026-12-24T02:50:19.3973490-03:00 DESCARTADO PDE-tudo-caro-2d-inicio-placa-1-200-0-3-05: CPU de terceiros na tomada 4: 26.83%
+2026-12-24T02:51:06.5191952-03:00 DESCARTADO PDE-tudo-caro-2d-inicio-placa-1-200-0-3-05: CPU de terceiros na tomada 6: 44.13%
+2026-12-24T02:51:58.7044704-03:00 DESCARTADO PDE-tudo-caro-2d-inicio-placa-1-200-0-3-05: CPU de terceiros na tomada 4: 26.34%
+2026-12-24T02:52:46.4000558-03:00 OK PDE-tudo-caro-2d-inicio-placa-1-200-0-3-05 em 47.7 s; terceiros: 10,45, 16,48, 11,98, 10,06, 12,06, 13,41%
+2026-12-24T02:53:33.6850562-03:00 DESCARTADO PDE-tudo-caro-2d-inicio-placa-1-200-0-3-06: CPU de terceiros na tomada 1: 30.39%
+2026-12-24T02:54:21.0659772-03:00 OK PDE-tudo-caro-2d-inicio-placa-1-200-0-3-06 em 47.4 s; terceiros: 18,36, 18,37, 16,93, 20,85, 17,39, 21,2%
+2026-12-24T02:55:07.4142789-03:00 OK PDE-tudo-caro-2d-inicio-placa-1-200-0-3-07 em 46.3 s; terceiros: 17, 9,1, 17,27, 16, 15,97, 16,48%
+2026-12-24T02:55:54.7100227-03:00 OK PDE-tudo-caro-2d-inicio-placa-1-200-0-3-08 em 47.3 s; terceiros: 8,83, 9,1, 16,86, 11,35, 17,88, 23,6%
+removido
