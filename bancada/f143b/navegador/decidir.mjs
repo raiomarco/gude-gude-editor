@@ -11,7 +11,7 @@ export function decidir(linhas) {
   const barulhento = (c) => ["D", "E"].some((l) => (comparar(c.blocos, MEDIANO, "P", l)?.ruido ?? 0) > RUIDO_MAXIMO), falta = (c) => c.blocos.length < BLOCOS;
   const dizer = (regra, estado, texto) => saida.push({ regra, estado, texto });
   // 1. Início, CPU 4×, 200 bolinhas: o maior intervalo tem de cair na Tudo Caro ou na Cima4 (em D ou em E)
-  const inicio = ["tudo-caro", "cima4"].map((p) => casos.find(({ t }) => t.pista === p && t.largada === "inicio" && t.cpu === 4 && t.bolinhas === 200 && t.modo === "2d" && !t.espera));
+  const inicio = ["tudo-caro", "cima4"].map((p) => casos.find(({ t }) => t.pista === p && t.largada === "inicio" && t.cpu === 4 && t.bolinhas === 200 && (t.modo === "2d" || t.modo === "simples") && !t.espera));
   let parar = false;
   if (inicio.some((c) => !c)) dizer("Início 4×", "FALTA", "faltam tomadas da Tudo Caro ou da Cima4");
   else {
