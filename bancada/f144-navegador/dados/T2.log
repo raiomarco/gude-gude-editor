@@ -17,3 +17,11 @@ removido
 2026-12-23T13:18:04.7915058-03:00 INÍCIO lote T2, 3 unidades, teto 13:37
 2026-12-23T13:37:16.0267446-03:00 DESCARTADO tempo-cima4-placa-4-01: LIMITE
 removido
+2026-12-24T02:56:15.5306454-03:00 INÍCIO lote T2, 3 unidades, teto 03:15
+2026-12-24T02:59:21.6255967-03:00 OK tempo-cima4-placa-4-01 em 186 s; terceiros: 14,02, 14,52, 17,7, 17,48, 23,16, 22,93%
+2026-12-24T03:02:17.5491773-03:00 DESCARTADO tempo-cima4-placa-4-02: CPU de terceiros na tomada 5: 48.04%
+2026-12-24T03:05:51.8187042-03:00 DESCARTADO tempo-cima4-placa-4-02: CPU de terceiros na tomada 1: 53.98%
+2026-12-24T03:08:36.4350936-03:00 DESCARTADO tempo-cima4-placa-4-02: CPU de terceiros na tomada 2: 26.97%
+2026-12-24T03:11:22.1742702-03:00 OK tempo-cima4-placa-4-02 em 165.7 s; terceiros: 12,68, 14,25, 22,35, 18,75, 11,79, 13,41%
+2026-12-24T03:14:05.2252668-03:00 OK tempo-cima4-placa-4-03 em 163 s; terceiros: 19,59, 16,7, 12,31, 12,79, 15,32, 14,25%
+removido
