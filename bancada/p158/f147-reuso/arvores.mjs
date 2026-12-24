@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 // P158: R = a base; C2 = a árvore R da P158 (aud/integracao-28); J = a árvore T (aud/integracao-30). E1 a E7 plantados na C2, E8 na J.
-export const REFS = { R: "16e03bc9", C1: "5b4bc5d8", C2: "8ae27de5", J: "0a43d3de" };
+export const REFS = { R: "16e03bc9", C1: "5b4bc5d8", C2: "36c9993c", J: "0a43d3de" };
 const raiz = fileURLToPath(new URL("arvores/", import.meta.url)), repo = fileURLToPath(new URL("../../../", import.meta.url));
 const git = (...a) => execFileSync("git", a, { cwd: repo, maxBuffer: 1 << 28 });
 const ler = (a, f) => readFileSync(`${raiz}${a}/${f}`, "utf8"), gravar = (a, f, s) => writeFileSync(`${raiz}${a}/${f}`, s);

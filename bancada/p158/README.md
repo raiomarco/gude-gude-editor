@@ -1,10 +1,10 @@
 # P158: a árvore com tudo, em Node (24/12/2026, buck)
 
 - **V** = v2.97, `d0b95eca`.
-- **R** = `aud/integracao-28`, `8ae27de5`: as `pr/*` da lista, `v297/setas-reuso`, `v297/biblioteca-uma`, `v297/montagem-guardada-2` e `v297/preload`. Sem `lados-perto` e `grade-folga`.
+- **R** = `aud/integracao-28`, `36c9993c`: as `pr/*` da lista, `v297/setas-reuso`, `v297/biblioteca-uma`, `v297/montagem-guardada-2` e `v297/preload`. Sem `lados-perto` e `grade-folga`.
 - **T** = `origin/aud/integracao-30`, `0a43d3de`.
 
-R foi mesclada do zero. Só houve os dois conflitos previstos (`blocos.js`, `externo.js`). O resultado é byte a byte igual a `3609cf2b`, o ponto da T logo antes de `lados-perto` e `grade-folga`.
+R foi mesclada do zero. (As provas rodaram com `8ae27de5`; `36c9993c` é a mesma árvore, só com a linha de coautoria nos merges.) Só houve os dois conflitos previstos (`blocos.js`, `externo.js`). O resultado é byte a byte igual a `3609cf2b`, o ponto da T logo antes de `lados-perto` e `grade-folga`.
 
 Os números saem de `node bancada/p158/resumo.mjs`, que lê `dados-medida/`.
 

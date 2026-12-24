@@ -1,7 +1,7 @@
 // P158, prova 5: V = v2.97; R = aud/integracao-28; S = R que solta a penúltima montagem ao Testar. uso (na raiz do repo): node bancada/p158/memoria/arvores.mjs
 import assert from "node:assert/strict"; import { execFileSync } from "node:child_process"; import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const raiz = new URL("arvores/", import.meta.url).pathname, trocar = (s, de, para) => { assert.equal(s.split(de).length, 2, de); return s.replace(de, () => para); };
-for (const [a, ref] of [["V", "d0b95eca"], ["R", "8ae27de5"], ["S", "8ae27de5"]]) {
+for (const [a, ref] of [["V", "d0b95eca"], ["R", "36c9993c"], ["S", "36c9993c"]]) {
   mkdirSync(raiz + a, { recursive: true }); execFileSync("tar", ["-x", "-C", raiz + a], { input: execFileSync("git", ["archive", ref, "--", ":(glob)*.js"], { maxBuffer: 1 << 28 }) });
   writeFileSync(raiz + a + "/package.json", '{"type":"module"}\n');
   let e = readFileSync(raiz + a + "/editor.js", "utf8"), x = readFileSync(raiz + a + "/externo.js", "utf8");

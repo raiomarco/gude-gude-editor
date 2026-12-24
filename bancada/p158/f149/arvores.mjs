@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-export const REFS = { V: "d0b95eca", C: "8ae27de5", T: "0a43d3de" };
+export const REFS = { V: "d0b95eca", C: "36c9993c", T: "0a43d3de" };
 export const ERROS = {
   E1: ["outra ação não conclui a montagem pendente", "if (repeticao(e) !== pendente) concluirMontagem();", ""],
   E2: ["a repetição não grava o passo do desfazer", "arrumarBotoes(); anotarMudanca(); pendente = \"seta\";", "arrumarBotoes(); pendente = \"seta\";"],
