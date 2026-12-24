@@ -14,3 +14,11 @@ removido
 2026-12-24T03:48:36.0249862-03:00 DESCARTADO PDE-tudo-caro-2d-inicio-placa-4-1000-0-20-03: CPU de terceiros na tomada 2: 36.08%
 2026-12-24T03:50:08.1800729-03:00 DESCARTADO PDE-tudo-caro-2d-inicio-placa-4-1000-0-20-03: LIMITE
 removido
+2026-12-24T15:44:46.4850618-03:00 INÍCIO lote T4, 6 unidades, teto 16:13
+2026-12-24T15:47:21.3515106-03:00 OK PDE-tudo-caro-2d-inicio-placa-4-1000-0-20-03 em 154.7 s; terceiros: 17,44, 14,91, 17,43, 18,23, 15,69, 16,85%
+2026-12-24T15:49:55.3946680-03:00 OK PDE-tudo-caro-2d-inicio-placa-4-1000-0-20-04 em 154 s; terceiros: 15,67, 11,82, 14,16, 14,61, 15,81, 16,63%
+2026-12-24T15:52:28.9412655-03:00 OK PDE-tudo-caro-2d-inicio-placa-4-1000-0-20-05 em 153.5 s; terceiros: 18,02, 15,04, 16,23, 15,88, 14,15, 16,49%
+2026-12-24T15:55:04.9779285-03:00 OK PDE-tudo-caro-2d-inicio-placa-4-1000-0-20-06 em 155.9 s; terceiros: 21,48, 20,02, 12,47, 15,34, 13,45, 15,14%
+2026-12-24T15:57:43.8563286-03:00 OK PDE-tudo-caro-2d-inicio-placa-4-1000-0-20-07 em 158.8 s; terceiros: 16,46, 21,12, 13,58, 15,58, 16,64, 12,92%
+2026-12-24T16:00:24.9242585-03:00 OK PDE-tudo-caro-2d-inicio-placa-4-1000-0-20-08 em 161 s; terceiros: 11,86, 15,18, 15,43, 11,84, 14,46, 14,06%
+removido
