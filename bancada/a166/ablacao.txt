@@ -1,0 +1,8 @@
+ruído |V−V2| por rodada: 13.17 0.83 7.00  mediana 7.00
+V    F 40.84 JS do desenho 7.03 passos/quadro 2.23 | média(V,V2) − braço: 6.58 0.42 -3.50 | CPU alheia 14.7 16.2 18.3
+S    F 38.15 JS do desenho 6.63 passos/quadro 1.97 | média(V,V2) − braço: 7.43 3.64 -0.31 | CPU alheia 17.4 10.1 23.7
+B    F 41.83 JS do desenho 7.15 passos/quadro 2.03 | média(V,V2) − braço: -0.07 -1.54 -4.00 | CPU alheia 22.6 20.4 23.8
+K    F 34.00 JS do desenho 6.17 passos/quadro 1.90 | média(V,V2) − braço: 3.91 3.77 5.12 | CPU alheia 20.5 22.2 13.3
+SBK  F 23.75 JS do desenho 4.96 passos/quadro 1.46 | média(V,V2) − braço: 11.44 14.02 18.68 | CPU alheia 18 12.6 9.3
+T    F 18.13 JS do desenho 3.47 passos/quadro 1.21 | média(V,V2) − braço: 11.94 19.63 20.56 | CPU alheia 17.9 11.2 8.2
+V2   F 38.18 JS do desenho 7.06 passos/quadro 1.99 | média(V,V2) − braço: -6.58 -0.42 3.50 | CPU alheia 24.3 11 8.8

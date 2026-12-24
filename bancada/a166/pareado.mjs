@@ -75,7 +75,10 @@ try{
   assert.equal(ini.length,js.length);
   const caros=ev.filter(e=>e.ph==='X'&&e.pid+'/'+e.tid===th&&(e.name==='RasterImplementation::RasterCHROMIUM'||e.name==='Commit')).sort((x,y)=>x.ts-y.ts);
   const quadros=ini.map((m,i)=>{const ate=ini[i+1]?.ts??Infinity,q={k:+m.name.slice(5),t:js[i][2],js:(fins[i].tts-m.tts)/1000,raster:0,commit:0};
-    for(const e of caros) if(e.ts>=m.ts&&e.ts<ate) q[e.name==='Commit'?'commit':'raster']+=e.tdur/1000; return q}).filter(q=>q.t>=2000&&q.t<11000);
+    for(const e of caros) if(e.ts>=m.ts&&e.ts<ate) {
+      if(e.name==='Commit') q.commit+=e.tdur/1000;
+      else {q.raster+=e.tdur/1000; if(caros.some(c=>c.name==='Commit'&&c.ts<=e.ts&&c.ts+c.dur>=e.ts+e.dur)) q.commit-=e.tdur/1000;}   // (o Raster acontece dentro do Commit: não conta duas vezes)
+    } return q}).filter(q=>q.t>=2000&&q.t<11000);
   const med=a=>{const v=a.toSorted((x,y)=>x-y);return (v[(v.length-1)>>1]+v[v.length>>1])/2};
   const r={cpu:+cpuArg,ordem:LADOS,...carga,hora:new Date(),bracos:LADOS.map((l,k)=>{const q=quadros.filter(x=>x.k===k);return {lado:l,quadros:q.length,js:med(q.map(x=>x.js)),raster:med(q.map(x=>x.raster)),commit:med(q.map(x=>x.commit)),total:med(q.map(x=>x.js+x.raster+x.commit))}})};
   appendFileSync(resumoSaida,JSON.stringify(r)+'\n');

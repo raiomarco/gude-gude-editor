@@ -1,0 +1,2 @@
+V F médio 36.61 callback 27.95 desenho JS 7.01 passos/quadro 2.07 física por passo ≈ 10.10 custo sem física 15.67 multiplicador 1/(1−p/16,67) = 2.54
+SBK F médio 23.99 callback 19.56 desenho JS 4.90 passos/quadro 1.44 física por passo ≈ 10.16 custo sem física 9.33 multiplicador 1/(1−p/16,67) = 2.56

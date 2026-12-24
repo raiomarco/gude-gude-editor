@@ -1,0 +1,38 @@
+quadros no trecho de 5 s: 137 = 36.50 ms por quadro
+
+Renderer · CrRendererMain: parede   36.62 cpu   36.61
+  27.42   27.46     1.1 FunctionCall
+   5.96    5.96     2.0 RasterImplementation::RasterCHROMIUM
+   1.31    1.32     1.0 Commit
+   0.28    0.28     1.0 LocalFrameView::performLayout
+   0.27    0.27     6.1 ThreadControllerImpl::RunTask
+   0.17    0.18     1.0 PageAnimator::serviceScriptedAnimations
+   0.15    0.15     2.0 Paint
+   0.09    0.09     1.0 Blink.PrePaint.UpdateTime
+   0.08    0.07     1.0 WebFrameWidgetImpl::UpdateLifecycle
+   0.08    0.08     1.0 ProxyMain::BeginMainFrame
+   0.07    0.07     1.0 Layerize
+   0.05    0.06     1.1 v8.callFunction
+   0.04    0.04     1.0 Blink.Paint.UpdateTime
+
+GPU Process · CrGpuMain: parede    2.63 cpu    2.53
+   1.77    1.78     3.0 RasterDecoderImpl::DoRasterCHROMIUM::Deserializing
+   0.50    0.50     3.0 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush
+   0.14    0.13     2.8 CommandBufferService:PutChanged
+   0.06    0.06     1.0 CommitPresentedFrameToCA
+   0.06    0.01     1.9 IOSurfaceImageBacking::WaitForCommandsToBeScheduled::Dawn
+
+Renderer · ThreadPoolForegroundWorker: parede    1.53 cpu    1.51
+   1.45    1.45     2.1 ThreadPool_RunTask
+   0.03    0.02     0.0 V8.GC_MC_BACKGROUND_MARKING
+
+Renderer · ThreadPoolForegroundWorker: parede    0.44 cpu    0.43
+   0.40    0.40     0.5 ThreadPool_RunTask
+   0.03    0.02     0.0 V8.GC_MC_BACKGROUND_MARKING
+
+Renderer · Compositor: parede    0.32 cpu    0.14
+   0.05    0.01     1.0 GpuChannelHost::VerifyFlush
+   0.05    0.04     5.4 Graphics.Pipeline
+
+GPU Process · VizCompositorThread: parede    0.13 cpu    0.08
+   0.05    0.04     8.3 Graphics.Pipeline

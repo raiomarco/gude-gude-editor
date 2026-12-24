@@ -14,7 +14,7 @@ RGBA da tela inteira, quadro a quadro, relógio e semente fixos: protótipo cont
 
 Três rodadas por braço em CPU 4×: S sem sombras de contato, B sem brilho da skin 5, K sem as cópias do atlas, SBK sem os três, T como na W164 (também sem quedas, mortes, chegadas e bolinhas no ar), V e V2. Parte que custa menos que o ruído (mediana de |V − V2|) fica de fora.
 
-## Mudança registrada às 20h36 de 24/12, antes do primeiro número da medida pareada
+## Mudança registrada às 20h34 de 24/12, antes do primeiro número da medida pareada
 
 A máquina ficou ocupada por outros agentes: 30 min deram 13 tomadas válidas. O lote de cinco braços parou de propósito. Duas trocas:
 

@@ -1,0 +1,36 @@
+quadros no trecho de 5 s: 209 = 23.92 ms por quadro
+
+Renderer · CrRendererMain: parede   23.96 cpu   23.95
+  19.27   19.32     1.1 FunctionCall
+   2.58    2.60     2.0 RasterImplementation::RasterCHROMIUM
+   0.75    0.75     1.0 Commit
+   0.26    0.25     1.0 LocalFrameView::performLayout
+   0.18    0.17     2.0 Paint
+   0.09    0.09     1.0 FrameRequestCallbackCollection::ExecuteFrameCallbacks
+   0.07    0.07     1.0 Blink.PrePaint.UpdateTime
+   0.06    0.06     1.0 Layerize
+   0.05    0.04     5.7 ThreadControllerImpl::RunTask
+   0.04    0.04     1.0 Blink.Paint.UpdateTime
+   0.04    0.03     1.0 ProxyMain::BeginMainFrame
+   0.03    0.03     1.9 LocalFrameView::ScheduleAnimation
+   0.03    0.03     1.0 Document::recalcStyle
+
+GPU Process · CrGpuMain: parede    1.49 cpu    1.42
+   0.85    0.85     3.0 RasterDecoderImpl::DoRasterCHROMIUM::Deserializing
+   0.35    0.35     3.0 RasterDecoderImpl::DoEndRasterCHROMIUM::Flush
+   0.12    0.11     2.4 CommandBufferService:PutChanged
+   0.05    0.05     1.0 CommitPresentedFrameToCA
+   0.03    0.01     2.0 IOSurfaceImageBacking::WaitForCommandsToBeScheduled::Dawn
+
+Renderer · ThreadPoolForegroundWorker: parede    1.10 cpu    1.09
+   1.07    1.07     1.7 ThreadPool_RunTask
+
+Renderer · Compositor: parede    0.27 cpu    0.12
+   0.05    0.01     1.0 GpuChannelHost::VerifyFlush
+   0.04    0.03     3.9 Graphics.Pipeline
+
+Renderer · ThreadPoolForegroundWorker: parede    0.13 cpu    0.13
+   0.13    0.13     0.3 ThreadPool_RunTask
+
+GPU Process · VizCompositorThread: parede    0.11 cpu    0.07
+   0.04    0.03     6.9 Graphics.Pipeline
