@@ -1,0 +1,25 @@
+OK    fisica                  17/ 17 (rodados 17) | casos iguais=57/57 diferentes=0
+OK    fisica-controle          1/  1 (rodados 1) | {}
+OK    ciclos-cheia            22/ 22 (rodados 22) | iguais=22 diferentes=0 passos=82740 comp=110040 conf=0 duasParcial=0
+OK    ciclos-sorteio          22/ 22 (rodados 22) | iguais=22 diferentes=0 passos=82740 comp=110040 conf=168600 duasParcial=11448
+OK    ciclos-nunca            22/ 22 (rodados 22) | iguais=22 diferentes=0 passos=82740 comp=110040 conf=206321 duasParcial=11700
+OK    ciclos-controle          4/  4 (rodados 4) | iguais=0 diferentes=4 passos=1158 comp=1339 conf=5835 duasParcial=180
+OK    celulas                 22/ 22 (rodados 22) | iguais=22 diferentes=0 celulas=11440696 confirmadas=11440696
+OK    celulas-controle         5/  5 (rodados 5) | iguais=0 diferentes=5 celulas=184120 confirmadas=184120
+OK    pas-sorteio              1/  1 (rodados 1) | pas-sorteio 4000: IGUAL 0 de 4000 cenas; 75643 empurrões, 8824 entradas em roleta nova
+OK    pas-sorteio-controle     2/  2 (rodados 2) | pas-sorteio --sem-novas: DIFERENTE 1 de 4000 cenas; 75643 empurrões, 0 entradas em roleta nova | pas-sorteio MUT=borda: DIFERENTE 4 de 4000 cenas; 75643 empurrões, 0 entradas em roleta nova
+OK    j169-junta               1/  1 (rodados 1) | JUNTA 60/60
+OK    j169-junta-controle      1/  1 (rodados 1) | acusou=13/13 naoAcusou=0
+OK    j169                     1/  1 (rodados 1) | JUNTA 60/60
+OK    j169-controle            1/  1 (rodados 1) | acusou=13/13 naoAcusou=0
+OK    f147-prova              85/ 85 (rodados 85) | {"quadros":33936,"sequencias":1002,"passos":13026,"diferentes":0}
+OK    f147-fisica              4/  4 (rodados 4) | {"diferentes":0}
+OK    f147-dirigidos           1/  1 (rodados 1) | {}
+OK    f147-controle           14/ 14 (rodados 14) | {"quadros":2852,"sequencias":90,"passos":1070,"diferentes":684}
+OK    corridas                10/ 10 (rodados 10) | {"corridas":240,"diferentes":0}
+OK    corridas-controle        1/  1 (rodados 1) | {"corridas":24,"diferentes":24}
+OK    tecla                   81/ 81 (rodados 81) | {"eventos":15465,"quadros":6365,"sequencias":248,"diferentes":0,"linhas":41068,"passos":61}
+OK    tecla-controle          19/ 19 (rodados 19) | {"eventos":3036,"quadros":1115,"sequencias":45,"diferentes":1238,"linhas":3033}
+OK    codigos                 22/ 22 (rodados 22) | {"contas":527,"codigos":160,"leituras":326,"diferentes":0}
+OK    codigos-aparadas         3/  3 (rodados 3) | {"contas":47,"codigos":13,"leituras":0,"diferentes":0}
+OK    codigos-controle         3/  3 (rodados 3) | {"contas":62,"codigos":18,"leituras":36,"diferentes":49}

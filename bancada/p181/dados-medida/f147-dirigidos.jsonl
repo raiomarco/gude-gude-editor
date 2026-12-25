@@ -1,0 +1,1 @@
+{"id":"0212-f147-dirigidos-dirigidos_C2_cima1","grupo":"f147-dirigidos","nome":"dirigidos C2 cima1","codigo":0,"esperado":0,"ok":true,"segundos":0.4,"hora":"2026-12-25T11:34:09.169Z","load1Inicio":24.64,"load1Fim":24.64,"texto":"{\n \"arvore\": \"C2\",\n \"pista\": \"cima1\",\n \"casos\": 38,\n \"reprovados\": 0,\n \"ruins\": []\n}"}
