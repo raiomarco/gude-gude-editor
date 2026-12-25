@@ -1,0 +1,15 @@
+2026-12-25T05:58:44.0976741-03:00 INÍCIO lote R4, 12 unidades, teto 06:32
+2026-12-25T06:00:10.1281577-03:00 OK roletas-BN-tudo-caro-4x-01 em 85.9 s; terceiros: 12,03, 12,04, 11,09, 12,87%
+2026-12-25T06:01:39.6328141-03:00 OK roletas-BN-roletas-4x-01 em 89.5 s; terceiros: 12,36, 10,99, 12,41, 9,93%
+2026-12-25T06:03:06.3476078-03:00 OK roletas-BN-tudo-caro-4x-02 em 86.5 s; terceiros: 14,12, 14, 14,96, 14,09%
+2026-12-25T06:04:41.3420902-03:00 OK roletas-BN-roletas-4x-02 em 95 s; terceiros: 17,12, 17,09, 12,28, 12,58%
+2026-12-25T06:06:07.0025991-03:00 OK roletas-BN-tudo-caro-4x-03 em 85.6 s; terceiros: 13,69, 11,88, 13,15, 11,95%
+2026-12-25T06:07:35.6016912-03:00 OK roletas-BN-roletas-4x-03 em 88.6 s; terceiros: 11,78, 16,09, 10,56, 17,92%
+2026-12-25T06:09:01.8258997-03:00 OK roletas-BN-tudo-caro-4x-04 em 86.2 s; terceiros: 15,72, 12,62, 16,04, 11,67%
+2026-12-25T06:10:46.4317472-03:00 DESCARTADO roletas-BN-roletas-4x-04: CPU de terceiros na tomada 3: 43.5%
+2026-12-25T06:12:16.4751316-03:00 OK roletas-BN-roletas-4x-04 em 90 s; terceiros: 16,4, 16,16, 19,79, 17,87%
+2026-12-25T06:13:43.6329900-03:00 OK roletas-BN-tudo-caro-4x-05 em 87.1 s; terceiros: 16,05, 14,28, 12,03, 13,86%
+2026-12-25T06:15:15.0098049-03:00 OK roletas-BN-roletas-4x-05 em 91.4 s; terceiros: 11,27, 14,44, 10,92, 12,5%
+2026-12-25T06:16:40.4805020-03:00 OK roletas-BN-tudo-caro-4x-06 em 85.4 s; terceiros: 14,4, 11,27, 15,34, 11,03%
+2026-12-25T06:18:10.2806401-03:00 OK roletas-BN-roletas-4x-06 em 89.8 s; terceiros: 11,12, 13,86, 11,65, 18,1%
+removido
