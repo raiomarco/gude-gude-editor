@@ -1,0 +1,1 @@
+{"id":"0018-fisica-controle-K3_botao-e-porta","grupo":"fisica-controle","nome":"K3 botao-e-porta","codigo":1,"esperado":1,"ok":true,"segundos":1,"hora":"2026-12-25T05:01:27.229Z","load1Inicio":59.41,"load1Fim":59.41,"texto":"DIFERENTE botao-e-porta/30/20s assinatura 679f234b (ref ddf801cf) — primeiro resumo diferente no passo 1\nFALHOU: 1 caso(s) diferente(s)"}
