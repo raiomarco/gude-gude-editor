@@ -29,7 +29,7 @@ if($Iniciar){
  if(Test-JanelaQuieta $plano.minutos){throw 'Janela quieta (01h30 às 05h00): este lote não cabe agora.'}
  $vivos=@(Get-CimInstance Win32_Process -Filter "Name='pwsh.exe'" | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match '(n173|f144-navegador|f143b[\\/]navegador)[\\/]lote\.ps1' -and $_.CommandLine -notmatch '-Iniciar' })
  if($vivos.Count){throw "Já há um lote de navegador vivo: $($vivos.ProcessId -join ', ')"}
- ssh surge "~/busbar/bin/carga-arc entrar --lideranca GUDE --thread $Thread --min $($plano.minutos) --esperar $Esperar --descricao 'N173 navegador, lote $Lote'"
+ ssh -n surge "~/busbar/bin/carga-arc entrar --lideranca GUDE --thread $Thread --min $($plano.minutos) --esperar $Esperar --descricao 'N173 navegador, lote $Lote'"
  if($LASTEXITCODE -ne 0){"Fila do arc: não entrou (código $LASTEXITCODE). Nada rodou."; exit $LASTEXITCODE}
  $criou=$false
  try {
@@ -41,7 +41,7 @@ if($Iniciar){
   $r=Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=$linha;CurrentDirectory=$dir;ProcessStartupInformation=$oculto}
   if($r.ReturnValue -ne 0){throw "WMI não criou o processo: $($r.ReturnValue)"}
   $criou=$true; "PID=$($r.ProcessId); $(@($plano.unidades).Count) unidades, ~$($plano.minutos) min; resultado em $base.FIM"
- } finally { if(-not $criou){ssh surge "~/busbar/bin/carga-arc sair --thread $Thread"} }
+ } finally { if(-not $criou){ssh -n surge "~/busbar/bin/carga-arc sair --thread $Thread"} }
  exit
 }
 $p=Get-Process -Id $PID; $p.PriorityClass='BelowNormal'; $p.ProcessorAffinity=[intptr]0xffffff   # (24 dos 32 processadores)
@@ -99,7 +99,7 @@ try {
  }
 } catch { if("$_" -eq 'LIMITE'){$resumo.Add('PARCIAL: tempo esgotado; repetir o comando retoma')}else{$resumo.Add("ERRO: $_")}; $falhou=$true; [Console]::Error.WriteLine("$_") }
 finally {
- ssh surge "~/busbar/bin/carga-arc sair --thread $Thread"
+ ssh -n surge "~/busbar/bin/carga-arc sair --thread $Thread"
  $resumo.Add("fila do arc: sair devolveu $LASTEXITCODE")
  [IO.File]::WriteAllText("$base.FIM","$(if($falhou){'COM FALHA'}else{'OK'})`nde $($inicio.ToString('HH:mm:ss')) a $([DateTimeOffset]::Now.ToString('HH:mm:ss'))`n$($resumo -join "`n")`n")
  Save-Marco "N173 no navegador: $(if($ensaio){'ensaio de funcionamento'}else{"lote $Lote ($($plano.desc))"})"
