@@ -1,0 +1,13 @@
+tudo-caro 1000 base 4.490 cand 3.774 ms/passo; ganho 0.782 (0.58 0.80 0.82 0.78 0.97 1.31 0.75 0.58 0.34 0.51), ruído 0.551, acima 8/10 | cpu antes 31%
+cima4 1000 base 2.038 cand 1.888 ms/passo; ganho 0.175 (-0.01 0.19 0.30 0.34 0.17 0.11 0.09 0.20 0.16 0.18), ruído 0.118, acima 7/10 | cpu antes 37%
+cima3 1000 base 2.095 cand 2.116 ms/passo; ganho 0.034 (0.03 0.06 0.03 -0.02 -0.15 0.16), ruído 0.064, acima 1/6 | cpu antes 17%
+tudo-caro 200 base 0.733 cand 0.668 ms/passo; ganho 0.105 (0.11 0.08 0.14 0.05 0.04 0.12), ruído 0.028, acima 6/6 | cpu antes 44%
+cima4 200 base 0.421 cand 0.432 ms/passo; ganho 0.010 (-0.06 0.01 0.08 0.01 0.04 -0.01), ruído 0.050, acima 1/6 | cpu antes 34%
+roletas 1000 base 6.118 cand 4.765 ms/passo; ganho 1.803 (1.29 1.80 1.92 0.62), ruído 0.949, acima 3/4 | cpu antes 30%
+FIM
+referencia-d0b95ec-v295.json saiu 0 iguais 6 diferentes 0
+referencia-d0b95ec-botao-e-porta.json saiu 0 iguais 1 diferentes 0
+referencia-d0b95ec-queda.json saiu 0 iguais 16 diferentes 0
+referencia-d0b95ec-extra.json saiu 0 iguais 9 diferentes 0
+referencia-d0b95ec.json saiu 0 iguais 8 diferentes 0
+referencia-d0b95ec-estresse.json saiu 0 iguais 10 diferentes 0
