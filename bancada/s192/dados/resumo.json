@@ -1,8 +1,8 @@
 {
-  "geradoEm": "2026-12-25T15:49:16.196Z",
+  "geradoEm": "2026-12-25T19:43:09.615Z",
   "prova1": {
-    "sessoes": 17,
-    "passaram": 15,
+    "sessoes": 20,
+    "passaram": 18,
     "falharam": [
       {
         "idSessao": "s01-cima1-101",
@@ -19,11 +19,11 @@
         "tipo": "imagem"
       }
     ],
-    "acoesTotais": 10200,
-    "estadosIguais": 204,
-    "estadosTotal": 204,
-    "imagensIguais": 49,
-    "imagensTotal": 51,
+    "acoesTotais": 12000,
+    "estadosIguais": 240,
+    "estadosTotal": 240,
+    "imagensIguais": 58,
+    "imagensTotal": 60,
     "divergenciasFisica": 0,
     "pistasCobertas": [
       "cima1",
@@ -33,21 +33,21 @@
       "vazia"
     ],
     "acoesPorTipo": {
-      "arrastar": 1101,
-      "girar": 886,
-      "puxarPeca": 992,
-      "testar2D3D": 503,
-      "arrastarTecla": 940,
-      "trocarTema": 611,
-      "desfazerRefazerRajada": 945,
-      "apagar": 666,
-      "voltarListaETrocarPista": 281,
-      "alternarSetas": 362,
-      "copiarColar": 828,
-      "painel": 1019,
-      "trocarNome": 465,
-      "checkpoint": 294,
-      "importarCodigo": 307
+      "arrastar": 1287,
+      "girar": 1061,
+      "puxarPeca": 1181,
+      "testar2D3D": 609,
+      "arrastarTecla": 1091,
+      "trocarTema": 715,
+      "desfazerRefazerRajada": 1101,
+      "apagar": 761,
+      "voltarListaETrocarPista": 327,
+      "alternarSetas": 427,
+      "copiarColar": 977,
+      "painel": 1191,
+      "trocarNome": 565,
+      "checkpoint": 345,
+      "importarCodigo": 362
     }
   },
   "controles": {
