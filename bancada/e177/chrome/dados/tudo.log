@@ -1,0 +1,35 @@
+2026-12-25T06:18:25.6024591-03:00 INÍCIO lote tudo, 30 unidades, teto 07:51
+2026-12-25T06:19:11.4709039-03:00 OK abertura-BIA-cima4-4x-01 em 45.8 s; terceiros: 19,31, 12,63, 10,72, 11,91, 14,52, 11,37%
+2026-12-25T06:19:56.4571833-03:00 OK abertura-BIA-cima4-4x-02 em 45 s; terceiros: 12,45, 11,88, 12,43, 10,73, 11,5, 15,43%
+2026-12-25T06:20:48.4835054-03:00 OK abertura-BIA-cima4-4x-03 em 52 s; terceiros: 10, 10,3, 9,96, 16,57, 15,75, 10,41%
+2026-12-25T06:21:34.4602312-03:00 OK abertura-BIA-cima4-4x-04 em 46 s; terceiros: 12,66, 17,3, 13,24, 10,66, 10,79, 12,01%
+2026-12-25T06:22:22.2339453-03:00 OK abertura-BIA-cima4-4x-05 em 47.8 s; terceiros: 15,38, 10,29, 11,49, 15,94, 12,46, 10,18%
+2026-12-25T06:23:11.1330323-03:00 OK abertura-BIA-cima4-4x-06 em 48.6 s; terceiros: 15,06, 10,26, 13,06, 16,32, 14,46, 11,45%
+2026-12-25T06:24:21.3227798-03:00 OK abertura-VBN-cima4-4x-01 em 70.2 s; terceiros: 14,98, 11,44, 10,3, 11,41, 9,78, 14,73%
+2026-12-25T06:25:34.7454632-03:00 OK abertura-VBN-tudo-caro-4x-01 em 73.4 s; terceiros: 14,76, 12,91, 12,4, 13,33, 9,7, 13,86%
+2026-12-25T06:26:50.4632287-03:00 OK abertura-VBN-cima4-4x-02 em 75.7 s; terceiros: 9,84, 12,78, 12,16, 11,12, 17,15, 15,11%
+2026-12-25T06:28:02.9632488-03:00 OK abertura-VBN-tudo-caro-4x-02 em 72.5 s; terceiros: 10,35, 11,1, 13,74, 13,26, 19,88, 17,76%
+2026-12-25T06:29:12.1507975-03:00 OK abertura-VBN-cima4-4x-03 em 69.2 s; terceiros: 11,37, 13,51, 13,57, 10,09, 12,45, 15,93%
+2026-12-25T06:30:24.3372136-03:00 OK abertura-VBN-tudo-caro-4x-03 em 72.2 s; terceiros: 11,55, 13,47, 12,19, 11,36, 11,83, 17,98%
+2026-12-25T06:31:37.4192164-03:00 OK abertura-VBN-cima4-4x-04 em 72.8 s; terceiros: 11,91, 15,39, 15, 11,44, 13,16, 19,36%
+2026-12-25T06:32:55.6671926-03:00 OK abertura-VBN-tudo-caro-4x-04 em 78.2 s; terceiros: 15,44, 19,3, 17,47, 17,06, 17,91, 20,27%
+2026-12-25T06:34:24.7297573-03:00 OK abertura-VBN-cima4-4x-05 em 89 s; terceiros: 13,06, 13,68, 11,44, 15,62, 18,35, 14,56%
+2026-12-25T06:35:41.4618699-03:00 OK abertura-VBN-tudo-caro-4x-05 em 76.7 s; terceiros: 11,97, 12,87, 11,57, 16,06, 10,46, 13,48%
+2026-12-25T06:36:54.4994926-03:00 OK abertura-VBN-cima4-4x-06 em 73 s; terceiros: 15,9, 10,68, 14,3, 18,95, 14,09, 18,69%
+2026-12-25T06:38:08.0054260-03:00 OK abertura-VBN-tudo-caro-4x-06 em 73.5 s; terceiros: 10,75, 12,36, 14,32, 19,39, 12,87, 11,91%
+2026-12-25T06:40:43.4781309-03:00 DESCARTADO corrida-BIA-tudo-caro-4x-01: CPU de terceiros na tomada 1: 38.08%
+2026-12-25T06:43:15.4133176-03:00 OK corrida-BIA-tudo-caro-4x-01 em 151.9 s; terceiros: 13,22, 11,36, 14,24, 12,64, 14,01, 13,09%
+2026-12-25T06:45:49.5214329-03:00 OK corrida-BIA-tudo-caro-4x-02 em 154.1 s; terceiros: 14,79, 16,42, 18,74, 13,07, 12,84, 12,56%
+2026-12-25T06:48:24.4265018-03:00 DESCARTADO corrida-BIA-tudo-caro-4x-03: CPU de terceiros na tomada 5: 35.86%
+2026-12-25T06:50:55.5004853-03:00 OK corrida-BIA-tudo-caro-4x-03 em 151 s; terceiros: 13,6, 10,56, 14,3, 13,23, 11,83, 15,84%
+2026-12-25T06:53:26.0231167-03:00 DESCARTADO corrida-BIA-tudo-caro-4x-04: CPU de terceiros na tomada 2: 35.97%
+2026-12-25T06:55:56.8074493-03:00 OK corrida-BIA-tudo-caro-4x-04 em 150.8 s; terceiros: 12,89, 13,32, 15,9, 13,21, 14,44, 13,89%
+2026-12-25T06:58:27.0853653-03:00 OK corrida-BIA-tudo-caro-4x-05 em 150.2 s; terceiros: 12,88, 12,48, 14,31, 12,05, 11,82, 12,87%
+2026-12-25T07:00:57.8170452-03:00 OK corrida-BIA-tudo-caro-4x-06 em 150.7 s; terceiros: 14,27, 10,59, 12,62, 13,65, 10,28, 14,11%
+2026-12-25T07:03:52.8035448-03:00 OK corrida-VBN-tudo-caro-4x-01 em 175 s; terceiros: 12,98, 14,01, 10,75, 13,77, 12,12, 11,72%
+2026-12-25T07:06:47.6223586-03:00 OK corrida-VBN-tudo-caro-4x-02 em 174.8 s; terceiros: 12,01, 16,41, 12,83, 12,67, 12,81, 11,88%
+2026-12-25T07:09:43.8647529-03:00 OK corrida-VBN-tudo-caro-4x-03 em 176.2 s; terceiros: 10,9, 13,15, 13,26, 13,25, 16,05, 13,61%
+2026-12-25T07:12:39.6115832-03:00 OK corrida-VBN-tudo-caro-4x-04 em 175.7 s; terceiros: 11,29, 14,49, 13,33, 12,7, 12,19, 15,81%
+2026-12-25T07:15:34.8778048-03:00 OK corrida-VBN-tudo-caro-4x-05 em 175.2 s; terceiros: 13,71, 14,11, 15,11, 11,25, 14,6, 13,17%
+2026-12-25T07:18:28.7691226-03:00 OK corrida-VBN-tudo-caro-4x-06 em 173.9 s; terceiros: 13,43, 12,82, 11,34, 14,2, 12,32, 10,88%
+removido
