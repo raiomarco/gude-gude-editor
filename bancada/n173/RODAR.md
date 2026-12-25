@@ -8,12 +8,12 @@
 
 A reserva do arc tem de estar em nome da GUDE; em nome de outra liderança, a fila `carga-arc` recusa. `$t` é a **sua** thread e `$ate` a hora de parar.
 
-**Entre 01h30 e 05h00 o roteiro só roda com `-Exclusiva`** (é a janela quieta de sempre). Se começar depois das 05h00, tire `-Exclusiva` dos comandos. Sem `-Ate`, para às 08h05.
+`-Exclusiva` libera o horário entre 01h30 e 05h00. Fora dele não muda nada; deixei nos comandos porque foi assim que o ensaio rodou.
 
 **1. Preparar.** A pasta `C:\Users\mbenl\gude-n173` já ficou pronta (ver «Ensaio no arc»). Só atualize e confira:
 
 ```powershell
-$t='<a sua thread>'; $ate='05:15'
+$t='<a sua thread>'; $ate='08:05'
 Set-Location C:\Users\mbenl\gude-n173
 git pull --ff-only origin aud/n173
 node bancada/n173/conferir.mjs          # tem de terminar em PRONTO
@@ -29,7 +29,16 @@ git fetch --no-tags origin aud/n173 v297/pas-casas v297/lados-perto aud/f144
 git reset --hard origin/aud/n173
 ```
 
-**2. Ensaio curto (~4 min).** Não vale como medida; prova Chrome, placa, régua e fila:
+**Se disparar por SSH** (`ssh arc 'pwsh -Command -' < script.ps1`), os comandos com `-Iniciar` **travam** depois de «registrado»: o `ssh` de dentro do `lote.ps1` fica preso nos canais da sessão. Aconteceu três vezes em 25/12, e o `-n` sozinho não resolveu. Use este formato, que voltou em 1 s:
+
+```powershell
+cmd /d /c "pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote parte1 -Thread $t -Exclusiva -Ate $ate -Iniciar < nul > iniciar.tmp 2>&1"
+Get-Content iniciar.tmp      # tem de mostrar PID=…
+```
+
+Num terminal do próprio arc, os comandos abaixo servem como estão (foi assim em 24/12).
+
+**2. Ensaio curto (~4 min): já passou no arc às 05h14, não precisa repetir.** Não vale como medida; prova Chrome, placa, régua e fila:
 
 ```powershell
 pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote ensaio -Thread $t -Exclusiva -Ate $ate -Iniciar
@@ -38,7 +47,7 @@ Get-Content bancada/n173/ensaio/ensaio.FIM; Get-Content bancada/n173/ensaio/ensa
 
 A 1ª linha do `.FIM` tem de ser `OK`. `ensaio-fisica-torta` só passa se a física estragada de propósito for acusada. Falhou? Veja `ensaio/ensaio.erros.log` e não siga.
 
-**3. Primeira parte (~55 min):**
+**3. Primeira parte (~65 min):**
 
 ```powershell
 pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote parte1 -Thread $t -Exclusiva -Ate $ate -Iniciar
@@ -47,7 +56,7 @@ Get-Content bancada/n173/dados/parte1.FIM              # só existe no fim
 node bancada/n173/decidir.mjs
 ```
 
-**4. Segunda parte (~47 min), só depois do `parte1.FIM`:**
+**4. Segunda parte (~45 min), só depois do `parte1.FIM`:**
 
 ```powershell
 pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote parte2 -Thread $t -Exclusiva -Ate $ate -Iniciar
@@ -76,16 +85,16 @@ pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote C4 -Blocos 6 -DeBloco 7 -Threa
 |---|---|---|---|---|
 | parte1 | **C4** | controles das roletas, Tudo Caro, 4x: B, igual, atraso | 6 × 6 | 15 min |
 | parte1 | **R4** | Tudo Caro e Roletas, 4x, alternadas | 12 × 4 | 21 min |
-| parte1 | **GC** | controles do giro: P, igual, atraso | 6 × 6 | 9 min |
-| parte1 | **G** | giro no ponto 1: V, P, C | 8 × 6 | 12 min |
+| parte1 | **GC** | controles do giro: P, igual, atraso | 6 × 6 | 13 min |
+| parte1 | **G** | giro no ponto 1: V, P, C | 8 × 6 | 17 min |
 | parte2 | **M4** | Maratona (`cima4`), 4x | 6 × 4 | 11 min |
 | parte2 | **C1** | controles das roletas, Tudo Caro, 1x | 6 × 6 | 12 min |
-| parte2 | **R1** | Tudo Caro e Roletas, 1x | 12 × 4 | 17 min |
-| parte2 | **M1** | Maratona, 1x | 6 × 4 | 9 min |
+| parte2 | **R1** | Tudo Caro e Roletas, 1x | 12 × 4 | 16 min |
+| parte2 | **M1** | Maratona, 1x | 6 × 4 | 8 min |
 
-Preparo ~1 min, parte 1 ~55, parte 2 ~47: **~103 min**, sem descarte nenhum (mais ~4 se repetir o ensaio). Reserve 2 h. **Se atrasar, o que cai é o fim da fila:** M1, depois R1. Lote cortado sai INCOMPLETO, nunca com veredito.
+Total: **~109 min, sem descarte nenhum**. Começando às 06h10, acaba perto das 08h00; a folga é de ~5 min. Os tempos vêm do ensaio com outras cargas no arc (16% a 30% de CPU); com a máquina reservada pode ser mais rápido. **Se atrasar, o que cai é o fim da fila:** M1, depois R1. Lote cortado sai INCOMPLETO, nunca com veredito.
 
-De onde saíram os números: 7 s de régua por bloco e 3,4 s por Chrome (ensaio de 22/12); 3,2 s de montagem da v2.97 na Tudo Caro (13 s a 4x no mesmo ensaio, dividido por 4, porque aqui a CPU só é freada depois da montagem); 1,7 s dos 60 passos, da pausa e do fecho; corrida de 15 s a 4x e 10 s a 1x. Giro: 13 s por tomada, dos 6,05 s por 10 ações do G1 e G2 mais 3 s por Chrome. **Sem medida no arc:** a montagem da Maratona e da Roletas.
+De onde saíram os números: ensaio no arc, 25/12, 05h10. Régua, 7 s por bloco; Chrome, montagem e 60 passos, 10,5 s por tomada (81 s para 4 tomadas de 8 s); giro, 20 s por tomada (127 s para 6). Corrida de 13 s a 4x (~325 passos, pelos ~200 passos em 8 s na Roletas) e de 7 s a 1x (~420, a 60 por segundo); o mínimo é 180. **Sem medida no arc:** a Maratona e a Tudo Caro a 4x.
 
 ## Como ler
 
@@ -117,8 +126,20 @@ De onde saíram os números: 7 s de régua por bloco e 3,4 s por Chrome (ensaio 
 | `A vez chegou depois de` | **nova**: se a fila só liberar depois de `-Ate`, sai da fila sem rodar |
 | `$vivos` | recusa se houver lote vivo da N173, da F144 ou da F143b |
 | fila, `Save-Marco`, branch aceita, pasta temporária | só nomes: `N173`, `bancada/n173`, `aud/n173` ou `n173-dados`, `gude-n173-chrome` |
+| `ssh surge` (3 chamadas) | `ssh -n surge` |
 | `$limite` | teto do ensaio: 8 min |
 | `$cheias` | **nova**: 3 descartes por CPU na mesma unidade passam para a próxima |
+
+## Ensaio no arc (25/12, 05h10 às 05h14): OK, 3 de 3 unidades
+
+Chrome e RTX 5090 de verdade, sem janela, `BelowNormal`, com outras cargas na máquina. Dados em [ensaio/](ensaio/). **Não valem como medida.**
+
+- **Roletas, 4x, 8 s:** B N N B, 186 a 221 passos, a mesma física nas quatro; a N usou o caminho novo.
+- **Física torta, 1x:** acusada também no Windows. O quadro a 1x ficou preso em 60 Hz, como esperado.
+- **Giro:** V P C C P V, o mesmo estado do editor nas seis.
+- **PowerShell:** fila `carga-arc` (entrar e sair), processo pelo WMI, Job Object, CPU de terceiros, régua, `.FIM` e commit local. Nenhum Chrome ou node sobrou.
+- **Defeito achado:** o `-Iniciar` trava quando disparado por SSH; a saída está no começo desta página.
+- **Mudou depois do ensaio:** só a duração das corridas no `lotes.mjs` (15 → 13 s e 10 → 7 s) e os tempos previstos.
 
 ## O que foi ensaiado (surge, Linux, 25/12, madrugada)
 
@@ -135,6 +156,6 @@ Chromium 159 sem janela, em software, com a máquina dividida com outras cargas.
 
 **`lote.ps1`:** rodou inteiro no PowerShell 7.7.1 portátil para Linux, com `ssh`, WMI e `executor.ps1` de mentira. Passaram: descarte por CPU, 3 descartes e segue, erro 2 vezes e segue, tomadas a menos, retomada, commit local, saída da fila, `-Ate` no passado, a vez que chega depois de `-Ate` e a linha de comando do `Win32_Process Create`.
 
-**Sem ensaio nenhum:** `executor.ps1` (Job Object, CPU de terceiros) e `regua/` com estes roteiros, embora sejam as cópias que rodaram em 24/12; a criação do processo pelo WMI; a fila `carga-arc` de verdade; a RTX (`placa`); e todos os tempos previstos.
+**Sem ensaio no arc:** nenhum lote de medida; se os atrasos de verdade (2 ms, 0,4 ms e 17 ms) são acusados; a Tudo Caro a 4x e a Maratona; o descarte por carga e a retomada (só na imitação); a espera da régua com CPU acima de 25% e o corte em `-Ate` (as cópias rodaram em 24/12).
 
 `ensaio-linux.mjs` é o que rodou aqui; no arc ele não entra.
