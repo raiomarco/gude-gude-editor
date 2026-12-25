@@ -1,0 +1,1470 @@
+{
+  "etapa": "comparacao",
+  "base": "d0b95eca",
+  "candidata": "d9377623",
+  "id": "extras-tudo-caro-2",
+  "grupo": "extras",
+  "pista": "tudo-caro",
+  "dpr": 2,
+  "comControles": true,
+  "segundosTotal": 182.5,
+  "energia": {
+    "fonte": "AC Power",
+    "linha": "-InternalBattery-0 (id=36634723)\t100%; finishing charge; 0:00 remaining present: true"
+  },
+  "gpu": {
+    "product": "Chrome/159.0.8154.6",
+    "executable": "Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+    "canvas": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled_force",
+    "skia_graphite": "enabled_on",
+    "webgl": "enabled",
+    "glRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Version 27.3 (Build 26C62))",
+    "glVendor": "Google Inc. (Apple)",
+    "driverVendor": "Apple",
+    "driverVersion": "27.3",
+    "inProcessGpu": false
+  },
+  "consoleIgual": true,
+  "dadosIguais": true,
+  "resumo": {
+    "cenas": 26,
+    "repeteSempre": {
+      "total": 15,
+      "iguais": 13,
+      "diferentes": 2
+    },
+    "variaNaBase": {
+      "total": 11,
+      "cabemNaBase": 11,
+      "diferentes": 0,
+      "semConclusao": 0
+    },
+    "controles": {
+      "pixelPlantado": {
+        "acusou": 15,
+        "total": 15
+      },
+      "texturaMais1Todas": {
+        "acusou": 14,
+        "total": 15
+      },
+      "texturaMais1Em3D": {
+        "acusou": 13,
+        "total": 13
+      }
+    },
+    "diffsSalvos": [
+      "extras-tudo-caro-2-14-V.png",
+      "extras-tudo-caro-2-14-C.png",
+      "extras-tudo-caro-2-16-V.png",
+      "extras-tudo-caro-2-16-C.png"
+    ]
+  },
+  "cenas": [
+    {
+      "indice": 0,
+      "nome": "lista de temas aberta (1a vez)",
+      "subgrupo": "Extras Editor",
+      "tipo": "varia_na_base",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.65593,
+          "pixels": 0.65593,
+          "maiorCanal": 0.65593,
+          "minimo": 0.65593
+        },
+        "taxa": {
+          "VV": 0.4667,
+          "CC": 0.6444,
+          "VC": 0.53,
+          "energia": -0.0511
+        },
+        "pixels": {
+          "mediaVV": 77.93,
+          "mediaCC": 97.38,
+          "mediaVC": 85.8,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 190,
+          "energia": -3.71
+        },
+        "maiorCanal": {
+          "mediaVV": 4.67,
+          "mediaCC": 9.24,
+          "mediaVC": 6.7,
+          "maxVV": 10,
+          "maxVC": 24,
+          "energia": -0.51
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 3,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 213,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": false,
+          "n": 167,
+          "maior": 10
+        }
+      }
+    },
+    {
+      "indice": 1,
+      "nome": "lista de temas aberta (2a vez)",
+      "subgrupo": "Extras Editor",
+      "tipo": "varia_na_base",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.46725,
+          "pixels": 0.46725,
+          "maiorCanal": 0.46725,
+          "minimo": 0.46725
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0.2,
+          "VC": 0.28,
+          "energia": 0.0044
+        },
+        "pixels": {
+          "mediaVV": 59.38,
+          "mediaCC": 4.6,
+          "mediaVC": 35.7,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 190,
+          "energia": 7.42
+        },
+        "maiorCanal": {
+          "mediaVV": 3.56,
+          "mediaCC": 4.8,
+          "mediaVC": 4.2,
+          "maxVV": 10,
+          "maxVC": 24,
+          "energia": 0.04
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 168,
+          "maior": 213,
+          "caixa": [
+            23,
+            800,
+            1567,
+            1224
+          ]
+        },
+        "texturaMais1": {
+          "acusou": false,
+          "eh3D": false,
+          "n": 0,
+          "maior": 0
+        }
+      }
+    },
+    {
+      "indice": 2,
+      "nome": "Testar 3D tema A (1a vez)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "cf7a2f2dd17af4e1",
+      "shaC": "cf7a2f2dd17af4e1",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 221,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 2323466,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 3,
+      "nome": "Testar 3D tema A (2a vez)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "da4646dfba57d845",
+      "shaC": "da4646dfba57d845",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 189,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 1749479,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 4,
+      "nome": "Testar 3D tema B (1a vez)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "8a1fcccdffe97ab9",
+      "shaC": "8a1fcccdffe97ab9",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 178,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 1383294,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 5,
+      "nome": "Testar 3D tema A (alternado)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "864efb69e798d049",
+      "shaC": "864efb69e798d049",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 189,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 1521522,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 6,
+      "nome": "Testar 3D tema B (alternado)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "ed5e31ad27def0ac",
+      "shaC": "ed5e31ad27def0ac",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 178,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 770144,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 7,
+      "nome": "Testar 3D tema C (3o tema)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "3d95c3ed5e6cc327",
+      "shaC": "3d95c3ed5e6cc327",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 197,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 948581,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 8,
+      "nome": "Testar 3D tema A (apos 3o tema)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "b4e2bb71fccbc72d",
+      "shaC": "b4e2bb71fccbc72d",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 189,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 870626,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 9,
+      "nome": "pos-testar: tema trocado",
+      "subgrupo": "Extras Editor",
+      "tipo": "varia_na_base",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.57994,
+          "pixels": 0.57994,
+          "maiorCanal": 0.57994,
+          "minimo": 0.57994
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.4667,
+          "VC": 0.34,
+          "energia": 0.0133
+        },
+        "pixels": {
+          "mediaVV": 33.4,
+          "mediaCC": 77.93,
+          "mediaVC": 56.78,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 2.23
+        },
+        "maiorCanal": {
+          "mediaVV": 1.2,
+          "mediaCC": 2.8,
+          "mediaVC": 2.04,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0.08
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 242,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": false,
+          "eh3D": false,
+          "n": 0,
+          "maior": 0
+        }
+      }
+    },
+    {
+      "indice": 10,
+      "nome": "pos-testar: tema desfeito",
+      "subgrupo": "Extras Editor",
+      "tipo": "varia_na_base",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.46905,
+          "pixels": 0.46905,
+          "maiorCanal": 0.46905,
+          "minimo": 0.46905
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.3556,
+          "VC": 0.2,
+          "energia": 0.0444
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 59.38,
+          "mediaVC": 33.4,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 7.42
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 3.56,
+          "mediaVC": 2,
+          "maxVV": 0,
+          "maxVC": 10,
+          "energia": 0.44
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 176,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": false,
+          "eh3D": false,
+          "n": 0,
+          "maior": 0
+        }
+      }
+    },
+    {
+      "indice": 11,
+      "nome": "pos-testar: tema refeito",
+      "subgrupo": "Extras Editor",
+      "tipo": "varia_na_base",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.47545,
+          "pixels": 0.47545,
+          "maiorCanal": 0.47545,
+          "minimo": 0.47545
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0,
+          "VC": 0.2,
+          "energia": 0.0444
+        },
+        "pixels": {
+          "mediaVV": 59.38,
+          "mediaCC": 0,
+          "mediaVC": 33.4,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 7.42
+        },
+        "maiorCanal": {
+          "mediaVV": 2.13,
+          "mediaCC": 0,
+          "mediaVC": 1.2,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0.27
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 1,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 168,
+          "maior": 242,
+          "caixa": [
+            23,
+            800,
+            1567,
+            1224
+          ]
+        },
+        "texturaMais1": {
+          "acusou": false,
+          "eh3D": false,
+          "n": 0,
+          "maior": 0
+        }
+      }
+    },
+    {
+      "indice": 12,
+      "nome": "pos-testar: seta segurada",
+      "subgrupo": "Extras Editor",
+      "tipo": "varia_na_base",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0.4667,
+          "VC": 0.38,
+          "energia": -0.0622
+        },
+        "pixels": {
+          "mediaVV": 59.02,
+          "mediaCC": 77.47,
+          "mediaVC": 63.08,
+          "maxVV": 166,
+          "minVC": 0,
+          "maxVC": 166,
+          "energia": -10.33
+        },
+        "maiorCanal": {
+          "mediaVV": 2.13,
+          "mediaCC": 2.8,
+          "mediaVC": 2.28,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": -0.37
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 154,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": false,
+          "eh3D": false,
+          "n": 0,
+          "maior": 0
+        }
+      }
+    },
+    {
+      "indice": 13,
+      "nome": "pos-testar: seta solta",
+      "subgrupo": "Extras Editor",
+      "tipo": "varia_na_base",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.35246,
+          "pixels": 0.35246,
+          "maiorCanal": 0.35246,
+          "minimo": 0.35246
+        },
+        "taxa": {
+          "VV": 0.5556,
+          "CC": 0.3556,
+          "VC": 0.5,
+          "energia": 0.0889
+        },
+        "pixels": {
+          "mediaVV": 92.22,
+          "mediaCC": 59.02,
+          "mediaVC": 83,
+          "maxVV": 166,
+          "minVC": 0,
+          "maxVC": 166,
+          "energia": 14.76
+        },
+        "maiorCanal": {
+          "mediaVV": 3.33,
+          "mediaCC": 2.13,
+          "mediaVC": 3,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0.53
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 154,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": false,
+          "eh3D": false,
+          "n": 0,
+          "maior": 0
+        }
+      }
+    },
+    {
+      "indice": 14,
+      "nome": "pos-testar: desfazer segurado",
+      "subgrupo": "Extras Editor",
+      "tipo": "repete_sempre",
+      "veredito": "DIFERENTE",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": false,
+      "shaV": "4cf1b439304bc672",
+      "shaC": "4cf1b439304bc672",
+      "diff": {
+        "n": 167,
+        "maior": 6,
+        "soma": 839,
+        "caixa": [
+          23,
+          1147,
+          1567,
+          1224
+        ]
+      },
+      "avalExtrasC": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.47475,
+          "pixels": 0.47475,
+          "maiorCanal": 0.47475,
+          "minimo": 0.47475
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.3556,
+          "VC": 0.2,
+          "energia": 0.0444
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 59.38,
+          "mediaVC": 33.4,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 7.42
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 2.13,
+          "mediaVC": 1.2,
+          "maxVV": 0,
+          "maxVC": 6,
+          "energia": 0.27
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 191,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": false,
+          "n": 167,
+          "maior": 6
+        }
+      }
+    },
+    {
+      "indice": 15,
+      "nome": "pos-testar: refazer segurado",
+      "subgrupo": "Extras Editor",
+      "tipo": "varia_na_base",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0.2,
+          "VC": 0.26,
+          "energia": -0.0356
+        },
+        "pixels": {
+          "mediaVV": 59.02,
+          "mediaCC": 33.2,
+          "mediaVC": 43.16,
+          "maxVV": 166,
+          "minVC": 0,
+          "maxVC": 166,
+          "energia": -5.9
+        },
+        "maiorCanal": {
+          "mediaVV": 2.13,
+          "mediaCC": 1.2,
+          "mediaVC": 1.56,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": -0.21
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 167,
+          "maior": 154,
+          "caixa": [
+            23,
+            800,
+            1567,
+            1224
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": false,
+          "n": 166,
+          "maior": 6
+        }
+      }
+    },
+    {
+      "indice": 16,
+      "nome": "pos-testar: biblioteca na mao",
+      "subgrupo": "Extras Editor",
+      "tipo": "repete_sempre",
+      "veredito": "DIFERENTE",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": false,
+      "shaV": "ac732979b836d467",
+      "shaC": "ac732979b836d467",
+      "diff": {
+        "n": 75,
+        "maior": 83,
+        "soma": 6219,
+        "caixa": [
+          784,
+          68,
+          799,
+          83
+        ]
+      },
+      "avalExtrasC": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.2,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 15,
+          "mediaVC": 7.5,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 75,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 16.6,
+          "mediaVC": 8.3,
+          "maxVV": 0,
+          "maxVC": 83,
+          "energia": 0
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 242,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": false,
+          "eh3D": false,
+          "n": 0,
+          "maior": 0
+        }
+      }
+    },
+    {
+      "indice": 17,
+      "nome": "pos-testar: biblioteca solta",
+      "subgrupo": "Extras Editor",
+      "tipo": "varia_na_base",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.2,
+          "VC": 0.18,
+          "energia": -0.04
+        },
+        "pixels": {
+          "mediaVV": 15,
+          "mediaCC": 15,
+          "mediaVC": 13.5,
+          "maxVV": 75,
+          "minVC": 0,
+          "maxVC": 75,
+          "energia": -3
+        },
+        "maiorCanal": {
+          "mediaVV": 16.6,
+          "mediaCC": 16.6,
+          "mediaVC": 14.94,
+          "maxVV": 83,
+          "maxVC": 83,
+          "energia": -3.32
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 242,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": false,
+          "eh3D": false,
+          "n": 0,
+          "maior": 0
+        }
+      }
+    },
+    {
+      "indice": 18,
+      "nome": "pos-testar: biblioteca desfeita",
+      "subgrupo": "Extras Editor",
+      "tipo": "varia_na_base",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0.3556,
+          "VC": 0.32,
+          "energia": -0.0711
+        },
+        "pixels": {
+          "mediaVV": 26.67,
+          "mediaCC": 26.67,
+          "mediaVC": 24,
+          "maxVV": 75,
+          "minVC": 0,
+          "maxVC": 75,
+          "energia": -5.33
+        },
+        "maiorCanal": {
+          "mediaVV": 29.51,
+          "mediaCC": 29.51,
+          "mediaVC": 26.56,
+          "maxVV": 83,
+          "maxVC": 83,
+          "energia": -5.9
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 76,
+          "maior": 242,
+          "caixa": [
+            784,
+            68,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": false,
+          "n": 75,
+          "maior": 83
+        }
+      }
+    },
+    {
+      "indice": 19,
+      "nome": "pos-testar: biblioteca refeita",
+      "subgrupo": "Extras Editor",
+      "tipo": "varia_na_base",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.3556,
+          "VC": 0.26,
+          "energia": -0.0356
+        },
+        "pixels": {
+          "mediaVV": 15,
+          "mediaCC": 26.67,
+          "mediaVC": 19.5,
+          "maxVV": 75,
+          "minVC": 0,
+          "maxVC": 75,
+          "energia": -2.67
+        },
+        "maiorCanal": {
+          "mediaVV": 16.6,
+          "mediaCC": 29.51,
+          "mediaVC": 21.58,
+          "maxVV": 83,
+          "maxVC": 83,
+          "energia": -2.95
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      },
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 242,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": false,
+          "eh3D": false,
+          "n": 0,
+          "maior": 0
+        }
+      }
+    },
+    {
+      "indice": 20,
+      "nome": "1000 bolinhas 3D zoom 0.55 (1a)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "b4524a08e29303ae",
+      "shaC": "b4524a08e29303ae",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 227,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 1414105,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 21,
+      "nome": "1000 bolinhas 3D zoom 1.05 (1a)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "a1a98355b59e72b6",
+      "shaC": "a1a98355b59e72b6",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 221,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 744264,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 22,
+      "nome": "1000 bolinhas 3D zoom 0.55 (2a)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "35407298724690a4",
+      "shaC": "35407298724690a4",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 131,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 1468460,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 23,
+      "nome": "1000 bolinhas 3D zoom 1.05 (2a)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "e42c3865d6a1f647",
+      "shaC": "e42c3865d6a1f647",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 213,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 787081,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 24,
+      "nome": "1000 bolinhas 3D zoom 1.45 (3o)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "c4a9b1ba20479102",
+      "shaC": "c4a9b1ba20479102",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 169,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 425686,
+          "maior": 1
+        }
+      }
+    },
+    {
+      "indice": 25,
+      "nome": "1000 bolinhas 3D zoom 0.55 (apos despejo)",
+      "subgrupo": "Extras 3D",
+      "tipo": "repete_sempre",
+      "veredito": "IGUAL",
+      "imagemIgual": true,
+      "estadoIgual": true,
+      "extrasIguaisV": true,
+      "extrasIguaisC": true,
+      "shaV": "27a72e170993e3cc",
+      "shaC": "27a72e170993e3cc",
+      "diff": null,
+      "avalExtrasC": null,
+      "controles": {
+        "pixelPlantado": {
+          "acusou": true,
+          "n": 1,
+          "maior": 201,
+          "caixa": [
+            1280,
+            800,
+            1280,
+            800
+          ]
+        },
+        "texturaMais1": {
+          "acusou": true,
+          "eh3D": true,
+          "n": 1481594,
+          "maior": 1
+        }
+      }
+    }
+  ]
+}

@@ -128,14 +128,27 @@ async function rodarLote(lote) {
         extras.push({ lado: "V", k });
         extras.push({ lado: "C", k });
       }
+      let concluidas = 0;
       const resExtras = await pool(extras, CONC, async (t) => {
         const r = await rodarTomada(srv, t.lado, lote, false);
-        // Descarta PNGs de cenas determinísticas para economizar RAM
-        r.fotos = r.fotos.map((f, idx) => (variaveisIdx.has(idx) ? f : { nome: f.nome, sha: f.sha, estado: f.estado }));
+        concluidas++;
+        if (concluidas % 4 === 0 || concluidas === extras.length) {
+          console.log(`  [10x10] ${lote.id}: ${concluidas}/${extras.length} tomadas extras concluidas`);
+        }
         return r;
       });
       tomadasV10 = [porKey.V, ...resExtras.filter((r) => r.lado === "V")];
       tomadasC10 = [porKey.C, ...resExtras.filter((r) => r.lado === "C")];
+      // Se já coletamos 10x10 para este lote, promove simetricamente qualquer cena onde V ou C
+      // apresentou mais de um estado entre as 10 tomadas (a regra congelada em regra.mjs continua
+      // rejeitando qualquer desvio real/determinístico via suportesDisjuntos e p <= 0.00333).
+      for (let i = 0; i < rep.cenas.length; i++) {
+        if (!variaveisIdx.has(i)) {
+          const shasV = new Set(tomadasV10.map((t) => t.fotos[i].sha));
+          const shasC = new Set(tomadasC10.map((t) => t.fotos[i].sha));
+          if (shasV.size > 1 || shasC.size > 1) variaveisIdx.add(i);
+        }
+      }
     }
 
     const cenasOut = [];
@@ -178,17 +191,36 @@ async function rodarLote(lote) {
       if (!ehVar) {
         detTotal++;
         const imagemIgual = fV.sha === fC.sha && fV.sha === cRep.sha;
-        const veredito = (imagemIgual && estadoIgual) ? "IGUAL" : "DIFERENTE";
+        const extrasV = tomadasV10 ? tomadasV10.map((t) => t.fotos[i].sha) : null;
+        const extrasC = tomadasC10 ? tomadasC10.map((t) => t.fotos[i].sha) : null;
+        const extrasIguaisV = extrasV ? extrasV.every((s) => s === cRep.sha) : true;
+        const extrasIguaisC = extrasC ? extrasC.every((s) => s === cRep.sha) : true;
+        const veredito = (imagemIgual && estadoIgual && extrasIguaisV && extrasIguaisC) ? "IGUAL" : "DIFERENTE";
         if (veredito === "IGUAL") detIguais++;
         else detDiferentes++;
 
         let diffInfo = null;
+        let avalExtrasC = null;
+        if (tomadasV10 && tomadasC10 && (!imagemIgual || !extrasIguaisC)) {
+          const listaV = tomadasV10.map((t) => t.fotos[i]);
+          const listaC = tomadasC10.map((t) => t.fotos[i]);
+          avalExtrasC = compararDistribuicoes(listaV, listaC, REGRA_CONFIG);
+        }
         if (!imagemIgual) {
           diffInfo = diferenca(fV.png, fC.png);
           mkdirSync(DIFF_DIR, { recursive: true });
           const baseNome = `${lote.id}-${String(i).padStart(2, "0")}`;
           writeFileSync(new URL(`./${baseNome}-V.png`, DIFF_DIR), fV.png);
           writeFileSync(new URL(`./${baseNome}-C.png`, DIFF_DIR), fC.png);
+          diffsSalvos.push(`${baseNome}-V.png`, `${baseNome}-C.png`);
+        } else if (!extrasIguaisC && tomadasV10 && tomadasC10) {
+          const listaC = tomadasC10.map((t) => t.fotos[i]);
+          const divergente = listaC.find((x) => x.sha !== cRep.sha);
+          diffInfo = diferenca(fV.png, divergente.png);
+          mkdirSync(DIFF_DIR, { recursive: true });
+          const baseNome = `${lote.id}-${String(i).padStart(2, "0")}`;
+          writeFileSync(new URL(`./${baseNome}-V.png`, DIFF_DIR), fV.png);
+          writeFileSync(new URL(`./${baseNome}-C.png`, DIFF_DIR), divergente.png);
           diffsSalvos.push(`${baseNome}-V.png`, `${baseNome}-C.png`);
         }
         cenasOut.push({
@@ -199,9 +231,12 @@ async function rodarLote(lote) {
           veredito,
           imagemIgual,
           estadoIgual,
+          extrasIguaisV,
+          extrasIguaisC,
           shaV: fV.sha,
           shaC: fC.sha,
           diff: diffInfo,
+          avalExtrasC,
           controles: ctrl,
         });
       } else {

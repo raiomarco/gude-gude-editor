@@ -1,0 +1,432 @@
+{
+  "etapa": "repetibilidade-base",
+  "base": "d0b95eca",
+  "id": "editor-cima4-1",
+  "grupo": "editor",
+  "pista": "cima4",
+  "dpr": 1,
+  "tomadas": 5,
+  "segundosTotal": 19.8,
+  "energia": {
+    "fonte": "AC Power",
+    "linha": "-InternalBattery-0 (id=36634723)\t97%; charging; 0:14 remaining present: true"
+  },
+  "gpu": {
+    "product": "Chrome/159.0.8154.6",
+    "executable": "Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+    "canvas": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled_force",
+    "skia_graphite": "enabled_on",
+    "webgl": "enabled",
+    "glRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Version 27.3 (Build 26C62))",
+    "glVendor": "Google Inc. (Apple)",
+    "driverVendor": "Apple",
+    "driverVersion": "27.3",
+    "inProcessGpu": false
+  },
+  "resumo": {
+    "cenas": 33,
+    "repetemSempre": 33,
+    "variam": 0,
+    "estadoDivergente": 0
+  },
+  "cenas": [
+    {
+      "indice": 0,
+      "nome": "tela inicial",
+      "subgrupo": "Abertura",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "ae35bdd641f0c91d",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "ae35bdd641f0c91d": 5
+      }
+    },
+    {
+      "indice": 1,
+      "nome": "pista aberta",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "37ff7f1e785c0add",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "37ff7f1e785c0add": 5
+      }
+    },
+    {
+      "indice": 2,
+      "nome": "lista de temas aberta",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "62daa177bebd446d",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "62daa177bebd446d": 5
+      }
+    },
+    {
+      "indice": 3,
+      "nome": "tema trocado, lista aberta",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "3fd1a5b9afb2cc6a",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "3fd1a5b9afb2cc6a": 5
+      }
+    },
+    {
+      "indice": 4,
+      "nome": "tema trocado, lista fechada",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "9d15a5ee28ecba93",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "9d15a5ee28ecba93": 5
+      }
+    },
+    {
+      "indice": 5,
+      "nome": "Gerar código recusado",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "3b439f8f0516090a",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "3b439f8f0516090a": 5
+      }
+    },
+    {
+      "indice": 6,
+      "nome": "renomeada",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "02c734e3a39ae102",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "02c734e3a39ae102": 5
+      }
+    },
+    {
+      "indice": 7,
+      "nome": "tema desfeito",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "b22f51efd60e82f2",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "b22f51efd60e82f2": 5
+      }
+    },
+    {
+      "indice": 8,
+      "nome": "tema refeito",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "5aab0d98584b7762",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "5aab0d98584b7762": 5
+      }
+    },
+    {
+      "indice": 9,
+      "nome": "peça escolhida",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "ba8e52499a30afd5",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "ba8e52499a30afd5": 5
+      }
+    },
+    {
+      "indice": 10,
+      "nome": "peça, momento 1",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "f274b85bbb5be746",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "f274b85bbb5be746": 5
+      }
+    },
+    {
+      "indice": 11,
+      "nome": "peça, momento 2",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "825c4c0f34555f29",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "825c4c0f34555f29": 5
+      }
+    },
+    {
+      "indice": 12,
+      "nome": "peça, momento 3",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "4c49ca8dce1bd7ae",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "4c49ca8dce1bd7ae": 5
+      }
+    },
+    {
+      "indice": 13,
+      "nome": "peça, solta",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "54997cb3e8774e77",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "54997cb3e8774e77": 5
+      }
+    },
+    {
+      "indice": 14,
+      "nome": "peça, desfeito",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "022782c8f81048ad",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "022782c8f81048ad": 5
+      }
+    },
+    {
+      "indice": 15,
+      "nome": "peça, refeito",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "d5e482afcf62388e",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "d5e482afcf62388e": 5
+      }
+    },
+    {
+      "indice": 16,
+      "nome": "girada",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "c6ceb236731e19bd",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "c6ceb236731e19bd": 5
+      }
+    },
+    {
+      "indice": 17,
+      "nome": "giro desfeito",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "022782c8f81048ad",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "022782c8f81048ad": 5
+      }
+    },
+    {
+      "indice": 18,
+      "nome": "grupo, momento 1",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "e8275f7802febac2",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "e8275f7802febac2": 5
+      }
+    },
+    {
+      "indice": 19,
+      "nome": "grupo, momento 2",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "d021f683924cd006",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "d021f683924cd006": 5
+      }
+    },
+    {
+      "indice": 20,
+      "nome": "grupo, momento 3",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "8dda30e056c1a6ae",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "8dda30e056c1a6ae": 5
+      }
+    },
+    {
+      "indice": 21,
+      "nome": "grupo, solta",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "4dd9f8a04daa159e",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "4dd9f8a04daa159e": 5
+      }
+    },
+    {
+      "indice": 22,
+      "nome": "grupo, desfeito",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "8282f00422ee911e",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "8282f00422ee911e": 5
+      }
+    },
+    {
+      "indice": 23,
+      "nome": "seta segurada",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "bd526378832a49a4",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "bd526378832a49a4": 5
+      }
+    },
+    {
+      "indice": 24,
+      "nome": "seta solta",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "bd526378832a49a4",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "bd526378832a49a4": 5
+      }
+    },
+    {
+      "indice": 25,
+      "nome": "desfazer segurado",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "1063c733dfc64934",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "1063c733dfc64934": 5
+      }
+    },
+    {
+      "indice": 26,
+      "nome": "refazer segurado",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "c87a0d24c4b65231",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "c87a0d24c4b65231": 5
+      }
+    },
+    {
+      "indice": 27,
+      "nome": "peça apagada",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "f46a562db027a9b9",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "f46a562db027a9b9": 5
+      }
+    },
+    {
+      "indice": 28,
+      "nome": "apagar desfeito",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "3bdd6c99d002ff69",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "3bdd6c99d002ff69": 5
+      }
+    },
+    {
+      "indice": 29,
+      "nome": "Sentido da Pista, perto",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "db19f6f4f67781a0",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "db19f6f4f67781a0": 5
+      }
+    },
+    {
+      "indice": 30,
+      "nome": "Sentido da Pista, pista toda",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "82d5f0f4ffa71cdb",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "82d5f0f4ffa71cdb": 5
+      }
+    },
+    {
+      "indice": 31,
+      "nome": "Testar recusado (não cabe no campo)",
+      "subgrupo": "Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "332df257e727b5e2",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "332df257e727b5e2": 5
+      }
+    },
+    {
+      "indice": 32,
+      "nome": "de volta à tela inicial",
+      "subgrupo": "Abertura",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "ae35bdd641f0c91d",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "ae35bdd641f0c91d": 5
+      }
+    }
+  ]
+}

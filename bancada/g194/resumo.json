@@ -1,0 +1,3712 @@
+{
+  "geradoEm": "2026-12-25T15:40:35.767Z",
+  "base": "d0b95eca",
+  "candidata": "d9377623",
+  "gpu": {
+    "product": "Chrome/159.0.8154.6",
+    "executable": "Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+    "canvas": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled_force",
+    "skia_graphite": "enabled_on",
+    "webgl": "enabled",
+    "glRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Version 27.3 (Build 26C62))",
+    "glVendor": "Google Inc. (Apple)",
+    "driverVendor": "Apple",
+    "driverVersion": "27.3",
+    "inProcessGpu": false
+  },
+  "porGrupo": {
+    "Testar 2D": {
+      "cenasTotal": 109,
+      "repetem5xBase": 109,
+      "variam5xBase": 0,
+      "repetemSempre": 109,
+      "repetemIguais": 109,
+      "repetemDiferentes": 0,
+      "variamNaBase": 0,
+      "variamCabem": 0,
+      "variamDiferentes": 0,
+      "variamSemConclusao": 0,
+      "ctrlXAcusou": 109,
+      "ctrlXTotal": 109,
+      "ctrlK3DAcusou": 0,
+      "ctrlK3DTotal": 0
+    },
+    "Testar 3D": {
+      "cenasTotal": 106,
+      "repetem5xBase": 106,
+      "variam5xBase": 0,
+      "repetemSempre": 106,
+      "repetemIguais": 106,
+      "repetemDiferentes": 0,
+      "variamNaBase": 0,
+      "variamCabem": 0,
+      "variamDiferentes": 0,
+      "variamSemConclusao": 0,
+      "ctrlXAcusou": 106,
+      "ctrlXTotal": 106,
+      "ctrlK3DAcusou": 106,
+      "ctrlK3DTotal": 106
+    },
+    "Editor (pós-Testar)": {
+      "cenasTotal": 23,
+      "repetem5xBase": 23,
+      "variam5xBase": 0,
+      "repetemSempre": 23,
+      "repetemIguais": 23,
+      "repetemDiferentes": 0,
+      "variamNaBase": 0,
+      "variamCabem": 0,
+      "variamDiferentes": 0,
+      "variamSemConclusao": 0,
+      "ctrlXAcusou": 23,
+      "ctrlXTotal": 23,
+      "ctrlK3DAcusou": 0,
+      "ctrlK3DTotal": 0
+    },
+    "Extras Editor": {
+      "cenasTotal": 52,
+      "repetem5xBase": 47,
+      "variam5xBase": 5,
+      "repetemSempre": 39,
+      "repetemIguais": 39,
+      "repetemDiferentes": 0,
+      "variamNaBase": 13,
+      "variamCabem": 13,
+      "variamDiferentes": 0,
+      "variamSemConclusao": 0,
+      "ctrlXAcusou": 39,
+      "ctrlXTotal": 39,
+      "ctrlK3DAcusou": 0,
+      "ctrlK3DTotal": 0
+    },
+    "Extras 3D": {
+      "cenasTotal": 52,
+      "repetem5xBase": 52,
+      "variam5xBase": 0,
+      "repetemSempre": 52,
+      "repetemIguais": 52,
+      "repetemDiferentes": 0,
+      "variamNaBase": 0,
+      "variamCabem": 0,
+      "variamDiferentes": 0,
+      "variamSemConclusao": 0,
+      "ctrlXAcusou": 52,
+      "ctrlXTotal": 52,
+      "ctrlK3DAcusou": 52,
+      "ctrlK3DTotal": 52
+    },
+    "Abertura": {
+      "cenasTotal": 12,
+      "repetem5xBase": 12,
+      "variam5xBase": 0,
+      "repetemSempre": 12,
+      "repetemIguais": 12,
+      "repetemDiferentes": 0,
+      "variamNaBase": 0,
+      "variamCabem": 0,
+      "variamDiferentes": 0,
+      "variamSemConclusao": 0,
+      "ctrlXAcusou": 12,
+      "ctrlXTotal": 12,
+      "ctrlK3DAcusou": 0,
+      "ctrlK3DTotal": 0
+    },
+    "Editor": {
+      "cenasTotal": 201,
+      "repetem5xBase": 192,
+      "variam5xBase": 9,
+      "repetemSempre": 174,
+      "repetemIguais": 174,
+      "repetemDiferentes": 0,
+      "variamNaBase": 27,
+      "variamCabem": 27,
+      "variamDiferentes": 0,
+      "variamSemConclusao": 0,
+      "ctrlXAcusou": 174,
+      "ctrlXTotal": 174,
+      "ctrlK3DAcusou": 0,
+      "ctrlK3DTotal": 0
+    }
+  },
+  "totais": {
+    "cenasTotal": 555,
+    "repetem5xBase": 541,
+    "variam5xBase": 14,
+    "repetemSempre": 515,
+    "repetemIguais": 515,
+    "repetemDiferentes": 0,
+    "variamNaBase": 40,
+    "variamCabem": 40,
+    "variamDiferentes": 0,
+    "variamSemConclusao": 0,
+    "ctrlXAcusou": 515,
+    "ctrlXTotal": 515,
+    "ctrlK3DAcusou": 158,
+    "ctrlK3DTotal": 158
+  },
+  "controles": {
+    "pixelPlantadoDet": {
+      "acusou": 515,
+      "total": 515
+    },
+    "pixelPlantadoTodas": {
+      "acusou": 555,
+      "total": 555
+    },
+    "texturaMais1Em3D": {
+      "acusou": 158,
+      "total": 158
+    }
+  },
+  "calibracaoRegraItem2": {
+    "regra": {
+      "tomadasPorLado": 10,
+      "permutacoes": 10000,
+      "semente": 20261225,
+      "alphaGlobal": 0.01,
+      "alphaPorTeste": 0.0033333333333333335,
+      "alphaZonaCinzenta": 0.05
+    },
+    "regimes": {
+      "discreto_2estados": {
+        "menorDeltaPxPoder80": 1,
+        "falsoPositivoDelta0": 0.005,
+        "controle1PxForte": {
+          "deltaPx": 1,
+          "deltaCor": 255,
+          "taxaRejeicao": 1,
+          "taxaSemConclusao": 0
+        },
+        "curva": [
+          {
+            "deltaPx": 0,
+            "deltaCor": 0,
+            "taxaRejeicao": 0.005,
+            "taxaSemConclusao": 0.015
+          },
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          },
+          {
+            "deltaPx": 2,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          },
+          {
+            "deltaPx": 3,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          }
+        ]
+      },
+      "continuo_1a5": {
+        "menorDeltaPxPoder80": 1,
+        "falsoPositivoDelta0": 0.005,
+        "controle1PxForte": {
+          "deltaPx": 1,
+          "deltaCor": 255,
+          "taxaRejeicao": 1,
+          "taxaSemConclusao": 0
+        },
+        "curva": [
+          {
+            "deltaPx": 0,
+            "deltaCor": 0,
+            "taxaRejeicao": 0.005,
+            "taxaSemConclusao": 0.04
+          },
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          },
+          {
+            "deltaPx": 2,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          },
+          {
+            "deltaPx": 3,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          }
+        ]
+      },
+      "continuo_5a21": {
+        "menorDeltaPxPoder80": 1,
+        "falsoPositivoDelta0": 0.005,
+        "controle1PxForte": {
+          "deltaPx": 1,
+          "deltaCor": 255,
+          "taxaRejeicao": 1,
+          "taxaSemConclusao": 0
+        },
+        "curva": [
+          {
+            "deltaPx": 0,
+            "deltaCor": 0,
+            "taxaRejeicao": 0.005,
+            "taxaSemConclusao": 0.09
+          },
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "taxaRejeicao": 0.975,
+            "taxaSemConclusao": 0.025
+          },
+          {
+            "deltaPx": 2,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          },
+          {
+            "deltaPx": 3,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          }
+        ]
+      },
+      "clusters_5a21": {
+        "menorDeltaPxPoder80": 1,
+        "falsoPositivoDelta0": 0,
+        "controle1PxForte": {
+          "deltaPx": 1,
+          "deltaCor": 255,
+          "taxaRejeicao": 1,
+          "taxaSemConclusao": 0
+        },
+        "curva": [
+          {
+            "deltaPx": 0,
+            "deltaCor": 0,
+            "taxaRejeicao": 0,
+            "taxaSemConclusao": 0.05
+          },
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          },
+          {
+            "deltaPx": 2,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          },
+          {
+            "deltaPx": 3,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          }
+        ]
+      },
+      "clusters_5a21_sem_taxa": {
+        "menorDeltaPxPoder80": 6,
+        "falsoPositivoDelta0": 0,
+        "controle1PxForte": {
+          "deltaPx": 1,
+          "deltaCor": 255,
+          "taxaRejeicao": 1,
+          "taxaSemConclusao": 0
+        },
+        "curva": [
+          {
+            "deltaPx": 0,
+            "deltaCor": 0,
+            "taxaRejeicao": 0,
+            "taxaSemConclusao": 0.03
+          },
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "taxaRejeicao": 0.02,
+            "taxaSemConclusao": 0.145
+          },
+          {
+            "deltaPx": 2,
+            "deltaCor": 1,
+            "taxaRejeicao": 0.07,
+            "taxaSemConclusao": 0.675
+          },
+          {
+            "deltaPx": 3,
+            "deltaCor": 1,
+            "taxaRejeicao": 0.195,
+            "taxaSemConclusao": 0.805
+          },
+          {
+            "deltaPx": 4,
+            "deltaCor": 1,
+            "taxaRejeicao": 0.48,
+            "taxaSemConclusao": 0.52
+          },
+          {
+            "deltaPx": 5,
+            "deltaCor": 1,
+            "taxaRejeicao": 0.795,
+            "taxaSemConclusao": 0.205
+          },
+          {
+            "deltaPx": 6,
+            "deltaCor": 1,
+            "taxaRejeicao": 0.96,
+            "taxaSemConclusao": 0.04
+          },
+          {
+            "deltaPx": 8,
+            "deltaCor": 1,
+            "taxaRejeicao": 1,
+            "taxaSemConclusao": 0
+          }
+        ]
+      }
+    }
+  },
+  "cenasVariaveis": [
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 0,
+      "nome": "lista de temas aberta (1a vez)",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.65593,
+          "pixels": 0.65593,
+          "maiorCanal": 0.65593,
+          "minimo": 0.65593
+        },
+        "taxa": {
+          "VV": 0.4667,
+          "CC": 0.6444,
+          "VC": 0.53,
+          "energia": -0.0511
+        },
+        "pixels": {
+          "mediaVV": 77.93,
+          "mediaCC": 97.38,
+          "mediaVC": 85.8,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 190,
+          "energia": -3.71
+        },
+        "maiorCanal": {
+          "mediaVV": 4.67,
+          "mediaCC": 9.24,
+          "mediaVC": 6.7,
+          "maxVV": 10,
+          "maxVC": 24,
+          "energia": -0.51
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 3,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 1,
+      "nome": "lista de temas aberta (2a vez)",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.46725,
+          "pixels": 0.46725,
+          "maiorCanal": 0.46725,
+          "minimo": 0.46725
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0.2,
+          "VC": 0.28,
+          "energia": 0.0044
+        },
+        "pixels": {
+          "mediaVV": 59.38,
+          "mediaCC": 4.6,
+          "mediaVC": 35.7,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 190,
+          "energia": 7.42
+        },
+        "maiorCanal": {
+          "mediaVV": 3.56,
+          "mediaCC": 4.8,
+          "mediaVC": 4.2,
+          "maxVV": 10,
+          "maxVC": 24,
+          "energia": 0.04
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 9,
+      "nome": "pos-testar: tema trocado",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.57994,
+          "pixels": 0.57994,
+          "maiorCanal": 0.57994,
+          "minimo": 0.57994
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.4667,
+          "VC": 0.34,
+          "energia": 0.0133
+        },
+        "pixels": {
+          "mediaVV": 33.4,
+          "mediaCC": 77.93,
+          "mediaVC": 56.78,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 2.23
+        },
+        "maiorCanal": {
+          "mediaVV": 1.2,
+          "mediaCC": 2.8,
+          "mediaVC": 2.04,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0.08
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 10,
+      "nome": "pos-testar: tema desfeito",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.46905,
+          "pixels": 0.46905,
+          "maiorCanal": 0.46905,
+          "minimo": 0.46905
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.3556,
+          "VC": 0.2,
+          "energia": 0.0444
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 59.38,
+          "mediaVC": 33.4,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 7.42
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 3.56,
+          "mediaVC": 2,
+          "maxVV": 0,
+          "maxVC": 10,
+          "energia": 0.44
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 11,
+      "nome": "pos-testar: tema refeito",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.47545,
+          "pixels": 0.47545,
+          "maiorCanal": 0.47545,
+          "minimo": 0.47545
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0,
+          "VC": 0.2,
+          "energia": 0.0444
+        },
+        "pixels": {
+          "mediaVV": 59.38,
+          "mediaCC": 0,
+          "mediaVC": 33.4,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 7.42
+        },
+        "maiorCanal": {
+          "mediaVV": 2.13,
+          "mediaCC": 0,
+          "mediaVC": 1.2,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0.27
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 1,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 12,
+      "nome": "pos-testar: seta segurada",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0.4667,
+          "VC": 0.38,
+          "energia": -0.0622
+        },
+        "pixels": {
+          "mediaVV": 59.02,
+          "mediaCC": 77.47,
+          "mediaVC": 63.08,
+          "maxVV": 166,
+          "minVC": 0,
+          "maxVC": 166,
+          "energia": -10.33
+        },
+        "maiorCanal": {
+          "mediaVV": 2.13,
+          "mediaCC": 2.8,
+          "mediaVC": 2.28,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": -0.37
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 13,
+      "nome": "pos-testar: seta solta",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.35246,
+          "pixels": 0.35246,
+          "maiorCanal": 0.35246,
+          "minimo": 0.35246
+        },
+        "taxa": {
+          "VV": 0.5556,
+          "CC": 0.3556,
+          "VC": 0.5,
+          "energia": 0.0889
+        },
+        "pixels": {
+          "mediaVV": 92.22,
+          "mediaCC": 59.02,
+          "mediaVC": 83,
+          "maxVV": 166,
+          "minVC": 0,
+          "maxVC": 166,
+          "energia": 14.76
+        },
+        "maiorCanal": {
+          "mediaVV": 3.33,
+          "mediaCC": 2.13,
+          "mediaVC": 3,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0.53
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 14,
+      "nome": "pos-testar: desfazer segurado",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "ruido_raro_dpr2_verificado_10x10",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.47475,
+          "pixels": 0.47475,
+          "maiorCanal": 0.47475,
+          "minimo": 0.47475
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.3556,
+          "VC": 0.2,
+          "energia": 0.0444
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 59.38,
+          "mediaVC": 33.4,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 7.42
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 2.13,
+          "mediaVC": 1.2,
+          "maxVV": 0,
+          "maxVC": 6,
+          "energia": 0.27
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": null
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 15,
+      "nome": "pos-testar: refazer segurado",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0.2,
+          "VC": 0.26,
+          "energia": -0.0356
+        },
+        "pixels": {
+          "mediaVV": 59.02,
+          "mediaCC": 33.2,
+          "mediaVC": 43.16,
+          "maxVV": 166,
+          "minVC": 0,
+          "maxVC": 166,
+          "energia": -5.9
+        },
+        "maiorCanal": {
+          "mediaVV": 2.13,
+          "mediaCC": 1.2,
+          "mediaVC": 1.56,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": -0.21
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 16,
+      "nome": "pos-testar: biblioteca na mao",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "ruido_raro_dpr2_verificado_10x10",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.2,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 15,
+          "mediaVC": 7.5,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 75,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 16.6,
+          "mediaVC": 8.3,
+          "maxVV": 0,
+          "maxVC": 83,
+          "energia": 0
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": null
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 17,
+      "nome": "pos-testar: biblioteca solta",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.2,
+          "VC": 0.18,
+          "energia": -0.04
+        },
+        "pixels": {
+          "mediaVV": 15,
+          "mediaCC": 15,
+          "mediaVC": 13.5,
+          "maxVV": 75,
+          "minVC": 0,
+          "maxVC": 75,
+          "energia": -3
+        },
+        "maiorCanal": {
+          "mediaVV": 16.6,
+          "mediaCC": 16.6,
+          "mediaVC": 14.94,
+          "maxVV": 83,
+          "maxVC": 83,
+          "energia": -3.32
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 18,
+      "nome": "pos-testar: biblioteca desfeita",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0.3556,
+          "VC": 0.32,
+          "energia": -0.0711
+        },
+        "pixels": {
+          "mediaVV": 26.67,
+          "mediaCC": 26.67,
+          "mediaVC": 24,
+          "maxVV": 75,
+          "minVC": 0,
+          "maxVC": 75,
+          "energia": -5.33
+        },
+        "maiorCanal": {
+          "mediaVV": 29.51,
+          "mediaCC": 29.51,
+          "mediaVC": 26.56,
+          "maxVV": 83,
+          "maxVC": 83,
+          "energia": -5.9
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 19,
+      "nome": "pos-testar: biblioteca refeita",
+      "subgrupo": "Extras Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.3556,
+          "VC": 0.26,
+          "energia": -0.0356
+        },
+        "pixels": {
+          "mediaVV": 15,
+          "mediaCC": 26.67,
+          "mediaVC": 19.5,
+          "maxVV": 75,
+          "minVC": 0,
+          "maxVC": 75,
+          "energia": -2.67
+        },
+        "maiorCanal": {
+          "mediaVV": 16.6,
+          "mediaCC": 29.51,
+          "mediaVC": 21.58,
+          "maxVV": 83,
+          "maxVC": 83,
+          "energia": -2.95
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 1,
+      "nome": "pista aberta",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.5333,
+          "CC": 0.5333,
+          "VC": 0.48,
+          "energia": -0.1067
+        },
+        "pixels": {
+          "mediaVV": 89.07,
+          "mediaCC": 89.07,
+          "mediaVC": 80.16,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": -17.81
+        },
+        "maiorCanal": {
+          "mediaVV": 5.33,
+          "mediaCC": 5.33,
+          "mediaVC": 4.8,
+          "maxVV": 10,
+          "maxVC": 10,
+          "energia": -1.07
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 2,
+      "nome": "lista de temas aberta",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.3556,
+          "VC": 0.26,
+          "energia": -0.0356
+        },
+        "pixels": {
+          "mediaVV": 33.4,
+          "mediaCC": 59.38,
+          "mediaVC": 43.42,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": -5.94
+        },
+        "maiorCanal": {
+          "mediaVV": 2,
+          "mediaCC": 3.56,
+          "mediaVC": 2.6,
+          "maxVV": 10,
+          "maxVC": 10,
+          "energia": -0.36
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 3,
+      "nome": "tema trocado, lista aberta",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.4667,
+          "CC": 0.3556,
+          "VC": 0.38,
+          "energia": -0.0622
+        },
+        "pixels": {
+          "mediaVV": 78.87,
+          "mediaCC": 60.09,
+          "mediaVC": 64.22,
+          "maxVV": 169,
+          "minVC": 0,
+          "maxVC": 169,
+          "energia": -10.52
+        },
+        "maiorCanal": {
+          "mediaVV": 2.8,
+          "mediaCC": 2.13,
+          "mediaVC": 2.28,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": -0.37
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 4,
+      "nome": "tema trocado, lista fechada",
+      "subgrupo": "Editor",
+      "origemClassificacao": "ruido_raro_dpr2_verificado_10x10",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.2,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 33.4,
+          "mediaVC": 16.7,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 1.2,
+          "mediaVC": 0.6,
+          "maxVV": 0,
+          "maxVC": 6,
+          "energia": 0
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 5,
+      "nome": "janela do nome",
+      "subgrupo": "Editor",
+      "origemClassificacao": "ruido_raro_dpr2_verificado_10x10",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.2,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 28.4,
+          "mediaVC": 14.2,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 142,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 41,
+          "mediaVC": 20.5,
+          "maxVV": 0,
+          "maxVC": 205,
+          "energia": 0
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": null
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 7,
+      "nome": "renomeada",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.58094,
+          "pixels": 0.58094,
+          "maiorCanal": 0.58094,
+          "minimo": 0.58094
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.4667,
+          "VC": 0.34,
+          "energia": 0.0133
+        },
+        "pixels": {
+          "mediaVV": 33.4,
+          "mediaCC": 77.93,
+          "mediaVC": 56.78,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 2.23
+        },
+        "maiorCanal": {
+          "mediaVV": 1.2,
+          "mediaCC": 2.8,
+          "mediaVC": 2.04,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0.08
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 8,
+      "nome": "tema desfeito",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.2,
+          "VC": 0.18,
+          "energia": -0.04
+        },
+        "pixels": {
+          "mediaVV": 33.4,
+          "mediaCC": 33.4,
+          "mediaVC": 30.06,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": -6.68
+        },
+        "maiorCanal": {
+          "mediaVV": 2,
+          "mediaCC": 2,
+          "mediaVC": 1.8,
+          "maxVV": 10,
+          "maxVC": 10,
+          "energia": -0.4
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 9,
+      "nome": "tema refeito",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.2,
+          "VC": 0.18,
+          "energia": -0.04
+        },
+        "pixels": {
+          "mediaVV": 33.4,
+          "mediaCC": 33.4,
+          "mediaVC": 30.06,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": -6.68
+        },
+        "maiorCanal": {
+          "mediaVV": 1.2,
+          "mediaCC": 1.2,
+          "mediaVC": 1.08,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": -0.24
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 10,
+      "nome": "peça escolhida",
+      "subgrupo": "Editor",
+      "origemClassificacao": "ruido_raro_dpr2_verificado_10x10",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.2,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 33.4,
+          "mediaVC": 16.7,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 1.6,
+          "mediaVC": 0.8,
+          "maxVV": 0,
+          "maxVC": 8,
+          "energia": 0
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 12,
+      "nome": "peça, momento 2",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.57984,
+          "pixels": 0.57984,
+          "maiorCanal": 0.57984,
+          "minimo": 0.57984
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.4667,
+          "VC": 0.34,
+          "energia": 0.0133
+        },
+        "pixels": {
+          "mediaVV": 33.4,
+          "mediaCC": 77.93,
+          "mediaVC": 56.78,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 2.23
+        },
+        "maiorCanal": {
+          "mediaVV": 1.2,
+          "mediaCC": 2.8,
+          "mediaVC": 2.04,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0.08
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 13,
+      "nome": "peça, momento 3",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.47015,
+          "pixels": 0.47015,
+          "maiorCanal": 0.47015,
+          "minimo": 0.47015
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0,
+          "VC": 0.2,
+          "energia": 0.0444
+        },
+        "pixels": {
+          "mediaVV": 59.38,
+          "mediaCC": 0,
+          "mediaVC": 33.4,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 7.42
+        },
+        "maiorCanal": {
+          "mediaVV": 2.13,
+          "mediaCC": 0,
+          "mediaVC": 1.2,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0.27
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 1,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 14,
+      "nome": "peça, solta",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.46995,
+          "pixels": 0.46995,
+          "maiorCanal": 0.46995,
+          "minimo": 0.46995
+        },
+        "taxa": {
+          "VV": 0.3556,
+          "CC": 0,
+          "VC": 0.2,
+          "energia": 0.0444
+        },
+        "pixels": {
+          "mediaVV": 59.38,
+          "mediaCC": 0,
+          "mediaVC": 33.4,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 7.42
+        },
+        "maiorCanal": {
+          "mediaVV": 2.13,
+          "mediaCC": 0,
+          "mediaVC": 1.2,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0.27
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 1,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 15,
+      "nome": "peça, desfeito",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 33.4,
+          "mediaCC": 0,
+          "mediaVC": 16.7,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 1.6,
+          "mediaCC": 0,
+          "mediaVC": 0.8,
+          "maxVV": 8,
+          "maxVC": 8,
+          "energia": 0
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 1,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 16,
+      "nome": "peça, refeito",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.4667,
+          "CC": 0.3556,
+          "VC": 0.38,
+          "energia": -0.0622
+        },
+        "pixels": {
+          "mediaVV": 77.93,
+          "mediaCC": 59.38,
+          "mediaVC": 63.46,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": -10.39
+        },
+        "maiorCanal": {
+          "mediaVV": 2.8,
+          "mediaCC": 2.13,
+          "mediaVC": 2.28,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": -0.37
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 17,
+      "nome": "girada",
+      "subgrupo": "Editor",
+      "origemClassificacao": "ruido_raro_dpr2_verificado_10x10",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.2,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 33.4,
+          "mediaVC": 16.7,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 1.2,
+          "mediaVC": 0.6,
+          "maxVV": 0,
+          "maxVC": 6,
+          "energia": 0
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 20,
+      "nome": "grupo, momento 2",
+      "subgrupo": "Editor",
+      "origemClassificacao": "ruido_raro_dpr2_verificado_10x10",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.2,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 33.4,
+          "mediaVC": 16.7,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 1.2,
+          "mediaVC": 0.6,
+          "maxVV": 0,
+          "maxVC": 6,
+          "energia": 0
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": null
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 21,
+      "nome": "grupo, momento 3",
+      "subgrupo": "Editor",
+      "origemClassificacao": "ruido_raro_dpr2_verificado_10x10",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 33.4,
+          "mediaCC": 0,
+          "mediaVC": 16.7,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 1.2,
+          "mediaCC": 0,
+          "mediaVC": 0.6,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 1,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 22,
+      "nome": "grupo, solta",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.2,
+          "VC": 0.18,
+          "energia": -0.04
+        },
+        "pixels": {
+          "mediaVV": 48.4,
+          "mediaCC": 48.4,
+          "mediaVC": 43.56,
+          "maxVV": 242,
+          "minVC": 0,
+          "maxVC": 242,
+          "energia": -9.68
+        },
+        "maiorCanal": {
+          "mediaVV": 16.6,
+          "mediaCC": 16.6,
+          "mediaVC": 14.94,
+          "maxVV": 83,
+          "maxVC": 83,
+          "energia": -3.32
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 23,
+      "nome": "grupo, desfeito",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 33.4,
+          "mediaCC": 0,
+          "mediaVC": 16.7,
+          "maxVV": 167,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 1.2,
+          "mediaCC": 0,
+          "mediaVC": 0.6,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": 0
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 1,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 24,
+      "nome": "seta segurada",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.2,
+          "VC": 0.18,
+          "energia": -0.04
+        },
+        "pixels": {
+          "mediaVV": 33.2,
+          "mediaCC": 33.2,
+          "mediaVC": 29.88,
+          "maxVV": 166,
+          "minVC": 0,
+          "maxVC": 166,
+          "energia": -6.64
+        },
+        "maiorCanal": {
+          "mediaVV": 1.2,
+          "mediaCC": 1.2,
+          "mediaVC": 1.08,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": -0.24
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 25,
+      "nome": "seta solta",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.3556,
+          "VC": 0.26,
+          "energia": -0.0356
+        },
+        "pixels": {
+          "mediaVV": 33.2,
+          "mediaCC": 59.02,
+          "mediaVC": 43.16,
+          "maxVV": 166,
+          "minVC": 0,
+          "maxVC": 166,
+          "energia": -5.9
+        },
+        "maiorCanal": {
+          "mediaVV": 1.2,
+          "mediaCC": 2.13,
+          "mediaVC": 1.56,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": -0.21
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 26,
+      "nome": "desfazer segurado",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 0.47465,
+          "pixels": 0.47465,
+          "maiorCanal": 0.47465,
+          "minimo": 0.47465
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.3556,
+          "VC": 0.2,
+          "energia": 0.0444
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 59.38,
+          "mediaVC": 33.4,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 167,
+          "energia": 7.42
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 2.13,
+          "mediaVC": 1.2,
+          "maxVV": 0,
+          "maxVC": 6,
+          "energia": 0.27
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 27,
+      "nome": "refazer segurado",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.2,
+          "VC": 0.18,
+          "energia": -0.04
+        },
+        "pixels": {
+          "mediaVV": 33.2,
+          "mediaCC": 33.2,
+          "mediaVC": 29.88,
+          "maxVV": 166,
+          "minVC": 0,
+          "maxVC": 166,
+          "energia": -6.64
+        },
+        "maiorCanal": {
+          "mediaVV": 1.2,
+          "mediaCC": 1.2,
+          "mediaVC": 1.08,
+          "maxVV": 6,
+          "maxVC": 6,
+          "energia": -0.24
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 28,
+      "nome": "peça apagada",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0.2,
+          "VC": 0.18,
+          "energia": -0.04
+        },
+        "pixels": {
+          "mediaVV": 48.4,
+          "mediaCC": 48.4,
+          "mediaVC": 43.56,
+          "maxVV": 242,
+          "minVC": 0,
+          "maxVC": 242,
+          "energia": -9.68
+        },
+        "maiorCanal": {
+          "mediaVV": 16.6,
+          "mediaCC": 16.6,
+          "mediaVC": 14.94,
+          "maxVV": 83,
+          "maxVC": 83,
+          "energia": -3.32
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 2,
+        "shasEmComum": 2
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 29,
+      "nome": "peça da biblioteca na mão",
+      "subgrupo": "Editor",
+      "origemClassificacao": "ruido_raro_dpr2_verificado_10x10",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0.2,
+          "CC": 0,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 15,
+          "mediaCC": 0,
+          "mediaVC": 7.5,
+          "maxVV": 75,
+          "minVC": 0,
+          "maxVC": 75,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 16.6,
+          "mediaCC": 0,
+          "mediaVC": 8.3,
+          "maxVV": 83,
+          "maxVC": 83,
+          "energia": 0
+        },
+        "shasDistintosV": 2,
+        "shasDistintosC": 1,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 30,
+      "nome": "peça da biblioteca solta",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0,
+          "VC": 0,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 0,
+          "mediaVC": 0,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 0,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 0,
+          "mediaVC": 0,
+          "maxVV": 0,
+          "maxVC": 0,
+          "energia": 0
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 1,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 31,
+      "nome": "biblioteca desfeita",
+      "subgrupo": "Editor",
+      "origemClassificacao": "base_variou_run1",
+      "veredito": "CABE_NA_BASE",
+      "estadosIguais": true,
+      "avaliacao10x10": {
+        "veredito": "CABE_NA_BASE",
+        "suportesDisjuntos": false,
+        "pValores": {
+          "taxa": 1,
+          "pixels": 1,
+          "maiorCanal": 1,
+          "minimo": 1
+        },
+        "taxa": {
+          "VV": 0,
+          "CC": 0.2,
+          "VC": 0.1,
+          "energia": 0
+        },
+        "pixels": {
+          "mediaVV": 0,
+          "mediaCC": 15,
+          "mediaVC": 7.5,
+          "maxVV": 0,
+          "minVC": 0,
+          "maxVC": 75,
+          "energia": 0
+        },
+        "maiorCanal": {
+          "mediaVV": 0,
+          "mediaCC": 16.6,
+          "mediaVC": 8.3,
+          "maxVV": 0,
+          "maxVC": 83,
+          "energia": 0
+        },
+        "shasDistintosV": 1,
+        "shasDistintosC": 2,
+        "shasEmComum": 1
+      },
+      "menorDefeito80": {
+        "menorPxComPoder80": 1,
+        "curva": [
+          {
+            "deltaPx": 1,
+            "deltaCor": 1,
+            "poder": 1
+          }
+        ]
+      }
+    }
+  ],
+  "alertasAssimetriaRun1": [
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 14,
+      "nome": "pos-testar: desfazer segurado",
+      "subgrupo": "Extras Editor",
+      "diffRun1": {
+        "n": 167,
+        "maior": 6,
+        "soma": 839,
+        "caixa": [
+          23,
+          1147,
+          1567,
+          1224
+        ]
+      },
+      "avalRun1": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 0.47475
+      },
+      "verificacaoRun2": null
+    },
+    {
+      "lote": "extras-tudo-caro-2",
+      "indice": 16,
+      "nome": "pos-testar: biblioteca na mao",
+      "subgrupo": "Extras Editor",
+      "diffRun1": {
+        "n": 75,
+        "maior": 83,
+        "soma": 6219,
+        "caixa": [
+          784,
+          68,
+          799,
+          83
+        ]
+      },
+      "avalRun1": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1
+      },
+      "verificacaoRun2": null
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 4,
+      "nome": "tema trocado, lista fechada",
+      "subgrupo": "Editor",
+      "diffRun1": {
+        "n": 167,
+        "maior": 6,
+        "soma": 895,
+        "caixa": [
+          23,
+          1147,
+          1567,
+          1224
+        ]
+      },
+      "avalRun1": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1
+      },
+      "verificacaoRun2": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 0.58054,
+        "vVariouNaRun2": true,
+        "hashesV": [
+          {
+            "qtd": 7,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          },
+          {
+            "qtd": 3,
+            "n": 167,
+            "maior": 6,
+            "caixa": [
+              23,
+              1147,
+              1567,
+              1224
+            ]
+          }
+        ],
+        "hashesC": [
+          {
+            "qtd": 9,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          },
+          {
+            "qtd": 1,
+            "n": 167,
+            "maior": 6,
+            "caixa": [
+              23,
+              1147,
+              1567,
+              1224
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 5,
+      "nome": "janela do nome",
+      "subgrupo": "Editor",
+      "diffRun1": {
+        "n": 142,
+        "maior": 205,
+        "soma": 56019,
+        "caixa": [
+          823,
+          675,
+          838,
+          685
+        ]
+      },
+      "avalRun1": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1
+      },
+      "verificacaoRun2": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1,
+        "vVariouNaRun2": false,
+        "hashesV": [
+          {
+            "qtd": 10,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          }
+        ],
+        "hashesC": [
+          {
+            "qtd": 9,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          },
+          {
+            "qtd": 1,
+            "n": 165,
+            "maior": 2,
+            "caixa": [
+              23,
+              1147,
+              1567,
+              1224
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 10,
+      "nome": "peça escolhida",
+      "subgrupo": "Editor",
+      "diffRun1": {
+        "n": 167,
+        "maior": 8,
+        "soma": 931,
+        "caixa": [
+          23,
+          1147,
+          1567,
+          1224
+        ]
+      },
+      "avalRun1": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1
+      },
+      "verificacaoRun2": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1,
+        "vVariouNaRun2": true,
+        "hashesV": [
+          {
+            "qtd": 9,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          },
+          {
+            "qtd": 1,
+            "n": 167,
+            "maior": 8,
+            "caixa": [
+              23,
+              1147,
+              1567,
+              1224
+            ]
+          }
+        ],
+        "hashesC": [
+          {
+            "qtd": 10,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 17,
+      "nome": "girada",
+      "subgrupo": "Editor",
+      "diffRun1": {
+        "n": 167,
+        "maior": 6,
+        "soma": 839,
+        "caixa": [
+          23,
+          1147,
+          1567,
+          1224
+        ]
+      },
+      "avalRun1": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1
+      },
+      "verificacaoRun2": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1,
+        "vVariouNaRun2": true,
+        "hashesV": [
+          {
+            "qtd": 8,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          },
+          {
+            "qtd": 2,
+            "n": 167,
+            "maior": 6,
+            "caixa": [
+              23,
+              1147,
+              1567,
+              1224
+            ]
+          }
+        ],
+        "hashesC": [
+          {
+            "qtd": 8,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          },
+          {
+            "qtd": 2,
+            "n": 167,
+            "maior": 6,
+            "caixa": [
+              23,
+              1147,
+              1567,
+              1224
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 20,
+      "nome": "grupo, momento 2",
+      "subgrupo": "Editor",
+      "diffRun1": {
+        "n": 167,
+        "maior": 6,
+        "soma": 836,
+        "caixa": [
+          23,
+          1147,
+          1567,
+          1224
+        ]
+      },
+      "avalRun1": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1
+      },
+      "verificacaoRun2": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1,
+        "vVariouNaRun2": false,
+        "hashesV": [
+          {
+            "qtd": 10,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          }
+        ],
+        "hashesC": [
+          {
+            "qtd": 10,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 21,
+      "nome": "grupo, momento 3",
+      "subgrupo": "Editor",
+      "diffRun1": {
+        "n": 167,
+        "maior": 6,
+        "soma": 888,
+        "caixa": [
+          23,
+          1147,
+          1567,
+          1224
+        ]
+      },
+      "avalRun1": null,
+      "verificacaoRun2": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1,
+        "vVariouNaRun2": true,
+        "hashesV": [
+          {
+            "qtd": 9,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          },
+          {
+            "qtd": 1,
+            "n": 167,
+            "maior": 6,
+            "caixa": [
+              23,
+              1147,
+              1567,
+              1224
+            ]
+          }
+        ],
+        "hashesC": [
+          {
+            "qtd": 10,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          }
+        ]
+      }
+    },
+    {
+      "lote": "editor-tudo-caro-2",
+      "indice": 29,
+      "nome": "peça da biblioteca na mão",
+      "subgrupo": "Editor",
+      "diffRun1": {
+        "n": 75,
+        "maior": 83,
+        "soma": 6219,
+        "caixa": [
+          784,
+          68,
+          799,
+          83
+        ]
+      },
+      "avalRun1": null,
+      "verificacaoRun2": {
+        "veredito": "CABE_NA_BASE",
+        "pMin": 1,
+        "vVariouNaRun2": true,
+        "hashesV": [
+          {
+            "qtd": 9,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          },
+          {
+            "qtd": 1,
+            "n": 75,
+            "maior": 83,
+            "caixa": [
+              784,
+              68,
+              799,
+              83
+            ]
+          }
+        ],
+        "hashesC": [
+          {
+            "qtd": 10,
+            "n": 0,
+            "maior": 0,
+            "caixa": null
+          }
+        ]
+      }
+    }
+  ],
+  "defeitos": [],
+  "bisects": [],
+  "naoProvados": [],
+  "lotes": [
+    {
+      "id": "testar-cima1-1",
+      "grupo": "testar",
+      "pista": "cima1",
+      "dpr": 1,
+      "segundosRep": 23.8,
+      "segundosCmp": 13.1,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 40,
+        "repetemSempre": 40,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 40,
+        "repeteSempre": {
+          "total": 40,
+          "iguais": 40,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 40,
+            "total": 40
+          },
+          "texturaMais1Todas": {
+            "acusou": 16,
+            "total": 40
+          },
+          "texturaMais1Em3D": {
+            "acusou": 16,
+            "total": 16
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "testar-tudo-caro-1",
+      "grupo": "testar",
+      "pista": "tudo-caro",
+      "dpr": 1,
+      "segundosRep": 76,
+      "segundosCmp": 37.4,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 41,
+        "repetemSempre": 41,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 41,
+        "repeteSempre": {
+          "total": 41,
+          "iguais": 41,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 41,
+            "total": 41
+          },
+          "texturaMais1Todas": {
+            "acusou": 19,
+            "total": 41
+          },
+          "texturaMais1Em3D": {
+            "acusou": 19,
+            "total": 19
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "testar-cima4-corte-1",
+      "grupo": "testar",
+      "pista": "cima4-corte",
+      "dpr": 1,
+      "segundosRep": 43.2,
+      "segundosCmp": 21.7,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 41,
+        "repetemSempre": 41,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 41,
+        "repeteSempre": {
+          "total": 41,
+          "iguais": 41,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 41,
+            "total": 41
+          },
+          "texturaMais1Todas": {
+            "acusou": 19,
+            "total": 41
+          },
+          "texturaMais1Em3D": {
+            "acusou": 19,
+            "total": 19
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "testar-canhoes-198-1",
+      "grupo": "testar",
+      "pista": "canhoes-198",
+      "dpr": 1,
+      "segundosRep": 34.7,
+      "segundosCmp": 18,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 35,
+        "repetemSempre": 35,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 35,
+        "repeteSempre": {
+          "total": 35,
+          "iguais": 35,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 35,
+            "total": 35
+          },
+          "texturaMais1Todas": {
+            "acusou": 17,
+            "total": 35
+          },
+          "texturaMais1Em3D": {
+            "acusou": 17,
+            "total": 17
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "testar-cima1-2",
+      "grupo": "testar",
+      "pista": "cima1",
+      "dpr": 2,
+      "segundosRep": 26.2,
+      "segundosCmp": 17.7,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 40,
+        "repetemSempre": 40,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 40,
+        "repeteSempre": {
+          "total": 40,
+          "iguais": 40,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 40,
+            "total": 40
+          },
+          "texturaMais1Todas": {
+            "acusou": 16,
+            "total": 40
+          },
+          "texturaMais1Em3D": {
+            "acusou": 16,
+            "total": 16
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "testar-tudo-caro-2",
+      "grupo": "testar",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "segundosRep": 84.6,
+      "segundosCmp": 46.8,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 41,
+        "repetemSempre": 41,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 41,
+        "repeteSempre": {
+          "total": 41,
+          "iguais": 41,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 41,
+            "total": 41
+          },
+          "texturaMais1Todas": {
+            "acusou": 20,
+            "total": 41
+          },
+          "texturaMais1Em3D": {
+            "acusou": 19,
+            "total": 19
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "extras-cima1-1",
+      "grupo": "extras",
+      "pista": "cima1",
+      "dpr": 1,
+      "segundosRep": 24.7,
+      "segundosCmp": 12.2,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 26,
+        "repetemSempre": 26,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 26,
+        "repeteSempre": {
+          "total": 26,
+          "iguais": 26,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 26,
+            "total": 26
+          },
+          "texturaMais1Todas": {
+            "acusou": 13,
+            "total": 26
+          },
+          "texturaMais1Em3D": {
+            "acusou": 13,
+            "total": 13
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "extras-tudo-caro-1",
+      "grupo": "extras",
+      "pista": "tudo-caro",
+      "dpr": 1,
+      "segundosRep": 79,
+      "segundosCmp": 33.7,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 26,
+        "repetemSempre": 26,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 26,
+        "repeteSempre": {
+          "total": 26,
+          "iguais": 26,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 26,
+            "total": 26
+          },
+          "texturaMais1Todas": {
+            "acusou": 13,
+            "total": 26
+          },
+          "texturaMais1Em3D": {
+            "acusou": 13,
+            "total": 13
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "extras-cima1-2",
+      "grupo": "extras",
+      "pista": "cima1",
+      "dpr": 2,
+      "segundosRep": 32.2,
+      "segundosCmp": 21,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 26,
+        "repetemSempre": 26,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 26,
+        "repeteSempre": {
+          "total": 26,
+          "iguais": 26,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 26,
+            "total": 26
+          },
+          "texturaMais1Todas": {
+            "acusou": 13,
+            "total": 26
+          },
+          "texturaMais1Em3D": {
+            "acusou": 13,
+            "total": 13
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "extras-tudo-caro-2",
+      "grupo": "extras",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "segundosRep": 81.8,
+      "segundosCmp": 182.5,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 26,
+        "repetemSempre": 21,
+        "variam": 5,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 26,
+        "repeteSempre": {
+          "total": 15,
+          "iguais": 13,
+          "diferentes": 2
+        },
+        "variaNaBase": {
+          "total": 11,
+          "cabemNaBase": 11,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 15,
+            "total": 15
+          },
+          "texturaMais1Todas": {
+            "acusou": 14,
+            "total": 15
+          },
+          "texturaMais1Em3D": {
+            "acusou": 13,
+            "total": 13
+          }
+        },
+        "diffsSalvos": [
+          "extras-tudo-caro-2-14-V.png",
+          "extras-tudo-caro-2-14-C.png",
+          "extras-tudo-caro-2-16-V.png",
+          "extras-tudo-caro-2-16-C.png"
+        ]
+      }
+    },
+    {
+      "id": "editor-cima1-1",
+      "grupo": "editor",
+      "pista": "cima1",
+      "dpr": 1,
+      "segundosRep": 17.2,
+      "segundosCmp": 10.2,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 36,
+        "repetemSempre": 36,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 36,
+        "repeteSempre": {
+          "total": 36,
+          "iguais": 36,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 36,
+            "total": 36
+          },
+          "texturaMais1Todas": {
+            "acusou": 0,
+            "total": 36
+          },
+          "texturaMais1Em3D": {
+            "acusou": 0,
+            "total": 0
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "editor-tudo-caro-1",
+      "grupo": "editor",
+      "pista": "tudo-caro",
+      "dpr": 1,
+      "segundosRep": 22.2,
+      "segundosCmp": 13,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 36,
+        "repetemSempre": 36,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 36,
+        "repeteSempre": {
+          "total": 36,
+          "iguais": 36,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 36,
+            "total": 36
+          },
+          "texturaMais1Todas": {
+            "acusou": 0,
+            "total": 36
+          },
+          "texturaMais1Em3D": {
+            "acusou": 0,
+            "total": 0
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "editor-cima4-1",
+      "grupo": "editor",
+      "pista": "cima4",
+      "dpr": 1,
+      "segundosRep": 19.8,
+      "segundosCmp": 11.2,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 33,
+        "repetemSempre": 33,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 33,
+        "repeteSempre": {
+          "total": 33,
+          "iguais": 33,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 33,
+            "total": 33
+          },
+          "texturaMais1Todas": {
+            "acusou": 0,
+            "total": 33
+          },
+          "texturaMais1Em3D": {
+            "acusou": 0,
+            "total": 0
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "editor-canhoes-198-1",
+      "grupo": "editor",
+      "pista": "canhoes-198",
+      "dpr": 1,
+      "segundosRep": 27.2,
+      "segundosCmp": 14.9,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 36,
+        "repetemSempre": 36,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 36,
+        "repeteSempre": {
+          "total": 36,
+          "iguais": 36,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 36,
+            "total": 36
+          },
+          "texturaMais1Todas": {
+            "acusou": 0,
+            "total": 36
+          },
+          "texturaMais1Em3D": {
+            "acusou": 0,
+            "total": 0
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "editor-cima1-2",
+      "grupo": "editor",
+      "pista": "cima1",
+      "dpr": 2,
+      "segundosRep": 20.5,
+      "segundosCmp": 13.7,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 36,
+        "repetemSempre": 36,
+        "variam": 0,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 36,
+        "repeteSempre": {
+          "total": 36,
+          "iguais": 36,
+          "diferentes": 0
+        },
+        "variaNaBase": {
+          "total": 0,
+          "cabemNaBase": 0,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 36,
+            "total": 36
+          },
+          "texturaMais1Todas": {
+            "acusou": 0,
+            "total": 36
+          },
+          "texturaMais1Em3D": {
+            "acusou": 0,
+            "total": 0
+          }
+        },
+        "diffsSalvos": []
+      }
+    },
+    {
+      "id": "editor-tudo-caro-2",
+      "grupo": "editor",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "segundosRep": 28.2,
+      "segundosCmp": 93.5,
+      "consoleIgual": true,
+      "dadosIguais": true,
+      "resumoRep": {
+        "cenas": 36,
+        "repetemSempre": 27,
+        "variam": 9,
+        "estadoDivergente": 0
+      },
+      "resumoCmp": {
+        "cenas": 36,
+        "repeteSempre": {
+          "total": 16,
+          "iguais": 9,
+          "diferentes": 7
+        },
+        "variaNaBase": {
+          "total": 20,
+          "cabemNaBase": 20,
+          "diferentes": 0,
+          "semConclusao": 0
+        },
+        "controles": {
+          "pixelPlantado": {
+            "acusou": 16,
+            "total": 16
+          },
+          "texturaMais1Todas": {
+            "acusou": 3,
+            "total": 16
+          },
+          "texturaMais1Em3D": {
+            "acusou": 0,
+            "total": 0
+          }
+        },
+        "diffsSalvos": [
+          "editor-tudo-caro-2-04-V.png",
+          "editor-tudo-caro-2-04-C.png",
+          "editor-tudo-caro-2-05-V.png",
+          "editor-tudo-caro-2-05-C.png",
+          "editor-tudo-caro-2-10-V.png",
+          "editor-tudo-caro-2-10-C.png",
+          "editor-tudo-caro-2-17-V.png",
+          "editor-tudo-caro-2-17-C.png",
+          "editor-tudo-caro-2-20-V.png",
+          "editor-tudo-caro-2-20-C.png",
+          "editor-tudo-caro-2-21-V.png",
+          "editor-tudo-caro-2-21-C.png",
+          "editor-tudo-caro-2-29-V.png",
+          "editor-tudo-caro-2-29-C.png"
+        ]
+      }
+    }
+  ]
+}

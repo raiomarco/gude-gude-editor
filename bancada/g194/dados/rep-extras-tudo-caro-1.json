@@ -1,0 +1,348 @@
+{
+  "etapa": "repetibilidade-base",
+  "base": "d0b95eca",
+  "id": "extras-tudo-caro-1",
+  "grupo": "extras",
+  "pista": "tudo-caro",
+  "dpr": 1,
+  "tomadas": 5,
+  "segundosTotal": 79,
+  "energia": {
+    "fonte": "AC Power",
+    "linha": "-InternalBattery-0 (id=36634723)\t96%; charging; 0:19 remaining present: true"
+  },
+  "gpu": {
+    "product": "Chrome/159.0.8154.6",
+    "executable": "Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+    "canvas": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled_force",
+    "skia_graphite": "enabled_on",
+    "webgl": "enabled",
+    "glRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Version 27.3 (Build 26C62))",
+    "glVendor": "Google Inc. (Apple)",
+    "driverVendor": "Apple",
+    "driverVersion": "27.3",
+    "inProcessGpu": false
+  },
+  "resumo": {
+    "cenas": 26,
+    "repetemSempre": 26,
+    "variam": 0,
+    "estadoDivergente": 0
+  },
+  "cenas": [
+    {
+      "indice": 0,
+      "nome": "lista de temas aberta (1a vez)",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "cb109e66640c1ed8",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "cb109e66640c1ed8": 5
+      }
+    },
+    {
+      "indice": 1,
+      "nome": "lista de temas aberta (2a vez)",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "fe00ae742394a792",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "fe00ae742394a792": 5
+      }
+    },
+    {
+      "indice": 2,
+      "nome": "Testar 3D tema A (1a vez)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "26141f1d2644181b",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "26141f1d2644181b": 5
+      }
+    },
+    {
+      "indice": 3,
+      "nome": "Testar 3D tema A (2a vez)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "ed14adcb8f6c37bb",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "ed14adcb8f6c37bb": 5
+      }
+    },
+    {
+      "indice": 4,
+      "nome": "Testar 3D tema B (1a vez)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "ea7d7683d8a3f779",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "ea7d7683d8a3f779": 5
+      }
+    },
+    {
+      "indice": 5,
+      "nome": "Testar 3D tema A (alternado)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "7f2c1749ac65e322",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "7f2c1749ac65e322": 5
+      }
+    },
+    {
+      "indice": 6,
+      "nome": "Testar 3D tema B (alternado)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "f451cb438d34639f",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "f451cb438d34639f": 5
+      }
+    },
+    {
+      "indice": 7,
+      "nome": "Testar 3D tema C (3o tema)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "77420487e85c1bf2",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "77420487e85c1bf2": 5
+      }
+    },
+    {
+      "indice": 8,
+      "nome": "Testar 3D tema A (apos 3o tema)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "5365be83b7363bbc",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "5365be83b7363bbc": 5
+      }
+    },
+    {
+      "indice": 9,
+      "nome": "pos-testar: tema trocado",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "a8d6ed603205c2ef",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "a8d6ed603205c2ef": 5
+      }
+    },
+    {
+      "indice": 10,
+      "nome": "pos-testar: tema desfeito",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "b9b91e079591c139",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "b9b91e079591c139": 5
+      }
+    },
+    {
+      "indice": 11,
+      "nome": "pos-testar: tema refeito",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "8bb1f9deacb89d50",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "8bb1f9deacb89d50": 5
+      }
+    },
+    {
+      "indice": 12,
+      "nome": "pos-testar: seta segurada",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "8b29acab9c3eafae",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "8b29acab9c3eafae": 5
+      }
+    },
+    {
+      "indice": 13,
+      "nome": "pos-testar: seta solta",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "7b9fe89cd25ac58f",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "7b9fe89cd25ac58f": 5
+      }
+    },
+    {
+      "indice": 14,
+      "nome": "pos-testar: desfazer segurado",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "46886f1d568a1176",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "46886f1d568a1176": 5
+      }
+    },
+    {
+      "indice": 15,
+      "nome": "pos-testar: refazer segurado",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "d68a107694016b25",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "d68a107694016b25": 5
+      }
+    },
+    {
+      "indice": 16,
+      "nome": "pos-testar: biblioteca na mao",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "843b8b85e447ff60",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "843b8b85e447ff60": 5
+      }
+    },
+    {
+      "indice": 17,
+      "nome": "pos-testar: biblioteca solta",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "022f49e6e4e6b2e8",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "022f49e6e4e6b2e8": 5
+      }
+    },
+    {
+      "indice": 18,
+      "nome": "pos-testar: biblioteca desfeita",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "27c6af818d5ff0d3",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "27c6af818d5ff0d3": 5
+      }
+    },
+    {
+      "indice": 19,
+      "nome": "pos-testar: biblioteca refeita",
+      "subgrupo": "Extras Editor",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "fc972147e3d90f63",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "fc972147e3d90f63": 5
+      }
+    },
+    {
+      "indice": 20,
+      "nome": "1000 bolinhas 3D zoom 0.55 (1a)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "b4eee7dcb534d78a",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "b4eee7dcb534d78a": 5
+      }
+    },
+    {
+      "indice": 21,
+      "nome": "1000 bolinhas 3D zoom 1.05 (1a)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "fdc614e6b2e44104",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "fdc614e6b2e44104": 5
+      }
+    },
+    {
+      "indice": 22,
+      "nome": "1000 bolinhas 3D zoom 0.55 (2a)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "c4a92673c68a359f",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "c4a92673c68a359f": 5
+      }
+    },
+    {
+      "indice": 23,
+      "nome": "1000 bolinhas 3D zoom 1.05 (2a)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "48f7fd3e70830712",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "48f7fd3e70830712": 5
+      }
+    },
+    {
+      "indice": 24,
+      "nome": "1000 bolinhas 3D zoom 1.45 (3o)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "ddc1fe44ad445a48",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "ddc1fe44ad445a48": 5
+      }
+    },
+    {
+      "indice": 25,
+      "nome": "1000 bolinhas 3D zoom 0.55 (apos despejo)",
+      "subgrupo": "Extras 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "b2630392e1ea2561",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "b2630392e1ea2561": 5
+      }
+    }
+  ]
+}

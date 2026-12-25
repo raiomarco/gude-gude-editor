@@ -1,0 +1,528 @@
+{
+  "etapa": "repetibilidade-base",
+  "base": "d0b95eca",
+  "id": "testar-tudo-caro-2",
+  "grupo": "testar",
+  "pista": "tudo-caro",
+  "dpr": 2,
+  "tomadas": 5,
+  "segundosTotal": 84.6,
+  "energia": {
+    "fonte": "AC Power",
+    "linha": "-InternalBattery-0 (id=36634723)\t95%; charging; 0:22 remaining present: true"
+  },
+  "gpu": {
+    "product": "Chrome/159.0.8154.6",
+    "executable": "Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+    "canvas": "enabled",
+    "gpu_compositing": "enabled",
+    "rasterization": "enabled_force",
+    "skia_graphite": "enabled_on",
+    "webgl": "enabled",
+    "glRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Version 27.3 (Build 26C62))",
+    "glVendor": "Google Inc. (Apple)",
+    "driverVendor": "Apple",
+    "driverVersion": "27.3",
+    "inProcessGpu": false
+  },
+  "resumo": {
+    "cenas": 41,
+    "repetemSempre": 41,
+    "variam": 0,
+    "estadoDivergente": 0
+  },
+  "cenas": [
+    {
+      "indice": 0,
+      "nome": "largada, 2D",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "0e8b84f5f05763d1",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "0e8b84f5f05763d1": 5
+      }
+    },
+    {
+      "indice": 1,
+      "nome": "largada, 3D",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "ab0d21966a66f3b9",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "ab0d21966a66f3b9": 5
+      }
+    },
+    {
+      "indice": 2,
+      "nome": "largada, 3D de perto",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "826571a37179a45e",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "826571a37179a45e": 5
+      }
+    },
+    {
+      "indice": 3,
+      "nome": "largada, 2D de perto",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "695a9289b054895e",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "695a9289b054895e": 5
+      }
+    },
+    {
+      "indice": 4,
+      "nome": "logo depois de largar, 2D",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "dbce4da8c3254411",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "dbce4da8c3254411": 5
+      }
+    },
+    {
+      "indice": 5,
+      "nome": "logo depois de largar, 3D",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "c238ecfa37e28fde",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "c238ecfa37e28fde": 5
+      }
+    },
+    {
+      "indice": 6,
+      "nome": "logo depois de largar, 3D de perto",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "565508e6ee2680d4",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "565508e6ee2680d4": 5
+      }
+    },
+    {
+      "indice": 7,
+      "nome": "logo depois de largar, 2D de perto",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "82dc3cbea84cf9d8",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "82dc3cbea84cf9d8": 5
+      }
+    },
+    {
+      "indice": 8,
+      "nome": "meio, 2D",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "9bcb22ae4de1b6be",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "9bcb22ae4de1b6be": 5
+      }
+    },
+    {
+      "indice": 9,
+      "nome": "meio, 3D",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "715dc93e9108fff0",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "715dc93e9108fff0": 5
+      }
+    },
+    {
+      "indice": 10,
+      "nome": "meio, 3D de perto",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "92f3b89324ae7cb0",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "92f3b89324ae7cb0": 5
+      }
+    },
+    {
+      "indice": 11,
+      "nome": "meio, 2D de perto",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "a04fb53a9d89e896",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "a04fb53a9d89e896": 5
+      }
+    },
+    {
+      "indice": 12,
+      "nome": "pausado",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "bed33baa4c247046",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "bed33baa4c247046": 5
+      }
+    },
+    {
+      "indice": 13,
+      "nome": "de volta da pausa",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "cab265eceeb13225",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "cab265eceeb13225": 5
+      }
+    },
+    {
+      "indice": 14,
+      "nome": "recomeçado",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "ab15cc8e2e19676b",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "ab15cc8e2e19676b": 5
+      }
+    },
+    {
+      "indice": 15,
+      "nome": "de volta ao editor",
+      "subgrupo": "Editor (pós-Testar)",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "7f47c860b12e4406",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "7f47c860b12e4406": 5
+      }
+    },
+    {
+      "indice": 16,
+      "nome": "bandeira no editor",
+      "subgrupo": "Editor (pós-Testar)",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "2bfc38e42aa77926",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "2bfc38e42aa77926": 5
+      }
+    },
+    {
+      "indice": 17,
+      "nome": "largada da bandeira, 2D",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "4b5dc53a62e5c4a5",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "4b5dc53a62e5c4a5": 5
+      }
+    },
+    {
+      "indice": 18,
+      "nome": "largada da bandeira, 3D",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "163b94dee17922fb",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "163b94dee17922fb": 5
+      }
+    },
+    {
+      "indice": 19,
+      "nome": "largada da bandeira, 3D de perto",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "01e9f9d5f8403766",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "01e9f9d5f8403766": 5
+      }
+    },
+    {
+      "indice": 20,
+      "nome": "largada da bandeira, 2D de perto",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "fabeeb8ce0e4f142",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "fabeeb8ce0e4f142": 5
+      }
+    },
+    {
+      "indice": 21,
+      "nome": "fim da pista, pela bandeira, 2D",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "30b09992390cc7e4",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "30b09992390cc7e4": 5
+      }
+    },
+    {
+      "indice": 22,
+      "nome": "fim da pista, pela bandeira, 3D",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "16ad3a72ece0c1e8",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "16ad3a72ece0c1e8": 5
+      }
+    },
+    {
+      "indice": 23,
+      "nome": "fim da pista, pela bandeira, 3D de perto",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "a8fa9408cab05e94",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "a8fa9408cab05e94": 5
+      }
+    },
+    {
+      "indice": 24,
+      "nome": "fim da pista, pela bandeira, 2D de perto",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "cdcbebb17d3463dd",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "cdcbebb17d3463dd": 5
+      }
+    },
+    {
+      "indice": 25,
+      "nome": "chegada pela bandeira",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "d86bb51a46640683",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "d86bb51a46640683": 5
+      }
+    },
+    {
+      "indice": 26,
+      "nome": "peça movida antes de testar de novo",
+      "subgrupo": "Editor (pós-Testar)",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "fb06f0cb37d4965b",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "fb06f0cb37d4965b": 5
+      }
+    },
+    {
+      "indice": 27,
+      "nome": "de novo, largada, 2D",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "04e68d4f1f6bb42b",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "04e68d4f1f6bb42b": 5
+      }
+    },
+    {
+      "indice": 28,
+      "nome": "de novo, largada, 3D",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "8ad07868601f5803",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "8ad07868601f5803": 5
+      }
+    },
+    {
+      "indice": 29,
+      "nome": "de novo, largada, 3D de perto",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "940b21ef6ce86a83",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "940b21ef6ce86a83": 5
+      }
+    },
+    {
+      "indice": 30,
+      "nome": "de novo, largada, 2D de perto",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "a74e20b385f9168b",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "a74e20b385f9168b": 5
+      }
+    },
+    {
+      "indice": 31,
+      "nome": "de novo, com a peça movida, 2D",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "42907902ff30e50a",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "42907902ff30e50a": 5
+      }
+    },
+    {
+      "indice": 32,
+      "nome": "de novo, com a peça movida, 3D",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "54351d6620dc655f",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "54351d6620dc655f": 5
+      }
+    },
+    {
+      "indice": 33,
+      "nome": "de novo, com a peça movida, 3D de perto",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "f227d162549e31ab",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "f227d162549e31ab": 5
+      }
+    },
+    {
+      "indice": 34,
+      "nome": "de novo, com a peça movida, 2D de perto",
+      "subgrupo": "Testar 2D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "746219e48398a8a0",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "746219e48398a8a0": 5
+      }
+    },
+    {
+      "indice": 35,
+      "nome": "desfeito depois do Testar",
+      "subgrupo": "Editor (pós-Testar)",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "0a3b72cc66682eef",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "0a3b72cc66682eef": 5
+      }
+    },
+    {
+      "indice": 36,
+      "nome": "canhão em 3D",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "5a11b42033e06d85",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "5a11b42033e06d85": 5
+      }
+    },
+    {
+      "indice": 37,
+      "nome": "canhão em 3D, vizinha movida",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "52d3e5c58981448f",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "52d3e5c58981448f": 5
+      }
+    },
+    {
+      "indice": 38,
+      "nome": "canhão em 3D, ele movido",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "f0e45faa2a23d3fd",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "f0e45faa2a23d3fd": 5
+      }
+    },
+    {
+      "indice": 39,
+      "nome": "canhão em 3D, ele desfeito",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "52d3e5c58981448f",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "52d3e5c58981448f": 5
+      }
+    },
+    {
+      "indice": 40,
+      "nome": "canhão em 3D, tudo desfeito",
+      "subgrupo": "Testar 3D",
+      "repeteSempre": true,
+      "estadoUnico": true,
+      "sha": "5a11b42033e06d85",
+      "shasDistintos": 1,
+      "contagemShas": {
+        "5a11b42033e06d85": 5
+      }
+    }
+  ]
+}
