@@ -41,16 +41,22 @@ if (autoteste) {   // (o Node diz o que carregou de verdade; o que a lista não 
 }
 
 const partes = arquivos(), textos = partes.map((f) => readFileSync(f));
+// (o package.json mais perto decide se o Node lê um .js como módulo)
+const pacotes = [...new Set(partes.map((f) => { let d = path.dirname(f); while (!existsSync(path.join(d, "package.json")) && d !== path.dirname(d)) d = path.dirname(d); return path.join(d, "package.json"); }))].filter((f) => existsSync(f)).sort();
 const mudaAProva = [...new Set(textos.flatMap((t) => [...t.toString().matchAll(/process\.env\.(\w+)/g)].map((m) => m[1])))].concat("NODE_OPTIONS").filter((v) => process.env[v]);
 const nome = (f) => (f.startsWith(repo + path.sep) && !f.startsWith(realpathSync(AQUI) + path.sep) ? "repo/" + path.relative(repo, f) : "bancada/" + path.relative(realpathSync(AQUI), f));
-const comum = createHash("sha256");
 const somar = (h, n, conteudo) => h.update(`${n}\0${conteudo.length}\0`).update(conteudo);
-partes.forEach((f, i) => somar(comum, nome(f), textos[i]));
-for (const f of pistas()) somar(comum, nome(f), readFileSync(f));
-comum.update([process.version, process.platform, process.arch].join());
+function chaveDe(r) {   // (lê tudo do disco a cada vez)
+  const h = createHash("sha256");
+  for (const f of arquivos()) somar(h, nome(f), readFileSync(f));
+  for (const f of pacotes) somar(h, "pacote de " + nome(f), readFileSync(f));
+  for (const f of pistas()) somar(h, nome(f), readFileSync(f));
+  h.update([process.version, process.platform, process.arch].join());
+  return somar(h, "referência", readFileSync(r)).digest("hex");
+}
 let falhou = false;
 for (const r of refs) {
-  const chave = somar(comum.copy(), "referência", readFileSync(r)).digest("hex"), guardado = path.join(PASTA, chave + ".json"), n = path.basename(r);
+  const chave = chaveDe(r), guardado = path.join(PASTA, chave + ".json"), n = path.basename(r);
   if (!refazer && !mudaAProva.length && existsSync(guardado)) {
     const g = JSON.parse(readFileSync(guardado, "utf8"));
     console.log(`IGUAL (já provado em ${g.quando}, ${g.casos} casos, ${g.segundos} s) ${n} ${chave.slice(0, 12)}`);
@@ -61,6 +67,7 @@ for (const r of refs) {
   const casos = (p.stdout.match(/^IGUAL/gm) || []).length;
   if (p.status !== 0 || !casos) { falhou = true; console.log(`NÃO PASSOU ${n}`); continue; }
   if (mudaAProva.length) { console.log(`IGUAL ${n}, não guardado: ${mudaAProva.join(", ")}`); continue; }
+  if (chaveDe(r) !== chave) { console.log(`IGUAL ${n}, não guardado: algum arquivo mudou durante a prova`); continue; }
   mkdirSync(PASTA, { recursive: true });
   const tmp = `${guardado}.${process.pid}`;
   writeFileSync(tmp, JSON.stringify({ quando: new Date().toISOString(), ref: n, casos, segundos: Math.round((Date.now() - t0) / 1000), node: process.version }));
