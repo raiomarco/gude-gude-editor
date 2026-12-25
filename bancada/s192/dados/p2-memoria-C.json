@@ -1,0 +1,1280 @@
+{
+  "nomeLado": "C",
+  "ref": "d9377623",
+  "mutantes": [],
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "ciclos": 60,
+  "passo": 5,
+  "segundos": 198,
+  "amostras": [
+    {
+      "ciclo": 0,
+      "heapUsedMB": 1.27,
+      "heapTotalMB": 2,
+      "heapUsedBytes": 1331788,
+      "canvasesVivos": 9,
+      "canvasesNaoVazios": 9,
+      "canvasesNoDom": 2,
+      "canvasesForaDoDom": 7,
+      "canvasPixelsTotal": 143248,
+      "canvasMB": 0.55,
+      "canvasDimTop": [
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "300x150:dom",
+          2
+        ]
+      ],
+      "ouvintesCDP": 85,
+      "ouvintesNet": 88,
+      "ouvintesTop": {
+        "click": 34,
+        "contextrestored": 9,
+        "pointerdown": 7,
+        "input": 5,
+        "keydown": 5,
+        "change": 4,
+        "pointerup": 4,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "resize": 2
+      },
+      "domNodesCDP": 642,
+      "domNodesLive": 285,
+      "caches": {
+        "miniaturas": {
+          "qtd": 0,
+          "px": 0
+        },
+        "texturasPiso": {
+          "qtd": 0,
+          "px": 0
+        },
+        "texturasTema": {
+          "qtd": 0,
+          "px": 0
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 5,
+      "heapUsedMB": 9.11,
+      "heapTotalMB": 9.93,
+      "heapUsedBytes": 9556828,
+      "canvasesVivos": 71,
+      "canvasesNaoVazios": 71,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 40,
+      "canvasPixelsTotal": 7092636,
+      "canvasMB": 27.06,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          24
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "934x838:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 139,
+      "ouvintesNet": 475,
+      "ouvintesTop": {
+        "click": 153,
+        "contextrestored": 93,
+        "input": 80,
+        "change": 79,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 838,
+      "domNodesLive": 396,
+      "caches": {
+        "miniaturas": {
+          "qtd": 24,
+          "px": 313536
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 10,
+      "heapUsedMB": 33.37,
+      "heapTotalMB": 34.22,
+      "heapUsedBytes": 34995116,
+      "canvasesVivos": 103,
+      "canvasesNaoVazios": 103,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 72,
+      "canvasPixelsTotal": 7558068,
+      "canvasMB": 28.83,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          56
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "998x808:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 148,
+      "ouvintesNet": 799,
+      "ouvintesTop": {
+        "click": 253,
+        "contextrestored": 177,
+        "input": 150,
+        "change": 149,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 907,
+      "domNodesLive": 425,
+      "caches": {
+        "miniaturas": {
+          "qtd": 56,
+          "px": 731584
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 15,
+      "heapUsedMB": 15.43,
+      "heapTotalMB": 16.18,
+      "heapUsedBytes": 16180452,
+      "canvasesVivos": 111,
+      "canvasesNaoVazios": 111,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 80,
+      "canvasPixelsTotal": 7664576,
+      "canvasMB": 29.24,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          64
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "998x809:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 145,
+      "ouvintesNet": 1117,
+      "ouvintesTop": {
+        "click": 358,
+        "contextrestored": 240,
+        "input": 225,
+        "change": 224,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 927,
+      "domNodesLive": 429,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 20,
+      "heapUsedMB": 32.78,
+      "heapTotalMB": 33.69,
+      "heapUsedBytes": 34373780,
+      "canvasesVivos": 111,
+      "canvasesNaoVazios": 111,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 80,
+      "canvasPixelsTotal": 7613328,
+      "canvasMB": 29.04,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          64
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "934x837:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 148,
+      "ouvintesNet": 1456,
+      "ouvintesTop": {
+        "click": 463,
+        "contextrestored": 324,
+        "input": 300,
+        "change": 299,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 939,
+      "domNodesLive": 431,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 25,
+      "heapUsedMB": 9.64,
+      "heapTotalMB": 10.43,
+      "heapUsedBytes": 10105144,
+      "canvasesVivos": 111,
+      "canvasesNaoVazios": 111,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 80,
+      "canvasPixelsTotal": 7613328,
+      "canvasMB": 29.04,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          64
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "934x837:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 139,
+      "ouvintesNet": 1810,
+      "ouvintesTop": {
+        "click": 573,
+        "contextrestored": 408,
+        "input": 380,
+        "change": 379,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 878,
+      "domNodesLive": 396,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 30,
+      "heapUsedMB": 58.1,
+      "heapTotalMB": 58.77,
+      "heapUsedBytes": 60926176,
+      "canvasesVivos": 111,
+      "canvasesNaoVazios": 111,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 80,
+      "canvasPixelsTotal": 7662580,
+      "canvasMB": 29.23,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          64
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "998x808:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 145,
+      "ouvintesNet": 2089,
+      "ouvintesTop": {
+        "click": 658,
+        "contextrestored": 492,
+        "input": 435,
+        "change": 434,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 898,
+      "domNodesLive": 414,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 35,
+      "heapUsedMB": 40.37,
+      "heapTotalMB": 40.97,
+      "heapUsedBytes": 42333324,
+      "canvasesVivos": 111,
+      "canvasesNaoVazios": 111,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 80,
+      "canvasPixelsTotal": 7662580,
+      "canvasMB": 29.23,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          64
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "998x808:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 145,
+      "ouvintesNet": 2347,
+      "ouvintesTop": {
+        "click": 743,
+        "contextrestored": 555,
+        "input": 490,
+        "change": 489,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 925,
+      "domNodesLive": 428,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 40,
+      "heapUsedMB": 56.59,
+      "heapTotalMB": 57.48,
+      "heapUsedBytes": 59343152,
+      "canvasesVivos": 111,
+      "canvasesNaoVazios": 111,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 80,
+      "canvasPixelsTotal": 7613328,
+      "canvasMB": 29.04,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          64
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "934x837:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 148,
+      "ouvintesNet": 2701,
+      "ouvintesTop": {
+        "click": 853,
+        "contextrestored": 639,
+        "input": 570,
+        "change": 569,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 939,
+      "domNodesLive": 431,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 45,
+      "heapUsedMB": 34.31,
+      "heapTotalMB": 35.22,
+      "heapUsedBytes": 35977656,
+      "canvasesVivos": 111,
+      "canvasesNaoVazios": 111,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 80,
+      "canvasPixelsTotal": 7613328,
+      "canvasMB": 29.04,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          64
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "934x837:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 139,
+      "ouvintesNet": 3025,
+      "ouvintesTop": {
+        "click": 953,
+        "contextrestored": 723,
+        "input": 640,
+        "change": 639,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 878,
+      "domNodesLive": 396,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 50,
+      "heapUsedMB": 58.25,
+      "heapTotalMB": 59.02,
+      "heapUsedBytes": 61084372,
+      "canvasesVivos": 111,
+      "canvasesNaoVazios": 111,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 80,
+      "canvasPixelsTotal": 7662580,
+      "canvasMB": 29.23,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          64
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "998x808:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 154,
+      "ouvintesNet": 3379,
+      "ouvintesTop": {
+        "click": 1063,
+        "contextrestored": 807,
+        "input": 720,
+        "change": 719,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 949,
+      "domNodesLive": 447,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 55,
+      "heapUsedMB": 40.53,
+      "heapTotalMB": 41.47,
+      "heapUsedBytes": 42498212,
+      "canvasesVivos": 111,
+      "canvasesNaoVazios": 111,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 80,
+      "canvasPixelsTotal": 7662580,
+      "canvasMB": 29.23,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          64
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "998x808:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 145,
+      "ouvintesNet": 3682,
+      "ouvintesTop": {
+        "click": 1163,
+        "contextrestored": 870,
+        "input": 790,
+        "change": 789,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 927,
+      "domNodesLive": 429,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 60,
+      "heapUsedMB": 57.55,
+      "heapTotalMB": 58.48,
+      "heapUsedBytes": 60350112,
+      "canvasesVivos": 111,
+      "canvasesNaoVazios": 111,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 80,
+      "canvasPixelsTotal": 7613328,
+      "canvasMB": 29.04,
+      "canvasDimTop": [
+        [
+          "142x92:off",
+          64
+        ],
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "934x837:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "256x256:off",
+          1
+        ],
+        [
+          "512x512:off",
+          1
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 148,
+      "ouvintesNet": 4036,
+      "ouvintesTop": {
+        "click": 1273,
+        "contextrestored": 954,
+        "input": 870,
+        "change": 869,
+        "pointerdown": 30,
+        "pointerup": 5,
+        "keydown": 5,
+        "pointercancel": 4,
+        "pointermove": 4,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 939,
+      "domNodesLive": 431,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    }
+  ],
+  "erros": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "resumoSegundaMetade": {
+    "deCiclo": 20,
+    "ateCiclo": 60,
+    "heapInicioMB": 32.78,
+    "heapFimMB": 57.55,
+    "heapMinMB": 9.64,
+    "heapMaxMB": 58.25,
+    "deltaHeapMB": 24.77,
+    "canvasesInicio": 111,
+    "canvasesFim": 111,
+    "deltaCanvases": 0,
+    "canvasMBInicio": 29.04,
+    "canvasMBFim": 29.04,
+    "deltaCanvasMB": 0,
+    "ouvintesInicio": 148,
+    "ouvintesFim": 148,
+    "deltaOuvintes": 0,
+    "domInicio": 939,
+    "domFim": 939,
+    "deltaDom": 0
+  },
+  "semErros": true
+}

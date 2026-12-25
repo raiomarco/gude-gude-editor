@@ -1,0 +1,50 @@
+{
+  "idSessao": "s10-vazia-502",
+  "semente": 502,
+  "pistaInicial": "vazia",
+  "refV": "d0b95eca",
+  "refC": "d9377623",
+  "mutantesC": [],
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "acoesRodadas": 600,
+  "segundos": 230,
+  "contagens": {
+    "puxarPeca": 71,
+    "girar": 48,
+    "trocarNome": 23,
+    "checkpoint": 17,
+    "arrastar": 50,
+    "alternarSetas": 22,
+    "trocarTema": 39,
+    "painel": 57,
+    "importarCodigo": 18,
+    "apagar": 37,
+    "testar2D3D": 36,
+    "arrastarTecla": 57,
+    "copiarColar": 50,
+    "desfazerRefazerRajada": 57,
+    "voltarListaETrocarPista": 18
+  },
+  "estadosTotal": 12,
+  "estadosIguais": 12,
+  "imagensTotal": 3,
+  "imagensIguais": 3,
+  "divergenciasFisica": 0,
+  "errosV": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "errosC": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "passou": true,
+  "divergencias": []
+}

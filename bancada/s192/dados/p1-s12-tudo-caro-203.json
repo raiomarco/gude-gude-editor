@@ -1,0 +1,50 @@
+{
+  "idSessao": "s12-tudo-caro-203",
+  "semente": 203,
+  "pistaInicial": "tudo-caro",
+  "refV": "d0b95eca",
+  "refC": "d9377623",
+  "mutantesC": [],
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "acoesRodadas": 600,
+  "segundos": 236,
+  "contagens": {
+    "trocarTema": 47,
+    "girar": 59,
+    "testar2D3D": 25,
+    "trocarNome": 32,
+    "arrastarTecla": 51,
+    "arrastar": 56,
+    "importarCodigo": 17,
+    "alternarSetas": 17,
+    "checkpoint": 21,
+    "copiarColar": 45,
+    "puxarPeca": 60,
+    "painel": 60,
+    "desfazerRefazerRajada": 48,
+    "voltarListaETrocarPista": 21,
+    "apagar": 41
+  },
+  "estadosTotal": 12,
+  "estadosIguais": 12,
+  "imagensTotal": 3,
+  "imagensIguais": 3,
+  "divergenciasFisica": 0,
+  "errosV": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "errosC": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "passou": true,
+  "divergencias": []
+}

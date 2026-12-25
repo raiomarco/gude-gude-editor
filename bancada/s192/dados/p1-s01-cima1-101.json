@@ -1,0 +1,3912 @@
+{
+  "idSessao": "s01-cima1-101",
+  "semente": 101,
+  "pistaInicial": "cima1",
+  "refV": "d0b95eca",
+  "refC": "d9377623",
+  "mutantesC": [],
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "acoesRodadas": 600,
+  "segundos": 192,
+  "contagens": {
+    "arrastar": 69,
+    "girar": 56,
+    "puxarPeca": 53,
+    "testar2D3D": 31,
+    "arrastarTecla": 58,
+    "trocarTema": 44,
+    "desfazerRefazerRajada": 53,
+    "apagar": 36,
+    "voltarListaETrocarPista": 14,
+    "alternarSetas": 27,
+    "copiarColar": 41,
+    "painel": 65,
+    "trocarNome": 27,
+    "checkpoint": 12,
+    "importarCodigo": 14
+  },
+  "estadosTotal": 12,
+  "estadosIguais": 12,
+  "imagensTotal": 3,
+  "imagensIguais": 2,
+  "divergenciasFisica": 0,
+  "errosV": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "errosC": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "passou": false,
+  "divergencias": [
+    {
+      "tipo": "imagem",
+      "passo": 600,
+      "shaV": "db8a6bee6e6c7eec",
+      "shaC": "3bc48bd173c2fc02",
+      "diff": {
+        "n": 37,
+        "maior": 1,
+        "caixa": [
+          357,
+          677,
+          460,
+          766
+        ]
+      }
+    }
+  ],
+  "plano": {
+    "semente": 101,
+    "pistaInicial": "cima1",
+    "totalAcoes": 600,
+    "acoes": [
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.764801949961111,
+        "dx": 9,
+        "dy": 26,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.6933569198008627,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 1
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "bumper",
+        "dest": [
+          793,
+          341
+        ]
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 28,
+        "recomecar": true,
+        "passosDepois": 21,
+        "bolinhas": 40,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.056639939080923796,
+        "grupo": 1,
+        "tecla": "ArrowLeft",
+        "repetir": 5
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "roleta",
+        "dest": [
+          828,
+          357
+        ]
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 19
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 2,
+        "nRefazer": 1,
+        "segurado": true
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.0009475760161876678
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 2,
+        "nRefazer": 1,
+        "segurado": true
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "canhoes-198"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.7698221823666245,
+        "dx": -36,
+        "dy": 46,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.4746491697151214,
+        "grupo": 1,
+        "tecla": "ArrowLeft",
+        "repetir": 3
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 3,
+        "segurado": true
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 2
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 4,
+        "nRefazer": 3,
+        "segurado": false
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.21963500883430243,
+        "grupo": 2,
+        "tecla": "q",
+        "vezes": 2
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "curva",
+        "dest": [
+          784,
+          244
+        ]
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.6582621396519244,
+        "duplicar": false,
+        "pos": [
+          534,
+          415
+        ]
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.6976374832447618,
+        "duplicar": false,
+        "pos": [
+          507,
+          504
+        ]
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 5,
+        "nRefazer": 3,
+        "segurado": true
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.5018052181694657,
+        "grupo": 3,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.15847237966954708
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.6674654339440167,
+        "dx": 109,
+        "dy": -77,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.6409606477245688,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 3
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.8975511288736016,
+        "dx": 22,
+        "dy": 57,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.3909727137070149,
+        "paramFrac": 0.5307770981453359,
+        "valFrac": 0.2987294881604612
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.08334558829665184
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.7144916125107557,
+        "paramFrac": 0.4702954343520105,
+        "valFrac": 0.5868547360878438
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.4984339561779052
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.2702383843716234,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 1
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": false,
+        "passosAntes": 41,
+        "recomecar": true,
+        "passosDepois": 34,
+        "bolinhas": 40,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.9806209402158856,
+        "grupo": 1,
+        "tecla": "ArrowDown",
+        "repetir": 5
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Gude Express 985"
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.6535630410071462,
+        "duplicar": false,
+        "pos": [
+          686,
+          433
+        ]
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": true,
+        "passosAntes": 44,
+        "recomecar": false,
+        "passosDepois": 21,
+        "bolinhas": 40,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.04484802740626037,
+        "paramFrac": 0.8169689164496958,
+        "valFrac": 0.5940995945129544
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.3671140670776367,
+        "grupo": 2,
+        "tecla": "ArrowRight",
+        "repetir": 5
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "divisao",
+        "dest": [
+          582,
+          228
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.67647859826684,
+        "paramFrac": 0.45435266895219684,
+        "valFrac": 0.5328808417543769
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.6387859422247857,
+        "dx": 16,
+        "dy": 57,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.5744893080554903,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 2
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Início e Fim",
+        "peca": "final",
+        "dest": [
+          816,
+          466
+        ]
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": true,
+        "passosAntes": 35,
+        "recomecar": false,
+        "passosDepois": 66,
+        "bolinhas": 100,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.6028378971386701,
+        "duplicar": true,
+        "pos": [
+          633,
+          303
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.892871105344966,
+        "paramFrac": 0.9171100086532533,
+        "valFrac": 0.43215518654324114
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 4,
+        "nRefazer": 1,
+        "segurado": false
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": false,
+        "modo": "simples",
+        "passos": 50
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.2577482636552304,
+        "dx": -30,
+        "dy": 87,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.19406323810108006,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 2
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.5534843076020479,
+        "grupo": 3,
+        "tecla": "ArrowRight",
+        "repetir": 2
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.47144983033649623,
+        "grupo": 3,
+        "tecla": "ArrowDown",
+        "repetir": 4
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.1216693117748946,
+        "duplicar": false,
+        "pos": [
+          698,
+          362
+        ]
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.7581975497305393,
+        "duplicar": false,
+        "pos": [
+          782,
+          331
+        ]
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.20682835788466036,
+        "grupo": 1,
+        "tecla": "ArrowRight",
+        "repetir": 4
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.7665078600402921,
+        "dx": -44,
+        "dy": -46,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.9190815051551908,
+        "grupo": 3,
+        "tecla": "ArrowUp",
+        "repetir": 2
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.44712410820648074,
+        "grupo": 1,
+        "tecla": "ArrowUp",
+        "repetir": 6
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.6043396857567132,
+        "grupo": 1,
+        "tecla": "ArrowLeft",
+        "repetir": 7
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "bumper",
+        "dest": [
+          815,
+          427
+        ]
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "longa"
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 7
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.4678434603847563,
+        "paramFrac": 0.5542863002046943,
+        "valFrac": 0.07778645609505475
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": false,
+        "passosAntes": 68,
+        "recomecar": false,
+        "passosDepois": 70,
+        "bolinhas": 200,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Circuito 99 84"
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.14725715201348066
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.39602672890760005,
+        "grupo": 1,
+        "tecla": "ArrowRight",
+        "repetir": 3
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.5539408763870597,
+        "paramFrac": 0.9431932480074465,
+        "valFrac": 0.13996633258648217
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.535822068573907,
+        "duplicar": false,
+        "pos": [
+          662,
+          283
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.09661201806738973,
+        "paramFrac": 0.11429399135522544,
+        "valFrac": 0.7851531631313264
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "canhoes-198"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.47868457483127713,
+        "dx": 44,
+        "dy": -50,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.37179136485792696,
+        "dx": -39,
+        "dy": 37,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.5421466578263789
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.032604087609797716,
+        "grupo": 2,
+        "tecla": "e",
+        "vezes": 2
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.7427754269447178,
+        "grupo": 1,
+        "tecla": "ArrowLeft",
+        "repetir": 4
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Descida Boa 472"
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 13
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.9835693114437163,
+        "paramFrac": 0.5881799971684813,
+        "valFrac": 0.07825190993025899
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.27214468852616847,
+        "grupo": 2,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 4,
+        "segurado": true
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.13849251600913703,
+        "grupo": 3,
+        "tecla": "e",
+        "vezes": 1
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.018201414961367846,
+        "grupo": 1,
+        "tecla": "ArrowDown",
+        "repetir": 7
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.30654575675725937
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "curva",
+        "dest": [
+          487,
+          520
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.6487785454373807,
+        "paramFrac": 0.2251836156938225,
+        "valFrac": 0.845615922473371
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.5259137286338955,
+        "grupo": 4,
+        "tecla": "ArrowUp",
+        "repetir": 4
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.34120828728191555,
+        "dx": -102,
+        "dy": 63,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "caixa",
+        "dest": [
+          824,
+          213
+        ]
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.09378353483043611,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.5366373814176768,
+        "duplicar": false,
+        "pos": [
+          782,
+          345
+        ]
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.8176067781168967,
+        "dx": 49,
+        "dy": -70,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.4827330899424851,
+        "paramFrac": 0.510907473275438,
+        "valFrac": 0.084403105545789
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "canhao",
+        "dest": [
+          554,
+          205
+        ]
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.6755452728830278
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Descida Boa 234"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.9864462718833238,
+        "dx": -42,
+        "dy": 15,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.9593488487880677,
+        "grupo": 1,
+        "tecla": "ArrowLeft",
+        "repetir": 4
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester16"
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": true,
+        "modo": "3d",
+        "passos": 60
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.5218203333206475,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 1
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 5,
+        "nRefazer": 5,
+        "segurado": true
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.9280039118602872
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.3166723542381078
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.20221787644550204,
+        "dx": -47,
+        "dy": -10,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 84,
+        "recomecar": false,
+        "passosDepois": 22,
+        "bolinhas": 40,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "divisao",
+        "dest": [
+          715,
+          306
+        ]
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.061071498319506645,
+        "dx": -60,
+        "dy": -39,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "caixa",
+        "dest": [
+          755,
+          222
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.6620177533477545,
+        "paramFrac": 0.6529732826165855,
+        "valFrac": 0.3081638729199767
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Início e Fim",
+        "peca": "comeco",
+        "dest": [
+          784,
+          294
+        ]
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 18
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.7538051020819694,
+        "paramFrac": 0.8783499505370855,
+        "valFrac": 0.06962649431079626
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.9937657301779836,
+        "grupo": 2,
+        "tecla": "e",
+        "vezes": 1
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.1336420145817101,
+        "dx": -39,
+        "dy": 74,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "canhao",
+        "dest": [
+          816,
+          219
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 5,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.6531662391498685,
+        "grupo": 1,
+        "tecla": "ArrowUp",
+        "repetir": 5
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.7035895583685488,
+        "grupo": 1,
+        "tecla": "ArrowRight",
+        "repetir": 5
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 4,
+        "nRefazer": 1,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.1549540359992534,
+        "grupo": 2,
+        "tecla": "ArrowRight",
+        "repetir": 7
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.08404117682948709,
+        "dx": -31,
+        "dy": 27,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.11215305654332042,
+        "dx": 47,
+        "dy": -84,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Gude Express 120"
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Início e Fim",
+        "peca": "final",
+        "dest": [
+          586,
+          301
+        ]
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.042211155872792006,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 2
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.3741880967281759,
+        "dx": 3,
+        "dy": 28,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.1500962539575994
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Rampa Dupla 481"
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.01602846453897655,
+        "paramFrac": 0.6398750664666295,
+        "valFrac": 0.9117765680421144
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.9427432152442634,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 3
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.942733547417447
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.2618140068370849
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "salao",
+        "dest": [
+          777,
+          241
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 2,
+        "segurado": true
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "longa"
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Descida Boa 633"
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 15
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.3701967070810497,
+        "dx": -32,
+        "dy": 77,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 39,
+        "recomecar": true,
+        "passosDepois": 46,
+        "bolinhas": 200,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "turbo",
+        "dest": [
+          579,
+          419
+        ]
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.4780549437273294,
+        "grupo": 1,
+        "tecla": "ArrowDown",
+        "repetir": 6
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "canhao",
+        "dest": [
+          509,
+          304
+        ]
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.20787004800513387
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.29532569414004683,
+        "paramFrac": 0.6899312499444932,
+        "valFrac": 0.25995776732452214
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 5
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.34994786279276013,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.41686461702920496,
+        "paramFrac": 0.6232980052009225,
+        "valFrac": 0.923677358077839
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 10
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.7380818529054523,
+        "paramFrac": 0.5613092195708305,
+        "valFrac": 0.5532800517976284
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.9749742681160569,
+        "dx": 86,
+        "dy": -78,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 20
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.7318721460178494
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "canhoes-198"
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.11098244623281062,
+        "paramFrac": 0.7822435745038092,
+        "valFrac": 0.42451269272714853
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "salao",
+        "dest": [
+          612,
+          314
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.5547980105038732,
+        "paramFrac": 0.9439572254195809,
+        "valFrac": 0.3743300470523536
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.2181172373238951,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 1
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.4553967327810824,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.8620795460883528,
+        "duplicar": false,
+        "pos": [
+          441,
+          424
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.33641733042895794,
+        "paramFrac": 0.17550956248305738,
+        "valFrac": 0.3032654346898198
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 8
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.6833768405485898,
+        "dx": 63,
+        "dy": -9,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.8323135243263096,
+        "grupo": 2,
+        "tecla": "e",
+        "vezes": 3
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.8100601499900222,
+        "dx": -66,
+        "dy": 32,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 5
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.9648924344219267,
+        "grupo": 3,
+        "tecla": "e",
+        "vezes": 3
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester6"
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 2
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.4682096152100712,
+        "dx": 26,
+        "dy": -61,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Pista Alfa 784"
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.12618631916120648
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "longa"
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Rampa Dupla 756"
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 2,
+        "nRefazer": 4,
+        "segurado": false
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 94,
+        "recomecar": true,
+        "passosDepois": 32,
+        "bolinhas": 40,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester31"
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "funil3d",
+        "dest": [
+          759,
+          524
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.4434497314505279,
+        "paramFrac": 0.5709693620447069,
+        "valFrac": 0.02029482531361282
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.278178037609905,
+        "dx": 62,
+        "dy": -3,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 2,
+        "nRefazer": 5,
+        "segurado": false
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": false,
+        "modo": "3d",
+        "passos": 28
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 80,
+        "recomecar": false,
+        "passosDepois": 33,
+        "bolinhas": 100,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.2120880747679621,
+        "duplicar": false,
+        "pos": [
+          607,
+          529
+        ]
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 7
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.19189287815243006
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.8160499490331858,
+        "grupo": 1,
+        "tecla": "ArrowUp",
+        "repetir": 6
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "caixa",
+        "dest": [
+          704,
+          504
+        ]
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.020308943698182702,
+        "duplicar": false,
+        "pos": [
+          848,
+          309
+        ]
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.11755567393265665,
+        "grupo": 4,
+        "tecla": "ArrowRight",
+        "repetir": 4
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 10
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 81,
+        "recomecar": false,
+        "passosDepois": 39,
+        "bolinhas": 200,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 4
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "canhao",
+        "dest": [
+          877,
+          382
+        ]
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.590259883319959,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Pista Alfa 922"
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 4,
+        "segurado": false
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.40228175767697394,
+        "dx": -35,
+        "dy": -67,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.625555740436539,
+        "paramFrac": 0.18048886628821492,
+        "valFrac": 0.7803649597335607
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 4,
+        "segurado": true
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.17805733648128808,
+        "paramFrac": 0.29477851116098464,
+        "valFrac": 0.9659161583986133
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 2,
+        "nRefazer": 2,
+        "segurado": true
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.06602472625672817,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 2
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 10
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.30388188222423196,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 3
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.39947398263029754,
+        "dx": -4,
+        "dy": 20,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.25624221563339233,
+        "paramFrac": 0.07606011140160263,
+        "valFrac": 0.6564503426197916
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 5,
+        "segurado": false
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Pista Alfa 598"
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 2
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": true,
+        "passosAntes": 92,
+        "recomecar": true,
+        "passosDepois": 58,
+        "bolinhas": 200,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 3,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.30164887360297143,
+        "dx": 108,
+        "dy": 28,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.07964973896741867,
+        "grupo": 3,
+        "tecla": "ArrowUp",
+        "repetir": 5
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Labirinto 357"
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": false,
+        "passosAntes": 53,
+        "recomecar": false,
+        "passosDepois": 29,
+        "bolinhas": 40,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.034884801832959056,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 1
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 7
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.5639259631279856,
+        "paramFrac": 0.02626969409175217,
+        "valFrac": 0.36896791076287627
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.501783151878044,
+        "paramFrac": 0.8886432407889515,
+        "valFrac": 0.2984542651101947
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "curva",
+        "dest": [
+          583,
+          383
+        ]
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.9892025666777045
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "turbo",
+        "dest": [
+          857,
+          250
+        ]
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.5303247682750225,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.19000697694718838,
+        "paramFrac": 0.4025643279310316,
+        "valFrac": 0.8629393347073346
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Início e Fim",
+        "peca": "final",
+        "dest": [
+          719,
+          218
+        ]
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 15
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 11
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.3951980203855783,
+        "duplicar": false,
+        "pos": [
+          456,
+          439
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 5,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.2674155365675688,
+        "dx": 104,
+        "dy": 40,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "roleta",
+        "dest": [
+          683,
+          452
+        ]
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.46437356201931834,
+        "dx": 4,
+        "dy": 21,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 14
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester43"
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.32178658759221435,
+        "grupo": 3,
+        "tecla": "ArrowUp",
+        "repetir": 5
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.36941120005212724,
+        "duplicar": false,
+        "pos": [
+          840,
+          284
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 5,
+        "nRefazer": 5,
+        "segurado": true
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.7417281959205866,
+        "paramFrac": 0.04142078245058656,
+        "valFrac": 0.49070979934185743
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.6644762349314988
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.5487286301795393,
+        "grupo": 1,
+        "tecla": "ArrowLeft",
+        "repetir": 3
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": false,
+        "passosAntes": 95,
+        "recomecar": false,
+        "passosDepois": 59,
+        "bolinhas": 100,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.8508230277802795,
+        "paramFrac": 0.6841068863868713,
+        "valFrac": 0.7989104050211608
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 30,
+        "recomecar": false,
+        "passosDepois": 55,
+        "bolinhas": 40,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 1,
+        "segurado": true
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "salao",
+        "dest": [
+          617,
+          263
+        ]
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "longa"
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.4883451296482235,
+        "grupo": 1,
+        "tecla": "ArrowLeft",
+        "repetir": 6
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.6440394995734096,
+        "dx": 16,
+        "dy": -73,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 2,
+        "segurado": false
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Corrida Turbo 336"
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.009401269955560565,
+        "grupo": 3,
+        "tecla": "ArrowDown",
+        "repetir": 6
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 20
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.28891255566850305,
+        "dx": -34,
+        "dy": -17,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.2632939061149955,
+        "grupo": 1,
+        "tecla": "ArrowUp",
+        "repetir": 7
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": false,
+        "modo": "simples",
+        "passos": 57
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 1
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.3732975733000785,
+        "dx": -84,
+        "dy": 88,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "curva",
+        "dest": [
+          712,
+          491
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 2,
+        "nRefazer": 3,
+        "segurado": true
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.17995317955501378,
+        "duplicar": false,
+        "pos": [
+          689,
+          423
+        ]
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.6397517898585647,
+        "dx": -13,
+        "dy": -51,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 5,
+        "nRefazer": 3,
+        "segurado": false
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.37679967866279185,
+        "paramFrac": 0.3935365295037627,
+        "valFrac": 0.19850436132401228
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.445817633299157,
+        "grupo": 3,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.2686162260361016,
+        "dx": -19,
+        "dy": -83,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 13
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.8419664143584669,
+        "dx": -106,
+        "dy": -3,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "roleta",
+        "dest": [
+          468,
+          456
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 5,
+        "nRefazer": 1,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.07531811948865652,
+        "dx": 104,
+        "dy": -82,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.2254663084167987,
+        "duplicar": false,
+        "pos": [
+          560,
+          297
+        ]
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.6181804407387972,
+        "dx": -97,
+        "dy": 60,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "caixa",
+        "dest": [
+          383,
+          505
+        ]
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 9
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.22498106001876295,
+        "dx": -29,
+        "dy": -18,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester9"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.09927275846712291,
+        "dx": 72,
+        "dy": -27,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": false,
+        "modo": "simples",
+        "passos": 65
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester37"
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.28216225979849696,
+        "duplicar": true,
+        "pos": [
+          648,
+          461
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 1,
+        "segurado": false
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.7927837539464235,
+        "grupo": 1,
+        "tecla": "ArrowRight",
+        "repetir": 6
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 19
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.2796760215424001,
+        "duplicar": false,
+        "pos": [
+          747,
+          473
+        ]
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.8896867220755666,
+        "duplicar": true,
+        "pos": [
+          653,
+          510
+        ]
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": false,
+        "passosAntes": 72,
+        "recomecar": true,
+        "passosDepois": 54,
+        "bolinhas": 100,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.5529253429267555,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 1
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "longa"
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "funil3d",
+        "dest": [
+          851,
+          422
+        ]
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.7673111404292285,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 1
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 10
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 14
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 58,
+        "recomecar": false,
+        "passosDepois": 43,
+        "bolinhas": 40,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": false,
+        "modo": "simples",
+        "passos": 72
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.9136462002061307,
+        "paramFrac": 0.7096852737013251,
+        "valFrac": 0.1957639236934483
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 79,
+        "recomecar": false,
+        "passosDepois": 70,
+        "bolinhas": 40,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.569265787024051,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 2
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "reta",
+        "dest": [
+          604,
+          268
+        ]
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.8495046601165086,
+        "duplicar": true,
+        "pos": [
+          602,
+          347
+        ]
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "vazia"
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.3259472360368818,
+        "paramFrac": 0.2158825050573796,
+        "valFrac": 0.9367661455180496
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 4,
+        "segurado": true
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "canhao",
+        "dest": [
+          774,
+          509
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 4,
+        "nRefazer": 4,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.8307143857236952,
+        "grupo": 4,
+        "tecla": "ArrowLeft",
+        "repetir": 2
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.6380119516979903,
+        "grupo": 2,
+        "tecla": "e",
+        "vezes": 1
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.2557653123512864,
+        "duplicar": false,
+        "pos": [
+          587,
+          432
+        ]
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.2840883005410433,
+        "dx": -45,
+        "dy": 26,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester31"
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.15117650455795228,
+        "grupo": 1,
+        "tecla": "ArrowUp",
+        "repetir": 4
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": false,
+        "modo": "3d",
+        "passos": 24
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.05740798078477383,
+        "duplicar": false,
+        "pos": [
+          512,
+          413
+        ]
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.6576262058224529
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.9829570539295673,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 2
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.4222024092450738,
+        "duplicar": true,
+        "pos": [
+          548,
+          293
+        ]
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.706153700593859,
+        "duplicar": false,
+        "pos": [
+          877,
+          238
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 2,
+        "nRefazer": 2,
+        "segurado": true
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": true,
+        "passosAntes": 93,
+        "recomecar": false,
+        "passosDepois": 66,
+        "bolinhas": 100,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "reta",
+        "dest": [
+          487,
+          477
+        ]
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Descida Boa 284"
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.510405000532046,
+        "grupo": 3,
+        "tecla": "ArrowRight",
+        "repetir": 4
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 2,
+        "nRefazer": 5,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.4759339699521661,
+        "grupo": 1,
+        "tecla": "ArrowUp",
+        "repetir": 4
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 7
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.48157804668881,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 1
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 5,
+        "nRefazer": 1,
+        "segurado": true
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.6685700586531311,
+        "duplicar": false,
+        "pos": [
+          587,
+          268
+        ]
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.3416402128059417,
+        "grupo": 1,
+        "tecla": "ArrowUp",
+        "repetir": 6
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.3783370046876371,
+        "paramFrac": 0.8403036040253937,
+        "valFrac": 0.4704426918178797
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.4268628298304975,
+        "dx": 24,
+        "dy": 49,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.09942084737122059,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 2
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.8392729682382196,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 1
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.2636857973411679,
+        "dx": -3,
+        "dy": -65,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 11
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.39916609367355704,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 1
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.6828495461959392,
+        "paramFrac": 0.9214035307522863,
+        "valFrac": 0.7087072550784796
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.07944996422156692,
+        "paramFrac": 0.9849660904146731,
+        "valFrac": 0.5752770528197289
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 3
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.37122067157179117,
+        "grupo": 1,
+        "tecla": "ArrowRight",
+        "repetir": 5
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Teste Longo 447"
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.008247189223766327,
+        "paramFrac": 0.3352460991591215,
+        "valFrac": 0.6482145579066128
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": false,
+        "modo": "3d",
+        "passos": 26
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.3978052984457463,
+        "grupo": 1,
+        "tecla": "ArrowDown",
+        "repetir": 3
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.6445356085896492,
+        "duplicar": true,
+        "pos": [
+          609,
+          284
+        ]
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.78001435729675,
+        "grupo": 2,
+        "tecla": "q",
+        "vezes": 2
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "funil3d",
+        "dest": [
+          401,
+          256
+        ]
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.531448129331693,
+        "grupo": 1,
+        "tecla": "ArrowDown",
+        "repetir": 5
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.7514338076580316,
+        "paramFrac": 0.994753593346104,
+        "valFrac": 0.32071698689833283
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 94,
+        "recomecar": true,
+        "passosDepois": 37,
+        "bolinhas": 40,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 1,
+        "segurado": true
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Teste Longo 475"
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.6282447180710733,
+        "duplicar": true,
+        "pos": [
+          824,
+          258
+        ]
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.9120159698650241,
+        "dx": 20,
+        "dy": 44,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 38,
+        "recomecar": true,
+        "passosDepois": 59,
+        "bolinhas": 200,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 2,
+        "nRefazer": 4,
+        "segurado": true
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Descida Boa 526"
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 4,
+        "segurado": false
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "roleta",
+        "dest": [
+          733,
+          404
+        ]
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "vazia"
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Descida Boa 434"
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.8656707343179733,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 5,
+        "segurado": true
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester30"
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.2145043087657541,
+        "paramFrac": 0.5286139820236713,
+        "valFrac": 0.17273126053623855
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": true,
+        "passosAntes": 72,
+        "recomecar": false,
+        "passosDepois": 46,
+        "bolinhas": 100,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.0734661219175905,
+        "dx": -17,
+        "dy": 20,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.22707007988356054,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 1
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.4896052882540971,
+        "duplicar": false,
+        "pos": [
+          770,
+          416
+        ]
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "salao",
+        "dest": [
+          806,
+          470
+        ]
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": true,
+        "passosAntes": 32,
+        "recomecar": false,
+        "passosDepois": 44,
+        "bolinhas": 200,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.7141504269093275,
+        "paramFrac": 0.8748257709667087,
+        "valFrac": 0.3573203126434237
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester25"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.6281252549961209,
+        "dx": 103,
+        "dy": 40,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "funil3d",
+        "dest": [
+          762,
+          425
+        ]
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.14108382910490036
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.20359568600542843,
+        "paramFrac": 0.2798270934727043,
+        "valFrac": 0.36829499271698296
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": false,
+        "modo": "simples",
+        "passos": 41
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.7732685909140855,
+        "duplicar": true,
+        "pos": [
+          641,
+          528
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 2,
+        "nRefazer": 5,
+        "segurado": false
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.35110206552781165,
+        "grupo": 3,
+        "tecla": "q",
+        "vezes": 2
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 30,
+        "recomecar": true,
+        "passosDepois": 58,
+        "bolinhas": 200,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "divisao",
+        "dest": [
+          851,
+          512
+        ]
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.6223287736065686,
+        "grupo": 3,
+        "tecla": "e",
+        "vezes": 3
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 11
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.29312982270494103,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 1
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.6053850275930017,
+        "grupo": 3,
+        "tecla": "ArrowLeft",
+        "repetir": 7
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.905269937356934,
+        "paramFrac": 0.07688330113887787,
+        "valFrac": 0.09243274969048798
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 1
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.2251146526541561,
+        "dx": -43,
+        "dy": 16,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.6238658535294235
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Labirinto 919"
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.7284886331763119,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 2
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.9131858116015792,
+        "grupo": 3,
+        "tecla": "e",
+        "vezes": 3
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 3,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.9403541202191263,
+        "dx": -13,
+        "dy": 84,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.749044565949589
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 5,
+        "nRefazer": 1,
+        "segurado": true
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "caixa",
+        "dest": [
+          527,
+          233
+        ]
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": true,
+        "passosAntes": 73,
+        "recomecar": false,
+        "passosDepois": 53,
+        "bolinhas": 100,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": true,
+        "passosAntes": 54,
+        "recomecar": true,
+        "passosDepois": 55,
+        "bolinhas": 100,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "simples",
+        "alternarModo": true,
+        "passosAntes": 91,
+        "recomecar": true,
+        "passosDepois": 44,
+        "bolinhas": 200,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": true,
+        "passosAntes": 71,
+        "recomecar": true,
+        "passosDepois": 65,
+        "bolinhas": 100,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 7
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "curva",
+        "dest": [
+          730,
+          374
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.8710956627037376,
+        "paramFrac": 0.3714339837897569,
+        "valFrac": 0.08511824510060251
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "salao",
+        "dest": [
+          779,
+          507
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.8573084387462586,
+        "paramFrac": 0.37567647243849933,
+        "valFrac": 0.7963723863940686
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.15464305924251676,
+        "dx": 46,
+        "dy": 72,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 5,
+        "segurado": false
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.47706058784388006,
+        "duplicar": true,
+        "pos": [
+          774,
+          479
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 4,
+        "nRefazer": 2,
+        "segurado": false
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester26"
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 5,
+        "segurado": true
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.11285749427042902,
+        "duplicar": false,
+        "pos": [
+          875,
+          352
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 4,
+        "nRefazer": 1,
+        "segurado": false
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.3929920473601669,
+        "paramFrac": 0.8192114541307092,
+        "valFrac": 0.551470601465553
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.10689333267509937,
+        "grupo": 2,
+        "tecla": "ArrowLeft",
+        "repetir": 5
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.3734168438240886,
+        "paramFrac": 0.5659758443944156,
+        "valFrac": 0.6507546929642558
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.8555630703922361,
+        "grupo": 3,
+        "tecla": "e",
+        "vezes": 3
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "funil3d",
+        "dest": [
+          801,
+          392
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.08125258353538811,
+        "paramFrac": 0.29005085676908493,
+        "valFrac": 0.8911278643645346
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 5,
+        "segurado": false
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.17157067451626062,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 2
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.5703521622344851,
+        "grupo": 3,
+        "tecla": "e",
+        "vezes": 1
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 13
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.2023083008825779,
+        "dx": 52,
+        "dy": 7,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.8588238661177456,
+        "grupo": 1,
+        "tecla": "ArrowUp",
+        "repetir": 5
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.6629765487741679,
+        "grupo": 4,
+        "tecla": "ArrowDown",
+        "repetir": 6
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.009465324459597468,
+        "grupo": 1,
+        "tecla": "ArrowDown",
+        "repetir": 4
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "caixa",
+        "dest": [
+          647,
+          299
+        ]
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.5338849753607064,
+        "grupo": 1,
+        "tecla": "ArrowDown",
+        "repetir": 2
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.09159479313530028,
+        "grupo": 3,
+        "tecla": "ArrowUp",
+        "repetir": 2
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.7794694809708744
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.5799236157909036
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "tudo-caro"
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.7624349473044276,
+        "grupo": 1,
+        "tecla": "ArrowRight",
+        "repetir": 2
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.2140276983845979,
+        "paramFrac": 0.4241541023366153,
+        "valFrac": 0.14468446443788707
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.4041912311222404,
+        "duplicar": false,
+        "pos": [
+          551,
+          335
+        ]
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.1290909016970545,
+        "grupo": 2,
+        "tecla": "ArrowDown",
+        "repetir": 7
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.5276650444138795
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.9121322613209486,
+        "dx": 46,
+        "dy": 47,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.08320549200288951,
+        "duplicar": true,
+        "pos": [
+          671,
+          423
+        ]
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 2,
+        "nRefazer": 5,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.09240065794438124,
+        "dx": 63,
+        "dy": -6,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.5777623399626464,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 2
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": false,
+        "modo": "3d",
+        "passos": 68
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.45992245338857174,
+        "dx": -43,
+        "dy": 23,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.6362445298582315,
+        "grupo": 1,
+        "tecla": "ArrowRight",
+        "repetir": 2
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.5091671934351325,
+        "grupo": 2,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.42133141704835,
+        "duplicar": false,
+        "pos": [
+          463,
+          444
+        ]
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Circuito 99 791"
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": false,
+        "modo": "3d",
+        "passos": 33
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 4,
+        "nRefazer": 5,
+        "segurado": true
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "canhao",
+        "dest": [
+          686,
+          347
+        ]
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.9432540216948837,
+        "duplicar": true,
+        "pos": [
+          583,
+          248
+        ]
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.11300552729517221,
+        "dx": -10,
+        "dy": -81,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 15
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.3483264413662255,
+        "paramFrac": 0.39910993888042867,
+        "valFrac": 0.8989334783982486
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.3759152302518487
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester48"
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.13345439196564257
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 3,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.38086669123731554,
+        "dx": -40,
+        "dy": -9,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.41993961622938514,
+        "grupo": 3,
+        "tecla": "ArrowDown",
+        "repetir": 6
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "curva",
+        "dest": [
+          745,
+          312
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.32404107321053743,
+        "paramFrac": 0.5810720676090568,
+        "valFrac": 0.42444885103031993
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.09117142832837999,
+        "dx": 66,
+        "dy": -66,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 9
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 18
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 2,
+        "segurado": true
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.1257717222906649,
+        "duplicar": true,
+        "pos": [
+          670,
+          519
+        ]
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.5199094982817769,
+        "grupo": 1,
+        "tecla": "e",
+        "vezes": 1
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.2584555803332478,
+        "dx": 59,
+        "dy": 73,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.24069185461848974,
+        "grupo": 1,
+        "tecla": "ArrowUp",
+        "repetir": 5
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.4584421580657363
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.7752318710554391,
+        "grupo": 1,
+        "tecla": "ArrowRight",
+        "repetir": 6
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.16742543294094503,
+        "duplicar": false,
+        "pos": [
+          720,
+          484
+        ]
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.4293044803198427,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Labirinto 202"
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 4,
+        "segurado": false
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "tudo-caro"
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.08788986480794847
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "roleta",
+        "dest": [
+          484,
+          204
+        ]
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.0037665667477995157,
+        "dx": 100,
+        "dy": 73,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "checkpoint",
+        "limpar": false,
+        "modo": "3d",
+        "passos": 27
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.15504506952129304,
+        "dx": 12,
+        "dy": -9,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 15
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.6238498843740672
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.19739800738170743,
+        "dx": -2,
+        "dy": -57,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.2937922356650233,
+        "paramFrac": 0.26896516187116504,
+        "valFrac": 0.08116446575149894
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.06546683539636433,
+        "grupo": 4,
+        "tecla": "ArrowUp",
+        "repetir": 7
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.10620736097916961,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 2
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": true,
+        "passosAntes": 26,
+        "recomecar": true,
+        "passosDepois": 62,
+        "bolinhas": 40,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.4105319087393582,
+        "grupo": 1,
+        "tecla": "ArrowRight",
+        "repetir": 7
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Rampa Dupla 722"
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester18"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.9753846772946417,
+        "dx": 1,
+        "dy": 38,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Descida Boa 757"
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Início e Fim",
+        "peca": "final",
+        "dest": [
+          803,
+          373
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.2915469987783581,
+        "paramFrac": 0.26416237745434046,
+        "valFrac": 0.3401060956530273
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.9640362283680588,
+        "paramFrac": 0.9537925715558231,
+        "valFrac": 0.7406766198109835
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": true,
+        "passosAntes": 88,
+        "recomecar": false,
+        "passosDepois": 68,
+        "bolinhas": 200,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.25083233579061925,
+        "dx": -55,
+        "dy": 3,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.4350001374259591,
+        "grupo": 1,
+        "tecla": "ArrowRight",
+        "repetir": 4
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.913494645152241,
+        "paramFrac": 0.967240913072601,
+        "valFrac": 0.29124657344073057
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Obstáculos",
+        "peca": "roleta",
+        "dest": [
+          582,
+          496
+        ]
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.6287412256933749,
+        "dx": -89,
+        "dy": 49,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.2620778663549572,
+        "paramFrac": 0.3336706920526922,
+        "valFrac": 0.2256658631376922
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.5183285048697144,
+        "paramFrac": 0.9385856527369469,
+        "valFrac": 0.5769771591294557
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.34157770383171737,
+        "grupo": 1,
+        "tecla": "ArrowUp",
+        "repetir": 7
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.012862853007391095,
+        "paramFrac": 0.8249048185534775,
+        "valFrac": 0.2972731376066804
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.3550455952063203,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 6,
+        "nRefazer": 4,
+        "segurado": false
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.12491797609254718,
+        "paramFrac": 0.5215272693894804,
+        "valFrac": 0.4877508832141757
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 4,
+        "nRefazer": 3,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.1059749259147793,
+        "grupo": 1,
+        "tecla": "ArrowDown",
+        "repetir": 5
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.496333860559389,
+        "grupo": 1,
+        "tecla": "ArrowDown",
+        "repetir": 5
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "curva",
+        "dest": [
+          675,
+          523
+        ]
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.305646583205089,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.3476651865057647
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.6483357225079089,
+        "paramFrac": 0.7563186681363732,
+        "valFrac": 0.6203668254893273
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.5125321766827255
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.4251525441650301,
+        "duplicar": true,
+        "pos": [
+          814,
+          537
+        ]
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 3
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": false,
+        "passosAntes": 29,
+        "recomecar": true,
+        "passosDepois": 33,
+        "bolinhas": 200,
+        "zoomTestar": 0.65
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Início e Fim",
+        "peca": "final",
+        "dest": [
+          742,
+          238
+        ]
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.9607861579861492,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 3
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "longa"
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.4957993144635111,
+        "paramFrac": 0.9110221907030791,
+        "valFrac": 0.2658858746290207
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 5,
+        "segurado": true
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.4419664032757282,
+        "dx": -67,
+        "dy": -77,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "testar2D3D",
+        "modoInicial": "3d",
+        "alternarModo": false,
+        "passosAntes": 50,
+        "recomecar": true,
+        "passosDepois": 33,
+        "bolinhas": 100,
+        "zoomTestar": 1.1
+      },
+      {
+        "tipo": "voltarListaETrocarPista",
+        "novaPista": "tudo-caro"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.7055570238735527,
+        "dx": -97,
+        "dy": 89,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.9104372991714627
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.5769852073863149,
+        "grupo": 2,
+        "tecla": "q",
+        "vezes": 1
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester44"
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.35583259374834597,
+        "paramFrac": 0.7808933011256158,
+        "valFrac": 0.9873140149284154
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.6340299244038761,
+        "paramFrac": 0.4444606206379831,
+        "valFrac": 0.811144252307713
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.8430408257991076
+      },
+      {
+        "tipo": "alternarSetas"
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.20354882790707052,
+        "grupo": 1,
+        "tecla": "ArrowDown",
+        "repetir": 3
+      },
+      {
+        "tipo": "girar",
+        "idxFrac": 0.1330817393027246,
+        "grupo": 1,
+        "tecla": "q",
+        "vezes": 1
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 1
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.7214674751739949,
+        "duplicar": false,
+        "pos": [
+          605,
+          378
+        ]
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.5177476552780718,
+        "duplicar": true,
+        "pos": [
+          440,
+          273
+        ]
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 7
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 17
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 5,
+        "nRefazer": 4,
+        "segurado": true
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Pista Alfa 113"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.937562151113525,
+        "dx": -32,
+        "dy": -65,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.5253341838251799,
+        "paramFrac": 0.8566137158777565,
+        "valFrac": 0.660181064158678
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Especiais",
+        "peca": "canhao",
+        "dest": [
+          662,
+          497
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.07551333168521523,
+        "paramFrac": 0.9484259015880525,
+        "valFrac": 0.37523133237846196
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.7213348895311356,
+        "dx": 68,
+        "dy": 87,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Pista Alfa 491"
+      },
+      {
+        "tipo": "desfazerRefazerRajada",
+        "nDesfazer": 3,
+        "nRefazer": 5,
+        "segurado": false
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.9519466974306852,
+        "dx": 100,
+        "dy": 71,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.3186826871242374,
+        "duplicar": false,
+        "pos": [
+          522,
+          537
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.3061946309171617,
+        "paramFrac": 0.598404340678826,
+        "valFrac": 0.1967590118292719
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.6314625078812242,
+        "dx": -75,
+        "dy": -5,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Rampa Dupla 191"
+      },
+      {
+        "tipo": "arrastar",
+        "idxFrac": 0.04959519091062248,
+        "dx": 13,
+        "dy": 88,
+        "zoom": 0.45
+      },
+      {
+        "tipo": "trocarNome",
+        "nome": "Labirinto 935"
+      },
+      {
+        "tipo": "importarCodigo",
+        "autor": "Tester31"
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "divisao",
+        "dest": [
+          826,
+          515
+        ]
+      },
+      {
+        "tipo": "copiarColar",
+        "idxFrac": 0.007105638040229678,
+        "duplicar": false,
+        "pos": [
+          873,
+          531
+        ]
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.5484649236313999,
+        "grupo": 1,
+        "tecla": "ArrowRight",
+        "repetir": 6
+      },
+      {
+        "tipo": "trocarTema",
+        "temaIdx": 4
+      },
+      {
+        "tipo": "arrastarTecla",
+        "idxFrac": 0.39064062223769724,
+        "grupo": 3,
+        "tecla": "ArrowLeft",
+        "repetir": 6
+      },
+      {
+        "tipo": "apagar",
+        "idxFrac": 0.732970429584384
+      },
+      {
+        "tipo": "puxarPeca",
+        "aba": "Pista",
+        "peca": "reta",
+        "dest": [
+          897,
+          365
+        ]
+      },
+      {
+        "tipo": "painel",
+        "idxFrac": 0.1983793864492327,
+        "paramFrac": 0.6418380360119045,
+        "valFrac": 0.383117004763335
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "controle": "K1_guardado_obsoleto",
+  "acusou": true,
+  "primeiroPasso": 20,
+  "tipo": "estado",
+  "difCampos": [
+    "analise",
+    "avisos"
+  ],
+  "segundos": 13
+}

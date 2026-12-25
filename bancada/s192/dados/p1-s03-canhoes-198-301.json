@@ -1,0 +1,50 @@
+{
+  "idSessao": "s03-canhoes-198-301",
+  "semente": 301,
+  "pistaInicial": "canhoes-198",
+  "refV": "d0b95eca",
+  "refC": "d9377623",
+  "mutantesC": [],
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "acoesRodadas": 600,
+  "segundos": 243,
+  "contagens": {
+    "apagar": 46,
+    "trocarNome": 21,
+    "alternarSetas": 26,
+    "puxarPeca": 57,
+    "girar": 47,
+    "painel": 62,
+    "arrastarTecla": 57,
+    "trocarTema": 39,
+    "copiarColar": 44,
+    "testar2D3D": 40,
+    "arrastar": 54,
+    "checkpoint": 17,
+    "desfazerRefazerRajada": 54,
+    "importarCodigo": 19,
+    "voltarListaETrocarPista": 17
+  },
+  "estadosTotal": 12,
+  "estadosIguais": 12,
+  "imagensTotal": 3,
+  "imagensIguais": 3,
+  "divergenciasFisica": 0,
+  "errosV": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "errosC": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "passou": true,
+  "divergencias": []
+}

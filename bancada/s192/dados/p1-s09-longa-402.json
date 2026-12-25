@@ -1,0 +1,50 @@
+{
+  "idSessao": "s09-longa-402",
+  "semente": 402,
+  "pistaInicial": "longa",
+  "refV": "d0b95eca",
+  "refC": "d9377623",
+  "mutantesC": [],
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "acoesRodadas": 600,
+  "segundos": 264,
+  "contagens": {
+    "painel": 52,
+    "voltarListaETrocarPista": 14,
+    "alternarSetas": 22,
+    "trocarTema": 33,
+    "arrastar": 64,
+    "apagar": 33,
+    "girar": 57,
+    "desfazerRefazerRajada": 56,
+    "copiarColar": 54,
+    "testar2D3D": 29,
+    "puxarPeca": 56,
+    "checkpoint": 20,
+    "arrastarTecla": 60,
+    "trocarNome": 30,
+    "importarCodigo": 20
+  },
+  "estadosTotal": 12,
+  "estadosIguais": 12,
+  "imagensTotal": 3,
+  "imagensIguais": 3,
+  "divergenciasFisica": 0,
+  "errosV": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "errosC": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "passou": true,
+  "divergencias": []
+}

@@ -1,0 +1,976 @@
+{
+  "nomeLado": "V",
+  "ref": "d0b95eca",
+  "mutantes": [],
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "ciclos": 60,
+  "passo": 5,
+  "segundos": 276,
+  "amostras": [
+    {
+      "ciclo": 0,
+      "heapUsedMB": 1.24,
+      "heapTotalMB": 2.25,
+      "heapUsedBytes": 1304016,
+      "canvasesVivos": 9,
+      "canvasesNaoVazios": 9,
+      "canvasesNoDom": 2,
+      "canvasesForaDoDom": 7,
+      "canvasPixelsTotal": 143248,
+      "canvasMB": 0.55,
+      "canvasDimTop": [
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "300x150:dom",
+          2
+        ]
+      ],
+      "ouvintesCDP": 77,
+      "ouvintesNet": 80,
+      "ouvintesTop": {
+        "click": 33,
+        "contextrestored": 9,
+        "pointerdown": 6,
+        "input": 4,
+        "keydown": 4,
+        "change": 3,
+        "pointerup": 3,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "resize": 2
+      },
+      "domNodesCDP": 618,
+      "domNodesLive": 273,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 5,
+      "heapUsedMB": 16.44,
+      "heapTotalMB": 17.18,
+      "heapUsedBytes": 17234348,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6030272,
+      "canvasMB": 23,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "934x838:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 125,
+      "ouvintesNet": 383,
+      "ouvintesTop": {
+        "click": 152,
+        "input": 79,
+        "change": 78,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 783,
+      "domNodesLive": 384,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 10,
+      "heapUsedMB": 24.84,
+      "heapTotalMB": 25.48,
+      "heapUsedBytes": 26048948,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6077656,
+      "canvasMB": 23.18,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "998x808:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 134,
+      "ouvintesNet": 623,
+      "ouvintesTop": {
+        "click": 252,
+        "input": 149,
+        "change": 148,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 826,
+      "domNodesLive": 413,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 15,
+      "heapUsedMB": 23.92,
+      "heapTotalMB": 24.71,
+      "heapUsedBytes": 25079296,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6079652,
+      "canvasMB": 23.19,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "998x809:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 131,
+      "ouvintesNet": 878,
+      "ouvintesTop": {
+        "click": 357,
+        "input": 224,
+        "change": 223,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 838,
+      "domNodesLive": 417,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 20,
+      "heapUsedMB": 23.75,
+      "heapTotalMB": 24.43,
+      "heapUsedBytes": 24898924,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6028404,
+      "canvasMB": 23,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "934x837:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 134,
+      "ouvintesNet": 1133,
+      "ouvintesTop": {
+        "click": 462,
+        "input": 299,
+        "change": 298,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 832,
+      "domNodesLive": 417,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 25,
+      "heapUsedMB": 16.93,
+      "heapTotalMB": 17.43,
+      "heapUsedBytes": 17749896,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6028404,
+      "canvasMB": 23,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "934x837:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 125,
+      "ouvintesNet": 1403,
+      "ouvintesTop": {
+        "click": 572,
+        "input": 379,
+        "change": 378,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 783,
+      "domNodesLive": 384,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 30,
+      "heapUsedMB": 32.73,
+      "heapTotalMB": 33.49,
+      "heapUsedBytes": 34320756,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6077656,
+      "canvasMB": 23.18,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "998x808:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 131,
+      "ouvintesNet": 1598,
+      "ouvintesTop": {
+        "click": 657,
+        "input": 434,
+        "change": 433,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 809,
+      "domNodesLive": 402,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 35,
+      "heapUsedMB": 31.76,
+      "heapTotalMB": 32.23,
+      "heapUsedBytes": 33302752,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6077656,
+      "canvasMB": 23.18,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "998x808:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 131,
+      "ouvintesNet": 1793,
+      "ouvintesTop": {
+        "click": 742,
+        "input": 489,
+        "change": 488,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 836,
+      "domNodesLive": 416,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 40,
+      "heapUsedMB": 31.32,
+      "heapTotalMB": 31.95,
+      "heapUsedBytes": 32842768,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6028404,
+      "canvasMB": 23,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "934x837:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 134,
+      "ouvintesNet": 2063,
+      "ouvintesTop": {
+        "click": 852,
+        "input": 569,
+        "change": 568,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 832,
+      "domNodesLive": 417,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 45,
+      "heapUsedMB": 24.56,
+      "heapTotalMB": 25.45,
+      "heapUsedBytes": 25755120,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6028404,
+      "canvasMB": 23,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "934x837:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 125,
+      "ouvintesNet": 2303,
+      "ouvintesTop": {
+        "click": 952,
+        "input": 639,
+        "change": 638,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 783,
+      "domNodesLive": 384,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 50,
+      "heapUsedMB": 31.4,
+      "heapTotalMB": 32.13,
+      "heapUsedBytes": 32929272,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6077656,
+      "canvasMB": 23.18,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "998x808:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 140,
+      "ouvintesNet": 2573,
+      "ouvintesTop": {
+        "click": 1062,
+        "input": 719,
+        "change": 718,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 860,
+      "domNodesLive": 435,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 55,
+      "heapUsedMB": 30.48,
+      "heapTotalMB": 31.01,
+      "heapUsedBytes": 31959180,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6077656,
+      "canvasMB": 23.18,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "998x808:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 131,
+      "ouvintesNet": 2813,
+      "ouvintesTop": {
+        "click": 1162,
+        "input": 789,
+        "change": 788,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 838,
+      "domNodesLive": 417,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    },
+    {
+      "ciclo": 60,
+      "heapUsedMB": 30,
+      "heapTotalMB": 30.83,
+      "heapUsedBytes": 31452808,
+      "canvasesVivos": 46,
+      "canvasesNaoVazios": 46,
+      "canvasesNoDom": 31,
+      "canvasesForaDoDom": 15,
+      "canvasPixelsTotal": 6028404,
+      "canvasMB": 23,
+      "canvasDimTop": [
+        [
+          "300x150:dom",
+          11
+        ],
+        [
+          "90x63:dom",
+          10
+        ],
+        [
+          "142x92:dom",
+          8
+        ],
+        [
+          "64x64:off",
+          5
+        ],
+        [
+          "520x520:off",
+          3
+        ],
+        [
+          "128x128:off",
+          2
+        ],
+        [
+          "454x691:off",
+          2
+        ],
+        [
+          "934x837:off",
+          2
+        ],
+        [
+          "1280x800:dom",
+          2
+        ],
+        [
+          "640x420:off",
+          1
+        ]
+      ],
+      "ouvintesCDP": 134,
+      "ouvintesNet": 3083,
+      "ouvintesTop": {
+        "click": 1272,
+        "input": 869,
+        "change": 868,
+        "pointerdown": 29,
+        "contextrestored": 9,
+        "pointerup": 4,
+        "keydown": 4,
+        "pointercancel": 3,
+        "pointermove": 3,
+        "contextmenu": 3
+      },
+      "domNodesCDP": 832,
+      "domNodesLive": 417,
+      "caches": {
+        "padroesListras": 0,
+        "telaCanhao": null
+      }
+    }
+  ],
+  "erros": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "resumoSegundaMetade": {
+    "deCiclo": 20,
+    "ateCiclo": 60,
+    "heapInicioMB": 23.75,
+    "heapFimMB": 30,
+    "heapMinMB": 16.93,
+    "heapMaxMB": 32.73,
+    "deltaHeapMB": 6.25,
+    "canvasesInicio": 46,
+    "canvasesFim": 46,
+    "deltaCanvases": 0,
+    "canvasMBInicio": 23,
+    "canvasMBFim": 23,
+    "deltaCanvasMB": 0,
+    "ouvintesInicio": 134,
+    "ouvintesFim": 134,
+    "deltaOuvintes": 0,
+    "domInicio": 832,
+    "domFim": 832,
+    "deltaDom": 0
+  },
+  "semErros": true
+}

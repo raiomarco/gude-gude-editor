@@ -1,0 +1,95 @@
+{
+  "nomeLado": "C",
+  "ref": "d9377623",
+  "pista": "tudo-caro",
+  "entradas": 20,
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "segundos": 117,
+  "amostras": [
+    {
+      "entrada": 0,
+      "heapUsedMB": 11.42,
+      "canvasesVivos": 32,
+      "canvasesNaoVazios": 32,
+      "canvasMB": 13.44,
+      "ouvintesCDP": 112,
+      "domNodesCDP": 754
+    },
+    {
+      "entrada": 5,
+      "heapUsedMB": 32.57,
+      "canvasesVivos": 40,
+      "canvasesNaoVazios": 40,
+      "canvasMB": 28.69,
+      "ouvintesCDP": 131,
+      "domNodesCDP": 768,
+      "nBolinhas": 1000,
+      "passos": 49
+    },
+    {
+      "entrada": 10,
+      "heapUsedMB": 32.2,
+      "canvasesVivos": 38,
+      "canvasesNaoVazios": 38,
+      "canvasMB": 22.54,
+      "ouvintesCDP": 131,
+      "domNodesCDP": 766,
+      "nBolinhas": 1000,
+      "passos": 52
+    },
+    {
+      "entrada": 15,
+      "heapUsedMB": 32.23,
+      "canvasesVivos": 38,
+      "canvasesNaoVazios": 38,
+      "canvasMB": 22.54,
+      "ouvintesCDP": 131,
+      "domNodesCDP": 766,
+      "nBolinhas": 1000,
+      "passos": 50
+    },
+    {
+      "entrada": 20,
+      "heapUsedMB": 32.23,
+      "canvasesVivos": 38,
+      "canvasesNaoVazios": 38,
+      "canvasMB": 22.54,
+      "ouvintesCDP": 131,
+      "domNodesCDP": 766,
+      "nBolinhas": 1000,
+      "passos": 49
+    }
+  ],
+  "eventosContexto": [
+    {
+      "entrada": 7,
+      "erroDurantePerda": true,
+      "erroDepois": false,
+      "passosDepois": 55,
+      "modo": "3d",
+      "telaRenderizadaAposRestauracao": true
+    },
+    {
+      "entrada": 14,
+      "erroDurantePerda": true,
+      "erroDepois": false,
+      "passosDepois": 56,
+      "modo": "3d",
+      "telaRenderizadaAposRestauracao": true
+    }
+  ],
+  "erros": {
+    "pageErrors": [],
+    "consoleErrors": [
+      "error: TESTE: Error: o navegador tirou a tela do teste\n    at conferirCanvasDoTeste (http://127.0.0.1:57428/C/externo.js:468:44)\n    at quadro (http://127.0.0.1:57428/C/externo.js:620:26)",
+      "error: TESTE: Error: o navegador tirou a tela do teste\n    at conferirCanvasDoTeste (http://127.0.0.1:57428/C/externo.js:468:44)\n    at quadro (http://127.0.0.1:57428/C/externo.js:620:26)"
+    ],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "consoleInesperados": [],
+  "semErros": true
+}

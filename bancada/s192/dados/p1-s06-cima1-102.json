@@ -1,0 +1,50 @@
+{
+  "idSessao": "s06-cima1-102",
+  "semente": 102,
+  "pistaInicial": "cima1",
+  "refV": "d0b95eca",
+  "refC": "d9377623",
+  "mutantesC": [],
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "acoesRodadas": 600,
+  "segundos": 204,
+  "contagens": {
+    "copiarColar": 46,
+    "apagar": 38,
+    "trocarNome": 32,
+    "arrastar": 72,
+    "painel": 44,
+    "arrastarTecla": 52,
+    "alternarSetas": 24,
+    "checkpoint": 19,
+    "girar": 45,
+    "desfazerRefazerRajada": 66,
+    "trocarTema": 33,
+    "testar2D3D": 32,
+    "puxarPeca": 59,
+    "voltarListaETrocarPista": 19,
+    "importarCodigo": 19
+  },
+  "estadosTotal": 12,
+  "estadosIguais": 12,
+  "imagensTotal": 3,
+  "imagensIguais": 3,
+  "divergenciasFisica": 0,
+  "errosV": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "errosC": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "passou": true,
+  "divergencias": []
+}

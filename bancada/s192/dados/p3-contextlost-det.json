@@ -1,0 +1,106 @@
+{
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "pista": "cima1",
+  "segundos": 6,
+  "etapas": [
+    {
+      "nome": "editor-temas-antes-perda",
+      "igual": true,
+      "visV": true,
+      "visC": true,
+      "shaV": "3880addf775444c2",
+      "shaC": "3880addf775444c2",
+      "diff": {
+        "n": 0,
+        "maior": 0
+      }
+    },
+    {
+      "nome": "editor-temas-apos-restauracao",
+      "igual": true,
+      "visV": true,
+      "visC": true,
+      "shaV": "06f43d85a4da436b",
+      "shaC": "06f43d85a4da436b",
+      "diff": {
+        "n": 0,
+        "maior": 0
+      }
+    },
+    {
+      "nome": "editor-pista-apos-restauracao",
+      "igual": true,
+      "visV": true,
+      "visC": true,
+      "shaV": "000f42eefe38bfb3",
+      "shaC": "000f42eefe38bfb3",
+      "diff": {
+        "n": 0,
+        "maior": 0
+      }
+    },
+    {
+      "nome": "testar-3d-1000-antes-perda",
+      "igual": true,
+      "visV": true,
+      "visC": true,
+      "shaV": "5c18b79063abbc6d",
+      "shaC": "5c18b79063abbc6d",
+      "diff": {
+        "n": 0,
+        "maior": 0
+      }
+    },
+    {
+      "nome": "testar-3d-1000-apos-restauracao",
+      "igual": true,
+      "visV": true,
+      "visC": true,
+      "shaV": "894cbc66ea689652",
+      "shaC": "894cbc66ea689652",
+      "diff": {
+        "n": 0,
+        "maior": 0
+      }
+    }
+  ],
+  "stV": {
+    "erroNaPerda": true,
+    "erroDepois": false,
+    "passos": 123,
+    "bolinhas": 1000,
+    "assinatura": "fc4e69e6"
+  },
+  "stC": {
+    "erroNaPerda": true,
+    "erroDepois": false,
+    "passos": 123,
+    "bolinhas": 1000,
+    "assinatura": "fc4e69e6"
+  },
+  "fisicaIgual": true,
+  "todasImagensIguais": true,
+  "errV": {
+    "pageErrors": [],
+    "consoleErrors": [
+      "error: TESTE: Error: o navegador tirou a tela do teste\n    at conferirCanvasDoTeste (http://127.0.0.1:57683/V/externo.js:356:44)\n    at quadro (http://127.0.0.1:57683/V/externo.js:505:26)\n    at F.quadro (<anonymous>:25:24)\n    at F.rodar (<anonymous>:27:78)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:15)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    ],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "errC": {
+    "pageErrors": [],
+    "consoleErrors": [
+      "error: TESTE: Error: o navegador tirou a tela do teste\n    at conferirCanvasDoTeste (http://127.0.0.1:57683/C/externo.js:468:44)\n    at quadro (http://127.0.0.1:57683/C/externo.js:620:26)\n    at F.quadro (<anonymous>:25:24)\n    at F.rodar (<anonymous>:27:78)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:15)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    ],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "inespV": [],
+  "inespC": [],
+  "semErros": true,
+  "passou": true
+}
