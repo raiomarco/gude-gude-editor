@@ -20,14 +20,16 @@ const blocoDe = (tipo, bracos, pistas, blocos, bolinhas, seg, segTomada, desc) =
 
 export const LOTES = {
   // Pergunta 1: tempo do clique até a corrida (CPU 4x antes do clique, 200 bolinhas, 3 s)
-  CA: blocoDe("abertura", "BIA", ["cima4"], 6, 200, 3, 8.5, "controle da abertura (Maratona, CPU 4x)"),
-  A4: blocoDe("abertura", "VBN", ["cima4", "tudo-caro"], 6, 200, 3, 10.5, "abertura: Maratona e Tudo Caro, V vs B vs N, CPU 4x"),
+  // Calibrado pelo ensaio no arc (25/12): V leva ~14 s montando a 4x (~21 s/tomada); B/N/I/A ~8 s/tomada.
+  CA: blocoDe("abertura", "BIA", ["cima4"], 6, 200, 3, 8, "controle da abertura (Maratona, CPU 4x)"),
+  A4: blocoDe("abertura", "VBN", ["cima4", "tudo-caro"], 6, 200, 3, 13, "abertura: Maratona e Tudo Caro, V vs B vs N, CPU 4x"),
   // Pergunta 2: passos em 20 s com 1.000 bolinhas (CPU 4x antes do clique)
-  CC: blocoDe("corrida", "BIA", ["tudo-caro"], 6, 1000, 20, 26, "controle da corrida de 20 s (Tudo Caro 1.000, CPU 4x)"),
-  T4: blocoDe("corrida", "VBN", ["tudo-caro"], 6, 1000, 20, 29, "corrida de 20 s: Tudo Caro 1.000, V vs B vs N, CPU 4x"),
+  // Calibrado pelo ensaio no arc (25/12): V ~39 s/tomada (14,8 s montagem + 20 s corrida + 4 s Chrome); B/N/I/A ~25,5 s/tomada.
+  CC: blocoDe("corrida", "BIA", ["tudo-caro"], 6, 1000, 20, 25.5, "controle da corrida de 20 s (Tudo Caro 1.000, CPU 4x)"),
+  T4: blocoDe("corrida", "VBN", ["tudo-caro"], 6, 1000, 20, 30, "corrida de 20 s: Tudo Caro 1.000, V vs B vs N, CPU 4x"),
 };
 
-// «tudo» cabe numa janela de 60 min (~57 min previstos, sem descarte).
+// «tudo» cabe numa janela de 60 min (58 min previstos, sem descarte).
 export const PARTES = {
   controles: ["CA", "CC"],
   provas: ["A4", "T4"],
