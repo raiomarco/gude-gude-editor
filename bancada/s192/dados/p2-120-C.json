@@ -1,0 +1,5720 @@
+{
+  "nomeLado": "C",
+  "ref": "d9377623",
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "ciclos": 120,
+  "passo": 5,
+  "segundos": 413,
+  "amostras": [
+    {
+      "ciclo": 0,
+      "pistaUltima": "inicio",
+      "heapUsedMB": 1.27,
+      "heapTotalMB": 1.75,
+      "canvasesVivos": 9,
+      "canvasesNaoVazios": 9,
+      "canvasMB": 0.55,
+      "ouvintesCDP": 85,
+      "domNodesCDP": 642,
+      "caches": {
+        "miniaturas": {
+          "qtd": 0,
+          "px": 0
+        },
+        "texturasPiso": {
+          "qtd": 0,
+          "px": 0
+        },
+        "texturasTema": {
+          "qtd": 0,
+          "px": 0
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 5,
+      "pistaUltima": "cima1",
+      "heapUsedMB": 9.28,
+      "heapTotalMB": 9.68,
+      "canvasesVivos": 73,
+      "canvasesNaoVazios": 73,
+      "canvasMB": 29.45,
+      "ouvintesCDP": 139,
+      "domNodesCDP": 840,
+      "caches": {
+        "miniaturas": {
+          "qtd": 24,
+          "px": 313536
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 10,
+      "pistaUltima": "tudo-caro",
+      "heapUsedMB": 33.52,
+      "heapTotalMB": 34.22,
+      "canvasesVivos": 105,
+      "canvasesNaoVazios": 105,
+      "canvasMB": 31.23,
+      "ouvintesCDP": 148,
+      "domNodesCDP": 909,
+      "caches": {
+        "miniaturas": {
+          "qtd": 56,
+          "px": 731584
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": {
+        "totalNodes": 802848,
+        "totalSelfMB": 57.04,
+        "topConstrutores": [
+          {
+            "chave": "array",
+            "qtd": 284882,
+            "mb": 19.78
+          },
+          {
+            "chave": "native:system / JSArrayBufferData",
+            "qtd": 8,
+            "mb": 16.99
+          },
+          {
+            "chave": "object:Array",
+            "qtd": 285188,
+            "mb": 4.35
+          },
+          {
+            "chave": "code",
+            "qtd": 35571,
+            "mb": 4.32
+          },
+          {
+            "chave": "native:system / ExternalStringData",
+            "qtd": 526,
+            "mb": 3.26
+          },
+          {
+            "chave": "string",
+            "qtd": 51860,
+            "mb": 2.07
+          },
+          {
+            "chave": "native:system / CppGCManaged (WasmNativeModule)",
+            "qtd": 1,
+            "mb": 1.3
+          },
+          {
+            "chave": "object:Object",
+            "qtd": 50802,
+            "mb": 1.27
+          },
+          {
+            "chave": "object shape",
+            "qtd": 6581,
+            "mb": 0.39
+          },
+          {
+            "chave": "number",
+            "qtd": 39465,
+            "mb": 0.34
+          },
+          {
+            "chave": "native:system / FunctionTemplateInfo",
+            "qtd": 4143,
+            "mb": 0.25
+          },
+          {
+            "chave": "native:CanvasRenderingContext2D",
+            "qtd": 94,
+            "mb": 0.17
+          },
+          {
+            "chave": "native:blink::ImmutableCSSPropertyValueSet",
+            "qtd": 1127,
+            "mb": 0.13
+          },
+          {
+            "chave": "native:system / WeakArrayList",
+            "qtd": 759,
+            "mb": 0.11
+          },
+          {
+            "chave": "native:Path2D",
+            "qtd": 193,
+            "mb": 0.11
+          },
+          {
+            "chave": "native:blink::StyleRule",
+            "qtd": 1060,
+            "mb": 0.08
+          },
+          {
+            "chave": "native:system / PropertyCell",
+            "qtd": 3840,
+            "mb": 0.07
+          },
+          {
+            "chave": "native:blink::CanvasRenderingContext2DState",
+            "qtd": 94,
+            "mb": 0.07
+          },
+          {
+            "chave": "native:system / PropertyArray",
+            "qtd": 2789,
+            "mb": 0.07
+          },
+          {
+            "chave": "native:system / ArrayList",
+            "qtd": 125,
+            "mb": 0.06
+          }
+        ],
+        "maioresNos": [
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 10.25,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "hidden:[2] <- object:Memory",
+              "property:memory <- object:Object",
+              "context:A <- object:system / Context / scope @466943",
+              "internal:context <- closure:userTorque",
+              "property:userTorque <- object:Object",
+              "property:prototype <- closure:CI"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 4.57,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint32Array",
+              "context:valores <- object:system / Context / scope @843465",
+              "internal:context <- closure:preencherLinha"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 1.47,
+            "caminho": [
+              "internal:1 / backing_store <- string:let A;const I=new Array(128).fill(void 0);I.push(void 0,null,!0,!1);let g=I.length;function C(A){g===I....",
+              "internal:parent <- sliced string:(sliced string)",
+              "internal:source_mapping_url <- code:system / Script / http://127.0.0.1:64970/C/rapier2d-compat-0.14.0.es.js",
+              "internal:script <- code:system / SharedFunctionInfo / Jg",
+              "internal:66 <- code:(constant pool)",
+              "hidden:[23] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray"
+            ]
+          },
+          {
+            "no": "string:AGFzbQEAAAABnguPAWACf38AYAN/f38AYAR/f39/AGACf38Bf2ADf39/AX9gAX8AYAF/AX9gBn9/f399fwBgBX9/f39/AGACf3wBf2ABfwF9YAV/f399fwBgA398fwBgBn9/f...",
+            "selfMB": 1.36,
+            "caminho": [
+              "hidden:[1] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "native:system / CppGCManaged (WasmNativeModule)",
+            "selfMB": 1.3,
+            "caminho": [
+              "internal:managed_native_module <- object:Module",
+              "property:__wbindgen_wasm_module <- closure:OA",
+              "context:OA <- object:system / Context / scope @466943",
+              "internal:context <- closure:userTorque",
+              "property:userTorque <- object:Object",
+              "property:prototype <- closure:CI",
+              "property:RigidBody <- object:Object"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 1.14,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint8Array",
+              "property:feitas <- object:Object",
+              "context:c <- object:system / Context / scope @843465",
+              "internal:context <- closure:preencherLinha"
+            ]
+          },
+          {
+            "no": "array:",
+            "selfMB": 0.88,
+            "caminho": [
+              "internal:table <- object:Map",
+              "property:gradeDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @727467) -> value (Object @727449) pair in WeakMap (table @1516447) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075",
+              "internal:previous <- object:system / Context / scope @843465"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 0.76,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Float64Array",
+              "property:pontasDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @727467) -> value (Object @727449) pair in WeakMap (table @1516447) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 0.44,
+            "caminho": [
+              "internal:1 / backing_store <- string:// cima/editor.js — o EDITOR DE PISTAS da corrida vista de cima (página\n// /corrida, botão \"Editor de p...",
+              "internal:source <- code:system / Script / http://127.0.0.1:64970/C/editor.js",
+              "internal:script <- code:system / SharedFunctionInfo",
+              "hidden:[280] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "array:",
+            "selfMB": 0.44,
+            "caminho": [
+              "internal:table <- object:Map",
+              "property:gradeDosPisos <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @727467) -> value (Object @727449) pair in WeakMap (table @1516447) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075",
+              "internal:previous <- object:system / Context / scope @843465"
+            ]
+          },
+          {
+            "no": "array:",
+            "selfMB": 0.44,
+            "caminho": [
+              "internal:table <- object:Map",
+              "property:grade <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @727467) -> value (Object @727449) pair in WeakMap (table @1516447) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075",
+              "internal:previous <- object:system / Context / scope @843465"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 0.42,
+            "caminho": [
+              "internal:1 / backing_store <- string:// cima/desenho.js — o DESENHO da corrida vista de cima (Etapa 1: demonstração).\n//\n// Uma plataforma l...",
+              "internal:source <- code:system / Script / http://127.0.0.1:64970/C/desenho.js",
+              "internal:script <- code:system / SharedFunctionInfo",
+              "hidden:[19] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          }
+        ],
+        "resumoRetentores": {
+          "blocos": {
+            "ocorrencias": 10,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 5.13,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "dadosDasPistas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @311075",
+                "alvo": "object:WeakMap",
+                "subMB": 2.92,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "CHOQUE_GRADE": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @311075",
+                "alvo": "object:Map",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "paredes": {
+            "ocorrencias": 11,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.5,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:<canvas width=\"998\" height=\"808\">",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.17,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.16,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "RAPIER": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:Object",
+                "subMB": 17.13,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "pista": {
+            "ocorrencias": 4,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.36,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.05,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              }
+            ]
+          },
+          "bolinhas": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "grade": {
+            "ocorrencias": 10,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.63,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "string:255, 255, 255",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDosPisos": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.51,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDosTurbos": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDasParedes": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.64,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "celulas": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 10.84,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "TEXTURAS_DO_CENARIO": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_TEMA": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.58,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_PISO": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.6,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "MINIATURAS": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.64,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "zonas": {
+            "ocorrencias": 12,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pisos": {
+            "ocorrencias": 11,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "native:Path2D",
+                "subMB": 4.58,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.48,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "teste": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:Object",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "caixasDoChao": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:WeakMap",
+                "subMB": 4.16,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "camadasDoTeste": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "closure:",
+                "subMB": 2.71,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "camadasDoEditor": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "closure:",
+                "subMB": 2.68,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "ultimoDesenho": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Object",
+                "subMB": 3.93,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "analise": {
+            "ocorrencias": 4,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Object",
+                "subMB": 3.98,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / AccessorPair",
+                "subMB": 2.8,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "caminhosGuardados": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:WeakMap",
+                "subMB": 4.56,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "voosAnteriores": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Map",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "refeitos": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "historico": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Array",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "montagemCompleta": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              }
+            ]
+          },
+          "cache": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Request",
+                "alvo": "native:system / AccessorPair",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @490547",
+                "alvo": "object:Map",
+                "subMB": 3.54,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pecasGuardadas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @490547",
+                "alvo": "object:WeakMap",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "telas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:Map",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "previas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:Map",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "padroes": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:WeakMap",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "escuras": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:WeakMap",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "ordensCurtas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492665",
+                "alvo": "object:WeakMap",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "feita": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.96,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.4,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "vista": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.93,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ciclo": 15,
+      "pistaUltima": "canhoes-198",
+      "heapUsedMB": 15.62,
+      "heapTotalMB": 16.18,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.63,
+      "ouvintesCDP": 145,
+      "domNodesCDP": 929,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 20,
+      "pistaUltima": "longa",
+      "heapUsedMB": 32.14,
+      "heapTotalMB": 32.69,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.44,
+      "ouvintesCDP": 148,
+      "domNodesCDP": 941,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 25,
+      "pistaUltima": "cima1",
+      "heapUsedMB": 9.8,
+      "heapTotalMB": 10.93,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.44,
+      "ouvintesCDP": 139,
+      "domNodesCDP": 880,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": {
+        "totalNodes": 173123,
+        "totalSelfMB": 26.82,
+        "topConstrutores": [
+          {
+            "chave": "native:system / JSArrayBufferData",
+            "qtd": 6,
+            "mb": 10.41
+          },
+          {
+            "chave": "code",
+            "qtd": 36716,
+            "mb": 4.47
+          },
+          {
+            "chave": "native:system / ExternalStringData",
+            "qtd": 550,
+            "mb": 3.26
+          },
+          {
+            "chave": "string",
+            "qtd": 25045,
+            "mb": 1.93
+          },
+          {
+            "chave": "array",
+            "qtd": 20050,
+            "mb": 1.56
+          },
+          {
+            "chave": "native:system / CppGCManaged (WasmNativeModule)",
+            "qtd": 1,
+            "mb": 1.31
+          },
+          {
+            "chave": "object shape",
+            "qtd": 6610,
+            "mb": 0.4
+          },
+          {
+            "chave": "object:Array",
+            "qtd": 20260,
+            "mb": 0.31
+          },
+          {
+            "chave": "native:system / FunctionTemplateInfo",
+            "qtd": 4143,
+            "mb": 0.25
+          },
+          {
+            "chave": "native:CanvasRenderingContext2D",
+            "qtd": 102,
+            "mb": 0.18
+          },
+          {
+            "chave": "native:blink::ImmutableCSSPropertyValueSet",
+            "qtd": 1126,
+            "mb": 0.13
+          },
+          {
+            "chave": "native:system / WeakArrayList",
+            "qtd": 823,
+            "mb": 0.13
+          },
+          {
+            "chave": "object:Object",
+            "qtd": 3251,
+            "mb": 0.09
+          },
+          {
+            "chave": "native:blink::StyleRule",
+            "qtd": 1060,
+            "mb": 0.08
+          },
+          {
+            "chave": "native:blink::CanvasRenderingContext2DState",
+            "qtd": 102,
+            "mb": 0.07
+          },
+          {
+            "chave": "native:system / PropertyCell",
+            "qtd": 3840,
+            "mb": 0.07
+          },
+          {
+            "chave": "native:system / ArrayList",
+            "qtd": 125,
+            "mb": 0.06
+          },
+          {
+            "chave": "native:blink::ComputedStyleBase::StyleSurroundData",
+            "qtd": 203,
+            "mb": 0.06
+          },
+          {
+            "chave": "native:blink::CachedMatchedProperties",
+            "qtd": 365,
+            "mb": 0.05
+          },
+          {
+            "chave": "native:system / DoubleStringCache",
+            "qtd": 1,
+            "mb": 0.05
+          }
+        ],
+        "maioresNos": [
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 10.25,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Int32Array",
+              "context:o <- object:system / Context / scope @466943",
+              "internal:context <- closure:clear",
+              "property:clear <- object:Object",
+              "property:prototype <- closure:u",
+              "internal:constructor <- object shape:system / Map"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 1.47,
+            "caminho": [
+              "internal:1 / backing_store <- string:let A;const I=new Array(128).fill(void 0);I.push(void 0,null,!0,!1);let g=I.length;function C(A){g===I....",
+              "internal:parent <- sliced string:(sliced string)",
+              "internal:source_mapping_url <- code:system / Script / http://127.0.0.1:64970/C/rapier2d-compat-0.14.0.es.js",
+              "internal:script <- code:system / SharedFunctionInfo / lerVetorDoPasso",
+              "hidden:[0] <- native:system / SharedFunctionInfoWrapper",
+              "hidden:[3] <- code:system / ProtectedFixedArray",
+              "internal:deoptimization_data <- code:system / Code"
+            ]
+          },
+          {
+            "no": "string:AGFzbQEAAAABnguPAWACf38AYAN/f38AYAR/f39/AGACf38Bf2ADf39/AX9gAX8AYAF/AX9gBn9/f399fwBgBX9/f39/AGACf3wBf2ABfwF9YAV/f399fwBgA398fwBgBn9/f...",
+            "selfMB": 1.36,
+            "caminho": [
+              "hidden:[1] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "native:system / CppGCManaged (WasmNativeModule)",
+            "selfMB": 1.31,
+            "caminho": [
+              "internal:managed_native_module <- object:Module",
+              "property:__wbindgen_wasm_module <- closure:OA",
+              "context:OA <- object:system / Context / scope @466943",
+              "internal:context <- closure:clear",
+              "property:clear <- object:Object",
+              "property:prototype <- closure:u",
+              "internal:constructor <- object shape:system / Map"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 0.44,
+            "caminho": [
+              "internal:1 / backing_store <- string:// cima/editor.js — o EDITOR DE PISTAS da corrida vista de cima (página\n// /corrida, botão \"Editor de p...",
+              "internal:source <- code:system / Script / http://127.0.0.1:64970/C/editor.js",
+              "internal:script <- code:system / SharedFunctionInfo",
+              "hidden:[1] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 0.42,
+            "caminho": [
+              "internal:1 / backing_store <- string:// cima/desenho.js — o DESENHO da corrida vista de cima (Etapa 1: demonstração).\n//\n// Uma plataforma l...",
+              "internal:source <- code:system / Script / http://127.0.0.1:64970/C/desenho.js",
+              "internal:script <- code:system / SharedFunctionInfo",
+              "hidden:[10] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "string:\n        (() => {\n        \n        const module = {};\n        \nvar __commonJS = obj => {\n  let required = false;\n  let result;\n  retu...",
+            "selfMB": 0.32,
+            "caminho": [
+              "internal:source <- code:system / Script / ",
+              "internal:script <- code:system / SharedFunctionInfo",
+              "hidden:[6] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 0.24,
+            "caminho": [
+              "internal:1 / backing_store <- string:// cima/fisica.js — a física da corrida (vista de cima), usada pela /corrida.\n//\n// A ideia (auditoria ...",
+              "internal:source <- code:system / Script / http://127.0.0.1:64970/C/fisica.js",
+              "internal:script <- code:system / SharedFunctionInfo / tirar",
+              "hidden:[53] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 0.2,
+            "caminho": [
+              "internal:1 / backing_store <- string:// cima/blocos.js — a BIBLIOTECA DE BLOCOS da corrida vista de cima e as\n// pistas OFICIAIS de cima.\n//...",
+              "internal:source <- code:system / Script / http://127.0.0.1:64970/C/blocos.js",
+              "internal:script <- code:system / SharedFunctionInfo",
+              "hidden:[3] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 0.17,
+            "caminho": [
+              "internal:1 / backing_store <- string:// cima/codigo.js — o CÓDIGO DE PISTA (pedido do usuário, 29/11).\n//\n// Uma pista inteira (nome, autor,...",
+              "internal:source <- code:system / Script / http://127.0.0.1:64970/C/codigo.js",
+              "internal:script <- code:system / SharedFunctionInfo / ler5",
+              "hidden:[36] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 0.14,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint32Array",
+              "property:valores <- object:Object",
+              "property:celulas <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:2 / part of key (Object @1406393) -> value (Object @1641499) pair in WeakMap (table @1516447) <- array:",
+              "internal:table <- object:WeakMap"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 0.13,
+            "caminho": [
+              "internal:1 / backing_store <- string:// cima/tartaruga.js — o MONTADOR das pistas da corrida vista de cima.\n// Usado pelos blocos do editor ...",
+              "internal:source <- code:system / Script / http://127.0.0.1:64970/C/tartaruga.js",
+              "internal:script <- code:system / SharedFunctionInfo / cabem",
+              "hidden:[6] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          }
+        ],
+        "resumoRetentores": {
+          "blocos": {
+            "ocorrencias": 11,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pista": {
+            "ocorrencias": 4,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.07,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 2.16,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              }
+            ]
+          },
+          "analise": {
+            "ocorrencias": 4,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / AccessorPair",
+                "subMB": 4.53,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Object",
+                "subMB": 2.17,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              }
+            ]
+          },
+          "camadasDoEditor": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "closure:",
+                "subMB": 4.2,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "ultimoDesenho": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Object",
+                "subMB": 3.01,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "caminhosGuardados": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:WeakMap",
+                "subMB": 4.42,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "voosAnteriores": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Map",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "refeitos": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "historico": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "montagemCompleta": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              }
+            ]
+          },
+          "RAPIER": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:Object",
+                "subMB": 17.11,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "teste": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:Object",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "caixasDoChao": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:WeakMap",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "camadasDoTeste": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "closure:",
+                "subMB": 4.23,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "cache": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Request",
+                "alvo": "native:system / AccessorPair",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @490547",
+                "alvo": "object:Map",
+                "subMB": 3.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pecasGuardadas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @490547",
+                "alvo": "object:WeakMap",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "dadosDasPistas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @311075",
+                "alvo": "object:WeakMap",
+                "subMB": 4.13,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "CHOQUE_GRADE": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @311075",
+                "alvo": "object:Map",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "zonas": {
+            "ocorrencias": 12,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pisos": {
+            "ocorrencias": 12,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.42,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.42,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.42,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.42,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "paredes": {
+            "ocorrencias": 12,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_CENARIO": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_TEMA": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.46,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_PISO": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "MINIATURAS": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.5,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "telas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:Map",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "previas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:Map",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "padroes": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:WeakMap",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "escuras": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:WeakMap",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "ordensCurtas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492665",
+                "alvo": "object:WeakMap",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "bolinhas": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "grade": {
+            "ocorrencias": 11,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 4.37,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              }
+            ]
+          },
+          "feita": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.41,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.34,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "vista": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 4.37,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.02,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "celulas": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.85,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDosPisos": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 4.37,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDosTurbos": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 4.38,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDasParedes": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 4.15,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ciclo": 30,
+      "pistaUltima": "tudo-caro",
+      "heapUsedMB": 58.32,
+      "heapTotalMB": 59.27,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.62,
+      "ouvintesCDP": 145,
+      "domNodesCDP": 900,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": {
+        "totalNodes": 1457880,
+        "totalSelfMB": 88.87,
+        "topConstrutores": [
+          {
+            "chave": "array",
+            "qtd": 558386,
+            "mb": 38.43
+          },
+          {
+            "chave": "native:system / JSArrayBufferData",
+            "qtd": 14,
+            "mb": 23.73
+          },
+          {
+            "chave": "object:Array",
+            "qtd": 558799,
+            "mb": 8.53
+          },
+          {
+            "chave": "code",
+            "qtd": 37140,
+            "mb": 4.72
+          },
+          {
+            "chave": "native:system / ExternalStringData",
+            "qtd": 545,
+            "mb": 3.26
+          },
+          {
+            "chave": "object:Object",
+            "qtd": 99048,
+            "mb": 2.46
+          },
+          {
+            "chave": "string",
+            "qtd": 79015,
+            "mb": 2.07
+          },
+          {
+            "chave": "native:system / CppGCManaged (WasmNativeModule)",
+            "qtd": 1,
+            "mb": 1.31
+          },
+          {
+            "chave": "number",
+            "qtd": 66588,
+            "mb": 0.65
+          },
+          {
+            "chave": "object shape",
+            "qtd": 6664,
+            "mb": 0.4
+          },
+          {
+            "chave": "native:system / FunctionTemplateInfo",
+            "qtd": 4143,
+            "mb": 0.25
+          },
+          {
+            "chave": "native:Path2D",
+            "qtd": 360,
+            "mb": 0.2
+          },
+          {
+            "chave": "native:CanvasRenderingContext2D",
+            "qtd": 102,
+            "mb": 0.18
+          },
+          {
+            "chave": "native:system / WeakArrayList",
+            "qtd": 832,
+            "mb": 0.13
+          },
+          {
+            "chave": "native:blink::ImmutableCSSPropertyValueSet",
+            "qtd": 1127,
+            "mb": 0.13
+          },
+          {
+            "chave": "native:system / PropertyArray",
+            "qtd": 4356,
+            "mb": 0.1
+          },
+          {
+            "chave": "native:blink::StyleRule",
+            "qtd": 1060,
+            "mb": 0.08
+          },
+          {
+            "chave": "native:blink::CanvasRenderingContext2DState",
+            "qtd": 102,
+            "mb": 0.07
+          },
+          {
+            "chave": "native:system / PropertyCell",
+            "qtd": 3840,
+            "mb": 0.07
+          },
+          {
+            "chave": "native:system / ArrayList",
+            "qtd": 125,
+            "mb": 0.06
+          }
+        ],
+        "maioresNos": [
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 10.25,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Float64Array",
+              "context:i <- object:system / Context / scope @466943",
+              "internal:context <- closure:clear",
+              "property:clear <- object:Object",
+              "property:prototype <- closure:u",
+              "hidden:[0] <- native:system / PropertyArray"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 4.57,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint32Array",
+              "context:valores <- object:system / Context / scope @843465",
+              "internal:14 <- array:",
+              "internal:parameters_and_registers <- object:etapas"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 4.57,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint32Array",
+              "property:valores <- object:Object",
+              "property:celulas <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:3 / part of key (Object @3219587) -> value (Object @3459363) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 1.47,
+            "caminho": [
+              "internal:1 / backing_store <- string:let A;const I=new Array(128).fill(void 0);I.push(void 0,null,!0,!1);let g=I.length;function C(A){g===I....",
+              "internal:parent <- sliced string:(sliced string)",
+              "internal:source_mapping_url <- code:system / Script / http://127.0.0.1:64970/C/rapier2d-compat-0.14.0.es.js",
+              "internal:script <- code:system / SharedFunctionInfo",
+              "hidden:[0] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "string:AGFzbQEAAAABnguPAWACf38AYAN/f38AYAR/f39/AGACf38Bf2ADf39/AX9gAX8AYAF/AX9gBn9/f399fwBgBX9/f39/AGACf3wBf2ABfwF9YAV/f399fwBgA398fwBgBn9/f...",
+            "selfMB": 1.36,
+            "caminho": [
+              "hidden:[1] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "native:system / CppGCManaged (WasmNativeModule)",
+            "selfMB": 1.31,
+            "caminho": [
+              "internal:managed_native_module <- object:Module",
+              "property:__wbindgen_wasm_module <- closure:OA",
+              "context:OA <- object:system / Context / scope @466943",
+              "internal:context <- closure:clear",
+              "property:clear <- object:Object",
+              "property:prototype <- closure:u",
+              "hidden:[0] <- native:system / PropertyArray"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 1.14,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint8Array",
+              "property:feitas <- object:Object",
+              "context:c <- object:system / Context / scope @843465",
+              "internal:14 <- array:",
+              "internal:parameters_and_registers <- object:etapas"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 1.14,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint8Array",
+              "property:feitas <- object:Object",
+              "property:celulas <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:3 / part of key (Object @3219587) -> value (Object @3459363) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap"
+            ]
+          },
+          {
+            "no": "array:",
+            "selfMB": 0.88,
+            "caminho": [
+              "internal:table <- object:Map",
+              "property:gradeDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @3459357) -> value (Object @3010053) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075",
+              "internal:context <- closure:classeNoPonto"
+            ]
+          },
+          {
+            "no": "array:",
+            "selfMB": 0.88,
+            "caminho": [
+              "internal:table <- object:Map",
+              "property:gradeDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:3 / part of key (Object @3219587) -> value (Object @3459363) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075",
+              "internal:context <- closure:classeNoPonto"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 0.76,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Float64Array",
+              "property:pontasDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:3 / part of key (Object @3219587) -> value (Object @3459363) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 0.76,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Float64Array",
+              "property:pontasDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @3459357) -> value (Object @3010053) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075"
+            ]
+          }
+        ],
+        "resumoRetentores": {
+          "blocos": {
+            "ocorrencias": 12,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 5.27,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 5.27,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.4,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "paredes": {
+            "ocorrencias": 12,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.5,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.41,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.4,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.4,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "grade": {
+            "ocorrencias": 10,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.64,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.64,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "string:255, 255, 255",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDosPisos": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.53,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.53,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDosTurbos": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "celulas": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 10.99,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 10.98,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDasParedes": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.64,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.64,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "dadosDasPistas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @311075",
+                "alvo": "object:WeakMap",
+                "subMB": 4.78,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "CHOQUE_GRADE": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @311075",
+                "alvo": "object:Map",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "zonas": {
+            "ocorrencias": 11,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pisos": {
+            "ocorrencias": 11,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.82,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.81,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.78,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.77,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pista": {
+            "ocorrencias": 5,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.19,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.03,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.03,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "camadasDoEditor": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "closure:",
+                "subMB": 2.77,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "ultimoDesenho": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Object",
+                "subMB": 3.91,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "analise": {
+            "ocorrencias": 4,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Object",
+                "subMB": 3.95,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 3.95,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / AccessorPair",
+                "subMB": 2.92,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "caminhosGuardados": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:WeakMap",
+                "subMB": 4.92,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "voosAnteriores": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Map",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "refeitos": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Array",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "historico": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Array",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "montagemCompleta": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              }
+            ]
+          },
+          "RAPIER": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:Object",
+                "subMB": 17.24,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "bolinhas": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_CENARIO": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_TEMA": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.78,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_PISO": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.76,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "MINIATURAS": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.81,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "teste": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:Object",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "caixasDoChao": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:WeakMap",
+                "subMB": 4.4,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "camadasDoTeste": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "closure:",
+                "subMB": 2.8,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "cache": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Request",
+                "alvo": "native:system / AccessorPair",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @490547",
+                "alvo": "object:Map",
+                "subMB": 3.6,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pecasGuardadas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @490547",
+                "alvo": "object:WeakMap",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "telas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:Map",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "previas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:Map",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "padroes": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:WeakMap",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "escuras": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:WeakMap",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "ordensCurtas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492665",
+                "alvo": "object:WeakMap",
+                "subMB": 4.39,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "feita": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.48,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.43,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "vista": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 4.4,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.91,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ciclo": 35,
+      "pistaUltima": "canhoes-198",
+      "heapUsedMB": 40.39,
+      "heapTotalMB": 41.22,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.62,
+      "ouvintesCDP": 145,
+      "domNodesCDP": 927,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 40,
+      "pistaUltima": "longa",
+      "heapUsedMB": 56.84,
+      "heapTotalMB": 57.48,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.44,
+      "ouvintesCDP": 148,
+      "domNodesCDP": 935,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 45,
+      "pistaUltima": "cima1",
+      "heapUsedMB": 34.55,
+      "heapTotalMB": 35.22,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.44,
+      "ouvintesCDP": 139,
+      "domNodesCDP": 880,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 50,
+      "pistaUltima": "tudo-caro",
+      "heapUsedMB": 58.47,
+      "heapTotalMB": 59.27,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.62,
+      "ouvintesCDP": 154,
+      "domNodesCDP": 951,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 55,
+      "pistaUltima": "canhoes-198",
+      "heapUsedMB": 40.98,
+      "heapTotalMB": 41.47,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.62,
+      "ouvintesCDP": 145,
+      "domNodesCDP": 929,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 60,
+      "pistaUltima": "longa",
+      "heapUsedMB": 57,
+      "heapTotalMB": 57.73,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.44,
+      "ouvintesCDP": 148,
+      "domNodesCDP": 941,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": {
+        "totalNodes": 1355490,
+        "totalSelfMB": 86.29,
+        "topConstrutores": [
+          {
+            "chave": "array",
+            "qtd": 544427,
+            "mb": 38.02
+          },
+          {
+            "chave": "native:system / JSArrayBufferData",
+            "qtd": 12,
+            "mb": 22.5
+          },
+          {
+            "chave": "object:Array",
+            "qtd": 544752,
+            "mb": 8.31
+          },
+          {
+            "chave": "code",
+            "qtd": 37563,
+            "mb": 4.97
+          },
+          {
+            "chave": "native:system / ExternalStringData",
+            "qtd": 555,
+            "mb": 3.26
+          },
+          {
+            "chave": "string",
+            "qtd": 53544,
+            "mb": 2.05
+          },
+          {
+            "chave": "object:Object",
+            "qtd": 74829,
+            "mb": 1.82
+          },
+          {
+            "chave": "native:system / CppGCManaged (WasmNativeModule)",
+            "qtd": 1,
+            "mb": 1.31
+          },
+          {
+            "chave": "object shape",
+            "qtd": 6609,
+            "mb": 0.4
+          },
+          {
+            "chave": "number",
+            "qtd": 41129,
+            "mb": 0.36
+          },
+          {
+            "chave": "native:system / FunctionTemplateInfo",
+            "qtd": 4143,
+            "mb": 0.25
+          },
+          {
+            "chave": "native:CanvasRenderingContext2D",
+            "qtd": 102,
+            "mb": 0.18
+          },
+          {
+            "chave": "native:system / WeakArrayList",
+            "qtd": 904,
+            "mb": 0.14
+          },
+          {
+            "chave": "native:blink::ImmutableCSSPropertyValueSet",
+            "qtd": 1127,
+            "mb": 0.13
+          },
+          {
+            "chave": "native:Path2D",
+            "qtd": 198,
+            "mb": 0.11
+          },
+          {
+            "chave": "native:system / PropertyArray",
+            "qtd": 4122,
+            "mb": 0.09
+          },
+          {
+            "chave": "native:blink::StyleRule",
+            "qtd": 1060,
+            "mb": 0.08
+          },
+          {
+            "chave": "native:blink::CanvasRenderingContext2DState",
+            "qtd": 102,
+            "mb": 0.07
+          },
+          {
+            "chave": "native:system / PropertyCell",
+            "qtd": 3840,
+            "mb": 0.07
+          },
+          {
+            "chave": "native:system / ArrayList",
+            "qtd": 125,
+            "mb": 0.06
+          }
+        ],
+        "maioresNos": [
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 10.25,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Int32Array",
+              "context:o <- object:system / Context / scope @466943",
+              "internal:context <- closure:ag",
+              "property:init <- object:Object",
+              "context:RAPIER <- object:system / Context / scope @489555",
+              "internal:context <- closure:"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 4.61,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint32Array",
+              "property:valores <- object:Object",
+              "property:celulas <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:2 / part of key (Object @5220229) -> value (Object @5158593) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 4.57,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint32Array",
+              "context:valores <- object:system / Context / scope @843465",
+              "internal:14 <- array:",
+              "internal:parameters_and_registers <- object:etapas"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 1.47,
+            "caminho": [
+              "internal:1 / backing_store <- string:let A;const I=new Array(128).fill(void 0);I.push(void 0,null,!0,!1);let g=I.length;function C(A){g===I....",
+              "internal:parent <- sliced string:(sliced string)",
+              "internal:source_mapping_url <- code:system / Script / http://127.0.0.1:64970/C/rapier2d-compat-0.14.0.es.js",
+              "internal:script <- code:system / SharedFunctionInfo / anguloSemWrapper",
+              "hidden:[22] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "string:AGFzbQEAAAABnguPAWACf38AYAN/f38AYAR/f39/AGACf38Bf2ADf39/AX9gAX8AYAF/AX9gBn9/f399fwBgBX9/f39/AGACf3wBf2ABfwF9YAV/f399fwBgA398fwBgBn9/f...",
+            "selfMB": 1.36,
+            "caminho": [
+              "hidden:[1] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "native:system / CppGCManaged (WasmNativeModule)",
+            "selfMB": 1.31,
+            "caminho": [
+              "internal:managed_native_module <- object:Module",
+              "property:__wbindgen_wasm_module <- closure:OA",
+              "context:OA <- object:system / Context / scope @466943",
+              "internal:context <- closure:ag",
+              "property:init <- object:Object",
+              "context:RAPIER <- object:system / Context / scope @489555",
+              "internal:context <- closure:"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 1.14,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint8Array",
+              "property:feitas <- object:Object",
+              "property:celulas <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @3459357) -> value (Object @3010053) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap"
+            ]
+          },
+          {
+            "no": "array:",
+            "selfMB": 0.88,
+            "caminho": [
+              "internal:table <- object:Map",
+              "property:gradeDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @3459357) -> value (Object @3010053) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075",
+              "internal:previous <- object:system / Context / scope @311059"
+            ]
+          },
+          {
+            "no": "array:",
+            "selfMB": 0.88,
+            "caminho": [
+              "internal:table <- object:Map",
+              "property:gradeDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:2 / part of key (Object @5220229) -> value (Object @5158593) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075",
+              "internal:previous <- object:system / Context / scope @311059"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 0.76,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Float64Array",
+              "property:pontasDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @3459357) -> value (Object @3010053) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 0.67,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Float64Array",
+              "property:pontasDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:2 / part of key (Object @5220229) -> value (Object @5158593) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 0.44,
+            "caminho": [
+              "internal:1 / backing_store <- string:// cima/editor.js — o EDITOR DE PISTAS da corrida vista de cima (página\n// /corrida, botão \"Editor de p...",
+              "internal:source <- code:system / Script / http://127.0.0.1:64970/C/editor.js",
+              "internal:script <- code:system / SharedFunctionInfo",
+              "hidden:[280] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          }
+        ],
+        "resumoRetentores": {
+          "zonas": {
+            "ocorrencias": 12,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "blocos": {
+            "ocorrencias": 9,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 5.35,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 5.34,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pisos": {
+            "ocorrencias": 11,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.77,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.77,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:Path2D",
+                "subMB": 4.76,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "dadosDasPistas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @311075",
+                "alvo": "object:WeakMap",
+                "subMB": 4.77,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "CHOQUE_GRADE": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @311075",
+                "alvo": "object:Map",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "paredes": {
+            "ocorrencias": 12,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "native:Path2D",
+                "subMB": 4.76,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "analise": {
+            "ocorrencias": 4,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Object",
+                "subMB": 4.17,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.02,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / AccessorPair",
+                "subMB": 2.98,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "cache": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Request",
+                "alvo": "native:system / AccessorPair",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @490547",
+                "alvo": "object:Map",
+                "subMB": 3.68,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "grade": {
+            "ocorrencias": 10,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 2.27,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.64,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "string:255, 255, 255",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDosPisos": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 2.28,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.53,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDosTurbos": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "celulas": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 11.06,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 9.95,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDasParedes": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.81,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.64,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "pecasGuardadas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @490547",
+                "alvo": "object:WeakMap",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pista": {
+            "ocorrencias": 5,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.24,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.1,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.09,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "camadasDoEditor": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "closure:",
+                "subMB": 2.62,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "ultimoDesenho": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Object",
+                "subMB": 4.12,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "caminhosGuardados": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:WeakMap",
+                "subMB": 4.86,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "voosAnteriores": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Map",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "refeitos": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Array",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "historico": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Array",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "montagemCompleta": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              }
+            ]
+          },
+          "RAPIER": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:Object",
+                "subMB": 17.32,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "bolinhas": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_CENARIO": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_TEMA": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.8,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_PISO": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.71,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "MINIATURAS": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.71,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "telas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:Map",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "previas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:Map",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "padroes": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:WeakMap",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "escuras": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:WeakMap",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "ordensCurtas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492665",
+                "alvo": "object:WeakMap",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "feita": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.56,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.5,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "vista": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 4.12,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "teste": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:Object",
+                "subMB": 4.44,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "caixasDoChao": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:WeakMap",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "camadasDoTeste": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "closure:",
+                "subMB": 2.68,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ciclo": 65,
+      "pistaUltima": "cima1",
+      "heapUsedMB": 34.7,
+      "heapTotalMB": 35.47,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.44,
+      "ouvintesCDP": 139,
+      "domNodesCDP": 880,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 70,
+      "pistaUltima": "tudo-caro",
+      "heapUsedMB": 57.22,
+      "heapTotalMB": 57.9,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.62,
+      "ouvintesCDP": 142,
+      "domNodesCDP": 883,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 75,
+      "pistaUltima": "canhoes-198",
+      "heapUsedMB": 39.59,
+      "heapTotalMB": 40.11,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.62,
+      "ouvintesCDP": 145,
+      "domNodesCDP": 927,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 80,
+      "pistaUltima": "longa",
+      "heapUsedMB": 55.59,
+      "heapTotalMB": 56.37,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.44,
+      "ouvintesCDP": 148,
+      "domNodesCDP": 941,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 85,
+      "pistaUltima": "cima1",
+      "heapUsedMB": 33.28,
+      "heapTotalMB": 34.11,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.44,
+      "ouvintesCDP": 139,
+      "domNodesCDP": 886,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 90,
+      "pistaUltima": "tudo-caro",
+      "heapUsedMB": 57.21,
+      "heapTotalMB": 57.9,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.62,
+      "ouvintesCDP": 151,
+      "domNodesCDP": 934,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 95,
+      "pistaUltima": "canhoes-198",
+      "heapUsedMB": 39.48,
+      "heapTotalMB": 40.36,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.62,
+      "ouvintesCDP": 145,
+      "domNodesCDP": 929,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 100,
+      "pistaUltima": "longa",
+      "heapUsedMB": 55.63,
+      "heapTotalMB": 56.37,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.44,
+      "ouvintesCDP": 148,
+      "domNodesCDP": 941,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 105,
+      "pistaUltima": "cima1",
+      "heapUsedMB": 33.34,
+      "heapTotalMB": 34.11,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.44,
+      "ouvintesCDP": 139,
+      "domNodesCDP": 880,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 110,
+      "pistaUltima": "tudo-caro",
+      "heapUsedMB": 57.28,
+      "heapTotalMB": 58.15,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.62,
+      "ouvintesCDP": 151,
+      "domNodesCDP": 934,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 115,
+      "pistaUltima": "canhoes-198",
+      "heapUsedMB": 39.69,
+      "heapTotalMB": 40.36,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.62,
+      "ouvintesCDP": 145,
+      "domNodesCDP": 927,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": null
+    },
+    {
+      "ciclo": 120,
+      "pistaUltima": "longa",
+      "heapUsedMB": 55.71,
+      "heapTotalMB": 56.87,
+      "canvasesVivos": 113,
+      "canvasesNaoVazios": 113,
+      "canvasMB": 31.44,
+      "ouvintesCDP": 148,
+      "domNodesCDP": 941,
+      "caches": {
+        "miniaturas": {
+          "qtd": 64,
+          "px": 836096
+        },
+        "texturasPiso": {
+          "qtd": 1,
+          "px": 65536
+        },
+        "texturasTema": {
+          "qtd": 2,
+          "px": 1310720
+        },
+        "texturasCenario": {
+          "qtd": 0,
+          "px": 0
+        },
+        "padroesListras": 0,
+        "telaCanhao": null
+      },
+      "snapshot": {
+        "totalNodes": 1354620,
+        "totalSelfMB": 85,
+        "topConstrutores": [
+          {
+            "chave": "array",
+            "qtd": 544471,
+            "mb": 38.03
+          },
+          {
+            "chave": "native:system / JSArrayBufferData",
+            "qtd": 12,
+            "mb": 22.5
+          },
+          {
+            "chave": "object:Array",
+            "qtd": 544794,
+            "mb": 8.31
+          },
+          {
+            "chave": "code",
+            "qtd": 36852,
+            "mb": 5.02
+          },
+          {
+            "chave": "native:system / ExternalStringData",
+            "qtd": 538,
+            "mb": 3.26
+          },
+          {
+            "chave": "object:Object",
+            "qtd": 74832,
+            "mb": 1.82
+          },
+          {
+            "chave": "native:system / CppGCManaged (WasmNativeModule)",
+            "qtd": 1,
+            "mb": 1.31
+          },
+          {
+            "chave": "string",
+            "qtd": 53383,
+            "mb": 0.69
+          },
+          {
+            "chave": "object shape",
+            "qtd": 6609,
+            "mb": 0.4
+          },
+          {
+            "chave": "number",
+            "qtd": 41020,
+            "mb": 0.36
+          },
+          {
+            "chave": "native:system / FunctionTemplateInfo",
+            "qtd": 4143,
+            "mb": 0.25
+          },
+          {
+            "chave": "native:CanvasRenderingContext2D",
+            "qtd": 102,
+            "mb": 0.18
+          },
+          {
+            "chave": "native:system / WeakArrayList",
+            "qtd": 929,
+            "mb": 0.15
+          },
+          {
+            "chave": "native:blink::ImmutableCSSPropertyValueSet",
+            "qtd": 1127,
+            "mb": 0.13
+          },
+          {
+            "chave": "native:Path2D",
+            "qtd": 198,
+            "mb": 0.11
+          },
+          {
+            "chave": "native:system / PropertyArray",
+            "qtd": 4122,
+            "mb": 0.09
+          },
+          {
+            "chave": "native:blink::StyleRule",
+            "qtd": 1060,
+            "mb": 0.08
+          },
+          {
+            "chave": "native:blink::CanvasRenderingContext2DState",
+            "qtd": 102,
+            "mb": 0.07
+          },
+          {
+            "chave": "native:system / PropertyCell",
+            "qtd": 3840,
+            "mb": 0.07
+          },
+          {
+            "chave": "native:system / ArrayList",
+            "qtd": 125,
+            "mb": 0.06
+          }
+        ],
+        "maioresNos": [
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 10.25,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "hidden:[2] <- object:Memory",
+              "property:memory <- object:Object",
+              "context:A <- object:system / Context / scope @466943",
+              "internal:context <- closure:userTorque",
+              "property:userTorque <- object:Object",
+              "property:prototype <- closure:CI"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 4.61,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint32Array",
+              "property:valores <- object:Object",
+              "property:celulas <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @7308637) -> value (Object @7308695) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 4.57,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint32Array",
+              "context:valores <- object:system / Context / scope @843465",
+              "internal:context <- closure:preencherLinha"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 1.47,
+            "caminho": [
+              "internal:1 / backing_store <- string:let A;const I=new Array(128).fill(void 0);I.push(void 0,null,!0,!1);let g=I.length;function C(A){g===I....",
+              "internal:parent <- sliced string:(sliced string)",
+              "internal:source_mapping_url <- code:system / Script / http://127.0.0.1:64970/C/rapier2d-compat-0.14.0.es.js",
+              "internal:script <- code:system / SharedFunctionInfo / Jg",
+              "internal:66 <- code:(constant pool)",
+              "hidden:[23] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray"
+            ]
+          },
+          {
+            "no": "native:system / CppGCManaged (WasmNativeModule)",
+            "selfMB": 1.31,
+            "caminho": [
+              "internal:managed_native_module <- object:Module",
+              "property:__wbindgen_wasm_module <- closure:OA",
+              "context:OA <- object:system / Context / scope @466943",
+              "internal:context <- closure:userTorque",
+              "property:userTorque <- object:Object",
+              "property:prototype <- closure:CI",
+              "property:RigidBody <- object:Object"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 1.14,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Uint8Array",
+              "property:feitas <- object:Object",
+              "property:celulas <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:3 / part of key (Object @7424907) -> value (Object @7260173) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap"
+            ]
+          },
+          {
+            "no": "array:",
+            "selfMB": 0.88,
+            "caminho": [
+              "internal:table <- object:Map",
+              "property:gradeDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:3 / part of key (Object @7424907) -> value (Object @7260173) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075",
+              "internal:previous <- object:system / Context / scope @311059"
+            ]
+          },
+          {
+            "no": "array:",
+            "selfMB": 0.88,
+            "caminho": [
+              "internal:table <- object:Map",
+              "property:gradeDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @7308637) -> value (Object @7308695) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075",
+              "internal:previous <- object:system / Context / scope @311059"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 0.76,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Float64Array",
+              "property:pontasDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:3 / part of key (Object @7424907) -> value (Object @7260173) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075"
+            ]
+          },
+          {
+            "no": "native:system / JSArrayBufferData",
+            "selfMB": 0.67,
+            "caminho": [
+              "internal:backing_store <- object:ArrayBuffer",
+              "internal:buffer <- object:Float64Array",
+              "property:pontasDasParedes <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:1 / part of key (Object @7308637) -> value (Object @7308695) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075"
+            ]
+          },
+          {
+            "no": "native:system / ExternalStringData",
+            "selfMB": 0.44,
+            "caminho": [
+              "internal:1 / backing_store <- string:// cima/editor.js — o EDITOR DE PISTAS da corrida vista de cima (página\n// /corrida, botão \"Editor de p...",
+              "internal:source <- code:system / Script / http://127.0.0.1:64970/C/editor.js",
+              "internal:script <- code:system / SharedFunctionInfo",
+              "hidden:[1] <- code:(constant pool)",
+              "hidden:[2] <- code:system / BytecodeArray",
+              "hidden:[0] <- code:system / BytecodeWrapper"
+            ]
+          },
+          {
+            "no": "array:",
+            "selfMB": 0.44,
+            "caminho": [
+              "internal:table <- object:Map",
+              "property:grade <- object:Object",
+              "property:preparo <- object:Object",
+              "internal:3 / part of key (Object @7424907) -> value (Object @7260173) pair in WeakMap (table @3459361) <- array:",
+              "internal:table <- object:WeakMap",
+              "context:dadosDasPistas <- object:system / Context / scope @311075",
+              "internal:previous <- object:system / Context / scope @311059"
+            ]
+          }
+        ],
+        "resumoRetentores": {
+          "blocos": {
+            "ocorrencias": 9,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 5.32,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "zonas": {
+            "ocorrencias": 12,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pisos": {
+            "ocorrencias": 11,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.78,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.78,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.78,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.78,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "camadasDoEditor": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "closure:",
+                "subMB": 2.61,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "ultimoDesenho": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Object",
+                "subMB": 3.65,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "analise": {
+            "ocorrencias": 4,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 3.86,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Object",
+                "subMB": 3.7,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / AccessorPair",
+                "subMB": 2.93,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "caminhosGuardados": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:WeakMap",
+                "subMB": 4.87,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "voosAnteriores": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Map",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "refeitos": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "historico": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "montagemCompleta": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @465537",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              }
+            ]
+          },
+          "pista": {
+            "ocorrencias": 5,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 4.08,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 3.93,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 3.78,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              }
+            ]
+          },
+          "RAPIER": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:Object",
+                "subMB": 15.93,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "teste": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:Object",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "caixasDoChao": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "object:WeakMap",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "camadasDoTeste": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @489555",
+                "alvo": "closure:",
+                "subMB": 2.7,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "grade": {
+            "ocorrencias": 10,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 2.27,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.64,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDosPisos": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 2.28,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.53,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDosTurbos": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:null",
+                "subMB": 0,
+                "subNos": 43,
+                "truncado": false
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "celulas": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 11.03,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Object",
+                "subMB": 9.92,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "gradeDasParedes": {
+            "ocorrencias": 3,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.81,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Map",
+                "subMB": 1.64,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:system / Hole",
+                "subMB": 0,
+                "subNos": 30,
+                "truncado": false
+              }
+            ]
+          },
+          "paredes": {
+            "ocorrencias": 11,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "native:Path2D",
+                "subMB": 4.77,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "native:Path2D",
+                "subMB": 4.77,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.5,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.46,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "dadosDasPistas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @311075",
+                "alvo": "object:WeakMap",
+                "subMB": 4.85,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "CHOQUE_GRADE": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @311075",
+                "alvo": "object:Map",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "cache": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Request",
+                "alvo": "native:system / AccessorPair",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @490547",
+                "alvo": "object:Map",
+                "subMB": 3.68,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "pecasGuardadas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @490547",
+                "alvo": "object:WeakMap",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_CENARIO": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_TEMA": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.81,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "TEXTURAS_DO_PISO": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.72,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "MINIATURAS": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @456955",
+                "alvo": "object:Map",
+                "subMB": 4.71,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "telas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:Map",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "previas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:Map",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "padroes": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:WeakMap",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "escuras": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492227",
+                "alvo": "object:WeakMap",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "ordensCurtas": {
+            "ocorrencias": 1,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @492665",
+                "alvo": "object:WeakMap",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "bolinhas": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:Object",
+                "alvo": "object:Array",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "feita": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.53,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.48,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          },
+          "vista": {
+            "ocorrencias": 2,
+            "top": [
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 4.45,
+                "subNos": 50000,
+                "truncado": true
+              },
+              {
+                "dono": "object:system / Context / scope @1352003",
+                "alvo": "object:Object",
+                "subMB": 3.66,
+                "subNos": 50000,
+                "truncado": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "porPista": {
+    "cima1": [
+      {
+        "ciclo": 5,
+        "heap": 9.28,
+        "cv": 73,
+        "cvMB": 29.45,
+        "ouv": 139,
+        "dom": 840
+      },
+      {
+        "ciclo": 25,
+        "heap": 9.8,
+        "cv": 113,
+        "cvMB": 31.44,
+        "ouv": 139,
+        "dom": 880
+      },
+      {
+        "ciclo": 45,
+        "heap": 34.55,
+        "cv": 113,
+        "cvMB": 31.44,
+        "ouv": 139,
+        "dom": 880
+      },
+      {
+        "ciclo": 65,
+        "heap": 34.7,
+        "cv": 113,
+        "cvMB": 31.44,
+        "ouv": 139,
+        "dom": 880
+      },
+      {
+        "ciclo": 85,
+        "heap": 33.28,
+        "cv": 113,
+        "cvMB": 31.44,
+        "ouv": 139,
+        "dom": 886
+      },
+      {
+        "ciclo": 105,
+        "heap": 33.34,
+        "cv": 113,
+        "cvMB": 31.44,
+        "ouv": 139,
+        "dom": 880
+      }
+    ],
+    "tudo-caro": [
+      {
+        "ciclo": 10,
+        "heap": 33.52,
+        "cv": 105,
+        "cvMB": 31.23,
+        "ouv": 148,
+        "dom": 909
+      },
+      {
+        "ciclo": 30,
+        "heap": 58.32,
+        "cv": 113,
+        "cvMB": 31.62,
+        "ouv": 145,
+        "dom": 900
+      },
+      {
+        "ciclo": 50,
+        "heap": 58.47,
+        "cv": 113,
+        "cvMB": 31.62,
+        "ouv": 154,
+        "dom": 951
+      },
+      {
+        "ciclo": 70,
+        "heap": 57.22,
+        "cv": 113,
+        "cvMB": 31.62,
+        "ouv": 142,
+        "dom": 883
+      },
+      {
+        "ciclo": 90,
+        "heap": 57.21,
+        "cv": 113,
+        "cvMB": 31.62,
+        "ouv": 151,
+        "dom": 934
+      },
+      {
+        "ciclo": 110,
+        "heap": 57.28,
+        "cv": 113,
+        "cvMB": 31.62,
+        "ouv": 151,
+        "dom": 934
+      }
+    ],
+    "canhoes-198": [
+      {
+        "ciclo": 15,
+        "heap": 15.62,
+        "cv": 113,
+        "cvMB": 31.63,
+        "ouv": 145,
+        "dom": 929
+      },
+      {
+        "ciclo": 35,
+        "heap": 40.39,
+        "cv": 113,
+        "cvMB": 31.62,
+        "ouv": 145,
+        "dom": 927
+      },
+      {
+        "ciclo": 55,
+        "heap": 40.98,
+        "cv": 113,
+        "cvMB": 31.62,
+        "ouv": 145,
+        "dom": 929
+      },
+      {
+        "ciclo": 75,
+        "heap": 39.59,
+        "cv": 113,
+        "cvMB": 31.62,
+        "ouv": 145,
+        "dom": 927
+      },
+      {
+        "ciclo": 95,
+        "heap": 39.48,
+        "cv": 113,
+        "cvMB": 31.62,
+        "ouv": 145,
+        "dom": 929
+      },
+      {
+        "ciclo": 115,
+        "heap": 39.69,
+        "cv": 113,
+        "cvMB": 31.62,
+        "ouv": 145,
+        "dom": 927
+      }
+    ],
+    "longa": [
+      {
+        "ciclo": 20,
+        "heap": 32.14,
+        "cv": 113,
+        "cvMB": 31.44,
+        "ouv": 148,
+        "dom": 941
+      },
+      {
+        "ciclo": 40,
+        "heap": 56.84,
+        "cv": 113,
+        "cvMB": 31.44,
+        "ouv": 148,
+        "dom": 935
+      },
+      {
+        "ciclo": 60,
+        "heap": 57,
+        "cv": 113,
+        "cvMB": 31.44,
+        "ouv": 148,
+        "dom": 941
+      },
+      {
+        "ciclo": 80,
+        "heap": 55.59,
+        "cv": 113,
+        "cvMB": 31.44,
+        "ouv": 148,
+        "dom": 941
+      },
+      {
+        "ciclo": 100,
+        "heap": 55.63,
+        "cv": 113,
+        "cvMB": 31.44,
+        "ouv": 148,
+        "dom": 941
+      },
+      {
+        "ciclo": 120,
+        "heap": 55.71,
+        "cv": 113,
+        "cvMB": 31.44,
+        "ouv": 148,
+        "dom": 941
+      }
+    ]
+  },
+  "erros": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "unhandledRejections": [],
+    "httpFalhas": []
+  },
+  "semErros": true
+}

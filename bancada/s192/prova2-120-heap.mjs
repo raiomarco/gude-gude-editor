@@ -133,7 +133,8 @@ function analisarSnapshot(snapJson) {
   const nomeNo = (i) => {
     const b = i * nStride;
     const t = nodeTypes[nodes[b + nfType]];
-    const nm = strings[nodes[b + nfName]] || "";
+    let nm = strings[nodes[b + nfName]] || "";
+    if (nm.length > 120) nm = nm.slice(0, 120) + "...";
     return `${t}:${nm}`;
   };
   const rotuloAresta = (k) => {
