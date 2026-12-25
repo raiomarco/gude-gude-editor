@@ -1,0 +1,31 @@
+2026-12-25T13:15:04.5963831-03:00 INÍCIO lote placa4x, 30 unidades, teto 13:59
+2026-12-25T13:18:00.8696628-03:00 DESCARTADO placa-4x-VIA-cima1-b01: CPU de terceiros na tomada 6: 25.24%
+2026-12-25T13:18:30.5361262-03:00 OK placa-4x-VIA-cima1-b01 em 29.6 s; terceiros: 22,09, 22,7, 24,86, 21,56, 19,94, 22,35%
+2026-12-25T13:18:57.6175733-03:00 OK placa-4x-VIA-cima1-b02 em 27.1 s; terceiros: 18,19, 18,81, 20,45, 19,6, 19,31, 20,02%
+2026-12-25T13:19:24.7793826-03:00 DESCARTADO placa-4x-VIA-cima1-b03: CPU de terceiros na tomada 1: 27.96%
+2026-12-25T13:19:51.9804930-03:00 DESCARTADO placa-4x-VIA-cima1-b03: CPU de terceiros na tomada 4: 28.08%
+2026-12-25T13:20:22.0251219-03:00 DESCARTADO placa-4x-VIA-cima1-b03: CPU de terceiros na tomada 5: 28.03%
+2026-12-25T13:26:33.3040275-03:00 DESCARTADO placa-4x-VIA-cima1-b04: CPU de terceiros na tomada 2: 35.67%
+2026-12-25T13:27:02.8887593-03:00 DESCARTADO placa-4x-VIA-cima1-b04: CPU de terceiros na tomada 1: 25.51%
+2026-12-25T13:27:29.6679857-03:00 DESCARTADO placa-4x-VIA-cima1-b04: CPU de terceiros na tomada 1: 25.58%
+2026-12-25T13:27:58.7588987-03:00 DESCARTADO placa-4x-VIA-cima1-b05: CPU de terceiros na tomada 2: 25.92%
+2026-12-25T13:28:27.0867059-03:00 DESCARTADO placa-4x-VIA-cima1-b05: CPU de terceiros na tomada 3: 26.43%
+2026-12-25T13:28:52.8869553-03:00 DESCARTADO placa-4x-VIA-cima1-b05: CPU de terceiros na tomada 1: 25.21%
+2026-12-25T13:29:38.6944451-03:00 DESCARTADO placa-4x-VIA-cima1-b06: CPU de terceiros na tomada 3: 26.44%
+2026-12-25T13:30:17.5849398-03:00 DESCARTADO placa-4x-VIA-cima1-b06: CPU de terceiros na tomada 1: 30.63%
+2026-12-25T13:31:05.8547789-03:00 DESCARTADO placa-4x-VIA-cima1-b06: CPU de terceiros na tomada 6: 29.03%
+2026-12-25T13:31:32.8050544-03:00 OK placa-4x-VC-cima1-b01 em 26.6 s; terceiros: 18,97, 18,33, 18,56, 18,63%
+2026-12-25T13:33:53.6287346-03:00 OK placa-4x-VC-tudo-caro-b01 em 140.5 s; terceiros: 19,94, 20,81, 22,43, 21,85%
+2026-12-25T13:34:21.4233699-03:00 DESCARTADO placa-4x-VC-cima1-b02: CPU de terceiros na tomada 3: 30.57%
+2026-12-25T13:36:51.9708275-03:00 DESCARTADO placa-4x-VC-cima1-b02: CPU de terceiros na tomada 1: 25.7%
+2026-12-25T13:38:30.4495656-03:00 OK placa-4x-VC-cima1-b02 em 98.4 s; terceiros: 18,56, 23,48, 22,56, 24,85%
+2026-12-25T13:41:19.4129025-03:00 DESCARTADO placa-4x-VC-tudo-caro-b02: CPU de terceiros na tomada 3: 25.06%
+2026-12-25T13:44:36.4342952-03:00 DESCARTADO placa-4x-VC-tudo-caro-b02: CPU de terceiros na tomada 1: 28.8%
+2026-12-25T13:47:05.2665859-03:00 OK placa-4x-VC-tudo-caro-b02 em 148.8 s; terceiros: 14,29, 12,74, 14,32, 10,49%
+2026-12-25T13:47:28.2634840-03:00 OK placa-4x-VC-cima1-b03 em 23 s; terceiros: 17,15, 12,57, 12,64, 10,72%
+2026-12-25T13:49:43.0333297-03:00 DESCARTADO placa-4x-VC-tudo-caro-b03: CPU de terceiros na tomada 2: 25.96%
+2026-12-25T13:56:49.1479007-03:00 DESCARTADO placa-4x-VC-tudo-caro-b03: CPU de terceiros na tomada 1: 28.02%
+2026-12-25T13:58:54.3757967-03:00 OK placa-4x-VC-tudo-caro-b03 em 125.2 s; terceiros: 10,05, 8,74, 9,63, 12%
+2026-12-25T13:59:15.9592885-03:00 OK placa-4x-VC-cima1-b04 em 21.6 s; terceiros: 13,69, 12,29, 12,66, 15,98%
+2026-12-25T13:59:52.6814668-03:00 DESCARTADO placa-4x-VC-tudo-caro-b04: LIMITE
+removido
