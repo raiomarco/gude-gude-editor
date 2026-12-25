@@ -1,7 +1,7 @@
 {
   "lote": "ciclos",
   "abortado": false,
-  "duracaoSeg": 328.8,
+  "duracaoSeg": 423.6,
   "totalTarefas": 66,
   "ok": true,
   "grupos": [
@@ -17,6 +17,8 @@
         "corridas": 197,
         "passos": 82740,
         "passosParcial": 0,
+        "passosDuas": 27300,
+        "passosDuasParcial": 0,
         "voos": 1760,
         "tubos": 127,
         "quedasDeBloco": 76,
@@ -26,7 +28,7 @@
         "celulasDeBolinha": 4764750,
         "celulasDeBolinhaProntas": 4472884,
         "confirmadas": 0,
-        "comparacoes": 82740
+        "comparacoes": 110040
       },
       "ok": true
     },
@@ -41,7 +43,9 @@
       "contas": {
         "corridas": 197,
         "passos": 82740,
-        "passosParcial": 38790,
+        "passosParcial": 45892,
+        "passosDuas": 27300,
+        "passosDuasParcial": 11448,
         "voos": 1820,
         "tubos": 125,
         "quedasDeBloco": 65,
@@ -49,9 +53,9 @@
         "recomecosComGradeParcial": 42,
         "celulasConferidas": 4604000,
         "celulasDeBolinha": 4923988,
-        "celulasDeBolinhaProntas": 4586101,
+        "celulasDeBolinhaProntas": 4579206,
         "confirmadas": 168600,
-        "comparacoes": 82740
+        "comparacoes": 110040
       },
       "ok": true
     },
@@ -66,7 +70,9 @@
       "contas": {
         "corridas": 197,
         "passos": 82740,
-        "passosParcial": 65355,
+        "passosParcial": 49755,
+        "passosDuas": 27300,
+        "passosDuasParcial": 11700,
         "voos": 1760,
         "tubos": 127,
         "quedasDeBloco": 76,
@@ -74,9 +80,9 @@
         "recomecosComGradeParcial": 66,
         "celulasConferidas": 4520000,
         "celulasDeBolinha": 4764750,
-        "celulasDeBolinhaProntas": 4435143,
+        "celulasDeBolinhaProntas": 4424041,
         "confirmadas": 206321,
-        "comparacoes": 82740
+        "comparacoes": 110040
       },
       "ok": true
     }

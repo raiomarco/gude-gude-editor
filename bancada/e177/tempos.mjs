@@ -1,6 +1,6 @@
 // Tempos em Node só para dimensionamento da E177 (a medida que decide é da liderança, no Chrome).
-// 1. Tempo de criarMundo (síncrono vs adiado) e de completarCelulas() inteira.
-// 2. Custo por passo (1.200 passos: até 3 s e de 3 a 20 s) com grade cheia, meia e vazia (com e sem confirmação sob demanda) + A/A.
+// 1. Tempo de criarMundo (base 1ef7ecd0, final síncrona e final adiada) e de completarCelulas() inteira.
+// 2. Custo por passo (1.200 passos: até 3 s e de 3 a 20 s) comparando base 1ef7ecd0, final cheia, meia, vazia, E1 (só folga) e cheia2 (A/A).
 // uso: node tempos.mjs <T> <saida-json>
 import os from "node:os";
 import { writeFileSync as gravar } from "node:fs";
@@ -9,8 +9,9 @@ os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL);
 
 const [T, outJson] = process.argv.slice(2);
 const imp = (d, f) => import(pathToFileURL(`${T}/${d}/${f}`).href);
-const [FM, FE1, B, { default: R }, { montarPistaDaBancada }] = await Promise.all([
-  imp("M", "fisica.js"), imp("E1", "fisica.js"), imp("M", "blocos.js"), imp("M", "rapier2d-compat-0.14.0.es.js"), imp("ref", "bancada/pista.mjs")
+const [FB, FM, FE1, B, { default: R }, { montarPistaDaBancada }] = await Promise.all([
+  imp("B", "fisica.js"), imp("M", "fisica.js"), imp("E1", "fisica.js"),
+  imp("M", "blocos.js"), imp("M", "rapier2d-compat-0.14.0.es.js"), imp("ref", "bancada/pista.mjs"),
 ]);
 await R.init();
 
@@ -21,11 +22,17 @@ const r1 = (x) => +x.toFixed(1);
 // Parte 1: tempo de montagem e preenchimento (5 tomadas por pista)
 const montagem = [];
 for (const pista of ["tudo-caro", "cima4", "longa", "roletas", "diagonal-602", "cima1"]) {
-  const syncs = [], adiados = [], encher = [], rapier = [];
+  const bases = [], syncs = [], adiados = [], encher = [], rapier = [];
   let linhasTotal = 0, celulasTotal = 0, blocosTotal = 0;
   for (let t = 0; t < 5; t++) {
-    const p1 = montarPistaDaBancada(B, pista);
+    const pB = montarPistaDaBancada(B, pista);
     let t0 = performance.now();
+    const sB = FB.criarMundo(R, pB);
+    bases.push(performance.now() - t0);
+    FB.liberar(sB);
+
+    const p1 = montarPistaDaBancada(B, pista);
+    t0 = performance.now();
     const s1 = FM.criarMundo(R, p1, { adiarCelulas: false });
     syncs.push(performance.now() - t0);
     celulasTotal = s1.celulas.valores.length;
@@ -53,6 +60,7 @@ for (const pista of ["tudo-caro", "cima4", "longa", "roletas", "diagonal-602", "
     blocos: blocosTotal,
     celulas: celulasTotal,
     linhasDeCelulas: linhasTotal,
+    criarBaseBMs: r1(med(bases)),
     criarSyncMs: r1(med(syncs)),
     criarAdiadoMs: r1(med(adiados)),
     encherInteiraMs: r1(med(encher)),
@@ -61,7 +69,7 @@ for (const pista of ["tudo-caro", "cima4", "longa", "roletas", "diagonal-602", "
   });
 }
 
-// Parte 2: custo do passo (cheia, meia, vazia-M, vazia-sem-conf, meia-sem-conf, cheia2 A/A)
+// Parte 2: custo do passo (base-B, cheia-M, meia-M, vazia-M, meia-E1, vazia-E1, cheia-M2 A/A)
 const CHECKPOINT = { "tudo-caro": [9450.716, -5620], cima4: [-1969.207, 15490.766] };
 const linhasPorPista = Object.fromEntries(montagem.map((m) => [m.pista, m.linhasDeCelulas]));
 const passos = [];
@@ -75,7 +83,7 @@ const configs = [
   ["cima4", 30, 5],
 ];
 
-const nomes = ["cheia", "meia-M", "vazia-M", "meia-E1", "vazia-E1", "cheia2"];
+const nomes = ["base-B", "cheia-M", "meia-M", "vazia-M", "meia-E1", "vazia-E1", "cheia-M2"];
 for (const [pista, quantas, tomadas] of configs) {
   const metade = Math.floor(linhasPorPista[pista] / 2);
   const corte = 180, total = 1200;
@@ -84,7 +92,8 @@ for (const [pista, quantas, tomadas] of configs) {
     const mk = (mod, adiar, preencherMetade) => {
       const p = montarPistaDaBancada(B, pista);
       const lugares = quantas === 30 ? mod.lugaresNoCheckpoint(p, CHECKPOINT[pista], 30) : null;
-      const sim = mod.criarSimulacao(R, p, { quantas, semente: 123456789, lugares, adiarCelulas: adiar });
+      const op = adiar === null ? { quantas, semente: 123456789, lugares } : { quantas, semente: 123456789, lugares, adiarCelulas: adiar };
+      const sim = mod.criarSimulacao(R, p, op);
       if (preencherMetade && sim.completarCelulas) {
         let f = metade;
         sim.completarCelulas(() => --f <= 0);
@@ -93,6 +102,7 @@ for (const [pista, quantas, tomadas] of configs) {
       return { mod, sim };
     };
     const arms = [
+      mk(FB, null, false),
       mk(FM, false, false),
       mk(FM, true, true),
       mk(FM, true, false),
@@ -111,8 +121,8 @@ for (const [pista, quantas, tomadas] of configs) {
     }
     const sigs = arms.map((a) => a.mod.assinatura(a.sim));
     if (new Set(sigs).size !== 1) throw new Error(`FÍSICA DIFERENTE em ${pista}/${quantas}: ${sigs.join(" ")}`);
-    const confVazia = arms[2].sim.celulas.feitas.reduce((a, b) => a + b, 0);
-    const confMeia = arms[1].sim.celulas.feitas.reduce((a, b) => a + b, 0);
+    const confVazia = arms[3].sim.celulas.feitas.reduce((a, b) => a + b, 0);
+    const confMeia = arms[2].sim.celulas.feitas.reduce((a, b) => a + b, 0);
     leituras.push({
       ate3: Object.fromEntries(nomes.map((n, i) => [n, soma[i][0] / corte])),
       depois: Object.fromEntries(nomes.map((n, i) => [n, soma[i][1] / (total - corte)])),

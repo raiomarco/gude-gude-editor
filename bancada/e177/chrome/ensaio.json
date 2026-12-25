@@ -1,0 +1,5 @@
+{"lote":"ensaio","desc":"funcionamento (1 tomada de cada braço)","minutos":4,"unidades":[
+{"nome":"ensaio-abertura","tipo":"tempo","roteiro":"tempo.mjs","tomadas":5,"args":["abertura","ensaio","VBNIA","cima4","placa","4","200","3"]},
+{"nome":"ensaio-corrida","tipo":"tempo","roteiro":"tempo.mjs","tomadas":5,"args":["corrida","ensaio","VBNIA","tudo-caro","placa","4","1000","10"]},
+{"nome":"ensaio-fisica-torta","tipo":"fisica","roteiro":"tempo.mjs","tomadas":2,"args":["corrida","fisica","BX","tudo-caro","placa","1","1000","5"]}
+]}

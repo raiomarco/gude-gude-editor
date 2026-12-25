@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-25T06:05:04.414Z",
+  "data": "2026-12-25T06:37:39.210Z",
   "node": "v26.12.1",
   "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor          ",
   "montagem": [
@@ -8,66 +8,72 @@
       "blocos": 18686,
       "celulas": 1195904,
       "linhasDeCelulas": 1720,
-      "criarSyncMs": 127.7,
-      "criarAdiadoMs": 38.9,
-      "encherInteiraMs": 83.8,
-      "rapierReusoMs": 21.9,
-      "usPorLinha": 48.7
+      "criarBaseBMs": 199.2,
+      "criarSyncMs": 164.9,
+      "criarAdiadoMs": 46.2,
+      "encherInteiraMs": 104.7,
+      "rapierReusoMs": 27.6,
+      "usPorLinha": 60.9
     },
     {
       "pista": "cima4",
       "blocos": 26777,
       "celulas": 1713728,
       "linhasDeCelulas": 3472,
-      "criarSyncMs": 118.1,
-      "criarAdiadoMs": 33.9,
-      "encherInteiraMs": 84.5,
-      "rapierReusoMs": 13.9,
-      "usPorLinha": 24.3
+      "criarBaseBMs": 176.4,
+      "criarSyncMs": 167.5,
+      "criarAdiadoMs": 42.4,
+      "encherInteiraMs": 114.3,
+      "rapierReusoMs": 19.9,
+      "usPorLinha": 32.9
     },
     {
       "pista": "longa",
       "blocos": 18844,
       "celulas": 1206016,
       "linhasDeCelulas": 1784,
-      "criarSyncMs": 188.5,
-      "criarAdiadoMs": 35.5,
-      "encherInteiraMs": 139.3,
-      "rapierReusoMs": 16.9,
-      "usPorLinha": 78.1
+      "criarBaseBMs": 208.2,
+      "criarSyncMs": 182.4,
+      "criarAdiadoMs": 43.2,
+      "encherInteiraMs": 156.3,
+      "rapierReusoMs": 17.5,
+      "usPorLinha": 87.6
     },
     {
       "pista": "roletas",
       "blocos": 27714,
       "celulas": 1773696,
       "linhasDeCelulas": 1656,
-      "criarSyncMs": 131.8,
-      "criarAdiadoMs": 58.8,
-      "encherInteiraMs": 92.2,
-      "rapierReusoMs": 26.6,
-      "usPorLinha": 55.7
+      "criarBaseBMs": 168.8,
+      "criarSyncMs": 155.5,
+      "criarAdiadoMs": 56.8,
+      "encherInteiraMs": 106.4,
+      "rapierReusoMs": 29.4,
+      "usPorLinha": 64.3
     },
     {
       "pista": "diagonal-602",
       "blocos": 28887,
       "celulas": 1848768,
       "linhasDeCelulas": 18128,
-      "criarSyncMs": 141.6,
-      "criarAdiadoMs": 38.7,
-      "encherInteiraMs": 113.5,
-      "rapierReusoMs": 4.3,
-      "usPorLinha": 6.3
+      "criarBaseBMs": 184.3,
+      "criarSyncMs": 134,
+      "criarAdiadoMs": 34.8,
+      "encherInteiraMs": 108.6,
+      "rapierReusoMs": 4.6,
+      "usPorLinha": 6
     },
     {
       "pista": "cima1",
       "blocos": 588,
       "celulas": 37632,
       "linhasDeCelulas": 368,
-      "criarSyncMs": 2.9,
-      "criarAdiadoMs": 0.7,
-      "encherInteiraMs": 1.8,
-      "rapierReusoMs": 0.3,
-      "usPorLinha": 4.8
+      "criarBaseBMs": 4.6,
+      "criarSyncMs": 3.8,
+      "criarAdiadoMs": 1.1,
+      "encherInteiraMs": 2.6,
+      "rapierReusoMs": 0.4,
+      "usPorLinha": 7.1
     }
   ],
   "passos": [
@@ -79,28 +85,31 @@
       "confirmadasVaziaM": 9572,
       "confirmadasMeiaM": 295,
       "ate3Ms": {
-        "cheia": 2.487,
-        "meia-M": 2.529,
-        "vazia-M": 2.551,
-        "meia-E1": 2.486,
-        "vazia-E1": 2.664,
-        "cheia2": 2.51
+        "base-B": 2.451,
+        "cheia-M": 2.532,
+        "meia-M": 2.511,
+        "vazia-M": 2.528,
+        "meia-E1": 2.521,
+        "vazia-E1": 2.714,
+        "cheia-M2": 2.519
       },
       "depoisMs": {
-        "cheia": 4.527,
-        "meia-M": 4.518,
-        "vazia-M": 4.541,
-        "meia-E1": 4.472,
-        "vazia-E1": 4.724,
-        "cheia2": 4.514
+        "base-B": 4.728,
+        "cheia-M": 4.755,
+        "meia-M": 4.835,
+        "vazia-M": 4.795,
+        "meia-E1": 4.722,
+        "vazia-E1": 4.928,
+        "cheia-M2": 4.748
       },
       "total1200Ms": {
-        "cheia": 5005.7,
-        "meia-M": 4979.2,
-        "vazia-M": 5015,
-        "meia-E1": 4932.7,
-        "vazia-E1": 5204,
-        "cheia2": 4967.9
+        "base-B": 5303.3,
+        "cheia-M": 5337.4,
+        "meia-M": 5388.7,
+        "vazia-M": 5383.1,
+        "meia-E1": 5302.5,
+        "vazia-E1": 5538.9,
+        "cheia-M2": 5324
       }
     },
     {
@@ -111,28 +120,31 @@
       "confirmadasVaziaM": 13036,
       "confirmadasMeiaM": 301,
       "ate3Ms": {
-        "cheia": 2.711,
-        "meia-M": 2.791,
-        "vazia-M": 2.77,
-        "meia-E1": 2.698,
-        "vazia-E1": 2.932,
-        "cheia2": 2.699
+        "base-B": 2.32,
+        "cheia-M": 2.374,
+        "meia-M": 2.35,
+        "vazia-M": 2.413,
+        "meia-E1": 2.298,
+        "vazia-E1": 2.604,
+        "cheia-M2": 2.357
       },
       "depoisMs": {
-        "cheia": 4.081,
-        "meia-M": 4.094,
-        "vazia-M": 4.189,
-        "meia-E1": 4.003,
-        "vazia-E1": 4.399,
-        "cheia2": 4.006
+        "base-B": 3.611,
+        "cheia-M": 3.663,
+        "meia-M": 3.684,
+        "vazia-M": 3.683,
+        "meia-E1": 3.632,
+        "vazia-E1": 3.884,
+        "cheia-M2": 3.69
       },
       "total1200Ms": {
-        "cheia": 4650.8,
-        "meia-M": 4754.7,
-        "vazia-M": 4771.4,
-        "meia-E1": 4713.9,
-        "vazia-E1": 5030.8,
-        "cheia2": 4572.4
+        "base-B": 4090.7,
+        "cheia-M": 4146.2,
+        "meia-M": 4197.4,
+        "vazia-M": 4199.8,
+        "meia-E1": 4135.9,
+        "vazia-E1": 4439.5,
+        "cheia-M2": 4169.8
       }
     },
     {
@@ -143,28 +155,31 @@
       "confirmadasVaziaM": 8025,
       "confirmadasMeiaM": 185,
       "ate3Ms": {
-        "cheia": 0.601,
-        "meia-M": 0.603,
-        "vazia-M": 0.632,
-        "meia-E1": 0.602,
-        "vazia-E1": 0.659,
-        "cheia2": 0.623
+        "base-B": 0.597,
+        "cheia-M": 0.585,
+        "meia-M": 0.587,
+        "vazia-M": 0.599,
+        "meia-E1": 0.579,
+        "vazia-E1": 0.611,
+        "cheia-M2": 0.593
       },
       "depoisMs": {
-        "cheia": 0.862,
-        "meia-M": 0.849,
-        "vazia-M": 0.865,
-        "meia-E1": 0.863,
-        "vazia-E1": 0.917,
-        "cheia2": 0.873
+        "base-B": 0.908,
+        "cheia-M": 0.916,
+        "meia-M": 0.916,
+        "vazia-M": 0.907,
+        "meia-E1": 0.91,
+        "vazia-E1": 0.981,
+        "cheia-M2": 0.918
       },
       "total1200Ms": {
-        "cheia": 988.6,
-        "meia-M": 976,
-        "vazia-M": 996.2,
-        "meia-E1": 988.9,
-        "vazia-E1": 1058.1,
-        "cheia2": 1002.1
+        "base-B": 1031.7,
+        "cheia-M": 1035.5,
+        "meia-M": 1040.4,
+        "vazia-M": 1030.6,
+        "meia-E1": 1032.2,
+        "vazia-E1": 1110,
+        "cheia-M2": 1038.6
       }
     },
     {
@@ -175,28 +190,31 @@
       "confirmadasVaziaM": 11140,
       "confirmadasMeiaM": 159,
       "ate3Ms": {
-        "cheia": 0.493,
-        "meia-M": 0.483,
-        "vazia-M": 0.518,
-        "meia-E1": 0.53,
-        "vazia-E1": 0.565,
-        "cheia2": 0.493
+        "base-B": 0.468,
+        "cheia-M": 0.466,
+        "meia-M": 0.451,
+        "vazia-M": 0.497,
+        "meia-E1": 0.476,
+        "vazia-E1": 0.532,
+        "cheia-M2": 0.459
       },
       "depoisMs": {
-        "cheia": 0.641,
-        "meia-M": 0.644,
-        "vazia-M": 0.655,
-        "meia-E1": 0.644,
-        "vazia-E1": 0.717,
-        "cheia2": 0.647
+        "base-B": 0.632,
+        "cheia-M": 0.613,
+        "meia-M": 0.604,
+        "vazia-M": 0.637,
+        "meia-E1": 0.628,
+        "vazia-E1": 0.687,
+        "cheia-M2": 0.635
       },
       "total1200Ms": {
-        "cheia": 739.2,
-        "meia-M": 732.9,
-        "vazia-M": 761.1,
-        "meia-E1": 752.9,
-        "vazia-E1": 840.1,
-        "cheia2": 739.1
+        "base-B": 724.8,
+        "cheia-M": 707.1,
+        "meia-M": 697.7,
+        "vazia-M": 739.3,
+        "meia-E1": 726.5,
+        "vazia-E1": 806,
+        "cheia-M2": 739.4
       }
     },
     {
@@ -207,28 +225,31 @@
       "confirmadasVaziaM": 2893,
       "confirmadasMeiaM": 119,
       "ate3Ms": {
-        "cheia": 0.206,
-        "meia-M": 0.205,
-        "vazia-M": 0.202,
-        "meia-E1": 0.224,
-        "vazia-E1": 0.244,
-        "cheia2": 0.199
+        "base-B": 0.216,
+        "cheia-M": 0.211,
+        "meia-M": 0.198,
+        "vazia-M": 0.208,
+        "meia-E1": 0.229,
+        "vazia-E1": 0.239,
+        "cheia-M2": 0.199
       },
       "depoisMs": {
-        "cheia": 0.214,
-        "meia-M": 0.216,
-        "vazia-M": 0.226,
-        "meia-E1": 0.23,
-        "vazia-E1": 0.251,
-        "cheia2": 0.216
+        "base-B": 0.234,
+        "cheia-M": 0.226,
+        "meia-M": 0.227,
+        "vazia-M": 0.237,
+        "meia-E1": 0.245,
+        "vazia-E1": 0.265,
+        "cheia-M2": 0.231
       },
       "total1200Ms": {
-        "cheia": 265.3,
-        "meia-M": 253,
-        "vazia-M": 265.9,
-        "meia-E1": 269.8,
-        "vazia-E1": 295.4,
-        "cheia2": 255.8
+        "base-B": 277.9,
+        "cheia-M": 270.8,
+        "meia-M": 268.4,
+        "vazia-M": 278.8,
+        "meia-E1": 291.1,
+        "vazia-E1": 314.5,
+        "cheia-M2": 272.9
       }
     },
     {
@@ -239,28 +260,31 @@
       "confirmadasVaziaM": 3074,
       "confirmadasMeiaM": 245,
       "ate3Ms": {
-        "cheia": 0.149,
-        "meia-M": 0.154,
-        "vazia-M": 0.155,
-        "meia-E1": 0.164,
-        "vazia-E1": 0.18,
-        "cheia2": 0.154
+        "base-B": 0.157,
+        "cheia-M": 0.168,
+        "meia-M": 0.152,
+        "vazia-M": 0.159,
+        "meia-E1": 0.178,
+        "vazia-E1": 0.171,
+        "cheia-M2": 0.153
       },
       "depoisMs": {
-        "cheia": 0.227,
-        "meia-M": 0.23,
-        "vazia-M": 0.236,
-        "meia-E1": 0.241,
-        "vazia-E1": 0.254,
-        "cheia2": 0.229
+        "base-B": 0.242,
+        "cheia-M": 0.231,
+        "meia-M": 0.231,
+        "vazia-M": 0.244,
+        "meia-E1": 0.248,
+        "vazia-E1": 0.257,
+        "cheia-M2": 0.23
       },
       "total1200Ms": {
-        "cheia": 262.2,
-        "meia-M": 260.5,
-        "vazia-M": 265.7,
-        "meia-E1": 272,
-        "vazia-E1": 289.9,
-        "cheia2": 262.8
+        "base-B": 276.8,
+        "cheia-M": 268.5,
+        "meia-M": 264.2,
+        "vazia-M": 277.3,
+        "meia-E1": 282.5,
+        "vazia-E1": 292.7,
+        "cheia-M2": 263
       }
     }
   ]

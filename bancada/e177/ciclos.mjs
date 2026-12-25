@@ -1,4 +1,4 @@
-// Ciclos: checkpoint, Recomeçar, troca de simulação, duas simulações simultâneas, queda de blocos e canhões.
+// Ciclos: checkpoint, Recomeçar, troca de simulação, duas simulações simultâneas andando juntas, queda de blocos e canhões.
 // Compara v2.97 com a candidata a CADA passo, bit a bit, nos três modos: cheia, sorteio e nunca.
 // uso: node ciclos.mjs <ref> <base> <candidata> <pista> <semente> [cheia|sorteio|nunca] [passos=420]
 import os from "node:os";
@@ -19,7 +19,14 @@ await RA.init(); await RB.init();
 
 let h = Number(sementeArg) * 7919 + 17;
 const sorte = () => { h = (h + 0x6d2b79f5) >>> 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-const conta = { candidata: path.basename(cand), modo, pista: nome, semente: Number(sementeArg), corridas: 0, passos: 0, passosParcial: 0, voos: 0, tubos: 0, quedasDeBloco: 0, quedasComGradeParcial: 0, recomecosComGradeParcial: 0, celulasConferidas: 0, celulasDeBolinha: 0, celulasDeBolinhaProntas: 0, confirmadas: 0, comparacoes: 0 };
+const conta = {
+  candidata: path.basename(cand), modo, pista: nome, semente: Number(sementeArg),
+  corridas: 0, passos: 0, passosParcial: 0, passosDuas: 0, passosDuasParcial: 0,
+  voos: 0, tubos: 0, quedasDeBloco: 0, quedasComGradeParcial: 0, recomecosComGradeParcial: 0,
+  celulasConferidas: 0, celulasDeBolinha: 0, celulasDeBolinhaProntas: 0, confirmadas: 0, comparacoes: 0,
+};
+// Só conta como parcial enquanto o preparo ainda não terminou (c.feitas != null).
+const parcial = (s) => Boolean(s.celulas?.feitas);
 
 function estado(F, sim) {
   const d = [sim.passos, sim.tempo, sim.quedas.length, sim.chegaram.length, sim.sairam.length, (sim.choques || []).length, (sim.toquesNoPino || []).length, (sim.saltos || []).length];
@@ -75,34 +82,49 @@ for (let r = 0; r < corridas; r++) {
   const ponto = pontos[r % pontos.length], semente = 100000 + Number(sementeArg) * 100 + r, quantas = ponto ? 30 : 200;
   const la = ponto && A.lugaresNoCheckpoint(pa, ponto, 30), lb = ponto && B.lugaresNoCheckpoint(pb, ponto, 30);
   if (ponto && !la.length) continue;
-  const op = (l) => ({ quantas: l ? l.length : quantas, semente, lugares: l || null });
+  const op = (l, sem = semente) => ({ quantas: l ? l.length : quantas, semente: sem, lugares: l || null });
   const sa = A.criarSimulacao(RA, pa, op(la));
   const sb = B.criarSimulacao(RB, pb, { ...op(lb), adiarCelulas: adiarModo && (modo === "nunca" || r !== 4) });
   conta.corridas++;
-  if (r % 3 === 1 && sb.completarCelulas) conta.recomecosComGradeParcial++;
-  const outra = r % 3 === 2 ? B.criarSimulacao(RB, pb, { ...op(lb), adiarCelulas: adiarModo }) : null;
+  if (r % 3 === 1 && parcial(sb)) conta.recomecosComGradeParcial++;
+  // Em r % 3 === 2, duas simulações da mesma pista andam juntas com passo() enquanto a grade está pela metade.
+  const outraA = r % 3 === 2 ? A.criarSimulacao(RA, pa, op(la, semente + 50000)) : null;
+  const outra = r % 3 === 2 ? B.criarSimulacao(RB, pb, { ...op(lb, semente + 50000), adiarCelulas: adiarModo }) : null;
   const chance = [0.004, 0.02, 0.05][r % 3], largarEm = ponto ? 0 : Math.floor(sorte() * 60), corte = r % 3 === 1 ? 60 + Math.floor(sorte() * 200) : -1000;
   if (sorte() < 0.5) fatia(sb);
   for (let k = 0; k < passos; k++) {
-    if (k === largarEm) { A.largar(sa); B.largar(sb); }
+    if (k === largarEm) {
+      A.largar(sa); B.largar(sb);
+      if (outra) { A.largar(outraA); B.largar(outra); }
+    }
     if (sorte() < chance) fatia(outra && sorte() < 0.5 && outra.completarCelulas ? outra : sb);
-    if (outra && k === 50) B.derrubarBlocos(outra, new Set([pb.blocos[0].id]));
+    if (outra && k === 180) {
+      A.derrubarBlocos(outraA, new Set([pa.blocos[0].id]));
+      B.derrubarBlocos(outra, new Set([pb.blocos[0].id]));
+    }
     if (k === corte || k === corte + 40) {
       const vivas = sa.bolinhas.filter((b) => b.viva), b = vivas[Math.floor(sorte() * vivas.length)];
       const id = b && A.blocoEmbaixo(sa, b.x, b.y);
       if (id != null) {
-        conta.quedasDeBloco++; if (sb.completarCelulas) conta.quedasComGradeParcial++;
+        conta.quedasDeBloco++; if (parcial(sb)) conta.quedasComGradeParcial++;
         A.derrubarBlocos(sa, new Set([id])); B.derrubarBlocos(sb, new Set([id]));
       }
     }
-    if (sb.completarCelulas) conta.passosParcial++;
+    const eraParcial = parcial(sb);
+    if (eraParcial) conta.passosParcial++;
     A.passo(sa); B.passo(sb);
     conta.passos++; conta.comparacoes++;
     if (estado(A, sa) !== estado(B, sb)) falhar(`corrida ${r}, passo ${k + 1}`);
+    if (outra) {
+      if (eraParcial && parcial(outra)) conta.passosDuasParcial++;
+      A.passo(outraA); B.passo(outra);
+      conta.passosDuas++; conta.comparacoes++;
+      if (estado(A, outraA) !== estado(B, outra)) falhar(`corrida ${r} (outra), passo ${k + 1}`);
+    }
     for (const b of sa.bolinhas) { if (b.voo && b.voo.inicio === sa.passos) conta.voos++; if (b.tubo && b.tubo.inicio === sa.passos) conta.tubos++; }
     if (!sa.blocosCaidos) { conferirDasBolinhas(sb, sa.celulas); if (k % 60 === 0) conferirParcial(sb, sa.celulas); }
   }
   for (const f of sb.celulas?.feitas || []) conta.confirmadas += f;
-  A.liberar(sa); B.liberar(sb); if (outra) B.liberar(outra);
+  A.liberar(sa); B.liberar(sb); if (outra) { A.liberar(outraA); B.liberar(outra); }
 }
 console.log(JSON.stringify({ ...conta, resultado: "IGUAL" }));
