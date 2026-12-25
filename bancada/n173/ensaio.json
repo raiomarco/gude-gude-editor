@@ -1,0 +1,5 @@
+{"lote":"ensaio","desc":"funcionamento","minutos":4,"unidades":[
+{"nome":"ensaio-roletas","tipo":"tempo","roteiro":"roletas/tempo.mjs","tomadas":4,"args":["1","BN","roletas","placa","4","8"]},
+{"nome":"ensaio-fisica-torta","tipo":"fisica","roteiro":"roletas/tempo.mjs","tomadas":2,"args":["fisica","BX","tudo-caro","placa","1","5"]},
+{"nome":"ensaio-giro","tipo":"tempo","roteiro":"giro/giro.mjs","tomadas":6,"args":["1","VPC","placa","4"]}
+]}
