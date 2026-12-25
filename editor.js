@@ -3358,7 +3358,7 @@ export function desenharParedesDaPista(g, c, paleta, minimo) {
   g.fillStyle = css(paleta.posteTopo);
   g.fill(c.postes);
 }
-const LADO_DA_CAMADA = 2048, ESPERA_DA_CAMADA = 150;
+export const LADO_DA_CAMADA = 2048, ESPERA_DA_CAMADA = 150;
 // (uma "fábrica" de camadas: cada tela tem a sua — o editor e o TESTE 2D do
 // editor público, que importa daqui; 03/12)
 export function fazerCamadas() {

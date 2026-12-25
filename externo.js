@@ -19,7 +19,7 @@
 // junta ele, o editor e o resto numa pasta pronta para o GitHub.
 
 import "./marca.js";   // (TEM de ser o primeiro: liga o modo externo do editor)
-import { abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas, temMudancaSemCodigo } from "./editor.js";
+import { ESPERA_DA_CAMADA, abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas, temMudancaSemCodigo } from "./editor.js";
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
 import { chaveDaMontagem, comNomeETema, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
@@ -225,6 +225,7 @@ function aoTestar(def, aoVoltar, montada) {
     posicionarAvisosDoTeste();
     verPistaToda();
   } catch (e) { mostrarErroDoTeste(e, "preparar a tela"); return null; }
+  camadasDoTeste = fazerCamadasDoTeste();
   recomecar();
   return null;
 }
@@ -467,9 +468,10 @@ $("teste-aviso-fechar").addEventListener("click", esconderAviso3d);
 function conferirCanvasDoTeste() {
   if (!ctx || ctx.isContextLost?.()) throw new Error("o navegador tirou a tela do teste");
 }
+const fazerCamadasDoTeste = () => { const c = fazerCamadas(); let ja = false; return (p, paleta, tema, zoom, dpr, agora, ...r) => { if (!ja) { ja = true; c(p, paleta, tema, zoom, dpr, agora - ESPERA_DA_CAMADA - 1, ...r); } return c(p, paleta, tema, zoom, dpr, agora, ...r); }; };
 tela.addEventListener("contextrestored", () => {
   // (as imagens prontas foram junto; de novo 1 s depois: cada tela volta na sua hora)
-  const refazer = () => { teste.desenho = null; camadasDoTeste = fazerCamadas(); esquecerDesenhosProntos(); };
+  const refazer = () => { teste.desenho = null; camadasDoTeste = fazerCamadasDoTeste(); esquecerDesenhosProntos(); };
   refazer(); setTimeout(refazer, 1000);
   if ($("teste-externo").hidden || !teste.pista || !teste.erro) return;
   if (teste.motor && teste.workerIndisponivel) return;
