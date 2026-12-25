@@ -126,8 +126,9 @@ Chromium 159 sem janela, em software, com a máquina dividida com outras cargas.
 
 - **Física torta:** acusada até o passo 60.
 - **Controle das roletas a 1x (C1), 6 de 6 blocos: APROVADO.** Igual contra igual, 18,11 → 18,13 ms por passo, dentro do ruído nas cinco medidas. Atraso de 4 ms: +3,92 ms, 6 de 6 blocos, PIORA.
+- **Controle das roletas a 4x (C4):** só 1 bloco, com atraso de 6 ms; abre, mede e grava, sem veredito.
 - **Controle do giro (GC), 6 de 6 blocos: APROVADO.** Igual contra igual dentro do ruído nas três medidas; atraso de 400 ms acusado nas três.
-- **Mesma corrida:** nenhuma assinatura diferente em 56 tomadas de B, N, igual e atraso (40 na Tudo Caro, 8 na Roletas, 8 na Maratona, a partir do passo 60, com 1x e 4x misturados). A N usou o caminho novo em todas as dela.
+- **Mesma corrida:** nenhuma assinatura diferente em 62 tomadas de B, N, igual e atraso (46 na Tudo Caro, 8 na Roletas, 8 na Maratona, a partir do passo 60, com 1x e 4x misturados). A N usou o caminho novo em todas as dela.
 - **Giro com V, P e C:** 1 bloco, o mesmo estado do editor nas três versões.
 - **Retomada:** unidade gravada saiu como `PULOU`.
 - **Defeito achado e consertado:** um bloco com poucos passos era gravado como bom, ficava sem a medida que decide, e o controle saía «reprovado». Agora a tomada com menos de 180 passos é erro na hora, e medida faltando é INCOMPLETO.
