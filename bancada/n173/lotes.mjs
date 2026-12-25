@@ -2,7 +2,7 @@
 //                                                node lotes.mjs <lote> [blocos] [de] [filtro]   as unidades, em JSON (para o lote.ps1)
 import { pathToFileURL } from "node:url";
 // Segundos de um bloco = régua + tomadas × (Chrome e montagem + corrida). Origem de cada número no RODAR.md.
-const REGUA = 7, CHROME = 8.3, SEG = { "4": 15, "1": 10 }, TOMADA_DO_GIRO = 13;
+const REGUA = 7, CHROME = 10.5, SEG = { "4": 13, "1": 7 }, TOMADA_DO_GIRO = 20;
 const corrida = (cpu, bracos, pistas, blocos, desc) => ({ desc, blocos, unidade: (b) => pistas.map((p) => ({ nome: `roletas-${bracos}-${p}-${cpu}x-${b}`, tipo: "tempo", roteiro: "roletas/tempo.mjs", args: [String(Number(b)), bracos, p, "placa", cpu, String(SEG[cpu])], tomadas: 2 * bracos.length, seg: Math.ceil(REGUA + 2 * bracos.length * (CHROME + SEG[cpu])) })) });
 const giro = (bracos, blocos, desc) => ({ desc, blocos, unidade: (b) => [{ nome: `giro-${bracos}-4x-${b}`, tipo: "tempo", roteiro: "giro/giro.mjs", args: [String(Number(b)), bracos, "placa", "4"], tomadas: 2 * bracos.length, seg: Math.ceil(REGUA + 2 * bracos.length * TOMADA_DO_GIRO) }] });
 export const LOTES = {   // (na ordem em que rodam)
