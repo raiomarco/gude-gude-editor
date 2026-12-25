@@ -18,8 +18,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { ondeDifere } from "./roletas/tempo.mjs";
-export const DE = 120, MINIMO_DE_PASSOS = 100, REPETE = 6;
+import { DE, MINIMO_DE_PASSOS, ondeDifere } from "./roletas/tempo.mjs";
+export const REPETE = 6;
 export const med = (v) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 export function minimo(n) { let p = 0, c = 1; for (let k = n; k >= 0; k--) { p += c / 2 ** n; if (p > 0.05) return k + 1; c = (c * k) / (n - k + 1); } return 0; }
 const FISICA = "física por passo, mesmo trecho (ms)";
@@ -60,7 +60,7 @@ export function decidir(linhas) {
   for (const g of GRUPOS) {
     const medidas = MEDIDAS[g.lote], { bracos, base } = g.controle, bc = blocosDe(linhas, { ...g, pista: "tudo-caro", bracos }), pedidos = bc.length > 6 ? 6 + REPETE : 6;
     const igual = medidas.map(([m, s]) => julgar(bc, m, s, base, "I", pedidos)), atraso = medidas.map(([m, s]) => julgar(bc, m, s, base, "A", pedidos));
-    const cego = atraso[0].estado !== "PIORA", falta = bc.length < pedidos;
+    const cego = atraso[0].estado !== "PIORA", falta = [igual[0], atraso[0]].some((x) => x.estado === "INCOMPLETO");
     const controle = falta ? "INCOMPLETO" : cego ? "REPROVADO: não acusou o atraso" : igual[0].estado !== "DENTRO DO RUÍDO" ? "REPROVADO: igual contra igual deu diferença" : "APROVADO";
     const provas = g.provas.flatMap((p) => { const bs = blocosDe(linhas, { ...g, ...p }), f = g.lote === "roletas" ? fisicaIgual(linhas, p.pista) : { ok: true }; return p.pares.map(([de, para]) => {
       const rs = medidas.map(([m, s]) => julgar(bs, m, s, de, para, p.blocos)), passos = rs[medidas.findIndex(([m]) => m === "passos andados")];

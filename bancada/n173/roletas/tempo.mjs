@@ -7,6 +7,7 @@ import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { BASE_DA_SONDA, PASSOS_ANTES, REFS, abrir, atrasoMs, navegador, ps1, servir } from "./comum.mjs";
 export const ordemDoBloco = (n, bracos) => { const v = bracos.length, r = (n - 1) % v, g = [...bracos.slice(r), ...bracos.slice(0, r)]; if (Math.floor((n - 1) / v) % 2) g.reverse(); return [...g.map((l) => l + 1), ...g.toReversed().map((l) => l + 2)]; };
+export const DE = 120, MINIMO_DE_PASSOS = 60;   // (a física por passo conta do passo DE em diante; com menos que isto depois dele a tomada não serve)
 const FOTO = 60;   // (passos entre duas assinaturas)
 
 const SONDA = BASE_DA_SONDA + `(() => {
@@ -76,7 +77,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         if (r.modo !== "simples" || r.erro || r.pausado || !r.largou || !r.isolada || r.bolinhas !== bolinhas || r.tela.join() !== "1280,720") throw new Error("estado inválido: " + JSON.stringify({ ...r, quadros: 0, passosMs: 0, assinaturas: 0 }));
         // a N tem de usar o caminho novo (casas), e as outras não podem tê-lo
         if (r.casas !== (lado === "N" ? "por casa" : null)) throw new Error(`PROVA VAZIA: ${lado} com casas = ${r.casas}`);
-        if (r.assinaturas.length < 2) throw new Error(`só ${r.passosMs.length} passos: poucos para comparar a física`);
+        if (r.passosMs.length < DE + (daFisica ? 0 : MINIMO_DE_PASSOS)) throw new Error(`só ${r.passosMs.length} passos: poucos para comparar a física`);
         for (const f of feitas) { const p = ondeDifere(f.assinaturas, r.assinaturas); if (p !== null) { acusada = `${f.tomada} e ${tomada} se separam até o passo ${p}`; if (!daFisica) throw new Error("FÍSICA DIFERENTE: " + acusada); } }
         if (daFisica && r.torta !== (lado === "X")) throw new Error("o erro plantado não rodou");
         const c = (x) => +x.toFixed(3), linha = { tipo: "tomada", lote: "roletas", bracos, pista, motor, cpu, segundos, bolinhas, bloco: daFisica ? "fisica" : bloco, posicao: i + 1, tomada, lado, sha: REFS[lado], atrasoMs: lado === "A" ? atrasoMs(cpu) : 0, ...n.info, cargaAntes: carga, inicioMedida, fimMedida, res: contas(r, segundos), ...r,

@@ -1,6 +1,4 @@
-# N173: roletas e giro no Chrome do arc, 25/12/2026, das 06h10 às 08h05
-
-**Nada daqui rodou no arc.** O que foi ensaiado, e onde, está no fim.
+# N173: roletas e giro no Chrome do arc, 25/12/2026
 
 - **(a) Roletas:** B = v2.97 `d0b95eca` contra N = `v297/pas-casas` `0099a193`. Só o `fisica.js` muda.
 - **(b) Giro da F144, ponto 1:** V = `d0b95eca`, P = `d3f4d27f`, C = `ba4cb599`. É o ponto que piorou no T1 (+17 a +53 ms) e ficou sem conclusão nos 16 blocos de 24/12.
@@ -8,23 +6,33 @@
 
 ## Comandos, na ordem (PowerShell 7, no arc)
 
-A reserva do arc das 06h10 às 08h10 tem de estar em nome da GUDE; em nome de outra liderança, a fila `carga-arc` recusa. Use a **sua** thread.
+A reserva do arc tem de estar em nome da GUDE; em nome de outra liderança, a fila `carga-arc` recusa. `$t` é a **sua** thread e `$ate` a hora de parar.
 
-**1. Preparar (1 min):**
+**Entre 01h30 e 05h00 o roteiro só roda com `-Exclusiva`** (é a janela quieta de sempre). Se começar depois das 05h00, tire `-Exclusiva` dos comandos. Sem `-Ate`, para às 08h05.
+
+**1. Preparar.** A pasta `C:\Users\mbenl\gude-n173` já ficou pronta (ver «Ensaio no arc»). Só atualize e confira:
 
 ```powershell
-$t='<a sua thread>'
-git -C C:\Users\mbenl\ext\github\gude-gude-editor fetch origin
-git -C C:\Users\mbenl\ext\github\gude-gude-editor worktree add -b n173-dados C:\Users\mbenl\gude-fase2\n173 origin/aud/n173
-Set-Location C:\Users\mbenl\gude-fase2\n173
+$t='<a sua thread>'; $ate='05:15'
+Set-Location C:\Users\mbenl\gude-n173
+git pull --ff-only origin aud/n173
 node bancada/n173/conferir.mjs          # tem de terminar em PRONTO
-node bancada/n173/teste-decidir.mjs     # 14 testes passaram
+node bancada/n173/teste-decidir.mjs     # 15 testes passaram
+```
+
+Para refazer a pasta do zero (só as branches que o roteiro usa):
+
+```powershell
+git init -b n173-dados C:\Users\mbenl\gude-n173; Set-Location C:\Users\mbenl\gude-n173
+git remote add origin https://github.com/raiomarco/gude-gude-editor
+git fetch --no-tags origin aud/n173 v297/pas-casas v297/lados-perto aud/f144
+git reset --hard origin/aud/n173
 ```
 
 **2. Ensaio curto (~4 min).** Não vale como medida; prova Chrome, placa, régua e fila:
 
 ```powershell
-pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote ensaio -Thread $t -Iniciar
+pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote ensaio -Thread $t -Exclusiva -Ate $ate -Iniciar
 Get-Content bancada/n173/ensaio/ensaio.FIM; Get-Content bancada/n173/ensaio/ensaio.log -Tail 5
 ```
 
@@ -33,7 +41,7 @@ A 1ª linha do `.FIM` tem de ser `OK`. `ensaio-fisica-torta` só passa se a fís
 **3. Primeira parte (~55 min):**
 
 ```powershell
-pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote parte1 -Thread $t -Iniciar
+pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote parte1 -Thread $t -Exclusiva -Ate $ate -Iniciar
 Get-Content bancada/n173/dados/parte1.log -Tail 3      # andamento
 Get-Content bancada/n173/dados/parte1.FIM              # só existe no fim
 node bancada/n173/decidir.mjs
@@ -42,7 +50,7 @@ node bancada/n173/decidir.mjs
 **4. Segunda parte (~47 min), só depois do `parte1.FIM`:**
 
 ```powershell
-pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote parte2 -Thread $t -Iniciar
+pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote parte2 -Thread $t -Exclusiva -Ate $ate -Iniciar
 Get-Content bancada/n173/dados/parte2.FIM
 node bancada/n173/decidir.mjs
 ```
@@ -53,13 +61,13 @@ node bancada/n173/decidir.mjs
 git push origin HEAD:refs/heads/aud/n173-dados
 ```
 
-- O comando `-Iniciar` devolve o terminal logo. O lote roda oculto, em prioridade baixa, e para sozinho às **08h05** (`-Ate`, já é o padrão).
+- O comando `-Iniciar` devolve o terminal logo. O lote roda oculto, em prioridade baixa, e para sozinho em `-Ate`.
 - **Retomar:** repita o mesmo comando. Unidade gravada sai como `PULOU`.
 - `COM FALHA` no `.FIM` diz qual unidade ficou de fora. Três descartes seguidos por carga pulam a unidade; repetir o comando tenta de novo.
 - **Controle REPROVADO** (o `decidir.mjs` diz qual): repita uma vez só, antes da parte 2, e a conta passa a usar os 12 blocos:
 
 ```powershell
-pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote C4 -Blocos 6 -DeBloco 7 -Thread $t -Iniciar      # ou GC, ou C1
+pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote C4 -Blocos 6 -DeBloco 7 -Thread $t -Exclusiva -Ate $ate -Iniciar      # ou GC, ou C1
 ```
 
 ## Lotes e tempo previsto
@@ -75,7 +83,7 @@ pwsh -NoProfile -File bancada/n173/lote.ps1 -Lote C4 -Blocos 6 -DeBloco 7 -Threa
 | parte2 | **R1** | Tudo Caro e Roletas, 1x | 12 × 4 | 17 min |
 | parte2 | **M1** | Maratona, 1x | 6 × 4 | 9 min |
 
-Preparo e ensaio ~6 min, parte 1 ~55, parte 2 ~47: **108 dos 115 min**, sem descarte nenhum. Sobram 7. **Se atrasar, o que cai é o fim da fila:** M1, depois R1. Lote cortado sai INCOMPLETO, nunca com veredito.
+Preparo ~1 min, parte 1 ~55, parte 2 ~47: **~103 min**, sem descarte nenhum (mais ~4 se repetir o ensaio). Reserve 2 h. **Se atrasar, o que cai é o fim da fila:** M1, depois R1. Lote cortado sai INCOMPLETO, nunca com veredito.
 
 De onde saíram os números: 7 s de régua por bloco e 3,4 s por Chrome (ensaio de 22/12); 3,2 s de montagem da v2.97 na Tudo Caro (13 s a 4x no mesmo ensaio, dividido por 4, porque aqui a CPU só é freada depois da montagem); 1,7 s dos 60 passos, da pausa e do fecho; corrida de 15 s a 4x e 10 s a 1x. Giro: 13 s por tomada, dos 6,05 s por 10 ações do G1 e G2 mais 3 s por Chrome. **Sem medida no arc:** a montagem da Maratona e da Roletas.
 
@@ -112,4 +120,14 @@ De onde saíram os números: 7 s de régua por bloco e 3,4 s por Chrome (ensaio 
 | `$limite` | teto do ensaio: 8 min |
 | `$cheias` | **nova**: 3 descartes por CPU na mesma unidade passam para a próxima |
 
-@@ENSAIO@@
+## O que foi ensaiado (surge, Linux, 25/12, madrugada)
+
+Chromium 159 sem janela, em software, com a máquina dividida com outras cargas. **Os tempos não valem como resultado.** O atraso plantado foi maior que o do arc (4 ms por passo e 400 ms por giro), porque o ruído do surge engoliria o de verdade. **Se os 2 ms, 0,4 ms e 17 ms bastam no arc, só o C4, o C1 e o GC vão dizer.**
+
+@@R@@
+
+**`lote.ps1`:** rodou inteiro no PowerShell 7.7.1 portátil para Linux, com `ssh`, WMI e `executor.ps1` de mentira. Passaram: descarte por CPU, 3 descartes e segue, erro 2 vezes e segue, tomadas a menos, retomada, commit local, saída da fila, `-Ate` no passado e a linha de comando do `Win32_Process Create`.
+
+**Sem ensaio nenhum:** `executor.ps1` (Job Object, CPU de terceiros) e `regua/` com estes roteiros, embora sejam as cópias que rodaram em 24/12; a criação do processo pelo WMI; a fila `carga-arc` de verdade; a linha nova `A vez chegou depois de`; a RTX (`placa`); e todos os tempos previstos.
+
+`ensaio-linux.mjs` é o que rodou aqui; no arc ele não entra.

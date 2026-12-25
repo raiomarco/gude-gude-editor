@@ -1,8 +1,8 @@
 // Testa a regra com dados inventados, sem navegador (1 s). uso: node teste-decidir.mjs
 import assert from "node:assert/strict";
-import { DE, decidir, minimo } from "./decidir.mjs";
+import { decidir, minimo } from "./decidir.mjs";
 import { LOTES, unidades } from "./lotes.mjs";
-import { ordemDoBloco } from "./roletas/tempo.mjs";
+import { DE, ordemDoBloco } from "./roletas/tempo.mjs";
 let semente = 7; const acaso = () => { semente = (semente * 48271) % 2147483647; return semente / 2147483647 - 0.5; };
 // ms = quanto cada versão soma à base; torto = [bloco, posição] com assinatura diferente
 function corrida(bracos, pista, cpu, blocos, ms, { torto, passos = 480, ruido = 0.6 } = {}) {
@@ -25,6 +25,7 @@ teste("controle cego anula", () => { const g = grupo([...controle({ A: 0 }), ...
 teste("igual que difere anula", () => { const g = grupo([...controle({ I: -3 }), ...corrida("BN", "roletas", 4, 6, { N: -3 })]); assert.match(g.controle, /igual contra igual/); assert.match(prova(g, "roletas").medidas[0].estado, /SEM VALIDADE/); });
 teste("controle repetido pede 12", () => { assert.equal(grupo(controle({}, 9)).controle, "INCOMPLETO"); assert.equal(grupo(controle({}, 12)).controle, "APROVADO"); });
 teste("física diferente anula", () => assert.match(prova(grupo([...controle(), ...corrida("BN", "roletas", 4, 6, { N: -3 }, { torto: [3, 1] })]), "roletas").medidas[0].estado, /física diferente/));
+teste("bloco curto deixa o controle incompleto, e não reprovado", () => { const l = controle(); for (const x of l) if (x.bloco === 2) x.passosMs.length = DE + 10; assert.equal(grupo(l).controle, "INCOMPLETO"); });
 teste("sem poder", () => assert.match(prova(grupo([...controle(), ...corrida("BN", "roletas", 4, 6, {})]), "roletas").medidas[2].notas.join(), /sem poder/));
 teste("bloco pela metade não conta", () => assert.equal(prova(grupo([...controle(), ...corrida("BN", "roletas", 4, 6, { N: -3 }).slice(0, -1)]), "roletas").medidas[0].n, 5));
 teste("giro", () => { const g = grupo([...giro("PIA", 6, { A: 17 }), ...giro("VPC", 8, { V: 90, C: 17 })], 2); assert.equal(g.controle, "APROVADO"); assert.deepEqual(g.provas.map((p) => p.medidas[0].estado), ["PIORA", "GANHO"]); });
