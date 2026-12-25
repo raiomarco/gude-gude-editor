@@ -2942,7 +2942,13 @@ function campo(b, c) {
     const v = c.degraus ? valorDoDegrau(c, Number(faixa.value)) : Number(faixa.value) + (c.id === "giro" ? GIRO_DO_EDITOR : 0);
     mudarParametro(b.id, c.id, v, true);
   });
-  faixa.addEventListener("change", () => { giroDaBarra = null; if (podeMexer()) { montagemPendente = false; reanalisar(); } });
+  faixa.addEventListener("change", () => {
+    const rep = barraRepetindo === faixa; barraRepetindo = null; giroDaBarra = null;
+    if (!podeMexer()) return;
+    montagemPendente = false;
+    if (rep && c.id !== "giro" && (BLOCOS[b.tipo].solto || (analise && !analise.avisos.some((a) => a.livre && (a.saida === undefined || rascunho.blocos.some((x) => x.tipo === "juncao")))))) { arrumarPortais(); arrumarBotoes(); anotarMudanca(); pendente = faixa; }
+    else reanalisar();
+  });
   mostrar(c.degraus ? degrauDe(c, atual) : atual);
   caixa.append(faixa);
   return caixa;
@@ -2991,21 +2997,22 @@ window.addEventListener("keydown", (e) => {
   else if (t === "+" || t === "=") zoom(1.25);
   else if (t === "-" || t === "_") zoom(1 / 1.25);
 });
-// TECLA SEGURADA (seta, Ctrl+Z, Ctrl+Y): as repetições de um mesmo quadro viram UMA montagem, a completa,
-// no começo dele. Antes era uma por repetição, e numa pista grande elas faziam fila:
-// a peça continuava andando depois de soltar a tecla. Qualquer outra ação
+// TECLA SEGURADA (seta, Ctrl+Z, Ctrl+Y, barra do painel): as repetições de um mesmo quadro viram UMA montagem,
+// a completa, no começo dele. Antes era uma por repetição, e numa pista grande elas faziam fila:
+// a peça continuava mudando depois de soltar a tecla. Qualquer outra ação
 // conclui antes: ninguém lê a análise velha.
-let pendente = "";   // "seta" ou "desfazer"
+let pendente = "", barraRepetindo = null;   // "seta", "desfazer" ou o <input type=range>
 function concluirMontagem() {
   const qual = pendente;
-  pendente = "";
+  pendente = ""; barraRepetindo = null;
   if (!qual || !rascunho) return;
   reanalisar();
   if (qual === "desfazer") { mostrarTema(); mostrarPainel(); }
 }
-const repeticao = (e) => (e.type !== "keydown" || !e.repeat ? "" : e.key.startsWith("Arrow") ? "seta" : (e.ctrlKey || e.metaKey) && /^[zy]$/i.test(e.key) ? "desfazer" : "");
-for (const tipo of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "input", "change", "keydown"])
-  window.addEventListener(tipo, (e) => { if (repeticao(e) !== pendente) concluirMontagem(); }, true);
+const teclaDaBarra = (e) => e.target instanceof Element && e.target.type === "range" && /^(Arrow(Left|Right|Up|Down)|Page(Up|Down)|Home|End)$/.test(e.key);
+const repeticao = (e) => (e.type === "keydown" ? (!e.repeat ? "" : teclaDaBarra(e) ? e.target : e.key.startsWith("Arrow") ? "seta" : (e.ctrlKey || e.metaKey) && /^[zy]$/i.test(e.key) ? "desfazer" : "") : (e.type === "input" || e.type === "change") && e.target === barraRepetindo ? e.target : "");
+for (const tipo of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "input", "change", "keydown", "keyup", "blur"])
+  window.addEventListener(tipo, (e) => { const r = repeticao(e); if (pendente && r !== pendente) concluirMontagem(); barraRepetindo = e.type === "keydown" && r && typeof r !== "string" ? r : r === barraRepetindo ? barraRepetindo : null; }, true);
 window.addEventListener("keyup", (e) => { if (e.key === " ") espacoApertado = false; teclasDaCamera.delete(e.key.toLowerCase()); });
 window.addEventListener("blur", () => teclasDaCamera.clear());
 // WASD: a câmera anda enquanto a tecla está apertada
