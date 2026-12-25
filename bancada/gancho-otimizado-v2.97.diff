@@ -1,5 +1,5 @@
 diff --git a/externo.js b/externo.js
-index a84561f..a170d7c 100644
+index 84b7316b..650fa9e0 100644
 --- a/externo.js
 +++ b/externo.js
 @@ -23,6 +23,6 @@ import { abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPist
@@ -31,48 +31,48 @@ index a84561f..a170d7c 100644
 +  demo?.erro(motivoDoErro(e));
  }
  const SIM_VAZIO = { bolinhas: [], pedacos: [], rotores: [], caixas: null, porteira: false, passos: 0, largou: false, chegaram: [], sairam: [], tempo: 0 };
-@@ -319,5 +320,5 @@ async function recomecarNoWorker(vez, opcoes) {
+@@ -349,5 +350,5 @@ async function recomecarNoWorker(vez, opcoes) {
      teste.erro = false;
      mostrarErroDoTeste(new Error("A física em segundo plano parou. Recomeçar usa o modo normal."), "avançar a física");
 -  }, aberturaDoTeste);
 +  }, aberturaDoTeste, demo?.intervaloAssinatura);
    teste.motor = motor;
    await motor.pronto;
-@@ -334,5 +335,5 @@ function opcoesDaSimulacaoDoTeste() {
+@@ -364,5 +365,5 @@ function opcoesDaSimulacaoDoTeste() {
    if (noCheckpoint()) { if (!campo.disabled) campo.dataset.antes = campo.value; campo.value = BOLINHAS_NO_CHECKPOINT; campo.disabled = true; }
    else { if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; } campo.value = quantas; }
 -  const semente = 100000000 + Math.floor(Math.random() * 4194967295);
 +  const semente = demo?.semente ?? (100000000 + Math.floor(Math.random() * 4194967295));
    const lugares = noCheckpoint() ? lugaresNoCheckpoint(teste.pista, teste.checkpoints[teste.comeco], BOLINHAS_NO_CHECKPOINT) : null;
    return { quantas, semente, lugares };
-@@ -363,4 +364,5 @@ function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
-   }
+@@ -385,4 +386,5 @@ function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
+   if (sim.completarCelulas) preencherNaFolga(sim);
    $("teste-largar").disabled = false;
 +  demo?.pronta(sim, teste.motor);
  }
  function sairDoTeste() {
-@@ -521,5 +523,5 @@ const soltarDoTeste = (e) => {
+@@ -544,5 +546,5 @@ const soltarDoTeste = (e) => {
      const b = bandeiraNoTeste(e.clientX, e.clientY);
      // (sem mexer na câmera — pedido do usuário: "clicar na bandeira não deve dar zoom")
 -    if (b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
 +    if (!demo && b !== null && b !== teste.comeco) { teste.comeco = b; recomecar(true); }
    }
  };
-@@ -628,5 +630,5 @@ function desenharQuadroDoTeste(agora) {
+@@ -651,5 +653,5 @@ function desenharQuadroDoTeste(agora) {
      return;
    }
 -  const sim = teste.sim;
 +  const sim = teste.sim, inicioDaDemo = demo && performance.now();
    {
      // passo fixo (como na corrida): até 4 passos por quadro
-@@ -642,5 +644,5 @@ function desenharQuadroDoTeste(agora) {
+@@ -665,5 +667,5 @@ function desenharQuadroDoTeste(agora) {
      const inicio = performance.now();
      while (teste.acumulado >= PASSO) {
 -      if (sim.largou || !noCheckpoint()) passo(sim);
 +      if (sim.largou || !noCheckpoint()) { passo(sim); demo?.passou(sim); }
        teste.acumulado -= PASSO;
        if (performance.now() - inicio > 25) { teste.acumulado = 0; break; }
-@@ -648,7 +650,9 @@ function desenharQuadroDoTeste(agora) {
+@@ -671,7 +673,9 @@ function desenharQuadroDoTeste(agora) {
      medirLentidao(performance.now() - inicio);
      pintarQuadroDoTeste(sim, agora, teste.cam);
 +    if (demo) demo.quadro(sim, performance.now() - inicioDaDemo);
@@ -82,13 +82,13 @@ index a84561f..a170d7c 100644
 +  const inicioDaDemo = demo && performance.now();
    const { sim, motor, modo } = teste;
    const cam = { ...teste.cam }, { width, height } = tela;
-@@ -688,4 +692,5 @@ async function desenharQuadroDoWorker(agora) {
+@@ -711,4 +715,5 @@ async function desenharQuadroDoWorker(agora) {
    conferirCanvasDoTeste();
    pintarQuadroDoTeste(sim, agora, cam);
 +  if (demo) demo.quadro(sim, performance.now() - inicioDaDemo);
  }
  // O controlador da batalha tem funções e precisa dos corpos do Rapier.
-@@ -874,2 +879,13 @@ abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gera
+@@ -897,2 +902,13 @@ abrirEditor({ externo: true, aoMostrarInicio: mostrarInicio, aoGerarCodigo: gera
  // fechar a página com mudança sem código gerado: o navegador pergunta antes
  window.addEventListener("beforeunload", (e) => { if (temMudancaSemCodigo()) { e.preventDefault(); e.returnValue = ""; } });
 +
@@ -103,7 +103,7 @@ index a84561f..a170d7c 100644
 +  });
 +}
 diff --git a/teste-no-worker.js b/teste-no-worker.js
-index 8b30a65..826d95b 100644
+index 8b30a65e..826d95bc 100644
 --- a/teste-no-worker.js
 +++ b/teste-no-worker.js
 @@ -7,4 +7,5 @@ const LISTAS = ["chegaram", "sairam", "quedas", "mortes", "choques"];
@@ -127,7 +127,7 @@ index 8b30a65..826d95b 100644
      if (mudou) estado.grade = undefined;
      estado.abertura = abertura;
 diff --git a/teste-worker.js b/teste-worker.js
-index 9d5e135..04cd7d9 100644
+index 9d5e135b..04cd7d92 100644
 --- a/teste-worker.js
 +++ b/teste-worker.js
 @@ -64,4 +64,6 @@ function retrato(acao, enviarGrade = false) {

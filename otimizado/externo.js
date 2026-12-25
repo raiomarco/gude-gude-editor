@@ -303,6 +303,36 @@ async function recomecar(manterCamera = false) {
   catch (e) { mostrarErroDoTeste(e, "montar a pista"); }
   teste.enquadrar = false;
 }
+// Preenche a grade fina só na folga que o navegador oferece, depois do primeiro
+// quadro. A corrida não espera a grade: num PC sem folga ela não enche, e cada
+// célula é confirmada quando uma bolinha chega.
+let pararDePreencher = null;   // (o pedido de folga segura a simulação: sair ou trocar cancela)
+function preencherNaFolga(sim) {
+  let quadro = 0, espera = 0, folga = 0;
+  const adiantar = (prazo) => {
+    folga = espera = 0;
+    if (teste.sim !== sim || !sim.completarCelulas) return;
+    if (prazo.timeRemaining() > 2) sim.completarCelulas(() => prazo.timeRemaining() < 1);
+    if (sim.completarCelulas) pedir();
+    else pararDePreencher = null;
+  };
+  // (Safari: sem requestIdleCallback, ~2 ms por quadro)
+  const semFolga = () => { const ate = performance.now() + 3; adiantar({ timeRemaining: () => ate - performance.now() }); };
+  const pedir = () => {
+    quadro = 0;
+    if (teste.sim !== sim || !sim.completarCelulas) return;
+    if (window.requestIdleCallback) folga = requestIdleCallback(adiantar);
+    else quadro = requestAnimationFrame(() => { quadro = 0; espera = setTimeout(semFolga, 0); });
+  };
+  quadro = requestAnimationFrame(pedir);
+  pararDePreencher = () => {
+    if (quadro) cancelAnimationFrame(quadro);
+    if (espera) clearTimeout(espera);
+    if (folga) cancelIdleCallback(folga);
+    quadro = espera = folga = 0;
+    pararDePreencher = null;
+  };
+}
 function fecharMotorDoTeste(sair = false) {
   if (!teste.motor) return;
   const motor = teste.motor;
@@ -339,9 +369,10 @@ function opcoesDaSimulacaoDoTeste() {
   return { quantas, semente, lugares };
 }
 function montarSimulacaoDoTeste(manterCamera, opcoes) {
+  pararDePreencher?.();
   if (teste.sim) { liberar(teste.sim); teste.sim = null; }
   opcoes ??= opcoesDaSimulacaoDoTeste();
-  const sim = criarSimulacao(RAPIER, teste.pista, { ...opcoes, adiarCelulas: noCheckpoint() });
+  const sim = criarSimulacao(RAPIER, teste.pista, { ...opcoes, adiarCelulas: true });
   mostrarSimulacaoDoTeste(sim, opcoes.lugares, manterCamera);
 }
 function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
@@ -352,16 +383,7 @@ function mostrarSimulacaoDoTeste(sim, lugares, manterCamera) {
   }
   sim.bolinhas.forEach((b, i) => { b.skin = 1 + (i % 5); });   // (só as cores: sem imagens)
   teste.sim = sim; teste.largou = false; teste.acumulado = 0; teste.ultimo = performance.now();
-  if (sim.completarCelulas) {
-    // Aproveita as folgas entre quadros. Se clicar antes, largar termina a conta.
-    function adiantar() {
-      if (teste.sim !== sim || !sim.completarCelulas) return;
-      const ate = performance.now() + 10;
-      sim.completarCelulas(() => performance.now() >= ate);
-      if (sim.completarCelulas) setTimeout(adiantar, 0);
-    }
-    requestAnimationFrame(() => setTimeout(adiantar, 0));
-  }
+  if (sim.completarCelulas) preencherNaFolga(sim);
   $("teste-largar").disabled = false;
   demo?.pronta(sim, teste.motor);
 }
@@ -369,6 +391,7 @@ function sairDoTeste() {
   teste.rodando = false;
   teste.vez++;
   cancelAnimationFrame(teste.quadro);
+  pararDePreencher?.();
   const campo = $("teste-quantas"); if (campo.disabled) { campo.disabled = false; campo.value = campo.dataset.antes || 200; }
   teste.quadroPendente = null;
   fecharMotorDoTeste(true);

@@ -10,7 +10,7 @@ A tabela informa FPS, tempo de trabalho no callback de cada quadro (média e p95
 
 ## Rodar localmente
 
-No checkout de `pages-2.97-c`, rode o servidor local.
+No checkout de `pages-2.97-d`, rode o servidor local.
 
 ```sh
 python3 -m http.server 48726 --bind 127.0.0.1
@@ -23,9 +23,9 @@ Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_
 A estrutura e os ganchos vêm de `pages-2.95` em `1086e21a885a7173e617aee5289fc479e23aef57`.
 
 - `original/` usa a v2.97 em `d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b` com o [gancho do Testar](bancada/gancho-original-v2.97.diff).
-- `otimizado/` usa `36c9993cbae0613ca2e72bab7fc85b1cf2d0547b` (`aud/integracao-28`: todos os PRs abertos e quatro melhorias que ainda vão virar PR) com os [ganchos do Testar e do Worker](bancada/gancho-otimizado-v2.97.diff).
+- `otimizado/` usa `d937762395f1d3cef3c007749acebd00f2485ed6` (`aud/integracao-32`: lista final com 24 PRs sobre a v2.97, sem os antigos PRs 28, 29, 35 e 37 e com os PRs 13 e 32 atualizados) com os [ganchos do Testar e do Worker](bancada/gancho-otimizado-v2.97.diff).
 
-Duas provas comparam `36c9993c` com a v2.97:
+Duas provas comparam `d9377623` com a v2.97:
 
-- [Física e sequências de edição](https://github.com/raiomarco/gude-gude-editor/tree/aud/p158/bancada/p158), em Node: 57 de 57 casos de física e 1.002 sequências iguais.
-- [Imagem e uso no Chrome](https://github.com/raiomarco/gude-gude-editor/tree/aud/i160/bancada/i160): 451 de 451 cenas do editor e do Testar iguais, com o canvas desenhado por software.
+- [Física, grade e sequências de edição](https://github.com/raiomarco/gude-gude-editor/tree/aud/p181/bancada/p181), em Node: 57 de 57 casos de física, 60 de 60 casos de Worker com grade nova, 22 pistas em ciclos e célula a célula, 4.000 cenas de roleta, 1.002 sequências de edição, 240 corridas e 248 sequências de tecla segurada iguais.
+- [Imagem, grade adiada, Worker e uso no Chrome](https://github.com/raiomarco/gude-gude-editor/tree/aud/i184/bancada/i184): 451 de 451 cenas do editor e do Testar, 52 de 52 extras, 73 de 73 cenas de corrida com Worker real (mais 5 de 5 casos de falha e convivência com a grade nova) e 12 de 12 casos de grade incompleta (98 quadros em `N`, `S` e `T`, mais 7 de 7 comportamentos) iguais, com o canvas desenhado por software.

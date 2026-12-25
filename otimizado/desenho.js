@@ -3086,6 +3086,7 @@ export function esquecerDesenhosProntos() {
   PADROES_DAS_LISTRAS.clear();
   TELA_DO_CANHAO = camadaDaRampa = camadaDoChao = camadaDasPontas = null;
   TEXTURAS_DO_PISO.clear(); TEXTURAS_DO_TEMA.clear(); TEXTURAS_DO_CENARIO.clear();
+  for (const tela of MINIATURAS.values()) { tela.width = 0; tela.height = 0; }
   MINIATURAS.clear(); pixelsDasMiniaturas = 0;
   esquecerAtlas();
 }
