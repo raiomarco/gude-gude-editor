@@ -1,0 +1,11 @@
+pronto em /tmp/gude-f143b: 57 casos, 22 pistas
+maquina Linux 24/12 20:46
+m-zona cheia: iguais=19 diferentes=0 erros=0 de 19 | {"sims":25,"passos":33564,"passosVazia":0,"passosParcial":0,"passosCheia":33564,"fatias":0,"linhas":0,"quedasParcial":0,"confirmadas":0}
+E nunca: iguais=19 diferentes=0 erros=0 de 19 | {"sims":25,"passos":33564,"passosVazia":33564,"passosParcial":0,"passosCheia":0,"fatias":0,"linhas":0,"quedasParcial":350,"confirmadas":0}
+E nunca: iguais=19 diferentes=0 erros=0 de 19 | {"sims":28,"passos":40776,"passosVazia":40776,"passosParcial":0,"passosCheia":0,"fatias":0,"linhas":0,"quedasParcial":317,"confirmadas":0}
+E nunca: iguais=19 diferentes=0 erros=0 de 19 | {"sims":28,"passos":44308,"passosVazia":44308,"passosParcial":0,"passosCheia":0,"fatias":0,"linhas":0,"quedasParcial":65,"confirmadas":0}
+E nunca: iguais=6 diferentes=0 erros=0 de 6 | {"corridas":53,"passos":22260,"passosParcial":17603,"voos":226,"tubos":5,"quedasDeBloco":18,"quedasComGradeParcial":8,"recomecosComGradeParcial":12,"celulasConferidas":1264000,"celulasDeBolinha":1341232,"celulasDeBolinhaProntas":401989,"confirmadas":0,"comparacoes":22260}
+E nunca: iguais=6 diferentes=0 erros=0 de 6 | {"corridas":54,"passos":22680,"passosParcial":17164,"voos":686,"tubos":2,"quedasDeBloco":20,"quedasComGradeParcial":10,"recomecosComGradeParcial":12,"celulasConferidas":1232000,"celulasDeBolinha":1343105,"celulasDeBolinhaProntas":500218,"confirmadas":0,"comparacoes":22680}
+E nunca: iguais=5 diferentes=0 erros=0 de 5 | {"corridas":45,"passos":18900,"passosParcial":14134,"voos":611,"tubos":0,"quedasDeBloco":19,"quedasComGradeParcial":9,"recomecosComGradeParcial":10,"celulasConferidas":1012000,"celulasDeBolinha":1020625,"celulasDeBolinhaProntas":304604,"confirmadas":0,"comparacoes":18900}
+E nunca: iguais=5 diferentes=0 erros=0 de 5 | {"corridas":45,"passos":18900,"passosParcial":13908,"voos":237,"tubos":120,"quedasDeBloco":19,"quedasComGradeParcial":10,"recomecosComGradeParcial":10,"celulasConferidas":1012000,"celulasDeBolinha":1059788,"celulasDeBolinhaProntas":357745,"confirmadas":0,"comparacoes":18900}
+FIM 21:02
