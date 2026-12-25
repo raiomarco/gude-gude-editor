@@ -1,0 +1,10 @@
+{
+  "lote": "ensaio",
+  "desc": "ensaio de funcionamento no arc (placa e software, 4x, VC e BM)",
+  "minutos": 4,
+  "unidades": [
+    { "nome": "ensaio-placa-4x-VC-cima1", "tipo": "tempo", "tomadas": 2, "roteiro": "tempo.mjs", "args": ["ensaio", "VC", "cima1", "placa", "4", "200"], "seg": 30 },
+    { "nome": "ensaio-placa-4x-BM-tudo-caro", "tipo": "tempo", "tomadas": 2, "roteiro": "tempo.mjs", "args": ["ensaio", "BM", "tudo-caro", "placa", "4", "200"], "seg": 40 },
+    { "nome": "ensaio-software-4x-VIA-tudo-caro", "tipo": "tempo", "tomadas": 3, "roteiro": "tempo.mjs", "args": ["ensaio", "VIA", "tudo-caro", "software", "4", "200"], "seg": 55 }
+  ]
+}
