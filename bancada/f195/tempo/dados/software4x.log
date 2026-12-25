@@ -1,0 +1,16 @@
+2026-12-25T14:00:24.6194047-03:00 INÍCIO lote software4x, 30 unidades, teto 14:12
+2026-12-25T14:00:51.2338240-03:00 OK software-4x-VIA-cima1-b01 em 26.5 s; terceiros: 8,11, 10,65, 12,43, 15,02, 9,21, 11,1%
+2026-12-25T14:01:17.4947131-03:00 OK software-4x-VIA-cima1-b02 em 26.2 s; terceiros: 10,84, 9,94, 12,94, 15,98, 15,45, 13,46%
+2026-12-25T14:01:42.9639131-03:00 OK software-4x-VIA-cima1-b03 em 25.4 s; terceiros: 9,34, 8,78, 11,13, 8,49, 11,16, 7,6%
+2026-12-25T14:02:07.8328790-03:00 OK software-4x-VIA-cima1-b04 em 24.6 s; terceiros: 8,47, 10,43, 9,85, 9,73, 9,11, 11,94%
+2026-12-25T14:02:36.2302178-03:00 OK software-4x-VIA-cima1-b05 em 28.4 s; terceiros: 11,85, 15,5, 17,14, 13,99, 15,96, 9,48%
+2026-12-25T14:03:00.2149099-03:00 OK software-4x-VIA-cima1-b06 em 24 s; terceiros: 12,85, 8,72, 10,16, 10,59, 10,09, 9,12%
+2026-12-25T14:03:20.9130195-03:00 OK software-4x-VC-cima1-b01 em 20.7 s; terceiros: 10,93, 8,05, 11,11, 10,85%
+2026-12-25T14:05:26.3628206-03:00 OK software-4x-VC-tudo-caro-b01 em 125.4 s; terceiros: 9,17, 9,27, 9,16, 7,71%
+2026-12-25T14:05:50.1413432-03:00 OK software-4x-VC-cima1-b02 em 23.8 s; terceiros: 10,69, 9,57, 11,12, 12,83%
+2026-12-25T14:07:55.7964233-03:00 OK software-4x-VC-tudo-caro-b02 em 125.6 s; terceiros: 11,34, 9,02, 10,14, 8,15%
+2026-12-25T14:08:22.5622354-03:00 OK software-4x-VC-cima1-b03 em 26.6 s; terceiros: 9,42, 7,42, 10,66, 12,97%
+2026-12-25T14:10:27.8049861-03:00 OK software-4x-VC-tudo-caro-b03 em 125.2 s; terceiros: 9,75, 10,15, 10,41, 7,88%
+2026-12-25T14:10:49.5041059-03:00 OK software-4x-VC-cima1-b04 em 21.7 s; terceiros: 7,44, 9,66, 9,52, 8,66%
+2026-12-25T14:12:00.8596090-03:00 DESCARTADO software-4x-VC-tudo-caro-b04: LIMITE
+removido
