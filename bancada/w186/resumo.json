@@ -1,0 +1,1627 @@
+{
+  "geradoEm": "2026-12-25T15:08:58.863Z",
+  "maquina": "surge (CachyOS Linux)",
+  "base": "d0b95eca",
+  "candidata": "d9377623",
+  "navegadores": {
+    "firefox": {
+      "versao": "159.0",
+      "status": "executado"
+    },
+    "webkit": {
+      "versao": "27.2 (playwright webkit v2395)",
+      "status": "bloqueado_libs_sistema",
+      "bibliotecasFaltantes": [
+        "libicudata.so.74",
+        "libicui18n.so.74",
+        "libicuuc.so.74",
+        "libxml2.so.2"
+      ],
+      "sistemaAtual": "CachyOS rolling (libicuuc.so.78, libxml2.so.16); sem instalar pacote do sistema conforme regra"
+    },
+    "chromiumReferenciaPasso420": {
+      "versao": "159.0.8154.6",
+      "status": "executado"
+    }
+  },
+  "provas": {
+    "prova1_editor_cima1": {
+      "prova": "prova1-editor",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "cima1",
+      "dpr": 1,
+      "resumo": {
+        "cenas": 36,
+        "imagemIgual": 36,
+        "estadoIgual": 36,
+        "ruidoV2ImagemIgual": 36,
+        "ruidoV2EstadoIgual": 36,
+        "pixelControleAcusado": 36,
+        "imagensDistintas": 31,
+        "mutanteEditor": {
+          "cenas": 36,
+          "imagemDif": 2,
+          "estadoDif": 2,
+          "parou": null
+        }
+      },
+      "salvar": {
+        "igualABase": true,
+        "ok": true,
+        "V": {
+          "letras": 78,
+          "codigoSha": "ICZJZyoT3X9PJJLj3zRUenMb...78",
+          "codigoIgual": true,
+          "conteudoIgual": true,
+          "mesmaOrdem": true,
+          "pistaIgual": false,
+          "segundaVoltaIgual": true,
+          "pista": "e7653017074bb25:104422"
+        },
+        "C": {
+          "letras": 78,
+          "codigoSha": "ICZJZyoT3X9PJJLj3zRUenMb...78",
+          "codigoIgual": true,
+          "conteudoIgual": true,
+          "mesmaOrdem": true,
+          "pistaIgual": false,
+          "segundaVoltaIgual": true,
+          "pista": "e7653017074bb25:104422"
+        }
+      },
+      "limpo": {
+        "consoleIgual": true,
+        "semErrosC": true,
+        "V": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        },
+        "C": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        }
+      },
+      "ruins": [],
+      "passou": true
+    },
+    "prova1_editor_tudo_caro": {
+      "prova": "prova1-editor",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "tudo-caro",
+      "dpr": 1,
+      "resumo": {
+        "cenas": 36,
+        "imagemIgual": 36,
+        "estadoIgual": 36,
+        "ruidoV2ImagemIgual": 36,
+        "ruidoV2EstadoIgual": 36,
+        "pixelControleAcusado": 36,
+        "imagensDistintas": 34,
+        "mutanteEditor": {
+          "cenas": 36,
+          "imagemDif": 2,
+          "estadoDif": 2,
+          "parou": null
+        }
+      },
+      "salvar": {
+        "igualABase": true,
+        "ok": true,
+        "V": {
+          "letras": 317,
+          "codigoSha": "JCZJZyoT3X9PJJLj3zRUenMb...317",
+          "codigoIgual": true,
+          "conteudoIgual": true,
+          "mesmaOrdem": false,
+          "pistaIgual": false,
+          "segundaVoltaIgual": true,
+          "pista": "7e5124986a827fb4:4539197"
+        },
+        "C": {
+          "letras": 317,
+          "codigoSha": "JCZJZyoT3X9PJJLj3zRUenMb...317",
+          "codigoIgual": true,
+          "conteudoIgual": true,
+          "mesmaOrdem": false,
+          "pistaIgual": false,
+          "segundaVoltaIgual": true,
+          "pista": "7e5124986a827fb4:4539197"
+        }
+      },
+      "limpo": {
+        "consoleIgual": true,
+        "semErrosC": true,
+        "V": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        },
+        "C": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        }
+      },
+      "ruins": [],
+      "passou": true
+    },
+    "prova2_testar_cima1": {
+      "prova": "prova2-testar",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "cima1",
+      "dpr": 1,
+      "passo420": {
+        "V": {
+          "passos": 420,
+          "semente": 1181423739,
+          "tempoDaLargada": 0.5833333333333335,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "7fa13df7"
+        },
+        "V2": {
+          "passos": 420,
+          "semente": 1181423739,
+          "tempoDaLargada": 0.5833333333333335,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "7fa13df7"
+        },
+        "C": {
+          "passos": 420,
+          "semente": 1181423739,
+          "tempoDaLargada": 0.5833333333333335,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "7fa13df7"
+        }
+      },
+      "resumo": {
+        "cenas": 25,
+        "imagemIgual": 25,
+        "estadoIgual": 25,
+        "ruidoV2ImagemIgual": 25,
+        "ruidoV2EstadoIgual": 25,
+        "pixelControleAcusado": 25,
+        "imagensDistintas": 25,
+        "passo420Igual": true,
+        "mutanteFisica": {
+          "cenas": 25,
+          "imagemDif": 10,
+          "estadoDif": 10,
+          "passo420Dif": true,
+          "passo420M": "2631853c",
+          "parou": null
+        }
+      },
+      "limpo": {
+        "consoleIgual": true,
+        "semErrosC": true,
+        "V": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        },
+        "C": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        }
+      },
+      "ruins": [],
+      "passou": true
+    },
+    "prova2_testar_tudo_caro": {
+      "prova": "prova2-testar",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "tudo-caro",
+      "dpr": 1,
+      "passo420": {
+        "V": {
+          "passos": 420,
+          "semente": 1181423739,
+          "tempoDaLargada": 0.5833333333333335,
+          "chegaram": 0,
+          "sairam": 7,
+          "assinatura": "125a47be"
+        },
+        "V2": {
+          "passos": 420,
+          "semente": 1181423739,
+          "tempoDaLargada": 0.5833333333333335,
+          "chegaram": 0,
+          "sairam": 7,
+          "assinatura": "125a47be"
+        },
+        "C": {
+          "passos": 420,
+          "semente": 1181423739,
+          "tempoDaLargada": 0.5833333333333335,
+          "chegaram": 0,
+          "sairam": 7,
+          "assinatura": "125a47be"
+        }
+      },
+      "resumo": {
+        "cenas": 25,
+        "imagemIgual": 25,
+        "estadoIgual": 25,
+        "ruidoV2ImagemIgual": 25,
+        "ruidoV2EstadoIgual": 25,
+        "pixelControleAcusado": 25,
+        "imagensDistintas": 25,
+        "passo420Igual": true,
+        "mutanteFisica": {
+          "cenas": 25,
+          "imagemDif": 11,
+          "estadoDif": 11,
+          "passo420Dif": true,
+          "passo420M": "7e8bd268",
+          "parou": null
+        }
+      },
+      "limpo": {
+        "consoleIgual": true,
+        "semErrosC": true,
+        "V": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        },
+        "C": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        }
+      },
+      "ruins": [],
+      "passou": true
+    },
+    "prova2_testar_cima4_corte": {
+      "prova": "prova2-testar",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "cima4-corte",
+      "dpr": 1,
+      "passo420": {
+        "V": {
+          "passos": 420,
+          "semente": 1181423739,
+          "tempoDaLargada": 0.5833333333333335,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "2f4d7c99"
+        },
+        "V2": {
+          "passos": 420,
+          "semente": 1181423739,
+          "tempoDaLargada": 0.5833333333333335,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "2f4d7c99"
+        },
+        "C": {
+          "passos": 420,
+          "semente": 1181423739,
+          "tempoDaLargada": 0.5833333333333335,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "2f4d7c99"
+        }
+      },
+      "resumo": {
+        "cenas": 25,
+        "imagemIgual": 25,
+        "estadoIgual": 25,
+        "ruidoV2ImagemIgual": 25,
+        "ruidoV2EstadoIgual": 25,
+        "pixelControleAcusado": 25,
+        "imagensDistintas": 25,
+        "passo420Igual": true,
+        "mutanteFisica": {
+          "cenas": 25,
+          "imagemDif": 0,
+          "estadoDif": 0,
+          "passo420Dif": false,
+          "passo420M": "2f4d7c99",
+          "parou": null
+        }
+      },
+      "limpo": {
+        "consoleIgual": true,
+        "semErrosC": true,
+        "V": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        },
+        "C": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        }
+      },
+      "ruins": [],
+      "passou": false
+    },
+    "passo420_firefox_cima1": {
+      "prova": "passo-420",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "cima1",
+      "V": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 0,
+        "assinatura": "35bf5044"
+      },
+      "C": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 0,
+        "assinatura": "35bf5044"
+      },
+      "igual": true
+    },
+    "passo420_firefox_tudo_caro": {
+      "prova": "passo-420",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "tudo-caro",
+      "V": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 3,
+        "assinatura": "54bf42e1"
+      },
+      "C": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 3,
+        "assinatura": "54bf42e1"
+      },
+      "igual": true
+    },
+    "passo420_firefox_cima4_corte": {
+      "prova": "passo-420",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "cima4-corte",
+      "V": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 0,
+        "assinatura": "812011a5"
+      },
+      "C": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 0,
+        "assinatura": "812011a5"
+      },
+      "igual": true
+    },
+    "passo420_chrome_cima1": {
+      "prova": "passo-420",
+      "navegador": "chromium",
+      "versao": "159.0.8154.6",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "cima1",
+      "V": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 0,
+        "assinatura": "35bf5044"
+      },
+      "C": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 0,
+        "assinatura": "35bf5044"
+      },
+      "igual": true
+    },
+    "passo420_chrome_tudo_caro": {
+      "prova": "passo-420",
+      "navegador": "chromium",
+      "versao": "159.0.8154.6",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "tudo-caro",
+      "V": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 3,
+        "assinatura": "54bf42e1"
+      },
+      "C": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 3,
+        "assinatura": "54bf42e1"
+      },
+      "igual": true
+    },
+    "passo420_chrome_cima4_corte": {
+      "prova": "passo-420",
+      "navegador": "chromium",
+      "versao": "159.0.8154.6",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "cima4-corte",
+      "V": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 0,
+        "assinatura": "812011a5"
+      },
+      "C": {
+        "passos": 420,
+        "semente": 1181423739,
+        "tempoDaLargada": 0.03333333333333333,
+        "chegaram": 0,
+        "sairam": 0,
+        "assinatura": "812011a5"
+      },
+      "igual": true
+    },
+    "prova3_grade": {
+      "prova": "prova3-grade",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "ricNativo": "function",
+      "casos": [
+        {
+          "nome": "com-idle-tudo-caro-2d",
+          "pista": "tudo-caro",
+          "modo": "simples",
+          "removerIdle": false,
+          "ricNativo": "function",
+          "ricNaPagina": "function",
+          "comecouIncompleta": true,
+          "encheu": true,
+          "passos": 333,
+          "semente": 1181423739,
+          "tempoDaLargada": 0,
+          "assinatura": "9c3e1044",
+          "fatias": 34,
+          "aposSair": {
+            "sim": false,
+            "rodando": false,
+            "ricAtivos": 0,
+            "to0Ativos": 0
+          },
+          "hashV": "9c3e1044",
+          "assinaturaIgual": true,
+          "erros": [],
+          "passou": true
+        },
+        {
+          "nome": "sem-idle-tudo-caro-2d",
+          "pista": "tudo-caro",
+          "modo": "simples",
+          "removerIdle": true,
+          "ricNativo": "function",
+          "ricNaPagina": "undefined",
+          "comecouIncompleta": true,
+          "encheu": true,
+          "passos": 120,
+          "semente": 1181423739,
+          "tempoDaLargada": 0,
+          "assinatura": "37797bfc",
+          "fatias": 95,
+          "aposSair": {
+            "sim": false,
+            "rodando": false,
+            "ricAtivos": 0,
+            "to0Ativos": 0
+          },
+          "hashV": "37797bfc",
+          "assinaturaIgual": true,
+          "erros": [],
+          "passou": true
+        },
+        {
+          "nome": "sem-idle-cima4-3d",
+          "pista": "cima4-corte",
+          "modo": "3d",
+          "removerIdle": true,
+          "ricNativo": "function",
+          "ricNaPagina": "undefined",
+          "comecouIncompleta": true,
+          "encheu": true,
+          "passos": 412,
+          "semente": 1181423739,
+          "tempoDaLargada": 0,
+          "assinatura": "6ab7d037",
+          "fatias": 154,
+          "aposSair": {
+            "sim": false,
+            "rodando": false,
+            "ricAtivos": 0,
+            "to0Ativos": 0
+          },
+          "hashV": "6ab7d037",
+          "assinaturaIgual": true,
+          "erros": [],
+          "passou": true
+        },
+        {
+          "nome": "sair-no-meio-com-idle",
+          "lado": "C",
+          "removerIdle": false,
+          "controleEsperado": false,
+          "ricNativo": "function",
+          "ricNaPagina": "function",
+          "fatiasAntesDeSair": 0,
+          "incompletaAoSair": true,
+          "logoApos": {
+            "sim": false,
+            "rodando": false,
+            "ricAtivos": 0,
+            "to0Ativos": 0,
+            "rafAtivos": 1
+          },
+          "chamadasDepois": 0,
+          "ricFinal": 0,
+          "to0Final": 0,
+          "vazou": false,
+          "erros": [],
+          "passou": true
+        },
+        {
+          "nome": "sair-no-meio-sem-idle",
+          "lado": "C",
+          "removerIdle": true,
+          "controleEsperado": false,
+          "ricNativo": "function",
+          "ricNaPagina": "undefined",
+          "fatiasAntesDeSair": 1,
+          "incompletaAoSair": true,
+          "logoApos": {
+            "sim": false,
+            "rodando": false,
+            "ricAtivos": 0,
+            "to0Ativos": 0,
+            "rafAtivos": 1
+          },
+          "chamadasDepois": 0,
+          "ricFinal": 0,
+          "to0Final": 0,
+          "vazou": false,
+          "erros": [],
+          "passou": true
+        },
+        {
+          "nome": "controle-K-com-idle",
+          "lado": "K",
+          "removerIdle": false,
+          "controleEsperado": true,
+          "ricNativo": "function",
+          "ricNaPagina": "function",
+          "fatiasAntesDeSair": 0,
+          "incompletaAoSair": true,
+          "logoApos": {
+            "sim": false,
+            "rodando": false,
+            "ricAtivos": 1,
+            "to0Ativos": 0,
+            "rafAtivos": 1
+          },
+          "chamadasDepois": 0,
+          "ricFinal": 1,
+          "to0Final": 0,
+          "vazou": true,
+          "erros": [],
+          "passou": true
+        },
+        {
+          "nome": "controle-KS-sem-idle",
+          "lado": "K",
+          "removerIdle": true,
+          "controleEsperado": true,
+          "ricNativo": "function",
+          "ricNaPagina": "undefined",
+          "fatiasAntesDeSair": 2,
+          "incompletaAoSair": true,
+          "logoApos": {
+            "sim": false,
+            "rodando": false,
+            "ricAtivos": 0,
+            "to0Ativos": 0,
+            "rafAtivos": 2
+          },
+          "chamadasDepois": 0,
+          "ricFinal": 0,
+          "to0Final": 0,
+          "vazou": true,
+          "erros": [],
+          "passou": true
+        }
+      ],
+      "passou": true
+    },
+    "prova4_worker_cima1": {
+      "prova": "prova4-worker-corrida",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "cima1",
+      "dpr": 1,
+      "passo420": {
+        "V": {
+          "passos": 420,
+          "semente": 1181423739,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "7fa13df7"
+        },
+        "V2": {
+          "passos": 420,
+          "semente": 1181423739,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "7fa13df7"
+        },
+        "W": {
+          "passos": 420,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "7fa13df7"
+        }
+      },
+      "resumo": {
+        "cenas": 20,
+        "imagemIgual": 20,
+        "estadoIgual": 20,
+        "ruidoV2ImagemIgual": 20,
+        "ruidoV2EstadoIgual": 20,
+        "pixelControleAcusado": 20,
+        "passo420Igual": true,
+        "mutanteWorker": {
+          "cenas": 20,
+          "imagemDif": 6,
+          "estadoDif": 6,
+          "passo420Dif": true,
+          "parou": null
+        }
+      },
+      "limpo": {
+        "consoleIgual": true,
+        "semErrosW": true,
+        "V": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        },
+        "W": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        }
+      },
+      "ruins": [],
+      "passou": true
+    },
+    "prova4_worker_tudo_caro": {
+      "prova": "prova4-worker-corrida",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "tudo-caro",
+      "dpr": 1,
+      "passo420": {
+        "V": {
+          "passos": 420,
+          "semente": 1181423739,
+          "chegaram": 0,
+          "sairam": 7,
+          "assinatura": "125a47be"
+        },
+        "V2": {
+          "passos": 420,
+          "semente": 1181423739,
+          "chegaram": 0,
+          "sairam": 7,
+          "assinatura": "125a47be"
+        },
+        "W": {
+          "passos": 420,
+          "chegaram": 0,
+          "sairam": 7,
+          "assinatura": "125a47be"
+        }
+      },
+      "resumo": {
+        "cenas": 20,
+        "imagemIgual": 20,
+        "estadoIgual": 20,
+        "ruidoV2ImagemIgual": 20,
+        "ruidoV2EstadoIgual": 20,
+        "pixelControleAcusado": 20,
+        "passo420Igual": true,
+        "mutanteWorker": {
+          "cenas": 20,
+          "imagemDif": 6,
+          "estadoDif": 7,
+          "passo420Dif": true,
+          "parou": null
+        }
+      },
+      "limpo": {
+        "consoleIgual": true,
+        "semErrosW": true,
+        "V": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        },
+        "W": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        }
+      },
+      "ruins": [],
+      "passou": true
+    },
+    "prova4_worker_cima4_corte": {
+      "prova": "prova4-worker-corrida",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "cima4-corte",
+      "dpr": 1,
+      "passo420": {
+        "V": {
+          "passos": 420,
+          "semente": 1181423739,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "2f4d7c99"
+        },
+        "V2": {
+          "passos": 420,
+          "semente": 1181423739,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "2f4d7c99"
+        },
+        "W": {
+          "passos": 420,
+          "chegaram": 0,
+          "sairam": 0,
+          "assinatura": "2f4d7c99"
+        }
+      },
+      "resumo": {
+        "cenas": 20,
+        "imagemIgual": 20,
+        "estadoIgual": 20,
+        "ruidoV2ImagemIgual": 20,
+        "ruidoV2EstadoIgual": 20,
+        "pixelControleAcusado": 20,
+        "passo420Igual": true
+      },
+      "limpo": {
+        "consoleIgual": true,
+        "semErrosW": true,
+        "V": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        },
+        "W": {
+          "console": [],
+          "erros": [],
+          "falhas": []
+        }
+      },
+      "ruins": [],
+      "passou": true
+    },
+    "prova4_worker_falhas": {
+      "prova": "prova4-worker-falhas",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "casos": [
+        {
+          "caso": "falha-abertura",
+          "pista": "cima1",
+          "antes": {
+            "motor": false,
+            "workerIndisponivel": true,
+            "temCompletarCelulas": true,
+            "semente": 1181423739
+          },
+          "apos": {
+            "passos": 182,
+            "tempoDaLargada": 0.2333333333333333,
+            "assinatura": "f6d221ee",
+            "semente": 1181423739,
+            "motor": false
+          },
+          "hashV": "f6d221ee",
+          "assinaturaIgual": true,
+          "segundaVez": {
+            "motor": false,
+            "workerIndisponivel": true
+          },
+          "erros": [],
+          "consoleErr": [],
+          "passou": true
+        },
+        {
+          "caso": "falha-abertura",
+          "pista": "tudo-caro",
+          "antes": {
+            "motor": false,
+            "workerIndisponivel": true,
+            "temCompletarCelulas": true,
+            "semente": 1181423739
+          },
+          "apos": {
+            "passos": 181,
+            "tempoDaLargada": 0.5166666666666666,
+            "assinatura": "362c6342",
+            "semente": 1181423739,
+            "motor": false
+          },
+          "hashV": "362c6342",
+          "assinaturaIgual": true,
+          "segundaVez": {
+            "motor": false,
+            "workerIndisponivel": true
+          },
+          "erros": [],
+          "consoleErr": [],
+          "passou": true
+        },
+        {
+          "caso": "falha-meio",
+          "pista": "cima1",
+          "iniciouComWorker": true,
+          "naFalha": {
+            "aviso": "O teste não conseguiu avançar a física neste navegador.\nTente \"Recomeçar\". Se continuar, abra o site no Chrome ou no Safari.\n(motivo: A física em segundo plano parou. Recomeçar usa o modo normal.) Recomeçar Voltar ao editor",
+            "workerIndisponivel": true,
+            "erro": true
+          },
+          "aposRecomecar": {
+            "motor": false,
+            "workerIndisponivel": true,
+            "temCompletarCelulas": true,
+            "avisoOculto": true
+          },
+          "apos": {
+            "passos": 182,
+            "tempoDaLargada": 0.39999999999999997,
+            "assinatura": "9b630fd8",
+            "semente": 4172357258,
+            "motor": false
+          },
+          "hashV": "9b630fd8",
+          "assinaturaIgual": true,
+          "erros": [],
+          "consoleErr": [
+            "error: TESTE: Error"
+          ],
+          "passou": true
+        },
+        {
+          "caso": "falha-meio",
+          "pista": "tudo-caro",
+          "iniciouComWorker": true,
+          "naFalha": {
+            "aviso": "O teste não conseguiu avançar a física neste navegador.\nTente \"Recomeçar\". Se continuar, abra o site no Chrome ou no Safari.\n(motivo: A física em segundo plano parou. Recomeçar usa o modo normal.) Recomeçar Voltar ao editor",
+            "workerIndisponivel": true,
+            "erro": true
+          },
+          "aposRecomecar": {
+            "motor": false,
+            "workerIndisponivel": true,
+            "temCompletarCelulas": true,
+            "avisoOculto": true
+          },
+          "apos": {
+            "passos": 184,
+            "tempoDaLargada": 0.6000000000000002,
+            "assinatura": "5577a996",
+            "semente": 4172357258,
+            "motor": false
+          },
+          "hashV": "5577a996",
+          "assinaturaIgual": true,
+          "erros": [],
+          "consoleErr": [
+            "error: TESTE: Error"
+          ],
+          "passou": true
+        }
+      ],
+      "passou": true
+    },
+    "prova5_preload": {
+      "prova": "prova5-preload",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "resultados": [
+        {
+          "modoCache": "public-max-age-60",
+          "cacheControl": "public, max-age=60",
+          "todosPreloadPresentes": true,
+          "todosPreloadPedidosUmaVez": true,
+          "semDuplicados": true,
+          "semErrosOuAvisos": true,
+          "semRapier": true,
+          "passou": true,
+          "V": {
+            "linksPreloadCount": 0,
+            "linksPreload": [],
+            "totalPedidos": 15,
+            "contagens": {
+              "index.html": 1,
+              "icones/tabler-icons.min.css": 1,
+              "externo.js": 1,
+              "marca.js": 1,
+              "editor.js": 1,
+              "codigo.js": 1,
+              "fisica.js": 1,
+              "bolinhas.js": 1,
+              "versao.js": 1,
+              "blocos.js": 1,
+              "desenho.js": 1,
+              "tartaruga.js": 1,
+              "temas.js": 1,
+              "arte.js": 1,
+              "icones/fonts/tabler-icons.woff2": 1
+            },
+            "duplicados": [],
+            "statusRuins": [],
+            "rapierNaAbertura": false,
+            "pageErrors": [],
+            "reqFailed": [],
+            "consoleMsgs": [],
+            "warningsOuErrors": []
+          },
+          "C": {
+            "linksPreloadCount": 12,
+            "linksPreload": [
+              "./externo.js",
+              "./marca.js",
+              "./editor.js",
+              "./codigo.js",
+              "./versao.js",
+              "./blocos.js",
+              "./fisica.js",
+              "./desenho.js",
+              "./bolinhas.js",
+              "./temas.js",
+              "./tartaruga.js",
+              "./arte.js"
+            ],
+            "totalPedidos": 15,
+            "contagens": {
+              "index.html": 1,
+              "icones/tabler-icons.min.css": 1,
+              "externo.js": 1,
+              "fisica.js": 1,
+              "codigo.js": 1,
+              "marca.js": 1,
+              "desenho.js": 1,
+              "bolinhas.js": 1,
+              "editor.js": 1,
+              "tartaruga.js": 1,
+              "arte.js": 1,
+              "temas.js": 1,
+              "blocos.js": 1,
+              "versao.js": 1,
+              "icones/fonts/tabler-icons.woff2": 1
+            },
+            "duplicados": [],
+            "statusRuins": [],
+            "rapierNaAbertura": false,
+            "pageErrors": [],
+            "reqFailed": [],
+            "consoleMsgs": [],
+            "warningsOuErrors": []
+          }
+        },
+        {
+          "modoCache": "sem-cache-control",
+          "cacheControl": null,
+          "todosPreloadPresentes": true,
+          "todosPreloadPedidosUmaVez": true,
+          "semDuplicados": true,
+          "semErrosOuAvisos": true,
+          "semRapier": true,
+          "passou": true,
+          "V": {
+            "linksPreloadCount": 0,
+            "linksPreload": [],
+            "totalPedidos": 15,
+            "contagens": {
+              "index.html": 1,
+              "icones/tabler-icons.min.css": 1,
+              "externo.js": 1,
+              "marca.js": 1,
+              "editor.js": 1,
+              "codigo.js": 1,
+              "versao.js": 1,
+              "blocos.js": 1,
+              "fisica.js": 1,
+              "desenho.js": 1,
+              "bolinhas.js": 1,
+              "tartaruga.js": 1,
+              "temas.js": 1,
+              "arte.js": 1,
+              "icones/fonts/tabler-icons.woff2": 1
+            },
+            "duplicados": [],
+            "statusRuins": [],
+            "rapierNaAbertura": false,
+            "pageErrors": [],
+            "reqFailed": [],
+            "consoleMsgs": [],
+            "warningsOuErrors": []
+          },
+          "C": {
+            "linksPreloadCount": 12,
+            "linksPreload": [
+              "./externo.js",
+              "./marca.js",
+              "./editor.js",
+              "./codigo.js",
+              "./versao.js",
+              "./blocos.js",
+              "./fisica.js",
+              "./desenho.js",
+              "./bolinhas.js",
+              "./temas.js",
+              "./tartaruga.js",
+              "./arte.js"
+            ],
+            "totalPedidos": 15,
+            "contagens": {
+              "index.html": 1,
+              "icones/tabler-icons.min.css": 1,
+              "externo.js": 1,
+              "codigo.js": 1,
+              "marca.js": 1,
+              "desenho.js": 1,
+              "fisica.js": 1,
+              "editor.js": 1,
+              "temas.js": 1,
+              "tartaruga.js": 1,
+              "arte.js": 1,
+              "bolinhas.js": 1,
+              "blocos.js": 1,
+              "versao.js": 1,
+              "icones/fonts/tabler-icons.woff2": 1
+            },
+            "duplicados": [],
+            "statusRuins": [],
+            "rapierNaAbertura": false,
+            "pageErrors": [],
+            "reqFailed": [],
+            "consoleMsgs": [],
+            "warningsOuErrors": []
+          }
+        },
+        {
+          "modoCache": "no-store",
+          "cacheControl": "no-store",
+          "todosPreloadPresentes": true,
+          "todosPreloadPedidosUmaVez": true,
+          "semDuplicados": true,
+          "semErrosOuAvisos": true,
+          "semRapier": true,
+          "passou": true,
+          "V": {
+            "linksPreloadCount": 0,
+            "linksPreload": [],
+            "totalPedidos": 15,
+            "contagens": {
+              "index.html": 1,
+              "icones/tabler-icons.min.css": 1,
+              "externo.js": 1,
+              "marca.js": 1,
+              "editor.js": 1,
+              "codigo.js": 1,
+              "versao.js": 1,
+              "blocos.js": 1,
+              "fisica.js": 1,
+              "desenho.js": 1,
+              "bolinhas.js": 1,
+              "tartaruga.js": 1,
+              "temas.js": 1,
+              "arte.js": 1,
+              "icones/fonts/tabler-icons.woff2": 1
+            },
+            "duplicados": [],
+            "statusRuins": [],
+            "rapierNaAbertura": false,
+            "pageErrors": [],
+            "reqFailed": [],
+            "consoleMsgs": [],
+            "warningsOuErrors": []
+          },
+          "C": {
+            "linksPreloadCount": 12,
+            "linksPreload": [
+              "./externo.js",
+              "./marca.js",
+              "./editor.js",
+              "./codigo.js",
+              "./versao.js",
+              "./blocos.js",
+              "./fisica.js",
+              "./desenho.js",
+              "./bolinhas.js",
+              "./temas.js",
+              "./tartaruga.js",
+              "./arte.js"
+            ],
+            "totalPedidos": 15,
+            "contagens": {
+              "index.html": 1,
+              "icones/tabler-icons.min.css": 1,
+              "marca.js": 1,
+              "editor.js": 1,
+              "codigo.js": 1,
+              "externo.js": 1,
+              "versao.js": 1,
+              "blocos.js": 1,
+              "fisica.js": 1,
+              "desenho.js": 1,
+              "bolinhas.js": 1,
+              "temas.js": 1,
+              "tartaruga.js": 1,
+              "arte.js": 1,
+              "icones/fonts/tabler-icons.woff2": 1
+            },
+            "duplicados": [],
+            "statusRuins": [],
+            "rapierNaAbertura": false,
+            "pageErrors": [],
+            "reqFailed": [],
+            "consoleMsgs": [],
+            "warningsOuErrors": []
+          }
+        }
+      ],
+      "passou": true
+    },
+    "prova6_contexto_cima1": {
+      "prova": "prova6-contexto",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "cima1",
+      "metodo": "Simulação de perda via isContextLost()=true + evento contextlost + limpeza do backing store + evento contextrestored (sem perda real de GPU em software headless); comparado no mesmo instante F.agora contra controle sem perda (Vref e Cref) e contra v2.97 (V vs C).",
+      "comparacao": {
+        "editorVC": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "editorCvsRef": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "editorVvsRef": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "testar2dVC": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "testar2dCvsRef": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "testar2dVvsRef": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "testar3dVC": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "testar3dCvsRef": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "testar3dVvsRef": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        }
+      },
+      "resumo": {
+        "editorLimpouAntesDeRestaurar": true,
+        "editorRecuperouExato": true,
+        "editorDepoisIgualVC": true,
+        "testar2dDetectouPerda": true,
+        "testar2dRecuperouExato": true,
+        "testar2dDepoisIgualVC": true,
+        "testar3dDetectouPerda": true,
+        "testar3dRecuperouSemErro": true,
+        "testar3dRecuperouIgualABase": true,
+        "semErrosC": true
+      },
+      "V": {
+        "infoCanvas": {
+          "temIsContextLostNativo": true,
+          "perdaRealGpuPossivelEmSoftware": false
+        },
+        "editor": {
+          "perda": {
+            "canvasesRastreados": 33,
+            "defaultPrevented": false
+          },
+          "vaziaDifDeAntes": 51130
+        },
+        "testar": {
+          "simples": {
+            "durante": {
+              "erro": true,
+              "aviso": "O teste não conseguiu desenhar a pista neste navegador.\nTente \"Recomeçar\". Se continuar, abra o site no Chrome ou no Safari.\n(motivo: o navegador tirou a tela do teste) Recomeçar Voltar ao editor",
+              "avisoVisivel": true
+            },
+            "aposEstado": {
+              "erro": false,
+              "aviso": "",
+              "avisoVisivel": false
+            }
+          },
+          "3d": {
+            "durante": {
+              "erro": true,
+              "aviso": "O teste não conseguiu desenhar a pista neste navegador.\nTente \"Recomeçar\". Se continuar, abra o site no Chrome ou no Safari.\n(motivo: o navegador tirou a tela do teste) Recomeçar Voltar ao editor",
+              "avisoVisivel": true
+            },
+            "aposEstado": {
+              "erro": false,
+              "aviso": "",
+              "avisoVisivel": false
+            }
+          }
+        },
+        "erros": [],
+        "consoleMsgs": [
+          "error: TESTE: Error",
+          "error: TESTE: Error"
+        ]
+      },
+      "C": {
+        "infoCanvas": {
+          "temIsContextLostNativo": true,
+          "perdaRealGpuPossivelEmSoftware": false
+        },
+        "editor": {
+          "perda": {
+            "canvasesRastreados": 33,
+            "defaultPrevented": false
+          },
+          "vaziaDifDeAntes": 51130
+        },
+        "testar": {
+          "simples": {
+            "durante": {
+              "erro": true,
+              "aviso": "O teste não conseguiu desenhar a pista neste navegador.\nTente \"Recomeçar\". Se continuar, abra o site no Chrome ou no Safari.\n(motivo: o navegador tirou a tela do teste) Recomeçar Voltar ao editor",
+              "avisoVisivel": true
+            },
+            "aposEstado": {
+              "erro": false,
+              "aviso": "",
+              "avisoVisivel": false
+            }
+          },
+          "3d": {
+            "durante": {
+              "erro": true,
+              "aviso": "O teste não conseguiu desenhar a pista neste navegador.\nTente \"Recomeçar\". Se continuar, abra o site no Chrome ou no Safari.\n(motivo: o navegador tirou a tela do teste) Recomeçar Voltar ao editor",
+              "avisoVisivel": true
+            },
+            "aposEstado": {
+              "erro": false,
+              "aviso": "",
+              "avisoVisivel": false
+            }
+          }
+        },
+        "erros": [],
+        "consoleMsgs": [
+          "error: TESTE: Error",
+          "error: TESTE: Error"
+        ]
+      },
+      "passou": true
+    },
+    "prova6_contexto_tudo_caro": {
+      "prova": "prova6-contexto",
+      "navegador": "firefox",
+      "versao": "159.0",
+      "base": "d0b95eca",
+      "candidata": "d9377623",
+      "pista": "tudo-caro",
+      "metodo": "Simulação de perda via isContextLost()=true + evento contextlost + limpeza do backing store + evento contextrestored (sem perda real de GPU em software headless); comparado no mesmo instante F.agora contra controle sem perda (Vref e Cref) e contra v2.97 (V vs C).",
+      "comparacao": {
+        "editorVC": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "editorCvsRef": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "editorVvsRef": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "testar2dVC": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "testar2dCvsRef": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "testar2dVvsRef": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "testar3dVC": {
+          "n": 0,
+          "total": 1024000,
+          "taxa": 0,
+          "maior": 0,
+          "mediaDif": 0,
+          "caixa": null
+        },
+        "testar3dCvsRef": {
+          "n": 1058,
+          "total": 1024000,
+          "taxa": 0.001033,
+          "maior": 41,
+          "mediaDif": 13.55,
+          "caixa": [
+            361,
+            126,
+            926,
+            783
+          ]
+        },
+        "testar3dVvsRef": {
+          "n": 1058,
+          "total": 1024000,
+          "taxa": 0.001033,
+          "maior": 41,
+          "mediaDif": 13.55,
+          "caixa": [
+            361,
+            126,
+            926,
+            783
+          ]
+        }
+      },
+      "resumo": {
+        "editorLimpouAntesDeRestaurar": true,
+        "editorRecuperouExato": true,
+        "editorDepoisIgualVC": true,
+        "testar2dDetectouPerda": true,
+        "testar2dRecuperouExato": true,
+        "testar2dDepoisIgualVC": true,
+        "testar3dDetectouPerda": true,
+        "testar3dRecuperouSemErro": true,
+        "testar3dRecuperouIgualABase": true,
+        "semErrosC": true
+      },
+      "V": {
+        "infoCanvas": {
+          "temIsContextLostNativo": true,
+          "perdaRealGpuPossivelEmSoftware": false
+        },
+        "editor": {
+          "perda": {
+            "canvasesRastreados": 33,
+            "defaultPrevented": false
+          },
+          "vaziaDifDeAntes": 96103
+        },
+        "testar": {
+          "simples": {
+            "durante": {
+              "erro": true,
+              "aviso": "O teste não conseguiu desenhar a pista neste navegador.\nTente \"Recomeçar\". Se continuar, abra o site no Chrome ou no Safari.\n(motivo: o navegador tirou a tela do teste) Recomeçar Voltar ao editor",
+              "avisoVisivel": true
+            },
+            "aposEstado": {
+              "erro": false,
+              "aviso": "",
+              "avisoVisivel": false
+            }
+          },
+          "3d": {
+            "durante": {
+              "erro": true,
+              "aviso": "O teste não conseguiu desenhar a pista neste navegador.\nTente \"Recomeçar\". Se continuar, abra o site no Chrome ou no Safari.\n(motivo: o navegador tirou a tela do teste) Recomeçar Voltar ao editor",
+              "avisoVisivel": true
+            },
+            "aposEstado": {
+              "erro": false,
+              "aviso": "",
+              "avisoVisivel": false
+            }
+          }
+        },
+        "erros": [],
+        "consoleMsgs": [
+          "error: TESTE: Error",
+          "error: TESTE: Error"
+        ]
+      },
+      "C": {
+        "infoCanvas": {
+          "temIsContextLostNativo": true,
+          "perdaRealGpuPossivelEmSoftware": false
+        },
+        "editor": {
+          "perda": {
+            "canvasesRastreados": 33,
+            "defaultPrevented": false
+          },
+          "vaziaDifDeAntes": 96103
+        },
+        "testar": {
+          "simples": {
+            "durante": {
+              "erro": true,
+              "aviso": "O teste não conseguiu desenhar a pista neste navegador.\nTente \"Recomeçar\". Se continuar, abra o site no Chrome ou no Safari.\n(motivo: o navegador tirou a tela do teste) Recomeçar Voltar ao editor",
+              "avisoVisivel": true
+            },
+            "aposEstado": {
+              "erro": false,
+              "aviso": "",
+              "avisoVisivel": false
+            }
+          },
+          "3d": {
+            "durante": {
+              "erro": true,
+              "aviso": "O teste não conseguiu desenhar a pista neste navegador.\nTente \"Recomeçar\". Se continuar, abra o site no Chrome ou no Safari.\n(motivo: o navegador tirou a tela do teste) Recomeçar Voltar ao editor",
+              "avisoVisivel": true
+            },
+            "aposEstado": {
+              "erro": false,
+              "aviso": "",
+              "avisoVisivel": false
+            }
+          }
+        },
+        "erros": [],
+        "consoleMsgs": [
+          "error: TESTE: Error",
+          "error: TESTE: Error"
+        ]
+      },
+      "passou": true
+    }
+  }
+}
