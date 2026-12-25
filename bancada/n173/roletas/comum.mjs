@@ -12,7 +12,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // Controles, todos sobre a B: I = igual; A = atraso plantado dentro de varrerPasRapidas, a função que a N mexe; X = física torta (uma bolinha empurrada 1 mm no passo 100).
 const B = "d0b95eca";
 export const REFS = { B, N: "0099a193", I: B, A: B, X: B };
-export const atrasoMs = (cpu) => (cpu > 1 ? 2 : 0.4);   // (menos que a diferença esperada na Tudo Caro: ~3,5 ms por passo em 4x e ~0,7 em 1x; ver RODAR.md)
+const DO_ENSAIO = process.platform === "win32" ? 0 : Number(process.env.N173_ATRASO_MS || 0);   // (só no ensaio em Linux: a máquina dividida tem ruído maior que o atraso de verdade)
+export const atrasoMs = (cpu) => DO_ENSAIO || (cpu > 1 ? 2 : 0.4);   // (menos que a diferença esperada na Tudo Caro: ~3,5 ms por passo em 4x e ~0,7 em 1x; ver RODAR.md)
 export const PASSOS_ANTES = 60;   // passos dados antes de Largar, sempre os mesmos: sem isso cada tomada larga num ponto diferente do giro das roletas e a corrida é outra
 const git = (...a) => execFileSync("git", a, { maxBuffer: 64 * 1024 * 1024, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
 export const pistaDeEstresse = (id) => (id.startsWith("cima") ? null : JSON.parse(git("show", `42702a83:bancada/pistas-estresse/${id}.json`)));

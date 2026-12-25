@@ -9,7 +9,7 @@ import { extname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 // V = v2.97; P = os dois PRs de base; C = F144. Controles: I = P outra vez (igual); A = P com ATRASO_MS a mais em cada reanálise.
 export const REFS = { V: "d0b95eca", P: "d3f4d27f", C: "ba4cb599", I: "d3f4d27f", A: "d3f4d27f" };
-export const ATRASO_MS = 17;   // (a menor piora que o T1 viu no ponto 1: é o que a prova tem de enxergar)
+export const ATRASO_MS = (process.platform !== "win32" && Number(process.env.N173_ATRASO_MS)) || 17;   // (a menor piora que o T1 viu no ponto 1: é o que a prova tem de enxergar)
 const git = (...a) => execFileSync("git", a, { maxBuffer: 64 * 1024 * 1024, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
 export const pistaDeEstresse = (id) => (id.startsWith("cima") ? null : JSON.parse(git("show", `42702a83:bancada/pistas-estresse/${id}.json`)));
 // (Linux: só o ensaio do roteiro; a régua é do Windows)
