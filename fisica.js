@@ -347,6 +347,12 @@ function indiceDosBlocos(tamanho, chaves) {
   };
 }
 function montarCelulas(sim) {
+  const montagem = iniciarCelulas(sim);
+  if (!montagem) return null;
+  montagem.completar();
+  return montagem.celulas;
+}
+function iniciarCelulas(sim) {
   const zonas = sim.pista.zonas || [];
   if (!zonas.length) return null;
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
@@ -385,9 +391,9 @@ function montarCelulas(sim) {
   const indicesDosPisos = pisos?.map((p, i) => indiceDoPoligono.get(p) ?? zonas.length + i);
   // (12/12) Esta classificação e a de refazerCelula (depois da queda)
   // têm que mudar juntas pra dar a mesma resposta.
-  for (const [by, linha] of linhas) {
+  function preencherLinha(by, linha, n) {   // (n: qual das 8 linhas de células do bloco)
     const j0 = by * LADO_DO_BLOCO - dy;
-    for (let j = Math.max(0, j0); j < Math.min(ny, j0 + LADO_DO_BLOCO); j++) {
+    for (let j = Math.max(0, j0 + n); j < Math.min(ny, j0 + n + 1); j++) {
       const cy = y1 + (j + 0.5) * LADO, deslocamento = (j - j0) * LADO_DO_BLOCO;
       const contornos = [];
       for (const { bx, base, zona, piso } of linha) {
@@ -417,13 +423,27 @@ function montarCelulas(sim) {
       }
     }
   }
-  const atalhos = new Uint8Array(blocos.size * CELULAS_POR_BLOCO);
-  const c = { x1, y1, nx, ny, dx, dy, colunas, blocos, valores, atalhos, vazio, regrasDosAtalhos: null };
-  marcarAtalhosDasCelulas(sim.pista, c);
-  return c;
+  const c = { x1, y1, nx, ny, dx, dy, colunas, blocos, valores, atalhos: null, vazio, regrasDosAtalhos: null };
+  // A corrida pode andar com a grade pela metade: célula em 0 ainda não foi
+  // confirmada e faz a conta exata. Os atalhos só entram quando completos.
+  function* etapas() {
+    for (const [by, linha] of linhas) for (let n = 0; n < LADO_DO_BLOCO; n++) { preencherLinha(by, linha, n); yield; }
+    yield* marcarAtalhosDasCelulas(sim.pista, c);
+  }
+  let fila = null;
+  function completar(pausar) {   // (true = terminou)
+    fila ??= etapas();
+    // (se der erro no meio, a próxima tentativa refaz do começo: a fila de um gerador que falhou parece pronta)
+    try { while (!fila.next().done) if (pausar && pausar()) return false; }
+    catch (e) { fila = null; throw e; }
+    return true;
+  }
+  return { celulas: c, completar };
 }
-function marcarAtalhosDasCelulas(pista, c) {
-  const { x1, y1, nx, ny, atalhos } = c;
+const FATIA_DOS_ATALHOS = 4096;
+function* marcarAtalhosDasCelulas(pista, c) {
+  const { x1, y1, nx, ny } = c;
+  const atalhos = new Uint8Array(c.valores.length);
   const paredes = pista.paredes || [], turbos = pista.turbos || [], bumpers = pista.bumpers || [], caixas = pista.caixas || [], canhoes = pista.canhoes || [];
   const gCol0 = Math.floor((x1 - 0.01) / CELULA), gCol1 = Math.floor((x1 + nx * LADO + 0.01) / CELULA);
   const gLin0 = Math.floor((y1 - 0.01) / CELULA), gLin1 = Math.floor((y1 + ny * LADO + 0.01) / CELULA);
@@ -493,12 +513,14 @@ function marcarAtalhosDasCelulas(pista, c) {
   }
   const inicial = (temSemParede ? SEM_PAREDE : 0) | (temSemTurbo ? SEM_TURBO : 0) | (temSemPeca ? SEM_PECA_PERTO : 0);
   atalhos.fill(inicial);
-  c.regrasDosAtalhos = { pista, alcanceDaParede, temSemParede, temSemTurbo, temSemPeca, dadosBumpers, dadosCaixas, dadosCanhoes };
+  const regras = { pista, alcanceDaParede, temSemParede, temSemTurbo, temSemPeca, dadosBumpers, dadosCaixas, dadosCanhoes };
+  let visitadas = 0;
   if (temSemParede && alcanceDaParede >= 0) {
     const rp = alcanceDaParede + MEIA_DIAGONAL + 0.01;
     for (const [ax, ay, bx, by] of paredes) {
       const i0 = Math.max(0, Math.floor((Math.min(ax, bx) - rp - x1) / LADO)), i1 = Math.min(nx - 1, Math.floor((Math.max(ax, bx) + rp - x1) / LADO));
       const j0 = Math.max(0, Math.floor((Math.min(ay, by) - rp - y1) / LADO)), j1 = Math.min(ny - 1, Math.floor((Math.max(ay, by) + rp - y1) / LADO));
+      if (!(i0 <= i1 && j0 <= j1)) continue;
       for (let j = j0; j <= j1; j++) {
         const cy = y1 + (j + 0.5) * LADO;
         for (let i = i0; i <= i1; i++) {
@@ -506,6 +528,8 @@ function marcarAtalhosDasCelulas(pista, c) {
           if (k < 0 || !(atalhos[k] & SEM_PAREDE)) continue;
           if (distanciaAoSegmento(x1 + (i + 0.5) * LADO, cy, ax, ay, bx, by) <= rp) atalhos[k] &= ~SEM_PAREDE;
         }
+        visitadas += i1 - i0 + 1;
+        if (visitadas >= FATIA_DOS_ATALHOS) { visitadas = 0; yield; }
       }
     }
   }
@@ -516,6 +540,7 @@ function marcarAtalhosDasCelulas(pista, c) {
       for (const [px, py] of t.poligono) { tx1 = Math.min(tx1, px); ty1 = Math.min(ty1, py); tx2 = Math.max(tx2, px); ty2 = Math.max(ty2, py); }
       const i0 = Math.max(0, Math.floor((tx1 - rt - x1) / LADO)), i1 = Math.min(nx - 1, Math.floor((tx2 + rt - x1) / LADO));
       const j0 = Math.max(0, Math.floor((ty1 - rt - y1) / LADO)), j1 = Math.min(ny - 1, Math.floor((ty2 + rt - y1) / LADO));
+      if (!(i0 <= i1 && j0 <= j1)) continue;
       for (let j = j0; j <= j1; j++) {
         const cy = y1 + (j + 0.5) * LADO;
         let contorno = null;
@@ -525,6 +550,8 @@ function marcarAtalhosDasCelulas(pista, c) {
           contorno ??= contornoNaLinha(t.poligono, cy);
           if (classeNoContorno(x1 + (i + 0.5) * LADO, contorno) !== 0) atalhos[k] &= ~SEM_TURBO;
         }
+        visitadas += i1 - i0 + 1;
+        if (visitadas >= FATIA_DOS_ATALHOS) { visitadas = 0; yield; }
       }
     }
   }
@@ -533,6 +560,7 @@ function marcarAtalhosDasCelulas(pista, c) {
       const b3 = idx * 3, ux = dadosBumpers[b3], uy = dadosBumpers[b3 + 1], rb = dadosBumpers[b3 + 2] + MEIA_DIAGONAL + 0.01, rb2 = rb * rb;
       const i0 = Math.max(0, Math.floor((ux - rb - x1) / LADO)), i1 = Math.min(nx - 1, Math.floor((ux + rb - x1) / LADO));
       const j0 = Math.max(0, Math.floor((uy - rb - y1) / LADO)), j1 = Math.min(ny - 1, Math.floor((uy + rb - y1) / LADO));
+      if (!(i0 <= i1 && j0 <= j1)) continue;
       for (let j = j0; j <= j1; j++) {
         const dy = y1 + (j + 0.5) * LADO - uy, dy2 = dy * dy;
         for (let i = i0; i <= i1; i++) {
@@ -541,6 +569,8 @@ function marcarAtalhosDasCelulas(pista, c) {
           const dx = x1 + (i + 0.5) * LADO - ux;
           if (dx * dx + dy2 <= rb2) atalhos[k] &= ~SEM_PECA_PERTO;
         }
+        visitadas += i1 - i0 + 1;
+        if (visitadas >= FATIA_DOS_ATALHOS) { visitadas = 0; yield; }
       }
     }
     for (let idx = 0; idx < caixas.length; idx++) {
@@ -550,6 +580,7 @@ function marcarAtalhosDasCelulas(pista, c) {
       const limExp = lim + MEIA_DIAGONAL + 0.01, rc = limExp * Math.SQRT2, co = Math.cos(ang), si = Math.sin(ang);
       const i0 = Math.max(0, Math.floor((qx - rc - x1) / LADO)), i1 = Math.min(nx - 1, Math.floor((qx + rc - x1) / LADO));
       const j0 = Math.max(0, Math.floor((qy - rc - y1) / LADO)), j1 = Math.min(ny - 1, Math.floor((qy + rc - y1) / LADO));
+      if (!(i0 <= i1 && j0 <= j1)) continue;
       for (let j = j0; j <= j1; j++) {
         const dy = y1 + (j + 0.5) * LADO - qy;
         for (let i = i0; i <= i1; i++) {
@@ -558,6 +589,8 @@ function marcarAtalhosDasCelulas(pista, c) {
           const dx = x1 + (i + 0.5) * LADO - qx;
           if (Math.abs(dx * co + dy * si) <= limExp && Math.abs(-dx * si + dy * co) <= limExp) atalhos[k] &= ~SEM_PECA_PERTO;
         }
+        visitadas += i1 - i0 + 1;
+        if (visitadas >= FATIA_DOS_ATALHOS) { visitadas = 0; yield; }
       }
     }
     for (const chave of chavesDosCanhoes) {
@@ -566,13 +599,20 @@ function marcarAtalhosDasCelulas(pista, c) {
         const gx = (chave - gy) / 65536;
         const i0 = Math.max(0, Math.floor((gx * CELULA - 0.01 - x1) / LADO)), i1 = Math.min(nx - 1, Math.floor(((gx + 1) * CELULA + 0.01 - x1) / LADO));
         const j0 = Math.max(0, Math.floor((gy * CELULA - 0.01 - y1) / LADO)), j1 = Math.min(ny - 1, Math.floor(((gy + 1) * CELULA + 0.01 - y1) / LADO));
-        for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-          const k = indiceDaCelula(c, i, j);
-          if (k >= 0) atalhos[k] &= ~SEM_PECA_PERTO;
+        if (!(i0 <= i1 && j0 <= j1)) continue;
+        for (let j = j0; j <= j1; j++) {
+          for (let i = i0; i <= i1; i++) {
+            const k = indiceDaCelula(c, i, j);
+            if (k >= 0) atalhos[k] &= ~SEM_PECA_PERTO;
+          }
+          visitadas += i1 - i0 + 1;
+          if (visitadas >= FATIA_DOS_ATALHOS) { visitadas = 0; yield; }
         }
       }
     }
   }
+  c.atalhos = atalhos;
+  c.regrasDosAtalhos = regras;
 }
 function atalhosValidosNoPasso(sim, cel) {
   const r = cel && cel.atalhos ? cel.regrasDosAtalhos : null;
@@ -696,13 +736,17 @@ function dadosDaPista(pista) {
   }
   return dados;
 }
-function prepararPista(pista) {
+function prepararPista(pista, adiarCelulas = false) {
   const dados = dadosDaPista(pista);
   if (dados.preparo) {
     const { preparo } = dados;
     if (!Object.is(preparo.faixaDaRampa, RAMPA.faixa)) {
       preparo.gradeDasParedes = montarGradeDasParedes(pista.paredes);
       preparo.faixaDaRampa = RAMPA.faixa;
+    }
+    if (!adiarCelulas && preparo.completarCelulas) {
+      preparo.completarCelulas();
+      preparo.completarCelulas = null;
     }
     return preparo;
   }
@@ -741,8 +785,11 @@ function prepararPista(pista) {
     if (roletas.size) paredeDaRoleta = Uint8Array.from(pista.blocoDaParede, (id) => (roletas.has(id) ? 1 : 0));
   }
   const funis = pista.funis || [];
+  const entradaDasCelulas = { pista, grade, gradeDosPisos };
+  const montagem = adiarCelulas ? iniciarCelulas(entradaDasCelulas) : null;
+  const celulas = adiarCelulas ? montagem?.celulas ?? null : montarCelulas(entradaDasCelulas);
   dados.preparo = {
-    grade, gradeDosPisos, gradeDosTurbos, celulas: montarCelulas({ pista, grade, gradeDosPisos }),
+    grade, gradeDosPisos, gradeDosTurbos, celulas, completarCelulas: montagem?.completar ?? null,
     gradeDasParedes: montarGradeDasParedes(pista.paredes), faixaDaRampa: RAMPA.faixa,
     pontasDasParedes: pontasDasParedes(pista.paredes),
     narizes: (pista.zonas || []).filter((z) => z.nariz).map((z) => z.nariz.p),   // (as pontas dos narizes das Divisões: sem pulo nelas)
@@ -753,9 +800,15 @@ function prepararPista(pista) {
   };
   return dados.preparo;
 }
-export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
+function vincularCelulasAdiadas(sim, preparo) {
+  sim.completarCelulas = (pausar) => {
+    if (preparo.completarCelulas && !preparo.completarCelulas(pausar)) return;
+    preparo.completarCelulas = sim.completarCelulas = null;
+  };
+}
+export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO, adiarCelulas = false } = {}) {
   const a = { ...AJUSTE_PADRAO, ...ajuste };
-  const p = prepararPista(pista);
+  const p = prepararPista(pista, adiarCelulas);
   const mundo = new RAPIER.World({ x: 0, y: 0 });
   const sim = { RAPIER, mundo, pista, ajuste: a, semente: null, passos: 0, tempo: 0, largou: false, tempoDaLargada: null,
                 batalha: null,   // (BATTLE ROYALE: ver arena.js; null = corrida)
@@ -764,6 +817,7 @@ export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO } = {}) {
                 gradeDasParedes: p.gradeDasParedes, pontasDasParedes: p.pontasDasParedes, ladoDasParedes: p.ladoDasParedes,
                 narizes: p.narizes, celulas: p.celulas, paredeDaRoleta: p.paredeDaRoleta, canhoes: p.canhoes, funis: p.funis, temPinosNoFunil: p.temPinosNoFunil,
                 reboteDoBumper: BUMPER.rebote || reboteDaPista(pista) };
+  if (p.completarCelulas) vincularCelulasAdiadas(sim, p);
   // Cada mundo põe as peças na MESMA ordem de antes (até os handles importam).
   // Paredes: cápsulas (pontas redondas: sem quina na emenda) e postes: círculos
   for (const parede of p.paredes) guardarParede(sim, parede);
@@ -2250,6 +2304,7 @@ function tirarDaGrade(grade, forma, indices, folga, C) {
   }
 }
 export function derrubarBlocos(sim, ids) {
+  sim.completarCelulas?.();   // (a queda copia a grade: a cópia não seria mais preenchida)
   const P = sim.pista, cai = (id) => ids.has(id);
   if (!sim.blocosCaidos) {
     // A preparação serve a várias corridas. Só esta simulação perde os blocos.
