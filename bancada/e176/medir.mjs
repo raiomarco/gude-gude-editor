@@ -312,14 +312,13 @@ async function executarTomada(serie, bloco, pos, lado, papel) {
     };
   }
 
+  const arvIniSegs = cpuArvoreSegs(process.pid);
   const cpuIni = lerCpuSistema();
   const tIni = Date.now();
-  const nodeIni = process.cpuUsage();
   const { b, info } = await abrirChrome(motor);
-  const chromePid = b.process?.()?.pid || 0;
   const erros = [];
   let res = null;
-  let chromeSegs = 0;
+  let arvFimSegs = arvIniSegs;
   try {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     await ctx.route("**/*", (r) => (r.request().url().startsWith(srv.origem + "/") ? r.continue() : r.abort()));
@@ -334,17 +333,18 @@ async function executarTomada(serie, bloco, pos, lado, papel) {
 
     await page.goto(`${srv.origem}/${lado}/index.html`, { waitUntil: "load" });
     res = op.cenario === "texturas" ? await rodarCenarioTexturas(page) : await rodarCenarioAtlas(page);
+    // Mede a árvore completa (Node + driver Playwright + Chrome browser/renderer/gpu)
+    // ANTES de fechar o contexto, quando os processos filhos ainda existem em Win32_Process.
+    arvFimSegs = cpuArvoreSegs(process.pid);
     await cdp.detach();
     await ctx.close();
-    chromeSegs = cpuArvoreSegs(chromePid);
   } finally {
     await b.close();
   }
   const cpuDurante = usoCpuPct(cpuIni, lerCpuSistema());
   const durSegs = Math.max(0.1, (Date.now() - tIni) / 1000);
-  const nodeDelta = process.cpuUsage(nodeIni);
-  const nodeSegs = (nodeDelta.user + nodeDelta.system) / 1e6;
-  const cpuPropriaPct = +(100 * (nodeSegs + chromeSegs) / (durSegs * os.cpus().length)).toFixed(2);
+  const propriaSegs = Math.max(0, arvFimSegs - arvIniSegs);
+  const cpuPropriaPct = +(100 * propriaSegs / (durSegs * os.cpus().length)).toFixed(2);
   const cpuAlheiaDurante = +Math.max(0, cpuDurante - cpuPropriaPct).toFixed(2);
   const cpuDepois = await medirCpuAlheia(1200);
   const cpuAlheiaMax = +Math.max(cpuAntes, cpuAlheiaDurante, cpuDepois).toFixed(2);

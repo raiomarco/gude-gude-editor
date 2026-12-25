@@ -101,7 +101,7 @@ async function rodarFluxo(lado) {
     async ({ tudoCaro, longa }) => {
       await document.fonts.ready;
       const { montarPista } = await import("./blocos.js");
-      const { codificar, decodificar } = await import("./codigo.js");
+      const { codificar, lerPista } = await import("./codigo.js");
       const rAF = () => new Promise((ok) => requestAnimationFrame(ok));
 
       // Confirma que ambas as pistas passam do limiar de 1.000 segmentos para entrar no cache!
@@ -231,11 +231,11 @@ async function rodarFluxo(lado) {
       await new Promise((ok) => setTimeout(ok, 80));
       etapas.apos_renomear = await fotosDaLista();
 
-      // 4) IMPORTAR: gera código de longa modificada com tema floresta, decodifica e abre via abrirDefinicao + confere temas + adiciona à lista
-      const paraImportar = { nome: "Importada Grande", tema: "floresta", modo: "cima", blocos: structuredClone(longa.blocos).slice(0, -3), jogo: "2.97" };
-      const codigo = codificar(paraImportar);
-      const dec = decodificar(codigo);
-      if (!dec.ok) throw new Error("Falha ao decodificar pista importada: " + dec.erro);
+      // 4) IMPORTAR: gera código real de pista grande com tema floresta, lê via lerPista (fluxo real de importação)
+      // e abre via abrirDefinicao + confere temas + adiciona à lista
+      const paraImportar = { nome: "Importada Grande", tema: "floresta", modo: "cima", blocos: structuredClone(tudoCaro.blocos), jogo: "2.97" };
+      const codigo = codificar(paraImportar, "E176");
+      const dec = lerPista(codigo, { paraEditar: true });
       window.__ed.abrirDefinicao(dec.pista);
       await rAF();
       etapas.temas_apos_importar = await fotosDosTemas();

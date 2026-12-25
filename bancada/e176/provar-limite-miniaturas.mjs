@@ -151,12 +151,14 @@ async function testarLado(lado) {
       const hB = [...new Uint8Array(await crypto.subtle.digest("SHA-256", cB.getContext("2d").getImageData(0, 0, 2100, 2000).data))].map((x) => x.toString(16).padStart(2, "0")).join("");
       checar(hA === hB, "miniatura > 4M px diferiu da v2.97");
 
-      // 5) esquecerDesenhosProntos limpa tudo
+      // 5) esquecerDesenhosProntos limpa tudo e zera as telas guardadas
       c.width = 200; c.height = 120;
       D.desenharPistaPequena(g, pistaGrande, 200, 120, 6, "pos-reset");
+      const telaAntesReset = D.__estadoMiniaturas().telas[0];
       D.esquecerDesenhosProntos();
       est = D.__estadoMiniaturas();
       checar(est.entradas === 0 && est.pixels === 0, `esquecerDesenhosProntos não zerou: ${est.entradas}, ${est.pixels}`);
+      checar(telaAntesReset && telaAntesReset.width === 0 && telaAntesReset.height === 0, "esquecerDesenhosProntos não zerou o canvas da miniatura");
 
       return {
         ok: falhas.length === 0,
