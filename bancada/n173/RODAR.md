@@ -124,10 +124,16 @@ De onde saíram os números: 7 s de régua por bloco e 3,4 s por Chrome (ensaio 
 
 Chromium 159 sem janela, em software, com a máquina dividida com outras cargas. **Os tempos não valem como resultado.** O atraso plantado foi maior que o do arc (4 ms por passo e 400 ms por giro), porque o ruído do surge engoliria o de verdade. **Se os 2 ms, 0,4 ms e 17 ms bastam no arc, só o C4, o C1 e o GC vão dizer.**
 
-@@R@@
+- **Física torta:** acusada até o passo 60.
+- **Controle das roletas a 1x (C1), 6 de 6 blocos: APROVADO.** Igual contra igual, 18,11 → 18,13 ms por passo, dentro do ruído nas cinco medidas. Atraso de 4 ms: +3,92 ms, 6 de 6 blocos, PIORA.
+- **Controle do giro (GC), 6 de 6 blocos: APROVADO.** Igual contra igual dentro do ruído nas três medidas; atraso de 400 ms acusado nas três.
+- **Mesma corrida:** nenhuma assinatura diferente em 56 tomadas de B, N, igual e atraso (40 na Tudo Caro, 8 na Roletas, 8 na Maratona, a partir do passo 60, com 1x e 4x misturados). A N usou o caminho novo em todas as dela.
+- **Giro com V, P e C:** 1 bloco, o mesmo estado do editor nas três versões.
+- **Retomada:** unidade gravada saiu como `PULOU`.
+- **Defeito achado e consertado:** um bloco com poucos passos era gravado como bom, ficava sem a medida que decide, e o controle saía «reprovado». Agora a tomada com menos de 180 passos é erro na hora, e medida faltando é INCOMPLETO.
 
-**`lote.ps1`:** rodou inteiro no PowerShell 7.7.1 portátil para Linux, com `ssh`, WMI e `executor.ps1` de mentira. Passaram: descarte por CPU, 3 descartes e segue, erro 2 vezes e segue, tomadas a menos, retomada, commit local, saída da fila, `-Ate` no passado e a linha de comando do `Win32_Process Create`.
+**`lote.ps1`:** rodou inteiro no PowerShell 7.7.1 portátil para Linux, com `ssh`, WMI e `executor.ps1` de mentira. Passaram: descarte por CPU, 3 descartes e segue, erro 2 vezes e segue, tomadas a menos, retomada, commit local, saída da fila, `-Ate` no passado, a vez que chega depois de `-Ate` e a linha de comando do `Win32_Process Create`.
 
-**Sem ensaio nenhum:** `executor.ps1` (Job Object, CPU de terceiros) e `regua/` com estes roteiros, embora sejam as cópias que rodaram em 24/12; a criação do processo pelo WMI; a fila `carga-arc` de verdade; a linha nova `A vez chegou depois de`; a RTX (`placa`); e todos os tempos previstos.
+**Sem ensaio nenhum:** `executor.ps1` (Job Object, CPU de terceiros) e `regua/` com estes roteiros, embora sejam as cópias que rodaram em 24/12; a criação do processo pelo WMI; a fila `carga-arc` de verdade; a RTX (`placa`); e todos os tempos previstos.
 
 `ensaio-linux.mjs` é o que rodou aqui; no arc ele não entra.
