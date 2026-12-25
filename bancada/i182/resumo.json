@@ -1,0 +1,1241 @@
+{
+  "frente": "aud/i182",
+  "geradoEm": "2026-12-25T11:15:46.460Z",
+  "base": {
+    "nome": "v2.97",
+    "sha": "d0b95eca"
+  },
+  "candidata": {
+    "nome": "v297/grade-magra",
+    "sha": "c7f8fc07"
+  },
+  "ambiente": {
+    "chrome": "159.0.8154.58",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+    "canvas": "disabled_software"
+  },
+  "imagem": [
+    {
+      "caso": "cima4-2d-checkpoint-queda",
+      "pista": "cima4",
+      "modoDesenho": "2d",
+      "largada": "checkpoint",
+      "evento": "queda",
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 20,
+          "fatiasFolga": 0,
+          "linhasFolga": 3472,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 41,
+          "feitasNoFim": 0,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 0,
+          "confirmadasNoEvento": 41
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 20,
+          "fatiasFolga": 13,
+          "linhasFolga": 3472,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 11,
+          "confirmadasChamadas": 41,
+          "feitasNoFim": 0,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 843,
+          "confirmadasNoEvento": 41
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 3472,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 0,
+          "feitasNoFim": 0,
+          "parcialNoEvento": false,
+          "linhasNoEvento": 3472,
+          "confirmadasNoEvento": 0
+        }
+      },
+      "resultado": "IGUAL"
+    },
+    {
+      "caso": "cima4-2d-inicio",
+      "pista": "cima4",
+      "modoDesenho": "2d",
+      "largada": "inicio",
+      "evento": null,
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": null,
+          "fatiasFolga": 0,
+          "linhasFolga": 0,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 7124,
+          "feitasNoFim": 7124,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 42,
+          "fatiasFolga": 34,
+          "linhasFolga": 3472,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 29,
+          "confirmadasChamadas": 242,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 3472,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 202,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        }
+      },
+      "resultado": "IGUAL"
+    },
+    {
+      "caso": "cima4-3d-checkpoint",
+      "pista": "cima4",
+      "modoDesenho": "3d",
+      "largada": "checkpoint",
+      "evento": null,
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": null,
+          "fatiasFolga": 0,
+          "linhasFolga": 0,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 1280,
+          "feitasNoFim": 1280,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 55,
+          "fatiasFolga": 40,
+          "linhasFolga": 3472,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 32,
+          "confirmadasChamadas": 61,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 3472,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 0,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        }
+      },
+      "resultado": "IGUAL"
+    },
+    {
+      "caso": "cima4-3d-recomecar",
+      "pista": "cima4",
+      "modoDesenho": "3d",
+      "largada": "inicio",
+      "evento": "recomecar",
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": null,
+          "fatiasFolga": 0,
+          "linhasFolga": 0,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 7003,
+          "feitasNoFim": 7003,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 0,
+          "confirmadasNoEvento": 452
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 53,
+          "fatiasFolga": 38,
+          "linhasFolga": 3472,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 34,
+          "confirmadasChamadas": 230,
+          "feitasNoFim": 0,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 810,
+          "confirmadasNoEvento": 229
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 3472,
+          "etapasTotal": 3472,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 202,
+          "feitasNoFim": 0,
+          "parcialNoEvento": false,
+          "linhasNoEvento": 3472,
+          "confirmadasNoEvento": 202
+        }
+      },
+      "resultado": "IGUAL"
+    },
+    {
+      "caso": "cima1-2d-inicio-queda",
+      "pista": "cima1",
+      "modoDesenho": "2d",
+      "largada": "inicio",
+      "evento": "queda",
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 20,
+          "fatiasFolga": 0,
+          "linhasFolga": 368,
+          "etapasTotal": 368,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 452,
+          "feitasNoFim": 0,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 0,
+          "confirmadasNoEvento": 452
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 20,
+          "fatiasFolga": 14,
+          "linhasFolga": 368,
+          "etapasTotal": 368,
+          "pedacosDistintos": 8,
+          "confirmadasChamadas": 297,
+          "feitasNoFim": 0,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 113,
+          "confirmadasNoEvento": 297
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 368,
+          "etapasTotal": 368,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 202,
+          "feitasNoFim": 0,
+          "parcialNoEvento": false,
+          "linhasNoEvento": 368,
+          "confirmadasNoEvento": 202
+        }
+      },
+      "resultado": "IGUAL"
+    },
+    {
+      "caso": "cima1-3d-checkpoint",
+      "pista": "cima1",
+      "modoDesenho": "3d",
+      "largada": "checkpoint",
+      "evento": null,
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": null,
+          "fatiasFolga": 0,
+          "linhasFolga": 0,
+          "etapasTotal": 368,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 691,
+          "feitasNoFim": 691,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 50,
+          "fatiasFolga": 35,
+          "linhasFolga": 368,
+          "etapasTotal": 368,
+          "pedacosDistintos": 17,
+          "confirmadasChamadas": 69,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 368,
+          "etapasTotal": 368,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 0,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        }
+      },
+      "resultado": "IGUAL"
+    },
+    {
+      "caso": "cima1-2d-recomecar",
+      "pista": "cima1",
+      "modoDesenho": "2d",
+      "largada": "inicio",
+      "evento": "recomecar",
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": null,
+          "fatiasFolga": 0,
+          "linhasFolga": 0,
+          "etapasTotal": 368,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 6869,
+          "feitasNoFim": 6869,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 0,
+          "confirmadasNoEvento": 452
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 44,
+          "fatiasFolga": 33,
+          "linhasFolga": 368,
+          "etapasTotal": 368,
+          "pedacosDistintos": 16,
+          "confirmadasChamadas": 360,
+          "feitasNoFim": 0,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 81,
+          "confirmadasNoEvento": 360
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 368,
+          "etapasTotal": 368,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 202,
+          "feitasNoFim": 0,
+          "parcialNoEvento": false,
+          "linhasNoEvento": 368,
+          "confirmadasNoEvento": 202
+        }
+      },
+      "resultado": "IGUAL"
+    },
+    {
+      "caso": "tc-2d-checkpoint-recomecar",
+      "pista": "tudo-caro",
+      "modoDesenho": "2d",
+      "largada": "checkpoint",
+      "evento": "recomecar",
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": null,
+          "fatiasFolga": 0,
+          "linhasFolga": 0,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 966,
+          "feitasNoFim": 966,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 0,
+          "confirmadasNoEvento": 48
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 46,
+          "fatiasFolga": 32,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 26,
+          "confirmadasChamadas": 48,
+          "feitasNoFim": 0,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 447,
+          "confirmadasNoEvento": 48
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 0,
+          "feitasNoFim": 0,
+          "parcialNoEvento": false,
+          "linhasNoEvento": 1720,
+          "confirmadasNoEvento": 0
+        }
+      },
+      "resultado": "IGUAL"
+    },
+    {
+      "caso": "tc-2d-inicio",
+      "pista": "tudo-caro",
+      "modoDesenho": "2d",
+      "largada": "inicio",
+      "evento": null,
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": null,
+          "fatiasFolga": 0,
+          "linhasFolga": 0,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 6974,
+          "feitasNoFim": 6974,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 55,
+          "fatiasFolga": 41,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 31,
+          "confirmadasChamadas": 247,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 202,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        }
+      },
+      "resultado": "IGUAL"
+    },
+    {
+      "caso": "tc-3d-checkpoint",
+      "pista": "tudo-caro",
+      "modoDesenho": "3d",
+      "largada": "checkpoint",
+      "evento": null,
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": null,
+          "fatiasFolga": 0,
+          "linhasFolga": 0,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 1036,
+          "feitasNoFim": 1036,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 57,
+          "fatiasFolga": 38,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 34,
+          "confirmadasChamadas": 55,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 0,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        }
+      },
+      "resultado": "IGUAL"
+    },
+    {
+      "caso": "tc-3d-inicio",
+      "pista": "tudo-caro",
+      "modoDesenho": "3d",
+      "largada": "inicio",
+      "evento": null,
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": null,
+          "fatiasFolga": 0,
+          "linhasFolga": 0,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 6974,
+          "feitasNoFim": 6974,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 56,
+          "fatiasFolga": 42,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 35,
+          "confirmadasChamadas": 249,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 202,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        }
+      },
+      "resultado": "IGUAL"
+    },
+    {
+      "caso": "tc-3d-queda",
+      "pista": "tudo-caro",
+      "modoDesenho": "3d",
+      "largada": "inicio",
+      "evento": "queda",
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "N": 1,
+        "S": 1,
+        "T": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {},
+      "fisicaOuCamera": {},
+      "estadoGrade": {
+        "N": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 20,
+          "fatiasFolga": 0,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 376,
+          "feitasNoFim": 0,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 0,
+          "confirmadasNoEvento": 376
+        },
+        "S": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 20,
+          "fatiasFolga": 13,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 11,
+          "confirmadasChamadas": 225,
+          "feitasNoFim": 0,
+          "parcialNoEvento": true,
+          "linhasNoEvento": 466,
+          "confirmadasNoEvento": 225
+        },
+        "T": {
+          "modoFolga": "T",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 1,
+          "fatiasFolga": 1,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 1,
+          "confirmadasChamadas": 202,
+          "feitasNoFim": 0,
+          "parcialNoEvento": false,
+          "linhasNoEvento": 1720,
+          "confirmadasNoEvento": 202
+        }
+      },
+      "resultado": "IGUAL"
+    }
+  ],
+  "controlesImagem": [
+    {
+      "caso": "tc-2d-inicio",
+      "pista": "tudo-caro",
+      "modoDesenho": "2d",
+      "largada": "inicio",
+      "evento": null,
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "X": 1,
+        "Z": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {
+        "X": 1,
+        "Z": 12
+      },
+      "fisicaOuCamera": {
+        "Z": 12
+      },
+      "estadoGrade": {
+        "X": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": null,
+          "fatiasFolga": 0,
+          "linhasFolga": 0,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 6974,
+          "feitasNoFim": 6974,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "Z": {
+          "modoFolga": "N",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": null,
+          "fatiasFolga": 0,
+          "linhasFolga": 0,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 0,
+          "confirmadasChamadas": 7023,
+          "feitasNoFim": 7023,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        }
+      },
+      "resultado": "CONTROLES_ACUSADOS"
+    },
+    {
+      "caso": "tc-2d-inicio",
+      "pista": "tudo-caro",
+      "modoDesenho": "2d",
+      "largada": "inicio",
+      "evento": null,
+      "dpr": 1,
+      "quadrosComparados": 98,
+      "tomadas": {
+        "V": 2,
+        "X": 1,
+        "Z": 1
+      },
+      "basesDiferentes": 0,
+      "fora": {
+        "X": 1,
+        "Z": 12
+      },
+      "fisicaOuCamera": {
+        "Z": 12
+      },
+      "estadoGrade": {
+        "X": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 55,
+          "fatiasFolga": 41,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 31,
+          "confirmadasChamadas": 247,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        },
+        "Z": {
+          "modoFolga": "S",
+          "vaziaNoDesenhoQ1": true,
+          "cheiaEm": 55,
+          "fatiasFolga": 41,
+          "linhasFolga": 1720,
+          "etapasTotal": 1720,
+          "pedacosDistintos": 31,
+          "confirmadasChamadas": 247,
+          "feitasNoFim": 0,
+          "parcialNoEvento": null,
+          "linhasNoEvento": null,
+          "confirmadasNoEvento": null
+        }
+      },
+      "resultado": "CONTROLES_ACUSADOS"
+    }
+  ],
+  "comportamento": [
+    {
+      "cenario": "safari-corrida-tc-2d",
+      "grupo": "safari",
+      "lado": "F",
+      "pista": "tudo-caro",
+      "modo": "2d",
+      "cpu": 1,
+      "controleEsperado": false,
+      "resultado": "OK",
+      "ok": true,
+      "ms": 9710,
+      "passos": 386,
+      "fatias": 160,
+      "trocas": null,
+      "grade": {
+        "difValores": 0,
+        "feitasNula": true,
+        "completarNulo": true,
+        "celulas": 1195904
+      },
+      "refs": [],
+      "sairSnapshots": null,
+      "adiantarEmMorta": null,
+      "pedirEmMorta": null,
+      "fatiasEmMorta": null,
+      "detectou": null,
+      "problemas": []
+    },
+    {
+      "cenario": "safari-corrida-cima4-3d",
+      "grupo": "safari",
+      "lado": "F",
+      "pista": "cima4",
+      "modo": "3d",
+      "cpu": 1,
+      "controleEsperado": false,
+      "resultado": "OK",
+      "ok": true,
+      "ms": 19759,
+      "passos": 537,
+      "fatias": 175,
+      "trocas": null,
+      "grade": {
+        "difValores": 0,
+        "feitasNula": true,
+        "completarNulo": true,
+        "celulas": 1713728
+      },
+      "refs": [],
+      "sairSnapshots": null,
+      "adiantarEmMorta": null,
+      "pedirEmMorta": null,
+      "fatiasEmMorta": null,
+      "detectou": null,
+      "problemas": []
+    },
+    {
+      "cenario": "safari-sair-meio",
+      "grupo": "safari",
+      "lado": "F",
+      "pista": "tudo-caro",
+      "modo": "2d",
+      "cpu": 1,
+      "controleEsperado": false,
+      "resultado": "OK",
+      "ok": true,
+      "ms": 2747,
+      "passos": null,
+      "fatias": null,
+      "trocas": [
+        {
+          "parcial": true,
+          "fatias": 2,
+          "linhas": 6
+        }
+      ],
+      "grade": null,
+      "refs": [
+        "coletada"
+      ],
+      "sairSnapshots": [
+        {
+          "idlePendentes": 0,
+          "rafPendentes": 0,
+          "timeoutPendentes": 0
+        }
+      ],
+      "adiantarEmMorta": 0,
+      "pedirEmMorta": 0,
+      "fatiasEmMorta": 0,
+      "detectou": null,
+      "problemas": []
+    },
+    {
+      "cenario": "sair-e-entrar",
+      "grupo": "comportamento",
+      "lado": "C",
+      "pista": "tudo-caro",
+      "modo": "2d",
+      "cpu": 1,
+      "controleEsperado": false,
+      "resultado": "OK",
+      "ok": true,
+      "ms": 10505,
+      "passos": 381,
+      "fatias": null,
+      "trocas": [
+        {
+          "parcial": true,
+          "fatias": 0,
+          "linhas": 0
+        }
+      ],
+      "grade": {
+        "encheuSozinha": false,
+        "parciaisProntas": 6331,
+        "parciaisErradas": 0,
+        "difValores": 0,
+        "feitasNula": true,
+        "completarNulo": true,
+        "celulas": 1195904
+      },
+      "refs": [
+        "coletada"
+      ],
+      "sairSnapshots": null,
+      "adiantarEmMorta": 0,
+      "pedirEmMorta": 0,
+      "fatiasEmMorta": 0,
+      "detectou": null,
+      "problemas": []
+    },
+    {
+      "cenario": "trocar-pista",
+      "grupo": "comportamento",
+      "lado": "C",
+      "pista": "tudo-caro",
+      "modo": "2d",
+      "cpu": 1,
+      "controleEsperado": false,
+      "resultado": "OK",
+      "ok": true,
+      "ms": 4330,
+      "passos": 22,
+      "fatias": null,
+      "trocas": [
+        {
+          "parcial": true,
+          "fatias": 0,
+          "linhas": 0
+        },
+        {
+          "parcial": true,
+          "fatias": 1,
+          "linhas": 29
+        }
+      ],
+      "grade": {
+        "encheuSozinha": true,
+        "parciaisProntas": 14010,
+        "parciaisErradas": 0,
+        "difValores": 0,
+        "feitasNula": true,
+        "completarNulo": true,
+        "celulas": 37632
+      },
+      "refs": [
+        "coletada",
+        "coletada"
+      ],
+      "sairSnapshots": [
+        {
+          "idlePendentes": 0,
+          "rafPendentes": 0,
+          "timeoutPendentes": 0
+        },
+        {
+          "idlePendentes": 0,
+          "rafPendentes": 0,
+          "timeoutPendentes": 2
+        }
+      ],
+      "adiantarEmMorta": 0,
+      "pedirEmMorta": 0,
+      "fatiasEmMorta": 0,
+      "detectou": null,
+      "problemas": []
+    },
+    {
+      "cenario": "recomecar-5x",
+      "grupo": "comportamento",
+      "lado": "C",
+      "pista": "tudo-caro",
+      "modo": "2d",
+      "cpu": 1,
+      "controleEsperado": false,
+      "resultado": "OK",
+      "ok": true,
+      "ms": 9301,
+      "passos": 386,
+      "fatias": null,
+      "trocas": [
+        {
+          "parcial": true,
+          "fatias": 0,
+          "linhas": 0
+        },
+        {
+          "parcial": true,
+          "fatias": 0,
+          "linhas": 0
+        },
+        {
+          "parcial": true,
+          "fatias": 0,
+          "linhas": 0
+        },
+        {
+          "parcial": true,
+          "fatias": 0,
+          "linhas": 0
+        },
+        {
+          "parcial": true,
+          "fatias": 0,
+          "linhas": 0
+        }
+      ],
+      "grade": {
+        "encheuSozinha": false,
+        "parciaisProntas": 6659,
+        "parciaisErradas": 0,
+        "difValores": 0,
+        "feitasNula": true,
+        "completarNulo": true,
+        "celulas": 1195904
+      },
+      "refs": [
+        "coletada",
+        "coletada",
+        "coletada",
+        "coletada",
+        "coletada"
+      ],
+      "sairSnapshots": null,
+      "adiantarEmMorta": 0,
+      "pedirEmMorta": 0,
+      "fatiasEmMorta": 0,
+      "detectou": null,
+      "problemas": []
+    },
+    {
+      "cenario": "trocar-2d-3d",
+      "grupo": "comportamento",
+      "lado": "C",
+      "pista": "cima4",
+      "modo": "2d",
+      "cpu": 1,
+      "controleEsperado": false,
+      "resultado": "OK",
+      "ok": true,
+      "ms": 13146,
+      "passos": 375,
+      "fatias": null,
+      "trocas": null,
+      "grade": {
+        "encheuSozinha": true,
+        "parciaisProntas": 468815,
+        "parciaisErradas": 0,
+        "difValores": 0,
+        "feitasNula": true,
+        "completarNulo": true,
+        "celulas": 1713728
+      },
+      "refs": [],
+      "sairSnapshots": null,
+      "adiantarEmMorta": 0,
+      "pedirEmMorta": 0,
+      "fatiasEmMorta": 0,
+      "detectou": null,
+      "problemas": []
+    },
+    {
+      "cenario": "ctrl-cancel-idle",
+      "grupo": "controle",
+      "lado": "K",
+      "pista": "tudo-caro",
+      "modo": "2d",
+      "cpu": 1,
+      "controleEsperado": true,
+      "resultado": "CONTROLE_ACUSADO",
+      "ok": true,
+      "ms": 2927,
+      "passos": null,
+      "fatias": null,
+      "trocas": [
+        {
+          "parcial": true,
+          "fatias": 0,
+          "linhas": 0
+        }
+      ],
+      "grade": null,
+      "refs": [
+        "liberada"
+      ],
+      "sairSnapshots": [
+        {
+          "idlePendentes": 1,
+          "rafPendentes": 0,
+          "timeoutPendentes": 0
+        }
+      ],
+      "adiantarEmMorta": 1,
+      "pedirEmMorta": 0,
+      "fatiasEmMorta": 0,
+      "detectou": true,
+      "problemas": []
+    },
+    {
+      "cenario": "ctrl-cancel-safari",
+      "grupo": "controle",
+      "lado": "KS",
+      "pista": "tudo-caro",
+      "modo": "2d",
+      "cpu": 1,
+      "controleEsperado": true,
+      "resultado": "CONTROLE_ACUSADO",
+      "ok": true,
+      "ms": 1801,
+      "passos": null,
+      "fatias": null,
+      "trocas": [
+        {
+          "parcial": true,
+          "fatias": 1,
+          "linhas": 1
+        }
+      ],
+      "grade": null,
+      "refs": [
+        "liberada"
+      ],
+      "sairSnapshots": [
+        {
+          "idlePendentes": 0,
+          "rafPendentes": 1,
+          "timeoutPendentes": 0
+        }
+      ],
+      "adiantarEmMorta": 1,
+      "pedirEmMorta": 0,
+      "fatiasEmMorta": 0,
+      "detectou": true,
+      "problemas": []
+    }
+  ]
+}
