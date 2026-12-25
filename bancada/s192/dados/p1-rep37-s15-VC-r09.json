@@ -1,0 +1,37 @@
+{
+  "sessao": "s15",
+  "modo": "VC",
+  "rep": 9,
+  "refV": "d0b95eca",
+  "refC": "d9377623",
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "acoesRodadas": 400,
+  "segundos": 121,
+  "estadosIguais": 8,
+  "estadosTotal": 8,
+  "imagensIguais": 1,
+  "imagensTotal": 2,
+  "divergenciasFisica": 0,
+  "passou": false,
+  "divergencias": [
+    {
+      "tipo": "imagem",
+      "passo": 400,
+      "shaV": "21978f77e8aea7e8",
+      "shaC": "d0ed000e62ef67e6",
+      "diff": {
+        "n": 37,
+        "maior": 1,
+        "caixa": [
+          133,
+          677,
+          236,
+          766
+        ]
+      }
+    }
+  ]
+}

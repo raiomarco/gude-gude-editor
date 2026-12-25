@@ -1,0 +1,20 @@
+{
+  "sessao": "s01",
+  "modo": "VC",
+  "rep": 4,
+  "refV": "d0b95eca",
+  "refC": "d9377623",
+  "info": {
+    "chrome": "159.0.8154.113",
+    "canvas": "disabled_software"
+  },
+  "acoesRodadas": 600,
+  "segundos": 200,
+  "estadosIguais": 12,
+  "estadosTotal": 12,
+  "imagensIguais": 3,
+  "imagensTotal": 3,
+  "divergenciasFisica": 0,
+  "passou": true,
+  "divergencias": []
+}

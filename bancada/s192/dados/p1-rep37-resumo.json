@@ -1,0 +1,345 @@
+{
+  "geradoEm": "2026-12-25T20:32:24.866Z",
+  "grupos": {
+    "s01-VC": {
+      "sessao": "s01",
+      "modo": "VC",
+      "total": 10,
+      "passaram": 3,
+      "difImagem": 7,
+      "dif37Maior1": 7,
+      "difEstado": 0,
+      "difFisica": 0,
+      "erros": 0,
+      "detalhesDif": [
+        {
+          "rep": 1,
+          "passo": 600,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              357,
+              677,
+              460,
+              766
+            ]
+          },
+          "shaV": "3bc48bd173c2fc02",
+          "shaC": "db8a6bee6e6c7eec"
+        },
+        {
+          "rep": 2,
+          "passo": 600,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              357,
+              677,
+              460,
+              766
+            ]
+          },
+          "shaV": "db8a6bee6e6c7eec",
+          "shaC": "3bc48bd173c2fc02"
+        },
+        {
+          "rep": 3,
+          "passo": 600,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              357,
+              677,
+              460,
+              766
+            ]
+          },
+          "shaV": "3bc48bd173c2fc02",
+          "shaC": "db8a6bee6e6c7eec"
+        },
+        {
+          "rep": 5,
+          "passo": 600,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              357,
+              677,
+              460,
+              766
+            ]
+          },
+          "shaV": "3bc48bd173c2fc02",
+          "shaC": "db8a6bee6e6c7eec"
+        },
+        {
+          "rep": 6,
+          "passo": 600,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              357,
+              677,
+              460,
+              766
+            ]
+          },
+          "shaV": "db8a6bee6e6c7eec",
+          "shaC": "3bc48bd173c2fc02"
+        },
+        {
+          "rep": 7,
+          "passo": 600,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              357,
+              677,
+              460,
+              766
+            ]
+          },
+          "shaV": "3bc48bd173c2fc02",
+          "shaC": "db8a6bee6e6c7eec"
+        },
+        {
+          "rep": 10,
+          "passo": 600,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              357,
+              677,
+              460,
+              766
+            ]
+          },
+          "shaV": "3bc48bd173c2fc02",
+          "shaC": "db8a6bee6e6c7eec"
+        }
+      ]
+    },
+    "s01-VV": {
+      "sessao": "s01",
+      "modo": "VV",
+      "total": 10,
+      "passaram": 7,
+      "difImagem": 3,
+      "dif37Maior1": 3,
+      "difEstado": 0,
+      "difFisica": 0,
+      "erros": 0,
+      "detalhesDif": [
+        {
+          "rep": 1,
+          "passo": 600,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              357,
+              677,
+              460,
+              766
+            ]
+          },
+          "shaV": "3bc48bd173c2fc02",
+          "shaC": "db8a6bee6e6c7eec"
+        },
+        {
+          "rep": 3,
+          "passo": 600,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              357,
+              677,
+              460,
+              766
+            ]
+          },
+          "shaV": "db8a6bee6e6c7eec",
+          "shaC": "3bc48bd173c2fc02"
+        },
+        {
+          "rep": 10,
+          "passo": 600,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              357,
+              677,
+              460,
+              766
+            ]
+          },
+          "shaV": "db8a6bee6e6c7eec",
+          "shaC": "3bc48bd173c2fc02"
+        }
+      ]
+    },
+    "s15-VC": {
+      "sessao": "s15",
+      "modo": "VC",
+      "total": 10,
+      "passaram": 6,
+      "difImagem": 4,
+      "dif37Maior1": 4,
+      "difEstado": 0,
+      "difFisica": 0,
+      "erros": 0,
+      "detalhesDif": [
+        {
+          "rep": 1,
+          "passo": 400,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              133,
+              677,
+              236,
+              766
+            ]
+          },
+          "shaV": "d0ed000e62ef67e6",
+          "shaC": "21978f77e8aea7e8"
+        },
+        {
+          "rep": 2,
+          "passo": 400,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              133,
+              677,
+              236,
+              766
+            ]
+          },
+          "shaV": "21978f77e8aea7e8",
+          "shaC": "d0ed000e62ef67e6"
+        },
+        {
+          "rep": 7,
+          "passo": 400,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              133,
+              677,
+              236,
+              766
+            ]
+          },
+          "shaV": "21978f77e8aea7e8",
+          "shaC": "d0ed000e62ef67e6"
+        },
+        {
+          "rep": 9,
+          "passo": 400,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              133,
+              677,
+              236,
+              766
+            ]
+          },
+          "shaV": "21978f77e8aea7e8",
+          "shaC": "d0ed000e62ef67e6"
+        }
+      ]
+    },
+    "s15-VV": {
+      "sessao": "s15",
+      "modo": "VV",
+      "total": 10,
+      "passaram": 6,
+      "difImagem": 4,
+      "dif37Maior1": 4,
+      "difEstado": 0,
+      "difFisica": 0,
+      "erros": 0,
+      "detalhesDif": [
+        {
+          "rep": 3,
+          "passo": 400,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              133,
+              677,
+              236,
+              766
+            ]
+          },
+          "shaV": "d0ed000e62ef67e6",
+          "shaC": "21978f77e8aea7e8"
+        },
+        {
+          "rep": 6,
+          "passo": 400,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              133,
+              677,
+              236,
+              766
+            ]
+          },
+          "shaV": "d0ed000e62ef67e6",
+          "shaC": "21978f77e8aea7e8"
+        },
+        {
+          "rep": 8,
+          "passo": 400,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              133,
+              677,
+              236,
+              766
+            ]
+          },
+          "shaV": "d0ed000e62ef67e6",
+          "shaC": "21978f77e8aea7e8"
+        },
+        {
+          "rep": 10,
+          "passo": 400,
+          "diff": {
+            "n": 37,
+            "maior": 1,
+            "caixa": [
+              133,
+              677,
+              236,
+              766
+            ]
+          },
+          "shaV": "21978f77e8aea7e8",
+          "shaC": "d0ed000e62ef67e6"
+        }
+      ]
+    }
+  }
+}
