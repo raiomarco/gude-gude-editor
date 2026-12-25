@@ -1,0 +1,84 @@
+{
+  "lote": "ciclos",
+  "abortado": false,
+  "duracaoSeg": 328.8,
+  "totalTarefas": 66,
+  "ok": true,
+  "grupos": [
+    {
+      "grupo": "ciclos:M:cheia:1",
+      "esperado": "IGUAL",
+      "total": 22,
+      "iguais": 22,
+      "diferentes": 0,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "corridas": 197,
+        "passos": 82740,
+        "passosParcial": 0,
+        "voos": 1760,
+        "tubos": 127,
+        "quedasDeBloco": 76,
+        "quedasComGradeParcial": 0,
+        "recomecosComGradeParcial": 0,
+        "celulasConferidas": 4520000,
+        "celulasDeBolinha": 4764750,
+        "celulasDeBolinhaProntas": 4472884,
+        "confirmadas": 0,
+        "comparacoes": 82740
+      },
+      "ok": true
+    },
+    {
+      "grupo": "ciclos:M:sorteio:1",
+      "esperado": "IGUAL",
+      "total": 22,
+      "iguais": 22,
+      "diferentes": 0,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "corridas": 197,
+        "passos": 82740,
+        "passosParcial": 38790,
+        "voos": 1820,
+        "tubos": 125,
+        "quedasDeBloco": 65,
+        "quedasComGradeParcial": 34,
+        "recomecosComGradeParcial": 42,
+        "celulasConferidas": 4604000,
+        "celulasDeBolinha": 4923988,
+        "celulasDeBolinhaProntas": 4586101,
+        "confirmadas": 168600,
+        "comparacoes": 82740
+      },
+      "ok": true
+    },
+    {
+      "grupo": "ciclos:M:nunca:1",
+      "esperado": "IGUAL",
+      "total": 22,
+      "iguais": 22,
+      "diferentes": 0,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "corridas": 197,
+        "passos": 82740,
+        "passosParcial": 65355,
+        "voos": 1760,
+        "tubos": 127,
+        "quedasDeBloco": 76,
+        "quedasComGradeParcial": 59,
+        "recomecosComGradeParcial": 66,
+        "celulasConferidas": 4520000,
+        "celulasDeBolinha": 4764750,
+        "celulasDeBolinhaProntas": 4435143,
+        "confirmadas": 206321,
+        "comparacoes": 82740
+      },
+      "ok": true
+    }
+  ]
+}

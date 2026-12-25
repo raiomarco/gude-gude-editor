@@ -1,0 +1,26 @@
+{
+  "lote": "celulas",
+  "abortado": false,
+  "duracaoSeg": 26.2,
+  "totalTarefas": 22,
+  "ok": true,
+  "grupos": [
+    {
+      "grupo": "celulas:M",
+      "esperado": "IGUAL",
+      "total": 22,
+      "iguais": 22,
+      "diferentes": 0,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "celulas": 11440696,
+        "comZona": 4729775,
+        "borda": 6685950,
+        "confirmadas": 11440696,
+        "voltas": 851
+      },
+      "ok": true
+    }
+  ]
+}

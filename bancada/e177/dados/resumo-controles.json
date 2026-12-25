@@ -1,0 +1,320 @@
+{
+  "lote": "controles",
+  "abortado": false,
+  "duracaoSeg": 86.6,
+  "totalTarefas": 135,
+  "ok": true,
+  "grupos": [
+    {
+      "grupo": "celulas:m-zona",
+      "esperado": "DIFERENTE",
+      "total": 1,
+      "iguais": 0,
+      "diferentes": 1,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "celulas": 36824,
+        "comZona": 13597,
+        "borda": 22814,
+        "confirmadas": 36824,
+        "voltas": 12
+      },
+      "ok": true
+    },
+    {
+      "grupo": "celulas:m-piso",
+      "esperado": "DIFERENTE",
+      "total": 1,
+      "iguais": 0,
+      "diferentes": 1,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "celulas": 36824,
+        "comZona": 13597,
+        "borda": 22814,
+        "confirmadas": 36824,
+        "voltas": 12
+      },
+      "ok": true
+    },
+    {
+      "grupo": "celulas:m-vizinha",
+      "esperado": "DIFERENTE",
+      "total": 1,
+      "iguais": 0,
+      "diferentes": 1,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "celulas": 36824,
+        "comZona": 13597,
+        "borda": 22814,
+        "confirmadas": 36824,
+        "voltas": 12
+      },
+      "ok": true
+    },
+    {
+      "grupo": "celulas:m-preencher",
+      "esperado": "DIFERENTE",
+      "total": 1,
+      "iguais": 0,
+      "diferentes": 1,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "celulas": 36824,
+        "comZona": 13597,
+        "borda": 22814,
+        "confirmadas": 36824,
+        "voltas": 12
+      },
+      "ok": true
+    },
+    {
+      "grupo": "celulas:m-linha",
+      "esperado": "DIFERENTE",
+      "total": 1,
+      "iguais": 0,
+      "diferentes": 1,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "celulas": 36824,
+        "comZona": 13597,
+        "borda": 22814,
+        "confirmadas": 36824,
+        "voltas": 10
+      },
+      "ok": true
+    },
+    {
+      "grupo": "fisica:m-preencher:cheia:1",
+      "esperado": "DIFERENTE",
+      "total": 19,
+      "iguais": 8,
+      "diferentes": 11,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "sims": 25,
+        "passos": 33564,
+        "passosVazia": 0,
+        "passosParcial": 0,
+        "passosCheia": 33564,
+        "fatias": 0,
+        "linhas": 0,
+        "quedasParcial": 0,
+        "confirmadas": 0
+      },
+      "ok": true
+    },
+    {
+      "grupo": "fisica:m-preencher:sorteio:41",
+      "esperado": "DIFERENTE",
+      "total": 19,
+      "iguais": 13,
+      "diferentes": 6,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "sims": 25,
+        "passos": 33564,
+        "passosVazia": 1872,
+        "passosParcial": 27308,
+        "passosCheia": 4384,
+        "fatias": 150,
+        "linhas": 909,
+        "quedasParcial": 9,
+        "confirmadas": 132859
+      },
+      "ok": true
+    },
+    {
+      "grupo": "fisica:m-zona:nunca:1",
+      "esperado": "DIFERENTE",
+      "total": 19,
+      "iguais": 9,
+      "diferentes": 10,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "sims": 25,
+        "passos": 33564,
+        "passosVazia": 33564,
+        "passosParcial": 0,
+        "passosCheia": 0,
+        "fatias": 0,
+        "linhas": 0,
+        "quedasParcial": 350,
+        "confirmadas": 176125
+      },
+      "ok": true
+    },
+    {
+      "grupo": "fisica:m-piso:nunca:1",
+      "esperado": "DIFERENTE",
+      "total": 19,
+      "iguais": 14,
+      "diferentes": 5,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "sims": 25,
+        "passos": 33564,
+        "passosVazia": 33564,
+        "passosParcial": 0,
+        "passosCheia": 0,
+        "fatias": 0,
+        "linhas": 0,
+        "quedasParcial": 350,
+        "confirmadas": 175513
+      },
+      "ok": true
+    },
+    {
+      "grupo": "fisica:m-vizinha:nunca:1",
+      "esperado": "DIFERENTE",
+      "total": 19,
+      "iguais": 10,
+      "diferentes": 9,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "sims": 25,
+        "passos": 33564,
+        "passosVazia": 33564,
+        "passosParcial": 0,
+        "passosCheia": 0,
+        "fatias": 0,
+        "linhas": 0,
+        "quedasParcial": 350,
+        "confirmadas": 175248
+      },
+      "ok": true
+    },
+    {
+      "grupo": "fisica:m-zona:sorteio:41",
+      "esperado": "DIFERENTE",
+      "total": 19,
+      "iguais": 10,
+      "diferentes": 9,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "sims": 25,
+        "passos": 33564,
+        "passosVazia": 1872,
+        "passosParcial": 27308,
+        "passosCheia": 4384,
+        "fatias": 150,
+        "linhas": 909,
+        "quedasParcial": 9,
+        "confirmadas": 132685
+      },
+      "ok": true
+    },
+    {
+      "grupo": "ciclos:m-preencher:cheia:1",
+      "esperado": "DIFERENTE",
+      "total": 4,
+      "iguais": 0,
+      "diferentes": 4,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "corridas": 4,
+        "passos": 4,
+        "passosParcial": 0,
+        "voos": 0,
+        "tubos": 0,
+        "quedasDeBloco": 0,
+        "quedasComGradeParcial": 0,
+        "recomecosComGradeParcial": 0,
+        "celulasConferidas": 3406,
+        "celulasDeBolinha": 800,
+        "celulasDeBolinhaProntas": 800,
+        "confirmadas": 0,
+        "comparacoes": 4
+      },
+      "ok": true
+    },
+    {
+      "grupo": "ciclos:m-preencher:sorteio:1",
+      "esperado": "DIFERENTE",
+      "total": 4,
+      "iguais": 0,
+      "diferentes": 4,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "corridas": 12,
+        "passos": 3604,
+        "passosParcial": 2792,
+        "voos": 93,
+        "tubos": 0,
+        "quedasDeBloco": 3,
+        "quedasComGradeParcial": 3,
+        "recomecosComGradeParcial": 4,
+        "celulasConferidas": 193657,
+        "celulasDeBolinha": 367408,
+        "celulasDeBolinhaProntas": 343341,
+        "confirmadas": 27237,
+        "comparacoes": 3604
+      },
+      "ok": true
+    },
+    {
+      "grupo": "ciclos:m-zona:nunca:1",
+      "esperado": "DIFERENTE",
+      "total": 4,
+      "iguais": 0,
+      "diferentes": 4,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "corridas": 4,
+        "passos": 275,
+        "passosParcial": 275,
+        "voos": 0,
+        "tubos": 0,
+        "quedasDeBloco": 0,
+        "quedasComGradeParcial": 0,
+        "recomecosComGradeParcial": 0,
+        "celulasConferidas": 28000,
+        "celulasDeBolinha": 54802,
+        "celulasDeBolinhaProntas": 54143,
+        "confirmadas": 0,
+        "comparacoes": 275
+      },
+      "ok": true
+    },
+    {
+      "grupo": "ciclos:m-zona:sorteio:1",
+      "esperado": "DIFERENTE",
+      "total": 4,
+      "iguais": 0,
+      "diferentes": 4,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "corridas": 4,
+        "passos": 275,
+        "passosParcial": 275,
+        "voos": 0,
+        "tubos": 0,
+        "quedasDeBloco": 0,
+        "quedasComGradeParcial": 0,
+        "recomecosComGradeParcial": 0,
+        "celulasConferidas": 28000,
+        "celulasDeBolinha": 54802,
+        "celulasDeBolinhaProntas": 54143,
+        "confirmadas": 0,
+        "comparacoes": 275
+      },
+      "ok": true
+    }
+  ]
+}

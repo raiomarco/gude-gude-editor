@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "casos": [
+    {
+      "nome": "cancelar-com-idle",
+      "ok": true,
+      "etapas": 4,
+      "vivas": 0,
+      "sobras": 0
+    },
+    {
+      "nome": "trocar-sim-com-idle",
+      "ok": true,
+      "tocouVelha": 0,
+      "terminouNova": true,
+      "sobras": 0
+    },
+    {
+      "nome": "grade-real-com-idle",
+      "ok": true,
+      "pista": "cima1",
+      "ciclos": 93,
+      "igualASincrona": true,
+      "feitasSolto": true
+    },
+    {
+      "nome": "cancelar-sem-idle-safari",
+      "ok": true,
+      "etapas": 5,
+      "vivas": 0,
+      "sobras": 0
+    },
+    {
+      "nome": "trocar-sim-sem-idle-safari",
+      "ok": true,
+      "tocouVelha": 0,
+      "terminouNova": true,
+      "sobras": 0
+    },
+    {
+      "nome": "grade-real-sem-idle-safari",
+      "ok": true,
+      "pista": "cima1",
+      "ciclos": 3,
+      "igualASincrona": true,
+      "feitasSolto": true
+    },
+    {
+      "nome": "erro-no-meio-preenchimento",
+      "ok": true,
+      "falhasPlantadas": 2,
+      "igualABoa": true,
+      "feitasSolto": true
+    },
+    {
+      "nome": "sair-no-meio-e-recomecar",
+      "ok": true,
+      "linhasAntesDeSair": 15,
+      "igualASincrona": true
+    },
+    {
+      "nome": "pista-sem-zonas",
+      "ok": true,
+      "celulasNull": true
+    }
+  ]
+}

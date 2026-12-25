@@ -1,0 +1,72 @@
+{
+  "lote": "fisica",
+  "abortado": false,
+  "duracaoSeg": 139,
+  "totalTarefas": 171,
+  "ok": true,
+  "grupos": [
+    {
+      "grupo": "fisica:M:cheia:1",
+      "esperado": "IGUAL",
+      "total": 57,
+      "iguais": 57,
+      "diferentes": 0,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "sims": 81,
+        "passos": 118648,
+        "passosVazia": 0,
+        "passosParcial": 0,
+        "passosCheia": 118648,
+        "fatias": 0,
+        "linhas": 0,
+        "quedasParcial": 0,
+        "confirmadas": 0
+      },
+      "ok": true
+    },
+    {
+      "grupo": "fisica:M:sorteio:41",
+      "esperado": "IGUAL",
+      "total": 57,
+      "iguais": 57,
+      "diferentes": 0,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "sims": 81,
+        "passos": 118648,
+        "passosVazia": 5584,
+        "passosParcial": 100801,
+        "passosCheia": 12263,
+        "fatias": 541,
+        "linhas": 3230,
+        "quedasParcial": 22,
+        "confirmadas": 412527
+      },
+      "ok": true
+    },
+    {
+      "grupo": "fisica:M:nunca:1",
+      "esperado": "IGUAL",
+      "total": 57,
+      "iguais": 57,
+      "diferentes": 0,
+      "erros": 0,
+      "ausentes": 0,
+      "contas": {
+        "sims": 81,
+        "passos": 118648,
+        "passosVazia": 118648,
+        "passosParcial": 0,
+        "passosCheia": 0,
+        "fatias": 0,
+        "linhas": 0,
+        "quedasParcial": 732,
+        "confirmadas": 534361
+      },
+      "ok": true
+    }
+  ]
+}

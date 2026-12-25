@@ -1,0 +1,267 @@
+{
+  "data": "2026-12-25T06:05:04.414Z",
+  "node": "v26.12.1",
+  "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+  "montagem": [
+    {
+      "pista": "tudo-caro",
+      "blocos": 18686,
+      "celulas": 1195904,
+      "linhasDeCelulas": 1720,
+      "criarSyncMs": 127.7,
+      "criarAdiadoMs": 38.9,
+      "encherInteiraMs": 83.8,
+      "rapierReusoMs": 21.9,
+      "usPorLinha": 48.7
+    },
+    {
+      "pista": "cima4",
+      "blocos": 26777,
+      "celulas": 1713728,
+      "linhasDeCelulas": 3472,
+      "criarSyncMs": 118.1,
+      "criarAdiadoMs": 33.9,
+      "encherInteiraMs": 84.5,
+      "rapierReusoMs": 13.9,
+      "usPorLinha": 24.3
+    },
+    {
+      "pista": "longa",
+      "blocos": 18844,
+      "celulas": 1206016,
+      "linhasDeCelulas": 1784,
+      "criarSyncMs": 188.5,
+      "criarAdiadoMs": 35.5,
+      "encherInteiraMs": 139.3,
+      "rapierReusoMs": 16.9,
+      "usPorLinha": 78.1
+    },
+    {
+      "pista": "roletas",
+      "blocos": 27714,
+      "celulas": 1773696,
+      "linhasDeCelulas": 1656,
+      "criarSyncMs": 131.8,
+      "criarAdiadoMs": 58.8,
+      "encherInteiraMs": 92.2,
+      "rapierReusoMs": 26.6,
+      "usPorLinha": 55.7
+    },
+    {
+      "pista": "diagonal-602",
+      "blocos": 28887,
+      "celulas": 1848768,
+      "linhasDeCelulas": 18128,
+      "criarSyncMs": 141.6,
+      "criarAdiadoMs": 38.7,
+      "encherInteiraMs": 113.5,
+      "rapierReusoMs": 4.3,
+      "usPorLinha": 6.3
+    },
+    {
+      "pista": "cima1",
+      "blocos": 588,
+      "celulas": 37632,
+      "linhasDeCelulas": 368,
+      "criarSyncMs": 2.9,
+      "criarAdiadoMs": 0.7,
+      "encherInteiraMs": 1.8,
+      "rapierReusoMs": 0.3,
+      "usPorLinha": 4.8
+    }
+  ],
+  "passos": [
+    {
+      "pista": "tudo-caro",
+      "quantas": 1000,
+      "tomadas": 5,
+      "assinatura": "42a17409",
+      "confirmadasVaziaM": 9572,
+      "confirmadasMeiaM": 295,
+      "ate3Ms": {
+        "cheia": 2.487,
+        "meia-M": 2.529,
+        "vazia-M": 2.551,
+        "meia-E1": 2.486,
+        "vazia-E1": 2.664,
+        "cheia2": 2.51
+      },
+      "depoisMs": {
+        "cheia": 4.527,
+        "meia-M": 4.518,
+        "vazia-M": 4.541,
+        "meia-E1": 4.472,
+        "vazia-E1": 4.724,
+        "cheia2": 4.514
+      },
+      "total1200Ms": {
+        "cheia": 5005.7,
+        "meia-M": 4979.2,
+        "vazia-M": 5015,
+        "meia-E1": 4932.7,
+        "vazia-E1": 5204,
+        "cheia2": 4967.9
+      }
+    },
+    {
+      "pista": "cima4",
+      "quantas": 1000,
+      "tomadas": 5,
+      "assinatura": "9098356c",
+      "confirmadasVaziaM": 13036,
+      "confirmadasMeiaM": 301,
+      "ate3Ms": {
+        "cheia": 2.711,
+        "meia-M": 2.791,
+        "vazia-M": 2.77,
+        "meia-E1": 2.698,
+        "vazia-E1": 2.932,
+        "cheia2": 2.699
+      },
+      "depoisMs": {
+        "cheia": 4.081,
+        "meia-M": 4.094,
+        "vazia-M": 4.189,
+        "meia-E1": 4.003,
+        "vazia-E1": 4.399,
+        "cheia2": 4.006
+      },
+      "total1200Ms": {
+        "cheia": 4650.8,
+        "meia-M": 4754.7,
+        "vazia-M": 4771.4,
+        "meia-E1": 4713.9,
+        "vazia-E1": 5030.8,
+        "cheia2": 4572.4
+      }
+    },
+    {
+      "pista": "tudo-caro",
+      "quantas": 200,
+      "tomadas": 5,
+      "assinatura": "67e59500",
+      "confirmadasVaziaM": 8025,
+      "confirmadasMeiaM": 185,
+      "ate3Ms": {
+        "cheia": 0.601,
+        "meia-M": 0.603,
+        "vazia-M": 0.632,
+        "meia-E1": 0.602,
+        "vazia-E1": 0.659,
+        "cheia2": 0.623
+      },
+      "depoisMs": {
+        "cheia": 0.862,
+        "meia-M": 0.849,
+        "vazia-M": 0.865,
+        "meia-E1": 0.863,
+        "vazia-E1": 0.917,
+        "cheia2": 0.873
+      },
+      "total1200Ms": {
+        "cheia": 988.6,
+        "meia-M": 976,
+        "vazia-M": 996.2,
+        "meia-E1": 988.9,
+        "vazia-E1": 1058.1,
+        "cheia2": 1002.1
+      }
+    },
+    {
+      "pista": "cima4",
+      "quantas": 200,
+      "tomadas": 5,
+      "assinatura": "24f5762c",
+      "confirmadasVaziaM": 11140,
+      "confirmadasMeiaM": 159,
+      "ate3Ms": {
+        "cheia": 0.493,
+        "meia-M": 0.483,
+        "vazia-M": 0.518,
+        "meia-E1": 0.53,
+        "vazia-E1": 0.565,
+        "cheia2": 0.493
+      },
+      "depoisMs": {
+        "cheia": 0.641,
+        "meia-M": 0.644,
+        "vazia-M": 0.655,
+        "meia-E1": 0.644,
+        "vazia-E1": 0.717,
+        "cheia2": 0.647
+      },
+      "total1200Ms": {
+        "cheia": 739.2,
+        "meia-M": 732.9,
+        "vazia-M": 761.1,
+        "meia-E1": 752.9,
+        "vazia-E1": 840.1,
+        "cheia2": 739.1
+      }
+    },
+    {
+      "pista": "tudo-caro",
+      "quantas": 30,
+      "tomadas": 5,
+      "assinatura": "4694e587",
+      "confirmadasVaziaM": 2893,
+      "confirmadasMeiaM": 119,
+      "ate3Ms": {
+        "cheia": 0.206,
+        "meia-M": 0.205,
+        "vazia-M": 0.202,
+        "meia-E1": 0.224,
+        "vazia-E1": 0.244,
+        "cheia2": 0.199
+      },
+      "depoisMs": {
+        "cheia": 0.214,
+        "meia-M": 0.216,
+        "vazia-M": 0.226,
+        "meia-E1": 0.23,
+        "vazia-E1": 0.251,
+        "cheia2": 0.216
+      },
+      "total1200Ms": {
+        "cheia": 265.3,
+        "meia-M": 253,
+        "vazia-M": 265.9,
+        "meia-E1": 269.8,
+        "vazia-E1": 295.4,
+        "cheia2": 255.8
+      }
+    },
+    {
+      "pista": "cima4",
+      "quantas": 30,
+      "tomadas": 5,
+      "assinatura": "2afd4aa7",
+      "confirmadasVaziaM": 3074,
+      "confirmadasMeiaM": 245,
+      "ate3Ms": {
+        "cheia": 0.149,
+        "meia-M": 0.154,
+        "vazia-M": 0.155,
+        "meia-E1": 0.164,
+        "vazia-E1": 0.18,
+        "cheia2": 0.154
+      },
+      "depoisMs": {
+        "cheia": 0.227,
+        "meia-M": 0.23,
+        "vazia-M": 0.236,
+        "meia-E1": 0.241,
+        "vazia-E1": 0.254,
+        "cheia2": 0.229
+      },
+      "total1200Ms": {
+        "cheia": 262.2,
+        "meia-M": 260.5,
+        "vazia-M": 265.7,
+        "meia-E1": 272,
+        "vazia-E1": 289.9,
+        "cheia2": 262.8
+      }
+    }
+  ]
+}
