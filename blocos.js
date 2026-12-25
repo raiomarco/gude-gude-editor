@@ -886,7 +886,7 @@ function largurasDasLigacoes(conexoes, ligacoes) {
 const LISTAS_DAS_PECAS = { zonas: null, pisos: "blocoDoPiso", paredes: "blocoDaParede", postes: "blocoDoPoste", obstaculos: "blocoDoObstaculo", turbos: null, bumpers: null, caixas: null, rotores: null, canhoes: null, funis: null };   // (lista: a dos donos)
 const pecasGuardadas = new WeakMap();   // bloco do rascunho -> as peças dele
 const temEstado = (b, g) => BLOCOS[b.tipo].unico || g.portal || [g.saidasDePortal, g.botoes, g.portas].some((l) => l && l.length);
-export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true, reuso = false } = {}) {
+export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true, reuso = false, ate = null } = {}) {
   const erros = [], avisos = [];
   let blocos = Array.isArray(definicao && definicao.blocos) ? definicao.blocos.filter((b) => b && typeof b === "object") : [];
   for (const b of blocos) if (!BLOCOS[b.tipo]) erros.push({ texto: `Bloco desconhecido: ${b.tipo}.`, bloco: b.id });
@@ -1070,6 +1070,8 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
     b.entradas.forEach((_, j) => { if (!entraram.has(`${b.id}:${j}`)) avisos.push({ texto: `${nomeDoBloco(b.tipo)}: a entrada${n(b.entradas)(j)} está solta.`, bloco: b.id, livre: true }); });
     b.saidas.forEach((_, i) => { if (!usadas.has(`${b.id}:${i}`)) avisos.push({ texto: `${nomeDoBloco(b.tipo)}: a saída${n(b.saidas)(i)} está solta.`, bloco: b.id, livre: true, saida: i }); });
   }
+  // O codificador lê só a geometria bruta das cascas ou o erro de campo.
+  if (ate === "cascas") return { pista };
   // (encontros: false = sem abrir — o editor, arrastando, quando a conta é pesada; ver reanalisarRapido)
   { const t0 = performance.now(); pista.paredesTiradas = encontros ? abrirEncontros(pista) : []; pista.msDosEncontros = encontros ? performance.now() - t0 : 0; }
   // BOTÃO NA PAREDE (07/12, pedido do usuário: "se parte dele for na parede, ser
@@ -1100,6 +1102,7 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
     const f = (v) => Math.round(v).toLocaleString("pt-BR");
     erros.push({ texto: `A pista passou do tamanho do campo (${f(campo)} × ${f(campo)}): ela tem ${f(pista.caixa.x2 - pista.caixa.x1)} × ${f(pista.caixa.y2 - pista.caixa.y1)}.`, campo: true });
   }
+  if (ate === "campo") return { pista, erros };
   pista.limites = { x1: pista.caixa.x1 - 400, y1: pista.caixa.y1 - 400, x2: pista.caixa.x2 + 400, y2: pista.caixa.y2 + 400 };
   // Trechos que se cruzam sem estar encaixados (ainda não há pontes)
   const ligados = new Set(ligacoes.map(([a, b]) => `${a}-${b}`));
