@@ -1,0 +1,5798 @@
+{
+  "base": "d0b95eca",
+  "candidata": "d9377623",
+  "geradoEm": "2026-12-25T15:44:34.886Z",
+  "totais": {
+    "rodadas": 60,
+    "passaram": 60,
+    "cenas": 762,
+    "iguaisImg": 762,
+    "iguaisEst": 762,
+    "ruidoImg": 762,
+    "ruidoEst": 762,
+    "pixel": 762,
+    "gesto1pxAcusado": 60,
+    "mutanteAcusado": 60
+  },
+  "tabela": [
+    {
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "grupo": "g1",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 37,
+      "iguaisImg": 37,
+      "iguaisEst": 37,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "grupo": "g2",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 20,
+      "iguaisImg": 20,
+      "iguaisEst": 20,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "grupo": "g3",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 16,
+      "iguaisImg": 16,
+      "iguaisEst": 16,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "grupo": "g4",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 40,
+      "iguaisImg": 40,
+      "iguaisEst": 40,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "grupo": "g5",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 14,
+      "iguaisImg": 14,
+      "iguaisEst": 14,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "grupo": "g1",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 37,
+      "iguaisImg": 37,
+      "iguaisEst": 37,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "grupo": "g2",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 20,
+      "iguaisImg": 20,
+      "iguaisEst": 20,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "grupo": "g3",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 16,
+      "iguaisImg": 16,
+      "iguaisEst": 16,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "grupo": "g4",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 40,
+      "iguaisImg": 40,
+      "iguaisEst": 40,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "grupo": "g5",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 14,
+      "iguaisImg": 14,
+      "iguaisEst": 14,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "grupo": "g1",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 37,
+      "iguaisImg": 37,
+      "iguaisEst": 37,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "grupo": "g2",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 20,
+      "iguaisImg": 20,
+      "iguaisEst": 20,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "grupo": "g3",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 16,
+      "iguaisImg": 16,
+      "iguaisEst": 16,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "grupo": "g4",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 40,
+      "iguaisImg": 40,
+      "iguaisEst": 40,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "grupo": "g5",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 14,
+      "iguaisImg": 14,
+      "iguaisEst": 14,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "grupo": "g1",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 37,
+      "iguaisImg": 37,
+      "iguaisEst": 37,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "grupo": "g2",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 20,
+      "iguaisImg": 20,
+      "iguaisEst": 20,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "grupo": "g3",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 16,
+      "iguaisImg": 16,
+      "iguaisEst": 16,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "grupo": "g4",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 40,
+      "iguaisImg": 40,
+      "iguaisEst": 40,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "grupo": "g5",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 14,
+      "iguaisImg": 14,
+      "iguaisEst": 14,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "grupo": "g1",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 37,
+      "iguaisImg": 37,
+      "iguaisEst": 37,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "grupo": "g2",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 20,
+      "iguaisImg": 20,
+      "iguaisEst": 20,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "grupo": "g3",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 16,
+      "iguaisImg": 16,
+      "iguaisEst": 16,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "grupo": "g4",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 40,
+      "iguaisImg": 40,
+      "iguaisEst": 40,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "grupo": "g5",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 14,
+      "iguaisImg": 14,
+      "iguaisEst": 14,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "grupo": "g1",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 37,
+      "iguaisImg": 37,
+      "iguaisEst": 37,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "grupo": "g2",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 20,
+      "iguaisImg": 20,
+      "iguaisEst": 20,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "grupo": "g3",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 16,
+      "iguaisImg": 16,
+      "iguaisEst": 16,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "grupo": "g4",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 40,
+      "iguaisImg": 40,
+      "iguaisEst": 40,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    },
+    {
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "grupo": "g5",
+      "rodadas": 2,
+      "pistas": [
+        "cima1",
+        "tudo-caro"
+      ],
+      "cenas": 14,
+      "iguaisImg": 14,
+      "iguaisEst": 14,
+      "ruidoZero": true,
+      "controleAcusado": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true,
+        "todos": true
+      },
+      "passou": true
+    }
+  ],
+  "perf": {
+    "base": "d0b95eca",
+    "candidata": "d9377623",
+    "cpu": 4,
+    "rodadas": 4,
+    "passos": 25,
+    "info": {
+      "chrome": "159.0.8154.58",
+      "canvas": "disabled_software"
+    },
+    "telas": {
+      "cel390-pe": {
+        "rotulo": "390x844@3 pe",
+        "V": {
+          "quadro": {
+            "n": 100,
+            "media": 994.29,
+            "p50": 1016.6,
+            "p95": 1616.6,
+            "max": 1966.6,
+            "min": 383.2
+          },
+          "passo": {
+            "n": 100,
+            "media": 989.87,
+            "p50": 995.25,
+            "p95": 1373.35,
+            "max": 1611.7,
+            "min": 562.22
+          },
+          "porRodada": [
+            {
+              "rodada": 1,
+              "quadro": {
+                "n": 25,
+                "media": 1093.29,
+                "p50": 1116.7,
+                "p95": 1433.3,
+                "max": 1966.6,
+                "min": 483.4
+              },
+              "passo": {
+                "n": 25,
+                "media": 1092.72,
+                "p50": 1095.56,
+                "p95": 1310.65,
+                "max": 1460.49,
+                "min": 765.03
+              }
+            },
+            {
+              "rodada": 2,
+              "quadro": {
+                "n": 25,
+                "media": 975.96,
+                "p50": 1066.6,
+                "p95": 1416.6,
+                "max": 1466.6,
+                "min": 433.3
+              },
+              "passo": {
+                "n": 25,
+                "media": 958.82,
+                "p50": 971.53,
+                "p95": 1105.2,
+                "max": 1164.93,
+                "min": 720.08
+              }
+            },
+            {
+              "rodada": 3,
+              "quadro": {
+                "n": 25,
+                "media": 745.97,
+                "p50": 699.9,
+                "p95": 1116.7,
+                "max": 1250,
+                "min": 383.2
+              },
+              "passo": {
+                "n": 25,
+                "media": 745.81,
+                "p50": 741.29,
+                "p95": 882.98,
+                "max": 970.72,
+                "min": 562.22
+              }
+            },
+            {
+              "rodada": 4,
+              "quadro": {
+                "n": 25,
+                "media": 1161.96,
+                "p50": 1266.6,
+                "p95": 1749.9,
+                "max": 1866.6,
+                "min": 550
+              },
+              "passo": {
+                "n": 25,
+                "media": 1162.13,
+                "p50": 1146.64,
+                "p95": 1387.56,
+                "max": 1611.7,
+                "min": 757.05
+              }
+            }
+          ]
+        },
+        "C": {
+          "quadro": {
+            "n": 100,
+            "media": 642.64,
+            "p50": 583.3,
+            "p95": 1233.3,
+            "max": 1499.9,
+            "min": 250
+          },
+          "passo": {
+            "n": 100,
+            "media": 642.77,
+            "p50": 571.67,
+            "p95": 1096.24,
+            "max": 1205.13,
+            "min": 332.08
+          },
+          "porRodada": [
+            {
+              "rodada": 1,
+              "quadro": {
+                "n": 25,
+                "media": 524.65,
+                "p50": 483.3,
+                "p95": 850,
+                "max": 1266.6,
+                "min": 250
+              },
+              "passo": {
+                "n": 25,
+                "media": 525.48,
+                "p50": 448.32,
+                "p95": 782.47,
+                "max": 1083.44,
+                "min": 332.08
+              }
+            },
+            {
+              "rodada": 2,
+              "quadro": {
+                "n": 25,
+                "media": 901.3,
+                "p50": 816.7,
+                "p95": 1383.3,
+                "max": 1499.9,
+                "min": 316.6
+              },
+              "passo": {
+                "n": 25,
+                "media": 900.9,
+                "p50": 952.43,
+                "p95": 1145.58,
+                "max": 1205.13,
+                "min": 446.31
+              }
+            },
+            {
+              "rodada": 3,
+              "quadro": {
+                "n": 25,
+                "media": 565.98,
+                "p50": 550.1,
+                "p95": 800,
+                "max": 850,
+                "min": 333.3
+              },
+              "passo": {
+                "n": 25,
+                "media": 566.17,
+                "p50": 550.98,
+                "p95": 632.32,
+                "max": 803.49,
+                "min": 416.57
+              }
+            },
+            {
+              "rodada": 4,
+              "quadro": {
+                "n": 25,
+                "media": 578.64,
+                "p50": 583.3,
+                "p95": 816.7,
+                "max": 933.2,
+                "min": 316.7
+              },
+              "passo": {
+                "n": 25,
+                "media": 578.52,
+                "p50": 563.52,
+                "p95": 736.87,
+                "max": 782.06,
+                "min": 445.15
+              }
+            }
+          ]
+        },
+        "razaoCsobreV": {
+          "quadroP50": 0.574,
+          "quadroMedia": 0.646,
+          "passoP50": 0.574
+        }
+      },
+      "tab820-pe": {
+        "rotulo": "820x1180@2 pe",
+        "V": {
+          "quadro": {
+            "n": 90,
+            "media": 774.6,
+            "p50": 699.9,
+            "p95": 1350.1,
+            "max": 1733.2,
+            "min": 299.9
+          },
+          "passo": {
+            "n": 90,
+            "media": 770.98,
+            "p50": 663.86,
+            "p95": 1259.44,
+            "max": 1313.77,
+            "min": 491.83
+          },
+          "porRodada": [
+            {
+              "rodada": 1,
+              "quadro": {
+                "n": 30,
+                "media": 1111.07,
+                "p50": 1200,
+                "p95": 1616.5,
+                "max": 1733.2,
+                "min": 483.3
+              },
+              "passo": {
+                "n": 30,
+                "media": 1093.83,
+                "p50": 1091.84,
+                "p95": 1295.85,
+                "max": 1313.77,
+                "min": 697.38
+              }
+            },
+            {
+              "rodada": 2,
+              "quadro": {
+                "n": 30,
+                "media": 632.75,
+                "p50": 616.5,
+                "p95": 933.2,
+                "max": 1150,
+                "min": 299.9
+              },
+              "passo": {
+                "n": 30,
+                "media": 632.37,
+                "p50": 615.97,
+                "p95": 753.58,
+                "max": 840.92,
+                "min": 505.22
+              }
+            },
+            {
+              "rodada": 3,
+              "quadro": {
+                "n": 30,
+                "media": 579.98,
+                "p50": 549.9,
+                "p95": 816.6,
+                "max": 1133.3,
+                "min": 316.7
+              },
+              "passo": {
+                "n": 30,
+                "media": 586.76,
+                "p50": 556.13,
+                "p95": 714.32,
+                "max": 860.79,
+                "min": 491.83
+              }
+            }
+          ]
+        },
+        "C": {
+          "quadro": {
+            "n": 90,
+            "media": 592.39,
+            "p50": 550,
+            "p95": 966.7,
+            "max": 1083.4,
+            "min": 300
+          },
+          "passo": {
+            "n": 90,
+            "media": 590.28,
+            "p50": 570.42,
+            "p95": 788.75,
+            "max": 892.45,
+            "min": 404.45
+          },
+          "porRodada": [
+            {
+              "rodada": 1,
+              "quadro": {
+                "n": 30,
+                "media": 691.09,
+                "p50": 683.3,
+                "p95": 1016.7,
+                "max": 1083.3,
+                "min": 416.7
+              },
+              "passo": {
+                "n": 30,
+                "media": 691.4,
+                "p50": 683.43,
+                "p95": 825.26,
+                "max": 892.45,
+                "min": 527.95
+              }
+            },
+            {
+              "rodada": 2,
+              "quadro": {
+                "n": 30,
+                "media": 541.09,
+                "p50": 566.6,
+                "p95": 800,
+                "max": 883.2,
+                "min": 316.6
+              },
+              "passo": {
+                "n": 30,
+                "media": 540.76,
+                "p50": 520.69,
+                "p95": 635.37,
+                "max": 734.18,
+                "min": 432.05
+              }
+            },
+            {
+              "rodada": 3,
+              "quadro": {
+                "n": 30,
+                "media": 544.98,
+                "p50": 533.3,
+                "p95": 833.3,
+                "max": 1083.4,
+                "min": 300
+              },
+              "passo": {
+                "n": 30,
+                "media": 538.66,
+                "p50": 531.33,
+                "p95": 657.85,
+                "max": 746.11,
+                "min": 404.45
+              }
+            }
+          ]
+        },
+        "razaoCsobreV": {
+          "quadroP50": 0.786,
+          "quadroMedia": 0.765,
+          "passoP50": 0.859
+        }
+      }
+    }
+  },
+  "rodadas": [
+    {
+      "arquivo": "cel390-pe-cima1-g1.jsonl",
+      "grupo": "g1",
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "pista": "cima1",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 18,
+        "imagem": 18,
+        "estado": 18,
+        "ruidoImagem": 18,
+        "ruidoEstado": 18,
+        "pixel": 18,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 18,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "cel390-pe-tudo-caro-g1.jsonl",
+      "grupo": "g1",
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "pista": "tudo-caro",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 19,
+        "imagem": 19,
+        "estado": 19,
+        "ruidoImagem": 19,
+        "ruidoEstado": 19,
+        "pixel": 19,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 19,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "cel390-pe-cima1-g2.jsonl",
+      "grupo": "g2",
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "pista": "cima1",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)",
+            "arrasto solto após girar (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (img)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel390-pe-tudo-caro-g2.jsonl",
+      "grupo": "g2",
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "pista": "tudo-caro",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)",
+            "arrasto solto após girar (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 5,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (est)"
+          ]
+        },
+        "imagensDistintas": 10,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel390-pe-cima1-g3.jsonl",
+      "grupo": "g3",
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "pista": "cima1",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado com teclado aberto (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": true
+      },
+      "dadosC": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": true
+      }
+    },
+    {
+      "arquivo": "cel390-pe-tudo-caro-g3.jsonl",
+      "grupo": "g3",
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "pista": "tudo-caro",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado com teclado aberto (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": true
+      },
+      "dadosC": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": true
+      }
+    },
+    {
+      "arquivo": "cel390-pe-cima1-g4.jsonl",
+      "grupo": "g4",
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "pista": "cima1",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "reta"
+      },
+      "dadosC": {
+        "bandeira": "reta"
+      }
+    },
+    {
+      "arquivo": "cel390-pe-tudo-caro-g4.jsonl",
+      "grupo": "g4",
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "pista": "tudo-caro",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "roleta"
+      },
+      "dadosC": {
+        "bandeira": "roleta"
+      }
+    },
+    {
+      "arquivo": "cel390-pe-cima1-g5.jsonl",
+      "grupo": "g5",
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "pista": "cima1",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 6,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel390-pe-tudo-caro-g5.jsonl",
+      "grupo": "g5",
+      "tela": "cel390-pe",
+      "rotulo": "390x844@3 pe",
+      "pista": "tudo-caro",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "Testar 3D após voltar da aba (img)",
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 7,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel390-deitada-cima1-g1.jsonl",
+      "grupo": "g1",
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "pista": "cima1",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 18,
+        "imagem": 18,
+        "estado": 18,
+        "ruidoImagem": 18,
+        "ruidoEstado": 18,
+        "pixel": 18,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 18,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "cel390-deitada-tudo-caro-g1.jsonl",
+      "grupo": "g1",
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "pista": "tudo-caro",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 19,
+        "imagem": 19,
+        "estado": 19,
+        "ruidoImagem": 19,
+        "ruidoEstado": 19,
+        "pixel": 19,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 19,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "cel390-deitada-cima1-g2.jsonl",
+      "grupo": "g2",
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "pista": "cima1",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (img)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel390-deitada-tudo-caro-g2.jsonl",
+      "grupo": "g2",
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "pista": "tudo-caro",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 5,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (est)"
+          ]
+        },
+        "imagensDistintas": 10,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel390-deitada-cima1-g3.jsonl",
+      "grupo": "g3",
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "pista": "cima1",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado após fechar teclado (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 7,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": false
+      },
+      "dadosC": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": false
+      }
+    },
+    {
+      "arquivo": "cel390-deitada-tudo-caro-g3.jsonl",
+      "grupo": "g3",
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "pista": "tudo-caro",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado após fechar teclado (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": false
+      },
+      "dadosC": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": false
+      }
+    },
+    {
+      "arquivo": "cel390-deitada-cima1-g4.jsonl",
+      "grupo": "g4",
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "pista": "cima1",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "reta"
+      },
+      "dadosC": {
+        "bandeira": "reta"
+      }
+    },
+    {
+      "arquivo": "cel390-deitada-tudo-caro-g4.jsonl",
+      "grupo": "g4",
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "pista": "tudo-caro",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "roleta"
+      },
+      "dadosC": {
+        "bandeira": "roleta"
+      }
+    },
+    {
+      "arquivo": "cel390-deitada-cima1-g5.jsonl",
+      "grupo": "g5",
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "pista": "cima1",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 6,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel390-deitada-tudo-caro-g5.jsonl",
+      "grupo": "g5",
+      "tela": "cel390-deitada",
+      "rotulo": "844x390@3 deitada",
+      "pista": "tudo-caro",
+      "dpr": 3,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 3,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "Testar 3D após voltar da aba (est)",
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 7,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel360-pe-cima1-g1.jsonl",
+      "grupo": "g1",
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 18,
+        "imagem": 18,
+        "estado": 18,
+        "ruidoImagem": 18,
+        "ruidoEstado": 18,
+        "pixel": 18,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 18,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "cel360-pe-tudo-caro-g1.jsonl",
+      "grupo": "g1",
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 19,
+        "imagem": 19,
+        "estado": 19,
+        "ruidoImagem": 19,
+        "ruidoEstado": 19,
+        "pixel": 19,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 19,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "cel360-pe-cima1-g2.jsonl",
+      "grupo": "g2",
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)",
+            "arrasto solto após girar (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (img)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel360-pe-tudo-caro-g2.jsonl",
+      "grupo": "g2",
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)",
+            "arrasto solto após girar (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 5,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (est)"
+          ]
+        },
+        "imagensDistintas": 10,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel360-pe-cima1-g3.jsonl",
+      "grupo": "g3",
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado com teclado aberto (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": true
+      },
+      "dadosC": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": true
+      }
+    },
+    {
+      "arquivo": "cel360-pe-tudo-caro-g3.jsonl",
+      "grupo": "g3",
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado com teclado aberto (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": true
+      },
+      "dadosC": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": true
+      }
+    },
+    {
+      "arquivo": "cel360-pe-cima1-g4.jsonl",
+      "grupo": "g4",
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "reta"
+      },
+      "dadosC": {
+        "bandeira": "reta"
+      }
+    },
+    {
+      "arquivo": "cel360-pe-tudo-caro-g4.jsonl",
+      "grupo": "g4",
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "roleta"
+      },
+      "dadosC": {
+        "bandeira": "roleta"
+      }
+    },
+    {
+      "arquivo": "cel360-pe-cima1-g5.jsonl",
+      "grupo": "g5",
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 6,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel360-pe-tudo-caro-g5.jsonl",
+      "grupo": "g5",
+      "tela": "cel360-pe",
+      "rotulo": "360x740@2 pe",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 3,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "Testar 3D após voltar da aba (est)",
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 7,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel360-deitada-cima1-g1.jsonl",
+      "grupo": "g1",
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 18,
+        "imagem": 18,
+        "estado": 18,
+        "ruidoImagem": 18,
+        "ruidoEstado": 18,
+        "pixel": 18,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 18,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "cel360-deitada-tudo-caro-g1.jsonl",
+      "grupo": "g1",
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 19,
+        "imagem": 19,
+        "estado": 19,
+        "ruidoImagem": 19,
+        "ruidoEstado": 19,
+        "pixel": 19,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 19,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "cel360-deitada-cima1-g2.jsonl",
+      "grupo": "g2",
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (img)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel360-deitada-tudo-caro-g2.jsonl",
+      "grupo": "g2",
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 5,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (est)"
+          ]
+        },
+        "imagensDistintas": 10,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel360-deitada-cima1-g3.jsonl",
+      "grupo": "g3",
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado após fechar teclado (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 7,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": false
+      },
+      "dadosC": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": false
+      }
+    },
+    {
+      "arquivo": "cel360-deitada-tudo-caro-g3.jsonl",
+      "grupo": "g3",
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado após fechar teclado (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": false
+      },
+      "dadosC": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": false
+      }
+    },
+    {
+      "arquivo": "cel360-deitada-cima1-g4.jsonl",
+      "grupo": "g4",
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "reta"
+      },
+      "dadosC": {
+        "bandeira": "reta"
+      }
+    },
+    {
+      "arquivo": "cel360-deitada-tudo-caro-g4.jsonl",
+      "grupo": "g4",
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "roleta"
+      },
+      "dadosC": {
+        "bandeira": "roleta"
+      }
+    },
+    {
+      "arquivo": "cel360-deitada-cima1-g5.jsonl",
+      "grupo": "g5",
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 6,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    },
+    {
+      "arquivo": "cel360-deitada-tudo-caro-g5.jsonl",
+      "grupo": "g5",
+      "tela": "cel360-deitada",
+      "rotulo": "740x360@2 deitada",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "Testar 3D após voltar da aba (img)",
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 7,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    },
+    {
+      "arquivo": "tab820-pe-cima1-g1.jsonl",
+      "grupo": "g1",
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 18,
+        "imagem": 18,
+        "estado": 18,
+        "ruidoImagem": 18,
+        "ruidoEstado": 18,
+        "pixel": 18,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 18,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "tab820-pe-tudo-caro-g1.jsonl",
+      "grupo": "g1",
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 19,
+        "imagem": 19,
+        "estado": 19,
+        "ruidoImagem": 19,
+        "ruidoEstado": 19,
+        "pixel": 19,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 19,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "tab820-pe-cima1-g2.jsonl",
+      "grupo": "g2",
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)",
+            "arrasto solto após girar (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (img)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "tab820-pe-tudo-caro-g2.jsonl",
+      "grupo": "g2",
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)",
+            "arrasto solto após girar (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 5,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (est)"
+          ]
+        },
+        "imagensDistintas": 10,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "tab820-pe-cima1-g3.jsonl",
+      "grupo": "g3",
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado com teclado aberto (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": true
+      },
+      "dadosC": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": true
+      }
+    },
+    {
+      "arquivo": "tab820-pe-tudo-caro-g3.jsonl",
+      "grupo": "g3",
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado com teclado aberto (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": true
+      },
+      "dadosC": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": true
+      }
+    },
+    {
+      "arquivo": "tab820-pe-cima1-g4.jsonl",
+      "grupo": "g4",
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "reta"
+      },
+      "dadosC": {
+        "bandeira": "reta"
+      }
+    },
+    {
+      "arquivo": "tab820-pe-tudo-caro-g4.jsonl",
+      "grupo": "g4",
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "roleta"
+      },
+      "dadosC": {
+        "bandeira": "roleta"
+      }
+    },
+    {
+      "arquivo": "tab820-pe-cima1-g5.jsonl",
+      "grupo": "g5",
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 6,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    },
+    {
+      "arquivo": "tab820-pe-tudo-caro-g5.jsonl",
+      "grupo": "g5",
+      "tela": "tab820-pe",
+      "rotulo": "820x1180@2 pe",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "Testar 3D após voltar da aba (img)",
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 7,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    },
+    {
+      "arquivo": "tab820-deitada-cima1-g1.jsonl",
+      "grupo": "g1",
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 18,
+        "imagem": 18,
+        "estado": 18,
+        "ruidoImagem": 18,
+        "ruidoEstado": 18,
+        "pixel": 18,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 18,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "tab820-deitada-tudo-caro-g1.jsonl",
+      "grupo": "g1",
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 19,
+        "imagem": 19,
+        "estado": 19,
+        "ruidoImagem": 19,
+        "ruidoEstado": 19,
+        "pixel": 19,
+        "gesto1px": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "vista movida com um dedo (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "arrasto peça, meio (img)",
+            "arrasto peça, solta (img)",
+            "arrasto grupo, meio (img)"
+          ]
+        },
+        "imagensDistintas": 19,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      },
+      "dadosC": {
+        "ehCelular": true,
+        "alcasCelular": [
+          "ponta"
+        ],
+        "ctxBloq": true,
+        "grupoCobertoComSelecao": false
+      }
+    },
+    {
+      "arquivo": "tab820-deitada-cima1-g2.jsonl",
+      "grupo": "g2",
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)",
+            "arrasto solto após girar (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 6,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (img)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "tab820-deitada-tudo-caro-g2.jsonl",
+      "grupo": "g2",
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 10,
+        "imagem": 10,
+        "estado": 10,
+        "ruidoImagem": 10,
+        "ruidoEstado": 10,
+        "pixel": 10,
+        "gesto1px": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "2o dedo entrou de novo (img)",
+            "após 2 dedos entra e sai (img)",
+            "arrasto solto após girar (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 5,
+          "estado": 6,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes do 2o dedo (img)",
+            "após pointercancel no arrasto (img)",
+            "após pointercancel na biblioteca (est)"
+          ]
+        },
+        "imagensDistintas": 10,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      },
+      "dadosC": {
+        "pointerCancelPeca": {
+          "estAposCancel": {
+            "dedos": 0,
+            "pinca": false,
+            "arraste": null,
+            "ehCelular": true,
+            "montagemPendente": false,
+            "emGesto": false,
+            "grupoNoToque": false
+          },
+          "moveuEFicouSemVoltar": true,
+          "historicoMudou": false
+        }
+      }
+    },
+    {
+      "arquivo": "tab820-deitada-cima1-g3.jsonl",
+      "grupo": "g3",
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado com teclado aberto (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": true
+      },
+      "dadosC": {
+        "tamanhoCodigo": 78,
+        "okAlcanceComTeclado": true
+      }
+    },
+    {
+      "arquivo": "tab820-deitada-tudo-caro-g3.jsonl",
+      "grupo": "g3",
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 8,
+        "imagem": 8,
+        "estado": 8,
+        "ruidoImagem": 8,
+        "ruidoEstado": 8,
+        "pixel": 8,
+        "gesto1px": {
+          "imagem": 5,
+          "estado": 5,
+          "parou": null,
+          "primeiras": [
+            "pan antes de gerar código (img)",
+            "teclado aberto no nome da pista (img)",
+            "teclado aberto no autor (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 1,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "código gerado com teclado aberto (img)",
+            "teclado fechado e código fechado (est)"
+          ]
+        },
+        "imagensDistintas": 8,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": true
+      },
+      "dadosC": {
+        "tamanhoCodigo": 323,
+        "okAlcanceComTeclado": true
+      }
+    },
+    {
+      "arquivo": "tab820-deitada-cima1-g4.jsonl",
+      "grupo": "g4",
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "reta"
+      },
+      "dadosC": {
+        "bandeira": "reta"
+      }
+    },
+    {
+      "arquivo": "tab820-deitada-tudo-caro-g4.jsonl",
+      "grupo": "g4",
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 20,
+        "imagem": 20,
+        "estado": 20,
+        "ruidoImagem": 20,
+        "ruidoEstado": 20,
+        "pixel": 20,
+        "gesto1px": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 2,
+          "estado": 2,
+          "parou": null,
+          "primeiras": [
+            "peça movida antes de desfazer (img)",
+            "peça refeita pelo botão (img)"
+          ]
+        },
+        "imagensDistintas": 20,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "bandeira": "roleta"
+      },
+      "dadosC": {
+        "bandeira": "roleta"
+      }
+    },
+    {
+      "arquivo": "tab820-deitada-cima1-g5.jsonl",
+      "grupo": "g5",
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "pista": "cima1",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 6,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 8
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    },
+    {
+      "arquivo": "tab820-deitada-tudo-caro-g5.jsonl",
+      "grupo": "g5",
+      "tela": "tab820-deitada",
+      "rotulo": "1180x820@2 deitada",
+      "pista": "tudo-caro",
+      "dpr": 2,
+      "passou": true,
+      "resumo": {
+        "cenas": 7,
+        "imagem": 7,
+        "estado": 7,
+        "ruidoImagem": 7,
+        "ruidoEstado": 7,
+        "pixel": 7,
+        "gesto1px": {
+          "imagem": 3,
+          "estado": 3,
+          "parou": null,
+          "primeiras": [
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)",
+            "arrasto solto após voltar da aba (img)"
+          ]
+        },
+        "mutante": {
+          "imagem": 4,
+          "estado": 4,
+          "parou": null,
+          "primeiras": [
+            "Testar 3D após voltar da aba (img)",
+            "arrasto antes de esconder aba (img)",
+            "arrasto logo após voltar da aba (img)"
+          ]
+        },
+        "imagensDistintas": 7,
+        "dadosIguais": true
+      },
+      "controles": {
+        "pixel": true,
+        "gesto1px": true,
+        "mutante": true
+      },
+      "limpo": {
+        "console": true,
+        "semErros": true,
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "C": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ruins": [],
+      "dadosV": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      },
+      "dadosC": {
+        "passos2D": [
+          120,
+          142
+        ],
+        "passos3D": [
+          222,
+          244
+        ],
+        "estAposVis": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "ids": 73
+          },
+          "ehCelular": true,
+          "montagemPendente": false,
+          "emGesto": true,
+          "grupoNoToque": false
+        }
+      }
+    }
+  ]
+}
