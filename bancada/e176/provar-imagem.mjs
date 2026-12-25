@@ -79,10 +79,10 @@ window.__ed = {
   buscarLista: () => buscarLista(),
   abrirTemas: () => abrirTemas(),
   fecharTemas: () => fecharTemas(),
-  redesenharAgora: () => { reanalisar(); verTudo(); quadro(1000); },
-  mudarZoom: (f) => { cam.zoom *= f; quadro(1500); },
-  mudarTema: (t) => { rascunho.tema = t; reanalisar(); mostrarTema(); quadro(2000); },
-  dispararContextRestored: () => { tela.dispatchEvent(new Event("contextrestored")); quadro(2500); },
+  redesenharAgora: () => { reanalisar(); verTudo(); quadro(100000); quadro(101000); },
+  mudarZoom: (f) => { cam.zoom *= f; quadro(102000); quadro(103000); },
+  mudarTema: (t) => { rascunho.tema = t; reanalisar(); mostrarTema(); quadro(104000); quadro(105000); },
+  dispararContextRestored: () => { tela.dispatchEvent(new Event("contextrestored")); quadro(106000); quadro(107000); },
   tela: () => tela,
 };
 `
@@ -306,24 +306,30 @@ async function capturarTestar2De3D(lado, plantarPixel) {
         // 3D (com relógio determinístico para o orçamento de ladrilhos, como desenho-pagina.mjs)
         const d = D.criarDesenho(pista, { ...D.VISUAL_PADRAO, tema: pista.tema });
         const agoraReal = performance.now.bind(performance);
+        const estabilizar = (des, gAlvo, camAlvo, cvAlvo, simAlvo, frac, t0) => {
+          performance.now = () => t0;
+          D.desenharQuadro(des, gAlvo, camAlvo, cvAlvo.width, cvAlvo.height, dpr, simAlvo, frac, t0);
+          performance.now = () => t0 + 135;
+          let antes = -1;
+          for (let k = 0; k < 25; k++) {
+            D.desenharQuadro(des, gAlvo, camAlvo, cvAlvo.width, cvAlvo.height, dpr, simAlvo, frac, t0);
+            const tam = des.ladrilhos ? des.ladrilhos.size : 0;
+            if (k >= 1 && tam === antes) break;
+            antes = tam;
+          }
+          D.desenharQuadro(des, gAlvo, camAlvo, cvAlvo.width, cvAlvo.height, dpr, simAlvo, frac, t0);
+        };
         try {
           for (const [pNome, setCam] of poses) {
             setCam();
-            performance.now = () => 1500;
-            D.desenharQuadro(d, ctx2, teste.cam, tela.width, tela.height, dpr, sim, 0.375, 1500);
-            performance.now = () => 1635;
-            for (let k = 0; k < 25; k++) D.desenharQuadro(d, ctx2, teste.cam, tela.width, tela.height, dpr, sim, 0.375, 1500);
-            D.desenharQuadro(d, ctx2, teste.cam, tela.width, tela.height, dpr, sim, 0.375, 1500);
+            estabilizar(d, ctx2, teste.cam, tela, sim, 0.375, 1500);
             testar3d.push([`3d:${id}:${bolinhas}:${pNome}`, await hashTela(tela, (plantarPixel === "testar3d" || plantarPixel === "todas") && id === "cima1" && pNome === "toda")]);
           }
           // Restaura após esquecerDesenhosProntos()
           D.esquecerDesenhosProntos();
           const d2 = D.criarDesenho(pista, { ...D.VISUAL_PADRAO, tema: pista.tema });
           poses[1][1]();
-          performance.now = () => 1500;
-          D.desenharQuadro(d2, ctx2, teste.cam, tela.width, tela.height, dpr, sim, 0.375, 1500);
-          performance.now = () => 1635;
-          for (let k = 0; k < 25; k++) D.desenharQuadro(d2, ctx2, teste.cam, tela.width, tela.height, dpr, sim, 0.375, 1500);
+          estabilizar(d2, ctx2, teste.cam, tela, sim, 0.375, 1500);
           testar3d.push([`3d:${id}:${bolinhas}:apos_esquecer`, await hashTela(tela, false)]);
           D.liberarDesenho(d2);
         } finally {
@@ -346,7 +352,14 @@ async function capturarTestar2De3D(lado, plantarPixel) {
         performance.now = () => 1000;
         D.desenharQuadro(d, g, cam, cv.width, cv.height, dpr, simT, 0, 1000);
         performance.now = () => 1135;
-        for (let k = 0; k < 40; k++) D.desenharQuadro(d, g, cam, cv.width, cv.height, dpr, simT, 0, 1000);
+        let antes = -1;
+        for (let k = 0; k < 30; k++) {
+          D.desenharQuadro(d, g, cam, cv.width, cv.height, dpr, simT, 0, 1000);
+          const tam = d.ladrilhos ? d.ladrilhos.size : 0;
+          if (k >= 1 && tam === antes) break;
+          antes = tam;
+        }
+        D.desenharQuadro(d, g, cam, cv.width, cv.height, dpr, simT, 0, 1000);
         return hashTela(cv, false);
       };
       const temas = Object.keys(TEMAS);

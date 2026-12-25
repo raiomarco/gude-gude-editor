@@ -1,0 +1,26 @@
+{
+  "prova": "limite-memoria-miniaturas",
+  "alvo": "67d00bf5",
+  "info": {
+    "chrome": "159.0.8154.113",
+    "motor": "software",
+    "canvas": "disabled_software",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+  },
+  "alvoPassou": true,
+  "alvoDetalhes": {
+    "segsGrande": 24909,
+    "segsPequena": 427,
+    "zeradasLru": 6,
+    "picoPixels": 4000000
+  },
+  "alvoFalhas": [],
+  "controleSemLimiteAcusado": true,
+  "mutanteFalhas": [
+    "excedeu 64 entradas: 70",
+    "esperava 6 telas despejadas zeradas (0x0), achei 0",
+    "pico de pixels passou de 4.000.000: 6000000",
+    "esperava 4 entradas e 4M px, veio 6 e 6000000",
+    "telas despejadas por limite de pixels não foram zeradas"
+  ]
+}

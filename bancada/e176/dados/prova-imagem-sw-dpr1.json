@@ -1,0 +1,50 @@
+{
+  "prova": "imagem",
+  "base": "d0b95eca",
+  "alvo": "v297/desenho-cache-2@67d00bf5",
+  "mescla": null,
+  "info": {
+    "chrome": "159.0.8154.113",
+    "motor": "software",
+    "canvas": "disabled_software",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+  },
+  "dpr": 1,
+  "superficies": {
+    "lista": {
+      "rodados": 8,
+      "iguais": 8,
+      "diferentes": 0,
+      "difs": [],
+      "controleAcusado": true
+    },
+    "miniaturas": {
+      "rodados": 68,
+      "iguais": 68,
+      "diferentes": 0,
+      "difs": [],
+      "controleAcusado": true
+    },
+    "editor": {
+      "rodados": 12,
+      "iguais": 12,
+      "diferentes": 0,
+      "difs": [],
+      "controleAcusado": true
+    },
+    "testar2d": {
+      "rodados": 20,
+      "iguais": 20,
+      "diferentes": 0,
+      "difs": [],
+      "controleAcusado": true
+    },
+    "testar3d": {
+      "rodados": 59,
+      "iguais": 59,
+      "diferentes": 0,
+      "difs": [],
+      "controleAcusado": true
+    }
+  }
+}

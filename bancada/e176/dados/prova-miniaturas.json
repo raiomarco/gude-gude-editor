@@ -1,0 +1,51 @@
+{
+  "prova": "invalidacao-miniaturas",
+  "base": "d0b95eca",
+  "alvo": "67d00bf5",
+  "info": {
+    "chrome": "159.0.8154.113",
+    "motor": "software",
+    "canvas": "disabled_software",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+  },
+  "segmentos": {
+    "tudoCaro": 24909,
+    "longa": 21835
+  },
+  "sanidadeBase": {
+    "mudouNaBaseLista": true,
+    "mudouNaBaseTemas": true,
+    "mudouNaBaseTema": true,
+    "mudouNaBaseRecriar": true
+  },
+  "etapasTotal": 11,
+  "etapasIguaisAlvo": 11,
+  "etapasDiferentesAlvo": 0,
+  "etapasAlvo": {
+    "lista_fria": "IGUAL",
+    "lista_quente": "IGUAL",
+    "temas_antes_editar": "IGUAL",
+    "temas_depois_editar": "IGUAL",
+    "apos_editar": "IGUAL",
+    "apos_trocar_tema": "IGUAL",
+    "apos_renomear": "IGUAL",
+    "temas_apos_importar": "IGUAL",
+    "apos_importar_lista": "IGUAL",
+    "apos_apagar": "IGUAL",
+    "apos_apagar_e_recriar_mesmo_id": "IGUAL"
+  },
+  "controleErroPlantadoAcusado": true,
+  "etapasMutante": {
+    "lista_fria": "IGUAL",
+    "lista_quente": "IGUAL",
+    "temas_antes_editar": "IGUAL",
+    "temas_depois_editar": "ACUSADO",
+    "apos_editar": "ACUSADO",
+    "apos_trocar_tema": "IGUAL",
+    "apos_renomear": "IGUAL",
+    "temas_apos_importar": "IGUAL",
+    "apos_importar_lista": "IGUAL",
+    "apos_apagar": "IGUAL",
+    "apos_apagar_e_recriar_mesmo_id": "IGUAL"
+  }
+}
