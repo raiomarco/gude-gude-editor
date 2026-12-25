@@ -1,0 +1,16 @@
+# Resumo consolidado B187
+Arquivos JSONL lidos: 25 (arena-1000-apocalipse.jsonl, arena-1000-bumper-e-caixa.jsonl, arena-1000-canhoes-16.jsonl, arena-1000-cima3.jsonl, arena-1000-cima4.jsonl, arena-1000-portal-e-encontro.jsonl, arena-1000-roletas.jsonl, arena-1000-tudo-caro.jsonl, arena-30-200-g1.jsonl, arena-30-200-g2.jsonl, arena-controles.jsonl, arena-reuso.jsonl, arena-roletas-canhoes.jsonl, arena-vetor.jsonl, grade-adiada.jsonl, percurso-1000-canhoes-16.jsonl, percurso-1000-cima4.jsonl, percurso-1000-roletas.jsonl, percurso-1000-tudo-caro.jsonl, percurso-30-200-g1.jsonl, percurso-30-200-g2.jsonl, percurso-controles.jsonl, percurso-tam2.jsonl, percurso-vetor.jsonl, worker-batalha.jsonl)
+
+[arena-principal] 24 casos (28800 passos/versão): V=N 24/24, V=N-adiada 24/24, V=N-sem-bv 24/24
+[arena-percurso] 20 casos (24000 passos/versão): V=N 20/20, V=N-adiada 20/20, V=N-sem-bv 20/20
+  cobertura acumulada: quedas=5547, voosCanhao/Portal=85152, amostrasRoleta=163, eliminacoes=245, corposCriados=118
+[arena-percurso-tam2] 8 casos: V=N 8/8, V=N-adiada 8/8, V=N-sem-bv 8/8
+[arena-roletas-canhoes] 10 casos (12000 passos/versão): V=N 10/10, V=N-adiada 10/10, V=N-sem-bv 10/10
+  cobertura acumulada: voosCanhao=531609, choquesNoAr=68, amostrasEmRoleta=1120, quedas=4274, casasAtivas=7/10
+[arena-vetor-guardado] 16 casos: V=N-sem-bv 16/16, V!=N (proposital) 16/16, vetoresMutados V=1218919 vs N=0
+[arena-percurso-vetor] 16 casos: V=N-sem-bv 16/16, V!=N (proposital) 16/16, vetoresMutados V=506878 vs N=0
+[arena-controles] 16 casos: empurrao+1% 16/16, elim-1 16/16, celula-errada 4/16
+[arena-percurso-controles] 16 casos: empurrao+1% 16/16, elim-1 16/16, celula-errada 16/16
+[arena-reuso-pista] 8 pistas: c1=8/8, c2(apos queda)=8/8, c3(tamBolinha)=8/8, c4(largada mutada divergiu como esperado)=8/8
+[grade-adiada-batalha] 8 pistas: grossas0=8/8, consultasPub=8/8, batalha60=8/8, errConfirmadas=0, aposQueda0Dif=8/8, ctrlCelulaSobDemanda=8/8
+[worker-batalha] 18 casos (15 paridade + 3 vetor): V=N0 15/15, V=N1 15/15, V=Nsbv 15/15; vetor V=Nsbv 3/3, V!=N1 3/3; ctrl-transicao 9/9
