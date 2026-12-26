@@ -1,0 +1,18 @@
+{
+  "nome": "Teste de choque entre canhões",
+  "modo": "cima",
+  "blocos": [
+    {"id": 1, "tipo": "comeco", "x": 0, "y": 0, "params": {"giro": 0, "largura": 400, "corredor": 160}},
+    {"id": 2, "tipo": "divisao", "x": 1580, "y": 0, "params": {"giro": 0}},
+    {"id": 3, "tipo": "curva", "x": 2100, "y": -92, "params": {"giro": 0, "raio": 300, "angulo": 45, "lado": 1, "corredor": 160}},
+    {"id": 4, "tipo": "reta", "x": 2312.132, "y": -179.868, "params": {"giro": -45, "comprimento": 900, "corredor": 160}},
+    {"id": 5, "tipo": "curva", "x": 2948.528, "y": -816.264, "params": {"giro": -45, "raio": 300, "angulo": 90, "lado": 0, "corredor": 160}},
+    {"id": 6, "tipo": "canhao", "x": 3372.792, "y": -816.264, "params": {"giro": 45, "distancia": 1300, "velocidade": 16}},
+    {"id": 7, "tipo": "curva", "x": 2100, "y": 92, "params": {"giro": 0, "raio": 300, "angulo": 45, "lado": 0, "corredor": 160}},
+    {"id": 8, "tipo": "reta", "x": 2312.132, "y": 179.868, "params": {"giro": 45, "comprimento": 900, "corredor": 160}},
+    {"id": 9, "tipo": "curva", "x": 2948.528, "y": 816.264, "params": {"giro": 45, "raio": 300, "angulo": 90, "lado": 1, "corredor": 160}},
+    {"id": 10, "tipo": "canhao", "x": 3372.792, "y": 816.264, "params": {"giro": -45, "distancia": 1300, "velocidade": 16}},
+    {"id": 11, "tipo": "final", "x": 5027.422, "y": 838.366, "params": {"giro": 45, "corredor": 160}},
+    {"id": 12, "tipo": "reta", "x": 5027.422, "y": -838.366, "params": {"giro": -45, "comprimento": 220, "corredor": 160}}
+  ]
+}

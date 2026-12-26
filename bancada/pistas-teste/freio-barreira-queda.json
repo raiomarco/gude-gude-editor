@@ -1,0 +1,22 @@
+{
+  "nome": "Freio, barreira e queda",
+  "autor": "Bancada",
+  "tema": "classico",
+  "modo": "cima",
+  "jogo": "3.0",
+  "bancada": {
+    "quedas": { "360": [2, 3, 4], "500": [5, 6] },
+    "exigir": ["freios", "bolinhasNoFreio", "barreiras", "barreirasPassadas", "barreirasBatidas", "barreirasCaidas", "caixasQuebradas", "pedacosCaidos", "blocosCaidos", "chegaram"]
+  },
+  "blocos": [
+    {"id": 1, "tipo": "comeco_reto", "x": 0, "y": 0, "params": {"giro": 0}},
+    {"id": 2, "tipo": "reta", "x": 400, "y": 0, "params": {"giro": 0, "comprimento": 600, "corredor": 200}},
+    {"id": 3, "tipo": "freio", "x": 450, "y": 0, "params": {"giro": 0, "comprimento": 220, "largura": 180, "velocidade": 40}},
+    {"id": 4, "tipo": "caixa", "x": 800, "y": 0, "params": {"giro": 0, "lado": 60}},
+    {"id": 5, "tipo": "barreira", "x": 1000, "y": 0, "params": {"giro": 0, "comprimento": 300, "corredor": 200}},
+    {"id": 6, "tipo": "bumper", "x": 1215, "y": 0, "params": {"giro": 0, "raio": 35, "forca": 22}},
+    {"id": 7, "tipo": "roleta", "x": 1300, "y": 0, "params": {"giro": 0, "voltas": 360}},
+    {"id": 8, "tipo": "reta", "x": 2380, "y": 0, "params": {"giro": 0, "comprimento": 500, "corredor": 200}},
+    {"id": 9, "tipo": "final", "x": 2880, "y": 0, "params": {"giro": 0, "corredor": 200}}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "nome": "Apocalipse - queda de blocos",
+  "autor": "Bancada",
+  "tema": "natal",
+  "modo": "cima",
+  "bancada": {
+    "quedas": { "60": [2, 4, 5, 6, 7], "120": [1], "180": [3, 8, 9] },
+    "exigir": ["blocosCaidos", "pecasCaidas", "paredesTiradas", "quedas"]
+  },
+  "blocos": [
+    {"id":1,"tipo":"comeco_reto","x":0,"y":0,"params":{"giro":0}},
+    {"id":2,"tipo":"reta","x":400,"y":0,"params":{"giro":0,"comprimento":1000,"corredor":800}},
+    {"id":3,"tipo":"reta","x":1400,"y":0,"params":{"giro":0,"comprimento":1500,"corredor":800}},
+    {"id":4,"tipo":"bumper","x":900,"y":100,"params":{"giro":0,"raio":60}},
+    {"id":5,"tipo":"caixa","x":1100,"y":0,"params":{"giro":15,"lado":70}},
+    {"id":6,"tipo":"turbo_solto","x":950,"y":0,"params":{"giro":0,"comprimento":300}},
+    {"id":7,"tipo":"roleta","x":-2500,"y":2400,"params":{"giro":0,"raio":500,"voltas":360}},
+    {"id":8,"tipo":"salao","x":-2500,"y":4000,"params":{"giro":0,"pinos":1}},
+    {"id":9,"tipo":"reta","x":2000,"y":-600,"params":{"giro":90,"comprimento":1200,"corredor":320}},
+    {"id":10,"tipo":"final","x":2900,"y":0,"params":{"giro":0,"corredor":800}}
+  ]
+}

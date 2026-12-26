@@ -1,0 +1,25 @@
+{
+  "nome": "Freio e barreira",
+  "autor": "Bancada",
+  "tema": "classico",
+  "modo": "cima",
+  "jogo": "3.0",
+  "bancada": {
+    "exigir": ["freios", "bolinhasNoFreio", "barreiras", "barreirasPassadas", "barreirasBatidas", "canhoesDisparados", "paredesTiradas", "chegaram"]
+  },
+  "blocos": [
+    {"id": 1, "tipo": "comeco_reto", "x": 0, "y": 0, "params": {"giro": 0}},
+    {"id": 2, "tipo": "reta", "x": 400, "y": 0, "params": {"giro": 0, "comprimento": 600, "corredor": 200}},
+    {"id": 3, "tipo": "turbo_solto", "x": 460, "y": 0, "params": {"giro": 0, "comprimento": 300, "largura": 180, "forca": 24}},
+    {"id": 4, "tipo": "freio", "x": 440, "y": 0, "params": {"giro": 0, "comprimento": 280, "largura": 200, "velocidade": 40}},
+    {"id": 5, "tipo": "freio", "x": 560, "y": 0, "params": {"giro": 0, "comprimento": 140, "largura": 140, "velocidade": 20}},
+    {"id": 6, "tipo": "barreira", "x": 1000, "y": 0, "params": {"giro": 0, "comprimento": 300, "corredor": 200}},
+    {"id": 7, "tipo": "bumper", "x": 1215, "y": 0, "params": {"giro": 0, "raio": 40, "forca": 22}},
+    {"id": 8, "tipo": "canhao", "x": 1300, "y": 0, "params": {"giro": 0}},
+    {"id": 9, "tipo": "barreira", "x": 2840, "y": 0, "params": {"giro": 0, "comprimento": 300, "corredor": 200}},
+    {"id": 10, "tipo": "reta", "x": 2990, "y": -260, "params": {"giro": 90, "comprimento": 520, "corredor": 160}},
+    {"id": 11, "tipo": "reta", "x": 3140, "y": 0, "params": {"giro": 0, "comprimento": 400, "corredor": 200}},
+    {"id": 12, "tipo": "freio", "x": 3200, "y": 0, "params": {"giro": 0, "comprimento": 160, "largura": 160, "velocidade": 50}},
+    {"id": 13, "tipo": "final", "x": 3540, "y": 0, "params": {"giro": 0, "corredor": 200}}
+  ]
+}

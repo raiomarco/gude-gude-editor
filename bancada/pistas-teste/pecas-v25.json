@@ -1,0 +1,120 @@
+{
+  "nome": "Corredor de 1 bolinha e Arco",
+  "tema": "classico",
+  "blocos": [
+    {
+      "id": 1,
+      "tipo": "comeco_reto",
+      "x": -3000,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "comprimento": 400,
+        "giro": 0
+      }
+    },
+    {
+      "id": 2,
+      "tipo": "funil",
+      "x": -2600,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "comprimento": 480,
+        "corredor": 800,
+        "largura": 40,
+        "giro": 0
+      }
+    },
+    {
+      "id": 3,
+      "tipo": "reta",
+      "x": -1960,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "comprimento": 900,
+        "corredor": 40,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 4,
+      "tipo": "curva",
+      "x": -1060,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "raio": 450,
+        "angulo": 45,
+        "lado": 0,
+        "corredor": 40,
+        "laterais": 0,
+        "giro": 0
+      }
+    },
+    {
+      "id": 5,
+      "tipo": "divisao",
+      "x": -741.802,
+      "y": 131.802,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 650,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 45
+      }
+    },
+    {
+      "id": 6,
+      "tipo": "salao",
+      "x": -4.997,
+      "y": 738.5,
+      "espelhado": false,
+      "params": {
+        "largura": 860,
+        "comprimento": 1100,
+        "entrada": 240,
+        "saida": 260,
+        "desvio": 0,
+        "corredor": 160,
+        "pinos": 1,
+        "espaco": 100,
+        "raio_pino": 24,
+        "pedras": 2,
+        "giro": 45
+      }
+    },
+    {
+      "id": 7,
+      "tipo": "funil3d",
+      "x": 1239.511,
+      "y": 1983.008,
+      "espelhado": false,
+      "params": {
+        "mira": 100,
+        "raio": 400,
+        "corredor": 160,
+        "pinos": 3,
+        "saida": 45,
+        "giro": 45
+      }
+    },
+    {
+      "id": 8,
+      "tipo": "arco",
+      "x": 1988.743,
+      "y": 3083.834,
+      "espelhado": false,
+      "params": {
+        "corredor": 160,
+        "giro": 90
+      }
+    }
+  ]
+}
