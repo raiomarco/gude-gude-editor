@@ -1,0 +1,43 @@
+2026-12-26T08:05:05.5511986-03:00 INÍCIO lote parte2, 30 unidades, teto 09:01
+2026-12-26T08:06:32.8601838-03:00 OK roletas-BN-cima4-4x-01 em 87.2 s; terceiros: 17,24, 13,75, 16,87, 14,95%
+2026-12-26T08:07:59.1964770-03:00 OK roletas-BN-cima4-4x-02 em 86.3 s; terceiros: 13,19, 15,93, 13,94, 16,27%
+2026-12-26T08:09:25.1536616-03:00 DESCARTADO roletas-BN-cima4-4x-03: CPU de terceiros na tomada 4: 27.89%
+2026-12-26T08:10:51.9294527-03:00 DESCARTADO roletas-BN-cima4-4x-03: CPU de terceiros na tomada 1: 25.58%
+2026-12-26T08:12:17.7716036-03:00 DESCARTADO roletas-BN-cima4-4x-03: CPU de terceiros na tomada 1: 26.93%
+2026-12-26T08:13:49.0962866-03:00 DESCARTADO roletas-BN-cima4-4x-04: CPU de terceiros na tomada 3: 25.99%
+2026-12-26T08:15:13.7764836-03:00 DESCARTADO roletas-BN-cima4-4x-04: CPU de terceiros na tomada 3: 29.59%
+2026-12-26T08:16:38.9709672-03:00 OK roletas-BN-cima4-4x-04 em 85.2 s; terceiros: 13,73, 10,19, 13,05, 8,83%
+2026-12-26T08:18:05.5907577-03:00 OK roletas-BN-cima4-4x-05 em 86.6 s; terceiros: 14,09, 15,32, 14,2, 11,02%
+2026-12-26T08:19:33.7844786-03:00 OK roletas-BN-cima4-4x-06 em 88.2 s; terceiros: 13,39, 15,5, 12,47, 12,61%
+2026-12-26T08:21:00.0659764-03:00 DESCARTADO roletas-BIA-tudo-caro-1x-01: CPU de terceiros na tomada 1: 31.19%
+2026-12-26T08:22:27.3052600-03:00 DESCARTADO roletas-BIA-tudo-caro-1x-01: CPU de terceiros na tomada 1: 35.53%
+2026-12-26T08:23:56.2358896-03:00 DESCARTADO roletas-BIA-tudo-caro-1x-01: CPU de terceiros na tomada 1: 32.44%
+2026-12-26T08:25:24.2698175-03:00 DESCARTADO roletas-BIA-tudo-caro-1x-02: CPU de terceiros na tomada 2: 35.45%
+2026-12-26T08:29:12.4456376-03:00 DESCARTADO roletas-BIA-tudo-caro-1x-02: CPU de terceiros na tomada 2: 28.13%
+2026-12-26T08:30:56.2919536-03:00 OK roletas-BIA-tudo-caro-1x-02 em 103.8 s; terceiros: 15,09, 17,3, 15,83, 14,98, 12,37, 18,63%
+2026-12-26T08:32:21.0289818-03:00 OK roletas-BIA-tudo-caro-1x-03 em 84.7 s; terceiros: 13,2, 19,68, 13,5, 14,23, 20,94, 13,99%
+2026-12-26T08:33:45.8979996-03:00 OK roletas-BIA-tudo-caro-1x-04 em 84.8 s; terceiros: 18,92, 12,91, 14,79, 18,61, 12,54, 14,92%
+2026-12-26T08:35:08.3913712-03:00 OK roletas-BIA-tudo-caro-1x-05 em 82.5 s; terceiros: 14,44, 13,01, 19,71, 14,33, 13,19, 19%
+2026-12-26T08:36:33.9994724-03:00 OK roletas-BIA-tudo-caro-1x-06 em 85.5 s; terceiros: 14,52, 21,22, 13,29, 13,59, 14,22, 15,79%
+2026-12-26T08:37:34.0003629-03:00 OK roletas-BN-tudo-caro-1x-01 em 60 s; terceiros: 12,9, 19,11, 18,54, 16,71%
+2026-12-26T08:38:37.4737223-03:00 OK roletas-BN-roletas-1x-01 em 63.4 s; terceiros: 13,43, 19,43, 19,06, 14,85%
+2026-12-26T08:39:39.5154329-03:00 OK roletas-BN-tudo-caro-1x-02 em 62 s; terceiros: 14,47, 14,94, 13,86, 18,17%
+2026-12-26T08:40:43.8150128-03:00 OK roletas-BN-roletas-1x-02 em 64.3 s; terceiros: 20,73, 14,93, 17,64, 18,44%
+2026-12-26T08:41:51.8526986-03:00 OK roletas-BN-tudo-caro-1x-03 em 67.7 s; terceiros: 20,66, 14,08, 18,12, 20,29%
+2026-12-26T08:43:03.8524604-03:00 OK roletas-BN-roletas-1x-03 em 71.7 s; terceiros: 14,2, 15,36, 15,68, 12,86%
+2026-12-26T08:44:07.1347638-03:00 OK roletas-BN-tudo-caro-1x-04 em 63.3 s; terceiros: 15,24, 15,29, 21,19, 15,79%
+2026-12-26T08:45:11.5064603-03:00 OK roletas-BN-roletas-1x-04 em 64.3 s; terceiros: 21,69, 17,66, 14,2, 21,23%
+2026-12-26T08:46:12.4427105-03:00 OK roletas-BN-tudo-caro-1x-05 em 60.9 s; terceiros: 16,89, 21,01, 17,41, 21,75%
+2026-12-26T08:47:41.1066547-03:00 DESCARTADO roletas-BN-roletas-1x-05: CPU de terceiros na tomada 1: 30.89%
+2026-12-26T08:48:50.4167284-03:00 DESCARTADO roletas-BN-roletas-1x-05: CPU de terceiros na tomada 1: 65.24%
+2026-12-26T08:50:12.7216092-03:00 DESCARTADO roletas-BN-roletas-1x-05: CPU de terceiros na tomada 4: 32.14%
+2026-12-26T08:51:47.9431380-03:00 OK roletas-BN-tudo-caro-1x-06 em 95.2 s; terceiros: 10,74, 21,97, 10,48, 11,45%
+2026-12-26T08:52:52.2538458-03:00 OK roletas-BN-roletas-1x-06 em 64.3 s; terceiros: 12,61, 11,33, 17,42, 11,32%
+2026-12-26T08:53:50.9648947-03:00 OK roletas-BN-cima4-1x-01 em 58.7 s; terceiros: 16,49, 10,07, 9,98, 17,39%
+2026-12-26T08:54:50.1681161-03:00 OK roletas-BN-cima4-1x-02 em 59.2 s; terceiros: 8,95, 14,1, 9,62, 9,93%
+2026-12-26T08:55:50.0658477-03:00 DESCARTADO roletas-BN-cima4-1x-03: CPU de terceiros na tomada 3: 31.11%
+2026-12-26T08:56:49.9062878-03:00 OK roletas-BN-cima4-1x-03 em 59.8 s; terceiros: 19,37, 10,08, 11,09, 17,12%
+2026-12-26T08:57:48.1384837-03:00 OK roletas-BN-cima4-1x-04 em 58.2 s; terceiros: 11,94, 15,42, 12,21, 10,58%
+2026-12-26T08:58:49.7227706-03:00 OK roletas-BN-cima4-1x-05 em 61.6 s; terceiros: 12,47, 8,69, 12,36, 8,9%
+2026-12-26T08:59:48.8340997-03:00 OK roletas-BN-cima4-1x-06 em 59.1 s; terceiros: 16,18, 11,19, 10,78, 11,5%
+removido
