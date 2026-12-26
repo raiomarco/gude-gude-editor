@@ -1,0 +1,159 @@
+{
+  "experimento": "W198",
+  "data": "2026-12-25",
+  "maquina": "surge (contêiner mcr.microsoft.com/playwright:v1.65.1-noble)",
+  "playwrightCore": "1.65.1",
+  "navegadores": {
+    "webkit": "27.2 (Playwright webkit-2388, software)",
+    "chromiumControle": "159.0.8154.6 (Playwright chromium-1255, software)"
+  },
+  "base": "d0b95eca",
+  "candidata": "c810c65e",
+  "conclusao": {
+    "classificacao": "interacao_webkit_canvas2d_e_relogio_da_prova",
+    "defeitoDos24PRs": false,
+    "grauDeCerteza": "alto (provado por igualdade bit a bit das 573.256 chamadas Canvas 2D, reprodução na v2.97 pura e reprodução em HTML puro sem código do jogo)",
+    "resumoCausa": "No WebKit 27.2 em software, o resultado da rasterização de um canvas 2D auxiliar reutilizado com muitos blocos save/clip/darken/stroke/restore (camadaDaRampa 520x520) muda em 1 a 3 níveis de cor conforme ocorra ou não um flush assíncrono do navegador (requestAnimationFrame, setTimeout ou mensagem de Worker) entre dois quadros consecutivos. Na bancada (comum.mjs), foto() chama F.rodar(2, 200), que sem Worker executa dois quadros 3D colados na mesma microtask; com ?worker=1, antes da largada (sim.largou === false), o Worker não pré-carrega a fila de passos e cada quadro aguarda postMessage/onmessage, cedendo o turno ao loop de eventos do WebKit entre os dois quadros."
+  },
+  "tresCenasEPixels": [
+    {
+      "pista": "cima4-corte",
+      "idx": 1,
+      "cena": "largada, 3D",
+      "frequenciaComWorker": "12/12",
+      "nPixels": 2,
+      "maiorDif": 3,
+      "mediaDif": 2,
+      "caixa": [597, 422, 737, 451],
+      "pixels": [
+        {
+          "tela": [597, 422],
+          "mundoPiso": [955.32, 14451.38],
+          "ladrilho": { "chave": "-5|0|0", "px": [34, 456], "rgbBase": [64, 83, 114], "rgbWorker": [62, 80, 111] },
+          "rgbTelaBase": [64, 86, 122],
+          "rgbTelaWorker": [63, 84, 119],
+          "delta": [-1, -2, -3],
+          "parteDoDesenho": "Rampa de sombra no chão (desenharRampa -> camadaDaRampa multiplicada no piso) junto da parede de saída com ponta solta do Funil 3D (bloco 75, funil3d, giro -150, parede[3633]) na emenda com a reta (bloco 76)."
+        },
+        {
+          "tela": [737, 451],
+          "mundoPiso": [7072.92, 15718.6],
+          "ladrilho": { "chave": "-5|0|0", "px": [226, 495], "rgbBase": [51, 76, 117], "rgbWorker": [51, 75, 117] },
+          "rgbTelaBase": [64, 95, 143],
+          "rgbTelaWorker": [64, 94, 143],
+          "delta": [0, -1, 0],
+          "parteDoDesenho": "Rampa de sombra esmaecendo junto da ponta solta da parede[2883] onde a reta com duas paredes (bloco 61, giro 30) entra na reta de uma parede só (bloco 62, laterais: 1)."
+        }
+      ]
+    },
+    {
+      "pista": "cima4-corte",
+      "idx": 5,
+      "cena": "passo 420, 3D",
+      "frequenciaComWorker": "12/12",
+      "nPixels": 2,
+      "maiorDif": 3,
+      "mediaDif": 2,
+      "caixa": [597, 422, 737, 451],
+      "pixels": "Mesmos 2 pixels (597,422) e (737,451) com os mesmos valores RGB da cena 1, porque o ladrilho estático -5|0|0 pintado na largada permanece guardado em d.ladrilhos e é reutilizado no enquadramento geral do passo 420."
+    },
+    {
+      "pista": "tudo-caro",
+      "idx": 2,
+      "cena": "largada, 3D de perto",
+      "frequenciaComWorker": "1/12 em rep12 e 6/25 em tc-ablacao (7/37 tomadas = 18,9%; as outras 30/37 tomadas saem com o mesmo SHA c6e00bbe37ef752e da v2.97, 0 px)",
+      "nPixels": 3,
+      "maiorDif": 1,
+      "mediaDif": 1,
+      "caixa": [608, 640, 608, 643],
+      "pixels": [
+        { "tela": [608, 640], "rgbTelaBase": [42, 53, 81], "rgbTelaWorker": [41, 52, 81], "delta": [-1, -1, 0] },
+        { "tela": [608, 641], "rgbTelaBase": [43, 64, 96], "rgbTelaWorker": [43, 63, 96], "delta": [0, -1, 0] },
+        { "tela": [608, 643], "rgbTelaBase": [56, 82, 125], "rgbTelaWorker": [56, 82, 124], "delta": [0, 0, -1] }
+      ],
+      "parteDoDesenho": "Borda inferior-esquerda e sombra de contato (d.sombraDeContato em (614.35, 639.28)) da bolinha id 178 (skin 4, centro (612.56, 635.47), raio 11.2 px na tela) sobre o piso sombreado pela rampa da parede traseira (parede[0]) do bloco 1 (comeco), logo após a troca de zoom 0.0281 -> 0.8."
+    }
+  ],
+  "v297ContraV297": {
+    "cima4_corte": {
+      "paresIndependentes": 12,
+      "tomadasTotais": 24,
+      "diferencas": 0,
+      "shasDistintosPorCena": 1
+    },
+    "tudo_caro": {
+      "paresIndependentes": 12,
+      "tomadasAdicionais": 25,
+      "tomadasTotais": 49,
+      "diferencas": 0,
+      "shasDistintosPorCena": 1
+    },
+    "v297ComFronteiraDeQuadroReal": {
+      "descricao": "A própria v2.97 pura (d0b95eca), ao aguardar requestAnimationFrame (V_RAF) ou setTimeout(2) (V_TIMEOUT) entre os dois quadros de F.rodar(2, 200) em cima4-corte, produz os exatos mesmos 2 pixels [63,84,119] em (597,422) e [64,94,143] em (737,451) e o mesmo hash 206fef74 do ladrilho -5|0|0."
+    }
+  },
+  "isolamentoExperimental": {
+    "chamadasCanvas2dCenaInteira": {
+      "eventosGravados": 573256,
+      "identicosBitABitEntreVeVRaf": true,
+      "primeiraDiferenca": null
+    },
+    "chamadasCanvas2dLadrilhoM5_0_0": {
+      "chamadas": 93261,
+      "hashIEEE754Hex": "10cca6c0",
+      "igualEm_V_W_SemDFG_SemFTL": true
+    },
+    "matrizCima4Largada3D": {
+      "V_relogioPadrao": { "dif": 0, "px597_422": [64, 86, 122], "px737_451": [64, 95, 143], "ladrilho00": "fcf954ff" },
+      "V_RAF_entreQuadros": { "dif": 2, "px597_422": [63, 84, 119], "px737_451": [64, 94, 143], "ladrilho00": "206fef74" },
+      "V_TIMEOUT_entreQuadros": { "dif": 2, "px597_422": [63, 84, 119], "px737_451": [64, 94, 143], "ladrilho00": "206fef74" },
+      "VW_DUMMY_workerRapierParadoAoLado": { "dif": 0, "px597_422": [64, 86, 122], "px737_451": [64, 95, 143], "ladrilho00": "fcf954ff" },
+      "C_semWorker": { "dif": 0, "px597_422": [64, 86, 122], "px737_451": [64, 95, 143], "ladrilho00": "fcf954ff" },
+      "C_LIMPAR_limparSuperficieTrue": { "dif": 0, "px597_422": [64, 86, 122], "px737_451": [64, 95, 143], "ladrilho00": "fcf954ff" },
+      "C_ASYNC_semWorkerComSetTimeout2": { "dif": 2, "px597_422": [63, 84, 119], "px737_451": [64, 94, 143], "ladrilho00": "206fef74" },
+      "W_comWorker": { "dif": 2, "px597_422": [63, 84, 119], "px737_451": [64, 94, 143], "ladrilho00": "206fef74" },
+      "W_SEMLIMPAR_limparSuperficieFalse": { "dif": 2, "px597_422": [63, 84, 119], "px737_451": [64, 94, 143], "ladrilho00": "206fef74" },
+      "W_ADIANTADO_filaPreCarregadaNaLargada": { "dif": 0, "px597_422": [64, 86, 122], "px737_451": [64, 95, 143], "ladrilho00": "fcf954ff" },
+      "W_SEM_DFG_FTL_JIT": { "dif": 2, "px597_422": [63, 84, 119], "px737_451": [64, 94, 143] }
+    }
+  },
+  "experienciaSemNossoCodigo": {
+    "roteiro": "bancada/w198/prova-webkit-puro.mjs",
+    "descricao": "Página HTML autônoma (~85 linhas de Canvas 2D puro, zero arquivos ou dados do GUDE GUDE) que reutiliza um canvas auxiliar 520x520 com 80 e depois 240 grupos save/clip/darken/stroke/restore e copia com multiply + drawImage reduzido para 1280x800, comparando execução síncrona vs requestAnimationFrame vs Web Worker de 1 linha (onmessage=e=>postMessage(e.data)) entre os dois quadros.",
+    "webkit_27_2": {
+      "hashesTileB": { "sincrono": "23f25883", "sincrono2": "23f25883", "raf": "b2b86e6c", "worker": "b2b86e6c" },
+      "sincrono_vs_sincrono2_px": 0,
+      "sincrono_vs_raf_px": 109,
+      "sincrono_vs_worker_px": 109,
+      "raf_vs_worker_px": 0,
+      "maiorDif": 11,
+      "mediaDif": 2.14
+    },
+    "chromium_159": {
+      "hashesTileB": { "sincrono": "d0ffe816", "sincrono2": "d0ffe816", "raf": "d0ffe816", "worker": "d0ffe816" },
+      "sincrono_vs_sincrono2_px": 0,
+      "sincrono_vs_raf_px": 0,
+      "sincrono_vs_worker_px": 0,
+      "raf_vs_worker_px": 0
+    },
+    "replayPuroDosComandosGravados": {
+      "webkit_27_2": {
+        "nenhum_pxs": [[64, 86, 122, 255], [64, 95, 143, 255]],
+        "raf_pxs": [[63, 84, 119, 255], [64, 94, 143, 255]],
+        "worker_pxs": [[63, 84, 119, 255], [64, 94, 143, 255]],
+        "nenhum_vs_raf_px": 2,
+        "nenhum_vs_worker_px": 2,
+        "raf_vs_worker_px": 0
+      },
+      "chromium_159": {
+        "nenhum_vs_raf_px": 0,
+        "nenhum_vs_worker_px": 0,
+        "raf_vs_worker_px": 0
+      }
+    }
+  },
+  "naoCoberto": [
+    "Safari/WebKit em macOS ou iOS com aceleração por GPU Metal/CoreGraphics (todas as medidas foram no WebKit Linux 27.2 build 2388 por software no contêiner Playwright 1.65.1).",
+    "Código-fonte interno C++ do WebKit/Cairo/Skia responsável pela diferença de flush da DisplayList em canvases auxiliares reutilizados."
+  ]
+}
