@@ -25,9 +25,9 @@
 //  - Pista nova começa VAZIA (28/11); blocos novos vêm com o giro padrão (30°).
 // As pistas ficam no PROGRAMA (pistas_personalizadas.json, com modo "cima").
 
-import { BLOCOS, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, chaveDaMontagem, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
+import { BLOCOS, GRUPOS, degrauDe, quantosDegraus, valorDoDegrau, TEMA_DE_CIMA, blocoNovo, chaveDaMontagem, comNomeETema, conexoesDoBloco, dentroDoPoligono, emSequencia, encadear, encaixar,
          TAMANHO_DO_CAMPO, contornoDaPorta, contornoDaSaidaDePortal, geometriaDoBloco, montarPista, normalizarGiro, parametrosDoBloco, podeTestar, transformacao } from "./blocos.js";
-import { COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFreiosSimples, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, paletaDoTema } from "./desenho.js";
+import { COR_DO_PORTAL, desenharBandeira, desenharBotoesEPortasSimples, desenharCanhaoDeCima, desenharFaixasDaChegada, desenharFreiosSimples, desenharFunilSimples, desenharPistaPequena, desenharPortaisSimples, desenharSoltosSimples, esquecerDesenhosProntos, paletaDoTema } from "./desenho.js";
 import { TEMAS } from "./temas.js";
 import { ELEVACAO_DO_CANHAO, RAIO, direcaoDaZona, direcoesDaPista } from "./fisica.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
@@ -83,7 +83,7 @@ let rascunho = null;            // {id, nome, tema, blocos} (+ comunidade, autor
 let travada = false;
 let salvoComo = "";
 let analise = null;             // montarPista(rascunho)
-let montagemCompleta = null;    // {chave, analise}, sem os avisos de choque do editor
+let montagemCompleta = null;    // {chave, analise, outra}, sem os avisos de choque do editor (outra: a penúltima)
 let marcados = new Set();       // ids dos blocos escolhidos
 let copiados = null;
 let proximoId = 1;
@@ -143,6 +143,7 @@ function definirPodeEditar(valor, forcar = false) {
   if (valor === podeEditar && !forcar && $("ed-bloqueio").dataset.pronto) return;
   podeEditar = valor;
   $("ed-bloqueio").dataset.pronto = "1";
+  concluirMontagem();   // (o painel abaixo lê a análise)
   const texto = erroDoArquivo ? erroDoArquivo : podeEditar ? "" : "Corrida aberta: o editor fica travado até voltar à seleção de pistas.";
   for (const id of ["ed-bloqueio", "ed-bloqueio-construcao"]) { $(id).hidden = !texto; $(id).textContent = texto; }
   if (aberto) { if (!$("ed-lista").hidden) mostrarLista(); else { mostrarPainel(); mostrarSituacao(); } }
@@ -244,7 +245,7 @@ function cartaoDaPista(p, oficial) {
     const w = Math.round(previa.clientWidth * dpr), h = Math.round(previa.clientHeight * dpr);
     if (!w || !h || !a.pista) return;
     previa.width = w; previa.height = h;
-    desenharPistaPequena(previa.getContext("2d"), a.pista, w, h, 10 * dpr);
+    desenharPistaPequena(previa.getContext("2d"), a.pista, w, h, 10 * dpr, JSON.stringify([p.jogo, p.blocos]));
   });
   return cartao;
 }
@@ -489,6 +490,7 @@ function testar(completo = false) {
   // (sem o Final também dá: o teste de um pedaço, a partir do checkpoint — 01/12)
   const outroErro = analise.erros.find((e) => !e.semFinal);
   if (!podeTestar(analise)) { recado(`Para testar: ${outroErro ? outroErro.texto : "a pista tem um problema."}`, "erro"); return; }
+  montagemCompleta.outra = null;   // (a corrida pode guardar dados da física junto da pista: só a de agora fica)
   arraste = null;
   $("editor").hidden = true;
   fecharTemas();
@@ -590,7 +592,7 @@ function abrirTemas() {
     const c = b.querySelector("canvas"), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
     if (!w || !h || !analise || !analise.pista) continue;
     c.width = w; c.height = h;
-    desenharPistaPequena(c.getContext("2d"), { ...analise.pista, tema: b.dataset.tema }, w, h, 6 * dpr);
+    desenharPistaPequena(c.getContext("2d"), { ...analise.pista, tema: b.dataset.tema }, w, h, 6 * dpr, analise.pista);
   }
 }
 function fecharTemas() { $("ed-temas").hidden = true; }
@@ -621,32 +623,40 @@ window.addEventListener("pointerdown", () => { emGesto = true; gestoGravado = fa
 const fimDoGesto = () => { emGesto = false; if (gestoGravado && historico.at(-1) === fotoAtual) historico.pop(); gestoGravado = false; };
 window.addEventListener("pointerup", fimDoGesto, true);
 window.addEventListener("pointercancel", fimDoGesto, true);
-function voltarPara(f) {
+// Ctrl+Z e Ctrl+Y SEGURADOS (`segurado`): cada repetição troca a foto e as pilhas
+// na hora; a montagem, o tema e o painel saem uma vez, em concluirMontagem().
+function voltarPara(f, segurado = false) {
   const d = JSON.parse(f);
   rascunho.tema = d.tema;
   rascunho.blocos = d.blocos;
   fotoAtual = f;
   proximoId = Math.max(proximoId, ...rascunho.blocos.map((b) => b.id + 1));
   const existe = new Set(rascunho.blocos.map((b) => b.id));
+  const eram = marcados.size;
   marcados = new Set([...marcados].filter((id) => existe.has(id)));
+  if (segurado && marcados.size === eram) {   // (sumiu uma peça escolhida: monta já, para fechar a opção aberta e tirar os botões dela da frente do mouse)
+    pendente = "desfazer";   // (a foto já foi gravada arrumada: portais, botões e histórico não mudam)
+    return;
+  }
+  pendente = "";
   reanalisar();
   mostrarTema();
   mostrarPainel();
 }
 // (26/12: com o mouse ainda ARRASTANDO, desfazer ou apagar tirava a peça da mão e dava erro)
 const arrastandoPeca = () => !!arraste && (arraste.tipo === "mover" || arraste.tipo === "alca");
-function desfazer() {
+function desfazer(segurado = false) {
   if (!podeMexer() || arrastandoPeca()) return;
-  if (!historico.length) { recado("Nada para desfazer.", "aviso"); return; }
+  if (!historico.length) { if (pendente) { concluirMontagem(); ancoraDasOpcoes = null; } recado("Nada para desfazer.", "aviso"); return; }
   refeitos.push(fotoAtual);
-  voltarPara(historico.pop());
+  voltarPara(historico.pop(), segurado);
   recado("Desfeito (Ctrl+Y refaz).", "ok");
 }
-function refazer() {
+function refazer(segurado = false) {
   if (!podeMexer() || arrastandoPeca()) return;
-  if (!refeitos.length) { recado("Nada para refazer.", "aviso"); return; }
+  if (!refeitos.length) { if (pendente) { concluirMontagem(); ancoraDasOpcoes = null; } recado("Nada para refazer.", "aviso"); return; }
   historico.push(fotoAtual);
-  voltarPara(refeitos.pop());
+  voltarPara(refeitos.pop(), segurado);
   recado("Refeito.", "ok");
 }
 
@@ -658,13 +668,19 @@ function reanalisar() {
   // (03/12) Sem mudanças, Testar evita duas remontagens.
   // Os avisos do editor continuam sendo refeitos aqui.
   const chave = chaveDaMontagem(rascunho);
-  const reaproveitou = chave !== null && montagemCompleta?.chave === chave;
-  if (!reaproveitou) montagemCompleta = { chave, analise: montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO }) };
-  const montada = montagemCompleta.analise;
+  // (a penúltima também fica: desfazer e refazer logo depois de uma edição só trocam as duas)
+  const ultima = montagemCompleta, outra = ultima?.outra;
+  const pronta = chave === null ? null : ultima?.chave === chave ? ultima : outra?.chave === chave ? outra : null;
+  if (!pronta || pronta !== ultima) {
+    montagemCompleta = pronta ?? { chave, analise: montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO }) };
+    if (ultima) ultima.outra = null;
+    montagemCompleta.outra = ultima;
+  }
+  const montada = montagemCompleta.analise = comNomeETema(montagemCompleta.analise, rascunho);
   // (a lista na pista lida e no Testar é a original, sem os avisos do editor)
   analise = { ...montada, avisos: [...montada.avisos] };
   // (o tempo guardado é o da primeira conta, ainda fria: o próximo arraste mede de novo)
-  msDosEncontros = reaproveitou ? 0 : analise.pista.msDosEncontros || 0;
+  msDosEncontros = pronta ? 0 : analise.pista.msDosEncontros || 0;
   conferirCampo(analise);
   avisarChoquesNoAr(analise);
   prepararSetas();
@@ -3158,8 +3174,8 @@ window.addEventListener("keydown", (e) => {
   const t = e.key.toLowerCase(), ctrl = e.ctrlKey || e.metaKey;
   if (!ctrl && !e.altKey && e.key.length === 1 && "wasd".includes(t)) { e.preventDefault(); teclasDaCamera.add(t); return; }
   if (ctrl && t === "s") { e.preventDefault(); salvar(); }
-  else if (ctrl && t === "z" && !e.shiftKey) { e.preventDefault(); desfazer(); }
-  else if (ctrl && (t === "y" || (t === "z" && e.shiftKey))) { e.preventDefault(); refazer(); }
+  else if (ctrl && t === "z" && !e.shiftKey) { e.preventDefault(); desfazer(e.repeat); }
+  else if (ctrl && (t === "y" || (t === "z" && e.shiftKey))) { e.preventDefault(); refazer(e.repeat); }
   else if (ctrl && t === "c") { e.preventDefault(); copiar(); }
   else if (ctrl && t === "x") { e.preventDefault(); if (!arrastandoPeca()) recortar(); }
   else if (ctrl && t === "v") { e.preventDefault(); colar(); }
@@ -3173,12 +3189,28 @@ window.addEventListener("keydown", (e) => {
     const passo = e.shiftKey ? 50 : 10;
     const dx = t === "arrowleft" ? -passo : t === "arrowright" ? passo : 0, dy = t === "arrowup" ? -passo : t === "arrowdown" ? passo : 0;
     for (const id of marcados) { const b = blocoPorId(id); b.x += dx; b.y += dy; }
-    reanalisar();
+    if (e.repeat) { arrumarPortais(); arrumarBotoes(); anotarMudanca(); pendente = "seta"; }   // (o histórico na hora; a montagem, no quadro)
+    else reanalisar();
   }
   else if (t === "home" || t === "v") verTudo();
   else if (t === "+" || t === "=") zoom(1.25);
   else if (t === "-" || t === "_") zoom(1 / 1.25);
 });
+// TECLA SEGURADA (seta, Ctrl+Z, Ctrl+Y): as repetições de um mesmo quadro viram UMA montagem, a completa,
+// no começo dele. Antes era uma por repetição, e numa pista grande elas faziam fila:
+// a peça continuava andando depois de soltar a tecla. Qualquer outra ação
+// conclui antes: ninguém lê a análise velha.
+let pendente = "";   // "seta" ou "desfazer"
+function concluirMontagem() {
+  const qual = pendente;
+  pendente = "";
+  if (!qual || !rascunho) return;
+  reanalisar();
+  if (qual === "desfazer") { mostrarTema(); mostrarPainel(); }
+}
+const repeticao = (e) => (e.type !== "keydown" || !e.repeat ? "" : e.key.startsWith("Arrow") ? "seta" : (e.ctrlKey || e.metaKey) && /^[zy]$/i.test(e.key) ? "desfazer" : "");
+for (const tipo of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "input", "change", "keydown"])
+  window.addEventListener(tipo, (e) => { if (repeticao(e) !== pendente) concluirMontagem(); }, true);
 window.addEventListener("keyup", (e) => { if (e.key === " ") espacoApertado = false; teclasDaCamera.delete(e.key.toLowerCase()); });
 window.addEventListener("blur", () => teclasDaCamera.clear());
 // WASD: a câmera anda enquanto a tecla está apertada
@@ -3388,7 +3420,7 @@ let camadasDoEditor = fazerCamadas();
 // imagens prontas da pista e as miniaturas são refeitas (antes a pista sumia até
 // mexer no zoom). Outra vez 1 s depois: cada tela volta na sua hora.
 tela.addEventListener("contextrestored", () => {
-  const refazer = () => { camadasDoEditor = fazerCamadas(); ultimoDesenho = { chave: "", quando: 0, analise: null }; if (aberto && rascunho && !$("ed-construcao").hidden && !$("editor").hidden) redesenharPrevias(); };
+  const refazer = () => { esquecerDesenhosProntos(); camadasDoEditor = fazerCamadas(); ultimoDesenho = { chave: "", quando: 0, analise: null }; if (aberto && rascunho && !$("ed-construcao").hidden && !$("editor").hidden) redesenharPrevias(); };
   refazer(); setTimeout(refazer, 1000);
 });
 // Uma nova análise reinicia a espera da camada, mesmo com a geometria reaproveitada.
@@ -3397,6 +3429,7 @@ function quadro(agora = performance.now()) {
   if (!aberto || !rascunho || $("ed-construcao").hidden || $("editor").hidden) return;
   andarComAsTeclas(agora);
   andarZoomSuave(agora);
+  concluirMontagem();
   if (montagemPendente) { montagemPendente = false; reanalisarRapido(); prepararSetas(); }
   if (!precisaDesenhar(agora)) { requestAnimationFrame(quadro); return; }
   posicionarOpcoesAoLado();

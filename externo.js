@@ -22,7 +22,7 @@ import "./marca.js";   // (TEM de ser o primeiro: liga o modo externo do editor)
 import { abrirEditor, caminhosDaPista, desenharCanhaoSimples, desenharChaoDaPista, desenharParedesDaPista, fazerCamadas, temMudancaSemCodigo } from "./editor.js";
 import { ErroDeCodigo, TAMANHO_DO_AUTOR, TAMANHO_DO_NOME, codificar, lerPista, limparTexto } from "./codigo.js";
 import { VERSAO_DO_JOGO } from "./versao.js";
-import { chaveDaMontagem, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
+import { chaveDaMontagem, comNomeETema, distanciaNoCaminho, montarPista, podeTestar } from "./blocos.js";
 import { PASSO, RAIO, alturaDoQuique, alturaNoAr, criarSimulacao, largar, liberar, lugaresNoCheckpoint, medidorDeVelocidade, mostrarVelocidade, ninguemSaiDoLugar, passo, TEMPO_DO_TESTE } from "./fisica.js";
 import { VISUAL_PADRAO, criarDesenho, desenharBandeira, desenharBotoesEPortasSimples, desenharFaixasDaChegada, desenharFreiosSimples, desenharFunilSimples, desenharPortaisSimples, desenharQuadro, desenharSoltosSimples, esquecerDesenhosProntos, paletaDoTema } from "./desenho.js";
 import { CORES } from "./bolinhas.js";
@@ -85,7 +85,7 @@ function mostrarInicio(caixa, { nova, abrir }) {
   abrirB.addEventListener("click", () => {
     erro.textContent = "";
     try {
-      const { pista, analise } = lerPista(campo.value, { paraEditar: true });
+      const { pista, analise } = lerPista(campo.value, { paraEditar: true });   // (03/12: maior que o campo abre; ajeitar para gerar o código)
       abrir(pista, { chave: chaveDaMontagem(pista), analise });
     } catch (e) {
       erro.textContent = e instanceof ErroDeCodigo ? e.message : "Esse código não abriu.";
@@ -259,7 +259,7 @@ function aoTestar(def, aoVoltar, montada) {
   if (typeof globalThis.WebAssembly?.instantiate !== "function") return "este navegador não roda a física (sem WebAssembly). Abra o editor no Chrome ou no Safari.";
   const chave = chaveDaMontagem(def);
   const reutilizavel = chave !== null && montada?.chave === chave && !montada.analise.erros.some(e => e.campo);
-  const analise = reutilizavel ? montada.analise : montarPista(def, { quantas: 1000 });
+  const analise = reutilizavel ? comNomeETema(montada.analise, def) : montarPista(def, { quantas: 1000 });
   if (!podeTestar(analise)) return (analise.erros.find((e) => !e.semFinal) || analise.erros[0] || { texto: "A pista tem um problema." }).texto;
   teste.def = def; teste.pista = analise.pista; teste.voltar = aoVoltar; teste.desenho = null;
   teste.batalhaLocal = false;
