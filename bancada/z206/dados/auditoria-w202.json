@@ -1,0 +1,1171 @@
+{
+  "prova": "auditoria-w202",
+  "origem": "origin/aud/w202 (cbcb5e1a)",
+  "resumo": {
+    "totalCenasWorker": 167,
+    "totalDivergentesVC": 15,
+    "ruidosPuraForaDas15": 1,
+    "totalDiagW202": 11,
+    "contaSubtraidaAparente": 4,
+    "contaReal": {
+      "diagnosticadasExatasNas15": 4,
+      "diagnosticadasAproximadasNas15": 3,
+      "ausentesNoDiagW202": 8,
+      "faltamNoFluxoExato": 11,
+      "cenasDiagW202ForaDas15": 4
+    },
+    "observacao": "As 11 cenas dos diagnósticos W202 (9 em webkit-diag-pausa + 2 em webkit-barreira-perto) NÃO são um subconjunto das 15 cenas divergentes: 4 delas nem divergiram na bateria W202 (cima4-corte largada 2D, cima4-corte passo 220 3D, freio-barreira-queda largada 3D e passo 220 3D), apenas 4 bateram com cena exata das 15, e 3 foram aproximações com passos/câmera diferentes (2 delas nem reproduziram os pixels da bateria). Logo, faltavam 11 cenas exatas (não 4) — e por segurança a Z206 reexecuta todas as 15 cenas exatas."
+  },
+  "blocosWorker": [
+    {
+      "arquivo": "img-testar-cima4-wrk-webkit.jsonl",
+      "prova": "imagem-testar",
+      "pista": "cima4-corte",
+      "cenas": 33,
+      "imagemIgual": 29,
+      "estadoIgual": 33,
+      "ruidoImagemIgual": 33,
+      "difImagem": 4
+    },
+    {
+      "arquivo": "img-testar-fb-wrk-webkit.jsonl",
+      "prova": "imagem-testar",
+      "pista": "freio-e-barreira",
+      "cenas": 41,
+      "imagemIgual": 32,
+      "estadoIgual": 41,
+      "ruidoImagemIgual": 41,
+      "difImagem": 9
+    },
+    {
+      "arquivo": "img-testar-fbq-wrk-webkit.jsonl",
+      "prova": "imagem-testar",
+      "pista": "freio-barreira-queda",
+      "cenas": 41,
+      "imagemIgual": 40,
+      "estadoIgual": 41,
+      "ruidoImagemIgual": 40,
+      "difImagem": 1
+    },
+    {
+      "arquivo": "img-testar-tc-wrk-webkit.jsonl",
+      "prova": "imagem-testar",
+      "pista": "tudo-caro",
+      "cenas": 33,
+      "imagemIgual": 33,
+      "estadoIgual": 33,
+      "ruidoImagemIgual": 33,
+      "difImagem": 0
+    },
+    {
+      "arquivo": "uso-webkit-wrk.jsonl",
+      "prova": "uso",
+      "pista": "uso(freio-e-barreira)",
+      "cenas": 19,
+      "imagemIgual": 18,
+      "estadoIgual": 19,
+      "ruidoImagemIgual": 19,
+      "difImagem": 1
+    }
+  ],
+  "cenas15": [
+    {
+      "ordem": 1,
+      "arquivo": "img-testar-cima4-wrk-webkit.jsonl",
+      "pista": "cima4-corte",
+      "idx": 1,
+      "nome": "largada, 3D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 2,
+      "maiorCanal": 3,
+      "caixa": [
+        597,
+        422,
+        737,
+        451
+      ],
+      "pxs": [
+        {
+          "x": 597,
+          "y": 422,
+          "A": [
+            64,
+            86,
+            122,
+            255
+          ],
+          "B": [
+            63,
+            84,
+            119,
+            255
+          ]
+        },
+        {
+          "x": 737,
+          "y": 451,
+          "A": [
+            64,
+            95,
+            143,
+            255
+          ],
+          "B": [
+            64,
+            94,
+            143,
+            255
+          ]
+        }
+      ],
+      "statusW202": "exata",
+      "notaW202": "webkit-diag-pausa.json: reproduziu exatamente 2 px [597,422,737,451]"
+    },
+    {
+      "ordem": 2,
+      "arquivo": "img-testar-cima4-wrk-webkit.jsonl",
+      "pista": "cima4-corte",
+      "idx": 5,
+      "nome": "logo depois de largar, 3D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 2,
+      "maiorCanal": 3,
+      "caixa": [
+        597,
+        422,
+        737,
+        451
+      ],
+      "pxs": [
+        {
+          "x": 597,
+          "y": 422,
+          "A": [
+            64,
+            86,
+            122,
+            255
+          ],
+          "B": [
+            63,
+            84,
+            119,
+            255
+          ]
+        },
+        {
+          "x": 737,
+          "y": 451,
+          "A": [
+            64,
+            95,
+            143,
+            255
+          ],
+          "B": [
+            64,
+            94,
+            143,
+            255
+          ]
+        }
+      ],
+      "statusW202": "ausente",
+      "notaW202": "não foi executada nos diagnósticos W202"
+    },
+    {
+      "ordem": 3,
+      "arquivo": "img-testar-cima4-wrk-webkit.jsonl",
+      "pista": "cima4-corte",
+      "idx": 9,
+      "nome": "meio, 3D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 2,
+      "maiorCanal": 3,
+      "caixa": [
+        597,
+        422,
+        737,
+        451
+      ],
+      "pxs": [
+        {
+          "x": 597,
+          "y": 422,
+          "A": [
+            64,
+            86,
+            122,
+            255
+          ],
+          "B": [
+            63,
+            84,
+            119,
+            255
+          ]
+        },
+        {
+          "x": 737,
+          "y": 451,
+          "A": [
+            64,
+            95,
+            143,
+            255
+          ],
+          "B": [
+            64,
+            94,
+            143,
+            255
+          ]
+        }
+      ],
+      "statusW202": "ausente",
+      "notaW202": "não foi executada nos diagnósticos W202"
+    },
+    {
+      "ordem": 4,
+      "arquivo": "img-testar-cima4-wrk-webkit.jsonl",
+      "pista": "cima4-corte",
+      "idx": 18,
+      "nome": "recomecado, 3D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 2,
+      "maiorCanal": 3,
+      "caixa": [
+        597,
+        422,
+        737,
+        451
+      ],
+      "pxs": [
+        {
+          "x": 597,
+          "y": 422,
+          "A": [
+            64,
+            86,
+            122,
+            255
+          ],
+          "B": [
+            63,
+            84,
+            119,
+            255
+          ]
+        },
+        {
+          "x": 737,
+          "y": 451,
+          "A": [
+            64,
+            95,
+            143,
+            255
+          ],
+          "B": [
+            64,
+            94,
+            143,
+            255
+          ]
+        }
+      ],
+      "statusW202": "ausente",
+      "notaW202": "não foi executada nos diagnósticos W202"
+    },
+    {
+      "ordem": 5,
+      "arquivo": "img-testar-fb-wrk-webkit.jsonl",
+      "pista": "freio-e-barreira",
+      "idx": 0,
+      "nome": "largada, 2D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 2,
+      "maiorCanal": 47,
+      "caixa": [
+        151,
+        349,
+        198,
+        436
+      ],
+      "pxs": [
+        {
+          "x": 151,
+          "y": 349,
+          "A": [
+            62,
+            126,
+            148,
+            255
+          ],
+          "B": [
+            59,
+            154,
+            150,
+            255
+          ]
+        },
+        {
+          "x": 198,
+          "y": 436,
+          "A": [
+            113,
+            87,
+            136,
+            255
+          ],
+          "B": [
+            66,
+            97,
+            147,
+            255
+          ]
+        }
+      ],
+      "statusW202": "exata",
+      "notaW202": "webkit-diag-pausa.json: reproduziu exatamente 2 px [151,349,198,436]"
+    },
+    {
+      "ordem": 6,
+      "arquivo": "img-testar-fb-wrk-webkit.jsonl",
+      "pista": "freio-e-barreira",
+      "idx": 1,
+      "nome": "largada, 3D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 1,
+      "maiorCanal": 7,
+      "caixa": [
+        608,
+        411,
+        608,
+        411
+      ],
+      "pxs": [
+        {
+          "x": 608,
+          "y": 411,
+          "A": [
+            153,
+            159,
+            169,
+            255
+          ],
+          "B": [
+            159,
+            165,
+            176,
+            255
+          ]
+        }
+      ],
+      "statusW202": "exata",
+      "notaW202": "webkit-diag-pausa.json: reproduziu exatamente 1 px [608,411,608,411]"
+    },
+    {
+      "ordem": 7,
+      "arquivo": "img-testar-fb-wrk-webkit.jsonl",
+      "pista": "freio-e-barreira",
+      "idx": 5,
+      "nome": "logo depois de largar, 3D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 1,
+      "maiorCanal": 7,
+      "caixa": [
+        608,
+        411,
+        608,
+        411
+      ],
+      "pxs": [
+        {
+          "x": 608,
+          "y": 411,
+          "A": [
+            153,
+            159,
+            169,
+            255
+          ],
+          "B": [
+            159,
+            165,
+            176,
+            255
+          ]
+        }
+      ],
+      "statusW202": "ausente",
+      "notaW202": "não foi executada nos diagnósticos W202"
+    },
+    {
+      "ordem": 8,
+      "arquivo": "img-testar-fb-wrk-webkit.jsonl",
+      "pista": "freio-e-barreira",
+      "idx": 9,
+      "nome": "freio pegadas no piche, 3D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 1,
+      "maiorCanal": 7,
+      "caixa": [
+        608,
+        411,
+        608,
+        411
+      ],
+      "pxs": [
+        {
+          "x": 608,
+          "y": 411,
+          "A": [
+            153,
+            159,
+            169,
+            255
+          ],
+          "B": [
+            159,
+            165,
+            176,
+            255
+          ]
+        }
+      ],
+      "statusW202": "aproximada",
+      "notaW202": "webkit-diag-pausa.json rodou 'passo 220, 3D' via ateExato(220) sem rodar(45)/momentos; reproduziu mesmo 1 px [608,411,608,411]"
+    },
+    {
+      "ordem": 9,
+      "arquivo": "img-testar-fb-wrk-webkit.jsonl",
+      "pista": "freio-e-barreira",
+      "idx": 13,
+      "nome": "barreira batendo, 3D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 1,
+      "maiorCanal": 7,
+      "caixa": [
+        608,
+        411,
+        608,
+        411
+      ],
+      "pxs": [
+        {
+          "x": 608,
+          "y": 411,
+          "A": [
+            153,
+            159,
+            169,
+            255
+          ],
+          "B": [
+            159,
+            165,
+            176,
+            255
+          ]
+        }
+      ],
+      "statusW202": "ausente",
+      "notaW202": "não foi executada nos diagnósticos W202"
+    },
+    {
+      "ordem": 10,
+      "arquivo": "img-testar-fb-wrk-webkit.jsonl",
+      "pista": "freio-e-barreira",
+      "idx": 14,
+      "nome": "barreira batendo, 3D de perto",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 16,
+      "maiorCanal": 18,
+      "caixa": [
+        827,
+        305,
+        830,
+        308
+      ],
+      "pxs": [
+        {
+          "x": 827,
+          "y": 305,
+          "A": [
+            223,
+            229,
+            239,
+            255
+          ],
+          "B": [
+            225,
+            231,
+            241,
+            255
+          ]
+        },
+        {
+          "x": 828,
+          "y": 305,
+          "A": [
+            223,
+            229,
+            239,
+            255
+          ],
+          "B": [
+            229,
+            235,
+            245,
+            255
+          ]
+        },
+        {
+          "x": 829,
+          "y": 305,
+          "A": [
+            225,
+            231,
+            241,
+            255
+          ],
+          "B": [
+            231,
+            237,
+            247,
+            255
+          ]
+        },
+        {
+          "x": 830,
+          "y": 305,
+          "A": [
+            229,
+            235,
+            245,
+            255
+          ],
+          "B": [
+            231,
+            237,
+            247,
+            255
+          ]
+        },
+        {
+          "x": 827,
+          "y": 306,
+          "A": [
+            193,
+            199,
+            208,
+            255
+          ],
+          "B": [
+            199,
+            205,
+            214,
+            255
+          ]
+        },
+        {
+          "x": 828,
+          "y": 306,
+          "A": [
+            193,
+            199,
+            208,
+            255
+          ],
+          "B": [
+            210,
+            216,
+            225,
+            255
+          ]
+        },
+        {
+          "x": 829,
+          "y": 306,
+          "A": [
+            199,
+            205,
+            214,
+            255
+          ],
+          "B": [
+            216,
+            222,
+            231,
+            255
+          ]
+        },
+        {
+          "x": 830,
+          "y": 306,
+          "A": [
+            210,
+            216,
+            225,
+            255
+          ],
+          "B": [
+            216,
+            222,
+            231,
+            255
+          ]
+        },
+        {
+          "x": 827,
+          "y": 307,
+          "A": [
+            151,
+            157,
+            166,
+            255
+          ],
+          "B": [
+            157,
+            163,
+            172,
+            255
+          ]
+        },
+        {
+          "x": 828,
+          "y": 307,
+          "A": [
+            151,
+            157,
+            166,
+            255
+          ],
+          "B": [
+            168,
+            174,
+            184,
+            255
+          ]
+        }
+      ],
+      "statusW202": "aproximada",
+      "notaW202": "webkit-barreira-perto.json: passo/câmera diferente (W202 diag deu V_W=2px [747,369,1242,376], V_VT=2px [747,369,1242,376]; bateria teve 16px [827,305,830,308])"
+    },
+    {
+      "ordem": 11,
+      "arquivo": "img-testar-fb-wrk-webkit.jsonl",
+      "pista": "freio-e-barreira",
+      "idx": 17,
+      "nome": "meio-fim, 3D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 1,
+      "maiorCanal": 7,
+      "caixa": [
+        608,
+        411,
+        608,
+        411
+      ],
+      "pxs": [
+        {
+          "x": 608,
+          "y": 411,
+          "A": [
+            153,
+            159,
+            169,
+            255
+          ],
+          "B": [
+            159,
+            165,
+            176,
+            255
+          ]
+        }
+      ],
+      "statusW202": "ausente",
+      "notaW202": "não foi executada nos diagnósticos W202"
+    },
+    {
+      "ordem": 12,
+      "arquivo": "img-testar-fb-wrk-webkit.jsonl",
+      "pista": "freio-e-barreira",
+      "idx": 23,
+      "nome": "zoom teste 3D medio",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 2,
+      "maiorCanal": 14,
+      "caixa": [
+        589,
+        417,
+        589,
+        418
+      ],
+      "pxs": [
+        {
+          "x": 589,
+          "y": 417,
+          "A": [
+            207,
+            213,
+            222,
+            255
+          ],
+          "B": [
+            220,
+            226,
+            236,
+            255
+          ]
+        },
+        {
+          "x": 589,
+          "y": 418,
+          "A": [
+            100,
+            106,
+            118,
+            255
+          ],
+          "B": [
+            107,
+            113,
+            126,
+            255
+          ]
+        }
+      ],
+      "statusW202": "aproximada",
+      "notaW202": "webkit-barreira-perto.json: passo/câmera diferente (W202 diag deu V_W=0px null, V_VT=4px [868,303,869,304]; bateria teve 2px [589,417,589,418])"
+    },
+    {
+      "ordem": 13,
+      "arquivo": "img-testar-fb-wrk-webkit.jsonl",
+      "pista": "freio-e-barreira",
+      "idx": 26,
+      "nome": "recomecado, 3D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 1,
+      "maiorCanal": 7,
+      "caixa": [
+        608,
+        411,
+        608,
+        411
+      ],
+      "pxs": [
+        {
+          "x": 608,
+          "y": 411,
+          "A": [
+            153,
+            159,
+            169,
+            255
+          ],
+          "B": [
+            159,
+            165,
+            176,
+            255
+          ]
+        }
+      ],
+      "statusW202": "ausente",
+      "notaW202": "não foi executada nos diagnósticos W202"
+    },
+    {
+      "ordem": 14,
+      "arquivo": "img-testar-fbq-wrk-webkit.jsonl",
+      "pista": "freio-barreira-queda",
+      "idx": 0,
+      "nome": "largada, 2D",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 1,
+      "maiorCanal": 26,
+      "caixa": [
+        237,
+        346,
+        237,
+        346
+      ],
+      "pxs": [
+        {
+          "x": 237,
+          "y": 346,
+          "A": [
+            96,
+            165,
+            250,
+            255
+          ],
+          "B": [
+            89,
+            148,
+            224,
+            255
+          ]
+        }
+      ],
+      "statusW202": "exata",
+      "notaW202": "webkit-diag-pausa.json: reproduziu exatamente 1 px [237,346,237,346]"
+    },
+    {
+      "ordem": 15,
+      "arquivo": "uso-webkit-wrk.jsonl",
+      "pista": "uso(freio-e-barreira)",
+      "idx": 14,
+      "nome": "15 testar velocidade 8x",
+      "estadoIgual": true,
+      "ruidoImagemIgual": true,
+      "pixels": 1,
+      "maiorCanal": 4,
+      "caixa": [
+        406,
+        415,
+        406,
+        415
+      ],
+      "pxs": [
+        {
+          "x": 406,
+          "y": 415,
+          "A": [
+            26,
+            24,
+            30,
+            255
+          ],
+          "B": [
+            29,
+            27,
+            34,
+            255
+          ]
+        }
+      ],
+      "statusW202": "ausente",
+      "notaW202": "não foi executada nos diagnósticos W202"
+    }
+  ],
+  "ruidosPura": [
+    {
+      "arquivo": "img-testar-fbq-wrk-webkit.jsonl",
+      "pista": "freio-barreira-queda",
+      "idx": 34,
+      "nome": "checkpoint largada, 3D",
+      "pixels": 1,
+      "maiorCanal": 1,
+      "caixa": [
+        692,
+        546,
+        692,
+        546
+      ],
+      "pxs": [
+        {
+          "x": 692,
+          "y": 546,
+          "A": [
+            51,
+            41,
+            37,
+            255
+          ],
+          "B": [
+            52,
+            42,
+            38,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "cenasDiagW202": [
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "freio-e-barreira",
+      "nome": "largada, 2D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 2,
+      "V_W_maxPx": 2,
+      "V_W_caixa": [
+        151,
+        349,
+        198,
+        436
+      ],
+      "V_VT_caixa": [
+        151,
+        349,
+        198,
+        436
+      ]
+    },
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "freio-e-barreira",
+      "nome": "largada, 3D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 1,
+      "V_W_maxPx": 1,
+      "V_W_caixa": [
+        608,
+        411,
+        608,
+        411
+      ],
+      "V_VT_caixa": [
+        608,
+        411,
+        608,
+        411
+      ]
+    },
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "freio-e-barreira",
+      "nome": "passo 220, 3D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 1,
+      "V_W_maxPx": 1,
+      "V_W_caixa": [
+        608,
+        411,
+        608,
+        411
+      ],
+      "V_VT_caixa": [
+        608,
+        411,
+        608,
+        411
+      ]
+    },
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "cima4-corte",
+      "nome": "largada, 2D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 0,
+      "V_W_maxPx": 0,
+      "V_W_caixa": null,
+      "V_VT_caixa": null
+    },
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "cima4-corte",
+      "nome": "largada, 3D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 2,
+      "V_W_maxPx": 2,
+      "V_W_caixa": [
+        597,
+        422,
+        737,
+        451
+      ],
+      "V_VT_caixa": [
+        597,
+        422,
+        737,
+        451
+      ]
+    },
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "cima4-corte",
+      "nome": "passo 220, 3D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 2,
+      "V_W_maxPx": 2,
+      "V_W_caixa": [
+        597,
+        422,
+        737,
+        451
+      ],
+      "V_VT_caixa": [
+        597,
+        422,
+        737,
+        451
+      ]
+    },
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "freio-barreira-queda",
+      "nome": "largada, 2D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 1,
+      "V_W_maxPx": 1,
+      "V_W_caixa": [
+        237,
+        346,
+        237,
+        346
+      ],
+      "V_VT_caixa": [
+        237,
+        346,
+        237,
+        346
+      ]
+    },
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "freio-barreira-queda",
+      "nome": "largada, 3D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 3,
+      "V_W_maxPx": 3,
+      "V_W_caixa": [
+        783,
+        408,
+        876,
+        427
+      ],
+      "V_VT_caixa": [
+        783,
+        408,
+        876,
+        427
+      ]
+    },
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "freio-barreira-queda",
+      "nome": "passo 220, 3D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 1,
+      "V_W_maxPx": 0,
+      "V_W_caixa": null,
+      "V_VT_caixa": [
+        882,
+        368,
+        882,
+        368
+      ]
+    },
+    {
+      "fonte": "webkit-barreira-perto.json",
+      "pista": "freio-e-barreira",
+      "nome": "barreira batendo, 3D de perto",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 2,
+      "V_W_maxPx": 2,
+      "V_W_caixa": [
+        747,
+        369,
+        1242,
+        376
+      ],
+      "V_VT_caixa": [
+        747,
+        369,
+        1242,
+        376
+      ]
+    },
+    {
+      "fonte": "webkit-barreira-perto.json",
+      "pista": "freio-e-barreira",
+      "nome": "zoom teste 3D medio",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 4,
+      "V_W_maxPx": 0,
+      "V_W_caixa": null,
+      "V_VT_caixa": [
+        868,
+        303,
+        869,
+        304
+      ]
+    }
+  ],
+  "diagForaDas15": [
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "cima4-corte",
+      "nome": "largada, 2D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 0,
+      "V_W_maxPx": 0,
+      "V_W_caixa": null,
+      "V_VT_caixa": null
+    },
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "cima4-corte",
+      "nome": "passo 220, 3D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 2,
+      "V_W_maxPx": 2,
+      "V_W_caixa": [
+        597,
+        422,
+        737,
+        451
+      ],
+      "V_VT_caixa": [
+        597,
+        422,
+        737,
+        451
+      ]
+    },
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "freio-barreira-queda",
+      "nome": "largada, 3D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 3,
+      "V_W_maxPx": 3,
+      "V_W_caixa": [
+        783,
+        408,
+        876,
+        427
+      ],
+      "V_VT_caixa": [
+        783,
+        408,
+        876,
+        427
+      ]
+    },
+    {
+      "fonte": "webkit-diag-pausa.json",
+      "pista": "freio-barreira-queda",
+      "nome": "passo 220, 3D",
+      "todosWNaPura": true,
+      "V_VT_maxPx": 1,
+      "V_W_maxPx": 0,
+      "V_W_caixa": null,
+      "V_VT_caixa": [
+        882,
+        368,
+        882,
+        368
+      ]
+    }
+  ]
+}
