@@ -1,0 +1,1793 @@
+{
+  "prova": "webkit-sombra-taxas",
+  "base": "4c7ba5b6",
+  "candidata": "70f84389",
+  "navegador": "webkit",
+  "versao": "27.2",
+  "repeticoes": 10,
+  "load1Inicio": 20.67,
+  "pistas": {
+    "freio-e-barreira": [
+      {
+        "idx": 0,
+        "nome": "largada, 2D",
+        "shasV": [
+          "2f43e1fd6228a2d7"
+        ],
+        "shasVP": [
+          "2f43e1fd6228a2d7"
+        ],
+        "shasC": [
+          "2f43e1fd6228a2d7"
+        ],
+        "shasW": [
+          "2f43e1fd6228a2d7",
+          "7a4a6b9667d99f36"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": false,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 6,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 2,
+          "maxCanal": 47,
+          "exemplos": [
+            {
+              "par": 1,
+              "n": 2,
+              "maior": 47,
+              "caixa": [
+                151,
+                349,
+                198,
+                436
+              ],
+              "pxs": [
+                {
+                  "x": 151,
+                  "y": 349,
+                  "A": [
+                    62,
+                    126,
+                    148,
+                    255
+                  ],
+                  "B": [
+                    59,
+                    154,
+                    150,
+                    255
+                  ]
+                },
+                {
+                  "x": 198,
+                  "y": 436,
+                  "A": [
+                    113,
+                    87,
+                    136,
+                    255
+                  ],
+                  "B": [
+                    66,
+                    97,
+                    147,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "par": 2,
+              "n": 2,
+              "maior": 47,
+              "caixa": [
+                151,
+                349,
+                198,
+                436
+              ],
+              "pxs": [
+                {
+                  "x": 151,
+                  "y": 349,
+                  "A": [
+                    62,
+                    126,
+                    148,
+                    255
+                  ],
+                  "B": [
+                    59,
+                    154,
+                    150,
+                    255
+                  ]
+                },
+                {
+                  "x": 198,
+                  "y": 436,
+                  "A": [
+                    113,
+                    87,
+                    136,
+                    255
+                  ],
+                  "B": [
+                    66,
+                    97,
+                    147,
+                    255
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "VP_vs_W": {
+          "difImg": 6,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 2,
+          "maxCanal": 47,
+          "exemplos": [
+            {
+              "par": 1,
+              "n": 2,
+              "maior": 47,
+              "caixa": [
+                151,
+                349,
+                198,
+                436
+              ],
+              "pxs": [
+                {
+                  "x": 151,
+                  "y": 349,
+                  "A": [
+                    62,
+                    126,
+                    148,
+                    255
+                  ],
+                  "B": [
+                    59,
+                    154,
+                    150,
+                    255
+                  ]
+                },
+                {
+                  "x": 198,
+                  "y": 436,
+                  "A": [
+                    113,
+                    87,
+                    136,
+                    255
+                  ],
+                  "B": [
+                    66,
+                    97,
+                    147,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "par": 2,
+              "n": 2,
+              "maior": 47,
+              "caixa": [
+                151,
+                349,
+                198,
+                436
+              ],
+              "pxs": [
+                {
+                  "x": 151,
+                  "y": 349,
+                  "A": [
+                    62,
+                    126,
+                    148,
+                    255
+                  ],
+                  "B": [
+                    59,
+                    154,
+                    150,
+                    255
+                  ]
+                },
+                {
+                  "x": 198,
+                  "y": 436,
+                  "A": [
+                    113,
+                    87,
+                    136,
+                    255
+                  ],
+                  "B": [
+                    66,
+                    97,
+                    147,
+                    255
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "idx": 1,
+        "nome": "largada, 3D",
+        "shasV": [
+          "e3716fbed328e47c"
+        ],
+        "shasVP": [
+          "e3716fbed328e47c"
+        ],
+        "shasC": [
+          "e3716fbed328e47c"
+        ],
+        "shasW": [
+          "2f13d94942ee9d0e",
+          "e3716fbed328e47c"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": false,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 9,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 1,
+          "maxCanal": 7,
+          "exemplos": [
+            {
+              "par": 0,
+              "n": 1,
+              "maior": 7,
+              "caixa": [
+                608,
+                411,
+                608,
+                411
+              ],
+              "pxs": [
+                {
+                  "x": 608,
+                  "y": 411,
+                  "A": [
+                    153,
+                    159,
+                    169,
+                    255
+                  ],
+                  "B": [
+                    159,
+                    165,
+                    176,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "par": 1,
+              "n": 1,
+              "maior": 7,
+              "caixa": [
+                608,
+                411,
+                608,
+                411
+              ],
+              "pxs": [
+                {
+                  "x": 608,
+                  "y": 411,
+                  "A": [
+                    153,
+                    159,
+                    169,
+                    255
+                  ],
+                  "B": [
+                    159,
+                    165,
+                    176,
+                    255
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "VP_vs_W": {
+          "difImg": 9,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 1,
+          "maxCanal": 7,
+          "exemplos": [
+            {
+              "par": 0,
+              "n": 1,
+              "maior": 7,
+              "caixa": [
+                608,
+                411,
+                608,
+                411
+              ],
+              "pxs": [
+                {
+                  "x": 608,
+                  "y": 411,
+                  "A": [
+                    153,
+                    159,
+                    169,
+                    255
+                  ],
+                  "B": [
+                    159,
+                    165,
+                    176,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "par": 1,
+              "n": 1,
+              "maior": 7,
+              "caixa": [
+                608,
+                411,
+                608,
+                411
+              ],
+              "pxs": [
+                {
+                  "x": 608,
+                  "y": 411,
+                  "A": [
+                    153,
+                    159,
+                    169,
+                    255
+                  ],
+                  "B": [
+                    159,
+                    165,
+                    176,
+                    255
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "idx": 2,
+        "nome": "largada, 3D de perto",
+        "shasV": [
+          "ef2acca3aa86a10e"
+        ],
+        "shasVP": [
+          "ef2acca3aa86a10e"
+        ],
+        "shasC": [
+          "ef2acca3aa86a10e"
+        ],
+        "shasW": [
+          "ef2acca3aa86a10e"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": true,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VP_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        }
+      },
+      {
+        "idx": 3,
+        "nome": "passo 220, 2D",
+        "shasV": [
+          "82a896a563b90ef7"
+        ],
+        "shasVP": [
+          "82a896a563b90ef7"
+        ],
+        "shasC": [
+          "82a896a563b90ef7"
+        ],
+        "shasW": [
+          "82a896a563b90ef7"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": true,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VP_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        }
+      },
+      {
+        "idx": 4,
+        "nome": "passo 220, 3D",
+        "shasV": [
+          "fa4dc90d7792320a"
+        ],
+        "shasVP": [
+          "fa4dc90d7792320a"
+        ],
+        "shasC": [
+          "fa4dc90d7792320a"
+        ],
+        "shasW": [
+          "9b5441955f8352bd",
+          "fa4dc90d7792320a"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": false,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 9,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 1,
+          "maxCanal": 7,
+          "exemplos": [
+            {
+              "par": 0,
+              "n": 1,
+              "maior": 7,
+              "caixa": [
+                608,
+                411,
+                608,
+                411
+              ],
+              "pxs": [
+                {
+                  "x": 608,
+                  "y": 411,
+                  "A": [
+                    153,
+                    159,
+                    169,
+                    255
+                  ],
+                  "B": [
+                    159,
+                    165,
+                    176,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "par": 1,
+              "n": 1,
+              "maior": 7,
+              "caixa": [
+                608,
+                411,
+                608,
+                411
+              ],
+              "pxs": [
+                {
+                  "x": 608,
+                  "y": 411,
+                  "A": [
+                    153,
+                    159,
+                    169,
+                    255
+                  ],
+                  "B": [
+                    159,
+                    165,
+                    176,
+                    255
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "VP_vs_W": {
+          "difImg": 9,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 1,
+          "maxCanal": 7,
+          "exemplos": [
+            {
+              "par": 0,
+              "n": 1,
+              "maior": 7,
+              "caixa": [
+                608,
+                411,
+                608,
+                411
+              ],
+              "pxs": [
+                {
+                  "x": 608,
+                  "y": 411,
+                  "A": [
+                    153,
+                    159,
+                    169,
+                    255
+                  ],
+                  "B": [
+                    159,
+                    165,
+                    176,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "par": 1,
+              "n": 1,
+              "maior": 7,
+              "caixa": [
+                608,
+                411,
+                608,
+                411
+              ],
+              "pxs": [
+                {
+                  "x": 608,
+                  "y": 411,
+                  "A": [
+                    153,
+                    159,
+                    169,
+                    255
+                  ],
+                  "B": [
+                    159,
+                    165,
+                    176,
+                    255
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "cima4-corte": [
+      {
+        "idx": 0,
+        "nome": "largada, 2D",
+        "shasV": [
+          "f268b8baec908e30"
+        ],
+        "shasVP": [
+          "f268b8baec908e30"
+        ],
+        "shasC": [
+          "f268b8baec908e30"
+        ],
+        "shasW": [
+          "f268b8baec908e30"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": true,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VP_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        }
+      },
+      {
+        "idx": 1,
+        "nome": "largada, 3D",
+        "shasV": [
+          "fb230a17b2083b39"
+        ],
+        "shasVP": [
+          "fb230a17b2083b39"
+        ],
+        "shasC": [
+          "fb230a17b2083b39"
+        ],
+        "shasW": [
+          "66970ec6aeaa7f1b"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": false,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 10,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 2,
+          "maxCanal": 3,
+          "exemplos": [
+            {
+              "par": 0,
+              "n": 2,
+              "maior": 3,
+              "caixa": [
+                597,
+                422,
+                737,
+                451
+              ],
+              "pxs": [
+                {
+                  "x": 597,
+                  "y": 422,
+                  "A": [
+                    64,
+                    86,
+                    122,
+                    255
+                  ],
+                  "B": [
+                    63,
+                    84,
+                    119,
+                    255
+                  ]
+                },
+                {
+                  "x": 737,
+                  "y": 451,
+                  "A": [
+                    64,
+                    95,
+                    143,
+                    255
+                  ],
+                  "B": [
+                    64,
+                    94,
+                    143,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "par": 1,
+              "n": 2,
+              "maior": 3,
+              "caixa": [
+                597,
+                422,
+                737,
+                451
+              ],
+              "pxs": [
+                {
+                  "x": 597,
+                  "y": 422,
+                  "A": [
+                    64,
+                    86,
+                    122,
+                    255
+                  ],
+                  "B": [
+                    63,
+                    84,
+                    119,
+                    255
+                  ]
+                },
+                {
+                  "x": 737,
+                  "y": 451,
+                  "A": [
+                    64,
+                    95,
+                    143,
+                    255
+                  ],
+                  "B": [
+                    64,
+                    94,
+                    143,
+                    255
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "VP_vs_W": {
+          "difImg": 10,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 2,
+          "maxCanal": 3,
+          "exemplos": [
+            {
+              "par": 0,
+              "n": 2,
+              "maior": 3,
+              "caixa": [
+                597,
+                422,
+                737,
+                451
+              ],
+              "pxs": [
+                {
+                  "x": 597,
+                  "y": 422,
+                  "A": [
+                    64,
+                    86,
+                    122,
+                    255
+                  ],
+                  "B": [
+                    63,
+                    84,
+                    119,
+                    255
+                  ]
+                },
+                {
+                  "x": 737,
+                  "y": 451,
+                  "A": [
+                    64,
+                    95,
+                    143,
+                    255
+                  ],
+                  "B": [
+                    64,
+                    94,
+                    143,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "par": 1,
+              "n": 2,
+              "maior": 3,
+              "caixa": [
+                597,
+                422,
+                737,
+                451
+              ],
+              "pxs": [
+                {
+                  "x": 597,
+                  "y": 422,
+                  "A": [
+                    64,
+                    86,
+                    122,
+                    255
+                  ],
+                  "B": [
+                    63,
+                    84,
+                    119,
+                    255
+                  ]
+                },
+                {
+                  "x": 737,
+                  "y": 451,
+                  "A": [
+                    64,
+                    95,
+                    143,
+                    255
+                  ],
+                  "B": [
+                    64,
+                    94,
+                    143,
+                    255
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "idx": 2,
+        "nome": "largada, 3D de perto",
+        "shasV": [
+          "d6da5e148cac1545"
+        ],
+        "shasVP": [
+          "d6da5e148cac1545"
+        ],
+        "shasC": [
+          "d6da5e148cac1545"
+        ],
+        "shasW": [
+          "d6da5e148cac1545"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": true,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VP_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        }
+      },
+      {
+        "idx": 3,
+        "nome": "passo 420, 2D",
+        "shasV": [
+          "6a786c199e84c0da"
+        ],
+        "shasVP": [
+          "6a786c199e84c0da"
+        ],
+        "shasC": [
+          "6a786c199e84c0da"
+        ],
+        "shasW": [
+          "6a786c199e84c0da"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": true,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VP_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        }
+      },
+      {
+        "idx": 4,
+        "nome": "passo 420, 3D",
+        "shasV": [
+          "f46293cdf60745f8"
+        ],
+        "shasVP": [
+          "f46293cdf60745f8"
+        ],
+        "shasC": [
+          "f46293cdf60745f8"
+        ],
+        "shasW": [
+          "65e313874801d4c1"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": false,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 10,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 2,
+          "maxCanal": 3,
+          "exemplos": [
+            {
+              "par": 0,
+              "n": 2,
+              "maior": 3,
+              "caixa": [
+                597,
+                422,
+                737,
+                451
+              ],
+              "pxs": [
+                {
+                  "x": 597,
+                  "y": 422,
+                  "A": [
+                    64,
+                    86,
+                    122,
+                    255
+                  ],
+                  "B": [
+                    63,
+                    84,
+                    119,
+                    255
+                  ]
+                },
+                {
+                  "x": 737,
+                  "y": 451,
+                  "A": [
+                    64,
+                    95,
+                    143,
+                    255
+                  ],
+                  "B": [
+                    64,
+                    94,
+                    143,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "par": 1,
+              "n": 2,
+              "maior": 3,
+              "caixa": [
+                597,
+                422,
+                737,
+                451
+              ],
+              "pxs": [
+                {
+                  "x": 597,
+                  "y": 422,
+                  "A": [
+                    64,
+                    86,
+                    122,
+                    255
+                  ],
+                  "B": [
+                    63,
+                    84,
+                    119,
+                    255
+                  ]
+                },
+                {
+                  "x": 737,
+                  "y": 451,
+                  "A": [
+                    64,
+                    95,
+                    143,
+                    255
+                  ],
+                  "B": [
+                    64,
+                    94,
+                    143,
+                    255
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "VP_vs_W": {
+          "difImg": 10,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 2,
+          "maxCanal": 3,
+          "exemplos": [
+            {
+              "par": 0,
+              "n": 2,
+              "maior": 3,
+              "caixa": [
+                597,
+                422,
+                737,
+                451
+              ],
+              "pxs": [
+                {
+                  "x": 597,
+                  "y": 422,
+                  "A": [
+                    64,
+                    86,
+                    122,
+                    255
+                  ],
+                  "B": [
+                    63,
+                    84,
+                    119,
+                    255
+                  ]
+                },
+                {
+                  "x": 737,
+                  "y": 451,
+                  "A": [
+                    64,
+                    95,
+                    143,
+                    255
+                  ],
+                  "B": [
+                    64,
+                    94,
+                    143,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "par": 1,
+              "n": 2,
+              "maior": 3,
+              "caixa": [
+                597,
+                422,
+                737,
+                451
+              ],
+              "pxs": [
+                {
+                  "x": 597,
+                  "y": 422,
+                  "A": [
+                    64,
+                    86,
+                    122,
+                    255
+                  ],
+                  "B": [
+                    63,
+                    84,
+                    119,
+                    255
+                  ]
+                },
+                {
+                  "x": 737,
+                  "y": 451,
+                  "A": [
+                    64,
+                    95,
+                    143,
+                    255
+                  ],
+                  "B": [
+                    64,
+                    94,
+                    143,
+                    255
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "tudo-caro": [
+      {
+        "idx": 0,
+        "nome": "largada, 2D",
+        "shasV": [
+          "427c5612c8eefc37"
+        ],
+        "shasVP": [
+          "427c5612c8eefc37"
+        ],
+        "shasC": [
+          "427c5612c8eefc37"
+        ],
+        "shasW": [
+          "427c5612c8eefc37"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": true,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VP_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        }
+      },
+      {
+        "idx": 1,
+        "nome": "largada, 3D",
+        "shasV": [
+          "8f6dd793e041ab59"
+        ],
+        "shasVP": [
+          "8f6dd793e041ab59"
+        ],
+        "shasC": [
+          "8f6dd793e041ab59"
+        ],
+        "shasW": [
+          "8f6dd793e041ab59"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": true,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VP_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        }
+      },
+      {
+        "idx": 2,
+        "nome": "largada, 3D de perto",
+        "shasV": [
+          "fc7e0fdce799aaf8"
+        ],
+        "shasVP": [
+          "fc7e0fdce799aaf8"
+        ],
+        "shasC": [
+          "fc7e0fdce799aaf8"
+        ],
+        "shasW": [
+          "fc7e0fdce799aaf8"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": true,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VP_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        }
+      },
+      {
+        "idx": 3,
+        "nome": "passo 420, 2D",
+        "shasV": [
+          "8b51dbd67fec297e"
+        ],
+        "shasVP": [
+          "8b51dbd67fec297e"
+        ],
+        "shasC": [
+          "8b51dbd67fec297e"
+        ],
+        "shasW": [
+          "8b51dbd67fec297e"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": true,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VP_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        }
+      },
+      {
+        "idx": 4,
+        "nome": "passo 420, 3D",
+        "shasV": [
+          "7f4ff3ab82dad50a"
+        ],
+        "shasVP": [
+          "7f4ff3ab82dad50a"
+        ],
+        "shasC": [
+          "7f4ff3ab82dad50a"
+        ],
+        "shasW": [
+          "7f4ff3ab82dad50a"
+        ],
+        "todosCNaPura": true,
+        "todosWNaPura": true,
+        "VV": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VPVP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_VP": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_C": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "V_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        },
+        "VP_vs_W": {
+          "difImg": 0,
+          "difEst": 0,
+          "total": 10,
+          "maxPx": 0,
+          "maxCanal": 0,
+          "exemplos": []
+        }
+      }
+    ]
+  },
+  "load1Fim": 18.12
+}
