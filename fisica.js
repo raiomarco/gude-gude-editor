@@ -1256,7 +1256,7 @@ export function passo(sim) {
   // consultas. Este é o mesmo passo da física sem essa parte (conferido:
   // posições idênticas, bit a bit).
   mundo.physicsPipeline.step(mundo.gravity, mundo.integrationParameters, mundo.islands, mundo.broadPhase, mundo.narrowPhase,
-                             mundo.bodies, mundo.colliders, mundo.impulseJoints, mundo.multibodyJoints, mundo.ccdSolver, undefined, undefined);
+                             mundo.bodies, mundo.colliders, mundo.softBodies, mundo.impulseJoints, mundo.multibodyJoints, mundo.ccdSolver, undefined, undefined);
   sim.passos++;
   sim.tempo += PASSO;
   if (PAS_RAPIDAS.ligado && sim.rotores.length) varrerPasRapidas(sim, leitura);
