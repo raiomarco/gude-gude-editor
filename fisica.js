@@ -502,6 +502,7 @@ function prepararPista(pista, adiarCelulas = false) {
   if (montagem && !adiarCelulas) montagem.completar();
   if (montagem && adiarCelulas) montagem.celulas.feitas = new Uint8Array(montagem.celulas.valores.length);
   dados.preparo = {
+    faixasDosFreios: gradeDosFreios && pista.freios.map((f) => faixasDaPoca(f.poligono)),
     grade, gradeDosPisos, gradeDosTurbos, gradeDosFreios, celulas: montagem?.celulas ?? null, completarCelulas: adiarCelulas ? montagem?.completar ?? null : null,
     gradeDasParedes: montarGradeDasParedes(pista.paredes), faixaDaRampa: RAMPA.faixa,
     pontasDasParedes: pontasDasParedes(pista.paredes),
@@ -526,7 +527,7 @@ export function criarMundo(RAPIER, pista, { ajuste = AJUSTE_PADRAO, adiarCelulas
   const sim = { RAPIER, mundo, pista, ajuste: a, semente: null, passos: 0, tempo: 0, largou: false, tempoDaLargada: null,
                 batalha: null,   // (BATTLE ROYALE: ver arena.js; null = corrida)
                 bolinhas: [], chegaram: [], sairam: [], quedas: [], porteira: null, pecas: [],
-                grade: p.grade, gradeDosPisos: p.gradeDosPisos, gradeDosTurbos: p.gradeDosTurbos, gradeDosFreios: p.gradeDosFreios,
+                grade: p.grade, gradeDosPisos: p.gradeDosPisos, gradeDosTurbos: p.gradeDosTurbos, gradeDosFreios: p.gradeDosFreios, faixasDosFreios: p.faixasDosFreios,
                 gradeDasParedes: p.gradeDasParedes, pontasDasParedes: p.pontasDasParedes, ladoDasParedes: p.ladoDasParedes,
                 narizes: p.narizes, celulas: p.celulas, paredeDaRoleta: p.paredeDaRoleta, canhoes: p.canhoes, funis: p.funis, temPinosNoFunil: p.temPinosNoFunil,
                 reboteDoBumper: BUMPER.rebote || reboteDaPista(pista) };
@@ -1362,10 +1363,34 @@ export const CCD_SO_NAS_RAPIDAS = { ligado: true, minimo: 16 };
 // limite de verdade); os dois eixos juntos, então a direção não muda. Nunca acelera.
 // Dentro da poça o Turbo não vale e o anti-travamento só ajuda quem está bem abaixo do limite.
 export const FREIO = { normal: 2.5 / 0.3, rapidez: 7, firme: 12 };
+// O contorno ondulado tem até 110 lados. Para o mesmo teste de dentroDoPoligono,
+// só interessam os lados que atravessam a faixa horizontal da bolinha.
+const FAIXA_DA_POCA = 32;
+function faixasDaPoca(p) {
+  const faixas = new Map();
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const a = p[i][1], b = p[j][1], fim = Math.floor(Math.max(a, b) / FAIXA_DA_POCA);
+    for (let k = Math.floor(Math.min(a, b) / FAIXA_DA_POCA); k <= fim; k++) {
+      if (!faixas.has(k)) faixas.set(k, []);
+      faixas.get(k).push(i);
+    }
+  }
+  return faixas;
+}
+function dentroDaPoca(x, y, p, faixas) {
+  const lista = faixas.get(Math.floor(y / FAIXA_DA_POCA));
+  if (!lista) return false;
+  let dentro = false;
+  for (const i of lista) {
+    const pi = p[i], pj = p[i ? i - 1 : p.length - 1], xi = pi[0], yi = pi[1], xj = pj[0], yj = pj[1];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dentro = !dentro;
+  }
+  return dentro;
+}
 function freioEmbaixo(sim, b) {
   const lista = sim.gradeDosFreios.get(Math.floor(b.x / CELULA) * 65536 + Math.floor(b.y / CELULA));
   let mais = null;   // (poças uma em cima da outra: vale a mais lenta)
-  if (lista) for (const i of lista) { const f = sim.pista.freios[i]; if ((!mais || f.velocidade < mais.velocidade) && dentroDoPoligono(b.x, b.y, f.poligono)) mais = f; }
+  if (lista) for (const i of lista) { const f = sim.pista.freios[i]; if ((!mais || f.velocidade < mais.velocidade) && dentroDaPoca(b.x, b.y, f.poligono, sim.faixasDosFreios[i])) mais = f; }
   return mais;
 }
 function frear(b, f, leitura) {
