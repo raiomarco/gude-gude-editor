@@ -1,0 +1,18 @@
+{
+  "autor": "Marco",
+  "pistas": {
+    "caos": {
+      "nome": "Caldeirão",
+      "tema": "vulcanico",
+      "ideia": "Bumpers, roleta, caixa e dois caminhos: o pelotão se mistura sem travar.",
+      "pecas": 38,
+      "ok": true,
+      "erros": [],
+      "avisos": [],
+      "avisosDeEncaixe": [],
+      "voltaIgual": true,
+      "erroCodigo": null,
+      "codigo": "JDAD25469G5qc.o1RQnVJgevQi3EwAPBxn9.w3kXPomeAhu.ieJeev.zpWqrc3IrTx4GKNuP44jYKppJquWOYirnmnRyDe6L6aDIML0Nu.cLwEZxiS4XyGsZAvrsmSWgRMcsNkdJa1T4Go.xwZSDFA5zGJtkdmCppMRJdK2DhNcLFhJYs.0EVIMLG8usAAqFZ"
+    }
+  }
+}

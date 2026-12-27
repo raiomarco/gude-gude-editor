@@ -1,0 +1,27 @@
+{
+  "quando": "2026-12-27T21:39:44.265Z",
+  "teto": 2400,
+  "corridas": [
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 0,
+      "cairam": 200,
+      "vivasNoFim": 0,
+      "tempoVencedora": null,
+      "tempoUltima": null,
+      "tempoCorrida": 765.8666666662988,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 47,
+      "liderNaLargada": 25,
+      "liderAos5s": 2,
+      "vencedora": null,
+      "liderDaLargadaGanhou": null,
+      "distanciaMediaTop2": 1149.9442274511593,
+      "distanciaMaxTop2": 4263.430054335855,
+      "ms": 21552,
+      "id": "cima4"
+    }
+  ]
+}

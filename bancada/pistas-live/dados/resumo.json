@@ -1,0 +1,262 @@
+{
+  "quando": "2026-12-27T21:46:54.892Z",
+  "pistas": {
+    "reviravoltas": {
+      "200": {
+        "corridas": 20,
+        "chegaramMedia": 199.9,
+        "chegaramMin": 199,
+        "cairamMedia": 0.1,
+        "tempoVencedoraMedia": 47.12448649891057,
+        "tempoUltimaMedia": 95.4442347084977,
+        "trocasMedia": 64.75,
+        "distanciaMediaTop2": 177.83670575130293,
+        "liderDaLargadaGanhou": 3,
+        "algumaPresa": false
+      },
+      "500": {
+        "corridas": 20,
+        "chegaramMedia": 499.8,
+        "chegaramMin": 499,
+        "cairamMedia": 0.2,
+        "tempoVencedoraMedia": 45.61959127360094,
+        "tempoUltimaMedia": 104.55215456512624,
+        "trocasMedia": 86.9,
+        "distanciaMediaTop2": 169.35726495246783,
+        "liderDaLargadaGanhou": 0,
+        "algumaPresa": false
+      },
+      "1000": {
+        "corridas": 20,
+        "chegaramMedia": 999.4,
+        "chegaramMin": 997,
+        "cairamMedia": 0.6,
+        "tempoVencedoraMedia": 45.11298426293009,
+        "tempoUltimaMedia": 121.19160427471795,
+        "trocasMedia": 121.55,
+        "distanciaMediaTop2": 141.39177727093843,
+        "liderDaLargadaGanhou": 0,
+        "algumaPresa": false
+      }
+    },
+    "suspense": {
+      "200": {
+        "corridas": 20,
+        "chegaramMedia": 200,
+        "chegaramMin": 200,
+        "cairamMedia": 0,
+        "tempoVencedoraMedia": 50.18727925921361,
+        "tempoUltimaMedia": 72.59373989822797,
+        "trocasMedia": 39.6,
+        "distanciaMediaTop2": 79.18500399359107,
+        "liderDaLargadaGanhou": 0,
+        "algumaPresa": false
+      },
+      "500": {
+        "corridas": 20,
+        "chegaramMedia": 499.9,
+        "chegaramMin": 499,
+        "cairamMedia": 0.1,
+        "tempoVencedoraMedia": 49.57899018776415,
+        "tempoUltimaMedia": 79.85109669502323,
+        "trocasMedia": 62.15,
+        "distanciaMediaTop2": 77.28447695273532,
+        "liderDaLargadaGanhou": 0,
+        "algumaPresa": false
+      },
+      "1000": {
+        "corridas": 20,
+        "chegaramMedia": 999.9,
+        "chegaramMin": 999,
+        "cairamMedia": 0.1,
+        "tempoVencedoraMedia": 47.84703258751813,
+        "tempoUltimaMedia": 97.92081897510278,
+        "trocasMedia": 105.1,
+        "distanciaMediaTop2": 118.77212379675362,
+        "liderDaLargadaGanhou": 2,
+        "algumaPresa": false
+      }
+    },
+    "caos": {
+      "200": {
+        "corridas": 20,
+        "chegaramMedia": 199.8,
+        "chegaramMin": 198,
+        "cairamMedia": 0.2,
+        "tempoVencedoraMedia": 40.35179433548103,
+        "tempoUltimaMedia": 75.40270320443949,
+        "trocasMedia": 57,
+        "distanciaMediaTop2": 301.81239700908134,
+        "liderDaLargadaGanhou": 0,
+        "algumaPresa": false
+      },
+      "500": {
+        "corridas": 20,
+        "chegaramMedia": 499.85,
+        "chegaramMin": 499,
+        "cairamMedia": 0.15,
+        "tempoVencedoraMedia": 39.28324354313182,
+        "tempoUltimaMedia": 91.83895832141596,
+        "trocasMedia": 82.4,
+        "distanciaMediaTop2": 330.70817041324506,
+        "liderDaLargadaGanhou": 3,
+        "algumaPresa": false
+      },
+      "1000": {
+        "corridas": 20,
+        "chegaramMedia": 999.65,
+        "chegaramMin": 998,
+        "cairamMedia": 0.35,
+        "tempoVencedoraMedia": 38.22665570885603,
+        "tempoUltimaMedia": 110.14337867198253,
+        "trocasMedia": 126.65,
+        "distanciaMediaTop2": 237.87735491366251,
+        "liderDaLargadaGanhou": 2,
+        "algumaPresa": false
+      }
+    }
+  },
+  "oficiais": {
+    "cima1": {
+      "200": {
+        "corridas": 20,
+        "chegaramMedia": 198.5,
+        "chegaramMin": 194,
+        "cairamMedia": 1.5,
+        "tempoVencedoraMedia": 34.62076747479049,
+        "tempoUltimaMedia": 56.62774755363572,
+        "trocasMedia": 42.45,
+        "distanciaMediaTop2": 129.1912602997453,
+        "liderDaLargadaGanhou": 0,
+        "algumaPresa": false
+      },
+      "500": {
+        "corridas": 20,
+        "chegaramMedia": 479.5,
+        "chegaramMin": 472,
+        "cairamMedia": 20.5,
+        "tempoVencedoraMedia": 34.58583069885725,
+        "tempoUltimaMedia": 62.911764954885825,
+        "trocasMedia": 60.2,
+        "distanciaMediaTop2": 91.8568409498341,
+        "liderDaLargadaGanhou": 3,
+        "algumaPresa": false
+      },
+      "1000": {
+        "corridas": 20,
+        "chegaramMedia": 936.6,
+        "chegaramMin": 919,
+        "cairamMedia": 63.4,
+        "tempoVencedoraMedia": 33.255930868026994,
+        "tempoUltimaMedia": 76.32171151990406,
+        "trocasMedia": 89,
+        "distanciaMediaTop2": 126.73008661060537,
+        "liderDaLargadaGanhou": 2,
+        "algumaPresa": false
+      }
+    },
+    "cima2": {
+      "200": {
+        "corridas": 20,
+        "chegaramMedia": 142.15,
+        "chegaramMin": 125,
+        "cairamMedia": 57.85,
+        "tempoVencedoraMedia": 34.90819920416745,
+        "tempoUltimaMedia": 58.250650123989956,
+        "trocasMedia": 44.8,
+        "distanciaMediaTop2": 138.58833253079516,
+        "liderDaLargadaGanhou": 1,
+        "algumaPresa": false
+      },
+      "500": {
+        "corridas": 20,
+        "chegaramMedia": 419.2,
+        "chegaramMin": 394,
+        "cairamMedia": 80.8,
+        "tempoVencedoraMedia": 34.064321933322944,
+        "tempoUltimaMedia": 64.7252258545268,
+        "trocasMedia": 62,
+        "distanciaMediaTop2": 145.6996692074862,
+        "liderDaLargadaGanhou": 2,
+        "algumaPresa": false
+      },
+      "1000": {
+        "corridas": 20,
+        "chegaramMedia": 853.5,
+        "chegaramMin": 825,
+        "cairamMedia": 146.5,
+        "tempoVencedoraMedia": 32.83381987436819,
+        "tempoUltimaMedia": 80.91846598204563,
+        "trocasMedia": 96.5,
+        "distanciaMediaTop2": 128.59925930147082,
+        "liderDaLargadaGanhou": 2,
+        "algumaPresa": false
+      }
+    },
+    "cima3": {
+      "200": {
+        "corridas": 20,
+        "chegaramMedia": 198,
+        "chegaramMin": 195,
+        "cairamMedia": 2,
+        "tempoVencedoraMedia": 69.7294696261535,
+        "tempoUltimaMedia": 103.839282330975,
+        "trocasMedia": 58.85,
+        "distanciaMediaTop2": 207.37442432406903,
+        "liderDaLargadaGanhou": 0,
+        "algumaPresa": false
+      },
+      "500": {
+        "corridas": 20,
+        "chegaramMedia": 498.2,
+        "chegaramMin": 495,
+        "cairamMedia": 1.8,
+        "tempoVencedoraMedia": 69.337703968073,
+        "tempoUltimaMedia": 116.63896821045896,
+        "trocasMedia": 86.45,
+        "distanciaMediaTop2": 172.30779442242138,
+        "liderDaLargadaGanhou": 0,
+        "algumaPresa": false
+      },
+      "1000": {
+        "corridas": 20,
+        "chegaramMedia": 997.9,
+        "chegaramMin": 994,
+        "cairamMedia": 2.1,
+        "tempoVencedoraMedia": 68.79254510006508,
+        "tempoUltimaMedia": 132.95233625849983,
+        "trocasMedia": 122.9,
+        "distanciaMediaTop2": 132.43716132193137,
+        "liderDaLargadaGanhou": 1,
+        "algumaPresa": false
+      }
+    }
+  },
+  "cima4": {
+    "quando": "2026-12-27T21:39:44.265Z",
+    "teto": 2400,
+    "corridas": [
+      {
+        "quantas": 200,
+        "semente": 1001,
+        "chegaram": 0,
+        "cairam": 200,
+        "vivasNoFim": 0,
+        "tempoVencedora": null,
+        "tempoUltima": null,
+        "tempoCorrida": 765.8666666662988,
+        "presas": [],
+        "presaParaSempre": false,
+        "trocasDeLider": 47,
+        "liderNaLargada": 25,
+        "liderAos5s": 2,
+        "vencedora": null,
+        "liderDaLargadaGanhou": null,
+        "distanciaMediaTop2": 1149.9442274511593,
+        "distanciaMaxTop2": 4263.430054335855,
+        "ms": 21552,
+        "id": "cima4"
+      }
+    ]
+  }
+}

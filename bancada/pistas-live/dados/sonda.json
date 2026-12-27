@@ -1,0 +1,268 @@
+{
+  "quando": "2026-12-27T21:18:54.254Z",
+  "teto": 180,
+  "corridas": [
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 198,
+      "cairam": 2,
+      "vivasNoFim": 0,
+      "tempoVencedora": 35.63363157085603,
+      "tempoUltima": 54.25506975680102,
+      "tempoCorrida": 54.26666666666487,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 43,
+      "liderNaLargada": 25,
+      "liderAos5s": 2,
+      "vencedora": 5,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 78.04737166293262,
+      "distanciaMaxTop2": 203.33256823064949,
+      "ms": 899,
+      "id": "cima1"
+    },
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 125,
+      "cairam": 75,
+      "vivasNoFim": 0,
+      "tempoVencedora": 35.42482815891082,
+      "tempoUltima": 55.64468285364398,
+      "tempoCorrida": 55.64999999999812,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 45,
+      "liderNaLargada": 25,
+      "liderAos5s": 6,
+      "vencedora": 95,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 110.28747765170061,
+      "distanciaMaxTop2": 540.1374279371594,
+      "ms": 798,
+      "id": "cima2"
+    },
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 199,
+      "cairam": 1,
+      "vivasNoFim": 0,
+      "tempoVencedora": 65.04335783155159,
+      "tempoUltima": 100.87766762880099,
+      "tempoCorrida": 100.88333333332889,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 62,
+      "liderNaLargada": 25,
+      "liderAos5s": 10,
+      "vencedora": 24,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 217.74616044952785,
+      "distanciaMaxTop2": 1272.2635780858545,
+      "ms": 2031,
+      "id": "cima3"
+    },
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 200,
+      "cairam": 0,
+      "vivasNoFim": 0,
+      "tempoVencedora": 47.199599491445696,
+      "tempoUltima": 94.14678000156648,
+      "tempoCorrida": 94.14999999999594,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 65,
+      "liderNaLargada": 25,
+      "liderAos5s": 2,
+      "vencedora": 6,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 138.0853319579435,
+      "distanciaMaxTop2": 1434.5475370101994,
+      "ms": 1374,
+      "id": "reviravoltas"
+    },
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 200,
+      "cairam": 0,
+      "vivasNoFim": 0,
+      "tempoVencedora": 45.04195289677487,
+      "tempoUltima": 66.57769161573749,
+      "tempoCorrida": 66.58333333333084,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 41,
+      "liderNaLargada": 25,
+      "liderAos5s": 181,
+      "vencedora": 2,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 94.57718412585035,
+      "distanciaMaxTop2": 531.8707021912305,
+      "ms": 1445,
+      "id": "suspense"
+    },
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 82,
+      "cairam": 103,
+      "vivasNoFim": 15,
+      "tempoVencedora": 46.5991880144274,
+      "tempoUltima": 167.5256430248152,
+      "tempoCorrida": 180.00000000003539,
+      "presas": [
+        {
+          "id": 5,
+          "x": 589,
+          "y": 410,
+          "peca": {
+            "id": 4,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 10,
+          "x": 625,
+          "y": 376,
+          "peca": {
+            "id": 4,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 17,
+          "x": 506,
+          "y": 213,
+          "peca": {
+            "id": 2,
+            "tipo": "funil"
+          }
+        },
+        {
+          "id": 20,
+          "x": 512,
+          "y": 447,
+          "peca": {
+            "id": 4,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 37,
+          "x": 498,
+          "y": 368,
+          "peca": {
+            "id": 2,
+            "tipo": "funil"
+          }
+        },
+        {
+          "id": 61,
+          "x": 601,
+          "y": 215,
+          "peca": {
+            "id": 2,
+            "tipo": "funil"
+          }
+        },
+        {
+          "id": 64,
+          "x": 749,
+          "y": 1788,
+          "peca": {
+            "id": 7,
+            "tipo": "salao_pinos"
+          }
+        },
+        {
+          "id": 71,
+          "x": 692,
+          "y": 405,
+          "peca": {
+            "id": 4,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 82,
+          "x": -2094,
+          "y": 4858,
+          "peca": {
+            "id": 27,
+            "tipo": "juncao"
+          }
+        },
+        {
+          "id": 99,
+          "x": 593,
+          "y": 434,
+          "peca": {
+            "id": 4,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 103,
+          "x": 730,
+          "y": 339,
+          "peca": {
+            "id": 5,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 121,
+          "x": 668,
+          "y": 328,
+          "peca": {
+            "id": 5,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 158,
+          "x": 864,
+          "y": 549,
+          "peca": {
+            "id": 3,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 190,
+          "x": 713,
+          "y": 368,
+          "peca": {
+            "id": 5,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 199,
+          "x": 425,
+          "y": 131,
+          "peca": {
+            "id": 2,
+            "tipo": "funil"
+          }
+        }
+      ],
+      "presaParaSempre": true,
+      "trocasDeLider": 74,
+      "liderNaLargada": 29,
+      "liderAos5s": 57,
+      "vencedora": 107,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 846.7670321000076,
+      "distanciaMaxTop2": 4732.341720081996,
+      "ms": 2903,
+      "id": "caos"
+    }
+  ]
+}

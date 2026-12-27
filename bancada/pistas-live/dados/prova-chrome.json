@@ -1,0 +1,38 @@
+{
+  "chrome": "159.0.8154.113",
+  "pistas": {
+    "reviravoltas": {
+      "situacao": " Pronta",
+      "classe": "ok",
+      "fim": "Teste completo! Já dá para gerar o código.",
+      "gerado": "JDARvX9wlyhLR9y0eRKJQCadAZizcEgAQu2riffFuz7VjLBJq4S6QqxbjAsh4fOhYphdsFUlF6bf39081fzti4ilD6.Tx-AAt-3nZ6.MXAs.m7WhAaTvulcN.UdeRzNGOq5QrcQAAAZ2p",
+      "letras": 141,
+      "pecas": 25,
+      "igualAoMontado": true,
+      "abriuDeVolta": true,
+      "erros": []
+    },
+    "suspense": {
+      "situacao": " Pronta",
+      "classe": "ok",
+      "fim": "Teste completo! Já dá para gerar o código.",
+      "gerado": "JDAH0Px2MA4AheBHk9a7ripfrrYjHDlaxnsS6-8ABRmOO6J3bnHWQuwR2DsfMkGSwaZ8ee0wLN.pb9NCJGc4pKvzUbq4ZCDPHMPuGf9t0ZYsfpOCcT9HQulkgk-kAAA0Lp",
+      "letras": 130,
+      "pecas": 26,
+      "igualAoMontado": true,
+      "abriuDeVolta": true,
+      "erros": []
+    },
+    "caos": {
+      "situacao": " Pronta",
+      "classe": "ok",
+      "fim": "Teste completo! Já dá para gerar o código.",
+      "gerado": "JDAD25469G5qc.o1RQnVJgevQi3EwAPBxn9.w3kXPomeAhu.ieJeev.zpWqrc3IrTx4GKNuP44jYKppJquWOYirnmnRyDe6pzFxx39Dqg7raYVt96.9gwLq1pMHC5eSbXPGpCY8691rYnAwVWfgg5mobap1aH-6wU666R7S24bgyn.Z6xX2dqYOdJrKn6QAh0I",
+      "letras": 194,
+      "pecas": 38,
+      "igualAoMontado": true,
+      "abriuDeVolta": true,
+      "erros": []
+    }
+  }
+}
