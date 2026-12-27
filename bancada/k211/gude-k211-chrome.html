@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>k211</title>
+<pre id="saida">rodando</pre>
+<script type="module">
+const p = new URLSearchParams(location.search);
+const pistaId = p.get("pista") || "cima1";
+const n = Number(p.get("n") || 200);
+const passos = Number(p.get("passos") || 600);
+const semente = Number(p.get("semente") || 123456789);
+const saida = document.getElementById("saida");
+try {
+  const RAPIER = (await import("./rapier2d-compat-0.14.0.es.js")).default;
+  await RAPIER.init();
+  const B = await import("./blocos.js");
+  const F = await import("./fisica.js");
+  const definicao = B.ehOficial(pistaId)
+    ? B.PISTAS_OFICIAIS[pistaId]
+    : await (await fetch("./bancada/pistas-estresse/" + pistaId + ".json")).json();
+  const analise = B.montarPista(definicao, { quantas: 1000 });
+  if (!analise.ok) throw new Error(analise.erros.map((e) => e.texto).join(" "));
+  const pista = analise.pista;
+  const sim = F.criarSimulacao(RAPIER, pista, { quantas: n, semente });
+  if (sim.faltaram) throw new Error("faltaram " + sim.faltaram);
+  F.largar(sim);
+  for (let i = 0; i < passos; i++) F.passo(sim);
+  const corpos = sim.bolinhas.map((b) => {
+    if (!b.viva) return { id: b.id, viva: false, chegou: Boolean(b.chegou), tempo: b.tempo ?? null };
+    const v = b.corpo.linvel();
+    return { id: b.id, viva: true, x: b.x, y: b.y, g: b.g, vx: v.x, vy: v.y };
+  });
+  const resultado = {
+    rapier: RAPIER.version?.() ?? null,
+    pista: pistaId,
+    bolinhas: n,
+    passos: sim.passos,
+    semente,
+    assinatura: F.assinatura(sim),
+    chegaram: sim.chegaram.map((b) => b.id),
+    quedas: sim.quedas.map((q) => q.id),
+    corpos,
+    simd: typeof WebAssembly === "object",
+  };
+  saida.textContent = JSON.stringify(resultado);
+  F.liberar(sim);
+} catch (e) {
+  saida.textContent = JSON.stringify({ erro: String(e && e.stack || e) });
+}
+</script>
