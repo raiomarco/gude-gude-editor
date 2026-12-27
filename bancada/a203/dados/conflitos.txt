@@ -1,0 +1,72 @@
+origin/pr/checkpoint-lugares v3.0 pura: fisica.js
+382 // CHECKPOINT DO TESTE (01/12, pedido do usuário: "não ter que testar TUDO desde o
+// começo toda vez"): os lugares de `quantas` bolinhas no checkpoint — FILEIRAS da
+// começo toda vez"): os lugares de `quantas` bolinhas no checkpoint — fileiras de
+62 linhas
+origin/pr/editor-setas v3.0 pura: blocos.js
+1055   { const t0 = performance.now(); pista.paredesTiradas = encontros ? abrirEncontros(pista) : []; pista.msDosEn
+  // BOTÃO NA PAREDE (07/12, pedido do usuário: "se parte dele for na parede, ser
+  pista.caixa = caixaDaPista(pista);
+16 linhas
+origin/pr/funis v3.0 pura: rapier2d-compat-0.14.0.es.js
+origin/pr/funis-js v3.0 pura: fisica.js
+534       .setCcdEnabled(true).setLinearDamping(a.atrito).setAngularDamping(a.giro));
+    const colisor = mundo.createCollider(RAPIER.ColliderDesc.ball(m(RAIO * (sim.pista.tamanhoDaBolinha || 1))).setRestitution
+    const colisor = mundo.createCollider(RAPIER.ColliderDesc.ball(m(RAIO)).setRestitution(a.quiqueBolinha).setFriction(0.05).
+12 linhas
+1397     // funil, aí é puxada e cai no buraco como as outras.)
+    // PINO QUE TIRA O GIRO (ver FUNIL_3D.pinoTiraGiro): bateu num pino do
+    if (sim.temPinosNoFunil && !b.voo && FUNIL_3D.pinoTiraGiro > 0) escorregarEmPinoDoFunil(sim, b);
+35 linhas
+origin/pr/leituras-rapier v3.0 pura: fisica.js
+1121 export const CCD_SO_NAS_RAPIDAS = { ligado: true, minimo: 16 };
+// FREIO (26/12, pedido do usuário): a poça de piche. A velocidade dela é uma % de `normal`
+// (03/12: o passo usa os números na hora, então pode reaproveitar o mesmo
+43 linhas
+1264       const v = velocidadeEm(b.corpo, leitura), noSentido = v.x * d.ux + v.y * d.uy;
+      const minimo = b.noFreio ? Math.min(a.minimo, (FREIO.normal * b.noFreio.velocidade) / 200) : a.minimo;
+      if (noSentido < a.minimo) {
+5 linhas
+1465     }
+    if (sim.barreirasPerto) passarBarreiras(sim, b, leitura);
+(sem linhas)
+3 linhas
+origin/pr/pas-rapidas v3.0 pura: fisica.js
+1577 export const PAS_RAPIDAS = { ligado: true, fracao: 0.5 };
+// DESEMPENHO (03/12): a posição de cada bolinha é pedida ao Rapier UMA vez
+function varrerPasRapidas(sim) {
+17 linhas
+1602     const s = giro > 0 ? 1 : -1, [cx, cy] = r.centro, entre = (Math.PI * 2) / r.pas, w = Math.abs(r.omega);
+    if (!pos) pos = posicoesDoPasso(sim, leitura);
+    // (03/12) Longe da caixa da roleta, a distância já passou do alcance
+22 linhas
+1635       else continue;
+      const a2 = alfa + s * desloca, ca = Math.cos(a2), sa = Math.sin(a2), nx = m(cx + ca * dist), ny = m(cy + sa * dist);
+      const a2 = alfa + s * desloca, ca = Math.cos(a2), sa = Math.sin(a2);
+10 linhas
+origin/pr/passo-js v3.0 pura: fisica.js
+290 const LADO = 15, MEIA_DIAGONAL = LADO * Math.SQRT1_2 + 0.01;  // (120 é múltiplo de 15: cada célula cai numa s
+function pertoDoContorno(x, y, p, limite) {
+const LADO_DO_BLOCO = CELULA / LADO, CELULAS_POR_BLOCO = LADO_DO_BLOCO ** 2;
+46 linhas
+771                 batalha: null,   // (BATTLE ROYALE: ver arena.js; null = corrida)
+                bolinhas: [], chegaram: [], sairam: [], quedas: [], grade: montarGrade(pista.zonas || []), porteira: null,
+                bolinhas: [], chegaram: [], sairam: [], quedas: [], porteira: null, pecas: [],
+19 linhas
+838   });
+  // BARREIRA (26/12): uma cápsula fixa atravessando o corredor que só pega quem já
+(sem linhas)
+20 linhas
+1742     // corrida original: força constante enquanto a bolinha está dentro.
+    if (sim.gradeDosFreios) b.noFreio = freioEmbaixo(sim, b);
+    let zi = -1, atalhoAntes = 0;
+15 linhas
+2508   const turbos = indices(P.turbos || [], (t) => t.bloco);
+  if (sim.gradeDosTurbos) tirarDaGrade(sim.gradeDosTurbos, P.turbos.map((t) => t.poligono), turbos, 0, CELULA);
+  if (sim.gradeDosTurbos) tirarDaGrade(sim.gradeDosTurbos, (i) => P.turbos[i].poligono, turbos, 0, CELULA);
+5 linhas
+origin/pr/portais v3.0 pura: fisica.js
+1456       if (pista.portais && pista.portais.length) {
+        const a = portalDaBolinha(sim, b, pista, leitura);
+        let foi = false;
+27 linhas

@@ -1,0 +1,51 @@
+origin/aud/v300-integracao 70f84389 limpa 4ab2f75f71b23af67d8a7e5217ed72b09d214b8f
+origin/pr/batalha-vetor 5a9c385f limpa 37f5c82300d87e4353a5b5e6ca9e22d461487b0e
+origin/pr/checkpoint-lugares 3cca0c83 conflito eb1690f79ac4c67c95f51dc3ccce2d029875d7ff
+fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+origin/pr/editor-setas 12f88579 conflito 632e6c9ecd0efe4be49a72bb60edc49c5b40ecdf
+blocos.js
+
+Auto-merging blocos.js
+CONFLICT (content): Merge conflict in blocos.js
+Auto-merging editor.js
+Auto-merging fisica.js
+origin/pr/funis 938af14e conflito d99ea8f3a82d5240cbbccc8f45791dc343b01248
+rapier2d-compat-0.14.0.es.js
+
+Auto-merging fisica.js
+Auto-merging rapier2d-compat-0.14.0.es.js
+CONFLICT (content): Merge conflict in rapier2d-compat-0.14.0.es.js
+origin/pr/funis-js 3cdfa50c conflito 63a19ae1a75946cc952064016016867ca4d3ba94
+fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+origin/pr/grade-adiada 345b02cd limpa b8fd75fc391961f15d3898163d8457515a35d5a9
+origin/pr/grade-fina f6ce5684 limpa c3044285e2cce158102fa234eb30d1eea472145a
+origin/pr/grade-laco 1a048352 limpa 5d3f473e56fe95ee64ac880316b13040db1d9956
+origin/pr/leituras-rapier 59a36b31 conflito 5c784b26b8003f71a72699084d738fc4fa1b6016
+fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+origin/pr/pas-casas fc0efeb6 limpa 17432312b62cca3c8f2b934111e0bd4b8d6a4ee8
+origin/pr/pas-rapidas e1b018cd conflito 4404e1fe1d4d3277ae180dcd82ea130e94d1ae8f
+fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+origin/pr/passo-js 0840fc12 conflito 4209e323b15abf71e1ea2c299e192f62034a1cd2
+fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+origin/pr/portais 966c28f7 conflito c3df1e3fe266095bc3a5fc98794d5437d8455ea5
+fisica.js
+
+Auto-merging fisica.js
+CONFLICT (content): Merge conflict in fisica.js
+origin/pr/preparar-pista 3723cc41 limpa e6380341e8228e8fabcbb9a37c5873d06e119a57
+origin/pr/setas-caixa 34f42cfb limpa f982173f6501785b9533ce8d78ebe818308729cd
