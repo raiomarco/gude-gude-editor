@@ -216,7 +216,7 @@ try {
   for (const [nome, cfg] of defsControles) {
     const r = await rodarControle(b, srv.origem, "C", nome, cfg);
     if (r.acusou) controlesOk++;
-    anotar({ tipo: "controle", data_brt: dataBrt(), ...info, controle: nome, ...cfg, ...r });
+    anotar({ tipo: "controle", data_brt: dataBrt(), ...info, controle: nome, peca: cfg.tipo, n: cfg.n, op: cfg.op, ...r });
     console.log(`${r.acusou ? "CTRL OK" : "CTRL FALHOU"} ${motor} ${nome} ref=${JSON.stringify(r.ref)} mut=${JSON.stringify(r.mut)}`);
   }
 
