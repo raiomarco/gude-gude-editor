@@ -1,0 +1,2 @@
+canhao-indice canhoes-198 primeiro 17/17 901.300 ÔåÆ 837.850 ms -7.99% A/A 12.08% DENTRO DO RU├ìDO
+arrasto-reuso canhoes-198 quadro1 17/17 54.417 ÔåÆ 52.567 ms -3.19% A/A 2.67% GANHO
