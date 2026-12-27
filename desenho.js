@@ -2532,18 +2532,33 @@ function desenharBumpers(ctx, pista, sim, d, alto, agora, vis, parte) {
 // FREIO (26/12, aprovado na prévia pelo usuário): a POÇA DE PICHE — preta, de borda
 // ondulada, com um brilho. Só no chão e guardada pronta, igual ao Turbo (turboNoChao); por
 // quadro, só as bolhas (poucas) e o piche em volta de quem está dentro
+// Cada poça montada tem dois contornos fixos. Guardar só as coordenadas:
+// a câmera e o recorte continuam os do quadro em que ela é desenhada.
+const CONTORNOS_DA_POCA = new WeakMap();
 function desenharPoca(g, f) {
   const L = f.comprimento, W = f.largura, m = Math.min(L, W);
-  const contorno = (k) => {   // (k px para dentro, puxando cada ponto para o meio)
+  const preparar = (k) => {   // (k px para dentro, puxando cada ponto para o meio)
     const c = Math.cos(f.angulo), s = Math.sin(f.angulo), fx = 1 - (2 * k) / L, fy = 1 - (2 * k) / W;
     const pts = f.poligono.map(([x, y]) => { const dx = x - f.origem[0], dy = y - f.origem[1], u = L / 2 + (dx * c + dy * s - L / 2) * fx, v = (-dx * s + dy * c) * fy; return [f.origem[0] + u * c - v * s, f.origem[1] + u * s + v * c]; });
     // (curva passando pelo meio de cada lado: a borda fica lisa mesmo de perto)
     const n = pts.length, meio = (i) => [(pts[i % n][0] + pts[(i + 1) % n][0]) / 2, (pts[i % n][1] + pts[(i + 1) % n][1]) / 2];
-    g.beginPath(); g.moveTo(...meio(0)); for (let i = 1; i <= n; i++) g.quadraticCurveTo(...pts[i % n], ...meio(i)); g.closePath();
+    const curva = meio(0);
+    for (let i = 1; i <= n; i++) curva.push(...pts[i % n], ...meio(i));
+    return curva;
+  };
+  let curvas = CONTORNOS_DA_POCA.get(f);
+  if (!curvas) {
+    curvas = [preparar(0), preparar(Math.min(10, m * 0.09))];
+    CONTORNOS_DA_POCA.set(f, curvas);
+  }
+  const contorno = (q) => {
+    g.beginPath(); g.moveTo(q[0], q[1]);
+    for (let i = 2; i < q.length; i += 4) g.quadraticCurveTo(q[i], q[i + 1], q[i + 2], q[i + 3]);
+    g.closePath();
   };
   g.save(); g.lineJoin = "round"; g.lineCap = "round";
-  contorno(0); g.lineWidth = 5; g.strokeStyle = "rgba(0, 0, 0, 0.28)"; g.stroke(); g.fillStyle = "#17151a"; g.fill();
-  contorno(Math.min(10, m * 0.09)); g.fillStyle = "#24212a"; g.fill();
+  contorno(curvas[0]); g.lineWidth = 5; g.strokeStyle = "rgba(0, 0, 0, 0.28)"; g.stroke(); g.fillStyle = "#17151a"; g.fill();
+  contorno(curvas[1]); g.fillStyle = "#24212a"; g.fill();
   // o brilho: um risco comprido e um pingo, perto da borda de cima da tela
   const cima = Math.cos(f.angulo) >= 0 ? -1 : 1, v = cima * W * 0.3, ini = cima < 0 ? L / 2 - Math.min(L * 0.3, 150) : L / 2 + Math.min(L * 0.3, 150), dir = cima < 0 ? 1 : -1, r = Math.min(L * 0.32, 130);
   g.translate(...f.origem); g.rotate(f.angulo);
