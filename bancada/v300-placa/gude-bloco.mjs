@@ -39,7 +39,7 @@ const origem = "http://127.0.0.1:" + servidor.address().port;
 let browser;
 try {
   browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM,
-    args: ["--enable-gpu", "--single-process", "--in-process-gpu", "--disable-crashpad-for-testing", "--disable-background-networking", "--mute-audio"] });
+    args: ["--enable-gpu", "--single-process", "--in-process-gpu", "--enable-features=NetworkServiceInProcess2", "--disable-crashpad-for-testing", "--disable-background-networking", "--mute-audio"] });
   const sessao = await browser.newBrowserCDPSession();
   async function placa() {
     const { gpu } = await sessao.send("SystemInfo.getInfo");
@@ -49,8 +49,10 @@ try {
   }
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
   const gpu = await placa(), tomadas = [];
+  if (lote === "ensaio") console.log(gpu, (await sessao.send("SystemInfo.getProcessInfo")).processInfo.map(p => p.type));
   for (const lado of ["base", pr, pr, "base"]) {
     const pagina = await ctx.newPage(), erros = [];
+    if (lote === "ensaio") console.log("Página", lado, (await sessao.send("SystemInfo.getProcessInfo")).processInfo.map(p => p.type));
     pagina.on("pageerror", e => erros.push(e.message));
     pagina.on("console", m => { if (m.type() === "error" && !/favicon/.test(m.location().url)) erros.push(m.text().slice(0,200)); });
     await pagina.addInitScript(() => { Math.random = () => .125; });
