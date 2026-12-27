@@ -63,7 +63,7 @@ function testes() {
   console.log("OK: 14 testes com dados inventados");
 }
 function ler(lote) {
-  const dir = fileURLToPath(new URL("dados/", import.meta.url)), grupos = new Map();
+  const dir = fileURLToPath(new URL(lote === "ensaio" ? "ensaio/dados/" : "dados/", import.meta.url)), grupos = new Map();
   let ambiente;
   for (const u of plano(lote)) {
     const chave = u.pr + " " + u.pista;
@@ -73,19 +73,25 @@ function ler(lote) {
     const arq = join(dir, u.nome + ".json");
     if (!existsSync(arq)) continue;
     const x = JSON.parse(readFileSync(arq, "utf8"));
-    assert(["interno","separado"].includes(x.armazenamento));
-    const perfil = [x.armazenamento, x.chrome, x.renderer, x.canvas];
+    const perfil = [x.chrome, x.renderer, x.canvas];
     ambiente ??= perfil;
     assert.deepEqual(perfil, ambiente, "Perfil diferente em "+u.nome);
     const vale = conferir(x, u);
-    if (lote === "ensaio") console.log(u.nome, x.segundos, "s", x.chrome, x.renderer, x.canvas, "CPU alheia máxima", Math.max(...x.terceiros).toFixed(2));
+    if (lote === "ensaio") {
+      const pico = Math.max(...x.amostras.map(a => a[4]));
+      assert(pico > 0 && pico <= 4);
+      console.log(u.nome, x.segundos, "s", x.chrome, x.renderer, x.canvas, "processos Chrome", pico, "CPU alheia máxima", Math.max(...x.terceiros).toFixed(2));
+    }
     if (vale) g.bons.push(x);
     else console.log("DESCARTADO POR CARGA", u.nome);
   }
   for (const [nome, g] of grupos) for (const k of g.campos) {
     const r = decidir(g.bons.map(x => x.tomadas.map(t => t.ms[k])), g.n);
     const linha = [nome, k, g.bons.length + "/" + g.n];
-    if (lote === "ensaio") linha.push("ENSAIO");
+    if (lote === "ensaio") {
+      linha.push("ENSAIO");
+      if (g.bons.length !== g.n) process.exitCode = 1;
+    }
     else {
       if (g.bons.length) linha.push(r.antes.toFixed(3), "→", r.depois.toFixed(3), "ms", r.delta.toFixed(2)+"%", "A/A", r.ruido.toFixed(2)+"%");
       linha.push(r.resultado);

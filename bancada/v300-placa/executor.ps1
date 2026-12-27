@@ -1,4 +1,4 @@
-# Job Object da n173, com limite de três processos além deste pwsh, BelowNormal,
+# Job Object da n173, com limite de quatro processos na árvore do Chrome, BelowNormal,
 # sem limitar afinidade, e encerramento ao fechar o handle. Jogos de frota-medir.
 function Test-Jogo {
  if(Get-Process RobloxPlayerBeta -ErrorAction SilentlyContinue | Where-Object WorkingSet64 -ge 500MB){return $true}
@@ -29,10 +29,10 @@ public static class ArcFila {
  public static bool Nosso(IntPtr h,IntPtr p){ return IsProcessInJob(p,h,out var dentro) && dentro; }
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool CloseHandle(IntPtr h);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool GetSystemTimes(out long idle,out long kernel,out long user);
- public static IntPtr Criar(){ var h=CreateJobObject(IntPtr.Zero,null); if(h==IntPtr.Zero) throw new Win32Exception(); var i=new Extended(); i.basic.Flags=0x2028; i.basic.Priority=0x4000; i.basic.Active=3; if(!SetInformationJobObject(h,9,ref i,(uint)Marshal.SizeOf<Extended>())) throw new Win32Exception(); return h; }
+ public static IntPtr Criar(){ var h=CreateJobObject(IntPtr.Zero,null); if(h==IntPtr.Zero) throw new Win32Exception(); var i=new Extended(); i.basic.Flags=0x2028; i.basic.Priority=0x4000; i.basic.Active=4; if(!SetInformationJobObject(h,9,ref i,(uint)Marshal.SizeOf<Extended>())) throw new Win32Exception(); return h; }
  public static void Por(IntPtr h,IntPtr p){ if(!AssignProcessToJobObject(h,p)) throw new Win32Exception(); }
- // {tudo, uso, uso deste job}, em unidades de 100 ns
- public static long[] Cpu(IntPtr h){ long i,k,u; Conta c; if(!GetSystemTimes(out i,out k,out u)) throw new Win32Exception(); if(!QueryInformationJobObject(h,1,out c,(uint)Marshal.SizeOf<Conta>(),IntPtr.Zero)) throw new Win32Exception(); return new long[]{k+u,k+u-i,c.User+c.Kernel}; }
+ // CPU total, ocupada e do job em unidades de 100 ns, depois a quantidade de processos ativos
+ public static long[] Cpu(IntPtr h){ long i,k,u; Conta c; if(!GetSystemTimes(out i,out k,out u)) throw new Win32Exception(); if(!QueryInformationJobObject(h,1,out c,(uint)Marshal.SizeOf<Conta>(),IntPtr.Zero)) throw new Win32Exception(); return new long[]{k+u,k+u-i,c.User+c.Kernel,c.Active}; }
  public static uint Ativos(IntPtr h){ Conta c; if(!QueryInformationJobObject(h,1,out c,(uint)Marshal.SizeOf<Conta>(),IntPtr.Zero)) throw new Win32Exception(); return c.Active; }
  public static void Encerrar(IntPtr h){ TerminateJobObject(h,1); CloseHandle(h); }
 }
@@ -91,17 +91,17 @@ function Invoke-Bloco($u) {
     '--force-device-scale-factor=1','--window-size=1280,800','--remote-debugging-port=0',"--user-data-dir=$perfil")){
    [void]$i.ArgumentList.Add($arg)
   }
-  # No Chrome oficial do Windows --single-process ainda separa o renderizador.
-  # A chave traz o serviço de armazenamento para o processo do navegador.
-  if($modo -eq 'interno'){[void]$i.ArgumentList.Add('--single-process')}
   $chromeProcess=[Diagnostics.Process]::Start($i)
   try {[ArcFila]::Por($job,$chromeProcess.Handle)} catch {if(-not $chromeProcess.HasExited){$chromeProcess.Kill($true)}; throw}
-  while(-not (Test-Path $porta)){Add-Amostra; Start-Sleep -Milliseconds 100}
-  $endereco=Get-Content -LiteralPath $porta
+  do {
+   Add-Amostra
+   Start-Sleep -Milliseconds 100
+   $endereco=@(Get-Content -LiteralPath $porta -ErrorAction SilentlyContinue)
+  } until($endereco.Count -ge 2 -and $endereco[0] -match '^\d+$' -and $endereco[1] -like '/devtools/browser/*')
   Clear-Auxiliar $job $chromeProcess.Id
   [void](Wait-Resposta ($servidor.Conectar("ws://127.0.0.1:$($endereco[0])$($endereco[1])")))
   $info=Get-Placa
-  Write-Linha "$nome armazenamento=$modo $($info.renderer) canvas=$($info.canvas)"
+  Write-Linha "$nome $($info.renderer) canvas=$($info.canvas)"
   $versao=(Wait-Resposta ($servidor.Cdp('Browser.getVersion','{}')) | ConvertFrom-Json).product
   $url="$($servidor.Origem)/gude.html?pr=$($u.pr)&pista=$($u.pista)"
   Add-Amostra
@@ -112,7 +112,7 @@ function Invoke-Bloco($u) {
   $depois=Get-Placa
   if($depois.renderer -ne $info.renderer -or $depois.canvas -ne $info.canvas){throw 'Renderizador mudou'}
   foreach($t in $x.tomadas){foreach($k in $u.campos){if(-not ($t.ms.$k -gt 0)){throw "Tempo inválido: $k"}}}
-  $x | Add-Member -NotePropertyMembers @{nome=$u.nome;pr=$u.pr;pista=$u.pista;cpu=1;armazenamento=$modo;chrome=$versao;renderer=$info.renderer;canvas=$info.canvas}
+  $x | Add-Member -NotePropertyMembers @{nome=$u.nome;pr=$u.pr;pista=$u.pista;cpu=1;chrome=$versao;renderer=$info.renderer;canvas=$info.canvas}
   try {[void]$servidor.Cdp('Browser.close','{}').Wait(1000)} catch {Write-Linha 'Canal CDP fechado ao sair'}
   [void]$chromeProcess.WaitForExit(1500)
   return [pscustomobject]@{Bloco=$x;Amostras=$amostras}

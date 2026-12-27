@@ -10,7 +10,7 @@ $ErrorActionPreference='Stop'
 $dir=$PSScriptRoot
 $raiz=(Resolve-Path (Join-Path $dir '../..')).Path
 $ensaio=$Lote -eq 'ensaio'
-$dados=Join-Path $dir 'dados'
+$dados=Join-Path $dir $(if($ensaio){'ensaio/dados'}else{'dados'})
 $base=Join-Path $dados $Lote
 $local=Join-Path $dir ".local/$Lote"
 New-Item -ItemType Directory -Force $dados,$local | Out-Null
@@ -59,9 +59,6 @@ try {
  $plano=& node (Join-Path $dir 'gude-preparar.mjs') $Lote $site | ConvertFrom-Json
  if($LASTEXITCODE -ne 0 -or !$plano){throw 'Plano inválido'}
  Write-Linha "INÍCIO $($plano.Count) blocos, até $($limite.ToString('HH:mm:ss'))"
- $modo='separado'
- $fixo=Test-Path -LiteralPath "$base.modo"
- if($fixo){$modo=(Get-Content "$base.modo" -Raw).Trim()}
  foreach($u in $plano){
   $nome=$u.nome
   $destino=Join-Path $dados "$nome.json"
@@ -73,15 +70,7 @@ try {
    $parcial=Join-Path $local "$nome.tmp"
    if(Test-Path -LiteralPath $parcial){Remove-Item -LiteralPath $parcial}
    $relogio=[Diagnostics.Stopwatch]::StartNew()
-   try {$r=Invoke-Bloco $u} catch {
-    # Só antes do primeiro pedido das versões. Não houve tomada em nenhum lado.
-    if($fixo -or "$_" -ne 'SEM PAGINA'){throw}
-    $modo='interno'
-    Write-Linha 'A página inicial não avançou. Nova abertura com armazenamento interno.'
-    $relogio.Restart()
-    $r=Invoke-Bloco $u
-   }
-   if(!$fixo){[IO.File]::WriteAllText("$base.modo",$modo); $fixo=$true}
+   $r=Invoke-Bloco $u
    $x=$r.Bloco
    if($x.nome -ne $nome -or $x.tomadas.Count -ne 4){throw "Bloco inválido $nome"}
    $cpu=@(foreach($t in $x.tomadas){Measure-Terceiros $r.Amostras $t.inicio $t.fim})
