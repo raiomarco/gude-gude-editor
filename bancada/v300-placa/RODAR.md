@@ -4,44 +4,12 @@ Disparo da liderança em 27/12/2026 às 08h03 de Brasília, na reserva do GUDE.
 A pasta no arc é `C:\Users\mbenl\gude-v300`, na branch `aud/v300-placa`.
 O roteiro não agenda nem dispara a medição ao preparar a pasta.
 
-**Ensaio parcial em 26/12.** O disparo por SSH devolveu PID, o Chrome
-informou ANGLE, NVIDIA GeForce RTX 5090, Direct3D 11 e canvas 2D `enabled`.
-O navegador pediu `gude.html` e parou antes de pedir `versoes.json`.
-Havia um renderizador e um serviço de armazenamento além do Chrome.
-O limite interrompeu o lote, a vaga foi devolvida e saiu o FIM com **zero
-blocos completos**. Não há medida da placa. Os dados de ensaio foram apagados.
-O decisor leu o lote vazio no arc. No surge passaram os 14 testes com dados
-inventados e a leitura de 60 blocos sintéticos para as nove medidas.
-
-A versão posterior ao ensaio tenta outra abertura se em 8 s a página ainda
-não pediu as versões. O Chrome recebe `--single-process` para manter o
-armazenamento dentro do navegador. O Chrome oficial no Windows ainda usa
-um renderizador separado. Essa segunda abertura pelo CDP direto ficou **sem
-ensaio**. Se as duas falharem, o lote sai com `INTERROMPIDO`. Confira o log.
-O primeiro bloco completo fixa o modo em `placa.modo` para os demais, inclusive
-na retomada. O decisor recusa mistura de modos, versões do Chrome e renderizadores.
-
-## Orçamento provisório
-
-Não houve tempo por bloco no arc. O planejamento usa o maior tempo por bloco
-válido da série por software `a5bf4d54`, arredondado para cima, mais 4 s
-por abertura e fechamento do Chrome. No arc, do início do bloco até confirmar
-a placa, foram 1,8 s na última tentativa. A duração restante é uma hipótese.
-
-| Ordem | Branch | Pista | Blocos | Segundos por bloco | Total |
-| --- | --- | --- | ---: | ---: | ---: |
-| 1 | cores-canhao | 198 canhões | 10 | 14 + 4 | 180 s |
-| 1 | cores-canhao | Tudo Caro | 10 | 29 + 4 | 330 s |
-| 2 | arrasto-reuso | 198 canhões | 10 | 8 + 4 | 120 s |
-| 2 | arrasto-reuso | Tudo Caro | 10 | 5 + 4 | 90 s |
-| 3 | desenho-cache | Circuito Espacial | 10 | 6 + 4 | 100 s |
-| 4 | canhao-indice | 198 canhões | 10 | 8 + 4 | 120 s |
-
-São 940 s mais 20 s para preparação, eventual segunda abertura inicial e
-saída da fila. Previsão de 16 min, com 3 min de margem sobre os 19 min.
-As duas pistas do mesmo item se alternam. Se houver atraso ou descarte, cai
-primeiro o fim da fila. O limite é o menor entre 18 min 50 s de lote e
-5 s antes de `-Ate`. Só a liderança dispara a série oficial.
+**Ensaio aprovado no arc em 26/12, das 23h33 às 23h34.** A cópia isolada
+de `janela.sh` recebeu `PID=` e leu `OK` em `ensaio/dados/ensaio.FIM`.
+Foram seis blocos A/B/B/A completos, 24 tomadas e zero descartes. O
+`decidir.mjs ensaio` conferiu as nove medidas. Chrome 159.0.8154.113,
+ANGLE, NVIDIA GeForce RTX 5090, Direct3D 11 e canvas 2D `enabled` em todos
+os blocos. Maior CPU alheia de 20,76%. Os dados do ensaio foram apagados.
 
 ## Disparo
 
@@ -69,6 +37,61 @@ A variação negativa indica menos tempo. Dentro do ruído não prova igualdade.
 O relatório identifica séries incompletas, inclusive quando a janela acaba
 durante um bloco. Para conferir o decisor, use
 `node bancada/v300-placa/decidir.mjs --teste` com dados inventados.
+
+## Duração e ordem
+
+| Ordem | Branch | Pista | Segundos por bloco no ensaio | Blocos oficiais | Total previsto |
+| --- | --- | --- | ---: | ---: | ---: |
+| 1 | cores-canhao | 198 canhões | 11,43 | 17 | 194,31 s |
+| 1 | cores-canhao | Tudo Caro | 21,47 | 17 | 364,99 s |
+| 2 | arrasto-reuso | 198 canhões | 3,07 | 17 | 52,19 s |
+| 2 | arrasto-reuso | Tudo Caro | 2,03 | 17 | 34,51 s |
+| 3 | desenho-cache | Circuito Espacial | 7,02 | 17 | 119,34 s |
+| 4 | canhao-indice | 198 canhões | 6,63 | 17 | 112,71 s |
+
+A soma dos seis blocos foi 51,65 s. O lote levou 53,81 s do início ao FIM.
+A conta reserva 20 s para SSH, fila, preparação e gravação, mais 35 s para
+a consulta do FIM e a pausa do `janela.sh`. Para manter 3 min livres dentro
+dos 19 min, cabem 17 repetições completas de cada cenário. A estimativa é
+17 × 51,65 + 55 = 933,05 s, **15 min 33 s**, com **3 min 27 s** de margem.
+São 102 blocos e 408 tomadas. A janela oficial ainda não rodou. Esta projeção
+vem de um bloco válido por cenário na configuração final.
+
+Os dois primeiros itens alternam as pistas dentro de cada item. Todos os
+cenários cabem. Se houver atraso ou descarte, cai primeiro o fim da fila.
+O limite é o menor entre 18 min 50 s de lote e 5 s antes de `-Ate`.
+
+## Diagnóstico da abertura
+
+A N173 (`66371955`) e a F195 (`d66fade0`) usam o Chrome instalado em modo
+headless, com `--enable-gpu`, perfil temporário novo por tomada, Playwright
+por pipe, página diretamente no editor e espera pelas fontes. O disparo
+pelo SSH usa WMI oculto. O Job Object dessas versões limita a afinidade e
+a prioridade e encerra a árvore ao sair. Ele não limita os filhos do Chrome
+a três. Na v3.0 o controlador é o próprio PowerShell na sessão 0, com CDP
+por porta local efêmera, perfil novo por bloco e um iframe por tomada.
+A medição começa após o carregamento das fontes e, no Testar, do Rapier.
+
+A trava ocorria antes de baixar `versoes.json`, ainda sem iniciar a espera
+pelo primeiro quadro. A porta de conclusão do Job Object registrou o evento
+`JOB_OBJECT_MSG_ACTIVE_PROCESS_LIMIT` antes e depois de criar o alvo.
+Mantendo a sessão, a porta, o perfil temporário e os argumentos, retirar
+somente a restrição de processos liberou o primeiro A/B/B/A em 11,76 s.
+O diagnóstico encontrou quatro processos do Chrome além do PowerShell,
+incluindo armazenamento e dois renderizadores.
+
+A versão final usa `--single-process` para que o navegador hospede o
+armazenamento. Os renderizadores do Chrome oficial continuam separados.
+Com o limite de três processos restaurado no Job Object, todos os seis
+blocos atingiram o pico de três do Chrome e um PowerShell. O ensaio usou
+o código de `00a864ee`. Depois dele só mudou a quantidade de blocos oficiais
+e esta documentação.
+
+O ensaio usa a entrada `bancada/v300-placa/ensaio/lote.ps1` e a pasta
+`ensaio/dados`. A cópia temporária do disparador mudou apenas o diretório
+dos registros. À noite, o shell da cópia usou UTC para conferir a janela
+sem atravessar a meia-noite local. O arc manteve a hora de Brasília.
+O serviço `gude-m193c` e a pasta do disparador original ficaram intactos.
 
 ## Método
 

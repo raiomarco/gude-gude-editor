@@ -10,11 +10,13 @@ export const versoes = {
   "canhao-indice": "6e0bb106983e807bfac06c79e749adc2189f0b7a",
 };
 export const acervo = "c882651ea451998439ade5702f07a908e7607a01";
+// 17 repetições dos seis cenários cabem em 19 min com pelo menos 3 min de margem (RODAR.md).
+const repeticoes = 17;
 export const casos = [
-  ["cores-canhao", ["canhoes-198", "tudo-caro"], ["quadro", "primeiro"], 10],
-  ["arrasto-reuso", ["canhoes-198", "tudo-caro"], ["quadro1"], 10],
-  ["desenho-cache", ["cima1"], ["reabrir", "zoom"], 10],
-  ["canhao-indice", ["canhoes-198"], ["primeiro"], 10],
+  ["cores-canhao", ["canhoes-198", "tudo-caro"], ["quadro", "primeiro"], repeticoes],
+  ["arrasto-reuso", ["canhoes-198", "tudo-caro"], ["quadro1"], repeticoes],
+  ["desenho-cache", ["cima1"], ["reabrir", "zoom"], repeticoes],
+  ["canhao-indice", ["canhoes-198"], ["primeiro"], repeticoes],
 ];
 export function plano(lote) {
   assert(["placa", "ensaio"].includes(lote));
