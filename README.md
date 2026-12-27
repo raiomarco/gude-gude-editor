@@ -1,6 +1,6 @@
 # GUDE GUDE · Comparação do editor
 
-Demonstração não oficial do fork do editor de pistas, com as duas versões na v2.97. O seletor usa as quatro pistas oficiais do editor, com opções de 200 ou 1.000 bolinhas. A semente é sempre `123456789`.
+Demonstração não oficial do fork do editor de pistas, com as duas versões na v3.0. O seletor usa as quatro pistas oficiais do editor, com opções de 200 ou 1.000 bolinhas, sempre em velocidade 1x. A semente é sempre `123456789`.
 
 - **Um de cada vez** é o modo padrão. O original roda sozinho por 8 segundos. Seu iframe é removido antes da abertura do otimizado, que mede no mesmo espaço por mais 8 segundos. A tabela e as barras de FPS usam a largada e o último passo assinado que as duas versões completaram dentro do prazo.
 - **Ao vivo** mostra os dois testes lado a lado com largada simultânea. Os dois iframes dividem a thread principal da aba. Use este modo para acompanhar as corridas.
@@ -10,7 +10,7 @@ A tabela informa FPS, tempo de trabalho no callback de cada quadro (média e p95
 
 ## Rodar localmente
 
-No checkout de `pages-2.97-d`, rode o servidor local.
+No checkout de `pages-3.0`, rode o servidor local.
 
 ```sh
 python3 -m http.server 48726 --bind 127.0.0.1
@@ -20,12 +20,12 @@ Abra `http://127.0.0.1:48726/`. Para a bancada automatizada, aponte `PLAYWRIGHT_
 
 ## Versões e prova de equivalência
 
-A estrutura e os ganchos vêm de `pages-2.95` em `1086e21a885a7173e617aee5289fc479e23aef57`.
+A estrutura e os ganchos vêm de `pages-2.97-d` em `4add68389568402891312022569b47714b4e25c5`.
 
-- `original/` usa a v2.97 em `d0b95eca2013a2d4d6f1e82e060cbc415dc1d96b` com o [gancho do Testar](bancada/gancho-original-v2.97.diff).
-- `otimizado/` usa `c810c65ec5a0162a5cd652953e9fffeb14058b9d` (`aud/integracao-33`: lista final com 24 PRs sobre a v2.97, sem os antigos PRs 28, 29, 35 e 37 e com os PRs 13 e 32 atualizados) com os [ganchos do Testar e do Worker](bancada/gancho-otimizado-v2.97.diff).
+- `original/` usa a v3.0 em `4c7ba5b6d39065fd809c0df58795f2675fa250b7` com o [gancho do Testar](bancada/gancho-original-v3.0.diff) e `versao-do-pacote.txt` atualizado para `3.0`.
+- `otimizado/` usa `70f84389d8508cc4ca39d7103f6864f7bf145e52` (`aud/v300-integracao`: os 24 PRs integrados sobre a v3.0) com os [ganchos do Testar e do Worker](bancada/gancho-otimizado-v3.0.diff) e `versao-do-pacote.txt` atualizado para `3.0`.
 
-Duas provas comparam `d9377623`, a mesma árvore antes dos últimos consertos no desenho e no Worker, com a v2.97:
+A prova compara `70f84389` com a v3.0 pura (`4c7ba5b6`):
 
-- [Física, grade e sequências de edição](https://github.com/raiomarco/gude-gude-editor/tree/aud/p181/bancada/p181), em Node: 57 de 57 casos de física, 60 de 60 casos de Worker com grade nova, 22 pistas em ciclos e célula a célula, 4.000 cenas de roleta, 1.002 sequências de edição, 240 corridas e 248 sequências de tecla segurada iguais.
-- [Imagem, grade adiada, Worker e uso no Chrome](https://github.com/raiomarco/gude-gude-editor/tree/aud/i184/bancada/i184): 451 de 451 cenas do editor e do Testar, 52 de 52 extras, 73 de 73 cenas de corrida com Worker real (mais 5 de 5 casos de falha e convivência com a grade nova) e 12 de 12 casos de grade incompleta (98 quadros em `N`, `S` e `T`, mais 7 de 7 comportamentos) iguais, com o canvas desenhado por software.
+- [Imagem, grade adiada, Worker, uso e abertura no Chrome](https://github.com/raiomarco/gude-gude-editor/tree/aud/v300-navegador/bancada/v300-navegador) (`9b5805a50526c8943f5b9b09127e0d2602ad8e7b`): 500 de 500 cenas iguais em RGBA e estado, com o canvas desenhado por software — 97 cenas do editor, 205 do Testar na thread principal, 148 do Testar com Worker, 12 de queda com grade adiada e 38 de uso real com mouse e teclado — além de 12 de 12 módulos em `modulepreload` sem 404 ou avisos no console e 7 controles plantados acusados.
+- [Base de física da v3.0](https://github.com/raiomarco/gude-gude-editor/tree/aud/v300-navegador/bancada/v300) (`e992805e6f01a59923ff87e51fc2dfeb536ecd6e`): 64 casos de referência sobre a v3.0 pura, incluindo pistas novas com FREIO e BARREIRA.

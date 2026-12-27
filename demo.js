@@ -30,12 +30,12 @@ export function prepararDemo(parametros, teste, assinatura, pistas) {
     const estilo = document.createElement("style");
     estilo.textContent = `
       #teste-barra .teste-direita, #teste-barra .espaco, #teste-externo .gaveta-do-teste,
-      #teste-aviso-3d, #teste-centralizar { display: none; }
+      #teste-aviso-3d, #teste-centralizar, #teste-fim, #teste-ritmo { display: none; }
       #teste-barra { display: flex; flex-direction: row; justify-content: space-between; }
     `;
     document.head.append(estilo);
     window.addEventListener("keydown", (e) => {
-      if (duracao || [" ", "Escape", "Tab", "c", "C"].includes(e.key)) e.stopImmediatePropagation();
+      if (duracao || [" ", "Escape", "Tab", "c", "C", "1", "2", "3", "4"].includes(e.key)) e.stopImmediatePropagation();
     }, true);
     window.addEventListener("unhandledrejection", e => {
       informarErro(`Falha na simulação. ${e.reason?.message || e.reason}`);
@@ -66,7 +66,7 @@ export function prepararDemo(parametros, teste, assinatura, pistas) {
   }
 
   window.largarDemoGude = (inicio) => {
-    if (falhou || !pintado || partiu || !teste.sim) return false;
+    if (falhou || !pintado || partiu || !teste.sim || teste.velocidade !== 1) return false;
     porId("teste-largar").click();
     inicioLocal = inicio - performance.timeOrigin;
     teste.acumulado = 0;

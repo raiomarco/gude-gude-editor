@@ -3,7 +3,7 @@ const largar = porId("largar"), cancelar = porId("cancelar"), situacao = porId("
 const segundos = Number(porId("segundos").textContent);
 const controles = ["ensaio", "pista", "bolinhas", "modo", "worker"].map(porId);
 const lados = ["original", "otimizado"].map(nome => ({
-  nome, titulo: nome === "original" ? "Original v2.97" : "Otimizado v2.97",
+  nome, titulo: nome === "original" ? "Original v3.0" : "Otimizado v3.0",
   painel: porId(nome), quadro: null, marcas: new Map(),
 }));
 const aoVivo = () => porId("ensaio").value === "vivo";
