@@ -1,0 +1,10 @@
+controle=lugaresNoCheckpoint_lado_0.5
+referencia=referencia-4c7ba5b-v300.json
+IGUAL     freio-e-barreira/200/25s assinatura b4121c3e (ref b4121c3e)
+IGUAL     freio-e-barreira/1000/25s assinatura e30e2b45 (ref e30e2b45)
+DIFERENTE freio-e-barreira/500/20s @final assinatura d6e8b19d (ref d15b25d8) — primeiro resumo diferente no passo 60 — contadores: saltos, quedas, chegaram, canhoesDisparados, batidasRaras, batidasFortes, bolinhasNoFreio, barreirasPassadas, barreirasBatidas
+IGUAL     freio-barreira-queda/200/25s assinatura 906a82da (ref 906a82da)
+DIFERENTE cima4/500/15s @final assinatura 370ed95e (ref bf4b71e4) — primeiro resumo diferente no passo 60 — contadores: saltos, quedas, chegaram, batidasRaras, batidasFortes
+FALHOU: 2 caso(s) diferente(s)
+controle_rc=1
+CONTROLE_ACUSADO_OK (rc=1)

@@ -1,0 +1,23 @@
+data_brt=2026-12-27T04:00:26-03:00
+load1=1.42
+base_integracao=70f84389d8508cc4ca39d7103f6864f7bf145e52
+pr_checkpoint_onda=d3aa3dfe60200629ddda97fa826b5dead70a26d8
+pr_limite_par=5760c51859cbb76acef86fb9716982b37c2585e0
+Preparando worktree (HEAD desanexado 70f84389)
+HEAD está agora em 70f84389 Junta os 24 PRs sobre a v3.0
+--- merge pr/checkpoint-onda (d3aa3dfe60200629ddda97fa826b5dead70a26d8) ---
+Merge automático de fisica.js
+Merge made by the 'ort' strategy.
+ fisica.js | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+--- merge pr/limite-par (5760c51859cbb76acef86fb9716982b37c2585e0) ---
+Merge automático de editor.js
+Merge made by the 'ort' strategy.
+ editor.js | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+juncao_head=5accc2f14018b4d2e63fc3a04520b3e2ecdf3165
+juncao_tree=b78ac7f782342a34b325a3a23f3ac9e5fc2cdac2
+--- diff stat contra integracao 24 PRs ---
+ editor.js |  5 +++--
+ fisica.js | 23 ++++++++++++++++++-----
+ 2 files changed, 21 insertions(+), 7 deletions(-)
