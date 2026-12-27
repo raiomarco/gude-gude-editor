@@ -93,6 +93,10 @@ function compararEstado(sa, sb) {
       if (e) return e;
     }
   }
+  for (let i = 0; i < sa.sairam.length; i++) {
+    e = cmpVal(sa.sairam[i].id, sb.sairam[i].id, `sairam[${i}].id`) || cmpVal(sa.sairam[i].tempo, sb.sairam[i].tempo, `sairam[${i}].tempo`);
+    if (e) return e;
+  }
   for (let i = 0; i < sa.chegaram.length; i++) {
     e = cmpVal(sa.chegaram[i].id, sb.chegaram[i].id, `chegaram[${i}].id`) ||
       cmpVal(sa.chegaram[i].tempo, sb.chegaram[i].tempo, `chegaram[${i}].tempo`);
