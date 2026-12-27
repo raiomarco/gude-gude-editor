@@ -1,7 +1,7 @@
 import {setTimeout as esperar} from "node:timers/promises";
 import assert from "node:assert/strict";
 // Esta função é serializada pelo Playwright e executada na própria página.
-export async function medir({pr,def,lado}){
+export async function medir({pr,def,lado,longo}){
   const {ed,ext,des,testeDoEditor:t}=window;
   const r={}, inicio=()=>performance.now(), garantir=(ok,msg)=>{if(!ok)throw Error(msg)};
   const quadro=()=>new Promise(resolve=>requestAnimationFrame(resolve));
@@ -41,14 +41,14 @@ export async function medir({pr,def,lado}){
   if(worker){
     garantir(!!t.motor===(lado==="worker-testar"),"motor");
     el("teste-largar").click();await ate(()=>t.sim.largou);
-    for(const v of [1,8]){
+    for(const v of longo?[8]:[1,8]){
       ext.velocidadeNoTeste(v);
       const aquecer=inicio();while(inicio()-aquecer<300)await quadro();
       const a=inicio(), p=t.sim.passos;
       let quadros=0;
       // Contar os desenhos concluídos, inclusive quando o Worker espera passos.
       window.pintados=0;
-      while(inicio()-a<2000){await quadro();quadros++}
+      while(inicio()-a<(longo?8000:2000)){await quadro();quadros++}
       const s=(inicio()-a)/1000;
       garantir(!t.erro&&!t.pausado&&t.sim.passos>p&&window.pintados>0,"corrida");
       r["fps"+v]=window.pintados/s;r["passos"+v]=(t.sim.passos-p)/s;

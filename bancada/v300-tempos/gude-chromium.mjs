@@ -13,7 +13,7 @@ import {medir,teclas} from "./gude-pagina.mjs";
 const {chromium}=await import(process.env.PLAYWRIGHT_CORE||"playwright-core");
 const seguro=process.argv.includes("preload");
 if(seguro)execFileSync("openssl",["req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=localhost","-keyout",".local/localhost.key","-out",".local/localhost.crt"],{stdio:"ignore"});
-const extra=process.argv.includes("quadros");
+const extra=process.argv.includes("quadros"), longo=process.argv.includes("worker-longo");
 const servidor=seguro?createSecureServer({key:fs.readFileSync(".local/localhost.key"),cert:fs.readFileSync(".local/localhost.crt")}):createServer();
 const tipos={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css",".woff2":"font/woff2",".svg":"image/svg+xml",".png":"image/png"};
 const sonda={
@@ -58,13 +58,13 @@ try{
   const ambiente="Chromium "+browser.version()+" sem janela, CPU, 1280x800";
   console.log(ambiente);
   if(process.argv.includes("imagens"))await (await import("./gude-imagem.mjs")).imagens(ctx,raiz,ambiente);
-  const grupos=extra?{"ima-grade":[...canhoes,"cima1"],"arrasto-reuso":canhoes}:seguro?{preload:["0","40","80"]}:{
+  const grupos=longo?{"worker-testar":pistas}:extra?{"ima-grade":[...canhoes,"cima1"],"arrasto-reuso":canhoes}:seguro?{preload:["0","40","80"]}:{
     "miniatura-cache":canhoes,"montagem-guardada":[...canhoes,"cima1"],
     "canhao-indice":canhoes,"cores-canhao":canhoes,"desenho-cache":[...pistas,"cima1"],
     "worker-testar":pistas,"tecla-segurada":[...canhoes,"cima1"]
   };
   for(const [pr,lista] of Object.entries(grupos)){
-    if(!extra&&process.argv[2]&&!process.argv.slice(2).includes(pr))continue;
+    if(!longo&&!extra&&process.argv[2]&&!process.argv.slice(2).includes(pr))continue;
     for(const pista of lista)for(const base of pr==="montagem-guardada"?["base","reuso-editor"]:["base"]){
       await serie(pr,pista,async lado=>{
         const page=await ctx.newPage();
@@ -89,11 +89,11 @@ try{
           }
           await page.evaluate(()=>document.fonts.ready.then(()=>true));
           const def=definicao(B,pista);
-          const r=pr==="tecla-segurada"?await teclas(page,def):await page.evaluate(extra?quadro:medir,{pr,def,lado});
+          const r=pr==="tecla-segurada"?await teclas(page,def):await page.evaluate(extra?quadro:medir,{pr,def,lado,longo});
           assert.deepEqual(erros,[]);
           return r;
         }finally{await page.close()}
-      },{base,ambiente,rotulo:pr+(extra?"-quadro":"")});
+      },{base,ambiente,rotulo:pr+(extra?"-quadro":longo?"-longo":"")});
     }
   }
 }finally{await browser?.close();servidor.close()}

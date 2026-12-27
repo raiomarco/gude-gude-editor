@@ -112,3 +112,8 @@ Safari ou de equivalência durante todos os gestos e transições do editor.
 A sessão do Chromium fechou durante a série de cores com 198 canhões.
 A retomada usou um navegador novo, com os mesmos argumentos, a partir
 do último bloco completo. Nenhuma tomada incompleta entrou nas medianas.
+
+Como o resultado a 8× foi diferente da expectativa, há uma segunda série
+separada, `bash gude-rodar.sh gude-chromium.mjs worker-longo`. Usa 8× desde
+a largada, descarta 300 ms e conta oito segundos em vez de dois. A regra
+de ruído e a ordem dos blocos são as mesmas. Os resultados não se misturam.
