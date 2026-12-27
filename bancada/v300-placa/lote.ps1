@@ -1,6 +1,6 @@
 # PowerShell 7. A chamada com -Iniciar devolve PID= ao janela.sh.
 param(
- [Parameter(Mandatory)][ValidateSet('placa','ensaio')][string]$Lote,
+ [Parameter(Mandatory)][ValidateSet('placa','ensaio','placa2','ensaio2')][string]$Lote,
  [Parameter(Mandatory)][ValidatePattern('^[a-zA-Z0-9_.:-]+$')][string]$Thread,
  [Parameter(Mandatory)][ValidatePattern('^[0-9]{2}:[0-9]{2}$')][string]$Ate,
  [switch]$Iniciar
@@ -9,16 +9,16 @@ $ErrorActionPreference='Stop'
 (Get-Process -Id $PID).PriorityClass='BelowNormal'
 $dir=$PSScriptRoot
 $raiz=(Resolve-Path (Join-Path $dir '../..')).Path
-$ensaio=$Lote -eq 'ensaio'
+$ensaio=$Lote -like 'ensaio*'
 $dados=Join-Path $dir $(if($ensaio){'ensaio/dados'}else{'dados'})
 $base=Join-Path $dados $Lote
 $local=Join-Path $dir ".local/$Lote"
 New-Item -ItemType Directory -Force $dados,$local | Out-Null
 $env:TEMP=$local; $env:TMP=$local
 $inicio=[DateTimeOffset]::Now
-$minutos=if($ensaio){3}else{19}
+$minutos=if($ensaio){3}elseif($Lote -eq 'placa2'){6}else{19}
 $limite=[DateTimeOffset]::ParseExact($Ate,'HH:mm',[Globalization.CultureInfo]::InvariantCulture)
-$limite=($limite.AddSeconds(-5),$inicio.AddSeconds($(if($ensaio){140}else{1130})) | Sort-Object)[0]
+$limite=($limite.AddSeconds(-5),$inicio.AddSeconds($(if($ensaio){140}else{60*$minutos-10})) | Sort-Object)[0]
 $ssh=@('-n','-o','BatchMode=yes','-o','ConnectTimeout=5','-o','ServerAliveInterval=3','-o','ServerAliveCountMax=2','surge')
 function Exit-Fila {
  & ssh @ssh "~/busbar/bin/carga-arc sair --thread $Thread"
@@ -29,7 +29,8 @@ function Write-Linha([string]$Texto){
 }
 if($Iniciar){
  if($inicio -ge $limite){throw 'Hora limite já passou'}
- if((& git -C $raiz branch --show-current) -ne 'aud/v300-placa'){throw 'Branch incorreta'}
+ $branch=if($Lote.EndsWith('2')){'aud/v300-placa2'}else{'aud/v300-placa'}
+ if((& git -C $raiz branch --show-current) -ne $branch){throw 'Branch incorreta'}
  $vivos=Get-CimInstance Win32_Process -Filter "Name='pwsh.exe'" | Where-Object {
   $_.ProcessId -ne $PID -and $_.CommandLine -match 'v300-placa[\\/]lote\.ps1' -and $_.CommandLine -notmatch '-Iniciar'
  }
@@ -49,7 +50,7 @@ if($Iniciar){
  } finally {if(-not $criou){Exit-Fila}}
  exit
 }
-$status='OK'; $bons=0; $descartes=0
+$status='OK'; $bons=0; $descartes=0; $falhasPagina=0
 try {
  . (Join-Path $dir 'executor.ps1')
  $env:CHROMIUM='C:\Program Files\Google\Chrome\Application\chrome.exe'
@@ -63,14 +64,29 @@ try {
   $nome=$u.nome
   $destino=Join-Path $dados "$nome.json"
   if(Test-Path -LiteralPath $destino){$bons++; Write-Linha "PULOU $nome"; continue}
-  $tentativas=if($ensaio){1}else{2}
-  for($i=1;$i -le $tentativas;$i++){
+  # Uma repetição por carga e até duas por página, inclusive após uma carga.
+  $maxCargas=if($Lote -eq 'ensaio'){1}else{2}
+  $cargas=0; $paginas=0
+  for($i=1;$cargas -lt $maxCargas -and $paginas -lt 3;$i++){
    if([DateTimeOffset]::Now -ge $limite){throw 'LIMITE'}
    if(Test-Jogo){throw 'JOGO'}
    $parcial=Join-Path $local "$nome.tmp"
    if(Test-Path -LiteralPath $parcial){Remove-Item -LiteralPath $parcial}
+   $pastaSite=$site
+   if($Lote -eq 'ensaio2' -and $u.pr -eq 'canhao-indice' -and $i -eq 1){
+    # Entregar o HTML sem o módulo que pediria versoes.json.
+    $pastaSite=Join-Path $local 'sem-modulo'
+    New-Item -ItemType Directory -Force $pastaSite | Out-Null
+    Set-Content -LiteralPath (Join-Path $pastaSite 'gude.html') -Value '<!doctype html><link rel="icon" href="data:,">'
+    Write-Linha "FALHA PLANTADA $nome tentativa $i"
+   }
    $relogio=[Diagnostics.Stopwatch]::StartNew()
-   $r=Invoke-Bloco $u
+   try {$r=Invoke-Bloco $u $pastaSite}
+   catch [FalhaPagina] {
+    $falhasPagina++; $paginas++
+    Write-Linha "DESCARTE PAGINA $nome tentativa $i, $($_.Exception.Message)"
+    continue
+   }
    $x=$r.Bloco
    if($x.nome -ne $nome -or $x.tomadas.Count -ne 4){throw "Bloco inválido $nome"}
    $cpu=@(foreach($t in $x.tomadas){Measure-Terceiros $r.Amostras $t.inicio $t.fim})
@@ -80,10 +96,10 @@ try {
    $carga=($cpu | Measure-Object -Maximum).Maximum
    $info="$nome em $seg s, CPU alheia até $([math]::Round($carga,2))%, $($x.renderer) canvas=$($x.canvas)"
    if($carga -gt 25){
-    $descartes++
+    $descartes++; $cargas++
     $fora=Join-Path $dados "$nome.carga-$([DateTimeOffset]::Now.ToUnixTimeMilliseconds()).json"
     Move-Item -LiteralPath $parcial -Destination $fora
-    Write-Linha "DESCARTE $info"
+    Write-Linha "DESCARTE $info tentativa $i"
     continue
    }
    Move-Item -LiteralPath $parcial -Destination $destino
@@ -91,13 +107,14 @@ try {
    $bons++
    break
   }
+  if(!(Test-Path -LiteralPath $destino)){Write-Linha "INCOMPLETO $nome após $cargas descartes por carga e $paginas por página"}
  }
- if($bons -ne $plano.Count){$status='PARCIAL POR CARGA'}
+ if($bons -ne $plano.Count){$status='PARCIAL'}
 } catch {
  $status="INTERROMPIDO: $_"
  Write-Linha "$status $($_.ScriptStackTrace)"
 } finally {
  try {Exit-Fila} catch {$status+=" / $_"}
  $fim=[DateTimeOffset]::Now
- [IO.File]::WriteAllText("$base.FIM","$status`n$bons blocos válidos, $descartes descartes por carga`n$($inicio.ToString('o')) a $($fim.ToString('o'))`n")
+ [IO.File]::WriteAllText("$base.FIM","$status`n$bons blocos válidos, $descartes descartes por carga, $falhasPagina por página`n$($inicio.ToString('o')) a $($fim.ToString('o'))`n")
 }

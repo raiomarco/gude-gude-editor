@@ -1,67 +1,92 @@
 # v3.0 na RTX 5090 do arc
 
-Disparo da liderança em 27/12/2026 às 08h03 de Brasília, na reserva do GUDE.
-A pasta no arc é `C:\Users\mbenl\gude-v300`, na branch `aud/v300-placa`.
-O roteiro não agenda nem dispara a medição ao preparar a pasta.
+## Janela da liderança — placa2
 
-**Ensaio aprovado no arc em 26/12, das 23h33 às 23h34.** A cópia isolada
-de `janela.sh` recebeu `PID=` e leu `OK` em `ensaio/dados/ensaio.FIM`.
-Foram seis blocos A/B/B/A completos, 24 tomadas e zero descartes. O
-`decidir.mjs ensaio` conferiu as nove medidas. Chrome 159.0.8154.113,
-ANGLE, NVIDIA GeForce RTX 5090, Direct3D 11 e canvas 2D `enabled` em todos
-os blocos. Maior CPU alheia de 20,76%. Os dados do ensaio foram apagados.
+Reserve **7 minutos**. Previsão de **4 minutos** com preparação e consulta
+do FIM. Só a liderança dispara a série oficial, sem IA na janela.
 
-## Disparo
+Prepare no arc um clone separado chamado `gude-v300-placa2` na pasta do
+usuário, com a branch `aud/v300-placa2` do fork `raiomarco/gude-gude-editor`.
+Não use clone raso nem limite o fetch a uma branch. A última seção lista
+os objetos Git necessários. A pasta da manhã fica intacta.
+
+No surge, **no início da reserva**, sem atravessar a meia-noite de Brasília:
 
 ```bash
-GUDE_ATE=08:23 bash /tmp/gude-janela/janela.sh gude-v300:bancada/v300-placa:placa
+GUDE_ATE=$(TZ=America/Bahia date -d '+7 minutes' +%H:%M) bash /tmp/gude-janela/janela.sh gude-v300-placa2:bancada/v300-placa:placa2
 ```
 
-O comando pede a vaga na fila do arc. O processo oculto devolve `PID=`.
-Acompanhe `bancada/v300-placa/dados/placa.log`. Confira a primeira linha
-de `placa.FIM` mesmo se a janela disser «TUDO». Procure erros no
-arquivo de log. Se o comando for repetido dentro da reserva, os blocos
-válidos já gravados serão pulados.
-
-Para ler depois, na raiz do clone no arc, em PowerShell 7:
+O horário é truncado para o minuto. O lote pede 6 minutos na fila e para
+no primeiro limite atingido, 5 min 50 s de execução ou 5 s antes de
+`GUDE_ATE`. O lançamento oculto devolve `PID=`. No arc, em PowerShell 7,
+confira a partir da raiz do clone, mesmo se o disparador disser «TUDO»:
 
 ```powershell
-Get-Content bancada/v300-placa/dados/placa.FIM
-node bancada/v300-placa/decidir.mjs
+Get-Content -LiteralPath bancada/v300-placa/dados/placa2.FIM
+Get-Content -LiteralPath bancada/v300-placa/dados/placa2.log -Tail 20
+node bancada/v300-placa/decidir.mjs placa2
 ```
 
-Os dados ficam no disco do arc. O roteiro não faz push. O relatório mostra
-as medianas dos tempos em ms, a variação pareada em % e o ruído A/A em %.
-A regra está no início de `decidir.mjs`, commit `dcb1b0df`, anterior ao ensaio.
-A variação negativa indica menos tempo. Dentro do ruído não prova igualdade.
-O relatório identifica séries incompletas, inclusive quando a janela acaba
-durante um bloco. Para conferir o decisor, use
-`node bancada/v300-placa/decidir.mjs --teste` com dados inventados.
+Procure `OK`, 34 blocos válidos e duas linhas com 17/17. A primeira
+execução começa em 0/17 nas duas séries. A retomada pula apenas arquivos
+com o nome exato `placa2-<variante>-canhoes-198-<NN>.json`. Os
+nomes `placa-*` da manhã e `ensaio2-*` ficam fora da leitura. Sem o argumento
+`placa2`, o decisor lê a série antiga. O roteiro não faz push.
 
-## Duração e ordem
+| Ordem | Variante | Pista | Blocos A/B/B/A | Tempo por bloco no ensaio |
+| --- | --- | --- | ---: | ---: |
+| 1 | canhao-indice | 198 canhões | 17 | 7,76 s |
+| 2 | arrasto-reuso | 198 canhões | 17 | 3,31 s |
 
-| Ordem | Branch | Pista | Segundos por bloco no ensaio | Blocos oficiais | Total previsto |
-| --- | --- | --- | ---: | ---: | ---: |
-| 1 | cores-canhao | 198 canhões | 11,43 | 17 | 194,31 s |
-| 1 | cores-canhao | Tudo Caro | 21,47 | 17 | 364,99 s |
-| 2 | arrasto-reuso | 198 canhões | 3,07 | 17 | 52,19 s |
-| 2 | arrasto-reuso | Tudo Caro | 2,03 | 17 | 34,51 s |
-| 3 | desenho-cache | Circuito Espacial | 7,02 | 17 | 119,34 s |
-| 4 | canhao-indice | 198 canhões | 6,63 | 17 | 112,71 s |
+São 136 tomadas. A projeção sem descartes é 17 × (7,76 + 3,31) = 188,19 s,
+mais 20 s para SSH, fila, preparação e gravação e 35 s para consulta e
+pausa do disparador. Total de 243,19 s. Repetições consomem a margem.
 
-A soma dos seis blocos foi 51,65 s. O lote levou 53,81 s do início ao FIM.
-A conta reserva 20 s para SSH, fila, preparação e gravação, mais 35 s para
-a consulta do FIM e a pausa do `janela.sh`. Para manter 3 min livres dentro
-dos 19 min, cabem 17 repetições completas de cada cenário. A estimativa é
-17 × 51,65 + 55 = 933,05 s, **15 min 33 s**, com **3 min 27 s** de margem.
-São 102 blocos e 408 tomadas. A janela oficial ainda não rodou. Esta projeção
-vem de um bloco válido por cenário na configuração final.
+## Falha da manhã e ensaio de recuperação
 
-Os dois primeiros itens alternam as pistas dentro de cada item. Todos os
-cenários cabem. Se houver atraso ou descarte, cai primeiro o fim da fila.
-O limite é o menor entre 18 min 50 s de lote e 5 s antes de `-Ate`.
+Em 27/12, a série `placa` terminou com 93/102 válidos. No log de
+`8c3e8e6d`, o bloco 10 de canhao-indice saiu por CPU alheia de 26,25%.
+Na repetição, o servidor recebeu `/gude.html`. Às 08:17:07 ainda não
+tinha recebido `/versoes.json`, primeiro fetch do módulo que inicia as
+tomadas. O limite de 8 s conta desde o início do bloco. O executor
+esperava o resultado quando lançou `SEM PAGINA`. Só havia captura ao
+redor do lote inteiro. O registro de um renderer no encerramento não
+prova que o limite de processos bloqueou outro. A causa da falta do
+primeiro fetch permanece aberta.
 
-## Diagnóstico da abertura
+Agora cada falha de página descarta a tentativa inteira antes da gravação.
+O log registra bloco, tentativa e motivo. Cada nova tentativa cria outro
+Chrome e perfil e refaz A/B/B/A. Ao terceiro descarte por página ou ao
+segundo por carga no mesmo bloco, o executor registra `INCOMPLETO` e
+segue a fila. São no máximo quatro tentativas por bloco. O FIM diz
+`PARCIAL` se faltar algum bloco ao fim da fila. Jogo, fim da janela e
+renderizador inválido continuam interrompendo o lote.
+
+O `ensaio2` usa `ensaio/dados` e um bloco de cada cenário. Na primeira
+tentativa de canhao-indice serve um HTML sem o módulo para provocar a
+ausência do primeiro fetch. Essa injeção só existe no ensaio. No arc em
+27/12 às 14h38, a sequência foi `/gude.html`, `SEM PAGINA`, novo perfil,
+dois blocos válidos e FIM `OK` em 22,21 s. Nenhum descarte por carga.
+O Chrome 159.0.8154.113 confirmou ANGLE, NVIDIA GeForce
+RTX 5090, Direct3D 11 e canvas 2D `enabled`. O pico observado foi de três
+processos do Chrome além do PowerShell. A falha foi induzida. A janela
+oficial de `placa2` não foi executada neste ensaio.
+
+Para reproduzir em uma pasta de ensaio vazia, no arc em PowerShell 7:
+
+```powershell
+& ./bancada/v300-placa/ensaio/lote.ps1 -Iniciar -Lote ensaio2 -Thread gude-placa2-ensaio -Ate (Get-Date).AddMinutes(4).ToString('HH:mm')
+```
+
+Após o FIM, `node bancada/v300-placa/decidir.mjs ensaio2` confere as quatro
+tomadas por bloco. O ensaio não dá veredito.
+
+A regra de decisão permanece a de `dcb1b0df`. O relatório mostra medianas
+em ms, variação pareada e ruído A/A em %. Variação negativa indica menos
+tempo. Estar dentro do ruído não prova igualdade. Uma série com menos de
+17 blocos válidos recebe `INCOMPLETO`.
+
+## Histórico da abertura no primeiro ensaio
 
 A N173 (`66371955`) e a F195 (`d66fade0`) usam o Chrome instalado em modo
 headless, com `--enable-gpu`, perfil temporário novo por tomada, Playwright
@@ -80,14 +105,13 @@ somente a restrição de processos liberou o primeiro A/B/B/A em 11,76 s.
 O diagnóstico encontrou quatro processos do Chrome além do PowerShell,
 incluindo armazenamento e dois renderizadores.
 
-A versão final usa `--single-process` para que o navegador hospede o
+O executor usa `--single-process` para que o navegador hospede o
 armazenamento. Os renderizadores do Chrome oficial continuam separados.
 Com o limite de três processos restaurado no Job Object, todos os seis
-blocos atingiram o pico de três do Chrome e um PowerShell. O ensaio usou
-o código de `00a864ee`. Depois dele só mudou a quantidade de blocos oficiais
-e esta documentação.
+blocos atingiram o pico de três do Chrome e um PowerShell. Esse primeiro
+ensaio usou o código de `00a864ee` em 26/12.
 
-O ensaio usa a entrada `bancada/v300-placa/ensaio/lote.ps1` e a pasta
+O primeiro ensaio usou a entrada `bancada/v300-placa/ensaio/lote.ps1` e a pasta
 `ensaio/dados`. A cópia temporária do disparador mudou apenas o diretório
 dos registros. À noite, o shell da cópia usou UTC para conferir a janela
 sem atravessar a meia-noite local. O arc manteve a hora de Brasília.
@@ -132,9 +156,9 @@ ou Roblox a partir de 500 MB). Também para no limite de tempo. O Job Object
 encerra somente os processos criados para aquele bloco. A fila é liberada
 antes de gravar o FIM. A pausa ou uma falha preserva os blocos concluídos.
 
-## Preparação já feita no arc
+## Conferência do clone no arc
 
-O clone usa só o fork de raiomarco. As referências da base, das quatro
+Use só o fork de raiomarco. As referências da base, das quatro
 variantes e do acervo ficam no próprio clone. Nenhuma instalação é necessária.
 O roteiro usa o Chrome instalado e o PowerShell 7, com o CDP integrado aos
 scripts do lote. O perfil temporário e os arquivos intermediários
@@ -145,4 +169,5 @@ git status -sb
 git rev-parse HEAD
 foreach($sha in '4c7ba5b6','419183d6','169ea63a','65ba5baa','6e0bb106','c882651e'){git rev-parse --verify $sha}
 node bancada/v300-placa/decidir.mjs --teste
+node bancada/v300-placa/decidir.mjs placa2
 ```

@@ -19,11 +19,15 @@ export const casos = [
   ["canhao-indice", ["canhoes-198"], ["primeiro"], repeticoes],
 ];
 export function plano(lote) {
-  assert(["placa", "ensaio"].includes(lote));
+  assert(["placa", "ensaio", "placa2", "ensaio2"].includes(lote));
+  const segunda = lote.endsWith("2");
+  const serie = segunda
+    ? ["canhao-indice", "arrasto-reuso"].map(pr => casos.find(c => c[0] === pr))
+    : casos;
   const fila = [];
-  for (const [pr, pistas, campos, n] of casos) {
-    for (let i = 1; i <= (lote === "ensaio" ? 1 : n); i++) {
-      for (const pista of pistas) {
+  for (const [pr, pistas, campos, n] of serie) {
+    for (let i = 1; i <= (lote.startsWith("ensaio") ? 1 : n); i++) {
+      for (const pista of segunda ? ["canhoes-198"] : pistas) {
         const nome = [lote, pr, pista, String(i).padStart(2, "0")].join("-");
         fila.push({ nome, pr, pista, campos, i });
       }

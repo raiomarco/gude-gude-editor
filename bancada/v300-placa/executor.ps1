@@ -52,20 +52,24 @@ function Clear-Auxiliar([intptr]$Job,[int]$Navegador){
  }
 }
 Add-Type -Path (Join-Path $PSScriptRoot 'gude-local.cs')
+class FalhaPagina : System.Exception {
+ FalhaPagina([string]$motivo) : base($motivo) {}
+}
 function Add-Amostra {
  $amostras.Add(@([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())+[ArcFila]::Cpu($job))
  if([DateTimeOffset]::Now -ge $limite){throw 'LIMITE'}
- if(!$servidor.Iniciou -and $relogio.Elapsed.TotalSeconds -ge 8){throw 'SEM PAGINA'}
- if($relogio.Elapsed.TotalSeconds -ge 45){throw "Tempo excedido em $nome"}
  if(Test-Jogo){throw 'JOGO'}
- if($chromeProcess.HasExited){throw "Chrome saiu com $($chromeProcess.ExitCode)"}
+ if(!$servidor.Iniciou -and $relogio.Elapsed.TotalSeconds -ge 8){throw [FalhaPagina]::new('SEM PAGINA')}
+ if($chromeProcess.HasExited){throw [FalhaPagina]::new("Chrome saiu com $($chromeProcess.ExitCode)")}
 }
 function Wait-Resposta($Tarefa){
  while(-not $Tarefa.IsCompleted){
   Add-Amostra
+  if(!$Tarefa.IsCompleted -and $relogio.Elapsed.TotalSeconds -ge 45){throw [FalhaPagina]::new('SEM RESPOSTA')}
   [void][Threading.Tasks.Task]::WaitAny(@($Tarefa),200)
  }
- return $Tarefa.GetAwaiter().GetResult()
+ try {return $Tarefa.GetAwaiter().GetResult()}
+ catch [Net.WebSockets.WebSocketException], [IO.IOException] {throw [FalhaPagina]::new("Falha de comunicação: $($_.Exception.Message)")}
 }
 function Get-Placa {
  $detalhes=Wait-Resposta ($servidor.Cdp('SystemInfo.getInfo','{}')) | ConvertFrom-Json -AsHashtable -Depth 50
@@ -74,10 +78,10 @@ function Get-Placa {
  if($renderer -notmatch 'RTX 5090' -or $canvas -notmatch '^enabled'){throw "Renderizador inválido: $renderer $canvas"}
  return @{renderer=$renderer;canvas=$canvas}
 }
-function Invoke-Bloco($u) {
+function Invoke-Bloco($u, $pastaSite=$site) {
  $perfil=Join-Path $local ([guid]::NewGuid().ToString())
  $porta=Join-Path $perfil 'DevToolsActivePort'
- $servidor=[GudeLocal]::new($site)
+ $servidor=[GudeLocal]::new($pastaSite)
  $job=[ArcFila]::Criar()
  $amostras=[Collections.Generic.List[object]]::new()
  try {
@@ -103,14 +107,14 @@ function Invoke-Bloco($u) {
   Clear-Auxiliar $job $chromeProcess.Id
   [void](Wait-Resposta ($servidor.Conectar("ws://127.0.0.1:$($endereco[0])$($endereco[1])")))
   $info=Get-Placa
-  Write-Linha "$nome $($info.renderer) canvas=$($info.canvas)"
+  Write-Linha "$nome $($info.renderer) canvas=$($info.canvas) perfil=$(Split-Path $perfil -Leaf)"
   $versao=(Wait-Resposta ($servidor.Cdp('Browser.getVersion','{}')) | ConvertFrom-Json).product
   $url="$($servidor.Origem)/gude.html?pr=$($u.pr)&pista=$($u.pista)"
   Add-Amostra
   [void](Wait-Resposta ($servidor.Cdp('Target.createTarget',(@{url=$url} | ConvertTo-Json -Compress))))
   $x=Wait-Resposta $servidor.Resultado | ConvertFrom-Json
   Add-Amostra
-  if($x.erro){throw $x.erro}
+  if($x.erro){throw [FalhaPagina]::new($x.erro)}
   $depois=Get-Placa
   if($depois.renderer -ne $info.renderer -or $depois.canvas -ne $info.canvas){throw 'Renderizador mudou'}
   foreach($t in $x.tomadas){foreach($k in $u.campos){if(-not ($t.ms.$k -gt 0)){throw "Tempo inválido: $k"}}}
@@ -128,7 +132,9 @@ function Invoke-Bloco($u) {
    }
   } finally {[ArcFila]::Encerrar($job)}
   $servidor.Dispose()
-  if(Test-Path $perfil){Remove-Item -LiteralPath $perfil -Recurse -Force -ErrorAction SilentlyContinue}
+  # O encerramento do job é assíncrono. Espere o Chrome soltar o perfil da tentativa.
+  if($chromeProcess){[void]$chromeProcess.WaitForExit(1500)}
+  if(Test-Path -LiteralPath $perfil){Remove-Item -LiteralPath $perfil -Recurse -Force -ErrorAction SilentlyContinue}
  }
 }
 # CPU de terceiros (%) entre dois instantes, pelas amostras que os cercam

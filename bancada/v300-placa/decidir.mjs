@@ -63,7 +63,8 @@ function testes() {
   console.log("OK: 14 testes com dados inventados");
 }
 function ler(lote) {
-  const dir = fileURLToPath(new URL(lote === "ensaio" ? "ensaio/dados/" : "dados/", import.meta.url)), grupos = new Map();
+  const ensaio = lote.startsWith("ensaio");
+  const dir = fileURLToPath(new URL(ensaio ? "ensaio/dados/" : "dados/", import.meta.url)), grupos = new Map();
   let ambiente;
   for (const u of plano(lote)) {
     const chave = u.pr + " " + u.pista;
@@ -77,7 +78,7 @@ function ler(lote) {
     ambiente ??= perfil;
     assert.deepEqual(perfil, ambiente, "Perfil diferente em "+u.nome);
     const vale = conferir(x, u);
-    if (lote === "ensaio") {
+    if (ensaio) {
       const pico = Math.max(...x.amostras.map(a => a[4]));
       assert(pico > 0 && pico <= 3);
       console.log(u.nome, x.segundos, "s", x.chrome, x.renderer, x.canvas, "processos Chrome", pico, "CPU alheia máxima", Math.max(...x.terceiros).toFixed(2));
@@ -88,7 +89,7 @@ function ler(lote) {
   for (const [nome, g] of grupos) for (const k of g.campos) {
     const r = decidir(g.bons.map(x => x.tomadas.map(t => t.ms[k])), g.n);
     const linha = [nome, k, g.bons.length + "/" + g.n];
-    if (lote === "ensaio") {
+    if (ensaio) {
       linha.push("ENSAIO");
       if (g.bons.length !== g.n) process.exitCode = 1;
     }
