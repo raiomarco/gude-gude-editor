@@ -67,7 +67,7 @@ de 146 peças. Em reuso-editor a recusa e o recorte têm linhas separadas.
 ## Chromium
 
 Sem janela, sem aceleração do canvas, 1280 × 800, densidade 1, CPU normal.
-Mesmo navegador, página nova por tomada, servidor restrito ao próprio computador,
+Mesmo navegador por bloco, página nova por tomada, servidor restrito ao próprio computador,
 sem reaproveitar arquivos da rede. Preload usa HTTP/2 com certificado local
 descartável e atraso por resposta, incluindo o documento. Observa o botão
 Nova pista no DOM. Os demais usam HTTP local, com sondas iguais nos dois lados.
@@ -108,3 +108,7 @@ do editor, miniatura em duas chamadas e dois quadros 3D de câmera fixa.
 Mede em software, densidade 1, relógio fixo, sem Worker, com três alterações
 de um byte para conferir o detector. Não é prova na placa de vídeo, no
 Safari ou de equivalência durante todos os gestos e transições do editor.
+
+A sessão do Chromium fechou durante a série de cores com 198 canhões.
+A retomada usou um navegador novo, com os mesmos argumentos, a partir
+do último bloco completo. Nenhuma tomada incompleta entrou nas medianas.
