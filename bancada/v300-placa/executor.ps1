@@ -11,7 +11,6 @@ function Test-Jogo {
  }
  return $false
 }
-# inteira, inclusive se este pwsh morrer (KILL_ON_JOB_CLOSE: só ele tem o handle)
 Add-Type @'
 using System;
 using System.ComponentModel;
@@ -44,7 +43,8 @@ function Invoke-Filho([string]$Exe,[string[]]$Lista,[DateTimeOffset]$Limite,[str
  $job=[ArcFila]::Criar(); $amostras=[Collections.Generic.List[object]]::new()
  $o=[IO.File]::Open("$Registro.out.log",'Append','Write','Read'); $e=[IO.File]::Open("$Registro.err.log",'Append','Write','Read')
  try {
-  $f=[Diagnostics.Process]::Start($i); [ArcFila]::Por($job,$f.Handle)
+  $f=[Diagnostics.Process]::Start($i)
+  try {[ArcFila]::Por($job,$f.Handle)} catch {if(-not $f.HasExited){$f.Kill($true); $f.WaitForExit()}; throw}
   $to=$f.StandardOutput.BaseStream.CopyToAsync($o); $te=$f.StandardError.BaseStream.CopyToAsync($e); $codigo=$null
   do {
    $amostras.Add(@([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())+[ArcFila]::Cpu($job))

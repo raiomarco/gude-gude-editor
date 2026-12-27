@@ -2,7 +2,7 @@
 param(
  [Parameter(Mandatory)][ValidateSet('placa','ensaio')][string]$Lote,
  [Parameter(Mandatory)][ValidatePattern('^[a-zA-Z0-9_.:-]+$')][string]$Thread,
- [Parameter(Mandatory)][string]$Ate,
+ [Parameter(Mandatory)][ValidatePattern('^[0-9]{2}:[0-9]{2}$')][string]$Ate,
  [switch]$Iniciar
 )
 $ErrorActionPreference='Stop'
