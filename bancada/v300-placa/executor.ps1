@@ -25,6 +25,8 @@ public static class ArcFila {
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool QueryInformationJobObject(IntPtr h,int k,out Conta c,uint s,IntPtr r);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool AssignProcessToJobObject(IntPtr h,IntPtr p);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool TerminateJobObject(IntPtr h,uint c);
+ [DllImport("kernel32.dll",SetLastError=true)] static extern bool IsProcessInJob(IntPtr p,IntPtr h,out bool dentro);
+ public static bool Nosso(IntPtr h,IntPtr p){ return IsProcessInJob(p,h,out var dentro) && dentro; }
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool CloseHandle(IntPtr h);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool GetSystemTimes(out long idle,out long kernel,out long user);
  public static IntPtr Criar(){ var h=CreateJobObject(IntPtr.Zero,null); if(h==IntPtr.Zero) throw new Win32Exception(); var i=new Extended(); i.basic.Flags=0x2028; i.basic.Priority=0x4000; i.basic.Active=3; if(!SetInformationJobObject(h,9,ref i,(uint)Marshal.SizeOf<Extended>())) throw new Win32Exception(); return h; }
@@ -35,6 +37,20 @@ public static class ArcFila {
  public static void Encerrar(IntPtr h){ TerminateJobObject(h,1); CloseHandle(h); }
 }
 '@
+# O Chrome instalado no Windows abre o Crashpad mesmo com --disable-crashpad-for-testing.
+# Antes de criar a página, liberar a vaga ocupada pelo auxiliar só deste Chrome.
+function Clear-Auxiliar([intptr]$Job,[int]$Navegador){
+ $chrome=Get-Process -Id $Navegador
+ if($chrome.Name -ne 'chrome' -or -not [ArcFila]::Nosso($Job,$chrome.Handle)){throw 'Chrome fora do job'}
+ foreach($x in Get-CimInstance Win32_Process -Filter "ParentProcessId=$Navegador AND Name='chrome.exe'"){
+  if($x.CommandLine -notmatch '(?:^|\s)--type=crashpad-handler(?:\s|$)'){continue}
+  $aux=Get-Process -Id $x.ProcessId -ErrorAction SilentlyContinue
+  if($aux -and [ArcFila]::Nosso($Job,$aux.Handle)){
+   $aux.Kill(); $aux.WaitForExit()
+   Write-Linha "Crashpad do Chrome $Navegador encerrado, PID $($aux.Id)"
+  }
+ }
+}
 # Roda um filho até acabar ou até o limite; devolve código (-1 = cortado pelo limite) e as amostras de CPU, a cada 250 ms
 function Invoke-Filho([string]$Exe,[string[]]$Lista,[DateTimeOffset]$Limite,[string]$Registro){
  $i=[Diagnostics.ProcessStartInfo]::new((Get-Command $Exe).Source); $i.UseShellExecute=$false; $i.CreateNoWindow=$true; $i.WorkingDirectory=$raiz
@@ -43,6 +59,8 @@ function Invoke-Filho([string]$Exe,[string[]]$Lista,[DateTimeOffset]$Limite,[str
  $job=[ArcFila]::Criar(); $amostras=[Collections.Generic.List[object]]::new()
  $o=[IO.File]::Open("$Registro.out.log",'Append','Write','Read'); $e=[IO.File]::Open("$Registro.err.log",'Append','Write','Read')
  try {
+  $sinal=$Lista[-1]+'.pid'
+  if(Test-Path $sinal){Remove-Item -LiteralPath $sinal}
   $f=[Diagnostics.Process]::Start($i)
   try {[ArcFila]::Por($job,$f.Handle)} catch {if(-not $f.HasExited){$f.Kill($true); $f.WaitForExit()}; throw}
   $to=$f.StandardOutput.BaseStream.CopyToAsync($o); $te=$f.StandardError.BaseStream.CopyToAsync($e); $codigo=$null
@@ -50,6 +68,10 @@ function Invoke-Filho([string]$Exe,[string[]]$Lista,[DateTimeOffset]$Limite,[str
    $amostras.Add(@([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())+[ArcFila]::Cpu($job))
    if([DateTimeOffset]::Now -ge $Limite){$codigo=-1;break}
    if(Test-Jogo){$codigo=-3;break}   # (jogo aberto: sai da frente na hora)
+   if(Test-Path -LiteralPath $sinal){
+    Clear-Auxiliar $job ([int][IO.File]::ReadAllText($sinal))
+    Remove-Item -LiteralPath $sinal
+   }
   } while(-not $f.WaitForExit(250))
   $amostras.Add(@([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())+[ArcFila]::Cpu($job))
   if($null -eq $codigo){

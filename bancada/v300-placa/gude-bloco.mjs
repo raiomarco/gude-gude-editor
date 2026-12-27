@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { existsSync, renameSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname } from "node:path";
 import { pathToFileURL } from "node:url";
+import { setTimeout as pausa } from "node:timers/promises";
 import { once } from "node:events";
 import { acervo, plano, versoes } from "./lotes.mjs";
 import { editor, externo, medir } from "./gude-pagina.mjs";
@@ -49,7 +50,18 @@ try {
   }
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
   const gpu = await placa(), tomadas = [];
-  if (lote === "ensaio") console.log(gpu, (await sessao.send("SystemInfo.getProcessInfo")).processInfo.map(p => p.type));
+  const { processInfo } = await sessao.send("SystemInfo.getProcessInfo");
+  const pid = processInfo.find(p => p.type === "browser").id;
+  assert(Number.isInteger(pid) && pid > 0);
+  const sinal = destino + ".pid";
+  writeFileSync(sinal + ".tmp", String(pid));
+  renameSync(sinal + ".tmp", sinal);
+  const limite = Date.now() + 5000;
+  while (existsSync(sinal)) {
+    assert(Date.now() < limite, "Executor não confirmou o PID do Chrome");
+    await pausa(25);
+  }
+  if (lote === "ensaio") console.log(gpu, processInfo.map(p => p.type));
   for (const lado of ["base", pr, pr, "base"]) {
     const pagina = await ctx.newPage(), erros = [];
     if (lote === "ensaio") console.log("Página", lado, (await sessao.send("SystemInfo.getProcessInfo")).processInfo.map(p => p.type));
