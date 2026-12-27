@@ -2846,6 +2846,9 @@ function prepararEstiloDasOpcoes() {
   #ed-opcoes-lado .ed-opcao-botao:hover, #ed-opcoes-lado .ed-opcao-botao.aberto { background: #4c1d95; }
   #ed-opcoes-lado .ed-opcao-slider { position: absolute; left: 50%; bottom: 42px; transform: translateX(-50%); width: 220px; padding: 5px 8px 4px; z-index: 7; }
   #ed-opcoes-lado.abaixo .ed-opcao-slider { bottom: auto; top: 42px; }
+  #ed-opcoes-lado.lado-dir .ed-opcao-lado, #ed-opcoes-lado.lado-esq .ed-opcao-lado { position: static; }
+  #ed-opcoes-lado.lado-dir .ed-opcao-slider { bottom: 0; top: auto; left: calc(100% + 8px); transform: none; }
+  #ed-opcoes-lado.lado-esq .ed-opcao-slider { bottom: 0; top: auto; left: auto; right: calc(100% + 8px); transform: none; }
   #ed-opcoes-lado .ed-opcao-slider .ed-parametro { margin: 0; gap: 2px; }   /* (rente ao nome e ao slider: pedido do usuário) */
   #ed-opcoes-lado .ed-opcao-slider .ed-parametro input[type=range] { margin: 2px 0 0; }
   #ed-dica { position: absolute; z-index: 9; pointer-events: none; background: rgba(20, 18, 34, 0.96); color: #ede9fe; border: 1px solid rgba(196, 181, 253, 0.6);
@@ -2893,14 +2896,21 @@ function posicionarOpcoesAoLado() {
   // girar, espelhar ou mudar pelas alças põe no lugar novo (ancoraDasOpcoes = null).
   const caixa = $("ed-construcao").getBoundingClientRect(), r = tela.getBoundingClientRect(), c = ancoraDe(id).caixa;
   const [ax, ay] = paraTela(c.x1, c.y1), [bx] = paraTela(c.x2, c.y2), a = areaLivre();
+  const fer = $("ed-ferramentas"), fr = fer && !fer.hidden && fer.getClientRects().length ? fer.getBoundingClientRect() : null;
+  const teto = fr ? Math.min(a.y2, fr.top - r.top - 6) : a.y2;
   const w = col.offsetWidth || 40, h = 34;
   // (MAIS PERTO, 01/12, pedido do usuário: "muito longe"): logo acima da caixa
   // (CENTRALIZADA como os botões de baixo — pedido do usuário, 01/12; a bolinha
   // de girar fica logo acima dela, a 70 px da peça)
   const meio = (ax + bx) / 2;
   const x = Math.max(a.x1, Math.min(a.x2 - w, meio - w / 2));
-  const y = Math.max(a.y1, Math.min(a.y2 - h, ay - 10 - h));
-  col.classList.toggle("abaixo", y - 90 < a.y1);   // (sem espaço em cima: a barra abre para baixo)
+  const y = Math.max(a.y1, Math.min(Math.max(a.y1, teto - h), ay - 10 - h));
+  const cabeAcima = y - 90 >= a.y1, cabeAbaixo = y + 42 + 64 <= teto;
+  const ladoDir = !cabeAcima && !cabeAbaixo && x + w + 228 <= a.x2;
+  const ladoEsq = !cabeAcima && !cabeAbaixo && !ladoDir && x - 228 >= a.x1;
+  col.classList.toggle("abaixo", !cabeAcima && !ladoDir && !ladoEsq);   // (sem espaço em cima: abre para baixo, ou ao lado se cobrir as ferramentas)
+  col.classList.toggle("lado-dir", ladoDir);
+  col.classList.toggle("lado-esq", ladoEsq);
   col.style.left = `${x + r.left - caixa.left}px`; col.style.top = `${y + r.top - caixa.top}px`;
 }
 // O NOME do símbolo embaixo do mouse: os botões ao lado (data-dica) e os
