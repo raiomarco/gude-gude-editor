@@ -657,7 +657,7 @@ function reanalisar() {
   // Os avisos do editor continuam sendo refeitos aqui.
   const chave = chaveDaMontagem(rascunho);
   const reaproveitou = chave !== null && montagemCompleta?.chave === chave;
-  if (!reaproveitou) montagemCompleta = { chave, analise: montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO }) };
+  if (!reaproveitou) montagemCompleta = { chave, analise: montarPista(rascunho, { quantas: 1000, campo: TAMANHO_DO_CAMPO, anterior: montagemCompleta?.analise }) };
   const montada = montagemCompleta.analise;
   // (a lista na pista lida e no Testar é a original, sem os avisos do editor)
   analise = { ...montada, avisos: [...montada.avisos] };

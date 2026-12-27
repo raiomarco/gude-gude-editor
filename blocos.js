@@ -855,7 +855,7 @@ export const emSequencia = (blocos) => blocos.length > 0 && blocos.every((b) => 
 // ao soltar, ele monta de novo completo. Física, 3D e corrida: sempre completo.
 // campo: o tamanho máximo da pista (px; o editor e a leitura dos códigos usam
 // TAMANHO_DO_CAMPO — 02/12, pedido do usuário). Sem ele (as oficiais), não confere.
-export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true } = {}) {
+export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0, encontros = true, anterior = null } = {}) {
   const erros = [], avisos = [];
   let blocos = Array.isArray(definicao && definicao.blocos) ? definicao.blocos.filter((b) => b && typeof b === "object") : [];
   for (const b of blocos) if (!BLOCOS[b.tipo]) erros.push({ texto: `Bloco desconhecido: ${b.tipo}.`, bloco: b.id });
@@ -1080,8 +1080,8 @@ export function montarPista(definicao, { quantas = 1000, lados = true, campo = 0
     const livre = (l) => { const w = f.largura / 2 - 12; let k = 0; while (k < 24 && chao(l * (w + k))) k += 4; return k; };
     if (livre(1) < 24 && livre(-1) < 24) avisos.push({ texto: "Freio lento na largura toda: pode formar fila.", bloco: f.bloco });
   }
-  pista.ladoDasParedes = lados ? ladosDasParedes(pista.paredes, pista.blocoDaParede, chaoDosBlocos) : null;
-  return { ok: erros.length === 0, pista, erros, avisos, ligacoes, cruzados: pista.cruzados || new Set() };
+  pista.ladoDasParedes = lados ? ladosDasParedes(pista.paredes, pista.blocoDaParede, chaoDosBlocos, anterior) : null;
+  return { ok: erros.length === 0, pista, chaoDosBlocos, erros, avisos, ligacoes, cruzados: pista.cruzados || new Set() };
 }
 // ENCONTRO DE PISTAS (02/12, pedido do usuário: "quando uma pista entra
 // dentro da outra [...] somem as paredes que entraram uma nas outras mesmo,
@@ -1261,7 +1261,69 @@ function dentroDaFaixa(x, y, { c, altura, faixas, finita }) {
   return d;
 }
 const CELULA_DOS_LADOS = 64;
-function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
+function mesmosValores(a, b) {
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (Array.isArray(a[i]) || Array.isArray(b[i])) {
+      if (!mesmosValores(a[i], b[i])) return false;
+    } else if (!Object.is(a[i], b[i])) return false;
+  }
+  return true;
+}
+function ladosReaproveitados(paredes, blocoDaParede, chaoDosBlocos, anterior) {
+  if (!anterior || !anterior.pista || !anterior.pista.ladoDasParedes || !anterior.chaoDosBlocos) return null;
+  const antes = anterior.pista, chaoAntes = anterior.chaoDosBlocos;
+  if (antes.ladoDasParedes.length !== antes.paredes.length) return null;
+  const agora = new Map(), eram = new Map();
+  for (let i = 0; i < blocoDaParede.length; i++) {
+    const id = blocoDaParede[i];
+    if (!agora.has(id)) agora.set(id, []);
+    agora.get(id).push(i);
+  }
+  for (let i = 0; i < antes.blocoDaParede.length; i++) {
+    const id = antes.blocoDaParede[i];
+    if (!eram.has(id)) eram.set(id, []);
+    eram.get(id).push(i);
+  }
+  const prontos = new Array(paredes.length);
+  const mudadas = [];
+  for (const id of new Set([...agora.keys(), ...eram.keys()])) {
+    const l = agora.get(id) || [], a = eram.get(id) || [];
+    const chao = chaoDosBlocos.get(id), chaoA = chaoAntes.get(id);
+    const minhas = l.map((i) => paredes[i]), delas = a.map((i) => antes.paredes[i]);
+    const iguais = !!(chao && chaoA && mesmosValores(minhas, delas) && mesmosValores(chao.pisos, chaoA.pisos) && mesmosValores(chao.miolos, chaoA.miolos));
+    if (iguais) {
+      for (let k = 0; k < l.length; k++) prontos[l[k]] = antes.ladoDasParedes[a[k]];
+    } else {
+      for (const w of minhas) mudadas.push(w);
+      for (const w of delas) mudadas.push(w);
+    }
+  }
+  const perto = CABE_UMA_BOLINHA, celulas = new Set();
+  for (const [x1, y1, x2, y2] of mudadas) {
+    for (let cx = Math.floor((Math.min(x1, x2) - perto) / CELULA_DOS_LADOS); cx <= Math.floor((Math.max(x1, x2) + perto) / CELULA_DOS_LADOS); cx++)
+      for (let cy = Math.floor((Math.min(y1, y2) - perto) / CELULA_DOS_LADOS); cy <= Math.floor((Math.max(y1, y2) + perto) / CELULA_DOS_LADOS); cy++)
+        celulas.add(cx * 100003 + cy);
+  }
+  let faltam = 0;
+  for (let i = 0; i < paredes.length; i++) {
+    if (prontos[i] !== undefined) {
+      const [x1, y1, x2, y2] = paredes[i], dx = x2 - x1, dy = y2 - y1, n = Math.hypot(dx, dy);
+      if (n < 1e-6) prontos[i] = undefined;
+      else {
+        const nx = -dy / n, ny = dx / n, mx = (x1 + x2) / 2, my = (y1 + y2) / 2, k = CABE_UMA_BOLINHA + 1;
+        const ce = Math.floor((mx + nx * k) / CELULA_DOS_LADOS) * 100003 + Math.floor((my + ny * k) / CELULA_DOS_LADOS);
+        const cd = Math.floor((mx - nx * k) / CELULA_DOS_LADOS) * 100003 + Math.floor((my - ny * k) / CELULA_DOS_LADOS);
+        if (celulas.has(ce) || celulas.has(cd)) prontos[i] = undefined;
+      }
+    }
+    if (prontos[i] === undefined) faltam++;
+  }
+  if (faltam * 2 > paredes.length) return null;
+  return prontos;
+}
+function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos, anterior) {
+  const prontos = ladosReaproveitados(paredes, blocoDaParede, chaoDosBlocos, anterior);
   // (uma grade das paredes, para olhar só as perto)
   const grade = new Map(), chave = (cx, cy) => cx * 100003 + cy;
   paredes.forEach(([x1, y1, x2, y2], i) => {
@@ -1293,6 +1355,7 @@ function ladosDasParedes(paredes, blocoDaParede, chaoDosBlocos) {
     return true;
   };
   return paredes.map((w, i) => {
+    if (prontos && prontos[i] !== undefined) return prontos[i];
     const chao = chaoDosBlocos.get(blocoDaParede[i]);
     if (!chao) return 0;
     const [x1, y1, x2, y2] = w, dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
