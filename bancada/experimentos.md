@@ -109,6 +109,8 @@ Regra do Marco (04/12/2026): protótipo rápido antes do desenho final; ao menos
 
 ## Fila (puxar daqui quando não houver frente em voo)
 
+**Desde 27/12/2026, a fila é o Linear, projeto «GUDE GUDE». A lista abaixo é histórico.**
+
 Ordem sugerida; quem puxar marca «em voo» e depois move para a tabela acima com o resultado.
 
 1. (encerrado: com janela o zoom da v2.7 já é leve) Pirâmide de zoom.
