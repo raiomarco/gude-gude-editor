@@ -118,3 +118,56 @@ export async function teclas(page,def){
   }
   return r;
 }
+
+// F149. Depois do primeiro toque, 500 ms de espera e 60 repetições em 2 s.
+// O timestamp do keyup é o do envio, mesmo que a página o trate mais tarde.
+export async function teclas30(page,def){
+  const cdp=await page.context().newCDPSession(page);
+  const inicial=await page.evaluate(async d=>{
+    ed.abrirDefinicao(d);
+    document.getElementById("ed-atalhos").hidden=true;
+    const id=ed.selecionar();
+    const posicao=()=>ed.blocos.find(b=>b.id===id).x;
+    window.fila={posicao};
+    window.addEventListener("keyup",e=>fila.solta=e.timeStamp,true);
+    window.addEventListener("keydown",e=>{if(e.isTrusted&&e.repeat)fila.total++},true);
+    const observar=()=>{
+      const x=posicao();
+      if(fila.x!==x){fila.x=x;fila.mudou=performance.now()}
+      requestAnimationFrame(observar);
+    };
+    requestAnimationFrame(observar);
+    await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);
+    return posicao();
+  },def);
+  const r={};
+  for(const [nome,key] of [["seta","ArrowRight"],["desfazer","z"],["refazer","y"]]){
+    await page.evaluate(()=>{fila.total=0;fila.mudou=0;fila.solta=null});
+    const envios=[],pendentes=[];
+    const mandar=(type,autoRepeat=false)=>{
+      const vk=key==="ArrowRight"?39:key.toUpperCase().charCodeAt(0);
+      envios.push(performance.now());
+      pendentes.push(cdp.send("Input.dispatchKeyEvent",{type,key,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk,
+        code:key.length===1?"Key"+key.toUpperCase():key,modifiers:key.length===1?2:0,autoRepeat}));
+    };
+    const inicio=performance.now();
+    mandar("rawKeyDown");
+    for(let i=0;i<60;i++){
+      await esperar(Math.max(0,inicio+500+i*1000/30-performance.now()));
+      mandar("rawKeyDown",true);
+    }
+    await esperar(Math.max(0,inicio+2500-performance.now()));
+    mandar("keyUp");
+    await Promise.all(pendentes);
+    const f=await page.evaluate(async()=>{
+      await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);
+      return {x:fila.x,total:fila.total,solta:fila.solta,mudou:fila.mudou};
+    });
+    assert.equal(f.total,60);assert(f.solta>0&&f.mudou>0);
+    assert(Math.abs(f.x-inicial-(nome==="desfazer"?0:610))<1e-5,JSON.stringify({nome,f,inicial}));
+    const vaos=envios.slice(2,-1).map((t,i)=>t-envios[i+1]).sort((a,b)=>a-b);
+    r[nome]=Math.max(0,f.mudou-f.solta);
+    r["intervalo95_"+nome]=vaos[Math.floor(.95*vaos.length)];
+  }
+  return r;
+}
