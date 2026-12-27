@@ -1,0 +1,656 @@
+{
+  "data_brt": "2026-12-27 04:01:38",
+  "fontes": {
+    "a203_ref": "311adf2450a8f17d7f59fb4431e0e434a929eba1",
+    "pr_checkpoint": "d3aa3dfe60200629ddda97fa826b5dead70a26d8",
+    "pr_limite": "5760c51859cbb76acef86fb9716982b37c2585e0",
+    "texto_checkpoint": "/home/raiomarco/liderancas/gude/corpos-pr/v300/checkpoint.md",
+    "texto_limite": "/home/raiomarco/liderancas/gude/corpos-pr/v300/limite-par.md"
+  },
+  "node": {
+    "total_linhas": 112,
+    "load1_min": 8.44,
+    "load1_max": 9.45,
+    "pistas": {
+      "cima1": {
+        "n_amostras": [
+          14,
+          14
+        ],
+        "lugares_antes_v297": 417,
+        "lugares_v300": [
+          500
+        ],
+        "mediana_pura_ms": 36.353451333333325,
+        "mediana_cand_ms": 12.700010500000001,
+        "mediana_pura_round_ms": 36,
+        "mediana_cand_round_ms": 13,
+        "mediana_pura_s_2d": "0.04",
+        "mediana_cand_s_2d": "0.01",
+        "media_pura_ms": 36.6227076190476,
+        "media_cand_ms": 13.962898261904764,
+        "min_max_pura_ms": [
+          30.740036333333325,
+          41.31159233333335
+        ],
+        "min_max_cand_ms": [
+          11.146400000000009,
+          20.24680433333333
+        ],
+        "delta_pct_mediana": -65.07,
+        "blocos_ganho": "7/7",
+        "blocos_piora": 0
+      },
+      "cima3": {
+        "n_amostras": [
+          14,
+          14
+        ],
+        "lugares_antes_v297": 383,
+        "lugares_v300": [
+          500
+        ],
+        "mediana_pura_ms": 56.73644749999994,
+        "mediana_cand_ms": 10.977898499999961,
+        "mediana_pura_round_ms": 57,
+        "mediana_cand_round_ms": 11,
+        "mediana_pura_s_2d": "0.06",
+        "mediana_cand_s_2d": "0.01",
+        "media_pura_ms": 60.4654530952381,
+        "media_cand_ms": 11.71868209523807,
+        "min_max_pura_ms": [
+          46.31854099999995,
+          82.14040633333327
+        ],
+        "min_max_cand_ms": [
+          8.23002866666684,
+          20.575445666666685
+        ],
+        "delta_pct_mediana": -80.65,
+        "blocos_ganho": "7/7",
+        "blocos_piora": 0
+      },
+      "cima4": {
+        "n_amostras": [
+          14,
+          14
+        ],
+        "lugares_antes_v297": 412,
+        "lugares_v300": [
+          500
+        ],
+        "mediana_pura_ms": 943.1562020000001,
+        "mediana_cand_ms": 76.34368549999999,
+        "mediana_pura_round_ms": 943,
+        "mediana_cand_round_ms": 76,
+        "mediana_pura_s_2d": "0.94",
+        "mediana_cand_s_2d": "0.08",
+        "media_pura_ms": 934.1785589285713,
+        "media_cand_ms": 79.13887157142828,
+        "min_max_pura_ms": [
+          745.544586,
+          1078.8396919999996
+        ],
+        "min_max_cand_ms": [
+          65.75772200000029,
+          102.35103999999956
+        ],
+        "delta_pct_mediana": -91.91,
+        "blocos_ganho": "7/7",
+        "blocos_piora": 0
+      },
+      "tudo-caro": {
+        "n_amostras": [
+          14,
+          14
+        ],
+        "lugares_antes_v297": 320,
+        "lugares_v300": [
+          500
+        ],
+        "mediana_pura_ms": 1211.7566190000016,
+        "mediana_cand_ms": 97.79697599999963,
+        "mediana_pura_round_ms": 1212,
+        "mediana_cand_round_ms": 98,
+        "mediana_pura_s_2d": "1.21",
+        "mediana_cand_s_2d": "0.10",
+        "media_pura_ms": 1307.9051633571432,
+        "media_cand_ms": 103.16533978571377,
+        "min_max_pura_ms": [
+          1061.4084900000016,
+          1905.8043929999985
+        ],
+        "min_max_cand_ms": [
+          79.02604099999735,
+          144.1069000000025
+        ],
+        "delta_pct_mediana": -91.93,
+        "blocos_ganho": "7/7",
+        "blocos_piora": 0
+      }
+    }
+  },
+  "chromium": {
+    "total_linhas": 112,
+    "load1_min": 4.74,
+    "load1_max": 8.56,
+    "pistas": {
+      "cima1": {
+        "n_amostras": [
+          14,
+          14
+        ],
+        "lugares_antes_v297": null,
+        "lugares_v300": [
+          500
+        ],
+        "mediana_pura_ms": 56.69999998807907,
+        "mediana_cand_ms": 38.25,
+        "mediana_pura_round_ms": 57,
+        "mediana_cand_round_ms": 38,
+        "mediana_pura_s_2d": "0.06",
+        "mediana_cand_s_2d": "0.04",
+        "media_pura_ms": 58.69285714626312,
+        "media_cand_ms": 37.42857141154153,
+        "min_max_pura_ms": [
+          45.700000047683716,
+          74.79999995231628
+        ],
+        "min_max_cand_ms": [
+          29.09999990463257,
+          44.699999928474426
+        ],
+        "delta_pct_mediana": -32.54,
+        "blocos_ganho": "7/7",
+        "blocos_piora": 0
+      },
+      "cima3": {
+        "n_amostras": [
+          14,
+          14
+        ],
+        "lugares_antes_v297": null,
+        "lugares_v300": [
+          500
+        ],
+        "mediana_pura_ms": 90.99999994039536,
+        "mediana_cand_ms": 50.19999998807907,
+        "mediana_pura_round_ms": 91,
+        "mediana_cand_round_ms": 50,
+        "mediana_pura_s_2d": "0.09",
+        "mediana_cand_s_2d": "0.05",
+        "media_pura_ms": 91.77142854247775,
+        "media_cand_ms": 50.078571430274415,
+        "min_max_pura_ms": [
+          79.20000004768372,
+          125.29999995231628
+        ],
+        "min_max_cand_ms": [
+          40.800000071525574,
+          57.299999952316284
+        ],
+        "delta_pct_mediana": -44.84,
+        "blocos_ganho": "7/7",
+        "blocos_piora": 0
+      },
+      "cima4": {
+        "n_amostras": [
+          14,
+          14
+        ],
+        "lugares_antes_v297": null,
+        "lugares_v300": [
+          500
+        ],
+        "mediana_pura_ms": 1844.949999988079,
+        "mediana_cand_ms": 1187.550000011921,
+        "mediana_pura_round_ms": 1845,
+        "mediana_cand_round_ms": 1188,
+        "mediana_pura_s_2d": "1.84",
+        "mediana_cand_s_2d": "1.19",
+        "media_pura_ms": 1927.792857136045,
+        "media_cand_ms": 1191.7428571326393,
+        "min_max_pura_ms": [
+          1483,
+          3387.7000000476837
+        ],
+        "min_max_cand_ms": [
+          1081.6999999284744,
+          1341.8000000715256
+        ],
+        "delta_pct_mediana": -35.63,
+        "blocos_ganho": "7/7",
+        "blocos_piora": 0
+      },
+      "tudo-caro": {
+        "n_amostras": [
+          14,
+          14
+        ],
+        "lugares_antes_v297": null,
+        "lugares_v300": [
+          500
+        ],
+        "mediana_pura_ms": 1954.9000000357628,
+        "mediana_cand_ms": 1052.8499999642372,
+        "mediana_pura_round_ms": 1955,
+        "mediana_cand_round_ms": 1053,
+        "mediana_pura_s_2d": "1.95",
+        "mediana_cand_s_2d": "1.05",
+        "media_pura_ms": 1973.299999994891,
+        "media_cand_ms": 1029.650000001703,
+        "min_max_pura_ms": [
+          1762.1000000238419,
+          2263.5999999046326
+        ],
+        "min_max_cand_ms": [
+          889.3000000715256,
+          1169.7999999523163
+        ],
+        "delta_pct_mediana": -46.14,
+        "blocos_ganho": "7/7",
+        "blocos_piora": 0
+      }
+    }
+  },
+  "lugares": {
+    "total_pontos": 1059,
+    "total_pistas_incluindo_sintetica": 38,
+    "pistas": [
+      "apocalipse",
+      "arena-fixa",
+      "arena-quebra",
+      "arena-quique-zero",
+      "arena-tamanho",
+      "arena-turbo",
+      "botao-e-porta",
+      "bumper-e-caixa",
+      "bumper-espelho",
+      "bumper-lado",
+      "canhoes-16",
+      "canhoes-198",
+      "canhoes-4",
+      "canhoes-8",
+      "canhoes-cruzados",
+      "ccd-rapidas",
+      "cima1",
+      "cima2",
+      "cima3",
+      "cima4",
+      "diagonal",
+      "diagonal-200",
+      "diagonal-602",
+      "freio-barreira-queda",
+      "freio-e-barreira",
+      "funil-com-pinos",
+      "funis",
+      "leitura-copia",
+      "leitura-portal",
+      "longa",
+      "parede-em-pedacos",
+      "pecas-v25",
+      "poligono-grande",
+      "portal-e-encontro",
+      "portal-legado",
+      "portal-s",
+      "roletas",
+      "tudo-caro"
+    ],
+    "total_comparacoes_ponto_x_quantas": 4236,
+    "total_lugares_comparados": 1428018,
+    "pontos_com_coord_negativa": 507,
+    "min_por_pedido": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_por_pedido": [
+      1,
+      30,
+      500,
+      1000
+    ],
+    "pedido_quantas_no_script": "[1,30,500,1000]"
+  },
+  "fisica": {
+    "linhas_igual": 13,
+    "linhas_diferente": 0,
+    "controles_acusou": 4,
+    "texto": [
+      "IGUAL     cima1/200/30s (Object.is em 30 pontos)",
+      "IGUAL     cima4/200/30s (Object.is em 30 pontos)",
+      "IGUAL     cima4/500/15s@final (Object.is em 15 pontos)",
+      "IGUAL     portal-e-encontro/200/25s (Object.is em 50 pontos)",
+      "IGUAL     apocalipse/200/8s (Object.is em 16 pontos)",
+      "IGUAL     bumper-e-caixa/100/25s (Object.is em 50 pontos)",
+      "IGUAL     botao-e-porta/30/20s (Object.is em 40 pontos)",
+      "IGUAL     roletas/200/20s (Object.is em 20 pontos)",
+      "IGUAL     tudo-caro/200/20s (Object.is em 20 pontos)",
+      "IGUAL     freio-e-barreira/200/25s (Object.is em 50 pontos)",
+      "IGUAL     freio-e-barreira/500/20s@final (Object.is em 20 pontos)",
+      "IGUAL     freio-barreira-queda/200/25s (Object.is em 50 pontos)",
+      "IGUAL     freio-e-barreira/200/queda (Object.is em 13 pontos)",
+      "CONTROLE  ctrl-atrito: ACUSOU (OK)",
+      "CONTROLE  ctrl-freio: ACUSOU (OK)",
+      "CONTROLE  ctrl-barreira: ACUSOU (OK)",
+      "CONTROLE  ctrl-checkpoint: ACUSOU (OK)",
+      "OK: 13/13 casos idênticos (Object.is) + 4/4 controles acusaram"
+    ]
+  },
+  "referencias": {
+    "linhas_igual": 64,
+    "linhas_diferente": 0
+  },
+  "pares": {
+    "total_linhas": 136,
+    "total_por_lado": 68,
+    "ordens": [
+      "BP",
+      "PB",
+      "AR",
+      "RA",
+      "AAR",
+      "ARA",
+      "RAA",
+      "BXP",
+      "AXR",
+      "BPRA",
+      "ABRP",
+      "B",
+      "A",
+      "P",
+      "R",
+      "AA",
+      "XX"
+    ],
+    "vagas": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "passaram_200_na_pura": 13,
+    "max_n_na_pura": 202,
+    "passaram_200_no_limite": 0,
+    "max_n_no_limite": 200,
+    "ordens_com_so_B_P": [
+      "BP",
+      "PB",
+      "BXP",
+      "B",
+      "P"
+    ],
+    "ordens_com_so_A_R": [
+      "AR",
+      "RA",
+      "AAR",
+      "ARA",
+      "RAA",
+      "AXR",
+      "A",
+      "R",
+      "AA"
+    ],
+    "ordens_mistas_ou_neutras": [
+      "BPRA",
+      "ABRP",
+      "XX"
+    ],
+    "diferencas_quando_cabia": 0,
+    "casos_que_passaram_na_pura": [
+      {
+        "ordem": "BP",
+        "vagas": 1,
+        "n": 201
+      },
+      {
+        "ordem": "AR",
+        "vagas": 1,
+        "n": 201
+      },
+      {
+        "ordem": "AAR",
+        "vagas": 1,
+        "n": 201
+      },
+      {
+        "ordem": "AAR",
+        "vagas": 2,
+        "n": 201
+      },
+      {
+        "ordem": "ARA",
+        "vagas": 1,
+        "n": 201
+      },
+      {
+        "ordem": "BXP",
+        "vagas": 1,
+        "n": 201
+      },
+      {
+        "ordem": "BXP",
+        "vagas": 2,
+        "n": 201
+      },
+      {
+        "ordem": "AXR",
+        "vagas": 1,
+        "n": 201
+      },
+      {
+        "ordem": "AXR",
+        "vagas": 2,
+        "n": 201
+      },
+      {
+        "ordem": "BPRA",
+        "vagas": 1,
+        "n": 201
+      },
+      {
+        "ordem": "ABRP",
+        "vagas": 1,
+        "n": 201
+      },
+      {
+        "ordem": "ABRP",
+        "vagas": 2,
+        "n": 202
+      },
+      {
+        "ordem": "ABRP",
+        "vagas": 3,
+        "n": 201
+      }
+    ]
+  },
+  "limite": {
+    "total_gestos": 7,
+    "resumo": [
+      {
+        "lado": "pura",
+        "valida": false,
+        "n_inicial": 197,
+        "antes_n": 199,
+        "depois_n": 201,
+        "erro_nomes": null,
+        "letras": null,
+        "desfez": 199,
+        "reabriu": null
+      },
+      {
+        "lado": "pura",
+        "valida": true,
+        "n_inicial": 197,
+        "antes_n": 199,
+        "depois_n": 201,
+        "erro_nomes": "No máximo 200 blocos.",
+        "letras": 0,
+        "desfez": 199,
+        "reabriu": 199
+      },
+      {
+        "lado": "antiga",
+        "valida": false,
+        "n_inicial": 197,
+        "antes_n": 199,
+        "depois_n": 201,
+        "erro_nomes": null,
+        "letras": null,
+        "desfez": 199,
+        "reabriu": null
+      },
+      {
+        "lado": "antiga",
+        "valida": true,
+        "n_inicial": 197,
+        "antes_n": 199,
+        "depois_n": 201,
+        "erro_nomes": "No máximo 200 blocos.",
+        "letras": 0,
+        "desfez": 199,
+        "reabriu": 199
+      },
+      {
+        "lado": "limite",
+        "valida": false,
+        "n_inicial": 197,
+        "antes_n": 199,
+        "depois_n": 199,
+        "erro_nomes": null,
+        "letras": null,
+        "desfez": 197,
+        "reabriu": null
+      },
+      {
+        "lado": "limite",
+        "valida": true,
+        "n_inicial": 197,
+        "antes_n": 199,
+        "depois_n": 199,
+        "erro_nomes": "",
+        "letras": 238,
+        "desfez": null,
+        "reabriu": 199
+      },
+      {
+        "lado": "limite",
+        "valida": true,
+        "n_inicial": 196,
+        "antes_n": 198,
+        "depois_n": 200,
+        "erro_nomes": "",
+        "letras": 250,
+        "desfez": null,
+        "reabriu": 200
+      }
+    ]
+  },
+  "diffs": {
+    "checkpoint_onda": {
+      "adicionadas": 18,
+      "removidas": 5,
+      "adicionadas_codigo_sem_comentario": 16,
+      "removidas_codigo_sem_comentario": 5,
+      "linhas_add": [
+        "+  // (a onda passa por milhares de pontos: só olha os obstáculos da célula,",
+        "+  // com a folga da bolinha e 1 px de sobra. A distância é a de sempre)",
+        "+  const obstaculos = pista.obstaculos || [];",
+        "+  const gradeDosObstaculos = montarGrade(obstaculos.map((poligono) => ({ poligono })), RAIO + 3);",
+        "+  const gradeDosRedondos = montarGrade(redondos.map(([x, y, r]) => ({ poligono: [[x - r, y - r], [x + r, y + r]] })), RAIO + 3);",
+        "+  const pertoDeRedondo = (x, y) => em(gradeDosRedondos, x, y).some((i) => {",
+        "+    const [a, b, r] = redondos[i];",
+        "+    return Math.hypot(a - x, b - y) < r + RAIO + 2;",
+        "+  });",
+        "+  const pertoDeObstaculo = (x, y) => em(gradeDosObstaculos, x, y).some((i) => {",
+        "+    const q = obstaculos[i];",
+        "+    return dentroDoPoligono(x, y, q) || q.some(([ax, ay], k) => distanciaAoSegmento(x, y, ax, ay, ...q[(k + 1) % q.length]) < RAIO + 2);",
+        "+  });",
+        "+  const livre = (x, y) => noChao(x, y) && zonaEm(x, y) !== \"roleta\" && !passouDaLinha(x, y) && longeDasParedes(x, y, folga)",
+        "+    && !pertoDeRedondo(x, y) && !pertoDeObstaculo(x, y)",
+        "+  const lugares = [], ocupados = new Map(), lado = Math.ceil(RAIO * 2.2);   // (basta olhar a casa e as 8 vizinhas)",
+        "+    const i = Math.floor(x / lado), j = Math.floor(y / lado);",
+        "+    const k = Math.floor(x / lado) * 65536 + Math.floor(y / lado);"
+      ],
+      "linhas_del": [
+        "-  const livre = (x, y) => noChao(x, y) && zonaEm(x, y) !== \"roleta\" && !passouDaLinha(x, y) && longeDasParedes(x, y, folga) && !redondos.some(([a, b, r]) => Math.hypot(a - x, b - y) < r + RAIO + 2)",
+        "-    && !(pista.obstaculos || []).some((q) => dentroDoPoligono(x, y, q) || q.some(([ax, ay], i) => distanciaAoSegmento(x, y, ax, ay, ...q[(i + 1) % q.length]) < RAIO + 2))",
+        "-  const lugares = [], ocupados = new Map();",
+        "-    const i = Math.floor(x / Q), j = Math.floor(y / Q);",
+        "-    const k = Math.floor(x / Q) * 65536 + Math.floor(y / Q);"
+      ]
+    },
+    "limite_par": {
+      "adicionadas": 3,
+      "removidas": 2,
+      "adicionadas_codigo_sem_comentario": 2,
+      "removidas_codigo_sem_comentario": 2,
+      "linhas_add": [
+        "+    // (reserva a vaga mesmo se o par foi copiado: a colagem pode parar antes dele)",
+        "+    const comPar = (ehAzul(b) && !canais.has(b.params.canal)) || (ehBotao(b) && !numerosDeBotao.has(b.params.numero));",
+        "+    if ((ehRosa(b) && canais.has(b.params.canal)) || (ehPorta(b) && numerosDeBotao.has(b.params.numero))) paresQueVem--;"
+      ],
+      "linhas_del": [
+        "-    const comPar = (ehAzul(b) && !canais.has(b.params.canal) && !copiados.some((x) => ehRosa(x) && x.params.canal === b.params.canal))",
+        "-      || (ehBotao(b) && !copiados.some((x) => ehPorta(x) && x.params.numero === b.params.numero));"
+      ]
+    }
+  },
+  "imagem": {
+    "sw_linhas": 12,
+    "sw_quadros": 36,
+    "rtx_linhas": 12,
+    "rtx_quadros": 36,
+    "controles_lugares": [
+      {
+        "erro": "sem folga do polígono",
+        "pt": [
+          1920,
+          0
+        ],
+        "acusou": true
+      },
+      {
+        "erro": "sem redondos",
+        "pt": [
+          2147,
+          0
+        ],
+        "acusou": true
+      },
+      {
+        "erro": "sem vizinhas",
+        "pt": [
+          1920,
+          0
+        ],
+        "acusou": true
+      },
+      {
+        "erro": "ordem inversa",
+        "pt": [
+          1920,
+          0
+        ],
+        "acusou": true
+      },
+      {
+        "erro": "deslocamento",
+        "pt": [
+          1920,
+          0
+        ],
+        "acusou": true
+      }
+    ],
+    "erros_limite": 4
+  },
+  "nomes_pistas_oficiais": {
+    "cima1": "Circuito Espacial",
+    "cima2": "Salões e Turbos",
+    "cima3": "Grande Prêmio",
+    "cima4": null
+  }
+}
