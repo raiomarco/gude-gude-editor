@@ -349,6 +349,7 @@ $("ed-setas").addEventListener("change", () => { prepararSetas(); });
 // bandeiras Início e Checkpoint 1–3 escolhem onde as bolinhas nascem.
 const MAXIMO_DE_CHECKPOINTS = 3;
 let arrasteDaBandeira = null;   // {sx, sy, qual} (na tela) enquanto ela é arrastada (qual: o índice; -1 = nova, do botão)
+let abortarBandeira = null;
 // (01/12, pedido do usuário: "aparecer a lixeira só se clicar na bandeira"):
 // clicar (sem arrastar) numa bandeira a escolhe e mostra a lixeira; clicar em
 // outro lugar tira a escolha
@@ -438,6 +439,7 @@ function comecarArrasteDaBandeira(e, qual = -1) {
   const mover = (ev) => { const r2 = tela.getBoundingClientRect(); arrasteDaBandeira = onde(ev.clientX - r2.left + ox, ev.clientY - r2.top + oy); };
   const soltar = (ev) => {
     window.removeEventListener("pointermove", mover); window.removeEventListener("pointerup", soltar); window.removeEventListener("pointercancel", soltar);
+    abortarBandeira = null;
     const r2 = tela.getBoundingClientRect(), fim = onde(ev.clientX - r2.left + ox, ev.clientY - r2.top + oy);
     arrasteDaBandeira = null;
     if (ev.type !== "pointerup") return;
@@ -450,6 +452,7 @@ function comecarArrasteDaBandeira(e, qual = -1) {
     else recado("Solte a bandeira em cima de uma peça da pista.", "aviso");
   };
   window.addEventListener("pointermove", mover); window.addEventListener("pointerup", soltar); window.addEventListener("pointercancel", soltar);
+  abortarBandeira = () => soltar({ type: "pointercancel", clientX: e.clientX, clientY: e.clientY });
 }
 $("ed-checkpoint").addEventListener("pointerdown", (e) => comecarArrasteDaBandeira(e, -1));
 function desenharCheckpoint() {
@@ -2531,6 +2534,7 @@ document.addEventListener("contextmenu", (e) => {
 
 // Arrastar da biblioteca: o bloco novo segue o mouse (com grade e ímã);
 // solto fora da área, não entra. Só clique: entra encaixado (ver adicionarComClique)
+let abortarBiblioteca = null;
 function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
   if (!podeMexer()) return;
   if (!cabemMais(pecaPar(tipo))) { avisarLimite(); return; }
@@ -2573,6 +2577,7 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
     window.removeEventListener("pointermove", mover);
     window.removeEventListener("pointerup", soltar);
     window.removeEventListener("pointercancel", soltar);
+    abortarBiblioteca = null;
     document.body.classList.remove("ed-soltando");
     // (pointercancel = o dedo rolou a barra das peças: não entra bloco)
     if (ev.type === "pointercancel") { if (novo) { rascunho.blocos = rascunho.blocos.filter((b) => b !== novo); marcados.clear(); reanalisar(); mostrarPainel(); } return; }
@@ -2584,6 +2589,7 @@ function comecarArrasteDaBiblioteca(tipo, e, extra = {}) {
   window.addEventListener("pointermove", mover);
   window.addEventListener("pointerup", soltar);
   window.addEventListener("pointercancel", soltar);
+  abortarBiblioteca = () => soltar({ type: "pointercancel" });
 }
 // (onde a barra de cima termina: no celular ela tem 2 ou 3 linhas, e a lista
 // de temas, os avisos e a lista de problemas começam logo abaixo dela)
@@ -3023,6 +3029,22 @@ window.addEventListener("keydown", (e) => {
 });
 window.addEventListener("keyup", (e) => { if (e.key === " ") espacoApertado = false; teclasDaCamera.delete(e.key.toLowerCase()); });
 window.addEventListener("blur", () => teclasDaCamera.clear());
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) return;
+  if (abortarBiblioteca) abortarBiblioteca();
+  if (abortarBandeira) abortarBandeira();
+  teclasDaCamera.clear();
+  espacoApertado = false;
+  if (!(arraste || dedos.size || pinca || emGesto)) return;
+  devolverArraste();
+  if (arraste && arraste.tipo === "retangulo") { marcados = new Set(arraste.antes); mostrarPainel(); }
+  marcarLixoDaBiblioteca(false);
+  montagemPendente = false;
+  arraste = null; tela.classList.remove("arrastando");
+  dedos.clear();
+  pinca = null;
+  fimDoGesto();
+});
 // WASD: a câmera anda enquanto a tecla está apertada
 const teclasDaCamera = new Set();
 let ultimoQuadro = 0;
