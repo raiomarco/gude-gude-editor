@@ -55,7 +55,7 @@ Add-Type -Path (Join-Path $PSScriptRoot 'gude-local.cs')
 function Add-Amostra {
  $amostras.Add(@([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())+[ArcFila]::Cpu($job))
  if([DateTimeOffset]::Now -ge $limite){throw 'LIMITE'}
- if(!$servidor.Ultimo -and $relogio.Elapsed.TotalSeconds -ge 6){throw "Chrome não pediu a página"}
+ if(!$servidor.Iniciou -and $relogio.Elapsed.TotalSeconds -ge 8){throw 'SEM PAGINA'}
  if($relogio.Elapsed.TotalSeconds -ge 45){throw "Tempo excedido em $nome"}
  if(Test-Jogo){throw 'JOGO'}
  if($chromeProcess.HasExited){throw "Chrome saiu com $($chromeProcess.ExitCode)"}
@@ -91,6 +91,9 @@ function Invoke-Bloco($u) {
     '--force-device-scale-factor=1','--window-size=1280,800','--remote-debugging-port=0',"--user-data-dir=$perfil")){
    [void]$i.ArgumentList.Add($arg)
   }
+  # No Chrome oficial do Windows --single-process ainda separa o renderizador.
+  # A chave traz o serviço de armazenamento para o processo do navegador.
+  if($modo -eq 'interno'){[void]$i.ArgumentList.Add('--single-process')}
   $chromeProcess=[Diagnostics.Process]::Start($i)
   try {[ArcFila]::Por($job,$chromeProcess.Handle)} catch {if(-not $chromeProcess.HasExited){$chromeProcess.Kill($true)}; throw}
   while(-not (Test-Path $porta)){Add-Amostra; Start-Sleep -Milliseconds 100}
@@ -98,7 +101,7 @@ function Invoke-Bloco($u) {
   Clear-Auxiliar $job $chromeProcess.Id
   [void](Wait-Resposta ($servidor.Conectar("ws://127.0.0.1:$($endereco[0])$($endereco[1])")))
   $info=Get-Placa
-  Write-Linha "$nome $($info.renderer) canvas=$($info.canvas)"
+  Write-Linha "$nome armazenamento=$modo $($info.renderer) canvas=$($info.canvas)"
   $versao=(Wait-Resposta ($servidor.Cdp('Browser.getVersion','{}')) | ConvertFrom-Json).product
   $url="$($servidor.Origem)/gude.html?pr=$($u.pr)&pista=$($u.pista)"
   Add-Amostra
@@ -109,17 +112,18 @@ function Invoke-Bloco($u) {
   $depois=Get-Placa
   if($depois.renderer -ne $info.renderer -or $depois.canvas -ne $info.canvas){throw 'Renderizador mudou'}
   foreach($t in $x.tomadas){foreach($k in $u.campos){if(-not ($t.ms.$k -gt 0)){throw "Tempo inválido: $k"}}}
-  $x | Add-Member -NotePropertyMembers @{nome=$u.nome;pr=$u.pr;pista=$u.pista;cpu=1;chrome=$versao;renderer=$info.renderer;canvas=$info.canvas}
+  $x | Add-Member -NotePropertyMembers @{nome=$u.nome;pr=$u.pr;pista=$u.pista;cpu=1;armazenamento=$modo;chrome=$versao;renderer=$info.renderer;canvas=$info.canvas}
   try {[void]$servidor.Cdp('Browser.close','{}').Wait(1000)} catch {Write-Linha 'Canal CDP fechado ao sair'}
   [void]$chromeProcess.WaitForExit(1500)
   return [pscustomobject]@{Bloco=$x;Amostras=$amostras}
  } finally {
-  try {if($chromeProcess -and !$servidor.Resultado.IsCompleted){
-   Write-Linha "Último pedido $($servidor.Ultimo), etapa $($servidor.Etapa)"
-   foreach($c in Get-CimInstance Win32_Process -Filter "ParentProcessId=$($chromeProcess.Id) AND Name='chrome.exe'"){
-    if($c.CommandLine -match "--utility-sub-type=(\S+)" -or $c.CommandLine -match "--type=(\S+)"){Write-Linha "Processo do bloco $($Matches[1])"}
+  try {
+   if($chromeProcess -and !$servidor.Resultado.IsCompleted){
+    Write-Linha "Último pedido $($servidor.Ultimo), etapa $($servidor.Etapa)"
+    foreach($c in Get-CimInstance Win32_Process -Filter "ParentProcessId=$($chromeProcess.Id) AND Name='chrome.exe'"){
+     if($c.CommandLine -match "--utility-sub-type=(\S+)" -or $c.CommandLine -match "--type=(\S+)"){Write-Linha "Processo do bloco $($Matches[1])"}
+    }
    }
-  }
   } finally {[ArcFila]::Encerrar($job)}
   $servidor.Dispose()
   if(Test-Path $perfil){Remove-Item -LiteralPath $perfil -Recurse -Force -ErrorAction SilentlyContinue}

@@ -18,7 +18,7 @@ $env:TEMP=$local; $env:TMP=$local
 $inicio=[DateTimeOffset]::Now
 $minutos=if($ensaio){3}else{19}
 $limite=[DateTimeOffset]::ParseExact($Ate,'HH:mm',[Globalization.CultureInfo]::InvariantCulture)
-$limite=($limite.AddSeconds(-5),$inicio.AddSeconds($(if($ensaio){9}else{1130})) | Sort-Object)[0]
+$limite=($limite.AddSeconds(-5),$inicio.AddSeconds($(if($ensaio){140}else{1130})) | Sort-Object)[0]
 $ssh=@('-n','-o','BatchMode=yes','-o','ConnectTimeout=5','-o','ServerAliveInterval=3','-o','ServerAliveCountMax=2','surge')
 function Exit-Fila {
  & ssh @ssh "~/busbar/bin/carga-arc sair --thread $Thread"
@@ -59,6 +59,9 @@ try {
  $plano=& node (Join-Path $dir 'gude-preparar.mjs') $Lote $site | ConvertFrom-Json
  if($LASTEXITCODE -ne 0 -or !$plano){throw 'Plano inválido'}
  Write-Linha "INÍCIO $($plano.Count) blocos, até $($limite.ToString('HH:mm:ss'))"
+ $modo='separado'
+ $fixo=Test-Path -LiteralPath "$base.modo"
+ if($fixo){$modo=(Get-Content "$base.modo" -Raw).Trim()}
  foreach($u in $plano){
   $nome=$u.nome
   $destino=Join-Path $dados "$nome.json"
@@ -70,7 +73,15 @@ try {
    $parcial=Join-Path $local "$nome.tmp"
    if(Test-Path -LiteralPath $parcial){Remove-Item -LiteralPath $parcial}
    $relogio=[Diagnostics.Stopwatch]::StartNew()
-   $r=Invoke-Bloco $u
+   try {$r=Invoke-Bloco $u} catch {
+    # Só antes do primeiro pedido das versões. Não houve tomada em nenhum lado.
+    if($fixo -or "$_" -ne 'SEM PAGINA'){throw}
+    $modo='interno'
+    Write-Linha 'A página inicial não avançou. Nova abertura com armazenamento interno.'
+    $relogio.Restart()
+    $r=Invoke-Bloco $u
+   }
+   if(!$fixo){[IO.File]::WriteAllText("$base.modo",$modo); $fixo=$true}
    $x=$r.Bloco
    if($x.nome -ne $nome -or $x.tomadas.Count -ne 4){throw "Bloco inválido $nome"}
    $cpu=@(foreach($t in $x.tomadas){Measure-Terceiros $r.Amostras $t.inicio $t.fim})

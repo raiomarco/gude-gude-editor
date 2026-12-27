@@ -64,6 +64,7 @@ function testes() {
 }
 function ler(lote) {
   const dir = fileURLToPath(new URL("dados/", import.meta.url)), grupos = new Map();
+  let ambiente;
   for (const u of plano(lote)) {
     const chave = u.pr + " " + u.pista;
     if (!grupos.has(chave)) grupos.set(chave, { n: 0, campos: u.campos, bons: [] });
@@ -72,6 +73,10 @@ function ler(lote) {
     const arq = join(dir, u.nome + ".json");
     if (!existsSync(arq)) continue;
     const x = JSON.parse(readFileSync(arq, "utf8"));
+    assert(["interno","separado"].includes(x.armazenamento));
+    const perfil = [x.armazenamento, x.chrome, x.renderer, x.canvas];
+    ambiente ??= perfil;
+    assert.deepEqual(perfil, ambiente, "Perfil diferente em "+u.nome);
     const vale = conferir(x, u);
     if (lote === "ensaio") console.log(u.nome, x.segundos, "s", x.chrome, x.renderer, x.canvas, "CPU alheia máxima", Math.max(...x.terceiros).toFixed(2));
     if (vale) g.bons.push(x);

@@ -17,6 +17,7 @@ public sealed class GudeLocal : IDisposable {
     readonly ClientWebSocket ws = new ClientWebSocket();
     readonly TaskCompletionSource<string> fim = new(TaskCreationOptions.RunContinuationsAsynchronously);
     public Task<string> Resultado => fim.Task;
+    public volatile bool Iniciou;
     public volatile string Ultimo = "";
     public volatile string Etapa = "";
     public string Origem { get; }
@@ -41,6 +42,7 @@ public sealed class GudeLocal : IDisposable {
             while (!string.IsNullOrEmpty(await r.ReadLineAsync())) {}
             var arq = pedido[0];
             Ultimo = arq;
+            if (arq == "/versoes.json") Iniciou = true;
             if (arq.StartsWith("/etapa-")) Etapa = arq;
             var tipo = Path.GetExtension(arq) switch {
                 ".js" => "text/javascript", ".html" => "text/html", ".css" => "text/css",
