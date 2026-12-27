@@ -1,0 +1,1218 @@
+{
+  "ref": "4c7ba5b6d39065fd809c0df58795f2675fa250b7",
+  "chrome": "159.0.8154.58",
+  "casos": {
+    "A": {
+      "existe": true,
+      "caso": {
+        "antes": {
+          "lugar": {
+            "x": 1368.32,
+            "y": 790,
+            "giro": 30
+          },
+          "blocos": 3,
+          "historico": 0
+        },
+        "durante": {
+          "lugar": {
+            "x": 1540,
+            "y": 647,
+            "giro": 30
+          },
+          "moveu": true,
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "principal": 2,
+            "ids": 2
+          }
+        },
+        "depois": {
+          "lugar": {
+            "x": 1540,
+            "y": 647,
+            "giro": 30
+          },
+          "blocos": 3,
+          "historico": 0,
+          "arraste": null,
+          "dedos": 0,
+          "deslocada": true
+        },
+        "aposDesfazer": {
+          "lugar": {
+            "x": 1540,
+            "y": 647,
+            "giro": 30
+          },
+          "blocos": 3,
+          "historico": 0,
+          "voltou": false,
+          "recados": [
+            "Nada para desfazer."
+          ]
+        },
+        "erros": []
+      },
+      "controle": {
+        "antes": {
+          "lugar": {
+            "x": 1368.32,
+            "y": 790,
+            "giro": 30
+          },
+          "blocos": 3,
+          "historico": 0
+        },
+        "durante": {
+          "lugar": {
+            "x": 1540,
+            "y": 647,
+            "giro": 30
+          },
+          "moveu": true,
+          "arraste": null
+        },
+        "depois": {
+          "lugar": {
+            "x": 1540,
+            "y": 647,
+            "giro": 30
+          },
+          "blocos": 3,
+          "historico": 1,
+          "arraste": null,
+          "dedos": 0,
+          "deslocada": true
+        },
+        "aposDesfazer": {
+          "lugar": {
+            "x": 1368.32,
+            "y": 790,
+            "giro": 30
+          },
+          "blocos": 3,
+          "historico": 0,
+          "voltou": true,
+          "recados": [
+            "Desfeito (Ctrl+Y refaz)."
+          ]
+        },
+        "erros": []
+      }
+    },
+    "B": {
+      "existe": true,
+      "caso844": {
+        "autorVis": {
+          "top": 117.203125,
+          "bottom": 159.203125,
+          "innerH": 210
+        },
+        "medAntesScroll": {
+          "viewport": {
+            "w": 844,
+            "h": 210
+          },
+          "okRect": {
+            "left": 650,
+            "top": 219,
+            "right": 711,
+            "bottom": 251
+          },
+          "okDentro": false,
+          "okHit": false,
+          "okDisabled": false,
+          "janelaRect": {
+            "top": -60,
+            "bottom": 270,
+            "h": 330
+          },
+          "janelaScroll": {
+            "scrollH": 328,
+            "clientH": 328,
+            "overflowY": "visible"
+          },
+          "centroScroll": {
+            "scrollH": 270,
+            "clientH": 210,
+            "overflowY": "visible"
+          }
+        },
+        "medAposScroll": {
+          "scrollTop": 0,
+          "okRect": {
+            "left": 650,
+            "top": 219,
+            "right": 711,
+            "bottom": 251
+          },
+          "okDentro": false,
+          "okHit": false
+        },
+        "gerouComTeclado": false,
+        "foto": "/tmp/gude-z207-imgs/b-v300.png",
+        "fotoAposScroll": null,
+        "erros": []
+      },
+      "caso740": {
+        "autorVis": {
+          "top": 109.703125,
+          "bottom": 151.703125,
+          "innerH": 195
+        },
+        "medAntesScroll": {
+          "viewport": {
+            "w": 740,
+            "h": 195
+          },
+          "okRect": {
+            "left": 604,
+            "top": 211,
+            "right": 665,
+            "bottom": 243
+          },
+          "okDentro": false,
+          "okHit": false,
+          "okDisabled": false,
+          "janelaRect": {
+            "top": -63,
+            "bottom": 258,
+            "h": 322
+          },
+          "janelaScroll": {
+            "scrollH": 320,
+            "clientH": 320,
+            "overflowY": "visible"
+          },
+          "centroScroll": {
+            "scrollH": 258,
+            "clientH": 195,
+            "overflowY": "visible"
+          }
+        },
+        "medAposScroll": {
+          "scrollTop": 0,
+          "okRect": {
+            "left": 604,
+            "top": 211,
+            "right": 665,
+            "bottom": 243
+          },
+          "okDentro": false,
+          "okHit": false
+        },
+        "gerouComTeclado": false,
+        "foto": null,
+        "fotoAposScroll": null,
+        "erros": []
+      },
+      "controlePe390": {
+        "autorVis": {
+          "top": 242.203125,
+          "bottom": 284.203125,
+          "innerH": 460
+        },
+        "medAntesScroll": {
+          "viewport": {
+            "w": 390,
+            "h": 460
+          },
+          "okRect": {
+            "left": 298,
+            "top": 344,
+            "right": 359,
+            "bottom": 376
+          },
+          "okDentro": true,
+          "okHit": true,
+          "okDisabled": false,
+          "janelaRect": {
+            "top": 69,
+            "bottom": 391,
+            "h": 322
+          },
+          "janelaScroll": {
+            "scrollH": 320,
+            "clientH": 320,
+            "overflowY": "visible"
+          },
+          "centroScroll": {
+            "scrollH": 460,
+            "clientH": 460,
+            "overflowY": "visible"
+          }
+        },
+        "medAposScroll": {
+          "scrollTop": 0,
+          "okRect": {
+            "left": 298,
+            "top": 344,
+            "right": 359,
+            "bottom": 376
+          },
+          "okDentro": true,
+          "okHit": true
+        },
+        "gerouComTeclado": true,
+        "foto": null,
+        "fotoAposScroll": null,
+        "erros": []
+      }
+    },
+    "C": {
+      "existe": true,
+      "soVisibility": {
+        "antes": {
+          "lugar": {
+            "x": 854.229,
+            "y": 404.229,
+            "giro": 45
+          }
+        },
+        "durante": {
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "principal": 2,
+            "ids": 2
+          },
+          "dedos": 1,
+          "emGesto": true
+        },
+        "aposVolta": {
+          "lugar": {
+            "x": 1040,
+            "y": 290,
+            "giro": 45
+          },
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "principal": 2,
+            "ids": 2
+          },
+          "dedos": 1,
+          "pinca": false,
+          "emGesto": true,
+          "evs": [
+            "vis:hidden",
+            "vis:visible"
+          ]
+        },
+        "aposNovoDedo": {
+          "dedos": 2,
+          "pinca": true,
+          "arraste": null
+        },
+        "erros": []
+      },
+      "visibilityEBlur": {
+        "antes": {
+          "lugar": {
+            "x": 854.229,
+            "y": 404.229,
+            "giro": 45
+          }
+        },
+        "durante": {
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "principal": 2,
+            "ids": 2
+          },
+          "dedos": 1,
+          "emGesto": true
+        },
+        "aposVolta": {
+          "lugar": {
+            "x": 1040,
+            "y": 290,
+            "giro": 45
+          },
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "principal": 2,
+            "ids": 2
+          },
+          "dedos": 1,
+          "pinca": false,
+          "emGesto": true,
+          "evs": [
+            "vis:hidden",
+            "blur",
+            "vis:visible"
+          ]
+        },
+        "aposNovoDedo": {
+          "dedos": 2,
+          "pinca": true,
+          "arraste": null
+        },
+        "erros": []
+      },
+      "controle": {
+        "antes": {
+          "lugar": {
+            "x": 854.229,
+            "y": 404.229,
+            "giro": 45
+          }
+        },
+        "durante": {
+          "arraste": null,
+          "dedos": 0,
+          "emGesto": false
+        },
+        "aposVolta": {
+          "lugar": {
+            "x": 1040,
+            "y": 290,
+            "giro": 45
+          },
+          "arraste": null,
+          "dedos": 0,
+          "pinca": false,
+          "emGesto": false,
+          "evs": []
+        },
+        "aposNovoDedo": {
+          "dedos": 1,
+          "pinca": false,
+          "arraste": {
+            "tipo": "camera",
+            "moveu": false,
+            "principal": null,
+            "ids": 0
+          }
+        },
+        "erros": []
+      }
+    },
+    "D": {
+      "existe": true,
+      "cel740Slider": {
+        "med": {
+          "viewport": {
+            "w": 740,
+            "h": 360
+          },
+          "areaLivre": {
+            "x1": 20,
+            "y1": 62,
+            "x2": 720,
+            "y2": 152,
+            "rw": 740,
+            "rh": 360
+          },
+          "barra": {
+            "left": 6,
+            "top": 6,
+            "right": 734,
+            "bottom": 52,
+            "w": 728,
+            "h": 46,
+            "z": "2"
+          },
+          "painel": null,
+          "opcoesLado": {
+            "left": 427,
+            "top": 118,
+            "right": 461,
+            "bottom": 152,
+            "w": 34,
+            "h": 34,
+            "z": "6"
+          },
+          "opcoesClasses": [
+            "abaixo"
+          ],
+          "sliderRect": {
+            "left": 334,
+            "top": 160,
+            "right": 554,
+            "bottom": 210
+          },
+          "ferramentas": {
+            "left": 188,
+            "top": 162,
+            "right": 552,
+            "bottom": 202,
+            "w": 364,
+            "h": 40,
+            "z": "2"
+          },
+          "biblioteca": {
+            "left": 6,
+            "top": 208,
+            "right": 734,
+            "bottom": 336,
+            "w": 728,
+            "h": 128,
+            "z": "2"
+          },
+          "botoes": {
+            "ed-desfazer-toque": {
+              "rect": {
+                "left": 447,
+                "top": 169,
+                "right": 477,
+                "bottom": 195
+              },
+              "livreCentro": false,
+              "livre": false,
+              "areaSobrePx2": 780,
+              "cobertoPor": "div#.ed-parametro-cabeca",
+              "cobertoPorAncestral": "ed-opcoes-lado"
+            },
+            "ed-refazer-toque": {
+              "rect": {
+                "left": 481,
+                "top": 169,
+                "right": 511,
+                "bottom": 195
+              },
+              "livreCentro": false,
+              "livre": false,
+              "areaSobrePx2": 780,
+              "cobertoPor": "div#.ed-parametro-cabeca",
+              "cobertoPorAncestral": "ed-opcoes-lado"
+            },
+            "ed-grupo-toque": {
+              "rect": {
+                "left": 515,
+                "top": 169,
+                "right": 545,
+                "bottom": 195
+              },
+              "livreCentro": false,
+              "livre": false,
+              "areaSobrePx2": 780,
+              "cobertoPor": "span#.ed-parametro-valor",
+              "cobertoPorAncestral": "ed-opcoes-lado"
+            },
+            "ed-checkpoint": {
+              "rect": {
+                "left": 401,
+                "top": 167,
+                "right": 441,
+                "bottom": 197
+              },
+              "livreCentro": false,
+              "livre": false,
+              "areaSobrePx2": 1200,
+              "cobertoPor": "div#.ed-parametro-cabeca",
+              "cobertoPorAncestral": "ed-opcoes-lado"
+            }
+          },
+          "algumCoberto": true,
+          "cobertos": [
+            "ed-desfazer-toque<-ed-opcoes-lado(780px2)",
+            "ed-refazer-toque<-ed-opcoes-lado(780px2)",
+            "ed-grupo-toque<-ed-opcoes-lado(780px2)",
+            "ed-checkpoint<-ed-opcoes-lado(1200px2)"
+          ]
+        },
+        "sliderMudou": true,
+        "foto": "/tmp/gude-z207-imgs/d-slider-v300.png",
+        "erros": []
+      },
+      "cel667Fechado": {
+        "med": {
+          "viewport": {
+            "w": 667,
+            "h": 320
+          },
+          "areaLivre": {
+            "x1": 20,
+            "y1": 62,
+            "x2": 647,
+            "y2": 142,
+            "rw": 667,
+            "rh": 320
+          },
+          "barra": {
+            "left": 6,
+            "top": 6,
+            "right": 661,
+            "bottom": 52,
+            "w": 655,
+            "h": 46,
+            "z": "2"
+          },
+          "painel": null,
+          "opcoesLado": {
+            "left": 442,
+            "top": 108,
+            "right": 476,
+            "bottom": 142,
+            "w": 34,
+            "h": 34,
+            "z": "6"
+          },
+          "opcoesClasses": [
+            "abaixo"
+          ],
+          "sliderRect": null,
+          "ferramentas": {
+            "left": 151,
+            "top": 122,
+            "right": 516,
+            "bottom": 162,
+            "w": 364,
+            "h": 40,
+            "z": "2"
+          },
+          "biblioteca": {
+            "left": 6,
+            "top": 168,
+            "right": 661,
+            "bottom": 296,
+            "w": 655,
+            "h": 128,
+            "z": "2"
+          },
+          "botoes": {
+            "ed-desfazer-toque": {
+              "rect": {
+                "left": 411,
+                "top": 129,
+                "right": 441,
+                "bottom": 155
+              },
+              "livreCentro": true,
+              "livre": true,
+              "areaSobrePx2": 0,
+              "cobertoPor": "i#.ti ti-arrow-back-up",
+              "cobertoPorAncestral": "ed-ferramentas"
+            },
+            "ed-refazer-toque": {
+              "rect": {
+                "left": 445,
+                "top": 129,
+                "right": 475,
+                "bottom": 155
+              },
+              "livreCentro": true,
+              "livre": false,
+              "areaSobrePx2": 390,
+              "cobertoPor": "i#.ti ti-rotate-clockwise",
+              "cobertoPorAncestral": "ed-opcoes-lado"
+            },
+            "ed-grupo-toque": {
+              "rect": {
+                "left": 479,
+                "top": 129,
+                "right": 509,
+                "bottom": 155
+              },
+              "livreCentro": true,
+              "livre": true,
+              "areaSobrePx2": 0,
+              "cobertoPor": "i#.ti ti-marquee-2",
+              "cobertoPorAncestral": "ed-ferramentas"
+            },
+            "ed-checkpoint": {
+              "rect": {
+                "left": 365,
+                "top": 127,
+                "right": 405,
+                "bottom": 157
+              },
+              "livreCentro": true,
+              "livre": true,
+              "areaSobrePx2": 0,
+              "cobertoPor": "i#.ti ti-flag",
+              "cobertoPorAncestral": "ed-ferramentas"
+            }
+          },
+          "algumCoberto": true,
+          "cobertos": [
+            "ed-refazer-toque<-ed-opcoes-lado(390px2)"
+          ]
+        },
+        "sliderMudou": null,
+        "foto": "/tmp/gude-z207-imgs/d-fechado-v300.png",
+        "erros": []
+      },
+      "cel740Aviso": {
+        "med": {
+          "viewport": {
+            "w": 740,
+            "h": 360
+          },
+          "areaLivre": {
+            "x1": 20,
+            "y1": 62,
+            "x2": 720,
+            "y2": 152,
+            "rw": 740,
+            "rh": 360
+          },
+          "barra": {
+            "left": 6,
+            "top": 6,
+            "right": 734,
+            "bottom": 52,
+            "w": 728,
+            "h": 46,
+            "z": "2"
+          },
+          "painel": null,
+          "opcoesLado": {
+            "left": 313,
+            "top": 111,
+            "right": 427,
+            "bottom": 145,
+            "w": 114,
+            "h": 34,
+            "z": "6"
+          },
+          "opcoesClasses": [
+            "abaixo"
+          ],
+          "sliderRect": null,
+          "ferramentas": {
+            "left": 188,
+            "top": 162,
+            "right": 552,
+            "bottom": 202,
+            "w": 364,
+            "h": 40,
+            "z": "2"
+          },
+          "biblioteca": {
+            "left": 6,
+            "top": 208,
+            "right": 734,
+            "bottom": 336,
+            "w": 728,
+            "h": 128,
+            "z": "2"
+          },
+          "botoes": {
+            "ed-desfazer-toque": {
+              "rect": {
+                "left": 447,
+                "top": 169,
+                "right": 477,
+                "bottom": 195
+              },
+              "livreCentro": true,
+              "livre": true,
+              "areaSobrePx2": 0,
+              "cobertoPor": "i#.ti ti-arrow-back-up",
+              "cobertoPorAncestral": "ed-ferramentas"
+            },
+            "ed-refazer-toque": {
+              "rect": {
+                "left": 481,
+                "top": 169,
+                "right": 511,
+                "bottom": 195
+              },
+              "livreCentro": true,
+              "livre": true,
+              "areaSobrePx2": 0,
+              "cobertoPor": "i#.ti ti-arrow-forward-up",
+              "cobertoPorAncestral": "ed-ferramentas"
+            },
+            "ed-grupo-toque": {
+              "rect": {
+                "left": 515,
+                "top": 169,
+                "right": 545,
+                "bottom": 195
+              },
+              "livreCentro": true,
+              "livre": true,
+              "areaSobrePx2": 0,
+              "cobertoPor": "i#.ti ti-marquee-2",
+              "cobertoPorAncestral": "ed-ferramentas"
+            },
+            "ed-checkpoint": {
+              "rect": {
+                "left": 401,
+                "top": 167,
+                "right": 441,
+                "bottom": 197
+              },
+              "livreCentro": true,
+              "livre": true,
+              "areaSobrePx2": 0,
+              "cobertoPor": "i#.ti ti-flag",
+              "cobertoPorAncestral": "ed-ferramentas"
+            }
+          },
+          "algumCoberto": false,
+          "cobertos": []
+        },
+        "sliderMudou": null,
+        "foto": null,
+        "erros": []
+      },
+      "controle390": {
+        "med": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "areaLivre": {
+            "x1": 20,
+            "y1": 100,
+            "x2": 370,
+            "y2": 636,
+            "rw": 390,
+            "rh": 844
+          },
+          "barra": {
+            "left": 6,
+            "top": 6,
+            "right": 384,
+            "bottom": 90,
+            "w": 378,
+            "h": 84,
+            "z": "2"
+          },
+          "painel": null,
+          "opcoesLado": {
+            "left": 138,
+            "top": 406,
+            "right": 252,
+            "bottom": 440,
+            "w": 114,
+            "h": 34,
+            "z": "6"
+          },
+          "opcoesClasses": [],
+          "sliderRect": {
+            "left": 45,
+            "top": 348,
+            "right": 265,
+            "bottom": 398
+          },
+          "ferramentas": {
+            "left": 13,
+            "top": 646,
+            "right": 377,
+            "bottom": 686,
+            "w": 364,
+            "h": 40,
+            "z": "2"
+          },
+          "biblioteca": {
+            "left": 6,
+            "top": 692,
+            "right": 384,
+            "bottom": 820,
+            "w": 378,
+            "h": 128,
+            "z": "2"
+          },
+          "botoes": {
+            "ed-desfazer-toque": {
+              "rect": {
+                "left": 272,
+                "top": 653,
+                "right": 302,
+                "bottom": 679
+              },
+              "livreCentro": true,
+              "livre": true,
+              "areaSobrePx2": 0,
+              "cobertoPor": "i#.ti ti-arrow-back-up",
+              "cobertoPorAncestral": "ed-ferramentas"
+            },
+            "ed-refazer-toque": {
+              "rect": {
+                "left": 306,
+                "top": 653,
+                "right": 336,
+                "bottom": 679
+              },
+              "livreCentro": true,
+              "livre": true,
+              "areaSobrePx2": 0,
+              "cobertoPor": "i#.ti ti-arrow-forward-up",
+              "cobertoPorAncestral": "ed-ferramentas"
+            },
+            "ed-grupo-toque": {
+              "rect": {
+                "left": 340,
+                "top": 653,
+                "right": 370,
+                "bottom": 679
+              },
+              "livreCentro": true,
+              "livre": true,
+              "areaSobrePx2": 0,
+              "cobertoPor": "i#.ti ti-marquee-2",
+              "cobertoPorAncestral": "ed-ferramentas"
+            },
+            "ed-checkpoint": {
+              "rect": {
+                "left": 226,
+                "top": 651,
+                "right": 266,
+                "bottom": 681
+              },
+              "livreCentro": true,
+              "livre": true,
+              "areaSobrePx2": 0,
+              "cobertoPor": "i#.ti ti-flag",
+              "cobertoPorAncestral": "ed-ferramentas"
+            }
+          },
+          "algumCoberto": false,
+          "cobertos": []
+        },
+        "sliderMudou": true,
+        "foto": null,
+        "erros": []
+      }
+    },
+    "E": {
+      "existe": true,
+      "caso": {
+        "id": 2,
+        "antes": {
+          "lugar": {
+            "x": 854.229,
+            "y": 150.229,
+            "giro": 45
+          },
+          "historico": 3
+        },
+        "meioAntesEsc": {
+          "lugar": {
+            "x": 1004,
+            "y": 70,
+            "giro": 45
+          },
+          "marcados": [
+            2
+          ],
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "principal": 2,
+            "ids": 2
+          }
+        },
+        "aposEsc": {
+          "lugar": {
+            "x": 1004,
+            "y": 70,
+            "giro": 45
+          },
+          "marcados": [],
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "principal": 2,
+            "ids": 2
+          }
+        },
+        "depoisMoverMais": {
+          "lugar": {
+            "x": 1164,
+            "y": 10,
+            "giro": 45
+          },
+          "continuouMovendo": true,
+          "marcados": [],
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "principal": 2,
+            "ids": 2
+          }
+        },
+        "aposSoltar": {
+          "lugar": {
+            "x": 1164,
+            "y": 10,
+            "giro": 45
+          },
+          "marcados": [],
+          "historico": 4
+        },
+        "erros": []
+      },
+      "controleArrasto": {
+        "id": 2,
+        "antes": {
+          "lugar": {
+            "x": 854.229,
+            "y": 150.229,
+            "giro": 45
+          },
+          "historico": 3
+        },
+        "meioAntesEsc": {
+          "lugar": {
+            "x": 1004,
+            "y": 70,
+            "giro": 45
+          },
+          "marcados": [
+            2
+          ],
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "principal": 2,
+            "ids": 2
+          }
+        },
+        "aposEsc": {
+          "lugar": {
+            "x": 1004,
+            "y": 70,
+            "giro": 45
+          },
+          "marcados": [
+            2
+          ],
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "principal": 2,
+            "ids": 2
+          }
+        },
+        "depoisMoverMais": {
+          "lugar": {
+            "x": 1164,
+            "y": 10,
+            "giro": 45
+          },
+          "continuouMovendo": true,
+          "marcados": [
+            2
+          ],
+          "arraste": {
+            "tipo": "mover",
+            "moveu": true,
+            "principal": 2,
+            "ids": 2
+          }
+        },
+        "aposSoltar": {
+          "lugar": {
+            "x": 1164,
+            "y": 10,
+            "giro": 45
+          },
+          "marcados": [
+            2
+          ],
+          "historico": 4
+        },
+        "erros": []
+      },
+      "controleEsc": {
+        "selAntes": [
+          2
+        ],
+        "selDepois": [],
+        "erros": []
+      }
+    },
+    "F": {
+      "existe": true,
+      "porta199": {
+        "totalBlocos": 199,
+        "tipoAlvo": "porta",
+        "idAlvo": 199,
+        "aposClique": {
+          "blocos": 199,
+          "marcados": [
+            199
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 199,
+          "marcados": [
+            199
+          ],
+          "recados": [
+            "2 blocos copiados."
+          ]
+        },
+        "aposColar": {
+          "blocos": 199,
+          "marcados": [],
+          "historico": 0,
+          "recados": [
+            "2 blocos copiados.",
+            "A pista chegou no limite de 200 peças: apague alguma para pôr outra."
+          ]
+        },
+        "erros": []
+      },
+      "botao199": {
+        "totalBlocos": 199,
+        "tipoAlvo": "botao",
+        "idAlvo": 198,
+        "aposClique": {
+          "blocos": 199,
+          "marcados": [
+            198
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 199,
+          "marcados": [
+            198
+          ],
+          "recados": [
+            "1 bloco copiado."
+          ]
+        },
+        "aposColar": {
+          "blocos": 199,
+          "marcados": [],
+          "historico": 0,
+          "recados": [
+            "1 bloco copiado.",
+            "A pista chegou no limite de 200 peças: apague alguma para pôr outra."
+          ]
+        },
+        "erros": []
+      },
+      "rosa199": {
+        "totalBlocos": 199,
+        "tipoAlvo": "portal_saida",
+        "idAlvo": 5,
+        "aposClique": {
+          "blocos": 199,
+          "marcados": [
+            5
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 199,
+          "marcados": [
+            5
+          ],
+          "recados": [
+            "2 blocos copiados."
+          ]
+        },
+        "aposColar": {
+          "blocos": 199,
+          "marcados": [],
+          "historico": 0,
+          "recados": [
+            "2 blocos copiados.",
+            "A pista chegou no limite de 200 peças: apague alguma para pôr outra."
+          ]
+        },
+        "erros": []
+      },
+      "reta200": {
+        "totalBlocos": 200,
+        "tipoAlvo": "reta",
+        "idAlvo": 2,
+        "aposClique": {
+          "blocos": 200,
+          "marcados": [
+            2
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 200,
+          "marcados": [
+            2
+          ],
+          "recados": [
+            "1 bloco copiado."
+          ]
+        },
+        "aposColar": {
+          "blocos": 200,
+          "marcados": [],
+          "historico": 0,
+          "recados": [
+            "1 bloco copiado.",
+            "A pista chegou no limite de 200 peças: apague alguma para pôr outra."
+          ]
+        },
+        "erros": []
+      },
+      "retaEPorta198": {
+        "totalBlocos": 198,
+        "tipoAlvo": "reta+porta",
+        "idAlvo": [
+          2,
+          198
+        ],
+        "aposClique": {
+          "blocos": 198,
+          "marcados": [
+            2,
+            198
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 198,
+          "marcados": [
+            2,
+            198
+          ],
+          "recados": [
+            "3 blocos copiados."
+          ]
+        },
+        "aposColar": {
+          "blocos": 199,
+          "marcados": [
+            199
+          ],
+          "historico": 1,
+          "recados": [
+            "3 blocos copiados.",
+            "A pista chegou no limite de 200 peças: apague alguma para pôr outra."
+          ]
+        },
+        "erros": []
+      },
+      "controlePorta198": {
+        "totalBlocos": 198,
+        "tipoAlvo": "porta",
+        "idAlvo": 198,
+        "aposClique": {
+          "blocos": 198,
+          "marcados": [
+            198
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 198,
+          "marcados": [
+            198
+          ],
+          "recados": [
+            "2 blocos copiados."
+          ]
+        },
+        "aposColar": {
+          "blocos": 200,
+          "marcados": [
+            199,
+            200
+          ],
+          "historico": 1,
+          "recados": [
+            "2 blocos copiados."
+          ]
+        },
+        "erros": []
+      }
+    }
+  }
+}

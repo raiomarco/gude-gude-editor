@@ -1,0 +1,198 @@
+{
+  "ref": "5760c51859cbb76acef86fb9716982b37c2585e0",
+  "chrome": "159.0.8154.58",
+  "casos": {
+    "F": {
+      "existe": true,
+      "porta199": {
+        "totalBlocos": 199,
+        "tipoAlvo": "porta",
+        "idAlvo": 199,
+        "aposClique": {
+          "blocos": 199,
+          "marcados": [
+            199
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 199,
+          "marcados": [
+            199
+          ],
+          "recados": [
+            "2 blocos copiados."
+          ]
+        },
+        "aposColar": {
+          "blocos": 199,
+          "marcados": [],
+          "historico": 0,
+          "recados": [
+            "2 blocos copiados.",
+            "A pista chegou no limite de 200 peças: apague alguma para pôr outra."
+          ]
+        },
+        "erros": []
+      },
+      "botao199": {
+        "totalBlocos": 199,
+        "tipoAlvo": "botao",
+        "idAlvo": 198,
+        "aposClique": {
+          "blocos": 199,
+          "marcados": [
+            198
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 199,
+          "marcados": [
+            198
+          ],
+          "recados": [
+            "1 bloco copiado."
+          ]
+        },
+        "aposColar": {
+          "blocos": 199,
+          "marcados": [],
+          "historico": 0,
+          "recados": [
+            "1 bloco copiado.",
+            "A pista chegou no limite de 200 peças: apague alguma para pôr outra."
+          ]
+        },
+        "erros": []
+      },
+      "rosa199": {
+        "totalBlocos": 199,
+        "tipoAlvo": "portal_saida",
+        "idAlvo": 5,
+        "aposClique": {
+          "blocos": 199,
+          "marcados": [
+            5
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 199,
+          "marcados": [
+            5
+          ],
+          "recados": [
+            "2 blocos copiados."
+          ]
+        },
+        "aposColar": {
+          "blocos": 199,
+          "marcados": [],
+          "historico": 0,
+          "recados": [
+            "2 blocos copiados.",
+            "A pista chegou no limite de 200 peças: apague alguma para pôr outra."
+          ]
+        },
+        "erros": []
+      },
+      "reta200": {
+        "totalBlocos": 200,
+        "tipoAlvo": "reta",
+        "idAlvo": 2,
+        "aposClique": {
+          "blocos": 200,
+          "marcados": [
+            2
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 200,
+          "marcados": [
+            2
+          ],
+          "recados": [
+            "1 bloco copiado."
+          ]
+        },
+        "aposColar": {
+          "blocos": 200,
+          "marcados": [],
+          "historico": 0,
+          "recados": [
+            "1 bloco copiado.",
+            "A pista chegou no limite de 200 peças: apague alguma para pôr outra."
+          ]
+        },
+        "erros": []
+      },
+      "retaEPorta198": {
+        "totalBlocos": 198,
+        "tipoAlvo": "reta+porta",
+        "idAlvo": [
+          2,
+          198
+        ],
+        "aposClique": {
+          "blocos": 198,
+          "marcados": [
+            2,
+            198
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 198,
+          "marcados": [
+            2,
+            198
+          ],
+          "recados": [
+            "3 blocos copiados."
+          ]
+        },
+        "aposColar": {
+          "blocos": 199,
+          "marcados": [
+            199
+          ],
+          "historico": 1,
+          "recados": [
+            "3 blocos copiados.",
+            "A pista chegou no limite de 200 peças: apague alguma para pôr outra."
+          ]
+        },
+        "erros": []
+      },
+      "controlePorta198": {
+        "totalBlocos": 198,
+        "tipoAlvo": "porta",
+        "idAlvo": 198,
+        "aposClique": {
+          "blocos": 198,
+          "marcados": [
+            198
+          ]
+        },
+        "aposCopiar": {
+          "blocos": 198,
+          "marcados": [
+            198
+          ],
+          "recados": [
+            "2 blocos copiados."
+          ]
+        },
+        "aposColar": {
+          "blocos": 200,
+          "marcados": [
+            199,
+            200
+          ],
+          "historico": 1,
+          "recados": [
+            "2 blocos copiados."
+          ]
+        },
+        "erros": []
+      }
+    }
+  }
+}
