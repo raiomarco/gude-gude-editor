@@ -48,10 +48,12 @@ export async function medir({ pr, pista, def }) {
   };
   abrir();
   const limite = performance.now() + 30000;
-  while (!t.sim || (cache && !t.desenho)) {
+  while (!t.sim) {
     if (t.erro || performance.now() >= limite) throw Error("Testar não abriu");
-    await new Promise(requestAnimationFrame);
+    await new Promise(r => setTimeout(r, 5));
   }
+  if (cache && !t.desenho) ext.desenharQuadroDoTeste(performance.now());
+  if (cache && !t.desenho) throw Error("3D inicial");
   ext.escolherModoDoTeste("3d");
   ext.sairDoTeste();
   const desenhar = () => ext.desenharQuadroDoTeste(1000);

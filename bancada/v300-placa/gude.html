@@ -17,10 +17,12 @@ try {
     document.body.append(f);
     await pronto;
     const w = f.contentWindow;
+    void fetch("/etapa-"+tomadas.length+"-abriu");
     if (w.Math.random() !== .125 || w.devicePixelRatio !== 1 || w.innerWidth !== 1280 || w.innerHeight !== 800) throw Error("ambiente");
     const inicio = Date.now();
     const { ms, estado } = await w.medir({ pr, pista, def: w.structuredClone(def) });
     const fim = Date.now();
+    void fetch("/etapa-"+tomadas.length+"-mediu");
     if (w.erros.length) throw Error(w.erros.join(", "));
     if (tomadas.length && JSON.stringify(estado) !== JSON.stringify(tomadas[0].estado)) throw Error("estado divergente");
     tomadas.push({ sha: versoes[lado], inicio, fim, estado, ms });

@@ -84,8 +84,9 @@ function Invoke-Bloco($u) {
   $i=[Diagnostics.ProcessStartInfo]::new($env:CHROMIUM)
   $i.UseShellExecute=$false; $i.WindowStyle='Hidden'; $i.WorkingDirectory=$raiz
   foreach($arg in @('--headless','--no-startup-window','--no-first-run','--no-default-browser-check',
-    '--disable-background-networking','--disable-extensions','--disable-component-update','--disable-sync',
+    '--disable-background-networking','--disable-extensions','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--disable-component-update','--disable-sync',
     '--no-service-autorun','--disable-breakpad','--disable-crashpad-for-testing','--mute-audio',
+    '--disable-features=SpareRendererForSitePerProcess,PaintHolding,MediaRouter,OptimizationHints','--disable-default-apps','--disable-component-extensions-with-background-pages',
     '--enable-gpu','--in-process-gpu','--enable-features=NetworkServiceInProcess2','--renderer-process-limit=1',
     '--force-device-scale-factor=1','--window-size=1280,800','--remote-debugging-port=0',"--user-data-dir=$perfil")){
    [void]$i.ArgumentList.Add($arg)
@@ -97,6 +98,7 @@ function Invoke-Bloco($u) {
   Clear-Auxiliar $job $chromeProcess.Id
   [void](Wait-Resposta ($servidor.Conectar("ws://127.0.0.1:$($endereco[0])$($endereco[1])")))
   $info=Get-Placa
+  Write-Linha "$nome $($info.renderer) canvas=$($info.canvas)"
   $versao=(Wait-Resposta ($servidor.Cdp('Browser.getVersion','{}')) | ConvertFrom-Json).product
   $url="$($servidor.Origem)/gude.html?pr=$($u.pr)&pista=$($u.pista)"
   Add-Amostra
@@ -112,7 +114,13 @@ function Invoke-Bloco($u) {
   [void]$chromeProcess.WaitForExit(1500)
   return [pscustomobject]@{Bloco=$x;Amostras=$amostras}
  } finally {
-  [ArcFila]::Encerrar($job)
+  try {if($chromeProcess -and !$servidor.Resultado.IsCompleted){
+   Write-Linha "Último pedido $($servidor.Ultimo), etapa $($servidor.Etapa)"
+   foreach($c in Get-CimInstance Win32_Process -Filter "ParentProcessId=$($chromeProcess.Id) AND Name='chrome.exe'"){
+    if($c.CommandLine -match "--utility-sub-type=(\S+)" -or $c.CommandLine -match "--type=(\S+)"){Write-Linha "Processo do bloco $($Matches[1])"}
+   }
+  }
+  } finally {[ArcFila]::Encerrar($job)}
   $servidor.Dispose()
   if(Test-Path $perfil){Remove-Item -LiteralPath $perfil -Recurse -Force -ErrorAction SilentlyContinue}
  }

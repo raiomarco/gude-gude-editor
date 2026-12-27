@@ -18,7 +18,7 @@ $env:TEMP=$local; $env:TMP=$local
 $inicio=[DateTimeOffset]::Now
 $minutos=if($ensaio){3}else{19}
 $limite=[DateTimeOffset]::ParseExact($Ate,'HH:mm',[Globalization.CultureInfo]::InvariantCulture)
-$limite=($limite.AddSeconds(-5),$inicio.AddSeconds($(if($ensaio){34}else{1130})) | Sort-Object)[0]
+$limite=($limite.AddSeconds(-5),$inicio.AddSeconds($(if($ensaio){9}else{1130})) | Sort-Object)[0]
 $ssh=@('-n','-o','BatchMode=yes','-o','ConnectTimeout=5','-o','ServerAliveInterval=3','-o','ServerAliveCountMax=2','surge')
 function Exit-Fila {
  & ssh @ssh "~/busbar/bin/carga-arc sair --thread $Thread"
