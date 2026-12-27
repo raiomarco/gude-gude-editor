@@ -30,5 +30,5 @@ export function resumo(){
 }
 if(import.meta.main)for(const r of resumo()){
   const {id,base,pista,campo,antes,depois,delta,ruido,unidade,visivel,linhas}=r;
-  console.log(id,base,pista,campo,antes.toFixed(3),depois.toFixed(3),delta.toFixed(1)+unidade,ruido.toFixed(1),visivel?"*":"=",linhas.length);
+  console.log(id,base,pista,campo,antes.toFixed(3),depois.toFixed(3),delta.toFixed(1)+(unidade==="%"?"%":" (absoluta)"),ruido.toFixed(1),visivel?"*":"=",linhas.length);
 }

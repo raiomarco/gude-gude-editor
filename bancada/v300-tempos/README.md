@@ -31,6 +31,7 @@ bash gude-rodar.sh gude-chromium.mjs teclas30
 bash gude-rodar.sh gude-prova.mjs
 bash gude-rodar.sh gude-chromium.mjs imagens
 node gude-resumo.mjs
+node gude-verificar.mjs
 ```
 
 Os coletores retomam de onde pararam. Para repetir do zero, use uma cópia
