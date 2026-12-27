@@ -1370,14 +1370,29 @@ function colar(deslocar = null) {
   let cheio = false, paresQueVem = 0;
   const canais = new Map(), tomados = new Set();   // (PORTAL: os colados ganham canais novos, mantendo quem ia junto)
   const numerosDeBotao = new Map(), botoesTomados = new Set();   // (BOTÃO + PORTA: números novos, o par junto)
+  const paresPendentes = new Set();
+  const fila = [], vistos = new Set();
   for (const b of copiados) {
+    if (vistos.has(b)) continue;
+    vistos.add(b); fila.push(b);
+    const par = ehPorta(b) ? (x) => !vistos.has(x) && ehBotao(x) && x.params.numero === b.params.numero
+      : ehBotao(b) ? (x) => !vistos.has(x) && ehPorta(x) && x.params.numero === b.params.numero
+      : ehRosa(b) ? (x) => !vistos.has(x) && ehAzul(x) && x.params.canal === b.params.canal
+      : ehAzul(b) ? (x) => !vistos.has(x) && ehRosa(x) && x.params.canal === b.params.canal : null;
+    const x = par && copiados.find(par);
+    if (x) { vistos.add(x); fila.push(x); }
+  }
+  for (const b of fila) {
     const def = BLOCOS[b.tipo];
     if (def.unico && rascunho.blocos.some((x) => BLOCOS[x.tipo] && BLOCOS[x.tipo].unico === def.unico)) continue;
-    // (26/12: o Azul e o Botão trazem o par: sozinhos contam 2 — passava de 200)
-    const comPar = (ehAzul(b) && !canais.has(b.params.canal) && !copiados.some((x) => ehRosa(x) && x.params.canal === b.params.canal))
-      || (ehBotao(b) && !copiados.some((x) => ehPorta(x) && x.params.numero === b.params.numero));
-    if (rascunho.blocos.length + paresQueVem + (comPar ? 2 : 1) > MAXIMO_DE_BLOCOS) { cheio = true; break; }
-    if (comPar) paresQueVem++;
+    // (26/12: Azul/Rosa e Botão/Porta entram em par: o 1º reserva a vaga até o par entrar)
+    const chavePropria = ehAzul(b) ? `a:${b.params.canal}` : ehRosa(b) ? `r:${b.params.canal}` : ehBotao(b) ? `b:${b.params.numero}` : ehPorta(b) ? `p:${b.params.numero}` : null;
+    const chavePar = ehAzul(b) ? `r:${b.params.canal}` : ehRosa(b) ? `a:${b.params.canal}` : ehBotao(b) ? `p:${b.params.numero}` : ehPorta(b) ? `b:${b.params.numero}` : null;
+    const fechaPar = !!chavePropria && paresPendentes.has(chavePropria);
+    const comPar = !fechaPar && ((ehAzul(b) || ehRosa(b)) ? !canais.has(b.params.canal) : (ehBotao(b) || ehPorta(b)) ? !numerosDeBotao.has(b.params.numero) : false);
+    if (rascunho.blocos.length + paresQueVem + (fechaPar ? 0 : comPar ? 2 : 1) > MAXIMO_DE_BLOCOS) { cheio = true; break; }
+    if (fechaPar) { paresPendentes.delete(chavePropria); paresQueVem--; }
+    else if (comPar) { paresPendentes.add(chavePar); paresQueVem++; }
     const n = { ...JSON.parse(JSON.stringify(b)), id: novoId(), x: b.x + dx, y: b.y + dy };
     if (ehAzul(n) || ehRosa(n)) { if (!canais.has(n.params.canal)) { const c = canalLivre(tomados); tomados.add(c); canais.set(n.params.canal, c); } n.params.canal = canais.get(n.params.canal); }
     if (ehBotao(n) || ehPorta(n)) { if (!numerosDeBotao.has(n.params.numero)) { const c = numeroDeBotaoLivre(botoesTomados); botoesTomados.add(c); numerosDeBotao.set(n.params.numero, c); } n.params.numero = numerosDeBotao.get(n.params.numero); }
@@ -1386,7 +1401,7 @@ function colar(deslocar = null) {
   }
   if (cheio) avisarLimite();
   else if (novos.length < copiados.length) recado("O Começo e o Final não se repetem (ficaram de fora).", "aviso");
-  marcados = new Set(novos.map((b) => b.id));
+  if (novos.length) marcados = new Set(novos.map((b) => b.id));
   reanalisar();
   mostrarPainel();
 }
