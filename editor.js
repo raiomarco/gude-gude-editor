@@ -2201,7 +2201,7 @@ const ehCelular = () => matchMedia("(hover: none), (max-width: 760px)").matches;
 // fazendo (mover bloco, alça) volta como estava antes do 2º dedo
 const dedos = new Map();
 let pinca = null, ultimoFoiToque = false;
-function comecarPinca() {
+function devolverArraste() {
   if (arraste && arraste.tipo === "mover" && arraste.moveu) {
     for (const id of arraste.ids) { const b = blocoPorId(id), q = arraste.origens.get(id); if (b && q) { b.x = q.x; b.y = q.y; b.params.giro = q.giro; } }
     if (arraste.ajuste) { const r = blocoPorId(arraste.ajuste.bloco); if (r) r.params.comprimento = arraste.ajuste.antes; }
@@ -2211,6 +2211,9 @@ function comecarPinca() {
     if (arraste.encaixes) manterEncaixes(arraste.ids, arraste.encaixes);   // (26/12: as encaixadas depois voltam junto)
     reanalisar();
   }
+}
+function comecarPinca() {
+  devolverArraste();
   arraste = null; tela.classList.remove("arrastando");
   const [a, b] = [...dedos.values()];
   pinca = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
@@ -2227,7 +2230,14 @@ function soltarDedo(e) {
   if (dedos.size < 2) { pinca = null; arraste = null; tela.classList.remove("arrastando"); }
   return true;   // (era a pinça: o resto do "soltar" não vale)
 }
-tela.addEventListener("pointercancel", (e) => { if (!soltarDedo(e)) { arraste = null; tela.classList.remove("arrastando"); } });
+tela.addEventListener("pointercancel", (e) => {
+  if (soltarDedo(e)) return;
+  devolverArraste();
+  if (arraste && arraste.tipo === "retangulo") { marcados = new Set(arraste.antes); mostrarPainel(); }
+  marcarLixoDaBiblioteca(false);
+  montagemPendente = false;
+  arraste = null; tela.classList.remove("arrastando");
+});
 tela.addEventListener("pointerdown", (e) => {
   if (!rascunho) return;
   ultimoFoiToque = e.pointerType === "touch";
