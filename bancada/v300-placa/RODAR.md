@@ -10,8 +10,8 @@ GUDE_ATE=08:23 bash /tmp/gude-janela/janela.sh gude-v300:bancada/v300-placa:plac
 
 O comando pede a vaga na fila do arc. O processo oculto devolve `PID=`.
 Acompanhe `bancada/v300-placa/dados/placa.log`. Confira a primeira linha
-de `placa.FIM` mesmo se a janela disser «TUDO». Procure erros em
-`placa.err.log`. Se o comando for repetido dentro da reserva, os blocos
+de `placa.FIM` mesmo se a janela disser «TUDO». Procure erros no mesmo
+arquivo. Se o comando for repetido dentro da reserva, os blocos
 válidos já gravados serão pulados.
 
 Para ler depois, na raiz do clone no arc, em PowerShell 7:
@@ -56,7 +56,7 @@ FPS, tempo de execução isolado da GPU ou igualdade de pixels e física.
 
 O executor da n173 usa um Job Object com prioridade BelowNormal, limitado
 a três processos além do PowerShell. Amostra a CPU aproximadamente a cada
-250 ms e subtrai o consumo da árvore do Node e Chrome. Pega as amostras que
+200 ms e subtrai o consumo da árvore do Chrome. Pega as amostras que
 cercam cada tomada. Acima de 25% de CPU alheia em qualquer uma, guarda o bloco
 inteiro com sufixo `.carga-<instante>.json` fora da análise e tenta uma vez
 mais na série oficial. Nenhum tempo lento por si só provoca repetição.
@@ -70,8 +70,8 @@ antes de gravar o FIM. A pausa ou uma falha preserva os blocos concluídos.
 
 O clone usa só o fork de raiomarco. As referências da base, das quatro
 variantes e do acervo ficam no próprio clone. Nenhuma instalação é necessária.
-O roteiro usa o Chrome instalado e o playwright-core já disponível, nos
-caminhos de `lote.ps1`. O perfil temporário e os arquivos intermediários
+O roteiro usa o Chrome instalado e o PowerShell 7, com o CDP integrado aos
+scripts do lote. O perfil temporário e os arquivos intermediários
 ficam dentro de `bancada/v300-placa/.local`. Na raiz do clone, confira com:
 
 ```powershell

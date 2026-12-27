@@ -51,39 +51,71 @@ function Clear-Auxiliar([intptr]$Job,[int]$Navegador){
   }
  }
 }
-# Roda um filho até acabar ou até o limite; devolve código (-1 = cortado pelo limite) e as amostras de CPU, a cada 250 ms
-function Invoke-Filho([string]$Exe,[string[]]$Lista,[DateTimeOffset]$Limite,[string]$Registro){
- $i=[Diagnostics.ProcessStartInfo]::new((Get-Command $Exe).Source); $i.UseShellExecute=$false; $i.CreateNoWindow=$true; $i.WorkingDirectory=$raiz
- $i.RedirectStandardOutput=$true; $i.RedirectStandardError=$true
- foreach($x in $Lista){[void]$i.ArgumentList.Add($x)}
- $job=[ArcFila]::Criar(); $amostras=[Collections.Generic.List[object]]::new()
- $o=[IO.File]::Open("$Registro.out.log",'Append','Write','Read'); $e=[IO.File]::Open("$Registro.err.log",'Append','Write','Read')
- try {
-  $sinal=$Lista[-1]+'.pid'
-  if(Test-Path $sinal){Remove-Item -LiteralPath $sinal}
-  $f=[Diagnostics.Process]::Start($i)
-  try {[ArcFila]::Por($job,$f.Handle)} catch {if(-not $f.HasExited){$f.Kill($true); $f.WaitForExit()}; throw}
-  $to=$f.StandardOutput.BaseStream.CopyToAsync($o); $te=$f.StandardError.BaseStream.CopyToAsync($e); $codigo=$null
-  do {
-   $amostras.Add(@([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())+[ArcFila]::Cpu($job))
-   if([DateTimeOffset]::Now -ge $Limite){$codigo=-1;break}
-   if(Test-Jogo){$codigo=-3;break}   # (jogo aberto: sai da frente na hora)
-   if(Test-Path -LiteralPath $sinal){
-    Clear-Auxiliar $job ([int][IO.File]::ReadAllText($sinal))
-    Remove-Item -LiteralPath $sinal
-   }
-  } while(-not $f.WaitForExit(250))
-  $amostras.Add(@([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())+[ArcFila]::Cpu($job))
-  if($null -eq $codigo){
-   $codigo=$f.ExitCode; $k=0; while([ArcFila]::Ativos($job) -and $k++ -lt 20){Start-Sleep -Milliseconds 100}
-   $script:sobras=[ArcFila]::Ativos($job); if($sobras){Write-Linha "Encerrados pelo Job Object: $sobras"}
-  }
- } finally {
-  [ArcFila]::Encerrar($job)   # (só o que este filho abriu)
-  if($to){[void][Threading.Tasks.Task]::WaitAll(@($to,$te),5000)}
-  $o.Dispose(); $e.Dispose()
+Add-Type -Path (Join-Path $PSScriptRoot 'gude-local.cs')
+function Add-Amostra {
+ $amostras.Add(@([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())+[ArcFila]::Cpu($job))
+ if([DateTimeOffset]::Now -ge $limite){throw 'LIMITE'}
+ if(!$servidor.Ultimo -and $relogio.Elapsed.TotalSeconds -ge 6){throw "Chrome não pediu a página"}
+ if($relogio.Elapsed.TotalSeconds -ge 45){throw "Tempo excedido em $nome"}
+ if(Test-Jogo){throw 'JOGO'}
+ if($chromeProcess.HasExited){throw "Chrome saiu com $($chromeProcess.ExitCode)"}
+}
+function Wait-Resposta($Tarefa){
+ while(-not $Tarefa.IsCompleted){
+  Add-Amostra
+  [void][Threading.Tasks.Task]::WaitAny(@($Tarefa),200)
  }
- return [pscustomobject]@{Codigo=$codigo;Amostras=$amostras}
+ return $Tarefa.GetAwaiter().GetResult()
+}
+function Get-Placa {
+ $detalhes=Wait-Resposta ($servidor.Cdp('SystemInfo.getInfo','{}')) | ConvertFrom-Json -AsHashtable -Depth 50
+ $gpu=$detalhes.gpu
+ $renderer=$gpu.auxAttributes.glRenderer; $canvas=$gpu.featureStatus.'2d_canvas'
+ if($renderer -notmatch 'RTX 5090' -or $canvas -notmatch '^enabled'){throw "Renderizador inválido: $renderer $canvas"}
+ return @{renderer=$renderer;canvas=$canvas}
+}
+function Invoke-Bloco($u) {
+ $perfil=Join-Path $local ([guid]::NewGuid().ToString())
+ $porta=Join-Path $perfil 'DevToolsActivePort'
+ $servidor=[GudeLocal]::new($site)
+ $job=[ArcFila]::Criar()
+ $amostras=[Collections.Generic.List[object]]::new()
+ try {
+  $i=[Diagnostics.ProcessStartInfo]::new($env:CHROMIUM)
+  $i.UseShellExecute=$false; $i.WindowStyle='Hidden'; $i.WorkingDirectory=$raiz
+  foreach($arg in @('--headless','--no-startup-window','--no-first-run','--no-default-browser-check',
+    '--disable-background-networking','--disable-extensions','--disable-component-update','--disable-sync',
+    '--no-service-autorun','--disable-breakpad','--disable-crashpad-for-testing','--mute-audio',
+    '--enable-gpu','--in-process-gpu','--enable-features=NetworkServiceInProcess2','--renderer-process-limit=1',
+    '--force-device-scale-factor=1','--window-size=1280,800','--remote-debugging-port=0',"--user-data-dir=$perfil")){
+   [void]$i.ArgumentList.Add($arg)
+  }
+  $chromeProcess=[Diagnostics.Process]::Start($i)
+  try {[ArcFila]::Por($job,$chromeProcess.Handle)} catch {if(-not $chromeProcess.HasExited){$chromeProcess.Kill($true)}; throw}
+  while(-not (Test-Path $porta)){Add-Amostra; Start-Sleep -Milliseconds 100}
+  $endereco=Get-Content -LiteralPath $porta
+  Clear-Auxiliar $job $chromeProcess.Id
+  [void](Wait-Resposta ($servidor.Conectar("ws://127.0.0.1:$($endereco[0])$($endereco[1])")))
+  $info=Get-Placa
+  $versao=(Wait-Resposta ($servidor.Cdp('Browser.getVersion','{}')) | ConvertFrom-Json).product
+  $url="$($servidor.Origem)/gude.html?pr=$($u.pr)&pista=$($u.pista)"
+  Add-Amostra
+  [void](Wait-Resposta ($servidor.Cdp('Target.createTarget',(@{url=$url} | ConvertTo-Json -Compress))))
+  $x=Wait-Resposta $servidor.Resultado | ConvertFrom-Json
+  Add-Amostra
+  if($x.erro){throw $x.erro}
+  $depois=Get-Placa
+  if($depois.renderer -ne $info.renderer -or $depois.canvas -ne $info.canvas){throw 'Renderizador mudou'}
+  foreach($t in $x.tomadas){foreach($k in $u.campos){if(-not ($t.ms.$k -gt 0)){throw "Tempo inválido: $k"}}}
+  $x | Add-Member -NotePropertyMembers @{nome=$u.nome;pr=$u.pr;pista=$u.pista;cpu=1;chrome=$versao;renderer=$info.renderer;canvas=$info.canvas}
+  try {[void]$servidor.Cdp('Browser.close','{}').Wait(1000)} catch {Write-Linha 'Canal CDP fechado ao sair'}
+  [void]$chromeProcess.WaitForExit(1500)
+  return [pscustomobject]@{Bloco=$x;Amostras=$amostras}
+ } finally {
+  [ArcFila]::Encerrar($job)
+  $servidor.Dispose()
+  if(Test-Path $perfil){Remove-Item -LiteralPath $perfil -Recurse -Force -ErrorAction SilentlyContinue}
+ }
 }
 # CPU de terceiros (%) entre dois instantes, pelas amostras que os cercam
 function Measure-Terceiros($Amostras,[long]$De,[long]$Ate){

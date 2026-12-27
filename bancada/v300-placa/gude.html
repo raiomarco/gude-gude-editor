@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<style>body {margin:0} iframe {display:block; border:0; width:1280px; height:800px}</style>
+<body>
+<script type="module">
+const params = new URLSearchParams(location.search);
+const pr = params.get("pr"), pista = params.get("pista");
+const relato = x => fetch("/fim?"+encodeURIComponent(JSON.stringify(x)));
+try {
+  const versoes = await (await fetch("versoes.json")).json();
+  const def = pista === "cima1" ? null : await (await fetch(pista+".json")).json();
+  const tomadas = [];
+  for (const lado of ["base", pr, pr, "base"]) {
+    const f = document.createElement("iframe");
+    f.src = lado+"/index.html";
+    const pronto = new Promise(resolve => { f.onload = resolve; });
+    document.body.append(f);
+    await pronto;
+    const w = f.contentWindow;
+    if (w.Math.random() !== .125 || w.devicePixelRatio !== 1 || w.innerWidth !== 1280 || w.innerHeight !== 800) throw Error("ambiente");
+    const inicio = Date.now();
+    const { ms, estado } = await w.medir({ pr, pista, def: w.structuredClone(def) });
+    const fim = Date.now();
+    if (w.erros.length) throw Error(w.erros.join(", "));
+    if (tomadas.length && JSON.stringify(estado) !== JSON.stringify(tomadas[0].estado)) throw Error("estado divergente");
+    tomadas.push({ sha: versoes[lado], inicio, fim, estado, ms });
+    f.remove();
+  }
+  await relato({ tomadas });
+} catch(e) {
+  await relato({ erro: String(e)+" "+e.stack });
+}
+</script>
