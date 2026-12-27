@@ -1,0 +1,21 @@
+load1=32.00 inicio=2026-12-27T19:15:41-03:00
+{"pista":"tudo-caro","caso":"soltar","nA":14,"nB":14,"A":190.458,"B":155.567,"ganho":0.1832,"ruidoA":146.658,"ruidoB":153.774,"load1":32.88,"carga0":32}
+{"pista":"tudo-caro","caso":"girar","nA":14,"nB":14,"A":133.496,"B":128.823,"ganho":0.035,"ruidoA":60.071,"ruidoB":54.886,"load1":32.88,"carga0":32}
+{"pista":"tudo-caro","caso":"apagar","nA":14,"nB":14,"A":124.272,"B":96.264,"ganho":0.2254,"ruidoA":70.861,"ruidoB":70.959,"load1":31.61,"carga0":32}
+{"pista":"cima4","caso":"soltar","nA":14,"nB":14,"A":119.745,"B":103.549,"ganho":0.1353,"ruidoA":47.824,"ruidoB":56.669,"load1":30.36,"carga0":32}
+{"pista":"cima4","caso":"girar","nA":14,"nB":14,"A":131.616,"B":116.863,"ganho":0.1121,"ruidoA":46.669,"ruidoB":50.537,"load1":29.45,"carga0":32}
+{"pista":"cima4","caso":"apagar","nA":14,"nB":14,"A":101.608,"B":86.295,"ganho":0.1507,"ruidoA":58.627,"ruidoB":34.008,"load1":29.45,"carga0":32}
+{"pista":"cima1","caso":"soltar","nA":14,"nB":14,"A":4.359,"B":3.692,"ganho":0.1531,"ruidoA":5.66,"ruidoB":4.488,"load1":29.45,"carga0":32}
+{"pista":"cima1","caso":"girar","nA":14,"nB":14,"A":4.383,"B":3.723,"ganho":0.1505,"ruidoA":3.247,"ruidoB":1.458,"load1":29.45,"carga0":32}
+{"pista":"cima1","caso":"apagar","nA":14,"nB":14,"A":4.287,"B":3.686,"ganho":0.1403,"ruidoA":4.002,"ruidoB":2.454,"load1":29.45,"carga0":32}
+{"renderer":"ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4090 Laptop GPU (0x00002757)), NVIDIA-620.85.2.0)","carga0":27.81}
+{"pista":"tudo-caro","caso":"soltar","A":83.2,"B":87.1,"ganho":-0.0469,"ruidoA":67.3,"ruidoB":36.3,"load1":25.31}
+{"pista":"tudo-caro","caso":"girar","A":68.3,"B":85.1,"ganho":-0.246,"ruidoA":67.8,"ruidoB":72.9,"load1":22.8}
+{"pista":"tudo-caro","caso":"apagar","A":68.4,"B":105.8,"ganho":-0.5468,"ruidoA":103.5,"ruidoB":74.1,"load1":18.55}
+{"pista":"cima4","caso":"soltar","A":55.3,"B":62.5,"ganho":-0.1302,"ruidoA":34,"ruidoB":49,"load1":17.86}
+{"pista":"cima4","caso":"girar","A":64.3,"B":92.7,"ganho":-0.4417,"ruidoA":88.5,"ruidoB":90,"load1":18.53}
+{"pista":"cima4","caso":"apagar","A":76.8,"B":104.9,"ganho":-0.3659,"ruidoA":55.3,"ruidoB":97.1,"load1":16.72}
+{"pista":"cima1","caso":"soltar","A":2.4,"B":3.3,"ganho":-0.375,"ruidoA":2.5,"ruidoB":2.3,"load1":16.34}
+{"pista":"cima1","caso":"girar","A":1.7,"B":2.1,"ganho":-0.2353,"ruidoA":1.6,"ruidoB":1.5,"load1":16.34}
+{"pista":"cima1","caso":"apagar","A":1.3,"B":1.4,"ganho":-0.0769,"ruidoA":0.7,"ruidoB":0.8,"load1":16.34}
+fim=2026-12-27T19:18:10-03:00 load1=16.34

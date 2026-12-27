@@ -1,0 +1,9 @@
+{"pista":"tudo-caro","caso":"soltar","n":5,"gesto":771.8,"reanalisar":84.6,"lados":41.7,"fracGesto":0.054,"fracReanalisar":0.4929,"load1":21.39,"carga0":21.85,"motor":"chrome-headless-software"}
+{"pista":"tudo-caro","caso":"girar","n":5,"gesto":801.6,"reanalisar":68.7,"lados":30.6,"fracGesto":0.0382,"fracReanalisar":0.4454,"load1":21.39,"carga0":21.85,"motor":"chrome-headless-software"}
+{"pista":"tudo-caro","caso":"apagar","n":5,"gesto":1060.8,"reanalisar":57.2,"lados":26.2,"fracGesto":0.0247,"fracReanalisar":0.458,"load1":21.39,"carga0":21.85,"motor":"chrome-headless-software"}
+{"pista":"cima4","caso":"soltar","n":5,"gesto":702.8,"reanalisar":52.7,"lados":18.3,"fracGesto":0.026,"fracReanalisar":0.3472,"load1":21.95,"carga0":21.85,"motor":"chrome-headless-software"}
+{"pista":"cima4","caso":"girar","n":5,"gesto":693.4,"reanalisar":55.5,"lados":20.3,"fracGesto":0.0293,"fracReanalisar":0.3658,"load1":21.95,"carga0":21.85,"motor":"chrome-headless-software"}
+{"pista":"cima4","caso":"apagar","n":5,"gesto":856.2,"reanalisar":75.6,"lados":22.2,"fracGesto":0.0259,"fracReanalisar":0.2937,"load1":21.95,"carga0":21.85,"motor":"chrome-headless-software"}
+{"pista":"cima1","caso":"soltar","n":5,"gesto":24.2,"reanalisar":1.9,"lados":0.8,"fracGesto":0.0331,"fracReanalisar":0.4211,"load1":21.39,"carga0":21.85,"motor":"chrome-headless-software"}
+{"pista":"cima1","caso":"girar","n":5,"gesto":33.5,"reanalisar":1.8,"lados":0.5,"fracGesto":0.0149,"fracReanalisar":0.2778,"load1":21.39,"carga0":21.85,"motor":"chrome-headless-software"}
+{"pista":"cima1","caso":"apagar","n":5,"gesto":33,"reanalisar":1.5,"lados":0.5,"fracGesto":0.0152,"fracReanalisar":0.3333,"load1":21.39,"carga0":21.85,"motor":"chrome-headless-software"}
