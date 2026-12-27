@@ -1,0 +1,297 @@
+2026-12-27T08:03:09.8474596-03:00 INÍCIO 102 blocos, até 08:21:58
+2026-12-27T08:03:11.7509959-03:00 Crashpad do Chrome 160276 encerrado, PID 147204
+2026-12-27T08:03:11.8537181-03:00 placa-cores-canhao-canhoes-198-01 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:03:21.7010810-03:00 OK placa-cores-canhao-canhoes-198-01 em 11.75 s, CPU alheia até 23.49%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:03:22.2746172-03:00 Crashpad do Chrome 121504 encerrado, PID 115852
+2026-12-27T08:03:22.3957610-03:00 placa-cores-canhao-tudo-caro-01 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:03:44.1703669-03:00 OK placa-cores-canhao-tudo-caro-01 em 22.38 s, CPU alheia até 15.95%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:03:44.9815836-03:00 Crashpad do Chrome 160412 encerrado, PID 143384
+2026-12-27T08:03:45.0637794-03:00 placa-cores-canhao-canhoes-198-02 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:03:54.9366356-03:00 OK placa-cores-canhao-canhoes-198-02 em 10.71 s, CPU alheia até 20.71%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:03:56.7796109-03:00 Crashpad do Chrome 29488 encerrado, PID 114364
+2026-12-27T08:03:56.9179676-03:00 placa-cores-canhao-tudo-caro-02 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:04:19.4169324-03:00 OK placa-cores-canhao-tudo-caro-02 em 24.43 s, CPU alheia até 21.38%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:04:19.8879222-03:00 Crashpad do Chrome 36532 encerrado, PID 144576
+2026-12-27T08:04:19.9780440-03:00 placa-cores-canhao-canhoes-198-03 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:04:29.6358171-03:00 OK placa-cores-canhao-canhoes-198-03 em 10.18 s, CPU alheia até 14.28%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:04:30.2313651-03:00 Crashpad do Chrome 71240 encerrado, PID 19852
+2026-12-27T08:04:30.4026874-03:00 placa-cores-canhao-tudo-caro-03 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:04:51.8556221-03:00 OK placa-cores-canhao-tudo-caro-03 em 22.11 s, CPU alheia até 19.72%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:04:52.3684248-03:00 Crashpad do Chrome 34984 encerrado, PID 164892
+2026-12-27T08:04:52.5023816-03:00 placa-cores-canhao-canhoes-198-04 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:05:02.1447744-03:00 OK placa-cores-canhao-canhoes-198-04 em 10.23 s, CPU alheia até 17.07%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:05:02.8370154-03:00 Crashpad do Chrome 35572 encerrado, PID 134472
+2026-12-27T08:05:02.9440166-03:00 placa-cores-canhao-tudo-caro-04 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:05:24.8582923-03:00 OK placa-cores-canhao-tudo-caro-04 em 22.66 s, CPU alheia até 22.8%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:05:25.3934387-03:00 Crashpad do Chrome 42988 encerrado, PID 179184
+2026-12-27T08:05:25.5351503-03:00 placa-cores-canhao-canhoes-198-05 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:05:35.0611488-03:00 OK placa-cores-canhao-canhoes-198-05 em 10.13 s, CPU alheia até 14.71%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:05:35.6703805-03:00 Crashpad do Chrome 128068 encerrado, PID 147480
+2026-12-27T08:05:35.7621983-03:00 placa-cores-canhao-tudo-caro-05 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:05:57.6380071-03:00 OK placa-cores-canhao-tudo-caro-05 em 22.5 s, CPU alheia até 22.06%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:05:58.2369628-03:00 Crashpad do Chrome 165780 encerrado, PID 86740
+2026-12-27T08:05:58.3576448-03:00 placa-cores-canhao-canhoes-198-06 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:06:08.0373706-03:00 OK placa-cores-canhao-canhoes-198-06 em 10.31 s, CPU alheia até 15.46%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:06:08.6856364-03:00 Crashpad do Chrome 17112 encerrado, PID 166128
+2026-12-27T08:06:08.7672966-03:00 placa-cores-canhao-tudo-caro-06 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:06:30.5669581-03:00 OK placa-cores-canhao-tudo-caro-06 em 22.49 s, CPU alheia até 20.87%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:06:31.1421204-03:00 Crashpad do Chrome 100564 encerrado, PID 59284
+2026-12-27T08:06:31.2201872-03:00 placa-cores-canhao-canhoes-198-07 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:06:40.8800688-03:00 OK placa-cores-canhao-canhoes-198-07 em 10.25 s, CPU alheia até 14.28%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:06:41.4045182-03:00 Crashpad do Chrome 166700 encerrado, PID 125672
+2026-12-27T08:06:41.5206845-03:00 placa-cores-canhao-tudo-caro-07 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:07:03.3482824-03:00 OK placa-cores-canhao-tudo-caro-07 em 22.42 s, CPU alheia até 21.24%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:07:03.8568485-03:00 Crashpad do Chrome 37156 encerrado, PID 135556
+2026-12-27T08:07:04.0361271-03:00 placa-cores-canhao-canhoes-198-08 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:07:13.8203175-03:00 OK placa-cores-canhao-canhoes-198-08 em 10.43 s, CPU alheia até 19.5%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:07:14.4391871-03:00 Crashpad do Chrome 125068 encerrado, PID 111828
+2026-12-27T08:07:14.5389044-03:00 placa-cores-canhao-tudo-caro-08 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:07:36.2051474-03:00 OK placa-cores-canhao-tudo-caro-08 em 22.31 s, CPU alheia até 19.49%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:07:36.9553857-03:00 Crashpad do Chrome 19212 encerrado, PID 97196
+2026-12-27T08:07:37.0823099-03:00 placa-cores-canhao-canhoes-198-09 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:07:47.0865885-03:00 OK placa-cores-canhao-canhoes-198-09 em 10.8 s, CPU alheia até 22.65%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:07:47.6501547-03:00 Crashpad do Chrome 84700 encerrado, PID 119596
+2026-12-27T08:07:47.8130266-03:00 placa-cores-canhao-tudo-caro-09 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:08:09.6543363-03:00 OK placa-cores-canhao-tudo-caro-09 em 22.48 s, CPU alheia até 15.65%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:08:10.3949664-03:00 Crashpad do Chrome 144068 encerrado, PID 15808
+2026-12-27T08:08:10.5175143-03:00 placa-cores-canhao-canhoes-198-10 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:08:20.6649670-03:00 OK placa-cores-canhao-canhoes-198-10 em 10.93 s, CPU alheia até 23.71%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:08:21.2751425-03:00 Crashpad do Chrome 96916 encerrado, PID 19876
+2026-12-27T08:08:21.3571443-03:00 placa-cores-canhao-tudo-caro-10 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:08:43.0123492-03:00 OK placa-cores-canhao-tudo-caro-10 em 22.26 s, CPU alheia até 14.91%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:08:43.5266458-03:00 Crashpad do Chrome 139332 encerrado, PID 112608
+2026-12-27T08:08:43.6565226-03:00 placa-cores-canhao-canhoes-198-11 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:08:53.4719713-03:00 OK placa-cores-canhao-canhoes-198-11 em 10.4 s, CPU alheia até 19.75%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:08:55.4756374-03:00 Crashpad do Chrome 171652 encerrado, PID 169464
+2026-12-27T08:08:55.5639232-03:00 placa-cores-canhao-tudo-caro-11 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:09:17.5176983-03:00 OK placa-cores-canhao-tudo-caro-11 em 23.96 s, CPU alheia até 19.28%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:09:18.2192101-03:00 Crashpad do Chrome 145764 encerrado, PID 21680
+2026-12-27T08:09:18.3053091-03:00 placa-cores-canhao-canhoes-198-12 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:09:28.1369695-03:00 OK placa-cores-canhao-canhoes-198-12 em 10.53 s, CPU alheia até 18.5%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:09:28.7091081-03:00 Crashpad do Chrome 138116 encerrado, PID 91740
+2026-12-27T08:09:28.8679157-03:00 placa-cores-canhao-tudo-caro-12 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:09:51.0207564-03:00 OK placa-cores-canhao-tudo-caro-12 em 22.84 s, CPU alheia até 20.81%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:09:51.5837064-03:00 Crashpad do Chrome 147576 encerrado, PID 86740
+2026-12-27T08:09:51.6661092-03:00 placa-cores-canhao-canhoes-198-13 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:10:01.3643849-03:00 OK placa-cores-canhao-canhoes-198-13 em 10.28 s, CPU alheia até 15.94%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:10:02.3450752-03:00 Crashpad do Chrome 118624 encerrado, PID 134364
+2026-12-27T08:10:02.4750448-03:00 placa-cores-canhao-tudo-caro-13 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:10:24.4770835-03:00 OK placa-cores-canhao-tudo-caro-13 em 23.03 s, CPU alheia até 24%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:10:25.1378830-03:00 Crashpad do Chrome 141136 encerrado, PID 153996
+2026-12-27T08:10:25.2601085-03:00 placa-cores-canhao-canhoes-198-14 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:10:34.9466278-03:00 OK placa-cores-canhao-canhoes-198-14 em 10.38 s, CPU alheia até 14.51%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:10:35.4607320-03:00 Crashpad do Chrome 131804 encerrado, PID 6852
+2026-12-27T08:10:35.5705739-03:00 placa-cores-canhao-tudo-caro-14 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:10:58.0356618-03:00 OK placa-cores-canhao-tudo-caro-14 em 23.03 s, CPU alheia até 21.22%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:10:58.6715226-03:00 Crashpad do Chrome 37428 encerrado, PID 178516
+2026-12-27T08:10:58.8064841-03:00 placa-cores-canhao-canhoes-198-15 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:11:08.6022190-03:00 OK placa-cores-canhao-canhoes-198-15 em 10.47 s, CPU alheia até 17.25%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:11:09.1368594-03:00 Crashpad do Chrome 48028 encerrado, PID 127372
+2026-12-27T08:11:09.2432602-03:00 placa-cores-canhao-tudo-caro-15 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:11:31.3155841-03:00 OK placa-cores-canhao-tudo-caro-15 em 22.65 s, CPU alheia até 22.16%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:11:31.9190616-03:00 Crashpad do Chrome 42264 encerrado, PID 132604
+2026-12-27T08:11:31.9969002-03:00 placa-cores-canhao-canhoes-198-16 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:11:41.8055107-03:00 OK placa-cores-canhao-canhoes-198-16 em 10.4 s, CPU alheia até 16.95%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:11:42.3740761-03:00 Crashpad do Chrome 141208 encerrado, PID 34824
+2026-12-27T08:11:42.5432667-03:00 placa-cores-canhao-tudo-caro-16 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:04.1893103-03:00 OK placa-cores-canhao-tudo-caro-16 em 22.3 s, CPU alheia até 22.13%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:04.8942730-03:00 Crashpad do Chrome 177072 encerrado, PID 142172
+2026-12-27T08:12:05.0192256-03:00 placa-cores-canhao-canhoes-198-17 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:15.4466205-03:00 OK placa-cores-canhao-canhoes-198-17 em 11.21 s, CPU alheia até 21.94%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:16.1358442-03:00 Crashpad do Chrome 172076 encerrado, PID 48496
+2026-12-27T08:12:16.2335830-03:00 placa-cores-canhao-tudo-caro-17 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:38.1014709-03:00 OK placa-cores-canhao-tudo-caro-17 em 22.59 s, CPU alheia até 20.58%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:39.6380864-03:00 Crashpad do Chrome 49624 encerrado, PID 86632
+2026-12-27T08:12:39.7749373-03:00 placa-arrasto-reuso-canhoes-198-01 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:42.0880718-03:00 OK placa-arrasto-reuso-canhoes-198-01 em 3.9 s, CPU alheia até 20.02%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:42.8814175-03:00 Crashpad do Chrome 178700 encerrado, PID 129580
+2026-12-27T08:12:42.9614049-03:00 placa-arrasto-reuso-tudo-caro-01 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:44.4680861-03:00 OK placa-arrasto-reuso-tudo-caro-01 em 2.32 s, CPU alheia até 16.67%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:44.9385969-03:00 Crashpad do Chrome 86520 encerrado, PID 117720
+2026-12-27T08:12:45.0583396-03:00 placa-arrasto-reuso-canhoes-198-02 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:47.2795012-03:00 OK placa-arrasto-reuso-canhoes-198-02 em 2.77 s, CPU alheia até 16%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:47.9897606-03:00 Crashpad do Chrome 27804 encerrado, PID 133536
+2026-12-27T08:12:48.1536917-03:00 placa-arrasto-reuso-tudo-caro-02 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:49.6422802-03:00 OK placa-arrasto-reuso-tudo-caro-02 em 2.29 s, CPU alheia até 18.26%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:50.2121711-03:00 Crashpad do Chrome 142936 encerrado, PID 135140
+2026-12-27T08:12:50.2945411-03:00 placa-arrasto-reuso-canhoes-198-03 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:52.4839413-03:00 OK placa-arrasto-reuso-canhoes-198-03 em 2.79 s, CPU alheia até 16.88%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:53.1443051-03:00 Crashpad do Chrome 50476 encerrado, PID 108400
+2026-12-27T08:12:53.2310581-03:00 placa-arrasto-reuso-tudo-caro-03 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:54.6703837-03:00 OK placa-arrasto-reuso-tudo-caro-03 em 2.14 s, CPU alheia até 18.68%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:55.2861116-03:00 Crashpad do Chrome 82896 encerrado, PID 159856
+2026-12-27T08:12:55.4244592-03:00 placa-arrasto-reuso-canhoes-198-04 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:57.7130478-03:00 OK placa-arrasto-reuso-canhoes-198-04 em 2.96 s, CPU alheia até 16.43%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:58.2469438-03:00 Crashpad do Chrome 55908 encerrado, PID 88260
+2026-12-27T08:12:58.3702112-03:00 placa-arrasto-reuso-tudo-caro-04 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:12:59.8524346-03:00 OK placa-arrasto-reuso-tudo-caro-04 em 2.08 s, CPU alheia até 17.85%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:00.4468062-03:00 Crashpad do Chrome 171984 encerrado, PID 142396
+2026-12-27T08:13:00.5685304-03:00 placa-arrasto-reuso-canhoes-198-05 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:02.8887974-03:00 OK placa-arrasto-reuso-canhoes-198-05 em 2.95 s, CPU alheia até 13.15%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:03.5043776-03:00 Crashpad do Chrome 179076 encerrado, PID 29848
+2026-12-27T08:13:03.6194196-03:00 placa-arrasto-reuso-tudo-caro-05 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:05.3256396-03:00 OK placa-arrasto-reuso-tudo-caro-05 em 2.35 s, CPU alheia até 16.57%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:05.9984364-03:00 Crashpad do Chrome 9008 encerrado, PID 168832
+2026-12-27T08:13:06.1184223-03:00 placa-arrasto-reuso-canhoes-198-06 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:08.3453115-03:00 OK placa-arrasto-reuso-canhoes-198-06 em 2.93 s, CPU alheia até 17.01%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:08.9032100-03:00 Crashpad do Chrome 156620 encerrado, PID 137832
+2026-12-27T08:13:09.0077524-03:00 placa-arrasto-reuso-tudo-caro-06 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:10.4184376-03:00 OK placa-arrasto-reuso-tudo-caro-06 em 1.99 s, CPU alheia até 19.27%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:11.0577809-03:00 Crashpad do Chrome 131544 encerrado, PID 99876
+2026-12-27T08:13:11.2032958-03:00 placa-arrasto-reuso-canhoes-198-07 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:13.5964287-03:00 DESCARTE placa-arrasto-reuso-canhoes-198-07 em 3.1 s, CPU alheia até 25.5%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:14.2256252-03:00 Crashpad do Chrome 157060 encerrado, PID 150660
+2026-12-27T08:13:14.3379579-03:00 placa-arrasto-reuso-canhoes-198-07 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:16.7537009-03:00 DESCARTE placa-arrasto-reuso-canhoes-198-07 em 3.08 s, CPU alheia até 25.12%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:17.3929368-03:00 Crashpad do Chrome 154560 encerrado, PID 127428
+2026-12-27T08:13:17.5600923-03:00 placa-arrasto-reuso-tudo-caro-07 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:19.5894888-03:00 OK placa-arrasto-reuso-tudo-caro-07 em 2.78 s, CPU alheia até 19.98%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:20.1390486-03:00 Crashpad do Chrome 167816 encerrado, PID 118888
+2026-12-27T08:13:20.2714803-03:00 placa-arrasto-reuso-canhoes-198-08 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:22.6211173-03:00 OK placa-arrasto-reuso-canhoes-198-08 em 2.95 s, CPU alheia até 18.13%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:23.2593681-03:00 Crashpad do Chrome 97024 encerrado, PID 35036
+2026-12-27T08:13:23.3982491-03:00 placa-arrasto-reuso-tudo-caro-08 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:24.8946738-03:00 OK placa-arrasto-reuso-tudo-caro-08 em 2.19 s, CPU alheia até 17.85%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:25.7201116-03:00 Crashpad do Chrome 48036 encerrado, PID 95800
+2026-12-27T08:13:25.8543601-03:00 placa-arrasto-reuso-canhoes-198-09 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:28.1350579-03:00 OK placa-arrasto-reuso-canhoes-198-09 em 3.18 s, CPU alheia até 20.91%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:28.7844775-03:00 Crashpad do Chrome 38032 encerrado, PID 168500
+2026-12-27T08:13:28.9040789-03:00 placa-arrasto-reuso-tudo-caro-09 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:30.4248836-03:00 OK placa-arrasto-reuso-tudo-caro-09 em 2.2 s, CPU alheia até 15.25%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:31.0504542-03:00 Crashpad do Chrome 162956 encerrado, PID 126432
+2026-12-27T08:13:31.1723078-03:00 placa-arrasto-reuso-canhoes-198-10 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:33.3730044-03:00 OK placa-arrasto-reuso-canhoes-198-10 em 2.86 s, CPU alheia até 14.87%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:33.9438890-03:00 Crashpad do Chrome 73244 encerrado, PID 20548
+2026-12-27T08:13:34.0817656-03:00 placa-arrasto-reuso-tudo-caro-10 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:35.5531285-03:00 OK placa-arrasto-reuso-tudo-caro-10 em 2.1 s, CPU alheia até 19.44%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:36.1265955-03:00 Crashpad do Chrome 100240 encerrado, PID 144524
+2026-12-27T08:13:36.2477795-03:00 placa-arrasto-reuso-canhoes-198-11 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:38.5130577-03:00 OK placa-arrasto-reuso-canhoes-198-11 em 2.91 s, CPU alheia até 15.83%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:39.1528294-03:00 Crashpad do Chrome 168164 encerrado, PID 159384
+2026-12-27T08:13:39.2831136-03:00 placa-arrasto-reuso-tudo-caro-11 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:40.7914478-03:00 OK placa-arrasto-reuso-tudo-caro-11 em 2.21 s, CPU alheia até 15.12%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:41.4579448-03:00 Crashpad do Chrome 130204 encerrado, PID 100040
+2026-12-27T08:13:41.5346361-03:00 placa-arrasto-reuso-canhoes-198-12 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:43.9490733-03:00 OK placa-arrasto-reuso-canhoes-198-12 em 3.07 s, CPU alheia até 19.5%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:44.6069821-03:00 Crashpad do Chrome 174924 encerrado, PID 99792
+2026-12-27T08:13:44.7699110-03:00 placa-arrasto-reuso-tudo-caro-12 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:46.3266134-03:00 OK placa-arrasto-reuso-tudo-caro-12 em 2.32 s, CPU alheia até 13.86%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:46.8462178-03:00 Crashpad do Chrome 123708 encerrado, PID 83100
+2026-12-27T08:13:46.9633063-03:00 placa-arrasto-reuso-canhoes-198-13 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:49.2723849-03:00 OK placa-arrasto-reuso-canhoes-198-13 em 2.9 s, CPU alheia até 19.6%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:49.9368848-03:00 Crashpad do Chrome 140940 encerrado, PID 138200
+2026-12-27T08:13:50.0398607-03:00 placa-arrasto-reuso-tudo-caro-13 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:51.5575985-03:00 OK placa-arrasto-reuso-tudo-caro-13 em 2.2 s, CPU alheia até 24.68%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:52.2707141-03:00 Crashpad do Chrome 150508 encerrado, PID 35584
+2026-12-27T08:13:52.4244409-03:00 placa-arrasto-reuso-canhoes-198-14 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:55.0517825-03:00 OK placa-arrasto-reuso-canhoes-198-14 em 3.4 s, CPU alheia até 21.5%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:56.0895482-03:00 Crashpad do Chrome 158804 encerrado, PID 169648
+2026-12-27T08:13:56.2214687-03:00 placa-arrasto-reuso-tudo-caro-14 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:57.9476754-03:00 OK placa-arrasto-reuso-tudo-caro-14 em 2.84 s, CPU alheia até 17.83%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:13:58.5417298-03:00 Crashpad do Chrome 84064 encerrado, PID 163748
+2026-12-27T08:13:58.6167586-03:00 placa-arrasto-reuso-canhoes-198-15 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:01.1606947-03:00 OK placa-arrasto-reuso-canhoes-198-15 em 3.12 s, CPU alheia até 15.18%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:01.7190018-03:00 Crashpad do Chrome 130848 encerrado, PID 107380
+2026-12-27T08:14:01.8571431-03:00 placa-arrasto-reuso-tudo-caro-15 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:03.5477641-03:00 OK placa-arrasto-reuso-tudo-caro-15 em 2.33 s, CPU alheia até 17.71%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:04.1226157-03:00 Crashpad do Chrome 89696 encerrado, PID 47360
+2026-12-27T08:14:04.2266587-03:00 placa-arrasto-reuso-canhoes-198-16 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:06.9521271-03:00 OK placa-arrasto-reuso-canhoes-198-16 em 3.32 s, CPU alheia até 15.76%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:07.4121758-03:00 Crashpad do Chrome 178924 encerrado, PID 117304
+2026-12-27T08:14:07.5496307-03:00 placa-arrasto-reuso-tudo-caro-16 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:09.3704388-03:00 OK placa-arrasto-reuso-tudo-caro-16 em 2.38 s, CPU alheia até 16.09%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:10.5065904-03:00 Crashpad do Chrome 154352 encerrado, PID 119876
+2026-12-27T08:14:10.6281941-03:00 placa-arrasto-reuso-canhoes-198-17 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:13.2715540-03:00 OK placa-arrasto-reuso-canhoes-198-17 em 3.86 s, CPU alheia até 14.15%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:14.1265367-03:00 Crashpad do Chrome 30796 encerrado, PID 165596
+2026-12-27T08:14:14.2216136-03:00 placa-arrasto-reuso-tudo-caro-17 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:15.9558751-03:00 OK placa-arrasto-reuso-tudo-caro-17 em 2.62 s, CPU alheia até 15.31%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:16.8014884-03:00 Crashpad do Chrome 132332 encerrado, PID 129412
+2026-12-27T08:14:16.8831970-03:00 placa-desenho-cache-cima1-01 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:21.6525679-03:00 OK placa-desenho-cache-cima1-01 em 5.62 s, CPU alheia até 17.6%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:22.3044685-03:00 Crashpad do Chrome 76532 encerrado, PID 167668
+2026-12-27T08:14:22.3839487-03:00 placa-desenho-cache-cima1-02 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:26.8098949-03:00 OK placa-desenho-cache-cima1-02 em 5.07 s, CPU alheia até 14.18%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:27.4273240-03:00 Crashpad do Chrome 29004 encerrado, PID 171380
+2026-12-27T08:14:27.5605123-03:00 placa-desenho-cache-cima1-03 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:32.2847550-03:00 OK placa-desenho-cache-cima1-03 em 5.41 s, CPU alheia até 23.37%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:32.9014706-03:00 Crashpad do Chrome 84608 encerrado, PID 127852
+2026-12-27T08:14:32.9913022-03:00 placa-desenho-cache-cima1-04 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:37.7599002-03:00 OK placa-desenho-cache-cima1-04 em 5.39 s, CPU alheia até 19.07%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:38.3792367-03:00 Crashpad do Chrome 116168 encerrado, PID 42992
+2026-12-27T08:14:38.5230796-03:00 placa-desenho-cache-cima1-05 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:43.0152940-03:00 OK placa-desenho-cache-cima1-05 em 5.17 s, CPU alheia até 14%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:43.6517943-03:00 Crashpad do Chrome 153140 encerrado, PID 145820
+2026-12-27T08:14:43.7508056-03:00 placa-desenho-cache-cima1-06 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:48.1732311-03:00 OK placa-desenho-cache-cima1-06 em 5.06 s, CPU alheia até 13.81%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:49.0110321-03:00 Crashpad do Chrome 152644 encerrado, PID 173044
+2026-12-27T08:14:49.1399312-03:00 placa-desenho-cache-cima1-07 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:53.6580641-03:00 OK placa-desenho-cache-cima1-07 em 5.41 s, CPU alheia até 19.19%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:54.6004543-03:00 Crashpad do Chrome 120948 encerrado, PID 107848
+2026-12-27T08:14:54.7368911-03:00 placa-desenho-cache-cima1-08 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:59.1715619-03:00 OK placa-desenho-cache-cima1-08 em 5.44 s, CPU alheia até 14.97%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:14:59.7078183-03:00 Crashpad do Chrome 116972 encerrado, PID 171652
+2026-12-27T08:14:59.8668516-03:00 placa-desenho-cache-cima1-09 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:04.3923790-03:00 OK placa-desenho-cache-cima1-09 em 5.13 s, CPU alheia até 17.27%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:05.5421897-03:00 Crashpad do Chrome 180188 encerrado, PID 79700
+2026-12-27T08:15:05.7439191-03:00 placa-desenho-cache-cima1-10 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:10.4515421-03:00 OK placa-desenho-cache-cima1-10 em 5.99 s, CPU alheia até 24.13%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:11.0852613-03:00 Crashpad do Chrome 179992 encerrado, PID 56904
+2026-12-27T08:15:11.2674103-03:00 placa-desenho-cache-cima1-11 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:15.7633213-03:00 OK placa-desenho-cache-cima1-11 em 5.23 s, CPU alheia até 14.6%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:16.2981818-03:00 Crashpad do Chrome 131996 encerrado, PID 168036
+2026-12-27T08:15:16.4135912-03:00 placa-desenho-cache-cima1-12 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:20.8974072-03:00 OK placa-desenho-cache-cima1-12 em 5.04 s, CPU alheia até 13.85%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:21.7842219-03:00 Crashpad do Chrome 115276 encerrado, PID 131468
+2026-12-27T08:15:21.9318859-03:00 placa-desenho-cache-cima1-13 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:26.4368988-03:00 OK placa-desenho-cache-cima1-13 em 5.45 s, CPU alheia até 16.63%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:27.0402820-03:00 Crashpad do Chrome 169856 encerrado, PID 126904
+2026-12-27T08:15:27.1954018-03:00 placa-desenho-cache-cima1-14 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:31.8163155-03:00 OK placa-desenho-cache-cima1-14 em 5.32 s, CPU alheia até 20.28%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:32.6722513-03:00 Crashpad do Chrome 149608 encerrado, PID 84984
+2026-12-27T08:15:32.8003197-03:00 placa-desenho-cache-cima1-15 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:37.2826216-03:00 OK placa-desenho-cache-cima1-15 em 5.38 s, CPU alheia até 16.13%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:37.8567715-03:00 Crashpad do Chrome 145584 encerrado, PID 96564
+2026-12-27T08:15:38.0236263-03:00 placa-desenho-cache-cima1-16 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:42.5673198-03:00 OK placa-desenho-cache-cima1-16 em 5.21 s, CPU alheia até 20.14%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:43.6685840-03:00 Crashpad do Chrome 173604 encerrado, PID 23836
+2026-12-27T08:15:43.8482917-03:00 placa-desenho-cache-cima1-17 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:48.5292178-03:00 OK placa-desenho-cache-cima1-17 em 5.9 s, CPU alheia até 24.68%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:49.1747940-03:00 Crashpad do Chrome 83528 encerrado, PID 175944
+2026-12-27T08:15:49.2698892-03:00 placa-canhao-indice-canhoes-198-01 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:55.4351201-03:00 OK placa-canhao-indice-canhoes-198-01 em 6.81 s, CPU alheia até 17.64%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:15:56.1524698-03:00 Crashpad do Chrome 100496 encerrado, PID 79120
+2026-12-27T08:15:56.2321079-03:00 placa-canhao-indice-canhoes-198-02 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:02.4566261-03:00 OK placa-canhao-indice-canhoes-198-02 em 6.93 s, CPU alheia até 17.28%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:03.0340035-03:00 Crashpad do Chrome 141788 encerrado, PID 72152
+2026-12-27T08:16:03.2155637-03:00 placa-canhao-indice-canhoes-198-03 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:09.4142891-03:00 OK placa-canhao-indice-canhoes-198-03 em 6.87 s, CPU alheia até 14.9%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:10.2083758-03:00 Crashpad do Chrome 70440 encerrado, PID 60528
+2026-12-27T08:16:10.3233298-03:00 placa-canhao-indice-canhoes-198-04 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:16.4809082-03:00 OK placa-canhao-indice-canhoes-198-04 em 7.02 s, CPU alheia até 15.74%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:16.9880249-03:00 Crashpad do Chrome 163708 encerrado, PID 173532
+2026-12-27T08:16:17.0759692-03:00 placa-canhao-indice-canhoes-198-05 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:23.3726095-03:00 OK placa-canhao-indice-canhoes-198-05 em 6.83 s, CPU alheia até 22.5%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:23.9138719-03:00 Crashpad do Chrome 127244 encerrado, PID 140656
+2026-12-27T08:16:24.0381298-03:00 placa-canhao-indice-canhoes-198-06 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:30.3184022-03:00 OK placa-canhao-indice-canhoes-198-06 em 6.85 s, CPU alheia até 22.21%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:30.8006489-03:00 Crashpad do Chrome 126740 encerrado, PID 152300
+2026-12-27T08:16:30.9009366-03:00 placa-canhao-indice-canhoes-198-07 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:37.6904234-03:00 OK placa-canhao-indice-canhoes-198-07 em 7.33 s, CPU alheia até 22.11%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:38.4439629-03:00 Crashpad do Chrome 136756 encerrado, PID 124596
+2026-12-27T08:16:38.5367279-03:00 placa-canhao-indice-canhoes-198-08 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:45.2887826-03:00 OK placa-canhao-indice-canhoes-198-08 em 7.51 s, CPU alheia até 17.36%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:45.8465151-03:00 Crashpad do Chrome 46664 encerrado, PID 127360
+2026-12-27T08:16:45.9622662-03:00 placa-canhao-indice-canhoes-198-09 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:52.5168007-03:00 OK placa-canhao-indice-canhoes-198-09 em 7.18 s, CPU alheia até 21.79%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:53.1391919-03:00 Crashpad do Chrome 21228 encerrado, PID 93636
+2026-12-27T08:16:53.2891054-03:00 placa-canhao-indice-canhoes-198-10 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:16:59.6298994-03:00 DESCARTE placa-canhao-indice-canhoes-198-10 em 7.02 s, CPU alheia até 26.25%, ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:17:00.2195011-03:00 Crashpad do Chrome 93652 encerrado, PID 115700
+2026-12-27T08:17:00.3429236-03:00 placa-canhao-indice-canhoes-198-10 ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1664) canvas=enabled
+2026-12-27T08:17:07.8045700-03:00 Último pedido /gude.html, etapa 
+2026-12-27T08:17:08.0909498-03:00 Processo do bloco renderer
+2026-12-27T08:17:08.1768542-03:00 INTERROMPIDO: SEM PAGINA at Add-Amostra, C:\Users\mbenl\gude-v300\bancada\v300-placa\executor.ps1: line 58
+at Wait-Resposta, C:\Users\mbenl\gude-v300\bancada\v300-placa\executor.ps1: line 65
+at Invoke-Bloco, C:\Users\mbenl\gude-v300\bancada\v300-placa\executor.ps1: line 111
+at <ScriptBlock>, C:\Users\mbenl\gude-v300\bancada\v300-placa\lote.ps1: line 73

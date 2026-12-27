@@ -1,0 +1,9 @@
+cores-canhao canhoes-198 quadro 17/17 100.362 ÔåÆ 104.569 ms 3.14% A/A 15.66% DENTRO DO RU├ìDO
+cores-canhao canhoes-198 primeiro 17/17 914.900 ÔåÆ 955.050 ms 4.19% A/A 12.87% DENTRO DO RU├ìDO
+cores-canhao tudo-caro quadro 17/17 49.450 ÔåÆ 49.131 ms 1.57% A/A 5.21% DENTRO DO RU├ìDO
+cores-canhao tudo-caro primeiro 17/17 3136.850 ÔåÆ 3121.850 ms -0.06% A/A 2.03% DENTRO DO RU├ìDO
+arrasto-reuso canhoes-198 quadro1 16/17 55.392 ÔåÆ 53.192 ms -4.09% A/A 1.15% INCOMPLETO
+arrasto-reuso tudo-caro quadro1 17/17 29.517 ÔåÆ 22.717 ms -23.87% A/A 3.91% GANHO
+desenho-cache cima1 reabrir 17/17 304.800 ÔåÆ 285.350 ms -6.25% A/A 7.12% DENTRO DO RU├ìDO
+desenho-cache cima1 zoom 17/17 33.992 ÔåÆ 16.358 ms -51.75% A/A 10.26% GANHO
+canhao-indice canhoes-198 primeiro 9/17 934.200 ÔåÆ 838.150 ms -9.95% A/A 12.43% INCOMPLETO
