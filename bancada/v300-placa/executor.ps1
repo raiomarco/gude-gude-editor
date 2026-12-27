@@ -1,4 +1,4 @@
-# Job Object da n173, com limite de quatro processos na árvore do Chrome, BelowNormal,
+# Job Object da n173, com três vagas para o Chrome e uma para o PowerShell, BelowNormal,
 # sem limitar afinidade, e encerramento ao fechar o handle. Jogos de frota-medir.
 function Test-Jogo {
  if(Get-Process RobloxPlayerBeta -ErrorAction SilentlyContinue | Where-Object WorkingSet64 -ge 500MB){return $true}
@@ -29,7 +29,7 @@ public static class ArcFila {
  public static bool Nosso(IntPtr h,IntPtr p){ return IsProcessInJob(p,h,out var dentro) && dentro; }
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool CloseHandle(IntPtr h);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool GetSystemTimes(out long idle,out long kernel,out long user);
- public static IntPtr Criar(){ var h=CreateJobObject(IntPtr.Zero,null); if(h==IntPtr.Zero) throw new Win32Exception(); var i=new Extended(); i.basic.Flags=0x2028; i.basic.Priority=0x4000; i.basic.Active=4; if(!SetInformationJobObject(h,9,ref i,(uint)Marshal.SizeOf<Extended>())) throw new Win32Exception(); return h; }
+ public static IntPtr Criar(){ var h=CreateJobObject(IntPtr.Zero,null); if(h==IntPtr.Zero) throw new Win32Exception(); var i=new Extended(); i.basic.Flags=0x2028; i.basic.Priority=0x4000; i.basic.Active=3; if(!SetInformationJobObject(h,9,ref i,(uint)Marshal.SizeOf<Extended>())) throw new Win32Exception(); return h; }
  public static void Por(IntPtr h,IntPtr p){ if(!AssignProcessToJobObject(h,p)) throw new Win32Exception(); }
  // CPU total, ocupada e do job em unidades de 100 ns, depois a quantidade de processos ativos
  public static long[] Cpu(IntPtr h){ long i,k,u; Conta c; if(!GetSystemTimes(out i,out k,out u)) throw new Win32Exception(); if(!QueryInformationJobObject(h,1,out c,(uint)Marshal.SizeOf<Conta>(),IntPtr.Zero)) throw new Win32Exception(); return new long[]{k+u,k+u-i,c.User+c.Kernel,c.Active}; }
@@ -83,11 +83,13 @@ function Invoke-Bloco($u) {
  try {
   $i=[Diagnostics.ProcessStartInfo]::new($env:CHROMIUM)
   $i.UseShellExecute=$false; $i.WindowStyle='Hidden'; $i.WorkingDirectory=$raiz
+  # No Chrome oficial do Windows, --single-process internaliza o armazenamento,
+  # mas os dois renderizadores continuam em processos próprios.
   foreach($arg in @('--headless','--no-startup-window','--no-first-run','--no-default-browser-check',
     '--disable-background-networking','--disable-extensions','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--disable-component-update','--disable-sync',
     '--no-service-autorun','--disable-breakpad','--disable-crashpad-for-testing','--mute-audio',
     '--disable-features=SpareRendererForSitePerProcess,PaintHolding,MediaRouter,OptimizationHints','--disable-default-apps','--disable-component-extensions-with-background-pages',
-    '--enable-gpu','--in-process-gpu','--enable-features=NetworkServiceInProcess2','--renderer-process-limit=1',
+    '--enable-gpu','--single-process','--in-process-gpu','--enable-features=NetworkServiceInProcess2','--renderer-process-limit=1',
     '--force-device-scale-factor=1','--window-size=1280,800','--remote-debugging-port=0',"--user-data-dir=$perfil")){
    [void]$i.ArgumentList.Add($arg)
   }

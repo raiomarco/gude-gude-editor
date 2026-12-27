@@ -79,7 +79,7 @@ function ler(lote) {
     const vale = conferir(x, u);
     if (lote === "ensaio") {
       const pico = Math.max(...x.amostras.map(a => a[4]));
-      assert(pico > 0 && pico <= 4);
+      assert(pico > 0 && pico <= 3);
       console.log(u.nome, x.segundos, "s", x.chrome, x.renderer, x.canvas, "processos Chrome", pico, "CPU alheia máxima", Math.max(...x.terceiros).toFixed(2));
     }
     if (vale) g.bons.push(x);
