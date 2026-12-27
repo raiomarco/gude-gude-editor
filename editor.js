@@ -3021,7 +3021,18 @@ window.addEventListener("keydown", (e) => {
   else if (t === "-" || t === "_") zoom(1 / 1.25);
 });
 window.addEventListener("keyup", (e) => { if (e.key === " ") espacoApertado = false; teclasDaCamera.delete(e.key.toLowerCase()); });
-window.addEventListener("blur", () => teclasDaCamera.clear());
+function soltarGestoPendente() {
+  teclasDaCamera.clear();
+  espacoApertado = false;
+  if (arraste || dedos.size || pinca || emGesto) {
+    cancelarArraste();
+    dedos.clear();
+    pinca = null;
+    fimDoGesto();
+  }
+}
+window.addEventListener("blur", soltarGestoPendente);
+document.addEventListener("visibilitychange", () => { if (document.hidden) soltarGestoPendente(); });
 // WASD: a câmera anda enquanto a tecla está apertada
 const teclasDaCamera = new Set();
 let ultimoQuadro = 0;
