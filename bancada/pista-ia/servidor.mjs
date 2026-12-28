@@ -3,7 +3,27 @@ import { respostaTexto, servir } from "./mcp-io.mjs";
 import { RAIZ, carregarMotor } from "../pistas-live/gude-pista.mjs";
 import { codigo, listarBlocos, montar, simular } from "./motor.mjs";
 
+import { noEditor } from "./navegador.mjs";
+
+const fonte = { pista: { type: "object" }, codigo: { type: "string" } };
 const FERRAMENTAS = [
+  {
+    name: "imagem",
+    description: "PNG da pista inteira vista de cima ou, com segundo, do pelotão em 3D (200 bolinhas, semente 1).",
+    inputSchema: {
+      type: "object", additionalProperties: false,
+      properties: {
+        ...fonte,
+        largura: { type: "integer", minimum: 480, maximum: 1920, default: 1280 },
+        segundo: { type: "number", minimum: 0, maximum: 120 },
+      },
+    },
+  },
+  {
+    name: "testar_no_editor",
+    description: "Testa a pista ou código com 300 bolinhas no editor e compara o código gerado.",
+    inputSchema: { type: "object", properties: fonte, additionalProperties: false },
+  },
   {
     name: "listar_blocos",
     description: "Lista tipos de bloco do GUDE (nome, descrição e parâmetros com faixa e passo).",
@@ -59,7 +79,7 @@ const FERRAMENTAS = [
   },
 ];
 
-async function chamar(nome, args) {
+async function chamar(nome, args, signal) {
   const a = args && typeof args === "object" ? args : {};
   if ([a.codigo, a.pista, a.pecas, a.blocos].filter(x => x != null).length > 1 ||
       (a.pista?.pecas && a.pista?.blocos)) return { erro: "Envie só uma forma de pista por vez." };
@@ -85,6 +105,7 @@ async function chamar(nome, args) {
     }
     lista.forEach((p, i) => conferir(p, "Peça " + (i+1), !!receita.pecas));
   }
+  if (nome === "imagem" || nome === "testar_no_editor") return noEditor(nome, a, signal);
   if (nome === "listar_blocos") return listarBlocos();
   if (nome === "montar") return montar(a);
   if (nome === "simular") return simular(a);
@@ -108,21 +129,22 @@ async function chamar(nome, args) {
 
 const VERSOES = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
-servir(async ({ method, params }) => {
+servir(async ({ method, params }, signal) => {
   if (method === "initialize") {
     const pedida = params?.protocolVersion;
     return {
       protocolVersion: VERSOES.includes(pedida) ? pedida : VERSOES[0],
       capabilities: { tools: {} },
-      serverInfo: { name: "gude-pista-ia", version: "1.0.0" },
+      serverInfo: { name: "gude-pista-ia", version: "1.1.0" },
     };
   }
   if (method === "ping") return {};
   if (method === "tools/list") return { tools: FERRAMENTAS };
   if (method === "tools/call") {
     let saida;
-    try { saida = await chamar(params?.name, params?.arguments); }
+    try { saida = await chamar(params?.name, params?.arguments, signal); }
     catch (e) { saida = { erro: `Não deu para usar essa entrada: ${e.message || e}` }; }
+    if (saida.content) return saida;
     return respostaTexto(saida, typeof saida?.erro === "string");
   }
   throw Object.assign(new Error(`Método não suportado: ${method}`), { code: -32601 });
