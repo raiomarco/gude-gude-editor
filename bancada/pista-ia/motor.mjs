@@ -112,7 +112,7 @@ export async function montar(entrada) {
     return {
       ok: analise.ok && !soltas.length,
       erros: textoDeLista([...analise.erros, ...soltas]),
-      avisos: textoDeLista(analise.avisos),
+      avisos: textoDeLista(analise.avisos.filter(a => !soltas.includes(a))),
       pecas: definicao.blocos.length,
       tamanho: tamanhoDaPista(analise.pista),
     };
@@ -131,9 +131,8 @@ export async function pistaFinal(entrada) {
     texto = gerada.codigo;
   }
   if (typeof texto !== "string" || !texto.trim()) return { erro: "Código vazio ou inválido." };
-  const { codigo: codec, blocos } = await carregarMotor(RAIZ);
-  const { pista: def } = codec.lerPista(texto.trim());
-  const analise = blocos.montarPista(def, { quantas: 1000, campo: blocos.TAMANHO_DO_CAMPO });
+  const { codigo: codec } = await carregarMotor(RAIZ);
+  const { pista: def, analise } = codec.lerPista(texto.trim());
   const erros = textoDeLista([...analise.erros, ...avisosDeEncaixe(analise)]);
   if (!analise.ok || erros.length) return { erro: "A pista não monta: " + erros.join(" ") };
   return { texto: texto.trim(), pista: analise.pista, def };
