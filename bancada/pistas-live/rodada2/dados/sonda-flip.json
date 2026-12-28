@@ -1,0 +1,27 @@
+{
+  "quando": "2026-12-27T22:20:00.020Z",
+  "teto": 240,
+  "corridas": [
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 155,
+      "cairam": 45,
+      "vivasNoFim": 0,
+      "tempoVencedora": 55.80589580635822,
+      "tempoUltima": 121.47499584633056,
+      "tempoCorrida": 121.48333333332772,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 94,
+      "liderNaLargada": 50,
+      "liderAos5s": 130,
+      "vencedora": 157,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 235.84540346237284,
+      "distanciaMaxTop2": 12347.500640717943,
+      "ms": 6463,
+      "id": "fliperama"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "autor": "Marco",
+  "pistas": {
+    "serpente": {
+      "nome": "Serpente",
+      "tema": "neon",
+      "ideia": "O traçado inteiro é uma cobra: cauda em ondas, corpo enrolado e cabeça no Final.",
+      "pecas": 84,
+      "ok": true,
+      "erros": [],
+      "avisos": [],
+      "avisosDeEncaixe": [],
+      "voltaIgual": true,
+      "erroCodigo": null,
+      "caixa": {
+        "x1": -897.4316093511029,
+        "y1": -742.6028635502853,
+        "x2": 7639.346124826824,
+        "y2": 4896.411
+      },
+      "codigo": "JDARUX9wlyhLSAjXoo7O13IHAHfEOUzPRI1xkPMLKx5s-13ejY7V3rsvmL5U6sEmA4LNkCVN7bL83uyvDWQq2NpmVNduBYcXPTkZuGUrDPUVAgdd96GGigKNJqAWWWFB2-v15ZhOSK3PSndsqRWyJdlK-VPnRKbn-rOvXymsAJ6Gy.V2WOBYF0dgAARfy"
+    },
+    "fliperama": {
+      "nome": "Fliperama",
+      "tema": "espacial",
+      "ideia": "Mesa de pinball: bumpers, canhão, roleta e caixa, sem fechar o corredor.",
+      "pecas": 79,
+      "ok": true,
+      "erros": [],
+      "avisos": [],
+      "avisosDeEncaixe": [],
+      "voltaIgual": true,
+      "erroCodigo": null,
+      "caixa": {
+        "x1": -3143.872,
+        "y1": -1705.499,
+        "x2": 1842.435,
+        "y2": 4037.884
+      },
+      "codigo": "JDAN.EmYSSa8Ypf.EM6F79j4oA.LdpobVJP580I5gMKMN6.hT.DTTtcdowTNYiYYFKC6NW8AUguXCzy-ZwNUcWc99ajJa-zKsEsHkRA44zvbHW-CK.1WKs3BijXrOd2FiCjTR3ofuDFBvsPbYx7hDeejCnfLejQKmRlPi.VjEHUEs-j7bT4nt2f4MdRrjx4oGl3PcVjW6nZXOvIHzcjgcVEkmhVyULpK8cdu-YItYO6sOJUnAWPttUnrdS-K5x15xcxbgobViTqGP60zKgZ89Ty4hn4IhzTaICcCtzqySP-CWoiSS4-xXBiZgYv46gMlT"
+    },
+    "ultima": {
+      "nome": "Última chance",
+      "tema": "classico",
+      "ideia": "Dois caminhos, um atalho arriscado e uma reta final com porta, barreira e freio.",
+      "pecas": 80,
+      "ok": true,
+      "erros": [],
+      "avisos": [],
+      "avisosDeEncaixe": [],
+      "voltaIgual": true,
+      "erroCodigo": null,
+      "caixa": {
+        "x1": -1598.9899030917347,
+        "y1": -742.6028635502853,
+        "x2": 3326.7866888660155,
+        "y2": 4127.019903091735
+      },
+      "codigo": "JDAAuPNSEyg-QtyyJcE-X.3eUGktewlqAAwdgaeIPNxzXixtdbD5wS5bZccKdTr2xx3ka4fiRMum6gCyJosFUIYLEiTchnxLzgf8XP4KVdyBRTbb45v4tAKpDvsS9v.TWm66fsQjS0ogEFMBCDaRNHHo90BsdQS8dbzwD1W3YKy5abGmH0a6J64eFzX4Ycx0tr4pgxCfDRbFjAqmS"
+    }
+  }
+}

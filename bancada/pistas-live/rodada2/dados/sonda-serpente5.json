@@ -1,0 +1,48 @@
+{
+  "quando": "2026-12-27T23:42:50.882Z",
+  "teto": 240,
+  "corridas": [
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 200,
+      "cairam": 0,
+      "vivasNoFim": 0,
+      "tempoVencedora": 51.79920984699528,
+      "tempoUltima": 84.13987015561824,
+      "tempoCorrida": 84.14999999999651,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 48,
+      "liderNaLargada": 25,
+      "liderAos5s": 2,
+      "vencedora": 181,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 108.19966288788598,
+      "distanciaMaxTop2": 760.3348893547445,
+      "ms": 9019,
+      "id": "serpente"
+    },
+    {
+      "quantas": 200,
+      "semente": 1002,
+      "chegaram": 200,
+      "cairam": 0,
+      "vivasNoFim": 0,
+      "tempoVencedora": 56.04188479898106,
+      "tempoUltima": 76.87117040459032,
+      "tempoCorrida": 76.88333333333026,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 45,
+      "liderNaLargada": 139,
+      "liderAos5s": 37,
+      "vencedora": 139,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 361.8553066570712,
+      "distanciaMaxTop2": 14605.095227529358,
+      "ms": 6022,
+      "id": "serpente"
+    }
+  ]
+}

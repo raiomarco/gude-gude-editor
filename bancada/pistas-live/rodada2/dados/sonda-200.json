@@ -1,0 +1,781 @@
+{
+  "quando": "2026-12-27T22:18:01.594Z",
+  "teto": 240,
+  "corridas": [
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 200,
+      "cairam": 0,
+      "vivasNoFim": 0,
+      "tempoVencedora": 53.333428094586885,
+      "tempoUltima": 80.30778192325033,
+      "tempoCorrida": 80.3166666666634,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 50,
+      "liderNaLargada": 25,
+      "liderAos5s": 115,
+      "vencedora": 125,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 147.09395841816576,
+      "distanciaMaxTop2": 14153.083441326937,
+      "ms": 4279,
+      "id": "serpente"
+    },
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 74,
+      "cairam": 47,
+      "vivasNoFim": 79,
+      "tempoVencedora": 7.2115285585128355,
+      "tempoUltima": 213.93330909362555,
+      "tempoCorrida": 240.00000000008313,
+      "presas": [
+        {
+          "id": 2,
+          "x": 4249,
+          "y": 2958,
+          "peca": {
+            "id": 31,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 5,
+          "x": 3925,
+          "y": 3069,
+          "peca": {
+            "id": 41,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 8,
+          "x": 4251,
+          "y": 3226,
+          "peca": {
+            "id": 32,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 10,
+          "x": 1129,
+          "y": 1700,
+          "peca": {
+            "id": 64,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 11,
+          "x": 4021,
+          "y": 3425,
+          "peca": {
+            "id": 39,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 12,
+          "x": 4210,
+          "y": 3912,
+          "peca": {
+            "id": 36,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 13,
+          "x": 4494,
+          "y": 3815,
+          "peca": {
+            "id": 35,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 17,
+          "x": 4575,
+          "y": 3507,
+          "peca": {
+            "id": 34,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 22,
+          "x": 4209,
+          "y": 3242,
+          "peca": {
+            "id": 32,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 24,
+          "x": 387,
+          "y": 2097,
+          "peca": {
+            "id": 13,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 25,
+          "x": 4591,
+          "y": 3594,
+          "peca": {
+            "id": 34,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 26,
+          "x": 4249,
+          "y": 3295,
+          "peca": {
+            "id": 32,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 31,
+          "x": 2852,
+          "y": 2915,
+          "peca": {
+            "id": 26,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 37,
+          "x": 4575,
+          "y": 3560,
+          "peca": {
+            "id": 34,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 38,
+          "x": 1918,
+          "y": 3784,
+          "peca": {
+            "id": 21,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 41,
+          "x": 3900,
+          "y": 3721,
+          "peca": {
+            "id": 38,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 46,
+          "x": 2816,
+          "y": 2424,
+          "peca": {
+            "id": 50,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 48,
+          "x": 4275,
+          "y": 3245,
+          "peca": {
+            "id": 33,
+            "tipo": "caixa"
+          }
+        },
+        {
+          "id": 52,
+          "x": 4546,
+          "y": 3452,
+          "peca": {
+            "id": 34,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 55,
+          "x": 4398,
+          "y": 3420,
+          "peca": {
+            "id": 34,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 60,
+          "x": 4366,
+          "y": 3278,
+          "peca": {
+            "id": 33,
+            "tipo": "caixa"
+          }
+        },
+        {
+          "id": 62,
+          "x": 4339,
+          "y": 3316,
+          "peca": {
+            "id": 33,
+            "tipo": "caixa"
+          }
+        },
+        {
+          "id": 63,
+          "x": 1066,
+          "y": 1180,
+          "peca": {
+            "id": 8,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 64,
+          "x": 4337,
+          "y": 3952,
+          "peca": {
+            "id": 36,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 65,
+          "x": 4354,
+          "y": 3360,
+          "peca": {
+            "id": 33,
+            "tipo": "caixa"
+          }
+        },
+        {
+          "id": 66,
+          "x": 3494,
+          "y": 3032,
+          "peca": {
+            "id": 43,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 68,
+          "x": 3109,
+          "y": 2865,
+          "peca": {
+            "id": 47,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 73,
+          "x": 2447,
+          "y": 3070,
+          "peca": {
+            "id": 25,
+            "tipo": "roleta"
+          }
+        },
+        {
+          "id": 78,
+          "x": 2156,
+          "y": 2128,
+          "peca": {
+            "id": 56,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 81,
+          "x": 4384,
+          "y": 3847,
+          "peca": {
+            "id": 36,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 82,
+          "x": 3792,
+          "y": 3018,
+          "peca": {
+            "id": 29,
+            "tipo": "salao_pinos"
+          }
+        },
+        {
+          "id": 83,
+          "x": 2837,
+          "y": 2435,
+          "peca": {
+            "id": 50,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 84,
+          "x": 3869,
+          "y": 3639,
+          "peca": {
+            "id": 38,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 89,
+          "x": 3934,
+          "y": 3510,
+          "peca": {
+            "id": 39,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 92,
+          "x": 512,
+          "y": 2514,
+          "peca": {
+            "id": 15,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 93,
+          "x": 4044,
+          "y": 3414,
+          "peca": {
+            "id": 39,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 94,
+          "x": 1643,
+          "y": 3787,
+          "peca": {
+            "id": 21,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 97,
+          "x": 3125,
+          "y": 2661,
+          "peca": {
+            "id": 48,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 99,
+          "x": 4063,
+          "y": 3376,
+          "peca": {
+            "id": 39,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 100,
+          "x": 679,
+          "y": 2367,
+          "peca": {
+            "id": 14,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 101,
+          "x": 3764,
+          "y": 3109,
+          "peca": {
+            "id": 42,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 102,
+          "x": 537,
+          "y": 2177,
+          "peca": {
+            "id": 14,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 105,
+          "x": 4502,
+          "y": 3407,
+          "peca": {
+            "id": 34,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 111,
+          "x": 1098,
+          "y": 1240,
+          "peca": {
+            "id": 8,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 112,
+          "x": 4119,
+          "y": 3079,
+          "peca": {
+            "id": 31,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 115,
+          "x": 2856,
+          "y": 2662,
+          "peca": {
+            "id": 26,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 118,
+          "x": 4286,
+          "y": 3022,
+          "peca": {
+            "id": 31,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 119,
+          "x": 1993,
+          "y": 1929,
+          "peca": {
+            "id": 57,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 122,
+          "x": 4348,
+          "y": 3256,
+          "peca": {
+            "id": 33,
+            "tipo": "caixa"
+          }
+        },
+        {
+          "id": 126,
+          "x": 3979,
+          "y": 3415,
+          "peca": {
+            "id": 39,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 129,
+          "x": 4152,
+          "y": 3131,
+          "peca": {
+            "id": 31,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 133,
+          "x": 588,
+          "y": 1410,
+          "peca": {
+            "id": 67,
+            "tipo": "turbo"
+          }
+        },
+        {
+          "id": 134,
+          "x": 2957,
+          "y": 2475,
+          "peca": {
+            "id": 49,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 135,
+          "x": 4462,
+          "y": 3378,
+          "peca": {
+            "id": 33,
+            "tipo": "caixa"
+          }
+        },
+        {
+          "id": 142,
+          "x": 1476,
+          "y": 2260,
+          "peca": {
+            "id": 60,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 147,
+          "x": 4112,
+          "y": 3161,
+          "peca": {
+            "id": 40,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 149,
+          "x": 3726,
+          "y": 2928,
+          "peca": {
+            "id": 42,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 150,
+          "x": 3950,
+          "y": 3493,
+          "peca": {
+            "id": 39,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 153,
+          "x": 3908,
+          "y": 3312,
+          "peca": {
+            "id": 40,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 158,
+          "x": 4086,
+          "y": 3184,
+          "peca": {
+            "id": 40,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 160,
+          "x": 2034,
+          "y": 2658,
+          "peca": {
+            "id": 54,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 161,
+          "x": 4389,
+          "y": 3785,
+          "peca": {
+            "id": 35,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 163,
+          "x": 3012,
+          "y": 2659,
+          "peca": {
+            "id": 27,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 167,
+          "x": 2814,
+          "y": 2781,
+          "peca": {
+            "id": 26,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 175,
+          "x": 4401,
+          "y": 3807,
+          "peca": {
+            "id": 35,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 178,
+          "x": 4569,
+          "y": 3638,
+          "peca": {
+            "id": 35,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 179,
+          "x": 2429,
+          "y": 2806,
+          "peca": {
+            "id": 52,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 180,
+          "x": 4161,
+          "y": 3107,
+          "peca": {
+            "id": 31,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 181,
+          "x": 3029,
+          "y": 2890,
+          "peca": {
+            "id": 47,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 183,
+          "x": 3132,
+          "y": 2631,
+          "peca": {
+            "id": 48,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 185,
+          "x": 3563,
+          "y": 2835,
+          "peca": {
+            "id": 42,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 186,
+          "x": 2819,
+          "y": 2761,
+          "peca": {
+            "id": 26,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 187,
+          "x": 3627,
+          "y": 2729,
+          "peca": {
+            "id": 42,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 189,
+          "x": 4342,
+          "y": 3338,
+          "peca": {
+            "id": 33,
+            "tipo": "caixa"
+          }
+        },
+        {
+          "id": 190,
+          "x": 3988,
+          "y": 3253,
+          "peca": {
+            "id": 40,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 194,
+          "x": 331,
+          "y": 2938,
+          "peca": {
+            "id": 18,
+            "tipo": "reta"
+          }
+        },
+        {
+          "id": 196,
+          "x": 4230,
+          "y": 3260,
+          "peca": {
+            "id": 32,
+            "tipo": "bumper"
+          }
+        },
+        {
+          "id": 197,
+          "x": 3942,
+          "y": 3227,
+          "peca": {
+            "id": 40,
+            "tipo": "curva"
+          }
+        },
+        {
+          "id": 199,
+          "x": 3876,
+          "y": 3682,
+          "peca": {
+            "id": 38,
+            "tipo": "curva"
+          }
+        }
+      ],
+      "presaParaSempre": true,
+      "trocasDeLider": 203,
+      "liderNaLargada": 29,
+      "liderAos5s": 4,
+      "vencedora": 184,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 563.061633906043,
+      "distanciaMaxTop2": 3674.9684046252405,
+      "ms": 11515,
+      "id": "fliperama"
+    },
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 200,
+      "cairam": 0,
+      "vivasNoFim": 0,
+      "tempoVencedora": 69.53504185510451,
+      "tempoUltima": 97.73017013774663,
+      "tempoCorrida": 97.73333333332907,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 76,
+      "liderNaLargada": 25,
+      "liderAos5s": 10,
+      "vencedora": 107,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 70.96355163552097,
+      "distanciaMaxTop2": 464.5321454068544,
+      "ms": 9948,
+      "id": "ultima"
+    }
+  ]
+}

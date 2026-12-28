@@ -1,0 +1,1099 @@
+{
+  "nome": "Última chance",
+  "tema": "classico",
+  "modo": "cima",
+  "jogo": "3.0",
+  "blocos": [
+    {
+      "id": 1,
+      "tipo": "comeco",
+      "x": 0,
+      "y": 0,
+      "espelhado": false,
+      "params": {
+        "largura": 800,
+        "corredor": 160,
+        "saida": 0,
+        "comprimento": 800,
+        "giro": 30
+      }
+    },
+    {
+      "id": 2,
+      "tipo": "reta",
+      "x": 762.102,
+      "y": 440,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 3,
+      "tipo": "reta",
+      "x": 900.666,
+      "y": 520,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 4,
+      "tipo": "reta",
+      "x": 1039.23,
+      "y": 600,
+      "espelhado": false,
+      "params": {
+        "comprimento": 140,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 5,
+      "tipo": "reta",
+      "x": 1160.474,
+      "y": 670,
+      "espelhado": false,
+      "params": {
+        "comprimento": 120,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 6,
+      "tipo": "curva",
+      "x": 1264.397,
+      "y": 730,
+      "espelhado": false,
+      "params": {
+        "raio": 260,
+        "angulo": 90,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 7,
+      "tipo": "reta",
+      "x": 1359.564,
+      "y": 1085.167,
+      "espelhado": false,
+      "params": {
+        "comprimento": 140,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 8,
+      "tipo": "reta",
+      "x": 1289.564,
+      "y": 1206.411,
+      "espelhado": false,
+      "params": {
+        "comprimento": 120,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 9,
+      "tipo": "divisao",
+      "x": 1229.564,
+      "y": 1310.334,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 220,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 120
+      }
+    },
+    {
+      "id": 10,
+      "tipo": "reta",
+      "x": 1049.238,
+      "y": 1806.667,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 11,
+      "tipo": "curva",
+      "x": 959.238,
+      "y": 1962.552,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 12,
+      "tipo": "reta",
+      "x": 631.392,
+      "y": 2050.398,
+      "espelhado": false,
+      "params": {
+        "comprimento": 200,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -150
+      }
+    },
+    {
+      "id": 13,
+      "tipo": "turbo",
+      "x": 458.187,
+      "y": 1950.398,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "forca": 11,
+        "corredor": 160,
+        "giro": -150
+      }
+    },
+    {
+      "id": 14,
+      "tipo": "reta",
+      "x": 319.623,
+      "y": 1870.398,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -150
+      }
+    },
+    {
+      "id": 15,
+      "tipo": "curva",
+      "x": 181.059,
+      "y": 1790.398,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -150
+      }
+    },
+    {
+      "id": 16,
+      "tipo": "reta",
+      "x": 93.213,
+      "y": 1462.552,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 17,
+      "tipo": "curva",
+      "x": 183.213,
+      "y": 1306.667,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 18,
+      "tipo": "reta",
+      "x": 95.367,
+      "y": 978.821,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -150
+      }
+    },
+    {
+      "id": 19,
+      "tipo": "curva",
+      "x": -43.197,
+      "y": 898.821,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -150
+      }
+    },
+    {
+      "id": 20,
+      "tipo": "reta",
+      "x": -371.043,
+      "y": 986.667,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 21,
+      "tipo": "reta",
+      "x": 889.89,
+      "y": 1714.667,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 22,
+      "tipo": "curva",
+      "x": 799.89,
+      "y": 1870.552,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 23,
+      "tipo": "reta",
+      "x": 472.044,
+      "y": 1958.398,
+      "espelhado": false,
+      "params": {
+        "comprimento": 200,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -150
+      }
+    },
+    {
+      "id": 24,
+      "tipo": "reta",
+      "x": 298.839,
+      "y": 1858.398,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 1,
+        "giro": -150
+      }
+    },
+    {
+      "id": 25,
+      "tipo": "reta",
+      "x": 160.275,
+      "y": 1778.398,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -150
+      }
+    },
+    {
+      "id": 26,
+      "tipo": "curva",
+      "x": 21.711,
+      "y": 1698.398,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -150
+      }
+    },
+    {
+      "id": 27,
+      "tipo": "reta",
+      "x": -66.135,
+      "y": 1370.552,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 28,
+      "tipo": "curva",
+      "x": 23.865,
+      "y": 1214.667,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 29,
+      "tipo": "reta",
+      "x": -63.981,
+      "y": 886.821,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -150
+      }
+    },
+    {
+      "id": 30,
+      "tipo": "curva",
+      "x": -202.545,
+      "y": 806.821,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -150
+      }
+    },
+    {
+      "id": 31,
+      "tipo": "reta",
+      "x": -530.391,
+      "y": 894.667,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 32,
+      "tipo": "juncao",
+      "x": -620.392,
+      "y": 1050.552,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 220,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": 120
+      }
+    },
+    {
+      "id": 33,
+      "tipo": "reta",
+      "x": -800.718,
+      "y": 1546.885,
+      "espelhado": false,
+      "params": {
+        "comprimento": 140,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 34,
+      "tipo": "bifurcacao",
+      "x": -870.718,
+      "y": 1668.129,
+      "espelhado": false,
+      "params": {
+        "comprimento": 540,
+        "ilha": 110,
+        "ramo": 110,
+        "corredor": 160,
+        "giro": 120
+      }
+    },
+    {
+      "id": 35,
+      "tipo": "curva",
+      "x": -1486.836,
+      "y": 2735.276,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 36,
+      "tipo": "reta",
+      "x": -1398.99,
+      "y": 3063.122,
+      "espelhado": false,
+      "params": {
+        "comprimento": 120,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 37,
+      "tipo": "salao_pinos",
+      "x": -1295.067,
+      "y": 3123.122,
+      "espelhado": false,
+      "params": {
+        "largura": 660,
+        "comprimento": 500,
+        "entrada": 240,
+        "saida": 260,
+        "corredor": 160,
+        "pinos": 1,
+        "giro": 30
+      }
+    },
+    {
+      "id": 38,
+      "tipo": "bumper",
+      "x": -837.772,
+      "y": 3491.064,
+      "espelhado": false,
+      "params": {
+        "raio": 30,
+        "forca": 10,
+        "giro": 30
+      }
+    },
+    {
+      "id": 39,
+      "tipo": "bumper",
+      "x": -431.846,
+      "y": 3517.58,
+      "espelhado": false,
+      "params": {
+        "raio": 30,
+        "forca": 10,
+        "giro": 30
+      }
+    },
+    {
+      "id": 40,
+      "tipo": "curva",
+      "x": -290.478,
+      "y": 3703.122,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 41,
+      "tipo": "reta",
+      "x": 37.368,
+      "y": 3615.276,
+      "espelhado": false,
+      "params": {
+        "comprimento": 120,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 42,
+      "tipo": "divisao",
+      "x": 97.368,
+      "y": 3511.353,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 220,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -60
+      }
+    },
+    {
+      "id": 43,
+      "tipo": "reta",
+      "x": 277.694,
+      "y": 3015.02,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 44,
+      "tipo": "curva",
+      "x": 367.694,
+      "y": 2859.135,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 45,
+      "tipo": "reta",
+      "x": 695.54,
+      "y": 2771.289,
+      "espelhado": false,
+      "params": {
+        "comprimento": 200,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 46,
+      "tipo": "turbo",
+      "x": 868.745,
+      "y": 2871.289,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "forca": 12,
+        "corredor": 160,
+        "giro": 30
+      }
+    },
+    {
+      "id": 47,
+      "tipo": "reta",
+      "x": 1007.309,
+      "y": 2951.289,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 48,
+      "tipo": "curva",
+      "x": 1145.873,
+      "y": 3031.289,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 49,
+      "tipo": "reta",
+      "x": 1233.719,
+      "y": 3359.135,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 50,
+      "tipo": "curva",
+      "x": 1143.719,
+      "y": 3515.02,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 51,
+      "tipo": "reta",
+      "x": 1231.565,
+      "y": 3842.866,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 52,
+      "tipo": "curva",
+      "x": 1370.129,
+      "y": 3922.866,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 53,
+      "tipo": "reta",
+      "x": 1697.975,
+      "y": 3835.02,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 54,
+      "tipo": "reta",
+      "x": 437.042,
+      "y": 3107.02,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 55,
+      "tipo": "curva",
+      "x": 527.042,
+      "y": 2951.135,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 56,
+      "tipo": "reta",
+      "x": 854.888,
+      "y": 2863.289,
+      "espelhado": false,
+      "params": {
+        "comprimento": 200,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 57,
+      "tipo": "reta",
+      "x": 1028.093,
+      "y": 2963.289,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 58,
+      "tipo": "reta",
+      "x": 1166.657,
+      "y": 3043.289,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 59,
+      "tipo": "curva",
+      "x": 1305.221,
+      "y": 3123.289,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 60,
+      "tipo": "reta",
+      "x": 1393.067,
+      "y": 3451.135,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 61,
+      "tipo": "curva",
+      "x": 1303.067,
+      "y": 3607.02,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 120
+      }
+    },
+    {
+      "id": 62,
+      "tipo": "reta",
+      "x": 1390.913,
+      "y": 3934.866,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 63,
+      "tipo": "curva",
+      "x": 1529.477,
+      "y": 4014.866,
+      "espelhado": false,
+      "params": {
+        "raio": 240,
+        "angulo": 90,
+        "lado": 1,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": 30
+      }
+    },
+    {
+      "id": 64,
+      "tipo": "reta",
+      "x": 1857.323,
+      "y": 3927.02,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 65,
+      "tipo": "juncao",
+      "x": 1947.324,
+      "y": 3771.135,
+      "espelhado": false,
+      "params": {
+        "angulo": 35,
+        "forma": 0,
+        "raio": 450,
+        "abertura": 220,
+        "afastamento": 0,
+        "corredor": 160,
+        "giro": -60
+      }
+    },
+    {
+      "id": 66,
+      "tipo": "reta",
+      "x": 2127.65,
+      "y": 3274.802,
+      "espelhado": false,
+      "params": {
+        "comprimento": 140,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 67,
+      "tipo": "reta",
+      "x": 2197.65,
+      "y": 3153.558,
+      "espelhado": false,
+      "params": {
+        "comprimento": 180,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 68,
+      "tipo": "botao",
+      "x": 2205.65,
+      "y": 3139.702,
+      "espelhado": false,
+      "params": {
+        "numero": 1,
+        "giro": -60
+      }
+    },
+    {
+      "id": 69,
+      "tipo": "porta",
+      "x": 2220.85,
+      "y": 3113.374,
+      "espelhado": false,
+      "params": {
+        "numero": 1,
+        "comprimento": 160,
+        "espessura": 16,
+        "lado": 1,
+        "giro": -60
+      }
+    },
+    {
+      "id": 70,
+      "tipo": "barreira",
+      "x": 2287.65,
+      "y": 2997.673,
+      "espelhado": false,
+      "params": {
+        "comprimento": 150,
+        "corredor": 160,
+        "giro": -60
+      }
+    },
+    {
+      "id": 71,
+      "tipo": "reta",
+      "x": 2362.65,
+      "y": 2867.769,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 72,
+      "tipo": "freio",
+      "x": 2382.65,
+      "y": 2833.128,
+      "espelhado": false,
+      "params": {
+        "comprimento": 160,
+        "largura": 100,
+        "velocidade": 45,
+        "giro": -60
+      }
+    },
+    {
+      "id": 73,
+      "tipo": "turbo",
+      "x": 2442.65,
+      "y": 2729.205,
+      "espelhado": false,
+      "params": {
+        "comprimento": 150,
+        "forca": 12,
+        "corredor": 160,
+        "giro": -60
+      }
+    },
+    {
+      "id": 74,
+      "tipo": "reta",
+      "x": 2517.65,
+      "y": 2599.301,
+      "espelhado": false,
+      "params": {
+        "comprimento": 120,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 75,
+      "tipo": "reta",
+      "x": 2577.65,
+      "y": 2495.378,
+      "espelhado": false,
+      "params": {
+        "comprimento": 120,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 76,
+      "tipo": "curva",
+      "x": 2637.65,
+      "y": 2391.455,
+      "espelhado": false,
+      "params": {
+        "raio": 210,
+        "angulo": 45,
+        "lado": 0,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -60
+      }
+    },
+    {
+      "id": 77,
+      "tipo": "reta",
+      "x": 2765.163,
+      "y": 2293.611,
+      "espelhado": false,
+      "params": {
+        "comprimento": 120,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -15
+      }
+    },
+    {
+      "id": 78,
+      "tipo": "reta",
+      "x": 2881.074,
+      "y": 2262.553,
+      "espelhado": false,
+      "params": {
+        "comprimento": 120,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -15
+      }
+    },
+    {
+      "id": 79,
+      "tipo": "reta",
+      "x": 2996.985,
+      "y": 2231.495,
+      "espelhado": false,
+      "params": {
+        "comprimento": 120,
+        "corredor": 160,
+        "laterais": 0,
+        "giro": -15
+      }
+    },
+    {
+      "id": 80,
+      "tipo": "final",
+      "x": 3112.896,
+      "y": 2200.437,
+      "espelhado": false,
+      "params": {
+        "corredor": 160,
+        "giro": -15
+      }
+    }
+  ]
+}

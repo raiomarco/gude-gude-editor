@@ -83,6 +83,25 @@ export function montarDefinicao(receita, blocosMod, quantas = 1000) {
       k = pontasDoRamo[0];
       continue;
     }
+    if (item.pousar) {
+      k = null;
+      continue;
+    }
+    if (item.noChao) {
+      const extra = { ...item };
+      delete extra.noChao;
+      delete extra.tipo;
+      delete extra.nome;
+      const b = novoBloco(item.tipo, id++, blocosMod, extra);
+      b.x = item.x ?? 0;
+      b.y = item.y ?? 0;
+      b.params.giro = blocosMod.normalizarGiro(item.giro ?? 0);
+      lista.push(b);
+      if (item.nome) porNome.set(item.nome, b);
+      const c = blocosMod.conexoesDoBloco(b, quantas);
+      k = c.saida || null;
+      continue;
+    }
     if (item.solto) {
       const extra = { ...item };
       delete extra.solto;
@@ -130,13 +149,14 @@ export function montarDefinicao(receita, blocosMod, quantas = 1000) {
       blocosMod.encaixar(b, "entrada", 1, pontasDoRamo[0], quantas);
       pontasDoRamo = null;
     } else {
+      if (!k) throw new Error(`Peça ${item.tipo} sem saída anterior; use pousar/noChao depois do portal`);
       const entrada = extra.entradaNaSequencia || 0;
       blocosMod.encaixar(b, "entrada", entrada, k, quantas);
     }
     lista.push(b);
     if (item.nome) porNome.set(item.nome, b);
     const c = blocosMod.conexoesDoBloco(b, quantas);
-    if (c.saida) k = c.saida;
+    k = c.saida || null;
   }
   return {
     nome: receita.nome,

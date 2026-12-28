@@ -1,0 +1,161 @@
+{
+  "quando": "2026-12-27T22:21:58.367Z",
+  "teto": 240,
+  "corridas": [
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 200,
+      "cairam": 0,
+      "vivasNoFim": 0,
+      "tempoVencedora": 53.333428094586885,
+      "tempoUltima": 80.30778192325033,
+      "tempoCorrida": 80.3166666666634,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 50,
+      "liderNaLargada": 25,
+      "liderAos5s": 115,
+      "vencedora": 125,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 147.09395841816576,
+      "distanciaMaxTop2": 14153.083441326937,
+      "ms": 4051,
+      "id": "serpente"
+    },
+    {
+      "quantas": 200,
+      "semente": 1002,
+      "chegaram": 199,
+      "cairam": 1,
+      "vivasNoFim": 0,
+      "tempoVencedora": 54.30719882504483,
+      "tempoUltima": 75.0017945474417,
+      "tempoCorrida": 75.0166666666637,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 45,
+      "liderNaLargada": 139,
+      "liderAos5s": 171,
+      "vencedora": 47,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 86.08120233247803,
+      "distanciaMaxTop2": 428.78895686298347,
+      "ms": 4316,
+      "id": "serpente"
+    },
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 190,
+      "cairam": 8,
+      "vivasNoFim": 2,
+      "tempoVencedora": 69.07600354079007,
+      "tempoUltima": 122.77675937571365,
+      "tempoCorrida": 122.9999999999943,
+      "presas": [
+        {
+          "id": 107,
+          "x": 5,
+          "y": -1290,
+          "peca": {
+            "id": 70,
+            "tipo": "turbo"
+          }
+        },
+        {
+          "id": 124,
+          "x": -46,
+          "y": -1322,
+          "peca": {
+            "id": 70,
+            "tipo": "turbo"
+          }
+        }
+      ],
+      "presaParaSempre": true,
+      "trocasDeLider": 99,
+      "liderNaLargada": 29,
+      "liderAos5s": 14,
+      "vencedora": 79,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 222.75081206064354,
+      "distanciaMaxTop2": 1293.401183670263,
+      "ms": 4649,
+      "id": "fliperama"
+    },
+    {
+      "quantas": 200,
+      "semente": 1002,
+      "chegaram": 192,
+      "cairam": 7,
+      "vivasNoFim": 1,
+      "tempoVencedora": 69.68225354395251,
+      "tempoUltima": 128.32447647734506,
+      "tempoCorrida": 128.9999999999948,
+      "presas": [
+        {
+          "id": 132,
+          "x": 40,
+          "y": -1244,
+          "peca": {
+            "id": 72,
+            "tipo": "bumper"
+          }
+        }
+      ],
+      "presaParaSempre": true,
+      "trocasDeLider": 99,
+      "liderNaLargada": 159,
+      "liderAos5s": 17,
+      "vencedora": 180,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 175.08560120504316,
+      "distanciaMaxTop2": 1316.1011345839452,
+      "ms": 3268,
+      "id": "fliperama"
+    },
+    {
+      "quantas": 200,
+      "semente": 1001,
+      "chegaram": 200,
+      "cairam": 0,
+      "vivasNoFim": 0,
+      "tempoVencedora": 69.53504185510451,
+      "tempoUltima": 97.73017013774663,
+      "tempoCorrida": 97.73333333332907,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 76,
+      "liderNaLargada": 25,
+      "liderAos5s": 10,
+      "vencedora": 107,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 70.96355163552097,
+      "distanciaMaxTop2": 464.5321454068544,
+      "ms": 3188,
+      "id": "ultima"
+    },
+    {
+      "quantas": 200,
+      "semente": 1002,
+      "chegaram": 200,
+      "cairam": 0,
+      "vivasNoFim": 0,
+      "tempoVencedora": 72.37581105408776,
+      "tempoUltima": 98.55373341255817,
+      "tempoCorrida": 98.56666666666236,
+      "presas": [],
+      "presaParaSempre": false,
+      "trocasDeLider": 59,
+      "liderNaLargada": 139,
+      "liderAos5s": 99,
+      "vencedora": 112,
+      "liderDaLargadaGanhou": false,
+      "distanciaMediaTop2": 110.33959974884175,
+      "distanciaMaxTop2": 490.01220821921015,
+      "ms": 4366,
+      "id": "ultima"
+    }
+  ]
+}
