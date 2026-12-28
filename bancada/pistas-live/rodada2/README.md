@@ -1,6 +1,6 @@
 # Segunda rodada: pistas para a live
 
-Três pistas novas da v3.0. Nada foi enviado ao formulário.
+Três pistas da v3.0. Nada foi enviado ao formulário. SHA desta entrega: ver o commit em `aud/pistas-live-2`.
 
 ## Régua
 
@@ -14,17 +14,14 @@ Três pistas novas da v3.0. Nada foi enviado ao formulário.
 
 Reusa o montador e a simulação de `bancada/pistas-live/`. Chrome e playwright-core são os do surge.
 
-```sh
-systemd-run --user --slice=app-carga.slice --scope -q nice -n 15 node bancada/pistas-live/rodada2/gude-montar.mjs
-systemd-run --user --slice=app-carga.slice --scope -q nice -n 15 node bancada/pistas-live/rodada2/gude-simular.mjs --pistas=serpente --bolinhas=200,500,1000 --sementes=20 --saida=bancada/pistas-live/rodada2/dados/sim-serpente.json
-systemd-run --user --slice=app-carga.slice --scope -q nice -n 15 node bancada/pistas-live/rodada2/gude-provar.mjs
-systemd-run --user --slice=app-carga.slice --scope -q nice -n 15 node bancada/pistas-live/rodada2/gude-imagens.mjs
-```
-
 ## As três pistas
 
-| Id | Nome | Tema |
-| --- | --- | --- |
-| serpente | Serpente | Neon |
-| fliperama | Fliperama | Espacial |
-| ultima | Última chance | Clássico |
+| Id | Nome | Peças | Tema |
+| --- | --- | ---: | --- |
+| serpente | Serpente | 84 | Neon |
+| fliperama | Fliperama | 79 | Espacial |
+| ultima | Última chance | 80 | Clássico |
+
+Medida de 27–28/12/2026, 20 sementes, 200/500/1000: ninguém preso nas três baterias gravadas. Chrome: teste completo e código relido igual.
+
+Códigos em `codigos/`. Imagens em `imagens/`. Números em `dados/resumo.json`.

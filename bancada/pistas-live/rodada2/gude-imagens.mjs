@@ -71,7 +71,11 @@ try {
     await abrirPorCodigo(page, montada.codigo);
     await esconderEditor(page);
     await page.evaluate(() => {
-      for (const e of document.querySelectorAll("footer, .marca, #ed-versao")) e.hidden = true;
+      for (const e of document.querySelectorAll("footer, .marca, #ed-versao, #ed-barra")) e.hidden = true;
+      for (const e of document.querySelectorAll("body *")) {
+        const t = (e.textContent || "").trim();
+        if (e.children.length === 0 && /GUDE GUDE|Discord|Feedback/.test(t)) e.hidden = true;
+      }
     });
     await enquadrarPista(page);
     await page.screenshot({ path: join(dir, `${id}-pista.png`), type: "png" });
@@ -87,6 +91,7 @@ try {
       if (b) b.click();
     });
     await page.waitForFunction(() => window.testeDoEditor && window.testeDoEditor.modo === "3d", null, { timeout: 10000 });
+    await page.click("#teste-largar");
     await page.evaluate(() => {
       for (const e of document.querySelectorAll("#teste-barra, #teste-aviso-3d, #teste-centralizar")) e.hidden = true;
     });
@@ -111,11 +116,11 @@ try {
       while (escolha.length < 4 && pts.length) escolha.push(pts[Math.floor((escolha.length + 1) * pts.length / 5)]);
       return escolha.slice(0, 4);
     });
-    await page.click("#teste-largar");
-    await page.waitForTimeout(1800);
+    const esperas = [8000, 16000, 26000, 38000];
     for (let i = 0; i < alvos3d.length; i++) {
+      await page.waitForTimeout(i === 0 ? esperas[0] : esperas[i] - esperas[i - 1]);
       const a = alvos3d[i];
-      await close3d(page, a.x, a.y, 0.85);
+      await close3d(page, a.x, a.y, 1.35);
       await page.screenshot({ path: join(dir, `${id}-3d-${i + 1}.png`), type: "png" });
     }
     await ctx.close();
