@@ -20,7 +20,7 @@ JDARUX9wlyhLSAjXoo7O13IHAHfEOUzPRI1xkPMLKx5s-13ejY7V3rsvmL5U6sEmA4LNkCVN7bL83uyv
 
 ## Fliperama
 
-79 peças, no tema Espacial. Mesa de pinball com bumpers, um canhão que atira por cima do vazio e uma roleta. **Com 500 bolinhas:** a primeira chega em 62 s, a última em 119 s, umas 95 trocas de liderança. É a única em que algumas caem: chegam 490 de 500.
+79 peças, no tema Espacial. Mesa de pinball com bumpers, um canhão que atira por cima do vazio e uma roleta. **Com 500 bolinhas:** a primeira chega em 62 s, a última em 119 s, umas 95 trocas de liderança. É a que mais derruba: chegam 490 de 500, em média. Nas outras, caem de uma a três.
 
 ![Fliperama vista de cima](imagens/fliperama-pista.png)
 
