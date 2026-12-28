@@ -1,12 +1,12 @@
 # Três pistas para a live do GUDE GUDE
 
-Para ver uma correndo: abra o [editor](https://raiomarco.github.io/gude-gude-editor/), cole o código e clique em **Testar**. Nada foi enviado ao formulário.
+Para ver uma correndo: abra o [editor](https://felpsfelpsfelps.github.io/gude-gude-editor/), cole o código e clique em **Testar**. Nada foi enviado ao formulário.
 
 **Recomendação:** Serpente. É a que se reconhece na hora, e quase todas chegam.
 
 ## Serpente
 
-84 peças. Vista de cima, é uma cobra: cauda em ondas, corpo enrolado que passa por cima de si mesmo e cabeça no fim. **Com 500 bolinhas:** a primeira chega em 53 s, a última em 90 s, e a liderança troca umas 68 vezes.
+84 peças. Vista de cima, é uma cobra: cauda em ondas, corpo enrolado que se cruza várias vezes e cabeça no fim. **Com 500 bolinhas:** a primeira chega em 53 s, a última em 90 s, e a liderança troca umas 68 vezes.
 
 ![Serpente vista de cima](imagens/serpente-pista.png)
 
