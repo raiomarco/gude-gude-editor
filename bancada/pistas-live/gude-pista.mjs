@@ -167,7 +167,7 @@ export function montarDefinicao(receita, blocosMod, quantas = 1000) {
   };
 }
 
-function avisosDeEncaixe(analise) {
+export function avisosDeEncaixe(analise) {
   return (analise.avisos || []).filter((a) => a.livre || /solta|encaix|dentro do outro|sobrepost/i.test(a.texto));
 }
 
@@ -275,10 +275,11 @@ export async function simularCorrida(pista, { quantas = 200, semente = 1, tetoSe
     if (sim.passos % 60 === 0 && fisica.ninguemSaiDoLugar(sim)) break;
   }
   if (sim.chegaram.length) vencedora = sim.chegaram[0];
-  const presas = [];
+  const presas = [], pendentes = [];
   for (const b of sim.bolinhas) {
     if (!b.viva) continue;
-    presas.push({
+    const presa = sim.passos - b.presaDesde >= fisica.PRESAS.passos;
+    (presa ? presas : pendentes).push({
       id: b.id,
       x: Math.round(b.x),
       y: Math.round(b.y),
@@ -295,13 +296,13 @@ export async function simularCorrida(pista, { quantas = 200, semente = 1, tetoSe
     tempoVencedora: tempos.length ? Math.min(...tempos) : null,
     tempoUltima: tempos.length ? Math.max(...tempos) : null,
     tempoCorrida: sim.tempo,
-    presas,
+    presas, pendentes,
     presaParaSempre: presas.length > 0,
     trocasDeLider: trocas,
     liderNaLargada: lider0,
     liderAos5s: lider5,
     vencedora: vencedora ? vencedora.id : null,
-    liderDaLargadaGanhou: vencedora && lider5 !== null ? vencedora.id === lider5 : null,
+    liderDaLargadaGanhou: vencedora && lider0 !== null ? vencedora.id === lider0 : null,
     distanciaMediaTop2: distancias.length ? distancias.reduce((s, x) => s + x, 0) / distancias.length : null,
     distanciaMaxTop2: distancias.length ? Math.max(...distancias) : null,
   };

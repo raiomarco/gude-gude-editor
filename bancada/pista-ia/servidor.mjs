@@ -33,8 +33,8 @@ const FERRAMENTAS = [
       properties: {
         pista: { type: "object" },
         codigo: { type: "string" },
-        bolinhas: { type: "number" },
-        sementes: { type: "array", items: { type: "number" } },
+        bolinhas: { type: "integer", minimum: 1, maximum: 1000 },
+        sementes: { type: "array", minItems: 1, maxItems: 5, items: { type: "number" } },
       },
       additionalProperties: false,
     },
@@ -61,14 +61,29 @@ const FERRAMENTAS = [
 
 async function chamar(nome, args) {
   const a = args && typeof args === "object" ? args : {};
-  for (const lista of [a.pecas, a.blocos, a.pista?.pecas, a.pista?.blocos]) {
-    if (lista === undefined) continue;
+  if ([a.codigo, a.pista, a.pecas, a.blocos].filter(x => x != null).length > 1 ||
+      (a.pista?.pecas && a.pista?.blocos)) return { erro: "Envie só uma forma de pista por vez." };
+  const receita = a.pista ?? a;
+  const lista = receita.pecas ?? receita.blocos;
+  if (lista != null) {
     if (!Array.isArray(lista)) return { erro: "A lista de peças precisa ser um array." };
-    const n = lista.findIndex((x) => !x || typeof x !== "object");
-    if (n >= 0) return { erro: `A peça ${n + 1} precisa ser um objeto, como { "tipo": "reta" }.` };
-    const { blocos } = await carregarMotor(RAIZ), tipoDe = (x) => x.tipo ?? x.solto;
-    const m = lista.findIndex((x) => tipoDe(x) !== undefined && !blocos.BLOCOS[tipoDe(x)]);
-    if (m >= 0) return { erro: `A peça ${m + 1} tem um tipo que não existe: ${tipoDe(lista[m])}. Veja os nomes em listar_blocos.` };
+    const { blocos, codigo: codec } = await carregarMotor(RAIZ);
+    let total = 0;
+    function conferir(item, onde, sequencia) {
+      if (!item || typeof item !== "object" || Array.isArray(item)) throw new Error(onde + " precisa ser um objeto.");
+      if (sequencia && item.ramo !== undefined) {
+        if (!Array.isArray(item.ramo) || item.ramo.length !== 2 || !item.ramo.every(Array.isArray))
+          throw new Error(onde + ": ramo precisa de duas listas.");
+        item.ramo.forEach((lado, i) => lado.forEach((p, j) => conferir(p, onde + ", ramo " + (i+1) + ", peça " + (j+1), false)));
+        return;
+      }
+      if (sequencia && item.pousar) return;
+      if (++total > codec.MAXIMO_DE_BLOCOS) throw new Error("No máximo " + codec.MAXIMO_DE_BLOCOS + " blocos.");
+      const tipo = sequencia ? item.solto ?? item.tipo : item.tipo;
+      if (typeof tipo !== "string" || !Object.hasOwn(blocos.BLOCOS, tipo))
+        throw new Error(onde + ": tipo inválido (" + tipo + "). Veja listar_blocos.");
+    }
+    lista.forEach((p, i) => conferir(p, "Peça " + (i+1), !!receita.pecas));
   }
   if (nome === "listar_blocos") return listarBlocos();
   if (nome === "montar") return montar(a);

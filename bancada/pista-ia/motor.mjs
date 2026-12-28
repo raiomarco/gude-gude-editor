@@ -5,6 +5,7 @@ import {
   AUTOR,
   RAIZ,
   carregarMotor,
+  avisosDeEncaixe,
   mesmaPista,
   definir,
   montarECodificar,
@@ -107,9 +108,10 @@ export async function montar(entrada) {
       quantas: 1000,
       campo: blocos.TAMANHO_DO_CAMPO,
     });
+    const soltas = avisosDeEncaixe(analise);
     return {
-      ok: analise.ok,
-      erros: textoDeLista(analise.erros),
+      ok: analise.ok && !soltas.length,
+      erros: textoDeLista([...analise.erros, ...soltas]),
       avisos: textoDeLista(analise.avisos),
       pecas: definicao.blocos.length,
       tamanho: tamanhoDaPista(analise.pista),
@@ -119,59 +121,41 @@ export async function montar(entrada) {
   }
 }
 
-async function pistaDeEntrada(entrada) {
-  if (entrada.codigo != null) {
-    const texto = String(entrada.codigo).trim();
-    if (!texto) return { err: "Código vazio." };
-    const { codigo, blocos } = await carregarMotor(RAIZ);
-    try {
-      const lido = codigo.lerPista(texto);
-      const analise = blocos.montarPista(lido.pista, {
-        quantas: 1000,
-        campo: blocos.TAMANHO_DO_CAMPO,
-      });
-      if (!analise.ok) {
-        return { err: `Código lido, mas a pista não monta: ${textoDeLista(analise.erros).join(" ")}` };
-      }
-      return { pista: analise.pista, definicao: lido.pista };
-    } catch (e) {
-      return { err: e.message || String(e) };
-    }
+// Simulação e navegador usam exatamente a pista que o destinatário vai abrir.
+export async function pistaFinal(entrada) {
+  let texto = entrada.codigo;
+  if (texto == null) {
+    if (!entrada.pista) return { erro: "Informe pista (pecas ou blocos) ou codigo." };
+    const gerada = await codigo(entrada);
+    if (gerada.erro) return gerada;
+    texto = gerada.codigo;
   }
-  if (entrada.pista != null) {
-    const { blocos } = await carregarMotor(RAIZ);
-    if (!entrada.pista.pecas && !entrada.pista.blocos) return { err: "A pista precisa de pecas (sequência) ou blocos (montagem livre)." };
-    const definicao = await definir(entrada.pista, blocos);
-    const analise = blocos.montarPista(definicao, {
-      quantas: 1000,
-      campo: blocos.TAMANHO_DO_CAMPO,
-    });
-    if (!analise.ok) {
-      return { err: `Pista inválida: ${textoDeLista(analise.erros).join(" ")}` };
-    }
-    return { pista: analise.pista, definicao };
-  }
-  return { err: "Informe pista (pecas ou blocos) ou codigo." };
+  if (typeof texto !== "string" || !texto.trim()) return { erro: "Código vazio ou inválido." };
+  const { codigo: codec, blocos } = await carregarMotor(RAIZ);
+  const { pista: def } = codec.lerPista(texto.trim());
+  const analise = blocos.montarPista(def, { quantas: 1000, campo: blocos.TAMANHO_DO_CAMPO });
+  const erros = textoDeLista([...analise.erros, ...avisosDeEncaixe(analise)]);
+  if (!analise.ok || erros.length) return { erro: "A pista não monta: " + erros.join(" ") };
+  return { texto: texto.trim(), pista: analise.pista, def };
 }
 
 export async function simular(entrada) {
   if (!entrada || typeof entrada !== "object") return erroClaro("Envie um objeto com pista ou codigo.");
-  let bolinhas = Number(entrada.bolinhas ?? 200);
-  if (!Number.isFinite(bolinhas) || bolinhas < 1) return erroClaro("bolinhas precisa ser um número positivo.");
+  const bolinhas = entrada.bolinhas ?? 200;
+  if (!Number.isInteger(bolinhas) || bolinhas < 1) return erroClaro("bolinhas precisa ser um inteiro positivo.");
   if (bolinhas > 1000) return erroClaro("No máximo 1.000 bolinhas por chamada.");
-  bolinhas = Math.round(bolinhas);
   let sementes = entrada.sementes;
   if (sementes == null) sementes = [1];
   if (!Array.isArray(sementes)) return erroClaro("sementes precisa ser uma lista de números.");
   if (sementes.length === 0) return erroClaro("Informe ao menos uma semente.");
   if (sementes.length > 5) return erroClaro("No máximo 5 sementes por chamada.");
   for (const s of sementes) {
-    if (!Number.isFinite(Number(s))) return erroClaro("Cada semente precisa ser um número.");
+    if (!Number.isFinite(s)) return erroClaro("Cada semente precisa ser um número.");
   }
-  const base = await pistaDeEntrada(entrada);
-  if (base.err) return erroClaro(base.err);
   try {
-    const corridas = [];
+    const base = await pistaFinal(entrada);
+    if (base.erro) return base;
+    const corridas = [], resultados = [];
     for (const s of sementes) {
       const r = await simularCorrida(base.pista, {
         quantas: bolinhas,
@@ -179,11 +163,13 @@ export async function simular(entrada) {
         tetoSegundos: 120,
         raiz: RAIZ,
       });
+      resultados.push(r);
       corridas.push({
         semente: Number(s),
         chegaram: r.chegaram,
         quedas: r.cairam,
         presas: r.presas,
+        pendentes: r.pendentes,
         tempoVencedora: r.tempoVencedora,
         tempoUltima: r.tempoUltima,
         tempoCorrida: r.tempoCorrida,
@@ -193,16 +179,8 @@ export async function simular(entrada) {
         vencedora: r.vencedora,
       });
     }
-    const resumo = corridas.length > 1 ? resumirCorridas(
-      corridas.map((c) => ({
-        ...c,
-        cairam: c.quedas,
-        quantas: bolinhas,
-        presaParaSempre: c.presas.length > 0,
-        trocasDeLider: c.trocasDeLider,
-      })),
-    ) : null;
-    return { bolinhas, corridas, resumo };
+    const resumo = corridas.length > 1 ? resumirCorridas(resultados) : null;
+    return { jogo: base.pista.jogo, bolinhas, corridas, resumo };
   } catch (e) {
     return erroClaro(e.message || String(e));
   }
@@ -234,10 +212,12 @@ export async function codigo(entrada) {
   const receita = entrada.pista ?? entrada;
   if (!receita.pecas && !receita.blocos) return erroClaro("Para gerar, envie pista com pecas ou blocos.");
   if (!receita.tema) receita.tema = "classico";
+  if (!receita.nome) receita.nome = "Pista";
   try {
     const r = await montarECodificar(receita, { autor: receita.autor || AUTOR, raiz: RAIZ });
-    if (!r.codigo) {
+    if (!r.ok) {
       const msgs = [...textoDeLista(r.erros), ...textoDeLista(r.avisosDeEncaixe)];
+      if (r.codigo && !r.voltaIgual) msgs.push("A pista mudou ao reler o código.");
       if (r.erroCodigo) msgs.push(r.erroCodigo);
       return erroClaro(msgs.length ? msgs.join(" ") : "Não foi possível gerar o código.");
     }
