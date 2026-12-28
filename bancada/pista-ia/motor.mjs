@@ -6,7 +6,7 @@ import {
   RAIZ,
   carregarMotor,
   mesmaPista,
-  montarDefinicao,
+  definir,
   montarECodificar,
   resumirCorridas,
   simularCorrida,
@@ -89,7 +89,7 @@ export async function listarBlocos() {
 export async function montar(entrada) {
   if (!entrada || typeof entrada !== "object") return erroClaro("Envie um objeto com pecas ou blocos.");
   const receita = entrada.pecas
-    ? { nome: entrada.nome || "Pista", tema: entrada.tema || "classico", pecas: entrada.pecas }
+    ? { nome: entrada.nome || "Pista", tema: entrada.tema || "classico", jogo: entrada.jogo, pecas: entrada.pecas }
     : entrada.blocos
       ? entrada
       : null;
@@ -102,7 +102,7 @@ export async function montar(entrada) {
   }
   try {
     const { blocos } = await carregarMotor(RAIZ);
-    const definicao = receita.blocos ? receita : montarDefinicao(receita, blocos);
+    const definicao = await definir(receita, blocos);
     const analise = blocos.montarPista(definicao, {
       quantas: 1000,
       campo: blocos.TAMANHO_DO_CAMPO,
@@ -140,10 +140,8 @@ async function pistaDeEntrada(entrada) {
   }
   if (entrada.pista != null) {
     const { blocos } = await carregarMotor(RAIZ);
-    let definicao = entrada.pista;
-    if (entrada.pista.pecas && !entrada.pista.blocos) {
-      definicao = montarDefinicao(entrada.pista, blocos);
-    }
+    if (!entrada.pista.pecas && !entrada.pista.blocos) return { err: "A pista precisa de pecas (sequência) ou blocos (montagem livre)." };
+    const definicao = await definir(entrada.pista, blocos);
     const analise = blocos.montarPista(definicao, {
       quantas: 1000,
       campo: blocos.TAMANHO_DO_CAMPO,
@@ -215,22 +213,19 @@ export async function codigo(entrada) {
   if (entrada.codigo != null) {
     const texto = String(entrada.codigo).trim();
     if (!texto) return erroClaro("Código vazio.");
-    const { codigo: codMod, blocos } = await carregarMotor(RAIZ);
+    const { codigo: codMod } = await carregarMotor(RAIZ);
     try {
       const lido = codMod.lerPista(texto);
-      const pecas = lido.pista.blocos.map((b) => ({
-        id: b.id,
-        tipo: b.tipo,
-        x: b.x,
-        y: b.y,
-        params: b.params,
-      }));
+      // (blocos com posição: servem em `blocos`, não em `pecas`, que é a sequência)
+      const blocos = lido.pista.blocos.map((b) => ({ id: b.id, tipo: b.tipo, x: b.x, y: b.y, espelhado: !!b.espelhado, params: b.params }));
       return {
         modo: "decodificar",
         nome: lido.pista.nome,
+        autor: lido.autor ?? lido.pista.autor ?? null,
         tema: lido.pista.tema,
-        pecas,
-        quantidade: pecas.length,
+        jogo: lido.pista.jogo ?? null,
+        blocos,
+        quantidade: blocos.length,
       };
     } catch (e) {
       return erroClaro(e.message || String(e));
@@ -240,7 +235,7 @@ export async function codigo(entrada) {
   if (!receita.pecas && !receita.blocos) return erroClaro("Para gerar, envie pista com pecas ou blocos.");
   if (!receita.tema) receita.tema = "classico";
   try {
-    const r = await montarECodificar(receita, { autor: AUTOR, raiz: RAIZ });
+    const r = await montarECodificar(receita, { autor: receita.autor || AUTOR, raiz: RAIZ });
     if (!r.codigo) {
       const msgs = [...textoDeLista(r.erros), ...textoDeLista(r.avisosDeEncaixe)];
       if (r.erroCodigo) msgs.push(r.erroCodigo);
@@ -263,14 +258,14 @@ export async function provarSerpente() {
   const texto = readFileSync(caminho, "utf8").trim();
   const a = await codigo({ codigo: texto });
   if (a.erro) return { ok: false, etapa: "ler", detalhe: a.erro };
-  const b = await codigo({ pista: { nome: a.nome, tema: a.tema, blocos: a.pecas } });
+  const b = await codigo({ pista: { nome: a.nome, autor: a.autor, tema: a.tema, jogo: a.jogo, blocos: a.blocos } });
   if (b.erro) return { ok: false, etapa: "gerar", detalhe: b.erro };
-  const igual = b.codigo === texto || (b.conferenciaOk && b.codigo.length === texto.length);
+  const igual = b.codigo === texto;
   const { codigo: codMod } = await carregarMotor(RAIZ);
   const volta = codMod.lerPista(b.codigo);
   const { blocos } = await carregarMotor(RAIZ);
-  const defA = { nome: a.nome, tema: a.tema, modo: "cima", blocos: a.pecas };
+  const defA = { nome: a.nome, tema: a.tema, modo: "cima", blocos: a.blocos };
   const defB = volta.pista;
   const mesmo = mesmaPista(defA, defB);
-  return { ok: b.conferenciaOk && mesmo, conferenciaOk: b.conferenciaOk, mesmaPista: mesmo };
+  return { ok: b.conferenciaOk && mesmo && igual, mesmoCodigo: igual, conferenciaOk: b.conferenciaOk, mesmaPista: mesmo };
 }

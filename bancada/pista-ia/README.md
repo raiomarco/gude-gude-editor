@@ -10,7 +10,7 @@ Na raiz do repositório (onde ficam `blocos.js` e `rapier`):
 node bancada/pista-ia/servidor.mjs
 ```
 
-O protocolo é MCP (JSON-RPC com cabeçalho `Content-Length`), entrada e saída no stdin/stdout.
+O protocolo é MCP por stdio: uma mensagem JSON por linha, no stdin e no stdout.
 
 ## Exemplo completo
 

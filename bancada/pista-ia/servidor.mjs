@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { stdin } from "node:process";
-import { criarTransporte, respostaTexto } from "./mcp-io.mjs";
+import { respostaTexto, servir } from "./mcp-io.mjs";
+import { RAIZ, carregarMotor } from "../pistas-live/gude-pista.mjs";
 import { codigo, listarBlocos, montar, simular } from "./motor.mjs";
 
 const FERRAMENTAS = [
@@ -16,7 +16,9 @@ const FERRAMENTAS = [
       type: "object",
       properties: {
         nome: { type: "string" },
+        autor: { type: "string", description: "Quem aparece como autor no código." },
         tema: { type: "string" },
+        jogo: { type: "string", description: "Versão do jogo em que a pista foi feita; sem ela, a atual. Muda como o bumper rebate." },
         pecas: { type: "array", items: { type: "object" } },
         blocos: { type: "array", items: { type: "object" } },
       },
@@ -39,7 +41,7 @@ const FERRAMENTAS = [
   },
   {
     name: "codigo",
-    description: "Gera código a partir da pista (e confere relendo) ou devolve a lista de peças a partir de um código.",
+    description: "Gera código a partir da pista (e confere relendo) ou devolve, a partir de um código, os blocos com posição (use em `blocos`).",
     inputSchema: {
       type: "object",
       properties: {
@@ -48,7 +50,9 @@ const FERRAMENTAS = [
         pecas: { type: "array", items: { type: "object" } },
         blocos: { type: "array", items: { type: "object" } },
         nome: { type: "string" },
+        autor: { type: "string", description: "Quem aparece como autor no código." },
         tema: { type: "string" },
+        jogo: { type: "string", description: "Versão do jogo em que a pista foi feita; sem ela, a atual. Muda como o bumper rebate." },
       },
       additionalProperties: false,
     },
@@ -57,6 +61,15 @@ const FERRAMENTAS = [
 
 async function chamar(nome, args) {
   const a = args && typeof args === "object" ? args : {};
+  for (const lista of [a.pecas, a.blocos, a.pista?.pecas, a.pista?.blocos]) {
+    if (lista === undefined) continue;
+    if (!Array.isArray(lista)) return { erro: "A lista de peças precisa ser um array." };
+    const n = lista.findIndex((x) => !x || typeof x !== "object");
+    if (n >= 0) return { erro: `A peça ${n + 1} precisa ser um objeto, como { "tipo": "reta" }.` };
+    const { blocos } = await carregarMotor(RAIZ), tipoDe = (x) => x.tipo ?? x.solto;
+    const m = lista.findIndex((x) => tipoDe(x) !== undefined && !blocos.BLOCOS[tipoDe(x)]);
+    if (m >= 0) return { erro: `A peça ${m + 1} tem um tipo que não existe: ${tipoDe(lista[m])}. Veja os nomes em listar_blocos.` };
+  }
   if (nome === "listar_blocos") return listarBlocos();
   if (nome === "montar") return montar(a);
   if (nome === "simular") return simular(a);
@@ -65,6 +78,8 @@ async function chamar(nome, args) {
       return codigo({
         pista: {
           nome: a.nome,
+          autor: a.autor,
+          jogo: a.jogo,
           tema: a.tema,
           pecas: a.pecas,
           blocos: a.blocos,
@@ -76,72 +91,24 @@ async function chamar(nome, args) {
   return { erro: `Ferramenta desconhecida: ${nome}` };
 }
 
-const io = criarTransporte();
-let iniciado = false;
+const VERSOES = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
-async function loop() {
-  const msg = await io.proxima();
-  if (!msg || typeof msg !== "object") {
-    loop().catch(console.error);
-    return;
+servir(async ({ method, params }) => {
+  if (method === "initialize") {
+    const pedida = params?.protocolVersion;
+    return {
+      protocolVersion: VERSOES.includes(pedida) ? pedida : VERSOES[0],
+      capabilities: { tools: {} },
+      serverInfo: { name: "gude-pista-ia", version: "1.0.0" },
+    };
   }
-  if (msg.method === "notifications/initialized") {
-    loop().catch(console.error);
-    return;
+  if (method === "ping") return {};
+  if (method === "tools/list") return { tools: FERRAMENTAS };
+  if (method === "tools/call") {
+    let saida;
+    try { saida = await chamar(params?.name, params?.arguments); }
+    catch (e) { saida = { erro: `Não deu para usar essa entrada: ${e.message || e}` }; }
+    return respostaTexto(saida, typeof saida?.erro === "string");
   }
-  const responder = (result, error = null) => {
-    if (msg.id === undefined) {
-      loop().catch(console.error);
-      return;
-    }
-    if (error) {
-      io.enviar({ jsonrpc: "2.0", id: msg.id, error });
-    } else {
-      io.enviar({ jsonrpc: "2.0", id: msg.id, result });
-    }
-    loop().catch(console.error);
-  };
-  try {
-    if (msg.method === "initialize") {
-      iniciado = true;
-      responder({
-        protocolVersion: "2024-11-05",
-        capabilities: { tools: {} },
-        serverInfo: { name: "gude-pista-ia", version: "1.0.0" },
-      });
-      return;
-    }
-    if (msg.method === "ping") {
-      responder({});
-      return;
-    }
-    if (msg.method === "tools/list") {
-      responder({ tools: FERRAMENTAS });
-      return;
-    }
-    if (msg.method === "tools/call") {
-      const nome = msg.params?.name;
-      const args = msg.params?.arguments;
-      const saida = await chamar(nome, args);
-      const falha = saida && typeof saida.erro === "string";
-      responder(respostaTexto(saida, falha));
-      return;
-    }
-    if (msg.id !== undefined) {
-      responder(null, { code: -32601, message: `Método não suportado: ${msg.method}` });
-      return;
-    }
-  } catch (e) {
-    if (msg.id !== undefined) {
-      responder(null, { code: -32603, message: e.message || String(e) });
-      return;
-    }
-  }
-  loop().catch(console.error);
-}
-
-stdin.resume();
-loop().catch((e) => {
-  console.error(e);
-  process.exit(1);
+  throw Object.assign(new Error(`Método não suportado: ${method}`), { code: -32601 });
 });

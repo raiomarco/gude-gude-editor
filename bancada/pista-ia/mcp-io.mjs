@@ -1,59 +1,25 @@
+import { createInterface } from "node:readline";
 import { stdin, stdout } from "node:process";
 
-const enc = new TextEncoder();
-const dec = new TextDecoder();
+// MCP por stdio: uma mensagem JSON por linha. Só o protocolo sai no stdout.
+console.log = console.error;
 
-export function criarTransporte() {
-  let buffer = Buffer.alloc(0);
-  const esperando = [];
-  const enviar = (obj) => {
-    const body = JSON.stringify(obj);
-    const header = `Content-Length: ${enc.encode(body).length}\r\n\r\n`;
-    stdout.write(header + body);
-  };
-  const processar = () => {
-    while (true) {
-      const sep = buffer.indexOf("\r\n\r\n");
-      if (sep < 0) return;
-      const header = buffer.slice(0, sep).toString("utf8");
-      const m = /Content-Length:\s*(\d+)/i.exec(header);
-      if (!m) {
-        buffer = buffer.slice(sep + 4);
-        continue;
-      }
-      const len = Number(m[1]);
-      const ini = sep + 4;
-      if (buffer.length < ini + len) return;
-      const raw = buffer.slice(ini, ini + len).toString("utf8");
-      buffer = buffer.slice(ini + len);
-      let msg;
-      try {
-        msg = JSON.parse(raw);
-      } catch {
-        continue;
-      }
-      for (const fn of esperando.splice(0)) fn(msg);
-    }
-  };
-  stdin.on("data", (chunk) => {
-    buffer = Buffer.concat([buffer, chunk]);
-    processar();
+export function servir(tratar) {
+  const enviar = (msg) => stdout.write(JSON.stringify({ jsonrpc: "2.0", ...msg }) + "\n");
+  let fila = Promise.resolve();
+  createInterface({ input: stdin }).on("line", (linha) => {
+    if (!linha.trim()) return;
+    let msg;
+    try { msg = JSON.parse(linha); } catch { enviar({ id: null, error: { code: -32700, message: "Mensagem não é JSON." } }); return; }
+    fila = fila.then(async () => {
+      if (!msg || typeof msg !== "object" || msg.id === undefined || msg.method === undefined) return;   // (aviso ou resposta: sem retorno)
+      try { enviar({ id: msg.id, result: await tratar(msg) }); }
+      catch (e) { enviar({ id: msg.id, error: { code: e.code ?? -32603, message: e.message || String(e) } }); }
+    });
   });
-  return {
-    enviar,
-    proxima() {
-      return new Promise((resolve) => {
-        esperando.push(resolve);
-        processar();
-      });
-    },
-  };
 }
 
 export function respostaTexto(obj, isError = false) {
   const text = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2);
-  return {
-    content: [{ type: "text", text }],
-    isError,
-  };
+  return { content: [{ type: "text", text }], isError };
 }

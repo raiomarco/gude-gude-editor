@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process";
 import { dirname, join } from "node:path";
+import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { montar as montarLocal, provarSerpente, simular as simularLocal } from "./motor.mjs";
 
@@ -8,42 +9,19 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const SERVIDOR = join(AQUI, "servidor.mjs");
 
 function criarCliente(proc) {
-  let buffer = Buffer.alloc(0);
   const esperando = new Map();
   let seq = 1;
-  const enviar = (method, params) => {
+  createInterface({ input: proc.stdout }).on("line", (linha) => {
+    const msg = JSON.parse(linha), e = esperando.get(msg.id);
+    if (!e) return;
+    esperando.delete(msg.id);
+    if (msg.error) e.reject(new Error(msg.error.message)); else e.resolve(msg.result);
+  });
+  const enviar = (method, params) => new Promise((resolve, reject) => {
     const id = seq++;
-    const obj = { jsonrpc: "2.0", id, method, params };
-    const body = JSON.stringify(obj);
-    const header = `Content-Length: ${Buffer.byteLength(body, "utf8")}\r\n\r\n`;
-    proc.stdin.write(header + body);
-    return new Promise((resolve, reject) => {
-      esperando.set(id, { resolve, reject });
-    });
-  };
-  const processar = () => {
-    while (true) {
-      const sep = buffer.indexOf("\r\n\r\n");
-      if (sep < 0) return;
-      const header = buffer.slice(0, sep).toString("utf8");
-      const m = /Content-Length:\s*(\d+)/i.exec(header);
-      if (!m) { buffer = buffer.slice(sep + 4); continue; }
-      const len = Number(m[1]);
-      const ini = sep + 4;
-      if (buffer.length < ini + len) return;
-      const raw = buffer.slice(ini, ini + len).toString("utf8");
-      buffer = buffer.slice(ini + len);
-      let msg;
-      try { msg = JSON.parse(raw); } catch { continue; }
-      if (msg.id != null && esperando.has(msg.id)) {
-        const { resolve, reject } = esperando.get(msg.id);
-        esperando.delete(msg.id);
-        if (msg.error) reject(new Error(msg.error.message));
-        else resolve(msg.result);
-      }
-    }
-  };
-  proc.stdout.on("data", (c) => { buffer = Buffer.concat([buffer, c]); processar(); });
+    esperando.set(id, { resolve, reject });
+    proc.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, method, params }) + "\n");
+  });
   return { enviar };
 }
 

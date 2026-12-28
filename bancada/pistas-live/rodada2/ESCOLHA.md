@@ -2,6 +2,8 @@
 
 Para ver uma correndo: abra o [editor](https://felpsfelpsfelps.github.io/gude-gude-editor/), cole o código e clique em **Testar**. Nada foi enviado ao formulário.
 
+**Os tempos e as trocas de liderança abaixo estão sendo refeitos** (27/12, 22h40): a simulação usou a regra antiga dos bumpers. Os códigos e as imagens valem.
+
 **Recomendação:** Serpente. É a que se reconhece na hora, e quase todas chegam.
 
 ## Serpente

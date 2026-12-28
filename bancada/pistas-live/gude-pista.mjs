@@ -175,11 +175,13 @@ export function mesmaPista(a, b) {
   if (!a || !b) return false;
   if ((a.nome || "") !== (b.nome || "")) return false;
   if ((a.tema || "") !== (b.tema || "")) return false;
+  if (a.jogo && b.jogo && a.jogo !== b.jogo) return false;
   if ((a.blocos || []).length !== (b.blocos || []).length) return false;
   const chave = (x) => JSON.stringify({
     tipo: x.tipo,
     x: Math.round((x.x || 0) * 10) / 10,
     y: Math.round((x.y || 0) * 10) / 10,
+    espelhado: !!x.espelhado,
     params: x.params,
   });
   const aa = [...a.blocos].map(chave).sort();
@@ -187,9 +189,15 @@ export function mesmaPista(a, b) {
   return aa.every((v, i) => v === bb[i]);
 }
 
+// Sem a versão, o jogo trata a pista como antiga: bumper "de lado" e portal sem o S inteiro
+export async function definir(receita, blocos, raiz = RAIZ) {
+  const { VERSAO_DO_JOGO } = await import(pathToFileURL(join(raiz, "versao.js")).href);
+  return { modo: "cima", ...(receita.blocos ? receita : montarDefinicao(receita, blocos)), jogo: receita.jogo || VERSAO_DO_JOGO };
+}
+
 export async function montarECodificar(receita, { autor = AUTOR, raiz = RAIZ } = {}) {
   const { blocos, codigo } = await carregarMotor(raiz);
-  const definicao = receita.blocos ? receita : montarDefinicao(receita, blocos);
+  const definicao = await definir(receita, blocos, raiz);
   const analise = blocos.montarPista(definicao, { quantas: 1000, campo: blocos.TAMANHO_DO_CAMPO });
   const soltas = avisosDeEncaixe(analise);
   let texto = null, volta = null, igual = false, erroCodigo = null;
